@@ -13,38 +13,40 @@ Read on 28 November 2026.
 - English "as for" is the nearest match, and a loose one. Tae Kim uses it to show how は differs from が; Tofugu says は is far more common than "as for"; Imabi says it does not fit every case.
 - The topic need not be the subject. Tae Kim: ジョンは明日, where John's exam is meant. Tofugu: a time (夏は) and an object (コーヒーは). Imabi: times, places and objects, 僕はウナギだ (not "I am an eel"), こんにゃくは太りません and 象は鼻が長い.
 - Once a topic is set it carries on and is left out. Tae Kim: Alice answers without repeating it, and a topic can come from an earlier sentence. Tofugu: a topic holds for a paragraph, and naming a known topic again marks a change of scene. Imabi: 私 is usually dropped, and the 桃太郎 opening.
-- A question word does not take は. Tae Kim and Tofugu say so; Imabi's questions with は all put the question word after it (今日は何曜日ですか).
 - は differs from が. Tae Kim: が identifies, は only brings up a topic. Tofugu: が singles out and excludes. Imabi: が is the subject's case particle, は is not a case particle; が gives new information, は old.
-- は always carries some contrast with other things it could have been about, faint or strong. This is the contrast use; the lesson names it in a footnote and the form page carries the shared idea.
+- は can also set what it marks against other things (Tae Kim: でもトムは学生じゃない; Tofugu: "は for Contrast"; Imabi: Usage 2). This is the contrast use; the use page names it in a footnote and the form page in one line. Whether every は carries some of it, they do not agree; see Disagreements.
 - Particles follow the word they mark (Tae Kim of particles in general; Tofugu and Imabi of は).
-- The sentence ends in its verb or predicate: Tae Kim ("Sentence Order"), Imabi (lesson 10: "X is Y" cannot be XだY), Tofugu (Japanese as SOV, the predicate the one required part).
 - What is clear from context is left out, the subject most of all: Tae Kim (元気？ 元気。), Tofugu (the subject is often dropped when known), Imabi (lesson 10: leaving out Xは is very common).
 
 ## Agreed by two
 
-- The topic is something the listener already knows: from the talk so far, from the situation, or as common knowledge; the new information follows it (Tofugu, Imabi). Tae Kim describes は as bringing up a new topic; see Disagreements.
+- The topic is something the listener already knows: from the talk so far, from the situation, or as common knowledge (Tofugu, Imabi). Tofugu puts the new information after it; Imabi says what follows may be known or new (あれは私の帽子です). Tae Kim describes は as bringing up a new topic; see Disagreements.
 - General statements take は: 日本語はおもしろい (Tofugu); 空は青い, リンゴは果物です and many more (Imabi).
-- は takes the place of が and を and never follows them (Tofugu: は does not combine with が, を or も; Imabi: はが is ungrammatical). After other particles it is added: では, には (Tofugu, Imabi). Tofugu adds that に can also be replaced by は alone.
+- は never follows が; the word takes は alone (Tofugu: は does not combine with が; Imabi: はが is ungrammatical, and が is dropped). After some other particles it is added: では, には (Tofugu says so; Imabi's examples 日本では, 冬には show it). The same for を is Tofugu's alone (see Only one source).
+- A question word is not followed by は (Tae Kim: 誰が学生？, never は; Tofugu: "apart from very specific circumstances", "(almost) never"). Imabi states no rule; its questions with は put the question word after it (今日は何曜日ですか).
+- The verb ends the sentence (Tae Kim: it must always come at the end; Imabi, lesson 10: "X is Y" cannot be XだY). Tofugu calls SOV the typical order and makes the predicate the one required part, but shows words after the verb; see Disagreements.
 - Someone new is brought in with が and named with は after that: Imabi's 桃太郎 opening, Tofugu's scene-change story.
 - The topic can be more than a single noun (Tofugu: a phrase made a noun with の; Imabi: は attaches to many kinds of words).
 - XはYだ need not mean that X is Y (Tae Kim: ジョンは明日; Imabi: 僕はウナギだ).
 - A comma or pause can follow the topic (Tae Kim: in long sentences, to show what the topic covers; Tofugu: a pause strengthens the contrast).
 - The particle is said わ: Tae Kim on this page, Imabi in its kana lesson (with こんにちは and こんばんは). Tofugu's page says nothing about pronunciation.
-- Particles let the other parts move, since they say which part a word plays (Tae Kim, Tofugu).
+- Particles let the other parts move, since they say which part a word plays (Tae Kim, Tofugu). Tae Kim calls the order before the verb free; Tofugu says moving a word changes what is highlighted. The lesson leaves this out.
 - The は in ではない and くはない is the contrastive は (Tofugu, Imabi). Belongs to the negative and contrast lessons.
 
 ## Disagreements
 
-- Known or new. Tae Kim says は brings up a new topic of conversation; Tofugu and Imabi say a topic is always something the listener already knows of. They differ less than they seem: a speaker can turn the talk to something the listener can identify. The lesson says the topic is known and the news follows は, and that a story brings a person in with が first.
-- How central the contrast is. Tofugu: every は has a little. Imabi: reports a view that contrast is its first meaning. Tae Kim: shows contrast only in でもトムは学生じゃない, as a break from も. The form page says は can set what it marks against others, and that its uses differ in which side stands out.
+- Known or new. Tae Kim says は brings up a new topic of conversation; Tofugu and Imabi say a topic is always something the listener already knows of. They differ less than they seem: a speaker can turn the talk to something the listener can identify. The lesson says the topic is usually something the listener knows of, or something the talk is being turned to, and that が usually brings in what is new.
+- How central the contrast is. Tofugu: every は has a little. Imabi: reports a view that contrast is its first meaning, but says a は that contrasts nothing is simply a topic. Tae Kim: shows contrast only in でもトムは学生じゃない, as a break from も. The form page says only that は sometimes sets what it marks against others, as a later use.
 - The comma. Tae Kim: it shows how far the topic reaches. Tofugu: a pause after は adds contrast, but a comma in place of は softens it. The lesson note says only that it stands where a speaker would pause.
-- The verb last. Tae Kim says the verb must always end the sentence. Tofugu shows spoken sentences with a word added after the verb as an afterthought (寿司を作っているの、お父さんがね). The lesson states the rule; afterthoughts can wait.
+- The verb last. Tae Kim says the verb must always end the sentence. Tofugu shows spoken sentences with a word added after the verb as an afterthought (寿司を作っているの、お父さんがね). The lesson says the sentence usually ends with what it says about the topic; afterthoughts can wait.
 - The kind of particle. Imabi heads its lesson 係助詞 and its contrast section 副助詞. The form page gives both; see below.
 
 ## Only one source
 
 - も as a topic with "also" (Tae Kim, on the same page). For the も lesson.
 - は to buy time (お寿司はね…), は in a modifying clause, 難しくはない and 難しくはある (Tofugu). Left out.
+- は in place of を (Tofugu: は does not combine with を; Imabi only shows it, ケーキはもう食べました). Left to the を lesson, which covers it.
+- Every は carries a little contrast (Tofugu). Not claimed in the lesson.
 - "At least" with amounts (10人は来ます) and the topic as a cause (こんにゃくは太りません) (Imabi). Left out.
 - Why は is spelled は: h in mid-word became w, and the particles kept their old spelling when spelling was reformed (Imabi). A footnote on the form page.
 - Xは[YがZ], as in 象は鼻が長い (Imabi). Needs が; left out.
@@ -60,7 +62,7 @@ Read on 28 November 2026.
 
 - The contrast between English "as for me" and 私は, word order turned round, is our framing of "particles follow the word".
 - Modern Japanese school grammar classes は as 副助詞, and many grammars and dictionaries as 係助詞: standard, ours. Imabi uses both terms.
-- That the spelling reform came after the Second World War (1946) is ours; Imabi dates it only loosely, around the war.
+- That the particle came to be said わ along with は in the middle of words is our reading; Imabi gives the word-middle change and, as the reason the spelling was kept, only how common the particle is. (Imabi's footnote dates the reform circa 1946.)
 
 ## Check (second model, 28 November 2026)
 
@@ -86,3 +88,28 @@ Read against the saved pages of all eight sources. The Tatoeba ids in the exampl
 18. **flag**: jargon outside the Notes. "noun", "adjective", "verb", "particle" are used (particle is defined on the use page, not on the form page, which says "As a particle, は is said わ" first). "a noun with だ, as in 学生だ" will not help a learner who does not know "noun". Replace with words and examples, or put the definition of particle where it is first used. Also "faintly or strongly" and "Its uses differ in which of the two stands out" on the form page are abstract for a first meeting.
 19. **flag**: too much for the very first lesson. The use page carries sentence shape, topic, dropping, "is", が and the question-word rule, plus contrast in Note 1. Day one needs: は marks the topic, said わ, 私は学生だ, and the topic is left out when clear. The が look-alike ("in a few days") and the "is" look-alike (the café sentence) can wait for their own pages.
 20. **flag**: comparison note, fairness. (a) Entry 10 above; (b) "A question word does not take は" and "は takes the place of が and を" sit under "all three" or "two" with citations that do not say it (entries 5 and 8); (c) "The sentence ends in its verb or predicate" is under "all three" while Tofugu's page contradicts the strict form, so it belongs in Disagreements only; (d) "Particles let the other parts move" omits Tofugu's point that order changes emphasis; (e) the 1946 date is said to be only loose in Imabi, but its footnote says "circa 1946". Otherwise the note is accurate about what each source says and what it does well: Tae Kim's new-topic claim is reported faithfully, and so are Tofugu's spotlight picture and Imabi's 桃太郎.
+
+## Taken up (28 November 2026)
+
+The editor asked for a shorter first lesson: the topic, the sentence-shape basics and at most one look-alike, with no claim stronger than the sources make. The lessons were cut accordingly.
+
+1. Agreed. The core claim, 私は学生だ and 今日は雨だ stay. "は does not mean 'is'" and the café sentence went in the cut (see 15).
+2. Agreed. The three sentence-shape ideas stay. The 桃太郎 point is now the one look-alike; 誰が来た？ went (see 16).
+3. Taken. "The sentence usually ends with what it says about the topic", and "small words such as か, よ and ね can still follow", with no "only".
+4. Taken. The line about moving words is gone. The note records Tofugu's point that moving a word changes what is highlighted.
+5. Taken. は in place of を is now listed under one source and left to the を lesson, which covers it. The form page note says only that は does not follow が, with two sources.
+6. Taken. "Other particles stay" is now "after some other particles, は is added", in a form-page note. Tofugu's point that に can drop is not carried; it is one source.
+7. Taken. "The news comes after は" is gone. The page says the rest "says something about" the topic. The note records Imabi's known-or-new point.
+8. Taken. The question-word rule is now a note: "a question word is usually not followed by は", with 誰が来る？. The note files it under two sources and says Imabi only shows it.
+9. Taken. "The topic is usually something the listener already knows of, or something you are turning the talk to."
+10. Taken. The note entry now says only that all three show contrast, and lists "every は carries some" as Tofugu's alone. The form page says は sometimes sets what it marks against others, as a later use; the "faint touch" line is gone.
+11. Taken. The form-page note now says "almost every は in the middle of a word", and our reading that the particle went the same way is listed under Not from these sources. The date is "around 1946", as Imabi's footnote gives it.
+12. Taken. The answer to 学生？ is now just 学生, with no だ. The examples are plain forms with no です.
+13. Taken. 私は古い自転車を持っている is dropped.
+14. Taken. New examples from the 200 candidates: トムはいつでも明るい; うちは４人家族だよ; and コーヒーは熱いのが好きだ, "I like coffee hot", where the topic is not the one who likes it and "I" is left out. ここは病院です is dropped. The candidates hold no shorter plain sentence with a dropped topic. The コーヒー sentence brings in 熱いの and が, but its translation carries the point.
+15. Taken. The café sentence is dropped.
+16. Taken. 誰が来た？ is gone; the note uses 誰が来る？, who is coming?
+17. Not taken. Kanji readings are a question for the app, not the lesson (the editor).
+18. Taken. The main text no longer uses noun, verb, adjective or particle; it shows examples instead (学生だ, 暑い, 来る). The terms, with 助詞, 主題 and 述語, are in note 1. The form page now says "this は, the one that follows a word" instead of "as a particle", and gives the contrast as "this one, at least" instead of "faintly or strongly".
+19. Taken. The use page now holds the topic, は after its word, the end of the sentence, leaving out what is clear, and the が look-alike in two lines. Contrast and question words are notes.
+20. Taken. (a) See 10. (b) The question-word entry and the は-for-が entry now cite only what the sources say, and を is under one source. (c) "The verb ends the sentence" is under two sources, with Tofugu's afterthoughts in Disagreements. (d) Tofugu's emphasis point is added. (e) The date is corrected.

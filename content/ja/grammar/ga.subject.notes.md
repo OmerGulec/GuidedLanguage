@@ -13,7 +13,7 @@ The two Tofugu articles count as one source below.
 
 - が marks the one who does something or is something. Tofugu and Imabi call it the subject marker; Tae Kim calls it the identifier particle, because "subject" means something else in English grammar, and mentions the usual name.
 - が can pick one out from the possible candidates: Tae Kim says it identifies something unspecified and answers a silent question; Tofugu pictures a witness pointing at one face in a police lineup, which clears the rest; Imabi calls it exhaustive listing, "it is X that is Y".
-- A question word as the subject takes が, and so does the answer: 誰が学生?, ジョンが学生 (Tae Kim); どの方が社長さんですか?, 私が社長です (Tofugu); 誰が社長ですか, 誰が行く?, 僕が行きます (Imabi). Tae Kim adds that は cannot replace が after 誰.
+- A question word as the subject takes が, and the answer that names the one usually does too: 誰が学生?, ジョンが学生 (Tae Kim); どの方が社長さんですか?, 私が社長です (Tofugu); 誰が社長ですか, 誰が行く?, 僕が行きます (Imabi). Tae Kim adds that は cannot replace が after 誰, and that the answer could also take は, with a different meaning. Imabi notes that が after いつ or 何時 may be dropped.
 - 私は学生 and 私が学生 come out the same in English and differ in Japanese: with は the sentence says something about me; with が it says I am the one. Tofugu does the same with 私は社長です and 私が社長です, Imabi with 彼が学生です, "he and no one else".
 - English cannot show the difference directly; translations add "as for" or "the one" to make it visible.
 
@@ -21,13 +21,12 @@ The two Tofugu articles count as one source below.
 
 - が brings in what is new; は marks what the listener already has in mind and puts the news after it (Tofugu, Imabi). Tae Kim frames the same split as identifying against bringing up a topic.
 - A person or thing first comes into a story with が and continues as the topic with は (Imabi with 桃太郎, Tofugu with どうぞのいす). Tofugu likens this to English moving from "a" to "the".
-- With ある and いる, the thing that is there takes が (Tofugu: 誰かがいる, 問題がある, 夢がある; Imabi: 飴がある, 部屋に猫がいる). Both point out that English turns it into "there is" or "have".
-- が reports what is seen or happens without picking anything out: Imabi's neutral statements (雨が降ります, 強い風が吹きました, 変な音がする); Tofugu's 子供が遊んでいる and 月がきれいだ, said on noticing the moon tonight.
+- With ある and いる, the thing that is there takes が (Tofugu: 誰かがいる, 問題がある, 夢がある; Imabi: 飴がある, 部屋に猫がいる). Imabi points out that English says "there is"; Tofugu that it often says "have".
+- が is the usual particle for what happens and for something noticed: Imabi's neutral statements (雨が降ります, 強い風が吹きました, 変な音がする); Tofugu's 子供が遊んでいる and 月がきれいだ, said on noticing the moon tonight. Only Imabi says that nothing is picked out here; Tofugu says the opposite (see Disagreements).
 - General facts about something everyone knows take は: 月は丸い (Tofugu); 空は青い, 火星は赤いです (Imabi, lesson 13).
 - Questions in pairs: 誰が学生? and 学生は誰? (Tae Kim); 誰が社長ですか and 社長は誰ですか, どこが病院ですか and 病院はどこですか (Imabi). The が question asks which one; the は question asks about something already in mind.
 - A topic with は and a subject with が in one sentence: スイスは物価が高い, ケンイチは頭がいい, 北海道は何が美味しい? (Tofugu); 象は鼻が長い, 日本は神社が多い (Imabi, lesson 13).
 - は and が do not stand together; when the subject is also the topic, は takes the place of が. Imabi says so outright; Tofugu shows it when スイスが物価が高い becomes スイスは物価が高い.
-- A question with は sounds softer than one with が, which presses for one exact answer (Tofugu: 目標はありますか against 目標がありますか; Imabi, lesson 13).
 - With 好き, 欲しい, 分かる, できる and the like, が marks what is liked, wanted, understood or possible (Tofugu; Imabi in lesson 22). That is the ga.object lesson.
 - Two nouns with が in one sentence (Tofugu: スイスが物価が高い; Imabi: この魚のほうが歯応えが弱い). Left out at this level.
 
@@ -40,12 +39,14 @@ The two Tofugu articles count as one source below.
 ## Only one source
 
 - が is often dropped in casual speech, but not when it picks one out (Tofugu). A footnote on the form page.
+- In a yes-or-no question about something someone has, が can sound blunt and は softer: 目標がありますか against 目標はありますか (Tofugu). Imabi says questions with は sound softer, but its examples have the question word at the end (社長は誰ですか), which is another case. Left out.
+- が after です means "but", a different particle (Imabi, lesson 13, in a note to 犬は好きですが). One line on the form page, marked as later.
 - In a part of a sentence that describes a noun or reports what was said, the subject takes が even where a sentence of its own would have は (Tofugu). A footnote. の can stand for this が before a noun (Tofugu); left out.
 - The senses with がする: 変な音がする, 塩辛い味がする (Imabi). Left out.
 - のほうが in comparisons (Imabi). For the ほうが lesson.
 - Cries of discovery: これが雪だ!, so this is snow (Imabi). Left out.
 - 私は〜です sounds slightly odd in a self-introduction, where the name alone is usual (Tofugu). Left out.
-- Stories that open with は so the reader feels they already know the character (Tofugu). Left out.
+- Stories that open with は so the reader feels they already know the character (Tofugu). In the footnote on the story pattern.
 - Contrast with は and its etiquette, 今日は髪が可愛い (Tofugu). For wa.contrast.
 - ウナギ文 and こんにゃく文 (Imabi, lesson 13). Left out.
 - Place with に before the thing that is there, あそこに学校がある (Imabi). For ni.place.
@@ -58,9 +59,9 @@ The two Tofugu articles count as one source below.
 
 ## Not from these sources
 
-The rule of thumb on the use page (just noticed or there: が; already talked about or known to all: は; question words: が) is our summary of points two sources make. That も, like は, takes the place of が is from our own mo.also header. The pair 私は学生だ and 私が学生だ is Tae Kim's and also the key of wa.topic, so it is used as the learner's starting point. The look-alike examples are our own. Crediting the neutral and exhaustive split to Kuno, and the terms 中立叙述 and 総記, are ours; both are standard.
+The rules on the use page (what is there or happening: が; picking one out, above all with a question word: が; what a known thing is or is like: は) are our summary of points two sources make. That も, like は, takes the place of が is from our own mo.also header. The pair 私は学生だ and 私が学生だ is Tae Kim's and also the key of wa.topic, so it is used as the learner's starting point. The look-alike examples are our own. Crediting the neutral and exhaustive split to Kuno, and the terms 中立叙述 and 総記, are ours; both are standard.
 
-The library has 130 settled sentences for this use and no short question with 誰が or 何が; the question example uses どちらが.
+The library has 130 settled sentences for this use and no short question with 誰が or 何が; the question example uses どちらが. Short ones exist at probability 0.85, among them 誰が来た？ (Tatoeba 7551822), but the app shows a cited sentence only once it is settled, so they wait for the model pass.
 
 ## Check (second model, 28 November 2026)
 
@@ -103,3 +104,22 @@ Read against the saved pages of all three sources (Tae Kim; both Tofugu articles
 18. **flag** (minor) Each example line ends with "(Tatoeba 85399)" and the like. `docs/journey.md` lists "source numbers on cards" among defects fixed on 28 November. If these are stripped when the page is built, ignore this; if they are shown to the learner, they should go.
 
 Summary of what a beginner who follows the rules gets wrong: naming a thing in sight with が (4), expecting every story to open with が (5), expecting が in every question and answer (6), and being told that existence questions take は while a rule above says existence takes が (7).
+
+## Taken up (28 November 2026)
+
+1–3. Agreed; no change.
+4. Fixed. "Something you have just noticed takes が" is gone. The page now says が for what is there or what is happening (猫がいる, 雨が降っている), and は to say or ask what a thing the listener knows of is or is like (これは何？, 猫は動物だ), in line with wa.topic.
+5. Fixed. The story pattern is now a footnote, saying "often" and that many stories start with は at once.
+6. Fixed. "Never" is gone; the list is headed "Usually". The answer "names the one, with が or on its own: トムが来た, or just トム", which also fits example 4 (太郎です). Tae Kim's caveat is added to the comparison note above.
+7. Fixed. Note 1 (何か予定はある？) is cut. The comparison note no longer lists softer は questions as agreed by two; it now records Tofugu's claim alone, and why Imabi's is a different case, under "Only one source".
+8. Fixed. The てしまって sentence is dropped. シドニーは天然の美しい港がある (Tatoeba 216145) takes its place: plain present, ある, and は with が in one sentence, as the page explains.
+9. Fixed. The には sentence is dropped.
+10. Partly. One ている example is left (氷が溶けている), since it is the plainest settled sentence about something happening. 多くの車が通り過ぎた stays in the past tense: it is the only other settled sentence about something happening with no form harder than た. The key's 降っている is in the header, which this revision does not touch. The page's own examples now use plain forms (雨が降る).
+11. Kept, with the rule changed to match. The library has no settled answer that shows が; the wider search found 誰が来た？ (Tatoeba 7551822) at probability 0.85, which the app would not show. The page writes 「誰が来た？」 and トムが来た in its own words, and says an answer can name the one on its own, as 太郎です does.
+12. Fixed. (a, b) The form page now opens plainly: が comes after a noun, and the rest says what that noun does or is. "Comes out in English" is gone. (c) The use page defines the subject in its first line, "who or what does something, is something, or is there", and uses the word only after that. (d) The heading is now "は, which you have already met". (e) The terms stay in the footnote.
+13. Fixed. The "but" line now has a translated example (高いですが、買います, it's expensive, but I'll buy it) and is marked as met later. Imabi does mention this が, in lesson 13's note to 犬は好きですが; the comparison note now says so.
+14. Fixed by cutting. The form page no longer says that は and も take the place of が: wa.md says it for は (with を) and mo.also's key says it for も. The use page keeps "a noun does not take both" in the は section.
+15. Agreed; no change.
+16. Fixed in the comparison note: "without picking anything out" is now Imabi's alone, and the ある/いる item now says Imabi gives "there is" and Tofugu gives "have".
+17. Agreed. Tofugu's point about emphasis when が could be left out is not needed for this lesson; left out.
+18. Kept, on the editor's word: the build reads the Tatoeba numbers as citations and leaves the Examples section out of the text a learner reads.

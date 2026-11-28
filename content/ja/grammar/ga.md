@@ -4,11 +4,9 @@ name = "particle が"
 written = "が"
 +++
 
-が comes after a noun and ties it to the end of the sentence, which says what that noun does or what it is. Its uses differ in how that noun comes out in English: most often as the subject, 雨が降る, rain falls; with words such as 好き, liked, and 分かる, understood, as the object, 猫が好き, (I) like cats.
+が comes after a noun, and the rest of the sentence says what that noun does or what it is: 雨が降る, rain falls; 猫がいる, a cat is there. Most often that noun is the subject, who or what does or is. With a few words, such as 好き, liked, and 分かる, understood, it is instead what is liked or understood: 猫が好き, (I) like cats. That use comes later.
 
-は and も take the place of が and never stand beside it: 猫がいる, there is a cat; 猫もいる, there is a cat too.
-
-After a whole statement, as in 高いですが, が means "but". That is another word, with its own page.
+After a whole sentence, が means "but", as in 高いですが、買います, it's expensive, but I'll buy it: another word, met later.
 
 ## Notes
 

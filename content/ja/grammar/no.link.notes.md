@@ -9,20 +9,20 @@ Read on 28 November 2026.
 ## Agreed by all three
 
 - Noun, の, noun: the first noun says something about the second, and the second is the thing meant. Tae Kim calls it modifying, Tofugu a label stuck on the noun, Imabi an attribute.
-- Ownership is the use closest to English 's (ボブの本; ジェニーのバッグ, 私の母; 私の意見), but の does not always mean ownership.
-- The describing noun always comes first. Swapped, the phrase names something else or nothing: Tae Kim's 本のボブ, Imabi's 外の家 against 家の外 and 秘書の上司 against 上司の秘書; Tofugu says the main word always comes at the end.
+- Ownership is one relation (ボブの本; ジェニーのバッグ, 私の母; 私の意見), and の does not always mean ownership. Only Tofugu calls ownership the use like English 's; Imabi says の in general is rendered "of" or 's.
+- The describing noun comes first and the main noun last: Tae Kim's ボブの本, Tofugu's "the main word will always come at the end", Imabi's Noun A and Noun B.
 - English order differs. Tae Kim translates literally with "of" and says the order is backwards from English; Imabi explains that "of" puts the whole after the part while 's keeps the Japanese order; Tofugu notes that English names the person before the organisation (Kyoko from Tofugu), Japanese after.
 - Links can be chained without limit (アメリカの大学の学生; 犬のおもちゃの店; Imabi says so outright).
 - English renders the same の in many ways: with 's or "of", with an adjective (an American college, the Hawaiian coast) or with two nouns side by side (dog toy).
 
 ## Agreed by two
 
+- Swapped, the nouns name something else or nothing: Tae Kim's 本のボブ; Imabi's 外の家 against 家の外 and 秘書の上司 against 上司の秘書. Tofugu does not show a swap.
 - When the noun is clear it can be left out: 私の, mine (Tofugu); ボブのだ, it's Bob's (Tae Kim). They disagree on what the の then is (below).
 - この, その and あの contain の (Tae Kim, Imabi).
 - Place: ニューヨークの自由の女神 (Tofugu); ニューヨークの冬, ハワイの海岸 (Imabi). Tae Kim's アメリカの大学 is one by example.
 - Where a person belongs: トーフグのキョーコ, 東京大学の教授 (Tofugu); 高校の先生, and belonging as the main relation of all (Imabi).
 - Time: 朝五時のアラーム (Tofugu); 子供の頃 and time words such as 前 and 後 (Imabi).
-- Part and whole: 本のページ, 猫の耳, 言葉の意味 (Imabi); ジェニーの手 among Tofugu's first examples.
 - Material: プラスティックのコップ (Tofugu); ガラスのコップ, 木の橋 (Imabi).
 - Number and amount: 五十人のアメリカ人, 四千円のマンゴー (Tofugu); 5歳の男の子 (Imabi).
 - The same person named twice: 校長のスズキ先生 (Tofugu); 友達のテイラー君, 社長の満塩さん (Imabi).
@@ -33,13 +33,14 @@ Read on 28 November 2026.
 ## Disagreements
 
 - How to think of it. Tofugu warns against treating の as a possessive and offers the label picture instead. Imabi says that because Japanese order is fixed, 's is the easier English model. Tae Kim translates with "of" so as not to imply ownership. The lesson takes the order of 's as the model for word order and says plainly that ownership is one relation among several.
-- 私の, mine. Tofugu treats it as this use with the noun left out. Tae Kim says the の then replaces the noun, and groups it with 白いの, the white one. Our graph has that as a separate use, the one (no.one), so the lesson names 私のです as a later use. The analyser splits the same way case by case: it tags the の of これは私のです as a case particle (格助詞, this use) and that of ボブのだ as 準体助詞 (checked 28 November with fugashi and unidic-lite). Flagged: which use 私のです belongs to needs a decision.
-- この. Tae Kim calls it short for これの; Imabi says only that の is built into it. これの is still used (これの値段, the price of this one), so the lesson says only that この already ends in の.
-- の in place of が inside a description with a verb (カナエの作った): Tofugu covers it on this page. Imabi shows の for a subject only with nouns of action (カビゴンの登場). Our graph has it as a later use (relative.no-as-subject); the lesson mentions it in a note.
+- 私の, mine. Tofugu treats it as this use with the noun left out. Tae Kim says the の then replaces the noun, and groups it with 白いの, the white one. Our graph has that as a separate use, the one (no.one), so the lesson names 私のです in a note as a later use. The analyser splits the same way case by case: it tags the の of これは私のです as a case particle (格助詞, this use) and that of ボブのだ as 準体助詞 (checked 28 November with fugashi and unidic-lite). Flagged: which use 私のです belongs to needs a decision.
+- この. Tae Kim calls it short for これの; Imabi says only that の is built into it. これの is still used (これの値段, the price of this one), so the lesson says only, in a note, that この already ends in の.
+- の in place of が inside a description with a verb (カナエの作った): Tofugu covers it on this page. Imabi shows の for a subject only with nouns of action (カビゴンの登場). Our graph has it as a later use (relative.no-as-subject); the lesson leaves it to that use's page.
 
 ## Only one source
 
-- の meaning "about" (日本語の知識, クジラの研究) and the ambiguity of バナナの本: Tofugu. A note.
+- Part and whole as a relation of its own (本のページ, 猫の耳, 言葉の意味): Imabi. Tofugu's ジェニーの手 illustrates its label picture and is not grouped as part and whole. Kept in the lesson's list because the key names it (owner, kind, place, whole).
+- の meaning "about" (日本語の知識, クジラの研究) and the ambiguity of バナナの本: Tofugu. Left out.
 - Order and rank (最初のテスト, 世界一の温泉): Tofugu. Left out; it reads as kind.
 - Words of position and time with の (上, 下, 前, 中, 時, 頃), with a table: Imabi. A note, since 机の上 and 駅の前 are early and common.
 - Nouns of action keeping their subject or object as の (カビゴンの登場, 株の売買): Imabi. Left out.
@@ -51,12 +52,12 @@ Read on 28 November 2026.
 ## What each does well
 
 - Tae Kim is short and starts from a wrong phrase, 本のボブ, so the learner sees at once that order matters.
-- Tofugu's label picture is easy to hold, and バナナの本 shows in one example why "possessive" misleads. Its list of relations has the most everyday examples.
-- Imabi is the most complete. It is the only one to explain exactly why "of" and 's differ, its swapped pairs (秘書の上司, 上司の秘書) are the clearest proof that order carries meaning, and its table of particles that can and cannot come before の is unique.
+- Tofugu's label picture is easy to hold, and バナナの本 shows in one example why "possessive" misleads. Each relation comes with a short everyday phrase.
+- Imabi is the most complete, with by far the most examples. It is the only one to explain exactly why "of" and 's differ, its swapped pairs (秘書の上司, 上司の秘書) are the clearest proof that order carries meaning, and its table of particles that can and cannot come before の is unique.
 
 ## Not from these sources
 
-The swapped pair 母の友達 and 友達の母 is our own, making Imabi's point with words a beginner knows. That the joined nouns act as one noun and take は or を, and the contrast between 私は and 私の, are ours, linking to what the learner already knows. Grouping the relations as whose, what kind, where or when, and what it is part of follows the key in our grammar graph.
+The swapped pair 母の友達 and 友達の母 is our own, making Imabi's point with words a beginner knows. Ours too, linking to what the learner already knows: that the joined nouns act as one noun and take は or を, the contrast between 私は and 私の, and the line that English often adds "my" where Japanese leaves it to context. "Where English uses 's, "of", an adjective or two nouns side by side, Japanese most often uses の" sums up the translations the three sources give; "most often" because Imabi shows の dropped in compounds and な in its place with some words. Grouping the relations as whose, what kind, where or when, and what it is part of follows the key in our grammar graph. The form page says only what all three sources say of this use, that の joins a noun to what follows, most often a noun it describes, and names the later uses without describing them. The names in Note 7 are each source's own; the analyser's dictionary (UniDic) also calls this の 格助詞.
 
 ## Check (second model, 28 November 2026)
 
@@ -82,3 +83,28 @@ Checked against the saved text of all three sources. The four Tatoeba sentences 
 18. **agrees** Other lesson Japanese: 日本の車, 木の机, 東京の大学, 学校の先生, 三時の電車, 車のドア, メアリーの猫, 友達のケン, 母の友達, それは私のです, これは本です, 私は先生です are correct and natural. 家の窓 is glossed "the windows of the house" while Japanese has no number; "the window(s)" or "a window of the house" is safer. This is minor.
 19. **agrees** Comparison note, "Agreed by all three" and "Agreed by two": each attribution checked and correct against the page text. The only soft spots are in item 20.
 20. **flag** Comparison note: (a) "Ownership is the use closest to English 's" is listed as agreed by all three. Only Tofugu ("similar to …'s in English") says it of ownership. Imabi says の as a whole is rendered "of" or "'s", and Tae Kim says only that の need not mean possession. (b) "ジェニーの手 among Tofugu's first examples" is used as support for part and whole, but Tofugu offers it as a plain example of its label picture and does not group it that way, so "part and whole" rests on Imabi alone and is an "only one source" point or needs a second source. (c) "Its list of relations has the most everyday examples" for Tofugu is a judgement, and Imabi has far more examples (about 70 against about 15). (d) The note does not say that the "Japanese uses の for all of them" sentence (item 3), the form-page claims (items 4 and 5) and the 格助詞 line (item 12) are ours or single-source. Items (a) and (d) matter most. Otherwise it represents the sources fairly: the disagreements (possessive framing, 私の, この, の for が) are stated correctly and not slanted.
+
+## Taken up (28 November 2026)
+
+1. Agrees. Kept.
+2. Agrees. Kept; the same-person look-alike is shortened to one line.
+3. Now "Where English uses 's, "of", an adjective or two nouns side by side, Japanese most often uses の."
+4. Form page rewritten to say only what the sources say of this use: の goes after a word, usually a noun, and joins it to what follows; most often that is another noun, which the first describes (私の本). The later uses are named as coming later, not described. "Usually a noun" rather than "a noun", because in the later uses の follows adjectives and verbs (赤いの, 泳ぐの).
+5. Note dropped.
+6. Now トムは私の先生です, Tom is my teacher: no subject is added.
+7. The opening example is now これは私の本です. One line in How it is built says that English often adds "my" where Japanese leaves it to context; after it, every such "my" is in brackets: (my) friend's book.
+8. Example replaced. メアリーの猫 stays only as a phrase in the list of relations.
+9. Replaced by 彼は何十冊も英語の本を持っている, He has dozens of English books (Tatoeba 109336), for what kind.
+10. Replaced by 僕らは夜中の２時まで話していた, We talked until two in the morning (Tatoeba 81702), for when, and 山の上は、雪で覆われていた, The top of the mountain was covered with snow (Tatoeba 169421), for part of. The "of" look-alike now uses "the top of the mountain", 山の上, in place of 世界の光. The four examples now cover the four relations the page teaches.
+11. Agrees. Kept: nothing simpler in the library shows whose.
+12. The note now gives each source's own name: Imabi, attributive marker, case particle (格助詞), 連体助詞; Tofugu, noun modifier; Tae Kim, none.
+13. Now "work like nouns here and take の".
+14. The この and 私のです look-alikes are cut. Each was made by two sources, so each stays as one short note (010: every point two sources make is covered). The note on の for が is cut: one source, and a later use with its own page. The note on "about" (日本の本) is cut too, to lighten the page: one source.
+15. Now "友達 describes 母, and 友達の母 describes 車."
+16. Agrees. The この line keeps its wording as a note.
+17. Agrees. Note 4 is reworded so its brackets do not clash with the new bracketed "my": "the top of the desk, where English often says "on the desk"".
+18. 家の窓 replaced by 家の屋根, the roof of the house.
+19. Agrees.
+20. (a) Ownership as one relation, not always meant, is now the point all three make; that it is the use like 's is Tofugu's alone. The swap point moved to "Agreed by two": Tofugu says only that the main word comes last. (b) Part and whole moved to "Only one source"; kept in the lesson's list because the key names it. (c) Tofugu's line now says each relation has a short everyday phrase, and Imabi's notes it has by far the most examples. (d) "Not from these sources" now lists the "most often" sentence, the line about "my", what the form page rests on and the source of each name in Note 7.
+
+Not taken up: the check's remark on kanji readings. Whether the learner sees readings is a question for the app, not the lesson (the editor).
