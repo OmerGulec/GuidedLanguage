@@ -58,7 +58,7 @@ class Card:
         return f"{subject}/{self.rung}"
 
     @staticmethod
-    def parse(card_id: str) -> "Card":
+    def parse(card_id: str) -> Card:
         subject, rung = card_id.rsplit("/", 1)
         items, _, spelling = subject.partition("@")
         return Card(tuple(items.split("+")), spelling or None, rung)
