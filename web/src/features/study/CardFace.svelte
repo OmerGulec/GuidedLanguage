@@ -5,7 +5,7 @@
 	import Passage from '../../ui/Passage.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
-	import { marks } from './marks';
+	import { marks, readings } from './marks';
 	import { passWhen, question } from './wording';
 
 	interface Props {
@@ -19,12 +19,17 @@
 	const passage = $derived(card.passage);
 </script>
 
-<Text>{question(card)}</Text>
+<Stack gap="tight">
+	<Text>{question(card)}</Text>
+	{#if shown}<Text size="small">{passWhen(card)}</Text>{/if}
+</Stack>
 {#if item.kind === 'word'}
 	<Japanese size="word">{card.spelling}</Japanese>
 	{#if shown}
 		<Stack gap="tight">
-			<Japanese size="title">{item.readings.join('、')}</Japanese>
+			{#if readings(item, card.spelling) !== ''}
+				<Japanese size="title">{readings(item, card.spelling)}</Japanese>
+			{/if}
 			<Text size="lead">{item.meaning.join('; ')}</Text>
 		</Stack>
 		{#if passage !== null}
@@ -57,4 +62,3 @@
 		</Stack>
 	{/if}
 {/if}
-{#if shown}<Text size="small">{passWhen(card)}</Text>{/if}

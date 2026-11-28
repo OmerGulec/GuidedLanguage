@@ -5,7 +5,7 @@
 	import Passage from '../../ui/Passage.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
-	import { marks } from './marks';
+	import { marks, readings } from './marks';
 
 	let { meeting }: { meeting: Extract<Step, { kind: 'meeting' }> } = $props();
 
@@ -15,7 +15,9 @@
 <Label>New word</Label>
 <Stack gap="tight">
 	<Japanese size="word">{meeting.spelling}</Japanese>
-	<Japanese size="title">{item.readings.join('、')}</Japanese>
+	{#if readings(item, meeting.spelling) !== ''}
+		<Japanese size="title">{readings(item, meeting.spelling)}</Japanese>
+	{/if}
 	<Text size="lead">{item.meaning.join('; ')}</Text>
 </Stack>
 {#if meeting.passage !== null}
