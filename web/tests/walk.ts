@@ -1,0 +1,158 @@
+/**
+ * A learner walking through the app on a phone, recorded, with the same screens taken at
+ * desktop width. Screenshots go to `screenshots/`, the phone recording to `test-results/`.
+ */
+
+import { devices, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
+
+import { DONE } from '../src/features/study/wording';
+import { address, type Learner } from './learners';
+
+const PHONE = devices['iPhone 13'];
+const DESKTOP = { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 };
+// A person's pace, so the recording can be followed.
+const LOOK = 1200;
+const EMAIL = 'learner@example.com';
+const PASSWORD = 'learner';
+
+// Taps leave a fading ring in the recording.
+const SHOW_TAPS = `
+document.addEventListener('pointerdown', (e) => {
+	const ring = document.createElement('div');
+	ring.style.cssText = 'position:fixed;z-index:99999;pointer-events:none;width:44px;height:44px;' +
+		'margin:-22px 0 0 -22px;border-radius:50%;background:rgba(200,40,40,.35);transition:opacity .5s;' +
+		'left:' + e.clientX + 'px;top:' + e.clientY + 'px';
+	document.body.appendChild(ring);
+	requestAnimationFrame(() => { ring.style.opacity = '0'; });
+	setTimeout(() => ring.remove(), 600);
+}, true);
+`;
+
+// For machines without a Japanese serif: JAPANESE_FONT names a font file to use as one.
+const JAPANESE_FONT = `
+document.addEventListener('DOMContentLoaded', () => {
+	const style = document.createElement('style');
+	style.textContent = "@font-face { font-family: 'Noto Serif JP'; src: url('/japanese-font'); }";
+	document.head.appendChild(style);
+});
+`;
+
+// Node's environment, declared here rather than through a dependency for one variable.
+declare const process: { env: Record<string, string | undefined> };
+
+export type Screen = 'card' | 'answer' | 'page' | 'done';
+
+export class Walk {
+	private constructor(
+		readonly phone: Page,
+		private readonly desktop: Page,
+		private readonly contexts: BrowserContext[],
+		private readonly shots: string
+	) {}
+
+	static async start(browser: Browser, learner: Learner, videos: string): Promise<Walk> {
+		const phone = await browser.newContext({
+			...PHONE,
+			recordVideo: { dir: videos, size: PHONE.viewport }
+		});
+		const desktop = await browser.newContext(DESKTOP);
+		for (const context of [phone, desktop]) await prepare(context);
+
+		const walk = new Walk(
+			await phone.newPage(),
+			await desktop.newPage(),
+			[phone, desktop],
+			`screenshots/${learner}`
+		);
+		for (const page of [walk.phone, walk.desktop]) await signIn(page, address(learner));
+		return walk;
+	}
+
+	/** The phone's screen as it is now, then the same screen at desktop width. */
+	async shot(name: string): Promise<void> {
+		await this.phone.waitForTimeout(LOOK);
+		await this.phone.screenshot({ path: `${this.shots}/${name}-phone.png` });
+		// A phone scrolls inside the screen, so what lies below the keys needs a shot of its own.
+		const main = this.phone.locator('main');
+		if (await main.evaluate((m) => m.scrollHeight > m.clientHeight)) {
+			await main.evaluate((m) => m.scrollTo(0, m.scrollHeight));
+			await this.phone.screenshot({ path: `${this.shots}/${name}-phone-below.png` });
+			await main.evaluate((m) => m.scrollTo(0, 0));
+		}
+
+		await loading(this.desktop, () => this.desktop.goto(this.phone.url()));
+		if ((await this.screen()) === 'answer') await this.desktop.getByRole('button', { name: 'Show' }).click();
+		await this.desktop.screenshot({ path: `${this.shots}/${name}-desktop.png`, fullPage: true });
+	}
+
+	async screen(page: Page = this.phone): Promise<Screen> {
+		const keys = await page.getByRole('button').allInnerTexts();
+		if (keys.some((key) => key.startsWith('Show'))) return 'card';
+		if (keys.some((key) => key.startsWith('Pass'))) return 'answer';
+		const text = await page.locator('main').innerText();
+		return Object.values(DONE).some((done) => text.includes(done)) ? 'done' : 'page';
+	}
+
+	async text(): Promise<string> {
+		return this.phone.locator('main').innerText();
+	}
+
+	/** The phone screen's lines of text. */
+	async lines(): Promise<string[]> {
+		return (await this.text()).split('\n').map((line) => line.trim());
+	}
+
+	/** Presses a key on the phone and waits for what it brings. Show turns a card over in
+	 * place; every other key asks the server for the next screen. */
+	async press(name: string): Promise<void> {
+		await this.phone.waitForTimeout(LOOK);
+		const key = this.phone.getByRole('button', { name }).first();
+		if (name === 'Show') {
+			await key.click();
+			await this.phone.getByRole('button', { name: 'Pass' }).waitFor();
+			return;
+		}
+		await loading(this.phone, () => key.click());
+	}
+
+	/** The things no screen may show a learner: names from the code and source numbers. */
+	async expectPlainWords(): Promise<void> {
+		const lines = (await this.lines()).map((line) => line.toLowerCase());
+		expect(lines).not.toContain('recognize');
+		expect(lines).not.toContain('sentence');
+		expect(lines.join(' ')).not.toMatch(/tatoeba|\d{5,}/);
+	}
+
+	async end(): Promise<void> {
+		for (const context of this.contexts) await context.close();
+	}
+}
+
+async function prepare(context: BrowserContext): Promise<void> {
+	await context.addInitScript(SHOW_TAPS);
+	const font = process.env['JAPANESE_FONT'];
+	if (font !== undefined) {
+		await context.route('**/japanese-font', (route) => route.fulfill({ path: font }));
+		await context.addInitScript(JAPANESE_FONT);
+	}
+}
+
+async function signIn(page: Page, base: string): Promise<void> {
+	await page.goto(`${base}/sign-in`);
+	await page.getByLabel('Email').fill(EMAIL);
+	await page.getByLabel('Password').fill(PASSWORD);
+	await loading(page, () => page.getByRole('button', { name: 'Sign in' }).click());
+}
+
+/** Does what leads to a new screen, then waits until the screen has drawn what the server sent. */
+async function loading(page: Page, action: () => Promise<unknown>): Promise<void> {
+	const answered = page.waitForResponse((r) => /\/api\/(study\/next|today)/.test(r.url()));
+	await action();
+	await answered;
+	await page.waitForFunction(() => {
+		const keys = [...document.querySelectorAll('main button')];
+		return keys.every((key) => !(key as HTMLButtonElement).disabled);
+	});
+	await page.evaluate(() => new Promise((drawn) => requestAnimationFrame(drawn)));
+	await page.evaluate(() => document.fonts.ready);
+}

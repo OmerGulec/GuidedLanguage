@@ -13,7 +13,8 @@
 		"build": "vite build",
 		"prepare": "svelte-kit sync || echo ''",
 		"api": "cd ../server && uv run python -m api.schema tests/fixtures/pack.sqlite > ../web/src/api/openapi.json && cd ../web && openapi-typescript src/api/openapi.json -o src/api/schema.d.ts",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"walkthrough": "vite build && playwright test"
 	},
 	"devDependencies": {
 		"@playwright/test": "1.63.0",
