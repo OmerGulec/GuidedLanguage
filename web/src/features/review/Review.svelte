@@ -160,8 +160,8 @@
 				<Label>{step.reason === 'new' ? 'New' : 'Again'}</Label>
 				{#if item.kind === 'grammar'}
 					<Stack gap="tight">
+						{#if item.written !== null}<Japanese size="word">{item.written}</Japanese>{/if}
 						<Text size="title" bold>{item.name}</Text>
-						{#if item.written !== null}<Japanese size="title">{item.written}</Japanese>{/if}
 						{#if item.key !== null}<Text size="lead">{item.key}</Text>{/if}
 					</Stack>
 					{#if item.lesson.trim() !== ''}

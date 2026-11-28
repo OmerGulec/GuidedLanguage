@@ -1,4 +1,4 @@
-from api.library import load_library, passage_view
+from api.library import grammar_view, load_library, passage_view
 from core.events import Marked
 from core.state import derive
 from core.values import values
@@ -26,3 +26,12 @@ def test_an_unsettled_form_lists_the_uses_taught_never_one_marked_ignored() -> N
     span = next(span for span in view.spans if span.start == form.start)
     assert span.items == [known]
     assert set(view.items) >= {known}
+
+
+def test_every_use_is_written_as_itself_or_its_form() -> None:
+    views = [grammar_view(LIBRARY, id) for id in LIBRARY.pack.grammar]
+    uses = [view for view in views if view is not None and view.grammar == "use"]
+
+    assert len(uses) > 100
+    assert all(view.written is not None for view in uses)
+    assert next(view for view in uses if view.id == "noni.despite").written == "のに"

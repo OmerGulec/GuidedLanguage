@@ -41,7 +41,6 @@ class WordView(BaseModel):
 
 class FormView(BaseModel):
     name: str
-    written: str | None
     body: str
 
 
@@ -110,16 +109,15 @@ def grammar_view(library: Library, id: str) -> GrammarView | None:
     if page is None or page.kind == "form":
         return None
     form = None if page.form is None else read_page(library.db, page.form)
+    written = form.written if page.written is None and form is not None else page.written
     return GrammarView(
         id=id,
         grammar=page.kind,
         name=page.name,
-        written=page.written,
+        written=written,
         key=page.key,
         lesson=page.body,
-        form=None
-        if form is None
-        else FormView(name=form.name, written=form.written, body=form.body),
+        form=None if form is None else FormView(name=form.name, body=form.body),
     )
 
 
