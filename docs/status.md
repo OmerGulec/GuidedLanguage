@@ -110,6 +110,7 @@ From `server/`:
 
 - What the owner's computer needs to run v1 (28 November). Python is pinned to 3.14 (`server/.python-version`; approved by the owner, with the one line in `core/cards.py` it required). Node: the owner's environment has none; the owner chose 26, the current LTS, to come from the workstation Dockerfile pinned by version and checksum. The cloud container has 22.23.5 and refused a second Node, so 26 is untried; `package.json` names no version yet (`.npmrc` has `engine-strict`, which would stop `npm ci` here if it said 26). Phone: the owner's environment has nothing for it; a server inside WSL is not reachable from other devices by default, so Windows-side setup is needed. Phone and computer share one network.
 - On a phone, a word card's back lists every sense, which pushes the card's passage below the keys (seen in the 28 November recording).
+- From the first lesson checks (28 November), for the owner: (1) kanji are shown with no readings, but the learner of the journey reads only kana; v1 has readings over the text off by default, so a beginner cannot read 私 or 学生 in a lesson or sentence; (2) the order teaches だ on day two and です on day five, so lessons are plain while most library sentences end in です; textbooks teach です first; (3) whether 私のです ("mine") is a use of の linking nouns or of の standing for a noun decides labels and rules; the analyser tags it either way; (4) a word's page does not say whether an adjective is an i- or a na-adjective, which the だ lesson's learner needs (JMdict marks it).
 
 ## Technical debt
 
