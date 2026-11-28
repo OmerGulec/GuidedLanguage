@@ -64,8 +64,10 @@
 			{/if}
 		</Stack>
 		{#snippet actions()}
-			{#if current === 0 || current === 1}
-				<Key shortcut="Enter" onpress={() => goto('/review')}>Continue</Key>
+			{#if current === 0}
+				<Key shortcut="Enter" onpress={() => goto('/reviews')}>Continue</Key>
+			{:else if current === 1}
+				<Key shortcut="Enter" onpress={() => goto('/new')}>Continue</Key>
 			{/if}
 		{/snippet}
 	</Content>

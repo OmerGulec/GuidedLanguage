@@ -9,6 +9,8 @@ export type Step = Next['step'];
 export type Passage = Schemas['PassageView'];
 export type Word = Schemas['WordView'];
 export type Grammar = Schemas['GrammarView'];
+export type Example = Schemas['Example'];
+export type Part = 'reviews' | 'new';
 export type Payload = Schemas['Event']['payload'];
 
 export const SIGNED_OUT = 'signed out';
@@ -42,8 +44,8 @@ export function today(): Promise<Today | SignedOut> {
 	return read<Today>('/api/today');
 }
 
-export function nextStep(): Promise<Next | SignedOut> {
-	return read<Next>('/api/study/next');
+export function nextStep(part: Part): Promise<Next | SignedOut> {
+	return read<Next>(`/api/study/next?part=${part}`);
 }
 
 /** Records what the learner did; returns the event's id, or that the server's clock disagrees. */

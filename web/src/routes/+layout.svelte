@@ -16,8 +16,9 @@
 		{ name: 'You', href: '/you' }
 	];
 
-	// Review is part of the day's work, so it stays under Today.
-	const current = $derived(page.url.pathname === '/review' ? '/' : page.url.pathname);
+	// Reviews and New are steps of the day's work, so they stay under Today.
+	const STEPS = ['/reviews', '/new'];
+	const current = $derived(STEPS.includes(page.url.pathname) ? '/' : page.url.pathname);
 
 	// Every failed request ends here, the one place network failures are handled.
 	let failed = $state(false);

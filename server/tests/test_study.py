@@ -1,4 +1,5 @@
 from collections import Counter
+from collections.abc import Callable
 from datetime import timedelta
 from pathlib import Path
 
@@ -8,13 +9,14 @@ from pydantic import TypeAdapter
 
 from api.app import create_app
 from api.library import GrammarView, PassageView, WordView
-from api.study import CardStep, DoneStep, MeetingStep, PageStep, Step
+from api.study import CardStep, DoneStep, MeetingStep, PageStep, Part, Step
 from core.settings import Settings
 from tests.packs import FIXTURE
 from tests.server import NOW, OWNER, app_client, owner_database
 
 LONGEST_SESSION = 100
 STEP = TypeAdapter[CardStep | PageStep | MeetingStep | DoneStep](Step)
+type Shown = CardStep | PageStep | MeetingStep
 
 
 @pytest.fixture
@@ -24,19 +26,19 @@ def client(tmp_path: Path) -> TestClient:
     return client
 
 
-def next_step(client: TestClient) -> CardStep | PageStep | MeetingStep | DoneStep:
-    return STEP.validate_python(client.get("/api/study/next").json()["step"])
+def next_step(client: TestClient, part: Part) -> CardStep | PageStep | MeetingStep | DoneStep:
+    return STEP.validate_python(client.get(f"/api/study/next?part={part}").json()["step"])
 
 
-def answer(step: CardStep | PageStep | MeetingStep) -> dict[str, object]:
-    """What a learner who knows everything does with a step."""
+def answer(step: Shown, passed: bool = True) -> dict[str, object]:
+    """What a learner does with a step: passes or misses a card, reads a page."""
     match step:
         case CardStep(card=card, passage=passage):
             passage_id = None if passage is None else passage.id
             return {
                 "kind": "reviewed",
                 "card": card,
-                "passed": True,
+                "passed": passed,
                 "method": "self",
                 "passage": passage_id,
             }
@@ -47,51 +49,69 @@ def answer(step: CardStep | PageStep | MeetingStep) -> dict[str, object]:
             return {"kind": "introduced", "item": item.id, "reason": "new", "passage": passage_id}
 
 
+def session(
+    client: TestClient, part: Part, passes: Callable[[CardStep], bool] = lambda _: True
+) -> list[Shown]:
+    """Every step of a part, answered in the last few minutes, so a missed card's next try
+    falls due after now."""
+    steps: list[Shown] = []
+    start = NOW - timedelta(minutes=5)
+    for n in range(LONGEST_SESSION):
+        step = next_step(client, part)
+        if isinstance(step, DoneStep):
+            return steps
+        steps.append(step)
+        passed = passes(step) if isinstance(step, CardStep) else True
+        when = (start + timedelta(seconds=n)).isoformat()
+        event = {"id": f"{part}{n}", "at": when, "payload": answer(step, passed)}
+        assert client.post("/api/events", json=[event]).json()["refused"] == []
+    raise AssertionError(f"no end after {LONGEST_SESSION} steps")
+
+
 def holds(passage: PassageView, item: str) -> bool:
     return any(item in span.items for span in passage.spans)
 
 
-def test_a_first_session_meets_each_item_before_its_card_and_ends(client: TestClient) -> None:
-    # Answers in the last few minutes, so each card's next learning step falls due after now.
-    steps: list[CardStep | PageStep | MeetingStep] = []
-    start = NOW - timedelta(minutes=5)
-    for n in range(LONGEST_SESSION):
-        step = next_step(client)
-        if isinstance(step, DoneStep):
-            break
-        steps.append(step)
-        event = {
-            "id": f"e{n}",
-            "at": (start + timedelta(seconds=n)).isoformat(),
-            "payload": answer(step),
-        }
-        assert client.post("/api/events", json=[event]).json()["refused"] == []
-    else:
-        raise AssertionError(f"no end after {LONGEST_SESSION} steps")
+def test_new_meets_every_item_first_then_asks_each_once_in_the_order_met(
+    client: TestClient,
+) -> None:
+    left = client.get("/api/study/next?part=new").json()["left"]
+    steps = session(client, "new")
 
-    met: list[str] = []
-    shown: Counter[str] = Counter()
-    for step in steps:
-        match step:
-            case PageStep(item=item) | MeetingStep(item=item):
-                met.append(item.id)
-            case CardStep(card=card, item=item, passage=passage, spelling=spelling):
-                assert item.id in met
-                assert passage is None or holds(passage, item.id)
-                if isinstance(item, WordView):
-                    assert spelling in (*item.spellings, *item.readings)
-                shown[card] += 1
-    systems = [
-        step
-        for step in steps
-        if isinstance(step.item, GrammarView) and step.item.grammar == "system"
-    ]
+    pages = [s for s in steps if not isinstance(s, CardStep)]
+    cards = [s for s in steps if isinstance(s, CardStep)]
+    assert steps == [*pages, *cards] and len(steps) == left
+    assert len(pages) == len({s.item.id for s in pages}) == Settings().new_budget
+    assert not any(isinstance(s.item, GrammarView) and s.item.grammar == "system" for s in pages)
 
-    # The whole new budget, a system among it; each card once new and once, early, at its
-    # next learning step.
-    assert len(met) == len(set(met)) == Settings().new_budget
-    assert systems
-    assert set(shown.values()) == {2}
+    met = [s.item.id for s in pages if s.item.id in {c.item.id for c in cards}]
+    assert [c.item.id for c in cards] == met
+    for card in cards:
+        assert card.passage is None or holds(card.passage, card.item.id)
+        if isinstance(card.item, WordView):
+            assert card.spelling in (*card.item.spellings, *card.item.readings)
+    for page in pages:
+        if isinstance(page, PageStep):
+            assert page.examples
+            assert all(example.marks for example in page.examples)
+    assert next_step(client, "reviews").kind == "done"
+
+
+def test_a_missed_card_comes_back_after_every_other_and_until_passed(client: TestClient) -> None:
+    missed: list[str] = []
+    tries: Counter[str] = Counter()
+
+    def first_card_missed_twice(card: CardStep) -> bool:
+        missed[:] = missed or [card.card]
+        tries[card.card] += 1
+        return card.card != missed[0] or tries[card.card] > 2
+
+    steps = session(client, "new", first_card_missed_twice)
+    cards = [s.card for s in steps if isinstance(s, CardStep)]
+
+    assert cards.count(missed[0]) == 3
+    assert cards[-2:] == [missed[0], missed[0]]
+    assert len(cards) == len(set(cards)) + 2
 
 
 def test_settings_are_checked_and_take_effect_at_once(client: TestClient) -> None:
@@ -99,12 +119,12 @@ def test_settings_are_checked_and_take_effect_at_once(client: TestClient) -> Non
     assert client.put("/api/settings", json={"zone": "Mars/Olympus"}).status_code == 422
     assert client.put("/api/settings", json={"new_budget": -1}).status_code == 422
     assert client.put("/api/settings", json={"colour": "red"}).status_code == 422
-    assert next_step(client).kind == "meeting"
+    assert next_step(client, "new").kind in ("meeting", "page")
 
     stored = client.put("/api/settings", json={"zone": "Europe/Istanbul", "new_budget": 0})
     assert stored.status_code == 200
     assert client.get("/api/settings").json()["zone"] == "Europe/Istanbul"
-    assert next_step(client).kind == "done"
+    assert next_step(client, "new").kind == "done"
 
 
 def test_today_counts_what_is_left_and_what_is_done(client: TestClient, tmp_path: Path) -> None:
@@ -112,18 +132,16 @@ def test_today_counts_what_is_left_and_what_is_done(client: TestClient, tmp_path
     fresh = client.get("/api/today").json()
     assert (fresh["reviews"], fresh["new"], fresh["reading"]) == (0, budget, passages)
     assert (fresh["reviewed"], fresh["met"]) == (0, 0)
-    assert client.get("/api/study/next").json()["left"] == budget
 
     for n in range(2):
-        step = next_step(client)
+        step = next_step(client, "new")
         assert not isinstance(step, DoneStep)
         when = (NOW - timedelta(minutes=5) + timedelta(seconds=n)).isoformat()
         client.post("/api/events", json=[{"id": f"e{n}", "at": when, "payload": answer(step)}])
 
     after = client.get("/api/today").json()
     left, done = (after["reviews"], after["new"]), (after["reviewed"], after["met"])
-    assert (left, done) == ((1, budget - 1), (1, 1))
-    assert client.get("/api/study/next").json()["left"] == budget
+    assert (left, done) == ((0, budget), (0, 2))
 
     a_day_later = NOW + timedelta(days=1)
     tomorrow = TestClient(create_app(tmp_path / "users.sqlite", FIXTURE, clock=lambda: a_day_later))

@@ -118,7 +118,7 @@ class Simulation:
                 reviews, failed = reviews + 1, failed + (not passed)
             for offer in today.new:
                 new += 1
-                # A system has no cards: it is offered by its item id and only shown.
+                # A formation is offered by its item id: its page is shown, and it has no card.
                 if offer in self.pack.grammar:
                     payloads.append(Introduced(offer, "new"))
                     continue

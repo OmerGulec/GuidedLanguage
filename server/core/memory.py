@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from functools import cache
 from typing import Literal
 
@@ -8,6 +8,10 @@ import fsrs
 from core.settings import Settings
 
 type Phase = Literal["learning", "review", "relearning"]
+
+# A new card is first asked once all of the day's new items are met. A pass goes into review; a
+# miss comes back once, this long after, at the end of the session.
+LEARNING_RETRY = timedelta(minutes=10)
 
 _PHASES: dict[fsrs.State, Phase] = {
     fsrs.State.Learning: "learning",
@@ -51,6 +55,7 @@ def _scheduler(settings: Settings) -> fsrs.Scheduler:
     return fsrs.Scheduler(
         parameters=settings.scheduler_parameters,
         desired_retention=settings.retention,
+        learning_steps=(LEARNING_RETRY,),
         enable_fuzzing=False,
     )
 

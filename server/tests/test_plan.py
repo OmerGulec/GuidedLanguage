@@ -136,15 +136,16 @@ def test_the_cap_counts_todays_reviews_but_never_holds_back_learning_steps() -> 
     history.append(review(RECOGNIZE, 60, hour=8))
     assert planned(history, 60, capped).reviews == ()
 
-    learning = [event(at(5, 8), Introduced(KOTO, "new")), review(KOTO_RECOGNIZE, 5, hour=8)]
+    missed = review(KOTO_RECOGNIZE, 5, passed=False, hour=8)
+    learning = [event(at(5, 8), Introduced(KOTO, "new")), missed]
     assert planned(learning, 5, replace(TOKYO, review_cap=0)).reviews == (KOTO_RECOGNIZE,)
 
 
-def test_a_learning_step_comes_first_once_due_and_waits_to_last_until_then() -> None:
+def test_a_missed_new_card_comes_first_once_due_and_waits_to_last_until_then() -> None:
     history = [
         *learned(RECOGNIZE),
         event(at(30, 9), Introduced(KOTO, "new")),
-        review(KOTO_RECOGNIZE, 30, hour=9),
+        review(KOTO_RECOGNIZE, 30, passed=False, hour=9),
     ]
     state = derive(history, TOKYO)
     nothing = np.zeros(len(PACK.passages))
@@ -236,21 +237,20 @@ def test_rank_is_frequency_over_effort_and_building_blocks_take_their_best_depen
     assert ranking(halved, TOKYO, everywhere(halved)).frequency == {TOPIC.id: 0.5}
 
 
-def test_grammar_waits_for_what_it_builds_on_and_a_system_is_offered_by_its_id() -> None:
+def test_grammar_waits_for_its_formation_page_and_never_for_a_system() -> None:
     def offered(history: list[Event]) -> list[str]:
         return candidates(derive(history, TOKYO), GRAMMAR_RANKING, "reader")
 
-    assert offered([]) == [RECOGNIZE, SHAPE.id, TOPIC_SENTENCE, KOTO_RECOGNIZE]
-    shown = [event(at(1, 8), Introduced(SHAPE.id, "new"))]
-    assert TE_UNDO in offered(shown) and TEIRU_SENTENCE not in offered(shown)
-    formed = [*shown, *learned(TE_UNDO, TE.id)]
-    assert TEIRU_SENTENCE in offered(formed)
+    assert offered([]) == [RECOGNIZE, TE.id, TOPIC_SENTENCE, KOTO_RECOGNIZE]
+    shown = [event(at(1, 8), Introduced(TE.id, "new"))]
+    assert TE.id not in offered(shown) and TEIRU_SENTENCE in offered(shown)
+    assert TE_UNDO not in offered(shown)
 
 
 def test_new_grammar_spends_the_new_budget_and_stops_at_the_grammar_cap() -> None:
     settings = replace(TOKYO, grammar_cap=1, new_budget=3)
-    assert grammar_plan([], 1, settings).new == (RECOGNIZE, SHAPE.id, KOTO_RECOGNIZE)
-    shown = [event(at(1, 9), Introduced(SHAPE.id, "new"))]
+    assert grammar_plan([], 1, settings).new == (RECOGNIZE, TE.id, KOTO_RECOGNIZE)
+    shown = [event(at(1, 9), Introduced(TE.id, "new"))]
     assert grammar_plan(shown, 1, settings).new == (RECOGNIZE, KOTO_RECOGNIZE)
 
 

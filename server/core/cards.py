@@ -31,7 +31,9 @@ LADDERS: dict[LadderKind, tuple[Rung, ...]] = {
     "word": _WORD,
     "phrase": _WORD,
     "grammar": (Rung("sentence", _ALL), Rung("cloze", _COMPLETE, needs_keyboard=True)),
-    "formation": (Rung("undo", _ALL), Rung("build", _COMPLETE, needs_keyboard=True)),
+    # No goal has `undo` until its card can show a known verb in the form; until then a
+    # formation is taught by its page alone.
+    "formation": (Rung("undo", frozenset()), Rung("build", _COMPLETE, needs_keyboard=True)),
     "kanji": (Rung("meaning", _KANJI),),
     "kanji reading": (Rung("reading", _KANJI),),
     "contrast": (Rung("contrast", _ALL),),

@@ -53,27 +53,26 @@ def plan(
     learned_today = [
         Card.parse(card) for card, held in state.cards.items() if held.learned == today
     ]
-    shown_today = [
+    formations_today = [
         item
         for item, at in state.introduced.items()
-        if _system(item, ranking) and study_day(at, settings) == today
+        if _formation(item, ranking) and study_day(at, settings) == today
     ]
     started = Counter(card.rung in FIRST_RUNGS for card in learned_today)
     later_rungs = any(len(ladder(kind, goal)) > 1 for kind in LADDERS)
     allowance = {
-        True: max(0, settings.new_budget - started[True] - len(shown_today) - len(reteach)),
+        True: max(0, settings.new_budget - started[True] - len(formations_today) - len(reteach)),
         False: max(0, settings.new_budget - started[False]) if later_rungs else 0,
     }
     grammar_started = sum(
         card.rung in FIRST_RUNGS and card.items[0] in ranking.grammar for card in learned_today
     )
-    grammar_left = max(0, settings.grammar_cap - grammar_started - len(shown_today))
+    grammar_left = max(0, settings.grammar_cap - grammar_started - len(formations_today))
     new: list[str] = []
     for offer in offers(state, ranking, goal):
         if allowance[True] == 0 and allowance[False] == 0:
             break
-        system = _system(offer, ranking)
-        card = None if system else Card.parse(offer)
+        card = None if _formation(offer, ranking) else Card.parse(offer)
         first = card is None or card.rung in FIRST_RUNGS
         grammar = first and (card is None or card.items[0] in ranking.grammar)
         if allowance[first] == 0 or (grammar and grammar_left == 0):
@@ -97,17 +96,17 @@ def plan(
     )
 
 
-def _system(offer: str, ranking: Ranking) -> bool:
-    """A system is offered by its item id, having no cards."""
+def _formation(offer: str, ranking: Ranking) -> bool:
+    """A formation is offered by its item id: its page teaches it."""
     item = ranking.grammar.get(offer)
-    return item is not None and item.kind == "system"
+    return item is not None and item.kind == "formation"
 
 
 def _first_card(item: str, ranking: Ranking) -> str | None:
     grammar = ranking.grammar.get(item)
     if grammar is None:
         return Card((item,), ranking.spellings.get(item), LADDERS["word"][0].name).id
-    if grammar.kind == "system":
+    if grammar.kind != "use":
         return None
     return Card((item,), None, LADDERS[LADDER_OF[grammar.kind]][0].name).id
 

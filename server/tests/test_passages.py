@@ -7,7 +7,7 @@ from core.candidates import candidates, ranking
 from core.cards import Card
 from core.events import Event, Introduced, Marked, Modality, Reviewed
 from core.pack import Column, GrammarItem, Pack
-from core.passages import card_passages
+from core.passages import card_passages, examples
 from core.plan import Situation, plan
 from core.state import derive
 from core.unknowns import unknowns
@@ -21,6 +21,9 @@ RECOGNIZE = Card((WAKARU,), "分かる", "recognize").id
 TOPIC = GrammarItem("wa.topic", "use", (), nuance=False)
 TOPIC_IN = Column(TOPIC.id, None)
 TOPIC_SENTENCE = Card((TOPIC.id,), None, "sentence").id
+TE = GrammarItem("te-ta", "formation", (), nuance=False)
+TEIRU = GrammarItem("teiru.ongoing", "use", (TE.id,), nuance=False)
+TEIRU_IN = Column(TEIRU.id, None)
 
 
 def chosen(
@@ -124,3 +127,37 @@ def test_a_use_no_passage_settles_is_neither_offered_nor_brought_due() -> None:
     assert offered_and_due(1.0) == (True, True, True)
     assert offered_and_due(0.97) == (False, False, False)
     assert offered_and_due(1.0, eligible=False) == (False, False, False)
+
+
+def test_nothing_is_taught_without_an_example() -> None:
+    def offered(pack: Pack, eligible: list[bool]) -> list[str]:
+        return candidates(derive([], TOKYO), ranking(pack, TOKYO, np.array(eligible)), "reader")
+
+    words = pack_of((IN_KANJI,), (KOTO_IN_KANA,))
+    assert offered(words, [True, False]) == [RECOGNIZE]
+
+    unsettled = {TEIRU_IN: 0.5}
+    built_on = pack_of((TEIRU_IN,), (TEIRU_IN,), graph=[TE, TEIRU])
+    never_settled = pack_of((TEIRU_IN,), probabilities=unsettled, graph=[TE, TEIRU])
+    assert TE.id in offered(built_on, [True, True])
+    assert TE.id not in offered(never_settled, [True])
+
+
+def test_a_page_shows_distinct_passages_the_rest_known_first_and_a_formation_its_uses() -> None:
+    pack = pack_of(
+        (IN_KANJI, KOTO_IN_KANA),
+        (IN_KANJI,),
+        (IN_KANJI, NEKO_IN_KANA),
+        (IN_KANJI, IN_KANA),
+        (TEIRU_IN, KOTO_IN_KANA),
+        graph=[TE, TEIRU],
+    )
+    values = np.array([1.0 if c == NEKO_IN_KANA else 0.0 for c in pack.columns])
+    everything = everywhere(pack)
+
+    def shown(item: str, count: int) -> list[str]:
+        return examples(item, count, values, unknowns(values, pack), pack, everything)
+
+    assert shown(WAKARU, 5) == ["p1", "p2", "p0", "p3"]
+    assert shown(WAKARU, 2) == ["p1", "p2"]
+    assert shown(TE.id, 3) == ["p4"]

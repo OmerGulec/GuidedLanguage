@@ -1,12 +1,16 @@
-"""The study session (Review): one step at a time, in the plan's order (005, 013).
+"""The study session, one step at a time, in two parts (005, 013).
 
-The client shows a step, posts what happened as events and asks for the next; it holds no
-learning logic (003). A step is one member of a closed union, so a new kind of step, such as an
-explanation step or a listening card, is a new member that every handler must take.
+Reviews is practice of what was learned on earlier days, re-teaching included. New is the day's
+new items: every item's page first, then, once all are met, each one's card in the order met,
+then the cards missed there. The client shows a step, posts what happened as events and asks
+for the next; it holds no learning logic (003). A step is one member of a closed union, so a new
+kind of step, such as an explanation step or a listening card, is a new member that every
+handler must take.
 """
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import date
 from typing import Annotated, Literal
 
 import numpy as np
@@ -14,26 +18,39 @@ from fastapi import APIRouter, Depends
 from numpy.typing import NDArray
 from pydantic import BaseModel, Field
 
-from api.library import GrammarView, Library, PassageView, WordView, item_view, passage_view
+from api.library import (
+    GrammarView,
+    Library,
+    PassageView,
+    WordView,
+    item_view,
+    passage_view,
+)
 from api.server import Server
 from api.settings import core_settings, learner_settings
+from core.candidates import offered_item
 from core.cards import Card, Goal
-from core.days import next_boundary
-from core.passages import card_passages
+from core.days import next_boundary, study_day
+from core.passages import card_passages, examples, showing
 from core.plan import Plan, Situation, plan
 from core.settings import Settings
 from core.state import State
 from core.unknowns import unknowns
 from core.values import values
 
-# v1 has the Reader goal only (docs/v1.md); other goals arrive as a setting.
+# v1 has the Reader goal only (docs/v1.md); other goals arrive as a setting, and their rungs as
+# new members here.
 GOAL: Goal = "reader"
+type ReaderRung = Literal["recognize", "sentence"]
+EXAMPLES = 3
+
+type Part = Literal["reviews", "new"]
 
 
 class CardStep(BaseModel):
     kind: Literal["card"] = "card"
     card: str
-    rung: str
+    rung: ReaderRung
     # What the card shows of a word: its spelling, or its reading for a word learned in kana.
     spelling: str | None
     item: WordView | GrammarView
@@ -42,10 +59,22 @@ class CardStep(BaseModel):
     marked: bool
 
 
+class Mark(BaseModel):
+    start: int
+    end: int
+
+
+class Example(BaseModel):
+    passage: PassageView
+    # Where the item taught appears in it.
+    marks: list[Mark]
+
+
 class PageStep(BaseModel):
     kind: Literal["page"] = "page"
     reason: Literal["new", "reteach"]
     item: WordView | GrammarView
+    examples: list[Example]
 
 
 class MeetingStep(BaseModel):
@@ -66,7 +95,7 @@ type Step = Annotated[CardStep | PageStep | MeetingStep | DoneStep, Field(discri
 
 class Next(BaseModel):
     step: Step
-    # Reviews and new items the day still holds, the one shown included.
+    # Steps the part still holds, the one shown included.
     left: int
 
 
@@ -75,14 +104,15 @@ def routes(server: Server, library: Library, signed_in: Callable[..., int]) -> A
 
     @router.get("/next")
     def next_step(
-        account: Annotated[int, Depends(signed_in)], sound: bool = False, keyboard: bool = False
+        account: Annotated[int, Depends(signed_in)],
+        part: Part,
+        sound: bool = False,
+        keyboard: bool = False,
     ) -> Next:
         day = planned(server, library, account, Situation(sound, keyboard))
-        today = day.plan
-        return Next(
-            step=_next(today, day.state, library, day.reading, day.unknown),
-            left=len(today.reviews) + len(today.reteach) + len(today.new) + len(today.later),
-        )
+        steps = sequence(part, day, library)
+        first = steps[0] if steps else None
+        return Next(step=_step(first, day, library), left=len(steps))
 
     return router
 
@@ -94,6 +124,7 @@ class Day:
     plan: Plan
     state: State
     settings: Settings
+    study_day: date
     # Values and unknowns for reading, at the next study-day boundary (013).
     reading: NDArray[np.float64]
     unknown: NDArray[np.float64]
@@ -115,16 +146,66 @@ def planned(server: Server, library: Library, account: int, situation: Situation
         settings,
         now,
     )
-    return Day(today, state, settings, reading, unknown)
+    return Day(today, state, settings, study_day(now, settings), reading, unknown)
 
 
-def _next(
-    today: Plan,
-    state: State,
-    library: Library,
-    reading: NDArray[np.float64],
-    unknown: NDArray[np.float64],
+@dataclass(frozen=True, slots=True)
+class Ask:
+    card: str
+
+
+@dataclass(frozen=True, slots=True)
+class Teach:
+    item: str
+    reason: Literal["new", "reteach"]
+
+
+@dataclass(frozen=True, slots=True)
+class Meet:
+    offer: str
+
+
+def sequence(part: Part, day: Day, library: Library) -> list[Ask | Teach | Meet]:
+    """What the part still holds, in order."""
+    today, state = day.plan, day.state
+
+    def learned_today(card: str) -> bool:
+        held = state.cards.get(card)
+        return held is not None and held.learned == day.study_day
+
+    cards = [*today.reviews, *today.later]
+    if part == "reviews":
+        return [
+            *(Teach(item, "reteach") for item in today.reteach),
+            *(Ask(card) for card in cards if not learned_today(card)),
+        ]
+
+    pages: list[Ask | Teach | Meet] = []
+    for offer in today.new:
+        item = offered_item(offer, library.ranking)
+        if item in state.introduced:
+            continue
+        pages.append(Teach(item, "new") if item in library.pack.grammar else Meet(offer))
+    checks = [Ask(offer) for offer in today.new if offer not in library.pack.grammar]
+    retries = [Ask(card) for card in cards if learned_today(card)]
+    return [*pages, *checks, *retries]
+
+
+def item_of(step: Ask | Teach | Meet, library: Library) -> str:
+    match step:
+        case Ask(card=card):
+            return Card.parse(card).items[0]
+        case Teach(item=item):
+            return item
+        case Meet(offer=offer):
+            return offered_item(offer, library.ranking)
+
+
+def _step(
+    first: Ask | Teach | Meet | None, day: Day, library: Library
 ) -> CardStep | PageStep | MeetingStep | DoneStep:
+    state, reading, unknown = day.state, day.reading, day.unknown
+
     def passage_of(card: str) -> PassageView | None:
         chosen = card_passages(
             [card], state, reading, unknown, library.pack, library.columns, library.eligible
@@ -132,41 +213,57 @@ def _next(
         passage = chosen[card]
         return None if passage is None else passage_view(library, passage, state, reading)
 
-    def card_step(card: str) -> CardStep:
-        parsed = Card.parse(card)
-        held = state.cards.get(card)
-        view = _view(library, parsed.items[0])
-        grammar = isinstance(view, GrammarView)
-        return CardStep(
-            card=card,
-            rung=parsed.rung,
-            spelling=None if isinstance(view, GrammarView) else _spelling(parsed, view),
-            item=view,
-            passage=passage_of(card),
-            marked=grammar and (held is None or not held.graduated),
-        )
+    match first:
+        case Ask(card=card):
+            parsed = Card.parse(card)
+            held = state.cards.get(card)
+            view = _view(library, parsed.items[0])
+            grammar = isinstance(view, GrammarView)
+            return CardStep(
+                card=card,
+                rung=_reader_rung(parsed),
+                spelling=None if isinstance(view, GrammarView) else _spelling(parsed, view),
+                item=view,
+                passage=passage_of(card),
+                marked=grammar and (held is None or not held.graduated),
+            )
+        case Teach(item=item, reason=reason):
+            return PageStep(
+                reason=reason, item=_view(library, item), examples=_examples(item, day, library)
+            )
+        case Meet(offer=offer):
+            card = Card.parse(offer)
+            view = _view(library, card.items[0])
+            assert isinstance(view, WordView), f"{offer} is met as a word"
+            return MeetingStep(spelling=_spelling(card, view), item=view, passage=passage_of(offer))
+        case None:
+            return DoneStep()
 
-    if today.reviews:
-        return card_step(today.reviews[0])
-    if today.reteach:
-        return PageStep(reason="reteach", item=_view(library, today.reteach[0]))
-    if today.new:
-        offer = today.new[0]
-        # A system has no cards and is offered by its item id (013).
-        if offer in library.pack.grammar:
-            return PageStep(reason="new", item=_view(library, offer))
-        item = Card.parse(offer).items[0]
-        if item in state.introduced:
-            return card_step(offer)
-        view = _view(library, item)
-        if isinstance(view, GrammarView):
-            return PageStep(reason="new", item=view)
-        return MeetingStep(
-            spelling=_spelling(Card.parse(offer), view), item=view, passage=passage_of(offer)
-        )
-    if today.later:
-        return card_step(today.later[0])
-    return DoneStep()
+
+def _examples(item: str, day: Day, library: Library) -> list[Example]:
+    pack = library.pack
+    found = examples(item, EXAMPLES, day.reading, day.unknown, pack, library.eligible)
+    taught = showing(item, pack)
+
+    shown: list[Example] = []
+    for passage in found:
+        view = passage_view(library, passage, day.state, day.reading)
+        assert view is not None, f"{passage} was chosen but is missing"
+        marks = [
+            Mark(start=span.start, end=span.end)
+            for span in view.spans
+            if taught.intersection(span.items)
+        ]
+        shown.append(Example(passage=view, marks=marks))
+    return shown
+
+
+def _reader_rung(card: Card) -> ReaderRung:
+    match card.rung:
+        case "recognize" | "sentence" as rung:
+            return rung
+        case rung:
+            raise AssertionError(f"{rung} is not a rung of the Reader goal")
 
 
 def _spelling(card: Card, word: WordView) -> str:

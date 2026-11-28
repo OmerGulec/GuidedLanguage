@@ -6,5 +6,5 @@
 
 <Band title="Not built yet" />
 <Content>
-	<Text>This place comes in a later step. Today and Review work now.</Text>
+	<Text>This place comes in a later step. Today, with its Reviews and New, works now.</Text>
 </Content>

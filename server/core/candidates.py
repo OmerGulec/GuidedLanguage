@@ -7,7 +7,7 @@ from numpy.typing import NDArray
 
 from core.cards import LADDERS, Card, Goal, LadderKind, Rung, ladder
 from core.pack import GrammarItem, Pack
-from core.passages import settled_uses
+from core.passages import exemplified
 from core.settings import Settings
 from core.state import CardState, State
 
@@ -24,8 +24,9 @@ class Ranking:
     # Each word's most common spelling in the library; None for a sound spelling.
     spellings: Mapping[str, str | None]
     grammar: Mapping[str, GrammarItem]
-    # Grammar uses that an eligible passage settles; the others have no sentence to show.
-    settled: frozenset[str]
+    # Items an eligible passage shows: only these are taught, since nothing is taught without
+    # an example.
+    examples: frozenset[str]
     # Every ranked item, highest rank first, ties by id (009).
     order: tuple[str, ...]
 
@@ -60,7 +61,7 @@ def ranking(pack: Pack, settings: Settings, eligible: NDArray[np.bool_]) -> Rank
     frequency = {item: n for item, n in zip(items, totals.tolist(), strict=True) if n}
     ranks = _ranks(frequency, pack.grammar, settings)
     order = tuple(sorted(ranks, key=lambda item: (-ranks[item], item)))
-    return Ranking(frequency, ranks, spellings, pack.grammar, settled_uses(pack, eligible), order)
+    return Ranking(frequency, ranks, spellings, pack.grammar, exemplified(pack, eligible), order)
 
 
 def _ranks(
@@ -92,8 +93,9 @@ def candidates(state: State, ranking: Ranking, goal: Goal) -> list[str]:
 
 def offers(state: State, ranking: Ranking, goal: Goal) -> Iterator[str]:
     """New cards in rank order, as many as are taken: first rungs of new items whose
-    prerequisites are known, and rungs that just unlocked (009). A system has no cards; it is
-    offered by its item id."""
+    prerequisites are known and that have an example to show, and rungs that just unlocked
+    (009). A formation is offered by its item id: its page teaches it, and the grammar built on
+    it practises it. A system is never offered; the pages of what builds on it explain it."""
     held = _held(state)
 
     for item in ranking.order:
@@ -101,15 +103,17 @@ def offers(state: State, ranking: Ranking, goal: Goal) -> Iterator[str]:
         if mark is not None and mark.status == "ignored":
             continue
         grammar = ranking.grammar.get(item)
+        if grammar is not None and grammar.kind == "system":
+            continue
         if grammar is not None and not all(
             known(p, state, ranking, held) for p in grammar.prerequisites
         ):
             continue
-        if grammar is not None and grammar.kind == "system":
+        if item not in ranking.examples:
+            continue
+        if grammar is not None and grammar.kind == "formation":
             if mark is None and item not in state.introduced:
                 yield item
-            continue
-        if not showable(item, ranking):
             continue
 
         rungs = ladder("word" if grammar is None else LADDER_OF[grammar.kind], goal)
@@ -126,21 +130,24 @@ def offers(state: State, ranking: Ranking, goal: Goal) -> Iterator[str]:
 def showable(item: str, ranking: Ranking) -> bool:
     """A grammar use's cards need a passage that settles it (013)."""
     grammar = ranking.grammar.get(item)
-    return grammar is None or grammar.kind != "use" or item in ranking.settled
+    return grammar is None or grammar.kind != "use" or item in ranking.examples
 
 
 def offered_item(offer: str, ranking: Ranking) -> str:
-    """The item a candidate offers: a system by its id, anything else through its card."""
+    """The item a candidate offers: a formation by its id, anything else through its card."""
     return offer if offer in ranking.grammar else Card.parse(offer).items[0]
 
 
 def known(
     item: str, state: State, ranking: Ranking, held: Mapping[str, Mapping[str, CardState]]
 ) -> bool:
-    """Its first rung graduated and last passed, or it was marked known; a system once shown."""
+    """Its first rung graduated and last passed, or it was marked known. A formation once its
+    page was shown; a system always, since it holds nothing back."""
     mark = state.marks.get(item)
     grammar = ranking.grammar.get(item)
     if grammar is not None and grammar.kind == "system":
+        return True
+    if grammar is not None and grammar.kind == "formation":
         return item in state.introduced or (mark is not None and mark.status == "known")
     first = LADDERS["word" if grammar is None else LADDER_OF[grammar.kind]][0].name
     card = held.get(item, {}).get(first)

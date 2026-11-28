@@ -73,11 +73,63 @@ def card_passages(
     return chosen
 
 
-def settled_uses(pack: Pack, eligible: NDArray[np.bool_]) -> frozenset[str]:
-    """Grammar uses that some eligible passage settles: only these can show a sentence card."""
-    settled = (pack.appearance_probabilities >= SETTLED) & eligible[pack.appearance_passages]
-    columns: list[int] = np.unique(pack.appearance_columns[settled]).tolist()
-    return frozenset(pack.columns[c].item for c in columns if pack.columns[c].item in pack.grammar)
+def exemplified(pack: Pack, eligible: NDArray[np.bool_]) -> frozenset[str]:
+    """Items some eligible passage shows: a word anywhere, a grammar use only where settled,
+    a formation through a use built on it."""
+    # A word's every occurrence is certain, so one threshold serves words and uses alike.
+    certain = (pack.appearance_probabilities >= SETTLED) & eligible[pack.appearance_passages]
+    columns: list[int] = np.unique(pack.appearance_columns[certain]).tolist()
+    shown = {pack.columns[c].item for c in columns}
+    formations = {
+        prerequisite
+        for item in shown & pack.grammar.keys()
+        for prerequisite in pack.grammar[item].prerequisites
+        if pack.grammar[prerequisite].kind == "formation"
+    }
+    return frozenset(shown | formations)
+
+
+def examples(
+    item: str,
+    count: int,
+    values: NDArray[np.float64],
+    unknowns: NDArray[np.float64],
+    pack: Pack,
+    eligible: NDArray[np.bool_],
+) -> list[str]:
+    """Passages that show an item on its page, best first: the rest known if possible, then the
+    fewest other unknowns, then the fewest items. A formation shows the uses built on it."""
+    shown = showing(item, pack)
+    wanted = np.array([c.item in shown for c in pack.columns], dtype=bool)
+
+    rows = np.flatnonzero(
+        wanted[pack.appearance_columns]
+        & eligible[pack.appearance_passages]
+        & (pack.appearance_probabilities >= SETTLED)
+    )
+    passages = pack.appearance_passages[rows]
+    columns = pack.appearance_columns[rows]
+    rest = unknowns[passages] - (1.0 - values[columns])
+    sizes = np.bincount(pack.appearance_passages, minlength=len(pack.passages))[passages]
+    order = np.lexsort((passages, sizes, rest, rest >= KNOWN_REST))
+
+    best: list[int] = passages[order].tolist()
+    chosen: list[str] = []
+    for i in best:
+        if pack.passages[i] not in chosen:
+            chosen.append(pack.passages[i])
+        if len(chosen) == count:
+            break
+    return chosen
+
+
+def showing(item: str, pack: Pack) -> frozenset[str]:
+    """The items whose appearances show an item: itself, or for a formation, the uses built on
+    it, since a formation has no occurrences of its own."""
+    grammar = pack.grammar.get(item)
+    if grammar is None or grammar.kind != "formation":
+        return frozenset({item})
+    return frozenset(g.id for g in pack.grammar.values() if item in g.prerequisites)
 
 
 def _column(card: Card, index: Mapping[Column, int]) -> int | None:
