@@ -20,7 +20,7 @@ from core.events import Event
 from core.pack import Pack
 from core.settings import Settings
 from sim.learner import Simulation
-from sim.learners import day_zero, heavy_user, importer, three_months
+from sim.learners import day_zero, heavy_user, importer, second_day, third_day, three_months
 from store.accounts import create_account
 from store.database import open_database
 from store.events import append
@@ -29,6 +29,8 @@ from store.paths import DATA, PACK
 
 LEARNERS: dict[str, Callable[[Pack, Ranking, Settings], Simulation]] = {
     "day-zero": day_zero,
+    "second-day": second_day,
+    "third-day": third_day,
     "importer": importer,
     "three-months": three_months,
     "heavy-user": heavy_user,

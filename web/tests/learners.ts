@@ -1,5 +1,10 @@
 /** The named learners the walkthrough runs as (012), each on its own dev server. */
-export const LEARNERS = { 'day-zero': 8101, 'three-months': 8102 } as const;
+export const LEARNERS = {
+	'day-zero': 8101,
+	'second-day': 8103,
+	'third-day': 8104,
+	'three-months': 8102
+} as const;
 
 export type Learner = keyof typeof LEARNERS;
 

@@ -47,7 +47,8 @@ export class Walk {
 		readonly phone: Page,
 		private readonly desktop: Page,
 		private readonly contexts: BrowserContext[],
-		private readonly shots: string
+		private readonly shots: string,
+		private readonly base: string
 	) {}
 
 	static async start(browser: Browser, learner: Learner, videos: string): Promise<Walk> {
@@ -62,7 +63,8 @@ export class Walk {
 			await phone.newPage(),
 			await desktop.newPage(),
 			[phone, desktop],
-			`screenshots/${learner}`
+			`screenshots/${learner}`,
+			address(learner)
 		);
 		for (const page of [walk.phone, walk.desktop]) await signIn(page, address(learner));
 		return walk;
@@ -102,6 +104,11 @@ export class Walk {
 	/** The phone screen's lines of text. */
 	async lines(): Promise<string[]> {
 		return (await this.text()).split('\n').map((line) => line.trim());
+	}
+
+	/** Opens one of the app's places on the phone. */
+	async open(path: string): Promise<void> {
+		await loading(this.phone, () => this.phone.goto(`${this.base}${path}`));
 	}
 
 	/** Presses a key on the phone and waits for what it brings. Show turns a card over in

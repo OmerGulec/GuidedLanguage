@@ -19,6 +19,18 @@ def day_zero(pack: Pack, ranking: Ranking, settings: Settings) -> Simulation:
     return Simulation(Learner("day-zero", seed=1), pack, ranking, settings, START)
 
 
+def second_day(pack: Pack, ranking: Ranking, settings: Settings) -> Simulation:
+    simulation = Simulation(Learner("second-day", seed=5), pack, ranking, settings, START)
+    simulation.run(1)
+    return simulation
+
+
+def third_day(pack: Pack, ranking: Ranking, settings: Settings) -> Simulation:
+    simulation = Simulation(Learner("third-day", seed=6), pack, ranking, settings, START)
+    simulation.run(2)
+    return simulation
+
+
 def importer(pack: Pack, ranking: Ranking, settings: Settings) -> Simulation:
     """About a thousand words brought from another app, mostly but not only the frequent ones."""
     simulation = Simulation(Learner("importer", seed=2), pack, ranking, settings, START)
