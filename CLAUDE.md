@@ -40,7 +40,8 @@ uv run ruff check . && uv run ruff format --check . && uv run pyright && uv run 
 ## Working
 
 - One feature: one short spec, one folder.
-- Don't change `core/`, the dependency rules or `docs/decisions/` without the owner's approval.
+- The owner approves what the learner meets: the path, the lessons, and each screen as recorded from the running app. The code, `core/` included, is ours to get right, held by tests and review.
+- Don't change the dependency rules or `docs/decisions/` without the owner's approval.
 - End each change with a short list of the decisions it made.
 - Commits are small and say why.
 
