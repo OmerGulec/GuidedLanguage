@@ -90,17 +90,17 @@ def exemplified(pack: Pack, eligible: NDArray[np.bool_]) -> frozenset[str]:
 
 
 def examples(
-    item: str,
+    columns: Iterable[int],
     count: int,
     values: NDArray[np.float64],
     unknowns: NDArray[np.float64],
     pack: Pack,
     eligible: NDArray[np.bool_],
 ) -> list[str]:
-    """Passages that show an item on its page, best first: the rest known if possible, then the
-    fewest other unknowns, then the fewest items. A formation shows the uses built on it."""
-    shown = showing(item, pack)
-    wanted = np.array([c.item in shown for c in pack.columns], dtype=bool)
+    """Passages that show any of the columns, best first: the rest known if possible, then the
+    fewest other unknowns, then the fewest items."""
+    wanted = np.zeros(len(pack.columns), dtype=bool)
+    wanted[list(columns)] = True
 
     rows = np.flatnonzero(
         wanted[pack.appearance_columns]
@@ -121,6 +121,12 @@ def examples(
         if len(chosen) == count:
             break
     return chosen
+
+
+def columns_showing(item: str, pack: Pack) -> list[int]:
+    """The columns whose appearances show an item on its page."""
+    shown = showing(item, pack)
+    return [i for i, column in enumerate(pack.columns) if column.item in shown]
 
 
 def showing(item: str, pack: Pack) -> frozenset[str]:

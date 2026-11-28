@@ -7,7 +7,7 @@ from core.candidates import candidates, ranking
 from core.cards import Card
 from core.events import Event, Introduced, Marked, Modality, Reviewed
 from core.pack import Column, GrammarItem, Pack
-from core.passages import card_passages, examples
+from core.passages import card_passages, columns_showing, examples
 from core.plan import Situation, plan
 from core.state import derive
 from core.unknowns import unknowns
@@ -156,7 +156,8 @@ def test_a_page_shows_distinct_passages_the_rest_known_first_and_a_formation_its
     everything = everywhere(pack)
 
     def shown(item: str, count: int) -> list[str]:
-        return examples(item, count, values, unknowns(values, pack), pack, everything)
+        columns = columns_showing(item, pack)
+        return examples(columns, count, values, unknowns(values, pack), pack, everything)
 
     assert shown(WAKARU, 5) == ["p1", "p2", "p0", "p3"]
     assert shown(WAKARU, 2) == ["p1", "p2"]

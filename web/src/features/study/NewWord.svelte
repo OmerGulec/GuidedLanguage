@@ -26,5 +26,8 @@
 		{#if meeting.passage.translation !== null}
 			<Text italic>{meeting.passage.translation}</Text>
 		{/if}
+		{#if meeting.form !== null}
+			<Text size="small">Here it is written {meeting.form}, a form of {meeting.spelling}.</Text>
+		{/if}
 	</Stack>
 {/if}

@@ -8,8 +8,8 @@ from fastapi.testclient import TestClient
 from pydantic import TypeAdapter
 
 from api.app import create_app
-from api.library import GrammarView, PassageView, WordView
-from api.study import CardStep, DoneStep, MeetingStep, PageStep, Part, Step
+from api.library import GrammarView, PassageView, Span, WordView
+from api.study import CardStep, DoneStep, MeetingStep, PageStep, Part, Step, clearest
 from core.settings import Settings
 from tests.packs import FIXTURE
 from tests.server import NOW, OWNER, app_client, owner_database
@@ -95,6 +95,54 @@ def test_new_meets_every_item_first_then_asks_each_once_in_the_order_met(
             assert page.examples
             assert all(example.marks for example in page.examples)
     assert next_step(client, "reviews").kind == "done"
+
+    # Checks of new items are not reviews.
+    after = client.get("/api/today").json()
+    left, done = (after["reviews"], after["new"]), (after["reviewed"], after["met"])
+    assert (left, done) == ((0, 0), (0, len(pages)))
+
+
+def test_a_word_is_met_as_the_dictionary_lists_it_or_its_form_is_named(
+    client: TestClient,
+) -> None:
+    meetings = [s for s in session(client, "new") if isinstance(s, MeetingStep)]
+
+    named = 0
+    for meeting in meetings:
+        assert meeting.passage is not None
+        listed = {*meeting.item.spellings, *meeting.item.readings}
+        written = {
+            meeting.passage.text[span.start : span.end]
+            for span in meeting.passage.spans
+            if meeting.item.id in span.items
+        }
+        if meeting.form is None:
+            assert written <= listed
+        else:
+            assert meeting.form in written - listed
+            named += 1
+    assert named < len(meetings)
+
+
+def test_a_word_is_met_as_listed_and_said_in_the_translation_where_a_passage_offers_it() -> None:
+    suru = WordView(id="w:1157170", spellings=[], readings=["する"], meaning=["to do"], senses=[])
+
+    def passage(id: str, text: str, translation: str, start: int, end: int) -> PassageView:
+        span = Span(start=start, end=end, status="unknown", items=[suru.id])
+        return PassageView(
+            id=id, text=text, translation=translation, source="", position=0, spans=[span], items={}
+        )
+
+    command = passage("p0", "休息しろ。", "Rest, don't overdo it.", 2, 4)
+    dizzy = passage("p1", "くらくらする。", "I'm dizzy.", 4, 6)
+    asked = passage("p2", "何をするの。", "What do you do?", 2, 4)
+    told = passage("p3", "宿題をしろ。", "Do your homework.", 3, 5)
+
+    assert clearest([command, dizzy, asked, told], suru) == asked
+    assert clearest([command, told, dizzy], suru) == dizzy
+    assert clearest([command, told], suru) == told
+    assert clearest([command], suru) == command
+    assert clearest([], suru) is None
 
 
 def test_a_missed_card_comes_back_after_every_other_and_until_passed(client: TestClient) -> None:

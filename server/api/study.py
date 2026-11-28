@@ -8,7 +8,8 @@ kind of step, such as an explanation step or a listening card, is a new member t
 handler must take.
 """
 
-from collections.abc import Callable
+import re
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import date
 from typing import Annotated, Literal
@@ -31,7 +32,8 @@ from api.settings import core_settings, learner_settings
 from core.candidates import offered_item
 from core.cards import Card, Goal
 from core.days import next_boundary, study_day
-from core.passages import card_passages, examples, showing
+from core.pack import Column
+from core.passages import card_passages, columns_showing, examples, showing
 from core.plan import Plan, Situation, plan
 from core.settings import Settings
 from core.state import State
@@ -43,6 +45,8 @@ from core.values import values
 GOAL: Goal = "reader"
 type ReaderRung = Literal["recognize", "sentence"]
 EXAMPLES = 3
+# Sentences weighed for a word's first meeting, to find one that shows it as listed.
+MEETING_CHOICES = 10
 
 type Part = Literal["reviews", "new"]
 
@@ -84,6 +88,8 @@ class MeetingStep(BaseModel):
     spelling: str
     item: WordView
     passage: PassageView | None
+    # How the passage writes the word, when not as the dictionary lists it: しろ for する.
+    form: str | None
 
 
 class DoneStep(BaseModel):
@@ -235,14 +241,57 @@ def _step(
             card = Card.parse(offer)
             view = _view(library, card.items[0])
             assert isinstance(view, WordView), f"{offer} is met as a word"
-            return MeetingStep(spelling=_spelling(card, view), item=view, passage=passage_of(offer))
+            passage = _meeting_passage(card, view, day, library)
+            return MeetingStep(
+                spelling=_spelling(card, view),
+                item=view,
+                passage=passage,
+                form=None if passage is None else _form(passage, view),
+            )
         case None:
             return DoneStep()
 
 
+def _meeting_passage(card: Card, word: WordView, day: Day, library: Library) -> PassageView | None:
+    column = library.columns.get(Column(word.id, card.spelling))
+    if column is None:
+        return None
+    found = examples(
+        [column], MEETING_CHOICES, day.reading, day.unknown, library.pack, library.eligible
+    )
+    views = (passage_view(library, passage, day.state, day.reading) for passage in found)
+    return clearest([view for view in views if view is not None], word)
+
+
+def clearest(passages: Sequence[PassageView], word: WordView) -> PassageView | None:
+    """The passage that shows a word most plainly to someone meeting it: as the dictionary lists
+    it, in a sentence whose translation says what it means. Among equals, the first."""
+
+    def clarity(passage: PassageView) -> int:
+        return (_form(passage, word) is None) * 2 + _says(passage.translation, word.meaning)
+
+    return max(passages, key=clarity, default=None)
+
+
+def _says(translation: str | None, meaning: Sequence[str]) -> bool:
+    """Whether a translation uses one of the glosses of a word's main meaning."""
+    if translation is None:
+        return False
+    glosses = (gloss.removeprefix("to ").strip() for gloss in meaning)
+    return any(re.search(rf"\b{re.escape(g)}\b", translation, re.IGNORECASE) for g in glosses if g)
+
+
+def _form(passage: PassageView, word: WordView) -> str | None:
+    """How a passage writes a word, when not as the dictionary lists it."""
+    listed = {*word.spellings, *word.readings}
+    written = [passage.text[s.start : s.end] for s in passage.spans if word.id in s.items]
+    return next((w for w in written if w not in listed), None)
+
+
 def _examples(item: str, day: Day, library: Library) -> list[Example]:
     pack = library.pack
-    found = examples(item, EXAMPLES, day.reading, day.unknown, pack, library.eligible)
+    columns = columns_showing(item, pack)
+    found = examples(columns, EXAMPLES, day.reading, day.unknown, pack, library.eligible)
     taught = showing(item, pack)
 
     shown: list[Example] = []
