@@ -29,6 +29,10 @@
 		});
 	}
 
+	function counted(amount: number, noun: string): string {
+		return amount === 1 ? noun : `${noun}s`;
+	}
+
 	const current = $derived.by(() => {
 		if (day === null) return null;
 		if (day.reviews > 0) return 0;
@@ -45,13 +49,13 @@
 				label="The day's work"
 				{current}
 				steps={[
-					{ name: 'Reviews', amount: day.reviews, unit: 'cards' },
-					{ name: 'New', amount: day.new, unit: 'items' },
-					{ name: 'Reading', amount: day.reading, unit: 'passages' }
+					{ name: 'Reviews', amount: day.reviews, unit: counted(day.reviews, 'card') },
+					{ name: 'New', amount: day.new, unit: counted(day.new, 'item') },
+					{ name: 'Reading', amount: day.reading, unit: counted(day.reading, 'passage') }
 				]}
 			/>
 			{#if day.reviewed + day.met > 0}
-				<Text>So far today: {day.reviewed} cards answered, {day.met} items met.</Text>
+				<Text>So far today: {day.reviewed} {counted(day.reviewed, 'card')} answered, {day.met} {counted(day.met, 'item')} met.</Text>
 			{/if}
 			{#if current === 2}
 				<Text>Reviews and new items are done for today. Reading opens with the Library, which is not built yet.</Text>
