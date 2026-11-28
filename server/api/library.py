@@ -10,7 +10,7 @@ import numpy as np
 from numpy.typing import NDArray
 from pydantic import BaseModel
 
-from api.prose import Block, blocks
+from api.prose import Block, blocks, taught
 from core.candidates import Ranking, ranking
 from core.pack import Column, Pack
 from core.passages import SETTLED
@@ -121,8 +121,8 @@ def grammar_view(library: Library, id: str) -> GrammarView | None:
         name=page.name,
         written=written,
         key=page.key,
-        lesson=blocks(page.body),
-        form=None if form is None else FormView(name=form.name, body=blocks(form.body)),
+        lesson=taught(blocks(page.body)),
+        form=None if form is None else FormView(name=form.name, body=taught(blocks(form.body))),
     )
 
 

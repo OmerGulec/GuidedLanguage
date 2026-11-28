@@ -9,20 +9,37 @@
 
 	let { children, actions }: Props = $props();
 
-	// Whether the content runs on below the screen, where held keys would hide that it does.
-	let end = $state<HTMLElement>();
+	// Whether the screen runs on below where it is scrolled to, which held keys would hide.
+	let keys = $state<HTMLElement>();
 	let more = $state(false);
 	$effect(() => {
-		if (end === undefined) return;
-		const watch = new IntersectionObserver(([seen]) => (more = seen?.isIntersecting === false));
-		watch.observe(end);
-		return () => watch.disconnect();
+		const screen = keys === undefined ? null : scrolling(keys);
+		if (screen === null) return;
+		const measure = (): void => {
+			more = screen.scrollTop + screen.clientHeight < screen.scrollHeight - 1;
+		};
+		const resized = new ResizeObserver(measure);
+		resized.observe(screen);
+		for (const child of screen.children) resized.observe(child);
+		screen.addEventListener('scroll', measure, { passive: true });
+		measure();
+		return () => {
+			resized.disconnect();
+			screen.removeEventListener('scroll', measure);
+		};
 	});
+
+	function scrolling(element: HTMLElement): HTMLElement | null {
+		for (let parent = element.parentElement; parent !== null; parent = parent.parentElement) {
+			if (['auto', 'scroll'].includes(getComputedStyle(parent).overflowY)) return parent;
+		}
+		return null;
+	}
 </script>
 
-<div class="content">{@render children()}<span class="end" bind:this={end}></span></div>
+<div class="content">{@render children()}</div>
 {#if actions !== undefined}
-	<div class="actions" class:more>{@render actions()}</div>
+	<div class="actions" class:more bind:this={keys}>{@render actions()}</div>
 {/if}
 
 <style>
@@ -42,11 +59,6 @@
 		.content {
 			flex: 1;
 			margin-top: var(--space-4);
-		}
-
-		.end {
-			display: block;
-			height: 1px;
 		}
 
 		/* Content running on below fades into the keys, so the screen plainly scrolls. */

@@ -1,4 +1,4 @@
-from api.prose import Heading, Items, Paragraph, Run, blocks
+from api.prose import Heading, Items, Paragraph, Run, blocks, taught
 
 
 def test_a_lesson_comes_apart_into_headings_paragraphs_and_lists_with_bold_kept() -> None:
@@ -43,4 +43,14 @@ def test_a_lesson_comes_apart_into_headings_paragraphs_and_lists_with_bold_kept(
             ],
         ),
         Items(numbered=False, items=[[Run(text="読む", bold=False)]]),
+    ]
+
+
+def test_a_session_shows_a_lesson_without_its_notes() -> None:
+    text = "Under way.\n\n## Notes\n\n1. A footnote.\n\nMore notes.\n\n## Look-alikes\n\nは."
+
+    assert taught(blocks(text)) == [
+        Paragraph(runs=[Run(text="Under way.", bold=False)]),
+        Heading(text="Look-alikes"),
+        Paragraph(runs=[Run(text="は.", bold=False)]),
     ]

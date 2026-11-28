@@ -10,6 +10,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, Field
 
 HEADING = "## "
+NOTES = "Notes"
 ITEM = re.compile(r"(- |\d+\. )")
 NUMBERED = re.compile(r"\d+\. ")
 BOLD = re.compile(r"\*\*(.+?)\*\*")
@@ -57,6 +58,19 @@ def blocks(text: str) -> list[Heading | Paragraph | Items]:
         else:
             found.append(Paragraph(runs=runs(" ".join(lines))))
     return found
+
+
+def taught(lesson: list[Heading | Paragraph | Items]) -> list[Heading | Paragraph | Items]:
+    """A lesson as a study session shows it: without its notes, which are for reading at
+    leisure, not for a learner meeting the point."""
+    kept: list[Heading | Paragraph | Items] = []
+    in_notes = False
+    for block in lesson:
+        if isinstance(block, Heading):
+            in_notes = block.text == NOTES
+        if not in_notes:
+            kept.append(block)
+    return kept
 
 
 def _items(lines: list[str]) -> Items:
