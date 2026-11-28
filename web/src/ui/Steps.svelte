@@ -3,6 +3,8 @@
 		name: string;
 		amount: number;
 		unit: string;
+		/** Said in place of the amount once nothing is left. */
+		empty: string;
 	}
 
 	interface Props {
@@ -20,7 +22,11 @@
 		<li aria-current={n === current ? 'step' : undefined}>
 			<span class="number">{n + 1}</span>
 			<span class="name">{step.name}</span>
-			<span><b>{step.amount}</b> <span class="unit">{step.unit}</span></span>
+			{#if step.amount > 0}
+				<span><b>{step.amount}</b> <span class="unit">{step.unit}</span></span>
+			{:else}
+				<span class="unit">{step.empty}</span>
+			{/if}
 		</li>
 	{/each}
 </ol>

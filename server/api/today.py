@@ -20,7 +20,7 @@ class Today(BaseModel):
     reviews: int
     new: int
     reading: int
-    # Done today: cards answered and items met.
+    # Done today: cards learned on earlier days answered, and new items met.
     reviewed: int
     met: int
 
@@ -41,7 +41,7 @@ def routes(server: Server, library: Library, signed_in: Callable[..., int]) -> A
             new=len({item_of(step, library) for step in sequence("new", day, library)}),
             reading=sum(len(passages) for passages in day.plan.passages.values()),
             reviewed=sum(
-                study_day(held.memory.last_review, day.settings) == when
+                held.learned < when and study_day(held.memory.last_review, day.settings) == when
                 for held in day.state.cards.values()
             ),
             met=sum(study_day(at, day.settings) == when for at in day.state.introduced.values()),

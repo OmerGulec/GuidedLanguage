@@ -11,6 +11,7 @@ test('a first day: every new item met with its examples, then each checked once'
 }, info) => {
 	const walk = await Walk.start(browser, 'day-zero', info.outputPath('video'));
 	await walk.shot('1-today');
+	expect(await walk.lines()).toContain('None today');
 	await walk.press('Continue');
 
 	const seen: string[] = [];
@@ -48,6 +49,7 @@ test('a first day: every new item met with its examples, then each checked once'
 	await walk.shot('5-new-done');
 	await walk.press('Continue');
 	await walk.shot('6-today-after');
+	expect(await walk.lines()).toContain('Done');
 	await walk.end();
 });
 

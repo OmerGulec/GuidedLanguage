@@ -49,13 +49,28 @@
 				label="The day's work"
 				{current}
 				steps={[
-					{ name: 'Reviews', amount: day.reviews, unit: counted(day.reviews, 'card') },
-					{ name: 'New', amount: day.new, unit: counted(day.new, 'item') },
-					{ name: 'Reading', amount: day.reading, unit: counted(day.reading, 'passage') }
+					{
+						name: 'Reviews',
+						amount: day.reviews,
+						unit: counted(day.reviews, 'card'),
+						empty: day.reviewed > 0 ? 'Done' : 'None today'
+					},
+					{
+						name: 'New',
+						amount: day.new,
+						unit: counted(day.new, 'item'),
+						empty: day.met > 0 ? 'Done' : 'None today'
+					},
+					{
+						name: 'Reading',
+						amount: day.reading,
+						unit: counted(day.reading, 'passage'),
+						empty: 'Done'
+					}
 				]}
 			/>
 			{#if day.reviewed + day.met > 0}
-				<Text>So far today: {day.reviewed} {counted(day.reviewed, 'card')} answered, {day.met} {counted(day.met, 'item')} met.</Text>
+				<Text>So far today: {day.reviewed} {counted(day.reviewed, 'card')} reviewed, {day.met} new {counted(day.met, 'item')} met.</Text>
 			{/if}
 			{#if current === 2}
 				<Text>Reviews and new items are done for today. Reading opens with the Library, which is not built yet.</Text>
