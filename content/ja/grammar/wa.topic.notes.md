@@ -37,7 +37,7 @@ Read on 28 November 2026.
 
 - Known or new. Tae Kim says は brings up a new topic of conversation; Tofugu and Imabi say a topic is always something the listener already knows of. They differ less than they seem: a speaker can turn the talk to something the listener can identify. The lesson says the topic is known and the news follows は, and that a story brings a person in with が first.
 - How central the contrast is. Tofugu: every は has a little. Imabi: reports a view that contrast is its first meaning. Tae Kim: shows contrast only in でもトムは学生じゃない, as a break from も. The form page says は can set what it marks against others, and that its uses differ in which side stands out.
-- The comma. Tae Kim: it shows how far the topic reaches. Tofugu: a pause after は adds contrast, but a comma in place of は softens it. The lesson note says only that it marks a pause where the topic ends.
+- The comma. Tae Kim: it shows how far the topic reaches. Tofugu: a pause after は adds contrast, but a comma in place of は softens it. The lesson note says only that it stands where a speaker would pause.
 - The verb last. Tae Kim says the verb must always end the sentence. Tofugu shows spoken sentences with a word added after the verb as an afterthought (寿司を作っているの、お父さんがね). The lesson states the rule; afterthoughts can wait.
 - The kind of particle. Imabi heads its lesson 係助詞 and its contrast section 副助詞. The form page gives both; see below.
 

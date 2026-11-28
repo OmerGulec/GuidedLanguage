@@ -14,17 +14,19 @@ The word before は is what the sentence is about, and the rest says something a
 
 The topic, then は, then what you say about it: 私は学生だ.
 
-は is a particle: a small word that comes after the word it marks. English puts "as for" before "me"; Japanese puts は after 私. The sentence ends with what it says about the topic: a noun with だ, as in 学生だ, is a student; an adjective, as in 暑い, is hot; or a verb, as in 来る, comes. Only small words such as か or よ can follow it. Everything else comes before.
+は is a particle: a small word that comes after the word it marks. 私は is close to "as for me" with the order turned round, but English rarely says "as for": it just starts with the topic, "I am a student".
+
+The sentence ends with what it says about the topic: a noun with だ, as in 学生だ, is a student; an adjective, as in 暑い, is hot; or a verb, as in 来る, comes. Only small words such as か or よ may follow. Everything else comes before. The topic usually comes first, but because particles show the part each word plays, other words can move without changing the meaning.
 
 The topic is something the listener already knows of: someone just talked about, something in sight, or something everyone knows, as in 夏は暑い, summer is hot. The news comes after は, and so does a question word: これは何？ What is this?
 
-Once a topic is clear, it carries on into the next sentences and is left out until the talk turns to something else. Japanese leaves out whatever is clear, above all who does or is what the sentence says. So it says "I" and "you" far less than English does: asked 学生？, (are you a) student?, you answer 学生だ, (I) am (a) student. Say 私は when you turn the talk to yourself.
+Once a topic is clear, it carries on into the next sentences and is left out until the talk turns to something else. Japanese leaves out whatever is clear, and most of all the person or thing the sentence is about. So it says "I" and "you" far less than English does: asked 学生？, (are you a) student?, you answer 学生だ, (I) am (a) student. Say 私は when you turn the talk to yourself.
 
 ## Look-alikes
 
 **English "is".** は does not mean "is". It only marks what the rest is about, and the rest need not describe the topic itself: 今日は雨だ is "it's rainy today", not "today is rain". In a café, 私はコーヒーだ is "I'll have coffee", not "I am coffee".
 
-**が** (in a few days). が can also follow the one a sentence speaks of, and English often translates the two alike. は takes something known and says something about it; が picks out who or what, often as news. So a story brings a person in with が and goes on with は. A question asks for the unknown part, so a question word never takes は; asking who did something, it takes が: 誰が来た？ Who came? A word never takes both: は takes the place of が.
+**が** (in a few days). が can also follow the one who does or is something, and English often translates the two alike. は takes something known and says something about it; が picks out who or what, often as news. So a story brings a person in with が and goes on with は. A question asks for the unknown part, so a question word never takes は; asking who did something, it takes が: 誰が来た？ Who came? A word never takes both: は takes the place of が.
 
 ## Examples
 
