@@ -75,6 +75,8 @@ export class Walk {
 		// A phone scrolls inside the screen, so what lies below the keys needs a shot of its own.
 		const main = this.phone.locator('main');
 		if (await main.evaluate((m) => m.scrollHeight > m.clientHeight)) {
+			// The keys must show that the screen runs on below them.
+			await expect(main.locator('.actions')).toHaveClass(/more/);
 			await main.evaluate((m) => m.scrollTo(0, m.scrollHeight));
 			await this.phone.screenshot({ path: `${this.shots}/${name}-phone-below.png` });
 			await main.evaluate((m) => m.scrollTo(0, 0));
