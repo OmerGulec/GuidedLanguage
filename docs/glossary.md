@@ -6,7 +6,7 @@ One name per concept. Code, comments and documents use these and no synonyms.
 |---|---|
 | Item | Something a learner can know. Kinds: kana, word, set phrase, grammar use, formation, system, kanji, kanji reading. A word is one dictionary entry. |
 | Grammar use | One form with one use (006). Includes the sentence structures of 008. |
-| System | A lesson that explains a system once (007); an item with no cards. |
+| System | A background idea that explains several items, such as verb classes (007); never a step, explained on its members' pages. |
 | Kanji reading | A kanji with one of its readings, offered when a known word uses it. |
 | Facet | One side of an item: spelling, reading, meaning, audio, pitch. Declared per language and item kind. |
 | Spelling kind | The spelling of an occurrence: one specific kanji spelling, or kana. |
@@ -35,7 +35,7 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Study day | A local date that starts at the learner's chosen hour. |
 | Due | A card is due on a study day when its recall chance would fall below the retention target by the end of that day, or when a lookup made it due. |
 | Overdue | Due on an earlier study day and not yet reviewed. |
-| Learning step | A repetition of a card on the day it was learned or failed, before it is in review; it comes once due (013). |
+| Learning step | A repetition of a card missed on the day it was learned, or failed, before it is in review; it comes once due (013). |
 | Learned | First reviewed. |
 | Graduated | Passed on a study day after the one it was learned, or given a starting memory by Marked known. |
 | Lapse | A failed review of a graduated card that was not overdue. |

@@ -10,11 +10,11 @@ All ranking lives here.
 
 **Kanji and kanji readings** rank by Σ (1 + lapses) over the learner's known words that contain them.
 
-**Hard edges.** An item is a candidate only once its prerequisites are known (systems: introduced). Prerequisites are the authored ones in lesson headers (010), plus: a form after what it is derived from (007), a pattern after its parts unless its lesson says it is met as a chunk, a system before its members, a formation before the uses built on it. A grammar use is a candidate only once an eligible passage settles it, since its card has nothing to show otherwise (013).
+**Hard edges.** An item is a candidate only once its prerequisites are known (formations: introduced). Prerequisites are the authored ones in lesson headers (010), plus: a form after what it is derived from (007), a pattern after its parts unless its lesson says it is met as a chunk, a formation before the uses built on it. A system is never a candidate and holds nothing back: it is explained on the pages of its members (changed 28 November 2026 by the owner, after a system page reached a learner with nothing to learn from). Nothing is a candidate without an example to show: a word needs an eligible passage, a grammar use one that settles it, a formation a use built on it that has one (013).
 
-**Building blocks** (formations, systems) take the rank of their highest-ranked dependent.
+**Building blocks** (formations) take the rank of their highest-ranked dependent.
 
-**Filling the day.** Explanation steps and re-teaching first, then candidates in rank order. A new item takes a slot from the new budget; a rung that unlocked takes a slot from an equal allowance of its own, so a goal with more rungs adds cards without slowing the pace of new words. Grammar uses, formations and systems share a grammar cap; kanji and kanji readings a kanji cap.
+**Filling the day.** Explanation steps and re-teaching first, then candidates in rank order. A new item takes a slot from the new budget; a rung that unlocked takes a slot from an equal allowance of its own, so a goal with more rungs adds cards without slowing the pace of new words. Grammar uses and formations share a grammar cap; kanji and kanji readings a kanji cap.
 
 **Overdue reviews** beyond the review cap: cards of the most frequent items first.
 

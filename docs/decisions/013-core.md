@@ -37,7 +37,7 @@ One versioned input: scheduler (FSRS via py-fsrs) parameters and version, retent
 
 ## Cards
 
-Cards are derived, not created: items introduced or marked known × current goals × ladders (004). The first rung in the learner's goals is available when the item is introduced; each later one unlocks when the previous one in the goals graduates, then waits among the candidates (009). After any review of an item, its other cards wait the set spacing; a due set by a lookup overrides it. A system has no cards: candidates offer it by its item id, and it counts as known once introduced.
+Cards are derived, not created: items introduced or marked known × current goals × ladders (004). The first rung in the learner's goals is available when the item is introduced; each later one unlocks when the previous one in the goals graduates, then waits among the candidates (009). After any review of an item, its other cards wait the set spacing; a due set by a lookup overrides it. A system is never offered and counts as known: its members' pages explain it. A formation has no card until its card can show a known verb in the form: candidates offer it by its item id, its page teaches it, and it counts as known once introduced (28 November 2026, by the owner).
 
 ## Value and unknowns
 
@@ -77,7 +77,7 @@ A word's first meeting is chosen the same way, so it is the only unknown where t
 2. Explanation steps, re-teaching and candidates until the new budget is spent (009).
 3. Reading: the set number of passages (009), in the modalities the goals and situation allow. A passage may carry an exercise: dictation when typing is possible, questions where they exist (008).
 
-A card in its learning steps comes once its step is due, ahead of other due cards, so a just-learned card returns with other cards between. One whose step falls later in the study day waits until everything else is done, then comes early rather than leaving the learner waiting (approved by the owner). Learning steps are never capped.
+A new card is first asked once all of the day's new items are met, in the order met, so each has the others between its page and its question. A pass goes into review; a miss comes back after ten minutes, until passed (one learning step; 28 November 2026, by the owner: a card asked seconds after its page tests nothing). A card in its learning steps comes once its step is due, ahead of other due cards. One whose step falls later in the study day waits until everything else is done, then comes early rather than leaving the learner waiting (approved by the owner). Learning steps are never capped.
 
 ## Functions
 
