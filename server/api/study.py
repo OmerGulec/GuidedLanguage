@@ -39,6 +39,7 @@ from core.settings import Settings
 from core.state import State
 from core.unknowns import unknowns
 from core.values import values
+from store.texts import read_page
 
 # v1 has the Reader goal only (docs/v1.md); other goals arrive as a setting, and their rungs as
 # new members here.
@@ -291,7 +292,13 @@ def _form(passage: PassageView, word: WordView) -> str | None:
 def _examples(item: str, day: Day, library: Library) -> list[Example]:
     pack = library.pack
     columns = columns_showing(item, pack)
-    found = examples(columns, EXAMPLES, day.reading, day.unknown, pack, library.eligible)
+    page = read_page(library.db, item)
+    cited = (
+        []
+        if page is None
+        else [library.passages[p] for p in page.examples if p in library.passages]
+    )
+    found = examples(columns, EXAMPLES, day.reading, day.unknown, pack, library.eligible, cited)
     taught = showing(item, pack)
 
     shown: list[Example] = []

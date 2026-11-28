@@ -24,6 +24,12 @@ NOTES = ".notes.md"
 FENCE = "+++\n"
 # Lowercase words joined by hyphens; a use adds its own name to its form's after a dot.
 ID = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+(-[a-z0-9]+)*)?")
+SECTION = "## "
+# The app shows a lesson's examples from the library, chosen for the learner, and the sources
+# compared are for authors; neither is part of the text a learner reads.
+EXAMPLES = "Examples"
+NOT_READ = frozenset({EXAMPLES, "Further reading"})
+CITED = re.compile(r"\(Tatoeba (\d+)\)")
 
 type Kind = Literal["form", "use", "formation", "system"]
 
@@ -54,6 +60,29 @@ class Lesson:
         """A pattern comes after its parts unless it is met as a chunk."""
         parts = [] if self.header.chunk else self.header.parts
         return [*self.header.after, *parts]
+
+    @property
+    def text(self) -> str:
+        """The lesson as a learner reads it."""
+        kept = (body for heading, body in _sections(self.body) if heading not in NOT_READ)
+        return "\n\n".join(kept).strip()
+
+    @property
+    def examples(self) -> list[int]:
+        """The Tatoeba sentences the lesson gives as its examples."""
+        cited = (body for heading, body in _sections(self.body) if heading == EXAMPLES)
+        return [int(number) for body in cited for number in CITED.findall(body)]
+
+
+def _sections(body: str) -> list[tuple[str | None, str]]:
+    """A lesson's sections, each its heading (None before the first) and its text with the
+    heading line."""
+    sections: list[tuple[str | None, list[str]]] = [(None, [])]
+    for line in body.splitlines():
+        if line.startswith(SECTION):
+            sections.append((line.removeprefix(SECTION).strip(), []))
+        sections[-1][1].append(line)
+    return [(heading, "\n".join(lines).strip()) for heading, lines in sections]
 
 
 def read_lessons(folder: Path) -> dict[str, Lesson]:

@@ -37,7 +37,7 @@ CREATE TABLE translations (passage TEXT PRIMARY KEY REFERENCES passages, text TE
 CREATE TABLE senses (word TEXT PRIMARY KEY REFERENCES words, glosses TEXT NOT NULL);
 CREATE TABLE pages (
     id TEXT PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL, written TEXT, label TEXT,
-    form TEXT, key TEXT, body TEXT NOT NULL
+    form TEXT, key TEXT, body TEXT NOT NULL, examples TEXT NOT NULL
 );
 """
 

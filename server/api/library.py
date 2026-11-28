@@ -10,6 +10,7 @@ import numpy as np
 from numpy.typing import NDArray
 from pydantic import BaseModel
 
+from api.prose import Block, blocks
 from core.candidates import Ranking, ranking
 from core.pack import Column, Pack
 from core.passages import SETTLED
@@ -41,7 +42,7 @@ class WordView(BaseModel):
 
 class FormView(BaseModel):
     name: str
-    body: str
+    body: list[Block]
 
 
 class GrammarView(BaseModel):
@@ -51,7 +52,7 @@ class GrammarView(BaseModel):
     name: str
     written: str | None
     key: str | None
-    lesson: str
+    lesson: list[Block]
     form: FormView | None
 
 
@@ -82,12 +83,16 @@ class Library:
     ranking: Ranking
     eligible: NDArray[np.bool_]
     columns: dict[Column, int]
+    passages: dict[str, int]
 
 
 def load_library(path: Path, settings: Settings) -> Library:
     pack, eligible = read_pack(path), read_eligible(path)
     columns = {column: i for i, column in enumerate(pack.columns)}
-    return Library(open_texts(path), pack, ranking(pack, settings, eligible), eligible, columns)
+    passages = {passage: i for i, passage in enumerate(pack.passages)}
+    return Library(
+        open_texts(path), pack, ranking(pack, settings, eligible), eligible, columns, passages
+    )
 
 
 def word_view(library: Library, id: str) -> WordView | None:
@@ -116,8 +121,8 @@ def grammar_view(library: Library, id: str) -> GrammarView | None:
         name=page.name,
         written=written,
         key=page.key,
-        lesson=page.body,
-        form=None if form is None else FormView(name=form.name, body=form.body),
+        lesson=blocks(page.body),
+        form=None if form is None else FormView(name=form.name, body=blocks(form.body)),
     )
 
 

@@ -96,11 +96,14 @@ def examples(
     unknowns: NDArray[np.float64],
     pack: Pack,
     eligible: NDArray[np.bool_],
+    cited: Iterable[int] = (),
 ) -> list[str]:
-    """Passages that show any of the columns, best first: the rest known if possible, then the
-    fewest other unknowns, then the fewest items."""
+    """Passages that show any of the columns, best first: those a lesson cites, then the rest
+    known if possible, then the fewest other unknowns, then the fewest items."""
     wanted = np.zeros(len(pack.columns), dtype=bool)
     wanted[list(columns)] = True
+    uncited = np.ones(len(pack.passages), dtype=bool)
+    uncited[list(cited)] = False
 
     rows = np.flatnonzero(
         wanted[pack.appearance_columns]
@@ -111,7 +114,7 @@ def examples(
     columns = pack.appearance_columns[rows]
     rest = unknowns[passages] - (1.0 - values[columns])
     sizes = np.bincount(pack.appearance_passages, minlength=len(pack.passages))[passages]
-    order = np.lexsort((passages, sizes, rest, rest >= KNOWN_REST))
+    order = np.lexsort((passages, sizes, rest, rest >= KNOWN_REST, uncited[passages]))
 
     best: list[int] = passages[order].tolist()
     chosen: list[str] = []

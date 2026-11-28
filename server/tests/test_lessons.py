@@ -1,7 +1,15 @@
 import json
 from pathlib import Path
 
-from pipeline.lessons import GRAMMAR, SEED_ORDER, check, read_lessons, read_seed_order
+from pipeline.lessons import (
+    GRAMMAR,
+    SEED_ORDER,
+    Header,
+    Lesson,
+    check,
+    read_lessons,
+    read_seed_order,
+)
 
 type Value = str | bool | list[str]
 
@@ -95,3 +103,34 @@ def test_headers_missing_what_their_kind_needs_are_reported(tmp_path: Path) -> N
         "teiru: a form needs `written`",
         "teiru.ongoing: an item needs `key`",
     ]
+
+
+def test_a_learner_reads_the_lesson_without_its_examples_or_further_reading() -> None:
+    body = "\n".join(
+        [
+            "The action is under way.",
+            "",
+            "## How it is built",
+            "",
+            "The て form, then いる.",
+            "",
+            "## Examples",
+            "",
+            "- 彼は本を読んでいる。 He is reading a book. (Tatoeba 107196)",
+            "- 私は待っている。 I am waiting. (Tatoeba 161064)",
+            "",
+            "## Notes",
+            "",
+            "1. Grammars call this the progressive (Tatoeba 999 is not an example here).",
+            "",
+            "## Further reading",
+            "",
+            "- Tae Kim, [The te-form](https://guidetojapanese.org/learn/grammar/teform)",
+        ]
+    )
+    lesson = Lesson("teiru.ongoing", Header(kind="use", name="ongoing", key="k"), body)
+
+    assert lesson.examples == [107196, 161064]
+    assert "## How it is built" in lesson.text and "## Notes" in lesson.text
+    assert "Tatoeba 107196" not in lesson.text and "guidetojapanese" not in lesson.text
+    assert lesson.text.startswith("The action is under way.")

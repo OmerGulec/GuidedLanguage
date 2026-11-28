@@ -5,8 +5,6 @@
 		size?: 'small' | 'body' | 'lead' | 'title';
 		italic?: boolean;
 		bold?: boolean;
-		/** Line breaks as written, for text that arrives laid out. */
-		verbatim?: boolean;
 		children: Snippet;
 	}
 
@@ -14,12 +12,11 @@
 		size = 'body',
 		italic = false,
 		bold = false,
-		verbatim = false,
 		children
 	}: Props = $props();
 </script>
 
-<p class={size} class:italic class:bold class:verbatim>{@render children()}</p>
+<p class={size} class:italic class:bold>{@render children()}</p>
 
 <style>
 	p {
@@ -46,9 +43,5 @@
 
 	.bold {
 		font-weight: 700;
-	}
-
-	.verbatim {
-		white-space: pre-wrap;
 	}
 </style>

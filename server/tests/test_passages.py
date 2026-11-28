@@ -162,3 +162,15 @@ def test_a_page_shows_distinct_passages_the_rest_known_first_and_a_formation_its
     assert shown(WAKARU, 5) == ["p1", "p2", "p0", "p3"]
     assert shown(WAKARU, 2) == ["p1", "p2"]
     assert shown(TE.id, 3) == ["p4"]
+
+
+def test_a_page_shows_the_passages_its_lesson_cites_first() -> None:
+    pack = pack_of((IN_KANJI,), (IN_KANJI, KOTO_IN_KANA, NEKO_IN_KANA), (IN_KANJI, KOTO_IN_KANA))
+    nothing = np.zeros(len(pack.columns))
+    columns = columns_showing(WAKARU, pack)
+
+    def shown(cited: list[int]) -> list[str]:
+        return examples(columns, 3, nothing, unknowns(nothing, pack), pack, everywhere(pack), cited)
+
+    assert shown([]) == ["p0", "p2", "p1"]
+    assert shown([1]) == ["p1", "p0", "p2"]

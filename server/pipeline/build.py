@@ -62,9 +62,12 @@ def translations(
     return {sentence: texts[t] for sentence, t in chosen.items() if t in texts}
 
 
-def page(lesson: Lesson) -> Page:
+def page(lesson: Lesson, sentences: Mapping[int, str]) -> Page:
+    """A lesson's page, its examples as the library's passages for the Tatoeba sentences it
+    cites; a sentence the library lacks is left out."""
     h = lesson.header
-    return Page(lesson.id, h.kind, h.name, h.written, h.label, h.form, h.key, lesson.body)
+    examples = tuple(sentences[n] for n in lesson.examples if n in sentences)
+    return Page(lesson.id, h.kind, h.name, h.written, h.label, h.form, h.key, lesson.text, examples)
 
 
 def build() -> None:
@@ -110,17 +113,24 @@ def build() -> None:
         tatoeba_sentences(fetch(ENGLISH_URL)),
         {p.position for p in passages.values()},
     )
+    sentences = {p.position: p.id for p in passages.values()}
     write_texts(
         PACK,
         {p.id: english[p.position] for p in passages.values() if p.position in english},
         {word(entry).id: entry.senses for entry in entries},
-        map(page, lessons),
+        [page(lesson, sentences) for lesson in lessons],
     )
     report(words, unresolved, len(passages), occurrences)
     print(f"written {PACK}")
 
     failures = check_links(analyser, lexicon, CONTENT / "link-checks.tsv")
     failures += grammar_rules.check()
+    failures += [
+        f"{lesson.id} cites Tatoeba {number}, which the library lacks"
+        for lesson in lessons
+        for number in lesson.examples
+        if number not in sentences
+    ]
     for failure in failures:
         print(f"check failed: {failure}")
     if failures:

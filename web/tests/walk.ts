@@ -117,12 +117,13 @@ export class Walk {
 		await loading(this.phone, () => key.click());
 	}
 
-	/** The things no screen may show a learner: names from the code and source numbers. */
+	/** The things no screen may show a learner: names from the code, source numbers and the
+	 * marks lessons are written in. */
 	async expectPlainWords(): Promise<void> {
 		const lines = (await this.lines()).map((line) => line.toLowerCase());
 		expect(lines).not.toContain('recognize');
 		expect(lines).not.toContain('sentence');
-		expect(lines.join(' ')).not.toMatch(/tatoeba|\d{5,}/);
+		expect(lines.join(' ')).not.toMatch(/tatoeba|\d{5,}|##|\*\*|\]\(/);
 	}
 
 	async end(): Promise<void> {

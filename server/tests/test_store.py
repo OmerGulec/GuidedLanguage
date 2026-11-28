@@ -55,7 +55,7 @@ def test_texts_for_the_learner_come_back_as_written(tmp_path: Path) -> None:
     path = tmp_path / "pack.sqlite"
     source = Source("tatoeba", "Tatoeba", "CC BY 2.0 FR", "full")
     word = Word("w:1", ("飲む",), ("のむ",), ("to drink",), common=True)
-    page = Page("teiru", "form", "ている", "ている", "V-ている", "te", "key", "body")
+    page = Page("teiru", "form", "ている", "ている", "V-ている", "te", "key", "body", ("a",))
     write_pack(path, {}, [source], [word], [], [Passage("a", "tatoeba", 1, "飲む。")], [])
     write_texts(
         path, {"a": "I drink."}, {"w:1": [["to drink", "to swallow"], ["to smoke"]]}, [page]

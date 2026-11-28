@@ -23,7 +23,9 @@ class Page:
     label: str | None
     form: str | None
     key: str | None
+    # What the learner reads; the lesson's examples are kept apart, as passages.
     body: str
+    examples: tuple[str, ...]
 
 
 def write_texts(
@@ -39,8 +41,21 @@ def write_texts(
             ((word, json.dumps(glosses, ensure_ascii=False)) for word, glosses in senses.items()),
         )
         db.executemany(
-            "INSERT INTO pages VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-            ((p.id, p.kind, p.name, p.written, p.label, p.form, p.key, p.body) for p in pages),
+            "INSERT INTO pages VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                (
+                    p.id,
+                    p.kind,
+                    p.name,
+                    p.written,
+                    p.label,
+                    p.form,
+                    p.key,
+                    p.body,
+                    json.dumps(p.examples),
+                )
+                for p in pages
+            ),
         )
         db.commit()
 
@@ -62,7 +77,10 @@ def read_senses(db: sqlite3.Connection, word: str) -> tuple[tuple[str, ...], ...
 
 def read_page(db: sqlite3.Connection, id: str) -> Page | None:
     row = db.execute("SELECT * FROM pages WHERE id = ?", (id,)).fetchone()
-    return None if row is None else Page(*row)
+    if row is None:
+        return None
+    *fields, examples = row
+    return Page(*fields, examples=tuple(json.loads(examples)))
 
 
 def read_word(db: sqlite3.Connection, id: str) -> Word | None:

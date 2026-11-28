@@ -2,6 +2,7 @@
 	import type { Step } from '../../api/client';
 	import Japanese from '../../ui/Japanese.svelte';
 	import Label from '../../ui/Label.svelte';
+	import Prose from '../../ui/Prose.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
 	import Examples from './Examples.svelte';
@@ -18,13 +19,10 @@
 	<Stack gap="tight">
 		{#if item.written !== null}<Japanese size="word">{item.written}</Japanese>{/if}
 		<Text size="title" bold>{item.name}</Text>
-		{#if item.key !== null}<Text size="lead">{item.key}</Text>{/if}
+		{#if item.lesson.length === 0 && item.key !== null}<Text size="lead">{item.key}</Text>{/if}
 	</Stack>
-	{#if item.lesson.trim() !== ''}
-		<Text verbatim>{item.lesson}</Text>
-	{:else if item.form !== null && item.form.body.trim() !== ''}
-		<Text verbatim>{item.form.body}</Text>
-	{/if}
+	{#if item.form !== null && item.form.body.length > 0}<Prose blocks={item.form.body} />{/if}
+	{#if item.lesson.length > 0}<Prose blocks={item.lesson} />{/if}
 {:else}
 	<Stack gap="tight">
 		<Japanese size="word">{item.spellings[0] ?? item.readings[0]}</Japanese>
