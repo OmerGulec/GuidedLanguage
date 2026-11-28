@@ -25,7 +25,7 @@ Each part must be at least as good as the app that does it best:
 Today lists three steps. Continue runs the next one; each is one screen and ends back on Today.
 
 1. **Reviews.** Practice of what was learned on earlier days, and nothing else. Each card asks its question in words ("What does this word mean, and how is it read?") and its back says when to pass ("Pass if you had the reading and the main meaning").
-2. **New.** Learning. Each new item has one page, headed "New word" or "New grammar": the Japanese large, its reading and meaning, and real sentences with translations, the new part marked. Grammar pages explain the point (see Grammar teaching below). When all of today's items are met, a check: each once, in the order met, so each has the others between it and its check. A miss comes back once more at the end; everything else comes back on later days.
+2. **New.** Learning. Each new item has one page, headed "New word" or "New grammar": the Japanese large, its reading and meaning, and real sentences with translations, the new part marked. Grammar pages explain the point (see Grammar teaching below). When all of today's items are met, a check: each once, in the order met, so each has the others between it and its check. A miss comes back at the end, until passed; everything else comes back on later days.
 3. **Reading.** Three real sentences the learner understands entirely or but for one thing. The translation stays hidden until asked; any word can be tapped.
 
 Then: done for today, and how much of the library the learner can now read. Read more opens the Library.
@@ -48,7 +48,7 @@ From the simulator: a learner starting from nothing, 10 new items a day (at most
 | Day 90 | 787 | 108 | 88 | 48,230 (21%) | 127,369 (55%) | 20 min |
 | Day 180 | 1,659 | 134 | 118 | 82,881 (36%) | 166,397 (71%) | 25 min |
 
-Of 232,824 library sentences with translations. Day 1 in the simulator spent a grammar place on a system page; with systems gone (approved 28 November), day 1 has its first grammar.
+Of 232,824 library sentences with translations. Day 1 in the simulator spent a grammar place on a system page; with systems gone (built 28 November), day 1 has its first grammar.
 
 What reading looks like: on day 1, 私よ！ (It's me!); in the first week, 行くよ。 (I'm going.) and とっても好きよ。 (I like it very much.); at a month, 何してるの？ (What are you doing?); at three months, 私は眠らなければなりません。 (I have to go to sleep.).
 
@@ -70,7 +70,7 @@ What the path still lacks to reach it:
 
 ## Where the app falls short of this today
 
-1. Day 1 itself: systems shown as steps, new items without examples, practice and learning mixed in one session, code names and source numbers on cards, a word tested seconds after it is shown. Being fixed (approved 28 November).
+1. Day 1 itself: systems shown as steps, new items without examples, practice and learning mixed in one session, code names and source numbers on cards, a word tested seconds after it is shown. Fixed 28 November; `npm run walkthrough` checks each of these.
 2. Grammar teaching: only ている has a lesson. Every other point has a one-line summary.
 3. Formations (the verb forms) have no practice card that works. Until they do, their page teaches them, and the grammar built on them practises them.
 4. Reading: the Library is not built, and the reading choice favours the shortest sentences (行くよ。 tops it for weeks). It should favour sentences that use what was learned recently, at a length that grows.
