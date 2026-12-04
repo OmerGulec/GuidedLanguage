@@ -133,6 +133,11 @@ export class Walk {
 		expect(lines.join(' ')).not.toMatch(/tatoeba|\d{5,}|##|\*\*|\]\(/);
 	}
 
+	/** A word card's answer shows the word's reading once, not over the word in its sentence. */
+	async expectNoReadingOverTheWord(): Promise<void> {
+		await expect(this.phone.locator('main mark rt')).toHaveCount(0);
+	}
+
 	async end(): Promise<void> {
 		for (const context of this.contexts) await context.close();
 	}

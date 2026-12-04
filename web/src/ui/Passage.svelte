@@ -1,38 +1,26 @@
 <script lang="ts">
-	interface Mark {
-		start: number;
-		end: number;
+	import Printed from './Printed.svelte';
+	import { cut, within, type Span } from './spans';
+
+	interface Ruby extends Span {
+		kana: string;
 	}
 
 	interface Props {
 		text: string;
+		/** Readings printed over kanji. */
+		ruby?: Ruby[];
 		/** Where the item being studied stands in the text. */
-		marks?: Mark[];
+		marks?: Span[];
 	}
 
-	let { text, marks = [] }: Props = $props();
+	let { text, ruby = [], marks = [] }: Props = $props();
 
-	interface Run {
-		text: string;
-		marked: boolean;
-	}
-
-	const runs = $derived.by(() => {
-		const found: Run[] = [];
-		let reached = 0;
-		for (const mark of [...marks].sort((a, b) => a.start - b.start)) {
-			if (mark.start < reached) continue;
-			if (mark.start > reached) found.push({ text: text.slice(reached, mark.start), marked: false });
-			found.push({ text: text.slice(mark.start, mark.end), marked: true });
-			reached = mark.end;
-		}
-		if (reached < text.length) found.push({ text: text.slice(reached), marked: false });
-		return found;
-	});
+	const runs = $derived(cut(text, marks));
 </script>
 
 <p lang="ja">
-	{#each runs as run, n (n)}{#if run.marked}<mark>{run.text}</mark>{:else}{run.text}{/if}{/each}
+	{#each runs as run, n (n)}{#if run.span !== null}<mark><Printed text={run.text} ruby={within(ruby, run.start, run.end)} /></mark>{:else}<Printed text={run.text} ruby={within(ruby, run.start, run.end)} />{/if}{/each}
 </p>
 
 <style>

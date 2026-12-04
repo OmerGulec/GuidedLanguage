@@ -3,6 +3,7 @@
 	import Japanese from '../../ui/Japanese.svelte';
 	import Label from '../../ui/Label.svelte';
 	import Passage from '../../ui/Passage.svelte';
+	import Printed from '../../ui/Printed.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
 	import { marks, readings } from './marks';
@@ -34,7 +35,7 @@
 		</Stack>
 		{#if passage !== null}
 			<Stack gap="tight">
-				<Passage text={passage.text} marks={marks(passage, item.id)} />
+				<Passage text={passage.text} ruby={passage.ruby} marks={marks(passage, item.id)} />
 				{#if passage.translation !== null}<Text italic>{passage.translation}</Text>{/if}
 			</Stack>
 		{/if}
@@ -49,16 +50,22 @@
 	{/if}
 {:else}
 	{#if passage !== null}
-		<Passage text={passage.text} marks={card.marked ? marks(passage, item.id) : []} />
+		<Passage
+			text={passage.text}
+			ruby={passage.ruby}
+			marks={card.marked ? marks(passage, item.id) : []}
+		/>
 	{:else}
-		<Japanese size="word">{item.written ?? item.name}</Japanese>
+		<Japanese size="word"><Printed {...item.written ?? item.name} /></Japanese>
 	{/if}
 	{#if shown}
 		<Stack gap="tight">
 			{#if passage?.translation}<Text italic size="lead">{passage.translation}</Text>{/if}
-			{#if item.written !== null}<Japanese size="title">{item.written}</Japanese>{/if}
-			<Text bold>{item.name}</Text>
-			{#if item.key !== null}<Text>{item.key}</Text>{/if}
+			{#if item.written !== null}
+				<Japanese size="title"><Printed {...item.written} /></Japanese>
+			{/if}
+			<Text bold><Printed {...item.name} /></Text>
+			{#if item.key !== null}<Text><Printed {...item.key} /></Text>{/if}
 		</Stack>
 	{/if}
 {/if}

@@ -13,7 +13,11 @@
 		<Label>In real sentences</Label>
 		{#each examples as example (example.passage.id)}
 			<Stack gap="tight">
-				<Passage text={example.passage.text} marks={example.marks} />
+				<Passage
+					text={example.passage.text}
+					ruby={example.passage.ruby}
+					marks={example.marks}
+				/>
 				{#if example.passage.translation !== null}
 					<Text italic>{example.passage.translation}</Text>
 				{/if}

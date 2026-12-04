@@ -22,7 +22,11 @@
 </Stack>
 {#if meeting.passage !== null}
 	<Stack gap="tight">
-		<Passage text={meeting.passage.text} marks={marks(meeting.passage, item.id)} />
+		<Passage
+			text={meeting.passage.text}
+			ruby={meeting.passage.ruby}
+			marks={marks(meeting.passage, item.id)}
+		/>
 		{#if meeting.passage.translation !== null}
 			<Text italic>{meeting.passage.translation}</Text>
 		{/if}

@@ -44,6 +44,8 @@
 	--type-figure: 1.9rem;
 	--type-sentence: 2.55rem;
 	--type-word: 7.3rem;
+	/* Readings over kanji, against the text they are printed over. */
+	--type-ruby: 0.5em;
 	--tracking-label: 0.05em;
 
 	--space-1: 0.25rem;

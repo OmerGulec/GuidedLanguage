@@ -1,11 +1,19 @@
 <script lang="ts">
+	import Printed from './Printed.svelte';
+	import type { Span } from './spans';
+
+	interface Ruby extends Span {
+		kana: string;
+	}
+
 	interface Run {
 		text: string;
 		bold: boolean;
+		ruby: Ruby[];
 	}
 
 	type Block =
-		| { kind: 'heading'; text: string }
+		| { kind: 'heading'; text: string; ruby: Ruby[] }
 		| { kind: 'paragraph'; runs: Run[] }
 		| { kind: 'list'; numbered: boolean; items: Run[][] };
 
@@ -13,13 +21,13 @@
 </script>
 
 {#snippet line(runs: Run[])}
-	{#each runs as run, n (n)}{#if run.bold}<b>{run.text}</b>{:else}{run.text}{/if}{/each}
+	{#each runs as run, n (n)}{#if run.bold}<b><Printed {...run} /></b>{:else}<Printed {...run} />{/if}{/each}
 {/snippet}
 
 <div>
 	{#each blocks as block, n (n)}
 		{#if block.kind === 'heading'}
-			<h2>{block.text}</h2>
+			<h2><Printed {...block} /></h2>
 		{:else if block.kind === 'paragraph'}
 			<p>{@render line(block.runs)}</p>
 		{:else if block.numbered}

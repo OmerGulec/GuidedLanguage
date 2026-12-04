@@ -20,6 +20,7 @@ for (const learner of FIRST_DAYS) {
 
 		const seen: string[] = [];
 		let missed = false;
+		let readings = 0;
 		for (let n = 0; n < LONGEST_NEW; n++) {
 			const screen = await walk.screen();
 			await walk.expectPlainWords();
@@ -33,6 +34,7 @@ for (const learner of FIRST_DAYS) {
 				expect(lines).toContain(`New ${kind}`);
 				await expect(walk.phone.locator('main [lang=ja]').first()).toBeVisible();
 				if (kind === 'grammar') expect(lines).toContain('In real sentences');
+				readings += await walk.phone.locator('main rt').count();
 				const count = seen.filter((s) => s === kind).length;
 				if (kind === 'grammar' || count === 0) await walk.shot(`2-new-${kind}-${count + 1}`);
 				seen.push(kind);
@@ -43,13 +45,17 @@ for (const learner of FIRST_DAYS) {
 			expect(screen).toBe('card');
 			if (!seen.includes('card')) await walk.shot('3-check');
 			seen.push('card');
+			const asksWord = (await walk.lines()).includes(QUESTIONS.word);
 			await walk.press('Show');
+			if (asksWord) await walk.expectNoReadingOverTheWord();
 			if (seen.filter((s) => s === 'card').length === 1) await walk.shot('4-check-answer');
 			// The first check is missed once, so its retry shows at the end.
 			await walk.press(missed ? 'Pass' : 'Fail');
 			missed = true;
 		}
 
+		// A beginner reads kana only, so the kanji they meet carry readings.
+		expect(readings).toBeGreaterThan(0);
 		expect(await walk.screen()).toBe('done');
 		await walk.shot('5-new-done');
 		await walk.press('Continue');
@@ -74,6 +80,7 @@ test('reviews: practice only, each card asking its question in words', async ({
 		expect(Object.values(QUESTIONS).some((asked) => lines.includes(asked))).toBe(true);
 		if (n === 0) await walk.shot('2-card');
 		await walk.press('Show');
+		if (lines.includes(QUESTIONS.word)) await walk.expectNoReadingOverTheWord();
 		if (n === 0) await walk.shot('3-card-answer');
 		await walk.press(n === 2 ? 'Fail' : 'Pass');
 		if (n === 4) await walk.phone.getByRole('button', { name: 'Undo' }).click();
