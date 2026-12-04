@@ -32,7 +32,7 @@ class LearnerSettings(BaseModel):
     reading_per_day: Annotated[int, Field(ge=0)] = _DEFAULTS.reading_per_day
     # Readings printed over the text: never, over words not yet known, or over every word
     # written in kanji. A tap is a lookup either way.
-    readings: Literal["off", "unknown", "kanji"] = "off"
+    readings: Literal["off", "unknown", "kanji"] = "unknown"
 
 
 def learner_settings(server: Server, account: int) -> LearnerSettings:
