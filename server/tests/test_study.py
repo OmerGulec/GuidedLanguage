@@ -130,7 +130,14 @@ def test_a_word_is_met_as_listed_and_said_in_the_translation_where_a_passage_off
     def passage(id: str, text: str, translation: str, start: int, end: int) -> PassageView:
         span = Span(start=start, end=end, status="unknown", items=[suru.id])
         return PassageView(
-            id=id, text=text, translation=translation, source="", position=0, spans=[span], items={}
+            id=id,
+            text=text,
+            translation=translation,
+            source="",
+            position=0,
+            spans=[span],
+            ruby=[],
+            items={},
         )
 
     command = passage("p0", "休息しろ。", "Rest, don't overdo it.", 2, 4)

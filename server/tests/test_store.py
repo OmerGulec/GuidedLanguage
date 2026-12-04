@@ -5,7 +5,17 @@ from store.pack import (
     read_pack,
     write_pack,
 )
-from store.texts import Page, open_texts, read_page, read_senses, read_translation, write_texts
+from store.texts import (
+    Page,
+    Ruby,
+    open_texts,
+    read_page,
+    read_page_ruby,
+    read_ruby,
+    read_senses,
+    read_translation,
+    write_texts,
+)
 
 
 def test_read_pack_merges_sound_spellings_and_keeps_kanji_spellings(tmp_path: Path) -> None:
@@ -57,8 +67,15 @@ def test_texts_for_the_learner_come_back_as_written(tmp_path: Path) -> None:
     word = Word("w:1", ("飲む",), ("のむ",), ("to drink",), common=True)
     page = Page("teiru", "form", "ている", "ている", "V-ている", "te", "key", "body", ("a",))
     write_pack(path, {}, [source], [word], [], [Passage("a", "tatoeba", 1, "飲む。")], [])
+    drink = Ruby(0, 1, "の", Column("w:1", "飲む"))
+    name = Ruby(0, 2, "たなか", None)
     write_texts(
-        path, {"a": "I drink."}, {"w:1": [["to drink", "to swallow"], ["to smoke"]]}, [page]
+        path,
+        {"a": "I drink."},
+        {"w:1": [["to drink", "to swallow"], ["to smoke"]]},
+        [page],
+        {"a": [drink]},
+        {"田中さん": [name]},
     )
 
     db = open_texts(path)
@@ -67,3 +84,6 @@ def test_texts_for_the_learner_come_back_as_written(tmp_path: Path) -> None:
     assert read_senses(db, "w:1") == (("to drink", "to swallow"), ("to smoke",))
     assert read_page(db, "teiru") == page
     assert read_page(db, "teiru.ongoing") is None
+    assert read_ruby(db, "a") == [drink]
+    assert read_page_ruby(db, "田中さん") == [name]
+    assert read_page_ruby(db, "田中") == []

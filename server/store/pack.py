@@ -35,6 +35,16 @@ CREATE INDEX occurrences_by_item ON occurrences (item);
 CREATE INDEX occurrences_by_passage ON occurrences (passage);
 CREATE TABLE translations (passage TEXT PRIMARY KEY REFERENCES passages, text TEXT NOT NULL);
 CREATE TABLE senses (word TEXT PRIMARY KEY REFERENCES words, glosses TEXT NOT NULL);
+CREATE TABLE ruby (
+    passage TEXT NOT NULL REFERENCES passages, start INTEGER NOT NULL, end INTEGER NOT NULL,
+    kana TEXT NOT NULL, item TEXT, spelling TEXT
+);
+CREATE INDEX ruby_by_passage ON ruby (passage);
+CREATE TABLE page_ruby (
+    text TEXT NOT NULL, start INTEGER NOT NULL, end INTEGER NOT NULL, kana TEXT NOT NULL,
+    item TEXT, spelling TEXT
+);
+CREATE INDEX page_ruby_by_text ON page_ruby (text);
 CREATE TABLE pages (
     id TEXT PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL, written TEXT, label TEXT,
     form TEXT, key TEXT, body TEXT NOT NULL, examples TEXT NOT NULL
@@ -104,6 +114,8 @@ def sample_pack(source: Path, target: Path, every: int) -> None:
                 WHERE passage IN (SELECT id FROM passages);
             INSERT INTO senses SELECT * FROM source.senses WHERE word IN (SELECT id FROM words);
             INSERT INTO pages SELECT * FROM source.pages;
+            INSERT INTO ruby SELECT * FROM source.ruby WHERE passage IN (SELECT id FROM passages);
+            INSERT INTO page_ruby SELECT * FROM source.page_ruby;
         """)
         db.commit()
         db.execute("DETACH DATABASE source")

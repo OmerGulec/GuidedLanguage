@@ -1,27 +1,35 @@
-from api.library import grammar_view, load_library, passage_view
-from core.events import Marked
+from api.library import Viewer, grammar_view, load_library, passage_view
+from api.ruby import Printed
+from api.settings import Readings
+from core.events import Event, Marked
 from core.state import derive
 from core.values import values
 from store.pack import read_unsettled_forms
+from store.texts import Ruby, read_ruby
 from tests.history import TOKYO, at, event
 from tests.packs import FIXTURE
 
 LIBRARY = load_library(FIXTURE, TOKYO)
 
 
+def viewer(events: list[Event], readings: Readings) -> Viewer:
+    state = derive(events, TOKYO)
+    return Viewer(state, values(state, LIBRARY.pack, TOKYO, at(2, 4), "reading"), readings)
+
+
+def knowing(item: str) -> list[Event]:
+    return [event(at(1, 8), Marked(item, "known", "hand"))]
+
+
 def test_an_unsettled_form_lists_the_uses_taught_never_one_marked_ignored() -> None:
     form = next(f for f in read_unsettled_forms(FIXTURE) if len(f.uses) >= 2)
     known, ignored = form.uses[:2]
-    state = derive(
-        [
-            event(at(1, 8), Marked(known, "known", "hand")),
-            event(at(1, 8), Marked(ignored, "ignored", "hand")),
-        ],
-        TOKYO,
-    )
-    reading = values(state, LIBRARY.pack, TOKYO, at(2, 4), "reading")
+    events = [
+        event(at(1, 8), Marked(known, "known", "hand")),
+        event(at(1, 8), Marked(ignored, "ignored", "hand")),
+    ]
 
-    view = passage_view(LIBRARY, form.passage, state, reading)
+    view = passage_view(LIBRARY, form.passage, viewer(events, "unknown"), None)
     assert view is not None
     span = next(span for span in view.spans if span.start == form.start)
     assert span.items == [known]
@@ -29,9 +37,56 @@ def test_an_unsettled_form_lists_the_uses_taught_never_one_marked_ignored() -> N
 
 
 def test_every_use_is_written_as_itself_or_its_form() -> None:
-    views = [grammar_view(LIBRARY, id) for id in LIBRARY.pack.grammar]
+    nobody = viewer([], "unknown")
+    views = [grammar_view(LIBRARY, id, nobody) for id in LIBRARY.pack.grammar]
     uses = [view for view in views if view is not None and view.grammar == "use"]
 
     assert len(uses) > 100
     assert all(view.written is not None for view in uses)
-    assert next(view for view in uses if view.id == "noni.despite").written == "のに"
+    assert next(view for view in uses if view.id == "noni.despite").written == Printed(
+        text="のに", ruby=[]
+    )
+
+
+def two_words_in_kanji() -> tuple[str, list[Ruby], list[str]]:
+    """A passage with two words written in kanji that cards can teach, its ruby and the words."""
+    for passage in LIBRARY.pack.passages:
+        found = read_ruby(LIBRARY.db, passage)
+        words = [r.word.item for r in found if r.word is not None and r.word in LIBRARY.columns]
+        if len(set(words)) >= 2:
+            return passage, found, words
+    raise AssertionError("the fixture has no passage with two words in kanji")
+
+
+def starts(found: list[Ruby], leaving: str | None = None) -> set[int]:
+    return {r.start for r in found if r.word is None or r.word.item != leaving}
+
+
+def test_readings_are_printed_over_words_not_yet_known() -> None:
+    passage, found, (known, *_) = two_words_in_kanji()
+
+    def printed(readings: Readings) -> set[int]:
+        view = passage_view(LIBRARY, passage, viewer(knowing(known), readings), None)
+        assert view is not None
+        return {r.start for r in view.ruby}
+
+    assert printed("off") == set()
+    assert printed("kanji") == starts(found)
+    assert printed("unknown") == starts(found, leaving=known)
+
+
+def test_no_reading_is_printed_over_what_a_card_asks_about() -> None:
+    passage, found, (asked, *_) = two_words_in_kanji()
+
+    view = passage_view(LIBRARY, passage, viewer([], "kanji"), asked)
+    assert view is not None
+    assert {r.start for r in view.ruby} == starts(found, leaving=asked)
+
+
+def test_a_page_prints_readings_over_its_japanese_where_it_stands() -> None:
+    key = grammar_view(LIBRARY, "no.link", viewer([], "unknown"))
+    assert key is not None and key.key is not None
+
+    over = {key.key.text[r.start : r.end]: r.kana for r in key.key.ruby}
+    assert over["私"] == "わたし"
+    assert over["日本"] == "にほん"

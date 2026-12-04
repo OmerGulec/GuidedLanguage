@@ -1,5 +1,5 @@
 """What the learner reads from a pack and core never does: translations, every sense of a word,
-grammar pages, and passages with their items for display."""
+grammar pages, readings over kanji, and passages with their items for display."""
 
 import json
 import sqlite3
@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
-from core.pack import Occurrence, Passage, Word
+from core.pack import Column, Occurrence, Passage, Word
 
 
 @dataclass(frozen=True, slots=True)
@@ -28,12 +28,26 @@ class Page:
     examples: tuple[str, ...]
 
 
+@dataclass(frozen=True, slots=True)
+class Ruby:
+    """A reading printed over kanji at a span of a text, and the word it belongs to there, as the
+    column its value is kept under; none for names and numbers."""
+
+    start: int
+    end: int
+    kana: str
+    word: Column | None
+
+
 def write_texts(
     path: Path,
     translations: Mapping[str, str],
     senses: Mapping[str, Sequence[Sequence[str]]],
     pages: Iterable[Page],
+    ruby: Mapping[str, Sequence[Ruby]],
+    page_ruby: Mapping[str, Sequence[Ruby]],
 ) -> None:
+    """Ruby is kept per passage, and per run of Japanese in the pages' text."""
     with closing(sqlite3.connect(path)) as db:
         db.executemany("INSERT INTO translations VALUES (?, ?)", translations.items())
         db.executemany(
@@ -57,7 +71,22 @@ def write_texts(
                 for p in pages
             ),
         )
+        db.executemany(
+            "INSERT INTO ruby VALUES (?, ?, ?, ?, ?, ?)",
+            (_ruby_row(passage, r) for passage, found in ruby.items() for r in found),
+        )
+        db.executemany(
+            "INSERT INTO page_ruby VALUES (?, ?, ?, ?, ?, ?)",
+            (_ruby_row(text, r) for text, found in page_ruby.items() for r in found),
+        )
         db.commit()
+
+
+def _ruby_row(text: str, ruby: Ruby) -> tuple[str, int, int, str, str | None, str | None]:
+    word = ruby.word
+    if word is None:
+        return text, ruby.start, ruby.end, ruby.kana, None, None
+    return text, ruby.start, ruby.end, ruby.kana, word.item, word.spelling
 
 
 def open_texts(path: Path) -> sqlite3.Connection:
@@ -110,3 +139,24 @@ def read_occurrences(db: sqlite3.Connection, passage: str) -> list[Occurrence]:
         "SELECT * FROM occurrences WHERE passage = ? ORDER BY start, end", (passage,)
     ).fetchall()
     return [Occurrence(p, i, s, bool(ph), start, end, pr) for p, i, s, ph, start, end, pr in rows]
+
+
+def read_ruby(db: sqlite3.Connection, passage: str) -> list[Ruby]:
+    rows = db.execute(
+        "SELECT start, end, kana, item, spelling FROM ruby WHERE passage = ? ORDER BY start",
+        (passage,),
+    ).fetchall()
+    return [_ruby(*row) for row in rows]
+
+
+def read_page_ruby(db: sqlite3.Connection, text: str) -> list[Ruby]:
+    """The ruby of a run of Japanese in a page."""
+    rows = db.execute(
+        "SELECT start, end, kana, item, spelling FROM page_ruby WHERE text = ? ORDER BY start",
+        (text,),
+    ).fetchall()
+    return [_ruby(*row) for row in rows]
+
+
+def _ruby(start: int, end: int, kana: str, item: str | None, spelling: str | None) -> Ruby:
+    return Ruby(start, end, kana, None if item is None else Column(item, spelling))

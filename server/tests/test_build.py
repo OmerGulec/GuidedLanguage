@@ -2,11 +2,15 @@ from pathlib import Path
 
 import pytest
 
+from api.prose import blocks
+from api.ruby import Ruby
 from langs.ja.analyser import Analyser, Lexicon, read_readings
 from langs.ja.dictionary import read_jmdict
 from langs.ja.grammar import Grammar, read_rules
-from pipeline.build import grammar_occurrences, translations, words_outside
+from langs.ja.ruby import japanese
+from pipeline.build import grammar_occurrences, page_japanese, translations, words_outside
 from pipeline.grammar import RULES
+from pipeline.lessons import GRAMMAR, read_lessons
 
 FIXTURES = Path(__file__).parent / "fixtures"
 READINGS = Path(__file__).parents[2] / "content" / "ja" / "readings.tsv"
@@ -30,7 +34,10 @@ def grammar() -> Grammar:
 def words(text: str, analyser: Analyser, lexicon: Lexicon, grammar: Grammar) -> list[str]:
     tokens = analyser.tokens(text)
     forms = [form for form in grammar.find(tokens) if form.uses]
-    return [token.surface for token, _ in words_outside(forms, tokens, lexicon)]
+    return [
+        token.surface
+        for token, _ in words_outside(forms, tokens, list(lexicon.words(tokens)), lexicon)
+    ]
 
 
 def test_words_a_form_is_made_of_are_left_to_it_and_words_it_frames_stay(
@@ -68,3 +75,20 @@ def test_each_sentence_takes_its_oldest_translation() -> None:
     english = [(20, "older"), (30, "newer"), (40, "only"), (60, "not wanted")]
 
     assert translations(links, english, wanted={1, 2, 3}) == {1: "older", 2: "only"}
+
+
+def test_every_run_of_japanese_a_page_serves_has_its_ruby_built() -> None:
+    lessons = read_lessons(GRAMMAR).values()
+    served: set[str] = set()
+
+    def record(text: str) -> list[Ruby]:
+        served.update(text[start:end] for start, end in japanese(text))
+        return []
+
+    for lesson in lessons:
+        for text in (lesson.header.name, lesson.header.written, lesson.header.key):
+            record(text or "")
+        blocks(lesson.text, record)
+
+    assert len(served) > 100
+    assert served <= page_japanese(lessons)

@@ -5,10 +5,11 @@ from collections.abc import Iterable, Iterator, Mapping, Sequence, Set
 from datetime import UTC, datetime
 from pathlib import Path
 
-from core.pack import GrammarItem, Occurrence, Passage, Source, Word, passage_id
+from core.pack import Column, GrammarItem, Occurrence, Passage, Source, Word, passage_id
+from langs.ja import ruby as analysed
 from langs.ja.analyser import Analyser, Lexicon, Link, Token, read_readings, word
 from langs.ja.checks import check_links
-from langs.ja.dictionary import read_jmdict
+from langs.ja.dictionary import Entry, read_jmdict
 from langs.ja.grammar import Found, Grammar, read_rules
 from pipeline import grammar as grammar_rules
 from pipeline.labels import SAMPLES, Place, read_agreed
@@ -16,7 +17,7 @@ from pipeline.lessons import GRAMMAR, Lesson, read_lessons
 from pipeline.splits import SPLITS, read_splits, split
 from store.pack import write_pack
 from store.paths import CONTENT, DATA, PACK
-from store.texts import Page, write_texts
+from store.texts import Page, Ruby, write_texts
 
 JMDICT_URL = "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz"
 TATOEBA_URL = "https://downloads.tatoeba.org/exports/per_language/jpn/jpn_sentences.tsv.bz2"
@@ -87,14 +88,16 @@ def build() -> None:
     unresolved: set[str] = set()
     passages: dict[str, Passage] = {}
     occurrences: list[Occurrence] = []
+    passage_ruby: dict[str, list[Ruby]] = {}
     for number, text in tatoeba_sentences(fetch(TATOEBA_URL)):
         pid = passage_id(TATOEBA.id, text)
         if pid in passages:
             continue
         passages[pid] = Passage(pid, TATOEBA.id, number, text)
         tokens = analyser.tokens(text)
+        found = list(lexicon.words(tokens))
         forms = [form for form in grammar.find(tokens) if form.uses]
-        for token, link in words_outside(forms, tokens, lexicon):
+        for token, link in words_outside(forms, tokens, found, lexicon):
             if link.item not in words:
                 words[link.item] = lexicon.unresolved(token)
                 unresolved.add(link.item)
@@ -102,6 +105,7 @@ def build() -> None:
                 Occurrence(pid, link.item, link.spelling, link.phonetic, token.start, token.end, 1)
             )
         occurrences += grammar_occurrences(pid, text, forms, weights, labels)
+        passage_ruby[pid] = [stored(r) for r in analysed.ruby(tokens, found, lexicon)]
     meta = {
         "built": datetime.now(UTC).isoformat(timespec="seconds"),
         "analyser": "fugashi + unidic-lite",
@@ -119,6 +123,8 @@ def build() -> None:
         {p.id: english[p.position] for p in passages.values() if p.position in english},
         {word(entry).id: entry.senses for entry in entries},
         [page(lesson, sentences) for lesson in lessons],
+        passage_ruby,
+        page_ruby(lessons, analyser, lexicon),
     )
     report(words, unresolved, len(passages), occurrences)
     print(f"written {PACK}")
@@ -138,14 +144,47 @@ def build() -> None:
 
 
 def words_outside(
-    forms: Iterable[Found], tokens: Sequence[Token], lexicon: Lexicon
+    forms: Iterable[Found],
+    tokens: Sequence[Token],
+    words: Iterable[tuple[Token, Entry | None]],
+    lexicon: Lexicon,
 ) -> Iterator[tuple[Token, Link]]:
     """Each word with its link, less those that are part of a grammar form (こと and できる in
     ことができる). A word a form only frames stays a word (待つ in お待ちになる)."""
     taken = [(tokens[i].start, tokens[i].end) for f in forms for i in f.tokens if i not in f.words]
-    for token, entry in lexicon.words(tokens):
+    for token, entry in words:
         if not any(start < token.end and token.start < end for start, end in taken):
             yield token, lexicon.link(token, entry)
+
+
+def page_ruby(
+    lessons: Iterable[Lesson], analyser: Analyser, lexicon: Lexicon
+) -> dict[str, list[Ruby]]:
+    """The ruby of each run of Japanese in the pages."""
+    found: dict[str, list[Ruby]] = {}
+    for run in page_japanese(lessons):
+        tokens = analyser.tokens(run)
+        words = list(lexicon.words(tokens))
+        found[run] = [stored(r) for r in analysed.ruby(tokens, words, lexicon)]
+    return found
+
+
+def page_japanese(lessons: Iterable[Lesson]) -> set[str]:
+    """Each run of Japanese in what a page shows: its name, written form, key and text. Markup
+    is never Japanese, so a run found in the Markdown is one the server finds in its blocks."""
+    shown = (
+        text
+        for lesson in lessons
+        for text in (lesson.header.name, lesson.header.written, lesson.header.key, lesson.text)
+        if text is not None
+    )
+    return {text[start:end] for text in shown for start, end in analysed.japanese(text)}
+
+
+def stored(found: analysed.Ruby) -> Ruby:
+    link = found.word
+    word = None if link is None else Column(link.item, None if link.phonetic else link.spelling)
+    return Ruby(found.start, found.end, found.kana, word)
 
 
 def grammar_occurrences(

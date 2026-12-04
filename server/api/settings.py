@@ -15,6 +15,10 @@ from store.settings import read_settings, write_settings
 HOURS_IN_DAY = 24
 _DEFAULTS = Settings()
 
+# Readings printed over the text: never, over words not yet known, or over every word written in
+# kanji. A tap is a lookup either way.
+type Readings = Literal["off", "unknown", "kanji"]
+
 
 def _zone(name: str) -> str:
     if name not in available_timezones():
@@ -30,9 +34,7 @@ class LearnerSettings(BaseModel):
     grammar_cap: Annotated[int, Field(ge=0)] = _DEFAULTS.grammar_cap
     review_cap: Annotated[int, Field(ge=0)] = _DEFAULTS.review_cap
     reading_per_day: Annotated[int, Field(ge=0)] = _DEFAULTS.reading_per_day
-    # Readings printed over the text: never, over words not yet known, or over every word
-    # written in kanji. A tap is a lookup either way.
-    readings: Literal["off", "unknown", "kanji"] = "unknown"
+    readings: Readings = "unknown"
 
 
 def learner_settings(server: Server, account: int) -> LearnerSettings:

@@ -201,6 +201,12 @@ class Lexicon:
             return (token.written_reading, lemma_reading)
         return (lemma_reading,)
 
+    def reading_here(self, token: Token) -> str:
+        """How a token is read where it stands, with the analyser's unusual readings replaced
+        where the word is in its dictionary form (私 is わたし, not わたくし)."""
+        usual = self._readings.get((token.lemma, token.reading))
+        return usual if usual is not None and token.surface == token.base else token.surface_reading
+
     def words(self, tokens: Sequence[Token]) -> Iterator[tuple[Token, Entry | None]]:
         """Each word with its entry. A run of tokens that JMdict lists as one word, such as お茶
         or 日本語, becomes one token; the longest such run wins."""

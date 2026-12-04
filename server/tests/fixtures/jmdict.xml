@@ -3090,4 +3090,27 @@
 <gloss>to be moved to tears</gloss>
 </sense>
 </entry>
+<entry>
+<ent_seq>1311300</ent_seq>
+<k_ele>
+<keb>私たち</keb>
+<ke_pri>ichi1</ke_pri>
+</k_ele>
+<k_ele>
+<keb>私達</keb>
+<ke_pri>spec1</ke_pri>
+</k_ele>
+<r_ele>
+<reb>わたしたち</reb>
+<re_pri>ichi1</re_pri>
+</r_ele>
+<r_ele>
+<reb>わたくしたち</reb>
+</r_ele>
+<sense>
+<pos>&pn;</pos>
+<gloss>we</gloss>
+<gloss>us</gloss>
+</sense>
+</entry>
 </JMdict>

@@ -23,12 +23,13 @@ from api.library import (
     GrammarView,
     Library,
     PassageView,
+    Viewer,
     WordView,
     item_view,
     passage_view,
 )
 from api.server import Server
-from api.settings import core_settings, learner_settings
+from api.settings import Readings, core_settings, learner_settings
 from core.candidates import offered_item
 from core.cards import Card, Goal
 from core.days import next_boundary, study_day
@@ -135,10 +136,16 @@ class Day:
     # Values and unknowns for reading, at the next study-day boundary (013).
     reading: NDArray[np.float64]
     unknown: NDArray[np.float64]
+    readings: Readings
+
+    @property
+    def viewer(self) -> Viewer:
+        return Viewer(self.state, self.reading, self.readings)
 
 
 def planned(server: Server, library: Library, account: int, situation: Situation) -> Day:
-    settings = core_settings(learner_settings(server, account))
+    learner = learner_settings(server, account)
+    settings = core_settings(learner)
     state = server.learners.state(account, settings)
     now = server.clock()
     reading = values(state, library.pack, settings, next_boundary(now, settings), "reading")
@@ -153,7 +160,7 @@ def planned(server: Server, library: Library, account: int, situation: Situation
         settings,
         now,
     )
-    return Day(today, state, settings, study_day(now, settings), reading, unknown)
+    return Day(today, state, settings, study_day(now, settings), reading, unknown, learner.readings)
 
 
 @dataclass(frozen=True, slots=True)
@@ -218,13 +225,15 @@ def _step(
             [card], state, reading, unknown, library.pack, library.columns, library.eligible
         )
         passage = chosen[card]
-        return None if passage is None else passage_view(library, passage, state, reading)
+        if passage is None:
+            return None
+        return passage_view(library, passage, day.viewer, Card.parse(card).items[0])
 
     match first:
         case Ask(card=card):
             parsed = Card.parse(card)
             held = state.cards.get(card)
-            view = _view(library, parsed.items[0])
+            view = _view(library, parsed.items[0], day)
             grammar = isinstance(view, GrammarView)
             return CardStep(
                 card=card,
@@ -236,11 +245,13 @@ def _step(
             )
         case Teach(item=item, reason=reason):
             return PageStep(
-                reason=reason, item=_view(library, item), examples=_examples(item, day, library)
+                reason=reason,
+                item=_view(library, item, day),
+                examples=_examples(item, day, library),
             )
         case Meet(offer=offer):
             card = Card.parse(offer)
-            view = _view(library, card.items[0])
+            view = _view(library, card.items[0], day)
             assert isinstance(view, WordView), f"{offer} is met as a word"
             passage = _meeting_passage(card, view, day, library)
             return MeetingStep(
@@ -260,7 +271,7 @@ def _meeting_passage(card: Card, word: WordView, day: Day, library: Library) -> 
     found = examples(
         [column], MEETING_CHOICES, day.reading, day.unknown, library.pack, library.eligible
     )
-    views = (passage_view(library, passage, day.state, day.reading) for passage in found)
+    views = (passage_view(library, passage, day.viewer, None) for passage in found)
     return clearest([view for view in views if view is not None], word)
 
 
@@ -303,7 +314,7 @@ def _examples(item: str, day: Day, library: Library) -> list[Example]:
 
     shown: list[Example] = []
     for passage in found:
-        view = passage_view(library, passage, day.state, day.reading)
+        view = passage_view(library, passage, day.viewer, None)
         assert view is not None, f"{passage} was chosen but is missing"
         marks = [
             Mark(start=span.start, end=span.end)
@@ -326,7 +337,7 @@ def _spelling(card: Card, word: WordView) -> str:
     return card.spelling or word.readings[0]
 
 
-def _view(library: Library, item: str) -> WordView | GrammarView:
-    view = item_view(library, item)
+def _view(library: Library, item: str, day: Day) -> WordView | GrammarView:
+    view = item_view(library, item, day.viewer)
     assert view is not None, f"the plan offered {item}, which the pack lacks"
     return view

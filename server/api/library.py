@@ -2,6 +2,7 @@
 
 import sqlite3
 from collections import defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
@@ -11,17 +12,22 @@ from numpy.typing import NDArray
 from pydantic import BaseModel
 
 from api.prose import Block, blocks, taught
+from api.ruby import Printed, Ruby, chosen
+from api.settings import Readings
 from core.candidates import Ranking, ranking
 from core.pack import Column, Pack
 from core.passages import SETTLED
 from core.settings import Settings
 from core.state import State
+from langs.ja.ruby import japanese
 from store.pack import read_eligible, read_pack
 from store.texts import (
     open_texts,
     read_occurrences,
     read_page,
+    read_page_ruby,
     read_passage,
+    read_ruby,
     read_senses,
     read_translation,
     read_word,
@@ -49,9 +55,9 @@ class GrammarView(BaseModel):
     kind: Literal["grammar"] = "grammar"
     id: str
     grammar: Literal["use", "formation", "system"]
-    name: str
-    written: str | None
-    key: str | None
+    name: Printed
+    written: Printed | None
+    key: Printed | None
     lesson: list[Block]
     form: FormView | None
 
@@ -73,6 +79,7 @@ class PassageView(BaseModel):
     source: str
     position: int
     spans: list[Span]
+    ruby: list[Ruby]
     items: dict[str, WordView | GrammarView]
 
 
@@ -84,6 +91,16 @@ class Library:
     eligible: NDArray[np.bool_]
     columns: dict[Column, int]
     passages: dict[str, int]
+
+
+@dataclass(frozen=True, slots=True)
+class Viewer:
+    """Whom a view is made for: what they know, with their values for reading, and which
+    readings they see printed over kanji."""
+
+    state: State
+    values: NDArray[np.float64]
+    readings: Readings
 
 
 def load_library(path: Path, settings: Settings) -> Library:
@@ -109,32 +126,56 @@ def word_view(library: Library, id: str) -> WordView | None:
     )
 
 
-def grammar_view(library: Library, id: str) -> GrammarView | None:
+def grammar_view(library: Library, id: str, viewer: Viewer) -> GrammarView | None:
     page = read_page(library.db, id)
     if page is None or page.kind == "form":
         return None
     form = None if page.form is None else read_page(library.db, page.form)
     written = form.written if page.written is None and form is not None else page.written
+
+    def ruby(text: str) -> list[Ruby]:
+        return page_ruby(library, text, viewer)
+
+    def printed(text: str | None) -> Printed | None:
+        return None if text is None else Printed(text=text, ruby=ruby(text))
+
+    form_view = (
+        None if form is None else FormView(name=form.name, body=taught(blocks(form.body, ruby)))
+    )
     return GrammarView(
         id=id,
         grammar=page.kind,
-        name=page.name,
-        written=written,
-        key=page.key,
-        lesson=taught(blocks(page.body)),
-        form=None if form is None else FormView(name=form.name, body=taught(blocks(form.body))),
+        name=Printed(text=page.name, ruby=ruby(page.name)),
+        written=printed(written),
+        key=printed(page.key),
+        lesson=taught(blocks(page.body, ruby)),
+        form=form_view,
     )
 
 
-def item_view(library: Library, id: str) -> WordView | GrammarView | None:
-    return grammar_view(library, id) if id in library.pack.grammar else word_view(library, id)
+def item_view(library: Library, id: str, viewer: Viewer) -> WordView | GrammarView | None:
+    if id in library.pack.grammar:
+        return grammar_view(library, id, viewer)
+    return word_view(library, id)
+
+
+def page_ruby(library: Library, text: str, viewer: Viewer) -> list[Ruby]:
+    """The ruby a learner sees over the Japanese in a page's text."""
+    knows = _knows(library, viewer)
+    found: list[Ruby] = []
+    for start, end in japanese(text):
+        stored = read_page_ruby(library.db, text[start:end])
+        for r in chosen(stored, viewer.readings, knows):
+            found.append(Ruby(start=start + r.start, end=start + r.end, kana=r.kana))
+    return found
 
 
 def passage_view(
-    library: Library, id: str, state: State, values: NDArray[np.float64]
+    library: Library, id: str, viewer: Viewer, asked: str | None
 ) -> PassageView | None:
-    """A passage with every item in it, so a tap needs no further request. Values are the
-    learner's, for reading."""
+    """A passage with every item in it, so a tap needs no further request. No reading is
+    printed over the item a card asks about."""
+    state, values = viewer.state, viewer.values
     passage = read_passage(library.db, id)
     if passage is None:
         return None
@@ -151,7 +192,13 @@ def passage_view(
         value = min(_value(library, values, item, spelling) for item, _, spelling in found)
         spans.append(Span(start=start, end=end, status=_status(value), items=shown))
 
-    views = {item: item_view(library, item) for span in spans for item in span.items}
+    hidden = [(span.start, span.end) for span in spans if asked in span.items]
+    ruby = [
+        r
+        for r in chosen(read_ruby(library.db, id), viewer.readings, _knows(library, viewer))
+        if not any(start <= r.start and r.end <= end for start, end in hidden)
+    ]
+    views = {item: item_view(library, item, viewer) for span in spans for item in span.items}
     return PassageView(
         id=id,
         text=passage.text,
@@ -159,8 +206,20 @@ def passage_view(
         source=passage.source,
         position=passage.position,
         spans=spans,
+        ruby=ruby,
         items={item: view for item, view in views.items() if view is not None},
     )
+
+
+def _knows(library: Library, viewer: Viewer) -> Callable[[Column], bool]:
+    """Whether a learner knows a word in a spelling: its value is above zero, so its card was
+    passed and has not failed since (013)."""
+
+    def knows(column: Column) -> bool:
+        index = library.columns.get(column)
+        return index is not None and viewer.values[index] > 0
+
+    return knows
 
 
 def _value(library: Library, values: NDArray[np.float64], item: str, spelling: str | None) -> float:
