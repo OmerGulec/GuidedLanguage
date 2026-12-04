@@ -108,3 +108,7 @@ Checked against the saved text of all three sources. The four Tatoeba sentences 
 20. (a) Ownership as one relation, not always meant, is now the point all three make; that it is the use like 's is Tofugu's alone. The swap point moved to "Agreed by two": Tofugu says only that the main word comes last. (b) Part and whole moved to "Only one source"; kept in the lesson's list because the key names it. (c) Tofugu's line now says each relation has a short everyday phrase, and Imabi's notes it has by far the most examples. (d) "Not from these sources" now lists the "most often" sentence, the line about "my", what the form page rests on and the source of each name in Note 7.
 
 Not taken up: the check's remark on kanji readings. Whether the learner sees readings is a question for the app, not the lesson (the editor).
+
+## The owner's reading (4 December 2026)
+
+The Look-alikes section read as cryptic: paragraphs opening on bold labels ("English "of".", "The same person.") made a set of notes out of what should be explanation. Its points now sit where they belong, in plain sentences: 友達のケン is the last line of the list of what the first noun tells; the "of" order and the swapped pair join the paragraph on English; は gets a short section of its own, headed by what it compares. The content is unchanged, so the check above still holds.

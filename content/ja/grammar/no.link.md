@@ -22,18 +22,15 @@ What the first noun tells depends on the two nouns, not on の:
 - what kind, or what it is made of: 日本の車, a Japanese car; 木の机, a wooden desk
 - where or when: 東京の大学, a university in Tokyo; 学校の先生, a teacher at the school; 三時の電車, the three o'clock train
 - what it is part of: 車のドア, a car door; 家の屋根, the roof of the house
+- who someone is, when both nouns name the same person: 友達のケン, (my) friend Ken
 
-Where English uses 's, "of", an adjective or two nouns side by side, Japanese most often uses の.
+Where English uses 's, "of", an adjective or two nouns side by side, Japanese most often uses の. With "of", English puts the main noun first, but Japanese still puts it last: "the top of the mountain" is 山の上. So the order matters: 母の友達 is (my) mother's friend, and 友達の母 is (my) friend's mother.
 
 The two nouns with の act as one noun, so they take は or を like any other: 友達の本を読む, read (my) friend's book. They can be joined again: 友達の母の車, (my) friend's mother's car. 友達 describes 母, and 友達の母 describes 車.
 
-## Look-alikes
+## の and は
 
-**English "of".** With 's, English puts the main noun last, as Japanese does: (my) friend's book, 友達の本. With "of" it puts it first, but Japanese keeps it last: "the top of the mountain" is 山の上, and "the book of (my) friend" is still 友達の本. Swap the nouns and you name something else: 母の友達 is (my) mother's friend; 友達の母 is (my) friend's mother.
-
-**The same person.** 友達のケン is (my) friend Ken: Ken is the friend.
-
-**は**, which you have met. は marks what the sentence is about; の joins two nouns into one. 私は先生です, I am a teacher; トムは私の先生です, Tom is my teacher.
+は also comes after a noun, but it does something else. は marks what the sentence is about, and the rest says something about it: 私は先生です, I am a teacher. の joins two nouns into one: 私の先生, my teacher. A sentence can have both: トムは私の先生です, Tom is my teacher.
 
 ## Examples
 
