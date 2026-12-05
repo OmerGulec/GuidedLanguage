@@ -22,6 +22,7 @@ So reading is the core of the app, and the cards serve it: they teach what the n
 - Every text carries its register: spoken or written; casual, polite or formal. The page shows it in the source line.
 - A text is kept whole, as ordered sentences: a chat's messages, an article's paragraphs. A Tatoeba sentence is a text of one sentence.
 - Native and clean is the bar, not the subject (the owner, 5 December: rough or adult language is no reason to leave a text out). A text is left out when it is translated, split or transcribed by machine, garbled, or not running text (lists, headings, tables). Each source's cleaning (`docs/sources.md`) is checked on a sample read by agents in-session before the source enters the pack; the share of words the analyser cannot link to the dictionary is a further sign of garbled text. On the page, This reads wrong takes a text out of the library.
+- The forum and the visual novels stay, labelled by register (net slang; stylised character voices), and take a smaller share of what the app picks (the owner, 5 December: learners are not shielded from real Japanese).
 - Each source keeps its licence and display policy (001). A source that forbids changes (ND) is shown whole, with colour and readings over it, but never with our translation.
 - Conversation comes first, because it opens first: 82% of the content words in 名大 are among the 1,000 commonest of all the sources pooled, against 51% in Wikipedia (`docs/status.md`, Findings).
 
@@ -37,7 +38,7 @@ Measured for the canvas: the simulator's three-month learner on 3,000 chats from
 
 ## What the app offers
 
-Proposed; the owner was unsure (5 December), except that the day's reading is a volume (the owner).
+Proposed; the owner was unsure (5 December), except that the day's reading is a volume (the owner). The owner accepted about ten minutes a day to try; it may be too much in the first weeks, which the first learners will show.
 
 - The app picks the next text: the one with the longest readable stretch for this learner among texts not yet read, taking sources and registers in turn so that no one source fills the day (009's source cap).
 - A text opens at its beginning, its stretch marked in the margin. A long text opens at the paragraph where its stretch starts.
@@ -87,6 +88,5 @@ Each with the owner:
 
 ## Open, for the owner
 
-- Workload: about ten minutes of reading a day by default, on top of reviews and new items. Right for the teenager of the journey?
 - Translations made by a model on request and kept, which needs the API.
 - Words looked up before they are met coming sooner, as proposed above.
