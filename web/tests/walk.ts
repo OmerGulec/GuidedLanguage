@@ -70,8 +70,9 @@ export class Walk {
 		return walk;
 	}
 
-	/** The phone's screen as it is now, then the same screen at desktop width. */
-	async shot(name: string): Promise<void> {
+	/** The phone's screen as it is now, then the same screen at desktop width, brought to the
+	 * same state by `again` where opening it is not enough. */
+	async shot(name: string, again?: (page: Page) => Promise<void>): Promise<void> {
 		await this.phone.waitForTimeout(LOOK);
 		await this.phone.screenshot({ path: `${this.shots}/${name}-phone.png` });
 		// A phone scrolls inside the screen, so what lies below the keys needs a shot of its own.
@@ -86,6 +87,10 @@ export class Walk {
 
 		await loading(this.desktop, () => this.desktop.goto(this.phone.url()));
 		if ((await this.screen()) === 'answer') await this.desktop.getByRole('button', { name: 'Show' }).click();
+		if (again !== undefined) {
+			await again(this.desktop);
+			await this.desktop.waitForTimeout(LOOK);
+		}
 		await this.desktop.screenshot({ path: `${this.shots}/${name}-desktop.png`, fullPage: true });
 	}
 
@@ -125,12 +130,13 @@ export class Walk {
 	}
 
 	/** The things no screen may show a learner: names from the code, source numbers and the
-	 * marks lessons are written in. */
-	async expectPlainWords(): Promise<void> {
+	 * marks lessons are written in. Sources are named only in the Library (v1). */
+	async expectPlainWords(sourceNamed = false): Promise<void> {
 		const lines = (await this.lines()).map((line) => line.toLowerCase());
 		expect(lines).not.toContain('recognize');
 		expect(lines).not.toContain('sentence');
-		expect(lines.join(' ')).not.toMatch(/tatoeba|\d{5,}|##|\*\*|\]\(/);
+		expect(lines.join(' ')).not.toMatch(/\d{5,}|##|\*\*|\]\(/);
+		if (!sourceNamed) expect(lines.join(' ')).not.toContain('tatoeba');
 	}
 
 	/** A word card's answer shows the word's reading once, not over the word in its sentence. */
@@ -161,7 +167,7 @@ async function signIn(page: Page, base: string): Promise<void> {
 
 /** Does what leads to a new screen, then waits until the screen has drawn what the server sent. */
 async function loading(page: Page, action: () => Promise<unknown>): Promise<void> {
-	const answered = page.waitForResponse((r) => /\/api\/(study\/next|today)/.test(r.url()));
+	const answered = page.waitForResponse((r) => /\/api\/(study\/next|today|reader\/next)/.test(r.url()));
 	await action();
 	await answered;
 	await page.waitForFunction(() => {

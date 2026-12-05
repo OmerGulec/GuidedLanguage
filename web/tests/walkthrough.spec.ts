@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 import { QUESTIONS } from '../src/features/study/wording';
 import { Walk } from './walk';
@@ -88,5 +88,57 @@ test('reviews: practice only, each card asking its question in words', async ({
 
 	await walk.phone.getByRole('link', { name: 'Today' }).first().click();
 	await walk.shot('4-today-after');
+	await walk.end();
+});
+
+test("library: a passage read, an item looked up, the day's reading counted down", async ({
+	browser
+}, info) => {
+	const walk = await Walk.start(browser, 'three-months', info.outputPath('video'));
+	const phone = walk.phone;
+	await walk.open('/library');
+
+	await expect(phone.locator('main p[lang=ja]')).toBeVisible();
+	await walk.expectPlainWords(true);
+	await expect(phone.getByRole('link', { name: /^From / })).toHaveAttribute('href', /^https:/);
+	await walk.shot('library-1-passage');
+
+	// A tap shows what was tapped and is recorded as a lookup.
+	const tap = async (page: Page): Promise<void> => {
+		const unknown = page.locator('main [role=button].unknown');
+		const any = page.locator('main [role=button]');
+		await ((await unknown.count()) > 0 ? unknown : any).first().click();
+	};
+	const lookup = phone.waitForRequest((r) => r.url().endsWith('/api/events'));
+	await tap(phone);
+	expect((await lookup).postData()).toContain('looked-up');
+	const shown = await walk.lines();
+	expect(['Word', 'Grammar', 'Grammar you have not met yet.'].some((l) => shown.includes(l))).toBe(
+		true
+	);
+	await walk.expectPlainWords(true);
+	await walk.shot('library-2-looked-up', tap);
+
+	await phone.getByRole('button', { name: "I didn't get this" }).click();
+	await expect(phone.getByText('Noted.')).toBeVisible();
+	await phone.getByRole('button', { name: 'Show translation' }).click();
+	await walk.shot('library-3-translation', async (page) => {
+		await page.getByRole('button', { name: 'Show translation' }).click();
+	});
+
+	// The day's reading counts down to its end, and the Library reads on.
+	const left = phone.locator('header span');
+	const first = Number((await left.innerText()).split(' ')[0]);
+	expect(first).toBeGreaterThan(0);
+	for (let n = first; n > 0; n--) {
+		await expect(left).toHaveText(`${n} left today`);
+		await walk.press('Done');
+	}
+	await expect(left).toHaveCount(0);
+	expect(await walk.lines()).toContain("That was the day's reading. Read on as long as you like.");
+	await walk.shot('library-4-reading-done');
+
+	const today = await phone.request.get(new URL('/api/today', phone.url()).href);
+	expect((await today.json()).reading).toBe(0);
 	await walk.end();
 });
