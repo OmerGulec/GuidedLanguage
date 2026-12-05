@@ -1,5 +1,5 @@
-"""What the learner reads from a pack and core never does: translations, every sense of a word,
-grammar pages, readings over kanji, and passages with their items for display."""
+"""What the learner reads from a pack and core never does: sources, translations, every sense of
+a word, grammar pages, readings over kanji, and passages with their items for display."""
 
 import json
 import sqlite3
@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
-from core.pack import Column, Occurrence, Passage, Word
+from core.pack import Column, Occurrence, Passage, Source, Word
 
 
 @dataclass(frozen=True, slots=True)
@@ -92,6 +92,10 @@ def _ruby_row(text: str, ruby: Ruby) -> tuple[str, int, int, str, str | None, st
 def open_texts(path: Path) -> sqlite3.Connection:
     """One read-only connection, shared by the server's threads."""
     return sqlite3.connect(f"file:{path}?mode=ro", uri=True, check_same_thread=False)
+
+
+def read_sources(db: sqlite3.Connection) -> dict[str, Source]:
+    return {row[0]: Source(*row) for row in db.execute("SELECT * FROM sources")}
 
 
 def read_translation(db: sqlite3.Connection, passage: str) -> str | None:

@@ -19,6 +19,8 @@ class Source:
     name: str
     license: str
     display: Display
+    # Where a passage can be read at its source: a URL with {position} in it.
+    link: str
 
 
 @dataclass(frozen=True, slots=True)

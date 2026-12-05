@@ -13,7 +13,8 @@ from core.pack import Column, GrammarItem, Occurrence, Pack, Passage, Source, Wo
 SCHEMA = """
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE sources (
-    id TEXT PRIMARY KEY, name TEXT NOT NULL, license TEXT NOT NULL, display TEXT NOT NULL
+    id TEXT PRIMARY KEY, name TEXT NOT NULL, license TEXT NOT NULL, display TEXT NOT NULL,
+    link TEXT NOT NULL
 );
 CREATE TABLE words (
     id TEXT PRIMARY KEY, spellings TEXT NOT NULL, readings TEXT NOT NULL, glosses TEXT NOT NULL,
@@ -67,8 +68,8 @@ def write_pack(
         db.executescript(SCHEMA)
         db.executemany("INSERT INTO meta VALUES (?, ?)", meta.items())
         db.executemany(
-            "INSERT INTO sources VALUES (?, ?, ?, ?)",
-            ((s.id, s.name, s.license, s.display) for s in sources),
+            "INSERT INTO sources VALUES (?, ?, ?, ?, ?)",
+            ((s.id, s.name, s.license, s.display, s.link) for s in sources),
         )
         db.executemany(
             "INSERT INTO words VALUES (?, ?, ?, ?, ?)",

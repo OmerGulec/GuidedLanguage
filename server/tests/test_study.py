@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from pydantic import TypeAdapter
 
 from api.app import create_app
-from api.library import GrammarView, PassageView, Span, WordView
+from api.library import GrammarView, PassageView, SourceView, Span, WordView
 from api.study import CardStep, DoneStep, MeetingStep, PageStep, Part, Step, clearest
 from core.settings import Settings
 from tests.packs import FIXTURE
@@ -133,8 +133,7 @@ def test_a_word_is_met_as_listed_and_said_in_the_translation_where_a_passage_off
             id=id,
             text=text,
             translation=translation,
-            source="",
-            position=0,
+            source=SourceView(name="", link=""),
             spans=[span],
             ruby=[],
             items={},

@@ -23,7 +23,9 @@ JMDICT_URL = "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz"
 TATOEBA_URL = "https://downloads.tatoeba.org/exports/per_language/jpn/jpn_sentences.tsv.bz2"
 ENGLISH_URL = "https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.bz2"
 LINKS_URL = "https://downloads.tatoeba.org/exports/per_language/jpn/jpn-eng_links.tsv.bz2"
-TATOEBA = Source("tatoeba", "Tatoeba", "CC BY 2.0 FR", "full")
+TATOEBA = Source(
+    "tatoeba", "Tatoeba", "CC BY 2.0 FR", "full", "https://tatoeba.org/en/sentences/show/{position}"
+)
 UNRESOLVED_SHOWN = 15
 WORDS_SHOWN = 20
 

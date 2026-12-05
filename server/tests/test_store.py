@@ -20,7 +20,7 @@ from store.texts import (
 
 def test_read_pack_merges_sound_spellings_and_keeps_kanji_spellings(tmp_path: Path) -> None:
     path = tmp_path / "pack.sqlite"
-    source = Source("tatoeba", "Tatoeba", "CC BY 2.0 FR", "full")
+    source = Source("tatoeba", "Tatoeba", "CC BY 2.0 FR", "full", "https://tatoeba.org/{position}")
     word = Word("w:1", ("分かる",), ("わかる",), ("to understand",), common=True)
     passages = [
         Passage("a", "tatoeba", 1, "わかった。ワカッタ。分かった。"),
@@ -45,7 +45,7 @@ def test_the_grammar_graph_survives_and_each_passage_keeps_its_highest_probabili
     tmp_path: Path,
 ) -> None:
     path = tmp_path / "pack.sqlite"
-    source = Source("tatoeba", "Tatoeba", "CC BY 2.0 FR", "full")
+    source = Source("tatoeba", "Tatoeba", "CC BY 2.0 FR", "full", "https://tatoeba.org/{position}")
     uses = [
         GrammarItem("wa.topic", "use", ("sentence-shape",), nuance=False),
         GrammarItem("ne", "use", (), nuance=True),
@@ -63,7 +63,7 @@ def test_the_grammar_graph_survives_and_each_passage_keeps_its_highest_probabili
 
 def test_texts_for_the_learner_come_back_as_written(tmp_path: Path) -> None:
     path = tmp_path / "pack.sqlite"
-    source = Source("tatoeba", "Tatoeba", "CC BY 2.0 FR", "full")
+    source = Source("tatoeba", "Tatoeba", "CC BY 2.0 FR", "full", "https://tatoeba.org/{position}")
     word = Word("w:1", ("飲む",), ("のむ",), ("to drink",), common=True)
     page = Page("teiru", "form", "ている", "ている", "V-ている", "te", "key", "body", ("a",))
     write_pack(path, {}, [source], [word], [], [Passage("a", "tatoeba", 1, "飲む。")], [])

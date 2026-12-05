@@ -15,7 +15,7 @@ from api.prose import Block, blocks, taught
 from api.ruby import Printed, Ruby, chosen
 from api.settings import Readings
 from core.candidates import Ranking, ranking
-from core.pack import Column, Pack
+from core.pack import Column, Pack, Source
 from core.passages import SETTLED
 from core.settings import Settings
 from core.state import State
@@ -29,6 +29,7 @@ from store.texts import (
     read_passage,
     read_ruby,
     read_senses,
+    read_sources,
     read_translation,
     read_word,
 )
@@ -72,12 +73,18 @@ class Span(BaseModel):
     items: list[str]
 
 
+class SourceView(BaseModel):
+    """Where a passage comes from, so the learner can read it there."""
+
+    name: str
+    link: str
+
+
 class PassageView(BaseModel):
     id: str
     text: str
     translation: str | None
-    source: str
-    position: int
+    source: SourceView
     spans: list[Span]
     ruby: list[Ruby]
     items: dict[str, WordView | GrammarView]
@@ -91,6 +98,7 @@ class Library:
     eligible: NDArray[np.bool_]
     columns: dict[Column, int]
     passages: dict[str, int]
+    sources: dict[str, Source]
 
 
 @dataclass(frozen=True, slots=True)
@@ -107,8 +115,15 @@ def load_library(path: Path, settings: Settings) -> Library:
     pack, eligible = read_pack(path), read_eligible(path)
     columns = {column: i for i, column in enumerate(pack.columns)}
     passages = {passage: i for i, passage in enumerate(pack.passages)}
+    texts = open_texts(path)
     return Library(
-        open_texts(path), pack, ranking(pack, settings, eligible), eligible, columns, passages
+        texts,
+        pack,
+        ranking(pack, settings, eligible),
+        eligible,
+        columns,
+        passages,
+        read_sources(texts),
     )
 
 
@@ -199,12 +214,12 @@ def passage_view(
         if not any(start <= r.start and r.end <= end for start, end in hidden)
     ]
     views = {item: item_view(library, item, viewer) for span in spans for item in span.items}
+    source = library.sources[passage.source]
     return PassageView(
         id=id,
         text=passage.text,
         translation=read_translation(library.db, id),
-        source=passage.source,
-        position=passage.position,
+        source=SourceView(name=source.name, link=source.link.format(position=passage.position)),
         spans=spans,
         ruby=ruby,
         items={item: view for item, view in views.items() if view is not None},
