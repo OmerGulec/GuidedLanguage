@@ -8,7 +8,7 @@ is named. Sign in with the email and password it prints.
 import sys
 from collections.abc import Callable
 from dataclasses import replace
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import uvicorn
@@ -16,6 +16,7 @@ import uvicorn
 from api.app import create_app, now
 from api.web import BUILD
 from core.candidates import Ranking, ranking
+from core.days import study_day
 from core.events import Event
 from core.pack import Pack
 from core.settings import Settings
@@ -42,12 +43,13 @@ EVERY_ADDRESS = "0.0.0.0"
 USAGE = f"usage: python -m tests.dev {{{','.join(LEARNERS)}}} [PORT [PACK]]"
 
 
-def ending_yesterday(events: list[Event], today: datetime) -> list[Event]:
-    """The same history, moved by whole days so that its last day is the day before today."""
+def ending_yesterday(events: list[Event], today: datetime, settings: Settings) -> list[Event]:
+    """The same history, moved by whole days so that its last study day is the one before
+    today's. Study days, not dates: before the day starts, today is still yesterday's date."""
     if not events:
         return []
     last = max(event.at for event in events)
-    days = (today.date() - last.astimezone(UTC).date()).days - 1
+    days = (study_day(today, settings) - study_day(last, settings)).days - 1
     return [replace(event, at=event.at + timedelta(days=days)) for event in events]
 
 
@@ -63,7 +65,7 @@ def learner_database(name: str, pack: Path, folder: Path, today: datetime) -> Pa
     db = open_database(path)
     account = create_account(db, EMAIL, PASSWORD, today)
     assert account is not None
-    append(db, account, ending_yesterday(simulation.events, today), today)
+    append(db, account, ending_yesterday(simulation.events, today, settings), today)
     db.close()
     return path
 
