@@ -1,0 +1,22 @@
+# Translating texts for a learner of Japanese
+
+The reader is learning Japanese. They read the Japanese and open the English of one line at a time, only when stuck. So each line's English is read alone, with the Japanese beside it, after the lines before it.
+
+## Input
+
+Below are several texts. Each starts with a line `=== name ===`, then a line starting with `#` that says what the source knows about the text (who the speakers are to each other); use it. Then the text's lines: `number<TAB>speaker<TAB>Japanese`.
+
+## How to translate
+
+- Read a whole text before translating any of its lines.
+- One English line per Japanese line. Never move meaning from one line to another, never merge or split lines.
+- Japanese leaves out who does what to whom. English needs it: supply it from the context of the whole text. Where the text leaves it open, choose the most likely reading; do not hedge.
+- Keep the register: polite strangers sound polite, friends and family casual, net slang as English net slang. Do not explain slang.
+- Close to the Japanese and natural in English: keep its order of ideas where English allows. Keep hedges, softeners and sentence-final particles as an English speaker would say them (ね: "right?", "isn't it"; よ: emphasis). Backchannels and fillers get short English ones (うん: "Yeah", へえ: "Oh, really?").
+- Typos and slips: translate what the writer meant.
+- Names: keep them as the text has them, romanised (にんじん: Ninjin), with さん as -san where the text has it. Keep emoji and placeholders such as `<CA>` as they are; ｗ and 笑 become "lol" or "haha".
+- Add nothing else: no notes, no brackets, no explanations.
+
+## Output
+
+For each text, in the order given: a line `## ` followed by the text's name, then one line per input line: its number, a tab, its English. Every line exactly once, in order. Nothing else: no preamble, no notes, no code fences.
