@@ -26,7 +26,7 @@ Today lists three steps. Continue runs the next one; each is one screen and ends
 
 1. **Reviews.** Practice of what was learned on earlier days, and nothing else. Each card asks its question in words ("What does this word mean, and how is it read?") and its back says when to pass ("Pass if you had the reading and the main meaning").
 2. **New.** Learning. Each new item has one page, headed "New word" or "New grammar": the Japanese large, its reading and meaning, and real sentences with translations, the new part marked. Grammar pages explain the point (see Grammar teaching below). When all of today's items are met, a check: each once, in the order met, so each has the others between it and its check. A miss comes back at the end, until passed; everything else comes back on later days.
-3. **Reading.** Three real sentences the learner understands entirely or but for one thing. The translation stays hidden until asked; any word can be tapped.
+3. **Reading.** Three real sentences the learner understands entirely or but for one thing. The translation stays hidden until asked; any word can be tapped. Being redesigned from its purpose since 5 December 2026: real, modern text in chains of sentences that grow with the learner (`docs/status.md`).
 
 Then: done for today, and how much of the library the learner can now read. Read more opens the Library.
 
@@ -63,8 +63,8 @@ By day 30 a learner has met 56 grammar points, so the first 60 come first.
 What the path still lacks to reach it:
 
 - **Words.** N2 is about 6,000 words: at 10 new items a day, about two years.
-- **Grammar.** The grammar list has about 200 items, roughly N5 and N4. It runs dry around month six (134 of 190 taught by day 180; the rest are rare or wait for sentences that settle them). N3 and N2 grammar has to be added.
-- **Texts.** Tatoeba gives short everyday sentences. N2 reading is paragraphs: stories, articles, essays. A second source of longer texts is needed, chosen by the same rule.
+- **Grammar.** The grammar list has about 200 items, roughly N5 and N4. It runs dry around month six (134 of 190 taught by day 180, 146 by day 365; the rest are rare or wait for sentences that settle them). N3 and N2 grammar has to be added.
+- **Texts.** Tatoeba gives short everyday sentences. N2 reading is paragraphs: stories, articles, essays, and real speech. Modern sources that may be shown were found and measured on 5 December 2026 (`docs/sources.md`, and Findings in `docs/status.md`): chats, YouTube captions, a forum, fiction, speeches, news and Wikipedia.
 - **Kana.** Not now (the owner, 28 November).
 - **Listening.** Later, where it lands is under A day.
 
@@ -73,7 +73,7 @@ What the path still lacks to reach it:
 1. Day 1 itself: systems shown as steps, new items without examples, practice and learning mixed in one session, code names and source numbers on cards, a word tested seconds after it is shown. Fixed 28 November; `npm run walkthrough` checks each of these.
 2. Grammar teaching: only ている has a lesson. Every other point has a one-line summary.
 3. Formations (the verb forms) have no practice card that works. Until they do, their page teaches them, and the grammar built on them practises them.
-4. Reading: the Library is not built, and the reading choice favours the shortest sentences (行くよ。 tops it for weeks). It should favour sentences that use what was learned recently, at a length that grows.
+4. Reading: the Library was built on 5 December as one Tatoeba sentence at a time, the shortest known ones first, and the owner reopened it the same day: reading is meant to be the core of the app. Measured since: a simulated learner reads real chats in chains of five to seven messages from the first month, ten or more from the second, and a page by about month six (`docs/status.md`, Findings).
 5. First run, Dictionary and You: not built.
 6. Grammar and texts beyond N4.
 

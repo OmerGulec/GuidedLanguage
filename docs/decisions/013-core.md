@@ -52,7 +52,7 @@ Unknowns are computed per modality, at the next study-day boundary.
 - Counted items are words, set phrases and grammar uses. Kana, kanji, kanji readings, formations and systems have no occurrences. Occurrences inside a pattern's span count only through the pattern.
 - A word occurrence takes the highest value among its relevant cards. Reading: the `recognize` card for its spelling; for a kana spelling, any card that links sound and meaning (`recognize` in any spelling, `listen`). Listening: its `listen` card. With no such card its value is 0, so a rare spelling stays unknown until it earns a card.
 - A grammar occurrence takes Σ P(use) × the value of that use's `sentence` card (006).
-- Ignored items, nuance items, names and numbers have value 1.
+- Ignored items, nuance items, names and numbers have value 1. A name counts as known because the reader shows it as a name, with its reading, wherever it appears (5 December 2026, the owner); a number is known as it stands.
 - A passage's unknowns are Σ (1 − value) over its distinct items: a word once per spelling kind, a form once at its lowest value.
 
 A pattern is a chunk while it is known but its parts aren't; its explanation step comes once its parts are known.
