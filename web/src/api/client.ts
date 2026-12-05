@@ -5,11 +5,13 @@ import type { components } from './schema';
 type Schemas = components['schemas'];
 export type Today = Schemas['Today'];
 export type Next = Schemas['Next'];
+export type Reading = Schemas['Reading'];
 export type Step = Next['step'];
 export type Passage = Schemas['PassageView'];
 export type Word = Schemas['WordView'];
 export type Grammar = Schemas['GrammarView'];
 export type Example = Schemas['Example'];
+export type Span = Schemas['Span'];
 export type Part = 'reviews' | 'new';
 export type Payload = Schemas['Event']['payload'];
 
@@ -46,6 +48,10 @@ export function today(): Promise<Today | SignedOut> {
 
 export function nextStep(part: Part): Promise<Next | SignedOut> {
 	return read<Next>(`/api/study/next?part=${part}`);
+}
+
+export function nextPassage(): Promise<Reading | SignedOut> {
+	return read<Reading>('/api/reader/next');
 }
 
 /** Records what the learner did; returns the event's id, or that the server's clock disagrees. */

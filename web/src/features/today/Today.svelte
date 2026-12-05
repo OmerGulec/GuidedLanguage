@@ -6,6 +6,7 @@
 	import Band from '../../ui/Band.svelte';
 	import Content from '../../ui/Content.svelte';
 	import Key from '../../ui/Key.svelte';
+	import Link from '../../ui/Link.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Steps from '../../ui/Steps.svelte';
 	import Text from '../../ui/Text.svelte';
@@ -72,10 +73,8 @@
 			{#if day.reviewed + day.met > 0}
 				<Text>So far today: {day.reviewed} {counted(day.reviewed, 'card')} reviewed, {day.met} new {counted(day.met, 'item')} met.</Text>
 			{/if}
-			{#if current === 2}
-				<Text>Reviews and new items are done for today. Reading opens with the Library, which is not built yet.</Text>
-			{:else if current === null}
-				<Text>Done for today.</Text>
+			{#if current === null}
+				<Text>Done for today. The Library has more to read whenever you like.</Text>
 			{/if}
 		</Stack>
 		{#snippet actions()}
@@ -83,6 +82,10 @@
 				<Key shortcut="Enter" onpress={() => goto('/reviews')}>Continue</Key>
 			{:else if current === 1}
 				<Key shortcut="Enter" onpress={() => goto('/new')}>Continue</Key>
+			{:else if current === 2}
+				<Key shortcut="Enter" onpress={() => goto('/library')}>Continue</Key>
+			{:else}
+				<Link href="/library">Read more</Link>
 			{/if}
 		{/snippet}
 	</Content>

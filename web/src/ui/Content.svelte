@@ -3,11 +3,27 @@
 
 	interface Props {
 		children: Snippet;
+		/** Details of the work: beside it on a wide screen, where its place is kept while empty,
+		 * and on a phone a sheet over the keys while it shows anything. */
+		aside?: Snippet | undefined;
 		/** The screen's keys: after the content, and on a phone held at the bottom. */
 		actions?: Snippet;
 	}
 
-	let { children, actions }: Props = $props();
+	let { children, aside, actions }: Props = $props();
+
+	// Rendered in one place only, so that its keyboard shortcuts are not bound twice.
+	const PHONE = '(max-width: 640px)';
+	let phone = $state(false);
+	$effect(() => {
+		const query = matchMedia(PHONE);
+		const measure = (): void => {
+			phone = query.matches;
+		};
+		measure();
+		query.addEventListener('change', measure);
+		return () => query.removeEventListener('change', measure);
+	});
 
 	// Whether the screen runs on below where it is scrolled to, which held keys would hide.
 	let keys = $state<HTMLElement>();
@@ -37,14 +53,32 @@
 	}
 </script>
 
-<div class="content">{@render children()}</div>
-{#if actions !== undefined}
-	<div class="actions" class:more bind:this={keys}>{@render actions()}</div>
+<div class="content" class:beside={aside !== undefined && !phone}>
+	<div>{@render children()}</div>
+	{#if aside !== undefined && !phone}<aside>{@render aside()}</aside>{/if}
+</div>
+{#if actions !== undefined || (aside !== undefined && phone)}
+	<div class="actions" class:more bind:this={keys}>
+		{#if aside !== undefined && phone}<aside class="sheet">{@render aside()}</aside>{/if}
+		{@render actions?.()}
+	</div>
 {/if}
 
 <style>
 	.content {
 		margin-top: var(--space-5);
+	}
+
+	.beside {
+		display: grid;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		gap: var(--space-6);
+		align-items: start;
+	}
+
+	.beside aside {
+		position: sticky;
+		top: var(--space-4);
 	}
 
 	.actions {
@@ -80,6 +114,19 @@
 			margin: var(--space-4) calc(-1 * var(--gutter)) 0;
 			padding: var(--space-3) var(--gutter);
 			background: var(--paper);
+		}
+
+		/* It lies over the content, so a rule keeps the two apart. */
+		.sheet {
+			flex-basis: 100%;
+			max-height: 40dvh;
+			overflow-y: auto;
+			padding: var(--space-3) 0;
+			border-top: var(--rule-light) solid var(--ink);
+		}
+
+		.sheet:not(:has(*)) {
+			display: none;
 		}
 	}
 </style>

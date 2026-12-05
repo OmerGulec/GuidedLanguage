@@ -5,12 +5,14 @@
 
 	interface Props {
 		href?: string;
+		/** Opens the link in a new tab, so the learner keeps their place. */
+		external?: boolean;
 		onpress?: () => void;
 		shortcut?: string;
 		children: Snippet;
 	}
 
-	let { href, onpress, shortcut, children }: Props = $props();
+	let { href, external = false, onpress, shortcut, children }: Props = $props();
 </script>
 
 <svelte:window
@@ -18,7 +20,9 @@
 />
 
 {#if href !== undefined}
-	<a {href}>{@render children()}</a>
+	<a {href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}
+		>{@render children()}</a
+	>
 {:else}
 	<button type="button" onclick={onpress}>
 		{@render children()}

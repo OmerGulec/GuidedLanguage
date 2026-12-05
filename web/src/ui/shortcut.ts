@@ -11,7 +11,7 @@ export function shortcut(key: string, press: () => void): (event: KeyboardEvent)
 	};
 }
 
-const NAMES: Record<string, string> = { ' ': 'space', Enter: 'enter' };
+const NAMES: Record<string, string> = { ' ': 'space', Enter: 'enter', Escape: 'esc' };
 
 export function keyName(key: string): string {
 	return NAMES[key] ?? key;
