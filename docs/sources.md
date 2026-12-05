@@ -42,8 +42,8 @@ NHK News Web Easy, web novels (なろう, カクヨム), manga in general, subti
   - Long unpunctuated runs (44, garbled): lines of 40 characters or more on average, with fewer than 3 marks (。、！？!?…ｗw) per 1,000 characters.
 
   6,555 tracks remain, 14.4 million characters. A few percent of what remains is still garbled or translated (two of 12 in a check).
-- **open2ch.** The corpus's own filter (`cleaning.py`, `data/ng_words.txt`, 333 words matched anywhere, so it also catches innocent words through 漏 and 痴) drops 22% to 36% of chains by board; a stricter list for a teenage learner adds ピンサロ, 死ね, 殺す, 殺せ, ちんこ, チンコ, ちんぽ, チンポ, レイプ, ソープ, デリヘル, 売春 and 自殺. 127,376 of 180,000 sampled chains remain.
-- **Rosebleu.** Leave out the files ending in `h`.
+- **open2ch.** For the measurements in Findings, the corpus's own word filter (`cleaning.py`, `data/ng_words.txt`, 333 words matched anywhere, so it also catches innocent words through 漏 and 痴) dropped 22% to 36% of chains by board, and a stricter list for a teenage learner added ピンサロ, 死ね, 殺す, 殺せ, ちんこ, チンコ, ちんぽ, チンポ, レイプ, ソープ, デリヘル, 売春 and 自殺; 127,376 of 180,000 sampled chains remained. Neither is needed now: the bar is native, clean text, not its subject (the owner, 5 December).
+- **Rosebleu.** The files ending in `h` were left out of the measurements; they may stay, for the same reason.
 - **名大会話コーパス.** Strip the header lines, speaker codes, （）, ＜＞ and lines with no Japanese.
 - **Wikipedia.** Keep lines with 。 and at least 40 characters; drop articles left with under 300 characters.
 - **Diet records.** Drop the attendance lists and speeches under 80 characters (procedure: 御異議ないと認めます).
