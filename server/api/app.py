@@ -6,7 +6,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 
-from api import events, session, settings, study, today, web
+from api import events, reader, session, settings, study, today, web
 from api.learners import Learners
 from api.library import load_library
 from api.server import Server
@@ -32,6 +32,7 @@ def create_app(
     app.include_router(settings.routes(server, signed_in))
     app.include_router(study.routes(server, library, signed_in))
     app.include_router(today.routes(server, library, signed_in))
+    app.include_router(reader.routes(server, library, signed_in))
     if built_web is not None:
         app.include_router(web.routes(built_web))
     return app
