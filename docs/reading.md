@@ -91,7 +91,7 @@ Each with the owner:
 
 ## Open, for the owner
 
-- Which model translates. Compared on two chats: Opus best, Sonnet close, Haiku loses who is who.
+- Which model translates. Compared blind on four chats (status, Findings): Opus at low effort, as good as any Opus setting and better than Sonnet at any, for about what Sonnet at high costs; Haiku loses who is who.
 - The first weeks: Tatoeba sentences until real texts open, as proposed.
 - Time: ten minutes of reading on top of the cards makes about 28 minutes a day at day 30 and 35 at day 180 (journey: 18 and 25 now). On top, or within a day of about twenty minutes?
 - Progress the learner sees: the stretch, or how much of each kind of text they can read ("1,240 chats").
