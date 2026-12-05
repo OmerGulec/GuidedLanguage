@@ -51,14 +51,15 @@ class State:
     cards: Mapping[str, CardState]
     # Items whose first rung a lookup, miss or failed exercise made due on a study day.
     made_due: Mapping[str, date]
-    read: Mapping[Modality, frozenset[str]]
+    # The study day each passage was last read on.
+    read: Mapping[Modality, Mapping[str, date]]
     # Items whose mark a failed first review withdrew, by study day (014).
     withdrawn: Mapping[str, date]
     # The passages each item has shown, oldest first, each once (013).
     shown: Mapping[str, tuple[str, ...]]
 
 
-EMPTY = State({}, {}, {}, {}, {"reading": frozenset(), "listening": frozenset()}, {}, {})
+EMPTY = State({}, {}, {}, {}, {"reading": {}, "listening": {}}, {}, {})
 
 
 def derive(events: Iterable[Event], settings: Settings) -> State:
@@ -79,7 +80,7 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
     marks = dict(state.marks)
     cards = dict(state.cards)
     made_due = dict(state.made_due)
-    read: dict[Modality, set[str]] = {m: set(p) for m, p in state.read.items()}
+    read: dict[Modality, dict[str, date]] = {m: dict(p) for m, p in state.read.items()}
     withdrawn = dict(state.withdrawn)
     shown = dict(state.shown)
 
@@ -122,7 +123,7 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                 else:
                     marks[item] = Mark(status, event.at, reason)
             case Read(passage=passage, modality=modality):
-                read[modality].add(passage)
+                read[modality][passage] = day
             case Reviewed(card=card, passage=passage):
                 _record_shown(shown, Card.parse(card).items, passage)
             case Exercised() | Retracted():
@@ -130,8 +131,7 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
             case _:
                 assert_never(event.payload)
 
-    passages_read: dict[Modality, frozenset[str]] = {m: frozenset(p) for m, p in read.items()}
-    return State(introduced, marks, cards, made_due, passages_read, withdrawn, shown)
+    return State(introduced, marks, cards, made_due, read, withdrawn, shown)
 
 
 def _record_shown(

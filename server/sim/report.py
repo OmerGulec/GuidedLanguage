@@ -19,7 +19,8 @@ DAYS_PER_MONTH = 30
 def report() -> None:
     pack = read_pack(PACK)
     settings = Settings()
-    pack_ranking = ranking(pack, settings, read_eligible(PACK))
+    eligible = read_eligible(PACK)
+    pack_ranking = ranking(pack, settings, eligible)
     learners = [
         (Learner("regular", seed=3), settings),
         (
@@ -31,7 +32,7 @@ def report() -> None:
     for learner, learner_settings in learners:
         print(f"\n{learner.name}: {learner.goal}, {learner_settings.new_budget} new words a day")
         print("month  reviews/day  busiest day  failed  cards  fully known  one unknown")
-        simulation = Simulation(learner, pack, pack_ranking, learner_settings, START)
+        simulation = Simulation(learner, pack, pack_ranking, eligible, learner_settings, START)
         for month in range(1, MONTHS + 1):
             simulation.run(DAYS_PER_MONTH)
             days = simulation.days[-DAYS_PER_MONTH:]

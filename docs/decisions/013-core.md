@@ -75,12 +75,12 @@ A word's first meeting is chosen the same way, so it is the only unknown where t
 
 1. Due cards the situation allows, up to the review cap (overflow order in 009).
 2. Explanation steps, re-teaching and candidates until the new budget is spent (009).
-3. Reading: the set number of passages (009), in the modalities the goals and situation allow. A passage may carry an exercise: dictation when typing is possible, questions where they exist (008).
+3. Reading: the set number of passages (009), in the modalities the goals and situation allow, less those read on the same study day, so that the day's reading ends; state keeps the study day each passage was read. Passages the shell may not show are skipped, as for cards, and the Library reads on past the day's amount in the same order (17 November 2026, by the owner). A passage may carry an exercise: dictation when typing is possible, questions where they exist (008).
 
 A new card is first asked once all of the day's new items are met, in the order met, so each has the others between its page and its question. A pass goes into review; a miss comes back after ten minutes, until passed (one learning step; 28 November 2026, by the owner: a card asked seconds after its page tests nothing). A card in its learning steps comes once its step is due, ahead of other due cards. One whose step falls later in the study day waits until everything else is done, then comes early rather than leaving the learner waiting (approved by the owner). Learning steps are never capped.
 
 ## Functions
 
-`derive(events, pack, goals, settings) → state` · `values(state, pack, settings, at) → values per modality` · `unknowns(values, pack) → per passage` · `candidates(state, pack, goals, settings) → ranked candidates` · `plan(state, unknowns, pack, goals, situation, settings, day) → today` · `card_passages(cards, state, values, unknowns, pack, index, eligible) → a passage or none per card` · `review(memory, passed, at, settings) → memory`
+`derive(events, pack, goals, settings) → state` · `values(state, pack, settings, at) → values per modality` · `unknowns(values, pack) → per passage` · `candidates(state, pack, goals, settings) → ranked candidates` · `plan(state, unknowns, pack, eligible, goals, situation, settings, day) → today` · `next_passages(unknowns, pack, read, eligible, count) → the passages to read next` · `card_passages(cards, state, values, unknowns, pack, index, eligible) → a passage or none per card` · `review(memory, passed, at, settings) → memory`
 
 The simulator (012) uses a memory model different from the scheduler's, so tests don't check the scheduler against itself.

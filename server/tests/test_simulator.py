@@ -16,21 +16,22 @@ from tests.packs import FIXTURE
 
 SETTINGS = Settings()
 PACK = read_pack(FIXTURE)
-RANKING = ranking(PACK, Settings(), read_eligible(FIXTURE))
+ELIGIBLE = read_eligible(FIXTURE)
+RANKING = ranking(PACK, Settings(), ELIGIBLE)
 
 
 @pytest.fixture(scope="module")
 def regular() -> Simulation:
-    return three_months(PACK, RANKING, SETTINGS)
+    return three_months(PACK, RANKING, ELIGIBLE, SETTINGS)
 
 
 @pytest.fixture(scope="module")
 def heavy() -> Simulation:
-    return heavy_user(PACK, RANKING, SETTINGS)
+    return heavy_user(PACK, RANKING, ELIGIBLE, SETTINGS)
 
 
 def short_run(pack: Pack, ranking: Ranking, seed: int) -> Simulation:
-    simulation = Simulation(Learner("short", seed), pack, ranking, SETTINGS, START)
+    simulation = Simulation(Learner("short", seed), pack, ranking, ELIGIBLE, SETTINGS, START)
     simulation.run(20)
     return simulation
 
@@ -69,7 +70,10 @@ def test_a_listening_card_starts_only_after_its_word_graduated(heavy: Simulation
 
 
 def test_imported_words_count_as_known_and_are_not_taught_again() -> None:
-    fresh, imported = day_zero(PACK, RANKING, SETTINGS), importer(PACK, RANKING, SETTINGS)
+    fresh, imported = (
+        day_zero(PACK, RANKING, ELIGIBLE, SETTINGS),
+        importer(PACK, RANKING, ELIGIBLE, SETTINGS),
+    )
     at = imported.events[-1].at
 
     def total_unknowns(simulation: Simulation) -> float:

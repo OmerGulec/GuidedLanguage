@@ -114,11 +114,14 @@ def test_a_use_no_passage_settles_is_neither_offered_nor_brought_due() -> None:
 
     def offered_and_due(probability: float, eligible: bool = True) -> tuple[bool, bool, bool]:
         pack = pack_of((TOPIC_IN,), probabilities={TOPIC_IN: probability}, graph=[TOPIC])
-        pack_ranking = ranking(pack, TOKYO, np.array([eligible]))
+        shown = np.array([eligible])
+        pack_ranking = ranking(pack, TOKYO, shown)
 
         def due(history: list[Event]) -> bool:
             state = derive(history, TOKYO)
-            today = plan(state, nothing, pack, pack_ranking, "reader", Situation(), TOKYO, later)
+            today = plan(
+                state, nothing, pack, pack_ranking, shown, "reader", Situation(), TOKYO, later
+            )
             return TOPIC_SENTENCE in today.reviews
 
         offered = TOPIC_SENTENCE in candidates(derive([], TOKYO), pack_ranking, "reader")

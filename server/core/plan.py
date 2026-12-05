@@ -1,5 +1,5 @@
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Mapping, Set
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 
@@ -38,11 +38,14 @@ def plan(
     unknowns: Mapping[Modality, NDArray[np.float64]],
     pack: Pack,
     ranking: Ranking,
+    eligible: NDArray[np.bool_],
     goal: Goal,
     situation: Situation,
     settings: Settings,
     now: datetime,
 ) -> Plan:
+    """Eligible passages are those the shell may show: translated, and allowed by their
+    source's display policy."""
     suspended = (Card.parse(card).items for card, held in state.cards.items() if held.suspended)
     reteach = sorted({item for items in suspended for item in items})
 
@@ -85,6 +88,12 @@ def plan(
     modalities: list[Modality] = ["reading"]
     if goal in LISTENING_GOALS and situation.sound:
         modalities.append("listening")
+    passages: dict[Modality, tuple[str, ...]] = {}
+    for modality in modalities:
+        # Passages read today count toward the day's reading, so that it ends.
+        read = state.read[modality]
+        left = max(0, settings.reading_per_day - sum(day == today for day in read.values()))
+        passages[modality] = next_passages(unknowns[modality], pack, read.keys(), eligible, left)
 
     reviews, later = _reviews(state, ranking, goal, situation, settings, now)
     return Plan(
@@ -92,8 +101,26 @@ def plan(
         later=later,
         reteach=tuple(reteach),
         new=tuple(new),
-        passages={m: _passages(unknowns[m], pack, state.read[m], settings) for m in modalities},
+        passages=passages,
     )
+
+
+def next_passages(
+    unknowns: NDArray[np.float64],
+    pack: Pack,
+    read: Set[str],
+    eligible: NDArray[np.bool_],
+    count: int,
+) -> tuple[str, ...]:
+    """The passages to read next: the fewest unknowns, then the lowest difficulty (009),
+    skipping those read and those the shell may not show."""
+    difficulty = np.bincount(pack.appearance_passages, minlength=len(pack.passages))
+    unread = np.array([passage not in read for passage in pack.passages], dtype=bool)
+    readable = unread & eligible & (difficulty > 0)
+
+    order = np.lexsort((difficulty, unknowns))
+    chosen: list[int] = order[readable[order]][:count].tolist()
+    return tuple(pack.passages[i] for i in chosen)
 
 
 def _formation(offer: str, ranking: Ranking) -> bool:
@@ -204,14 +231,3 @@ def _reviews(
     capped = due[: max(0, settings.review_cap - reviewed_today)]
     reviews = tuple(card for at, card in steps if at <= now) + tuple(c for _, _, c in capped)
     return reviews, tuple(card for at, card in steps if at > now)
-
-
-def _passages(
-    unknowns: NDArray[np.float64], pack: Pack, read: frozenset[str], settings: Settings
-) -> tuple[str, ...]:
-    difficulty = np.bincount(pack.appearance_passages, minlength=len(pack.passages))
-    order = np.lexsort((difficulty, unknowns))
-    unread = np.array([passage not in read for passage in pack.passages], dtype=bool)
-    readable = order[unread[order] & (difficulty[order] > 0)]
-    chosen: list[int] = readable[: settings.reading_per_day].tolist()
-    return tuple(pack.passages[i] for i in chosen)

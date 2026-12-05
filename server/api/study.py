@@ -155,6 +155,7 @@ def planned(server: Server, library: Library, account: int, situation: Situation
         {"reading": unknown},
         library.pack,
         library.ranking,
+        library.eligible,
         GOAL,
         situation,
         settings,

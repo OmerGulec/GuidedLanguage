@@ -59,11 +59,18 @@ class _Trace:
 
 class Simulation:
     def __init__(
-        self, learner: Learner, pack: Pack, ranking: Ranking, settings: Settings, start: date
+        self,
+        learner: Learner,
+        pack: Pack,
+        ranking: Ranking,
+        eligible: NDArray[np.bool_],
+        settings: Settings,
+        start: date,
     ) -> None:
         self.learner = learner
         self.pack = pack
         self.ranking = ranking
+        self.eligible = eligible
         self.settings = settings
         self.day = start
         self.events: list[Event] = []
@@ -106,6 +113,7 @@ class Simulation:
                 unknown,
                 self.pack,
                 self.ranking,
+                self.eligible,
                 self.learner.goal,
                 self.learner.situation,
                 self.settings,

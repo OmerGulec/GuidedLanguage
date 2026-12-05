@@ -11,7 +11,9 @@ from dataclasses import replace
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import numpy as np
 import uvicorn
+from numpy.typing import NDArray
 
 from api.app import create_app, now
 from api.web import BUILD
@@ -28,7 +30,7 @@ from store.events import append
 from store.pack import read_eligible, read_pack
 from store.paths import DATA, PACK
 
-LEARNERS: dict[str, Callable[[Pack, Ranking, Settings], Simulation]] = {
+LEARNERS: dict[str, Callable[[Pack, Ranking, NDArray[np.bool_], Settings], Simulation]] = {
     "day-zero": day_zero,
     "second-day": second_day,
     "third-day": third_day,
@@ -56,8 +58,8 @@ def ending_yesterday(events: list[Event], today: datetime, settings: Settings) -
 def learner_database(name: str, pack: Path, folder: Path, today: datetime) -> Path:
     """A fresh user database holding one account with the named learner's history."""
     settings = Settings()
-    read = read_pack(pack)
-    simulation = LEARNERS[name](read, ranking(read, settings, read_eligible(pack)), settings)
+    read, eligible = read_pack(pack), read_eligible(pack)
+    simulation = LEARNERS[name](read, ranking(read, settings, eligible), eligible, settings)
 
     path = folder / f"{name}.sqlite"
     for stale in folder.glob(f"{name}.sqlite*"):
