@@ -26,6 +26,9 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Explanation step | The short "why it means this" shown once a chunk's parts are known. |
 | Source | Where passages come from, with license and display policy. |
 | Passage | A short self-contained text, identified by a hash of source and normalised text. |
+| Text | A whole piece of real Japanese as its source has it: a chat, a thread, a scene, an article, kept as ordered sentences; each sentence is a passage. A Tatoeba sentence is a text of one sentence (`docs/reading.md`). |
+| Stretch | Consecutive sentences of one text the learner can read now: 95% of the words known, names and numbers left out, at most one unknown word or grammar form per sentence (`docs/reading.md`). |
+| Register | Whether a text is spoken or written, and casual, polite or formal. |
 | Ruby | A reading printed over the kanji of a word, never over the kana around them. The learner's readings setting chooses which are printed (v1, Library). |
 | Occurrence | An item at a span of a passage, in a given spelling, with the probability that it is the item meant: 1 for a word, a share for each possible use of a grammar form. |
 | Grammar rule | A token pattern over the analyser's output that finds a form and lists the uses it may have (`content/ja/grammar/rules.tsv`). |

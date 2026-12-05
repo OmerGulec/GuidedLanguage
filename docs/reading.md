@@ -89,7 +89,7 @@ Each with the owner:
 - 009: a word the learner chooses with Learn this comes first among new words, at most three a day.
 - v1: this replaces its Library section.
 - The journey: Reading starts with Tatoeba sentences and moves to real texts as they open.
-- The glossary: text, stretch, register.
+- The glossary: text, stretch, register (added 5 December).
 - The build: a pipeline step per source with its licence, display policy and cleaning (`docs/sources.md`); texts kept as ordered sentences with their register; names kept as spans with their readings; a translation per line, kept in the repository with its model and date.
 
 ## Open, for the owner
