@@ -51,3 +51,7 @@ Read on 1 November 2026.
 ## Not from these sources
 
 The contrast with the dictionary form (読む is not "is reading") is our own addition. Imabi uses the term 瞬間動詞; crediting the classification to Kindaichi (1950) is ours. Both are standard.
+
+## The owner's reading (4 December 2026)
+
+The owner found the Look-alikes sections of the first lessons cryptic: paragraphs opening on bold labels made a set of notes out of what should be explanation. Its points now sit where they belong, in plain sentences: For the use in progress, the plain verb, "have been doing" and the resulting state are a section headed When to use it. For the resulting state, which use the verb gives opens Which verbs, a change under way closes it, and もう and まだ and the verb pairs with てある are sections headed by what they cover. The content is unchanged, so the check above still holds.

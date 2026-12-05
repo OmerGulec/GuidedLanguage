@@ -14,15 +14,13 @@ after = ["verb-classes"]
 
 The thing, then を, then the verb: 水を飲む. The verb comes last.
 
-A sentence often starts with what it is about, marked with は: 私は水を飲む, as for me, (I) drink water. When that is clear, it is left out: 水を飲む, (I) drink water.
-
 を is not only for things that get broken or moved. What is seen, read or made takes を too, and so does a person: テレビを見る, watch TV; ケーキを作る, make a cake; 先生を呼ぶ, call the teacher.
 
-## Look-alikes
+A sentence often starts with what it is about, marked with は: 私は水を飲む, as for me, (I) drink water. When that is clear, it is left out: 水を飲む, (I) drink water.
 
-**は, the topic.** は never comes right after を. When the thing done to is what the sentence is about, は takes the place of を: ケーキは食べた, the cake, (I) ate it. So a word with は is not always the one who acts: in 私はケーキを食べた, 私 is the one who ate; in ケーキは食べた, the cake is what was eaten.
+The thing done to can be what the sentence is about, too. Then は takes its place, since は never comes right after を: ケーキは食べた, the cake, (I) ate it. So a word with は is not always the one who acts: in 私はケーキを食べた, 私 is the one who ate; in ケーキは食べた, the cake is what was eaten.
 
-**が** (in a few days). Often, が marks who does the action, and を what it is done to: 猫が魚を食べた, the cat ate the fish. The particles, not the order, say which is which: 魚を猫が食べた still means the cat ate the fish.
+In a few days you will meet が, which often marks who does the action, while を marks what it is done to: 猫が魚を食べた, the cat ate the fish. The particles, not the order, say which is which: 魚を猫が食べた still means the cat ate the fish.
 
 ## Examples
 

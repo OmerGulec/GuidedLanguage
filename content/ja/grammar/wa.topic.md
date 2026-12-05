@@ -18,13 +18,9 @@ The topic, then は, then what you say about it: 私は学生だ.
 
 The sentence usually ends with what it says about the topic: 学生だ, (am) a student; 暑い, (is) hot; 来る, comes. Small words such as か, よ and ね can still follow.
 
-The topic is usually something the listener already knows of, or something you are turning the talk to: 夏は暑い, summer is hot. It need not be the one doing anything: 今日は雨だ, it's rainy today.
+The topic is usually something the listener already knows of, or something you are turning the talk to: 夏は暑い, summer is hot. It need not be the one doing anything: 今日は雨だ, it's rainy today. Something new to the talk usually comes in with が instead, which you will meet in a few days, and after that it is named with は. Both can follow the one who does or is something, and English often translates them alike.
 
 Once the topic is clear, it is left out until the talk moves on. Japanese leaves out whatever is clear, most of all the person or thing a sentence is about. Asked 学生？, (are you a) student?, you can answer just 学生, (I'm a) student, with no 私は.
-
-## Look-alikes
-
-**が** (in a few days). It also follows the one who does or is something, and English often translates the two alike. が usually brings someone or something new into the talk; after that, it is named with は.
 
 ## Examples
 

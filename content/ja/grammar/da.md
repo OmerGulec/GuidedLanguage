@@ -18,17 +18,15 @@ What the sentence is about usually comes first, with は: 私は学生だ, I am 
 
 The describing words that take だ just as nouns do are called na-adjectives: 静か, quiet; 元気, well; 大丈夫, all right; きれい, pretty.
 
-## Look-alikes
+The other kind of describing word, the i-adjectives, end in い, such as 高い, expensive, and 大きい, big. They mean "is ..." by themselves, so they never take だ: 高い, (it) is expensive, not 高いだ. Neither do verbs: 読む, not 読むだ. A few na-adjectives end in い too, most often きれい, pretty: きれいだ is right.
 
-**Without だ.** In casual speech だ is often left out: 猫 alone can mean "it's a cat". Casual questions often leave it out too: 学生？, (are you) a student? With だ, a statement sounds firmer, or shows surprise: あ、雨だ！, oh, it's raining! Ending on a bare だ sounds a little blunt, and men do it more than women; with よ or ね after it (later), it sounds friendly from anyone.
+"Is not" and "was" use other forms of だ, such as じゃない and だった, which come soon.
 
-**です** (soon). です is the polite partner of だ: トムは学生です means the same, said politely, as to a teacher or a stranger. だ is the plain one, for friends and family.
+## Polite and casual speech
 
-**i-adjectives and verbs.** The other kind of describing word, the i-adjectives, end in い, such as 高い, expensive, and 大きい, big. They mean "is ..." by themselves: 高い, (it) is expensive. They never take だ: 高い, not 高いだ. Neither do verbs: 読む, not 読むだ. You will soon see 高いです: です can follow an i-adjective, though だ cannot.
+だ is the plain way to say "is", for friends and family. Its polite partner, です, comes soon: トムは学生です means the same, said politely, as to a teacher or a stranger. です can also follow an i-adjective, though だ cannot: 高いです.
 
-A few na-adjectives end in い too, most often きれい, pretty: きれいだ is right.
-
-**"Is not", "was"** (soon). These use other forms of だ, such as じゃない and だった.
+In casual speech だ is often left out: 猫 alone can mean "it's a cat", and 学生？ asks "(are you) a student?". With だ, a statement sounds firmer, or shows surprise: あ、雨だ！, oh, it's raining! Ending on a bare だ sounds a little blunt, and men do it more than women; with よ or ね after it, which come later, it sounds friendly from anyone.
 
 ## Examples
 

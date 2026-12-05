@@ -14,13 +14,13 @@ The action is under way at the time spoken of.
 
 The て form of the verb, then いる: 読む → 読んで → 読んでいる.
 
-## Look-alikes
+## When to use it
 
-**The dictionary form.** 読む alone does not mean "is reading". For an action verb it means the act in general or one still to come: 毎日本を読む, (I) read every day; 明日読む, (I) will read it tomorrow. "Is reading" needs ている.
+"Is reading" needs ている. 読む alone does not mean that: for an action verb it means the act in general or one still to come: 毎日本を読む, (I) read every day; 明日読む, (I) will read it tomorrow.
 
-**A resulting state** (next). With verbs that name a change ending in a new state, ている usually gives that state, not a change in progress: 壊れている is "is broken", not "is breaking".
+Where English says "have been waiting", Japanese still uses ている: ２時間待っている, (I) have been waiting for two hours.
 
-**"Have been doing".** Where English says "have been waiting", Japanese still uses ている: ２時間待っている, (I) have been waiting for two hours.
+Verbs that name a change ending in a new state work differently. With them, ている usually gives that state, not a change in progress: 壊れている is "is broken", not "is breaking". That use has a page of its own.
 
 ## Examples
 

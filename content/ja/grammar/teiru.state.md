@@ -16,7 +16,9 @@ As for an action in progress: the て form, then いる. 壊れる → 壊れて
 
 ## Which verbs
 
-Verbs that name a change ending in a new state: 壊れる, break; 起きる, wake up; 来る, come; 行く, go; 持つ, take hold of; 着る, put on; 疲れる, get tired; 結婚する, marry; 死ぬ, die; 知る, come to know. With these, ている describes the state reached once the change is complete. Verbs of motion belong here: 行っている is that the person has gone and is there.
+The form is the same as for an action in progress, which you know, and usually the verb decides. If the action can go on with no end in view, as 読む, 待つ and 見る do, ている means it is going on. If the verb names a change that ends in a new state, ている means that state.
+
+Among them: 壊れる, break; 起きる, wake up; 来る, come; 行く, go; 持つ, take hold of; 着る, put on; 疲れる, get tired; 結婚する, marry; 死ぬ, die; 知る, come to know. With these, ている describes the state reached once the change is complete. Verbs of motion belong here: 行っている is that the person has gone and is there.
 
 English often expresses these states with a verb of state or an adjective:
 
@@ -28,15 +30,15 @@ English often expresses these states with a verb of state or an adjective:
 - 起きている, is awake (has woken up)
 - 行っている, is away there (has gone)
 
-## Look-alikes
+So ている on these verbs does not say that the change is under way. To say that, Japanese needs another form, which depends on the verb: 死にかけている, is dying; 行く途中だ, is on the way.
 
-**An action in progress** (known). The form is the same, and usually the verb decides. If the action can go on with no end in view, as 読む, 待つ and 見る do, ている means it is going on. If the verb names a change that ends in a new state, ている means that state.
+## With もう and まだ
 
-**A change under way.** To say the change itself is happening, Japanese needs another form, which depends on the verb: 死にかけている, is dying; 行く途中だ, is on the way.
+With もう the change has already happened: もう来ている, (he) is already here. With まだ and a negative it has not happened yet: まだ来ていない, (he) hasn't come yet. With a positive, まだ means "still": まだ起きてる？, are (you) still up?
 
-**もう and まだ.** With もう the change has already happened: もう来ている, (he) is already here. With まだ and a negative it has not happened yet: まだ来ていない, (he) hasn't come yet. With a positive, まだ means "still": まだ起きてる？, are (you) still up?
+## Verbs that come in pairs
 
-**Transitive verbs and てある** (later). Many changes come in pairs: 開く, (something) opens, and 開ける, (someone) opens (something). On the first, ている gives the state: 窓が開いている, the window is open. On the second it is usually the action: 窓を開けている, (he) is opening the window; it can also mean that someone keeps the window open. Some transitive verbs, such as 持つ and 着る, give the state as a rule. てある on the second gives the state left by someone's deliberate act: 窓が開けてある, the window has been opened and left so.
+Many changes come in pairs: 開く, (something) opens, and 開ける, (someone) opens (something). On the first, ている gives the state: 窓が開いている, the window is open. On the second it is usually the action: 窓を開けている, (he) is opening the window; it can also mean that someone keeps the window open. Some verbs where someone acts on something, such as 持つ and 着る, give the state as a rule. てある, which comes later, gives the state left by someone's deliberate act on the second: 窓が開けてある, the window has been opened and left so.
 
 ## Examples
 

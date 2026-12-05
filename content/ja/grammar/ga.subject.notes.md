@@ -123,3 +123,7 @@ Summary of what a beginner who follows the rules gets wrong: naming a thing in s
 16. Fixed in the comparison note: "without picking anything out" is now Imabi's alone, and the ある/いる item now says Imabi gives "there is" and Tofugu gives "have".
 17. Agreed. Tofugu's point about emphasis when が could be left out is not needed for this lesson; left out.
 18. Kept, on the editor's word: the build reads the Tatoeba numbers as citations and leaves the Examples section out of the text a learner reads.
+
+## The owner's reading (4 December 2026)
+
+The owner found the Look-alikes sections of the first lessons cryptic: paragraphs opening on bold labels made a set of notes out of what should be explanation. Its points now sit where they belong, in plain sentences: は is a section headed が and は, with both in one sentence at its end; the later use with 好き and 分かる is a sentence in How it is built. The content is unchanged, so the check above still holds.

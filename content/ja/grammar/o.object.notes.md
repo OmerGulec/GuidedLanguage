@@ -70,3 +70,6 @@ Read against the saved text of Tae Kim, Tofugu, Imabi 16, Imabi 64 (motion), Bun
 
 Changed after the check: は no longer reads as the marker of the doer (5); "は and を never go together" became "は never comes right after を" (6); 猫が好き left note 2, where it contradicted "が marks who does the action", and が is introduced as "often" marking the doer (7); "The thing does not have to change" reworded (9); the examples are now four whose English shows the object plainly, with fewer unknown forms (10); 直接目的語 named beside 目的語 (11); the form page no longer presents the place use as what the verb acts on, and calls it a later use (12). Kept: the word-order point (8), the author's own and correct, and the note on "wo" (4), a footnote as 010 allows for a point from one source. The two slips in this note's source attributions (14) stand corrected by the check above.
 
+## The owner's reading (4 December 2026)
+
+The owner found the Look-alikes sections of the first lessons cryptic: paragraphs opening on bold labels made a set of notes out of what should be explanation. Its points now sit where they belong, in plain sentences: は taking the place of を follows the paragraph on は; が joins the point that the particles, not the order, say who does what; the paragraph on what else takes を moved up, after the build. The content is unchanged, so the check above still holds.

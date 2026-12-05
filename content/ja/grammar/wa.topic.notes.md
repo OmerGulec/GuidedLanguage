@@ -113,3 +113,7 @@ The editor asked for a shorter first lesson: the topic, the sentence-shape basic
 18. Taken. The main text no longer uses noun, verb, adjective or particle; it shows examples instead (学生だ, 暑い, 来る). The terms, with 助詞, 主題 and 述語, are in note 1. The form page now says "this は, the one that follows a word" instead of "as a particle", and gives the contrast as "this one, at least" instead of "faintly or strongly".
 19. Taken. The use page now holds the topic, は after its word, the end of the sentence, leaving out what is clear, and the が look-alike in two lines. Contrast and question words are notes.
 20. Taken. (a) See 10. (b) The question-word entry and the は-for-が entry now cite only what the sources say, and を is under one source. (c) "The verb ends the sentence" is under two sources, with Tofugu's afterthoughts in Disagreements. (d) Tofugu's emphasis point is added. (e) The date is corrected.
+
+## The owner's reading (4 December 2026)
+
+The owner found the Look-alikes sections of the first lessons cryptic: paragraphs opening on bold labels made a set of notes out of what should be explanation. Its points now sit where they belong, in plain sentences: が now sits in the paragraph on what a topic is. The content is unchanged, so the check above still holds.
