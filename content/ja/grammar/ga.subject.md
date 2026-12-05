@@ -14,8 +14,6 @@ after = ["wa.topic"]
 
 A noun, then が. The rest of the sentence says what that noun does or is: 猫がいる, a cat is there; 雨が降る, rain falls, that is, it rains.
 
-Not every が marks the subject. With some words, such as 好き, liked, and 分かる, understood, が marks what is liked or understood: 猫が好き, (I) like cats. That use comes later, on its own page.
-
 ## が and は
 
 は, which you have already met, can also follow the subject, and English often translates the two alike: 私は学生だ and 私が学生だ can both be "I am a student". The difference is where the news is. は names something the listener already knows of, and the news comes after it: 私は学生だ, (as for me,) I am a student. With が the subject itself is part of the news: 私が学生だ, I am the student, the one you were asking about.

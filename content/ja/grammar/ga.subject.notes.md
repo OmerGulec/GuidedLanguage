@@ -126,4 +126,4 @@ Summary of what a beginner who follows the rules gets wrong: naming a thing in s
 
 ## The owner's reading (4 December 2026)
 
-The owner found the Look-alikes sections of the first lessons cryptic: paragraphs opening on bold labels made a set of notes out of what should be explanation. Its points now sit where they belong, in plain sentences: は is a section headed が and は, with both in one sentence at its end; the later use with 好き and 分かる is a sentence in How it is built. The content is unchanged, so the check above still holds.
+The owner found the Look-alikes sections of the first lessons cryptic: paragraphs opening on bold labels made a set of notes out of what should be explanation. Its points now sit where they belong, in plain sentences: は is a section headed が and は, with both in one sentence at its end; the later use with 好き and 分かる is left to the form page, which is shown above the lesson and already says it. The content is unchanged, so the check above still holds.
