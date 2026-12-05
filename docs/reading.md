@@ -1,6 +1,6 @@
 # Reading
 
-Status: draft for the owner, 5 December 2026. Once approved it replaces the Library section of `docs/v1.md`. The page is drawn on the design canvas, row R (https://claude.ai/artifact/7R6Yo7NbUwATNX2XHguPyE): a real chat coloured by what a simulated learner knows on day 91.
+Status: right in outline for the owner (5 December 2026), waiting for a fresh agent's critique. Once approved it replaces the Library section of `docs/v1.md`. The page is drawn on the design canvas, row R (https://claude.ai/artifact/7R6Yo7NbUwATNX2XHguPyE): a real chat coloured by what a simulated learner knows on day 91.
 
 ## What reading is for
 
@@ -54,7 +54,7 @@ As 013 has it, confirmed by the owner on 5 December:
 
 - Reading alone changes nothing in memory: the app cannot tell a word understood from one skipped.
 - A look-up brings the item's card due the next study day; "I didn't get this" is a miss.
-- A word not met yet that the learner looks up, if it is among the 5,000 words the path aims at (001), comes first among the next day's new words, at most half of them, and is taught with the line where it was looked up. A rarer word stays a look-up and nothing more. The look-up says what this learner reads and wants, and the line is one they could almost read; a cap keeps frequency in charge of the rest. Proposed, and tried in the simulator first: it must not shorten the stretches the curriculum reaches. Today such a look-up changes nothing, since there is no card to make due.
+- A look-up of a word not met yet changes nothing: a learner must never shy away from looking up (the owner, 5 December). The entry offers Learn this instead. A word so chosen comes first among the next day's new words, taught with the line where it was looked up; at most three of the day's new words come this way, the rest wait in the order chosen. The first thousand words matter most, so frequency keeps most of each day (the owner); three of ten is our proposal.
 - Hovering only underlines the word under the pointer. It shows nothing else and records nothing, so a mouse passing over the page is never a look-up.
 
 ## The page
@@ -70,7 +70,7 @@ Landscape first. On a phone, the same page in one column, with the entry as a sh
 - Lines, added to any colour: word boundaries, a fine rule under each word (key B). Later, 008's brackets, showing what a long phrase describes and where it starts; they wait for their numbers, as 008 says.
 - Readings over kanji as now: over words not known yet by default. A name is always shown as a name, with its reading, and counts as known (013).
 - A look-up is a click, or Enter on the word under the keyboard cursor (← and →). It shows the entry beside the page: spelling, reading, meanings, status, a link to its page, and "I didn't get this" for an item already known.
-- A line's translation on request: T, or a click in its margin. Never the whole text at once. Real reading has none, so the translation is for beginners and gets used less as the learner grows. Tatoeba's sentences have theirs; the modern sources have none. Proposed: a line is translated by a model the first time any learner asks, and kept for everyone. The app gives every learner its most readable texts, so beginners ask about the same lines, and the cost follows use rather than the size of the library. This needs the API and its dependency, which wait for the owner; until then a modern text has no translations, and every word's meaning is a tap away. ND sources never have ours.
+- A line's translation on request: T, or a click in its margin. Never the whole text at once. Real reading has none, so the translation is for beginners and gets used less as the learner grows. Tatoeba's sentences have theirs; the modern sources have none, and the app calls no paid model (the owner, 5 December). So translations are made ahead, by agents in a session as labels are, and kept in the pack, beginning with the texts the app offers in the first months: it gives every learner its most readable texts, so beginners meet the same ones. A text is translated whole, line by line, after reading all of it: Japanese leaves out who acts and on whom, and only the conversation says. A text not yet translated has none; every word's meaning is still a tap away. ND sources never have ours.
 - The stretch: a dimension line in the margin spans it, labelled with its length.
 - At the end of a text: how far the learner read, then the next text.
 
@@ -81,12 +81,12 @@ Each with the owner:
 - 005: the Library still chooses for the learner; texts read as stretches replace single sentences growing to paragraphs.
 - 009: reading offers texts by their readable stretch; the curriculum ranks by the new library, which gave five times the stretches of ten sentences at 1,000 items (Findings).
 - 013: the day's reading is a volume in words, sized by the learner's pace; reading a text records how far, and how long it took.
-- 009: a word looked up before it is met comes sooner, if the simulator agrees.
+- 009: a word the learner chooses with Learn this comes first among new words, at most three a day.
 - v1: this replaces its Library section.
 - The glossary: text, stretch, register.
-- The build: a pipeline step per source with its licence, display policy and cleaning (`docs/sources.md`); texts kept as ordered sentences with their register; names kept as spans with their readings.
+- The build: a pipeline step per source with its licence, display policy and cleaning (`docs/sources.md`); texts kept as ordered sentences with their register; names kept as spans with their readings; a translation per line, kept in the repository with its model and date.
 
 ## Open, for the owner
 
-- Translations made by a model on request and kept, which needs the API.
-- Words looked up before they are met coming sooner, as proposed above.
+- Which model translates, once two or three compare on the same texts.
+- Learn this: at most three of the day's new words.
