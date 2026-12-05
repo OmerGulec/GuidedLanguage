@@ -34,13 +34,21 @@
 や:副助詞	ya
 など:副助詞	nado
 の:格助詞	no.link relative.no-as-subject
-の:準体助詞	no.one no.nominalizer
+# Before a particle, the copula or punctuation, の has left its noun out (私のです, 先生のを);
+# the の that marks a subject goes on into its clause. UniDic tags the left-out case either way,
+# and after a noun its 準体助詞 is the same linking の (ボブのだ). The uses that stand for a thing
+# or explain follow a word in its attributive form (赤いの, 行くのだ, 静かなのだ).
+の:格助詞 (*:助詞)	no.link
+の:格助詞 (だ|です:助動詞)	no.link
+の:格助詞 (*:補助記号)	no.link
+の:準体助詞	no.link
+(*:連体形) の:準体助詞	no.one no.nominalizer
 の:終助詞	nda
-の:準体助詞 だ:助動詞:連用形-一般	node
-の:準体助詞 だ:助動詞	nda
-の:準体助詞 です:助動詞	nda
-の:準体助詞 (よ|ね|か:終助詞)	nda
-の:準体助詞 に:格助詞	noni.despite noni.purpose
+(*:連体形) の:準体助詞 だ:助動詞:連用形-一般	node
+(*:連体形) の:準体助詞 だ:助動詞	nda
+(*:連体形) の:準体助詞 です:助動詞	nda
+(*:連体形) の:準体助詞 (よ|ね|か:終助詞)	nda
+(*:連体形) の:準体助詞 に:格助詞	noni.despite noni.purpose
 も:係助詞	mo.also mo.even
 # UniDic tags an embedded か as either particle; before punctuation it is a question.
 か:終助詞	ka.question ka.embedded
@@ -96,8 +104,8 @@
 だ:助動詞:連用形 は:係助詞 ない:形容詞	nai janai
 だ:助動詞:連用形-融合 ない:形容詞 か:終助詞	janai
 で:格助詞 は:係助詞 ない:形容詞 か:終助詞	janai
-の:準体助詞 で:格助詞 は:係助詞 ない:形容詞	janai
-の:準体助詞 だ:助動詞:連用形 は:係助詞 ない:形容詞	janai
+(*:連体形) の:準体助詞 で:格助詞 は:係助詞 ない:形容詞	janai
+(*:連体形) の:準体助詞 だ:助動詞:連用形 は:係助詞 ない:形容詞	janai
 だ:助動詞:連用形-融合 ある:動詞 ます:助動詞 ず:助動詞	nai
 で:格助詞 は:係助詞 ある:動詞 ます:助動詞 ず:助動詞	nai
 

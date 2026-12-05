@@ -46,7 +46,7 @@ The two nouns with の act as one noun, so they take は or を like any other: 
 3. Some particles can come before の: 友達からのメール, an email from a friend. を, が and に never do.
 4. Words of position take の like other nouns: 机の上, the top of the desk, where English often says "on the desk"; 駅の前, in front of the station.
 5. この, その and あの already end in の and go straight before a noun: この本, this book.
-6. When the noun after の is clear, it can be left out: それは私のです, that is mine. That is a later use.
+6. When the noun after の is clear, it can be left out: それは私のです, that is mine.
 7. Imabi calls this の the attributive marker, a case particle (格助詞) also known as 連体助詞. Tofugu calls it the noun modifier. Tae Kim gives it no name.
 
 ## Further reading
