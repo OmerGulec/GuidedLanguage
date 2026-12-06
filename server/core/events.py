@@ -59,6 +59,13 @@ class Missed:
 
 
 @dataclass(frozen=True, slots=True)
+class Skipped:
+    text: str
+    # Another text, or This reads wrong; either way the text is not offered again.
+    reason: Literal["another", "reads-wrong"]
+
+
+@dataclass(frozen=True, slots=True)
 class Marked:
     item: str
     status: Literal["known", "ignored", "unknown"]
@@ -71,7 +78,9 @@ class Retracted:
     event: str
 
 
-type Payload = Introduced | Reviewed | LookedUp | Read | Exercised | Missed | Marked | Retracted
+type Payload = (
+    Introduced | Reviewed | LookedUp | Read | Exercised | Missed | Skipped | Marked | Retracted
+)
 
 
 @dataclass(frozen=True, slots=True)

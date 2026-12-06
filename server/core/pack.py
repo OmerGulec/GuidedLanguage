@@ -105,6 +105,7 @@ class Pack:
     appearance_probabilities: NDArray[np.float64]
     grammar: Mapping[str, GrammarItem]
     texts: tuple[str, ...]
+    text_sources: NDArray[np.int32]
     # The passage of each line of every text, text after text; a text's lines start at its
     # entry in text_starts, which ends with the number of lines.
     text_lines: NDArray[np.int32]

@@ -212,6 +212,7 @@ def read_pack(path: Path) -> Pack:
             for id, kind, prerequisites, nuance in db.execute("SELECT * FROM grammar")
         ]
         lines = db.execute("SELECT text, passage FROM lines ORDER BY text, number").fetchall()
+        text_source = dict(db.execute("SELECT id, source FROM texts").fetchall())
 
     source_index = {source: i for i, source in enumerate(sources)}
     passage_index = {passage: i for i, (passage, _) in enumerate(passages)}
@@ -236,6 +237,7 @@ def read_pack(path: Path) -> Pack:
         appearance_probabilities=np.array([p for *_, p in appearances], dtype=np.float64),
         grammar={item.id: item for item in grammar},
         texts=texts,
+        text_sources=np.array([source_index[text_source[t]] for t in texts], dtype=np.int32),
         text_lines=text_lines,
         text_starts=text_starts,
     )

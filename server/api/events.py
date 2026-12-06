@@ -60,6 +60,12 @@ class Missed(_Payload):
     context: str
 
 
+class Skipped(_Payload):
+    kind: Literal["skipped"]
+    text: str
+    reason: Literal["another", "reads-wrong"]
+
+
 class Marked(_Payload):
     kind: Literal["marked"]
     item: str
@@ -72,7 +78,7 @@ class Retracted(_Payload):
 
 
 type Payload = Annotated[
-    Introduced | Reviewed | LookedUp | Read | Missed | Marked | Retracted,
+    Introduced | Reviewed | LookedUp | Read | Missed | Skipped | Marked | Retracted,
     Field(discriminator="kind"),
 ]
 
@@ -107,7 +113,7 @@ def routes(server: Server, signed_in: Callable[..., int]) -> APIRouter:
 
 
 def _payload(
-    payload: Introduced | Reviewed | LookedUp | Read | Missed | Marked | Retracted,
+    payload: Introduced | Reviewed | LookedUp | Read | Missed | Skipped | Marked | Retracted,
 ) -> core.Payload:
     match payload:
         case Introduced(item=item, reason=reason, passage=passage):
@@ -120,6 +126,8 @@ def _payload(
             return core.Read(passage, modality, text)
         case Missed(item=item, passage=passage, surface=surface, context=context):
             return core.Missed(item, passage, surface, context)
+        case Skipped(text=text, reason=reason):
+            return core.Skipped(text, reason)
         case Marked(item=item, status=status):
             return core.Marked(item, status, "hand")
         case Retracted(event=event):

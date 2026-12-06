@@ -17,6 +17,7 @@ from core.events import (
     Read,
     Retracted,
     Reviewed,
+    Skipped,
 )
 from core.memory import Memory, review
 from core.settings import Settings
@@ -55,15 +56,16 @@ class State:
     read: Mapping[Modality, Mapping[str, date]]
     # The study day each text was last read in.
     texts_read: Mapping[Modality, Mapping[str, date]]
+    # The study day each text was skipped, never to be offered again.
+    skipped: Mapping[str, date]
     # Items whose mark a failed first review withdrew, by study day (014).
     withdrawn: Mapping[str, date]
     # The passages each item has shown, oldest first, each once (013).
     shown: Mapping[str, tuple[str, ...]]
 
 
-EMPTY = State(
-    {}, {}, {}, {}, {"reading": {}, "listening": {}}, {"reading": {}, "listening": {}}, {}, {}
-)
+NOTHING_READ: Mapping[Modality, Mapping[str, date]] = {"reading": {}, "listening": {}}
+EMPTY = State({}, {}, {}, {}, NOTHING_READ, NOTHING_READ, {}, {}, {})
 
 
 def derive(events: Iterable[Event], settings: Settings) -> State:
@@ -86,6 +88,7 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
     made_due = dict(state.made_due)
     read: dict[Modality, dict[str, date]] = {m: dict(p) for m, p in state.read.items()}
     texts_read: dict[Modality, dict[str, date]] = {m: dict(t) for m, t in state.texts_read.items()}
+    skipped = dict(state.skipped)
     withdrawn = dict(state.withdrawn)
     shown = dict(state.shown)
 
@@ -137,12 +140,14 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                     texts_read[modality][text] = day
             case Reviewed(card=card, passage=passage):
                 _record_shown(shown, Card.parse(card).items, passage)
+            case Skipped(text=text):
+                skipped[text] = day
             case Exercised() | Retracted():
                 pass
             case _:
                 assert_never(event.payload)
 
-    return State(introduced, marks, cards, made_due, read, texts_read, withdrawn, shown)
+    return State(introduced, marks, cards, made_due, read, texts_read, skipped, withdrawn, shown)
 
 
 def _first_cards(item: str, cards: Mapping[str, CardState]) -> list[str]:

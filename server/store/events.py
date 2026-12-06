@@ -19,6 +19,7 @@ from core.events import (
     Read,
     Retracted,
     Reviewed,
+    Skipped,
 )
 from store.database import transaction
 
@@ -31,6 +32,7 @@ _KINDS: tuple[type[Payload], ...] = (
     Read,
     Exercised,
     Missed,
+    Skipped,
     Marked,
     Retracted,
 )

@@ -41,6 +41,7 @@ def pack_of(
         ),
         grammar=items,
         texts=tuple(f"t{i}" for i in range(len(texts))),
+        text_sources=np.zeros(len(texts), dtype=np.int32),
         text_lines=np.array([p for text in texts for p in text], dtype=np.int32),
         text_starts=np.cumsum([0] + [len(text) for text in texts], dtype=np.int32),
     )
