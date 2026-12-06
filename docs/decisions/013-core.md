@@ -13,7 +13,7 @@ Each event has an id made by the client (duplicates are ignored), a server seque
 | Introduced(item, reason, passage) | Met an item: new, re-taught, an explanation step, or imported; in a passage, if one was shown. |
 | Reviewed(card, passed, method, answer, passage) | A card answered. Typed answers are kept, and the passage the card showed, if any. |
 | LookedUp(item, passage, surface, context) | Tapped in the reader. |
-| Read(passage, modality, seconds) | Read a passage, and how long it was on screen, the clock stopped while the page is hidden. |
+| Read(passage, modality, seconds) | Read a passage, and how long it was on screen, the clock stopped while the window is hidden or out of focus. Kept for study; the plan never uses it. |
 | Skipped(text, reason) | Another text, or This reads wrong; either way the text is not offered again. |
 | Chosen(item, passage) | Learn this, on a word not met yet (009). |
 | Exercised(passage, kind, passed, answer) | Dictation or a passage question. |
@@ -25,7 +25,7 @@ An import emits Introduced and Reviewed events for the cards it maps; reviews of
 
 ## Settings
 
-One versioned input: scheduler (FSRS via py-fsrs) parameters and version, retention target (default 0.9), time zone, study-day start, and the named settings: new budget, grammar cap, kanji cap, review cap, reading minutes per day and the words read before the learner's pace is known, words chosen per day, effort per item kind, source cap, spacing between cards of one item, lapses before suspension, starting memory and spread for marked items, the doubtful period. Defaults live in one settings file. Derivation applies the current settings to the whole history, so changing them is deliberate. Randomness is seeded. Elapsed time is measured between instants.
+One versioned input: scheduler (FSRS via py-fsrs) parameters and version, retention target (default 0.9), time zone, study-day start, and the named settings: new budget, grammar cap, kanji cap, review cap, reading words per day by words known, the step reading grows and shrinks by, due cards that halve reading, words chosen per day, effort per item kind, source cap, spacing between cards of one item, lapses before suspension, starting memory and spread for marked items, the doubtful period. Defaults live in one settings file. Derivation applies the current settings to the whole history, so changing them is deliberate. Randomness is seeded. Elapsed time is measured between instants.
 
 ## Memory
 
@@ -80,7 +80,7 @@ A word's first meeting is chosen the same way, so it is the only unknown where t
 
 1. Due cards the situation allows, up to the review cap (overflow order in 009).
 2. Explanation steps, re-teaching and candidates until the new budget is spent (009).
-3. Reading: a volume in words (each word and grammar form) over the stretches offered (009): what the learner reads in the set minutes at their median time per word, or the set words until there is enough to measure; half the minutes once the day's cards are expected to take more than twenty. It is the smaller of that and what is readable today, in the modalities the goals and situation allow, less what was read on the same study day, so that the day's reading ends; state keeps the study day each passage was read. Passages the shell may not show are skipped, as for cards, and the Library reads on past the day's amount in the same order (17 November 2026, by the owner). A passage may carry an exercise: dictation when typing is possible, questions where they exist (008).
+3. Reading: a volume in words (each word and grammar form) over the stretches offered (009): the set words for the learner's words known, a step more after a study day they read on past it, a step less after one they left unfinished or skipped more texts than they read; half that on a day whose due cards pass the set number. Time on screen never sets it, since a learner who steps away would (6 December 2026, by the owner). It is the smaller of that and what is readable today, in the modalities the goals and situation allow, less what was read on the same study day, so that the day's reading ends; state keeps the study day each passage was read. Passages the shell may not show are skipped, as for cards, and the Library reads on past the day's amount in the same order (17 November 2026, by the owner). A passage may carry an exercise: dictation when typing is possible, questions where they exist (008).
 
 A new card is first asked once all of the day's new items are met, in the order met, so each has the others between its page and its question. A pass goes into review; a miss comes back after ten minutes, until passed (one learning step; 28 November 2026, by the owner: a card asked seconds after its page tests nothing). A card in its learning steps comes once its step is due, ahead of other due cards. One whose step falls later in the study day waits until everything else is done, then comes early rather than leaving the learner waiting (approved by the owner). Learning steps are never capped.
 
