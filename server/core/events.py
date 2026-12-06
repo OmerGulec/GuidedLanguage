@@ -36,6 +36,9 @@ class LookedUp:
 class Read:
     passage: str
     modality: Modality
+    # The text it was read in, since one sentence (はい) is in thousands of texts; none for a
+    # sentence read on its own.
+    text: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

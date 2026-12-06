@@ -49,6 +49,7 @@ class Read(_Payload):
     kind: Literal["read"]
     passage: str
     modality: Modality
+    text: str | None = None
 
 
 class Missed(_Payload):
@@ -115,8 +116,8 @@ def _payload(
             return core.Reviewed(card, passed, method, answer, passage)
         case LookedUp(item=item, passage=passage, surface=surface, context=context):
             return core.LookedUp(item, passage, surface, context)
-        case Read(passage=passage, modality=modality):
-            return core.Read(passage, modality)
+        case Read(passage=passage, modality=modality, text=text):
+            return core.Read(passage, modality, text)
         case Missed(item=item, passage=passage, surface=surface, context=context):
             return core.Missed(item, passage, surface, context)
         case Marked(item=item, status=status):

@@ -1,7 +1,7 @@
 import random
 from datetime import datetime, timedelta
 
-from core.events import Event, Introduced, LookedUp, Missed, Retracted, Reviewed
+from core.events import Event, Introduced, LookedUp, Missed, Read, Retracted, Reviewed
 from core.memory import recall
 from core.settings import Settings
 from core.state import State, derive
@@ -114,6 +114,12 @@ def test_a_miss_fails_the_items_first_card_as_a_failed_review_would() -> None:
     assert (
         derive([*history, missed], TOKYO).cards == derive([*history, failed(at(4, 9))], TOKYO).cards
     )
+
+
+def test_a_sentence_read_in_one_text_leaves_the_other_texts_holding_it_unread() -> None:
+    state = derive([event(at(1, 9), Read("hai", "reading", "rpc-1"))], TOKYO)
+
+    assert set(state.texts_read["reading"]) == {"rpc-1"}
 
 
 def test_lookup_makes_the_item_due_next_study_day_until_reviewed() -> None:

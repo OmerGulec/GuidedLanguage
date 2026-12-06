@@ -13,7 +13,7 @@ Each event has an id made by the client (duplicates are ignored), a server seque
 | Introduced(item, reason, passage) | Met an item: new, re-taught, an explanation step, or imported; in a passage, if one was shown. |
 | Reviewed(card, passed, method, answer, passage) | A card answered. Typed answers are kept, and the passage the card showed, if any. |
 | LookedUp(item, passage, surface, context) | Tapped in the reader. |
-| Read(passage, modality, seconds) | Read a passage, and how long it was on screen, the clock stopped while the window is hidden or out of focus. Kept for study; the plan never uses it. |
+| Read(passage, text, modality, seconds) | Read a passage in a text (none for a sentence read alone, as Tatoeba's), so that a sentence in thousands of texts (はい) marks only the one it was read in; and how long it was on screen, the clock stopped while the window is hidden or out of focus. Kept for study; the plan never uses it. |
 | Skipped(text, reason) | Another text, or This reads wrong; either way the text is not offered again. |
 | Chosen(item, passage) | Learn this, on a word not met yet (009). |
 | Exercised(passage, kind, passed, answer) | Dictation or a passage question. |
