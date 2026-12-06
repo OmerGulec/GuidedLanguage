@@ -1,4 +1,4 @@
-from collections.abc import Iterable, Mapping, Set
+from collections.abc import Iterable, Mapping, Sequence, Set
 from pathlib import Path
 
 import numpy as np
@@ -20,9 +20,10 @@ def pack_of(
     grammar: Set[str] = frozenset(),
     nuance: Set[str] = frozenset(),
     graph: Iterable[GrammarItem] = (),
+    texts: Sequence[Sequence[int]] = (),
 ) -> Pack:
     """A pack of the given passages. `grammar` names uses with no prerequisites; `graph` adds
-    grammar items in full."""
+    grammar items in full; each text lists its lines as passage numbers."""
     columns = list(dict.fromkeys(c for passage in passages for c in passage))
     appearances = [(p, columns.index(c)) for p, passage in enumerate(passages) for c in passage]
     chances = probabilities or {}
@@ -39,4 +40,7 @@ def pack_of(
             [chances.get(columns[c], 1.0) for _, c in appearances], dtype=np.float64
         ),
         grammar=items,
+        texts=tuple(f"t{i}" for i in range(len(texts))),
+        text_lines=np.array([p for text in texts for p in text], dtype=np.int32),
+        text_starts=np.cumsum([0] + [len(text) for text in texts], dtype=np.int32),
     )

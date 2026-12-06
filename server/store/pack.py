@@ -1,5 +1,6 @@
 import json
 import sqlite3
+from collections import Counter
 from collections.abc import Iterable, Mapping
 from contextlib import closing
 from dataclasses import dataclass
@@ -210,6 +211,7 @@ def read_pack(path: Path) -> Pack:
             GrammarItem(id, kind, tuple(json.loads(prerequisites)), bool(nuance))
             for id, kind, prerequisites, nuance in db.execute("SELECT * FROM grammar")
         ]
+        lines = db.execute("SELECT text, passage FROM lines ORDER BY text, number").fetchall()
 
     source_index = {source: i for i, source in enumerate(sources)}
     passage_index = {passage: i for i, (passage, _) in enumerate(passages)}
@@ -219,6 +221,9 @@ def read_pack(path: Path) -> Pack:
         for _, item, spelling, _ in appearances
     ]
 
+    texts, text_lines, text_starts = _texts(
+        [(text, passage_index[passage]) for text, passage in lines]
+    )
     return Pack(
         passages=tuple(passage for passage, _ in passages),
         sources=tuple(sources),
@@ -230,7 +235,20 @@ def read_pack(path: Path) -> Pack:
         appearance_columns=np.array(appearance_columns, dtype=np.int32),
         appearance_probabilities=np.array([p for *_, p in appearances], dtype=np.float64),
         grammar={item.id: item for item in grammar},
+        texts=texts,
+        text_lines=text_lines,
+        text_starts=text_starts,
     )
+
+
+def _texts(
+    lines: list[tuple[str, int]],
+) -> tuple[tuple[str, ...], NDArray[np.int32], NDArray[np.int32]]:
+    """Texts in order, their lines' passages one after another, and where each text starts."""
+    per_text = Counter(text for text, _ in lines)
+    texts = tuple(per_text)
+    starts = np.cumsum([0] + [per_text[t] for t in texts], dtype=np.int32)
+    return texts, np.array([passage for _, passage in lines], dtype=np.int32), starts
 
 
 def _json(values: tuple[str, ...]) -> str:
