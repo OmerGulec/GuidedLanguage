@@ -48,7 +48,7 @@ From the simulator: a learner starting from nothing, 10 new items a day (at most
 | Day 90 | 787 | 108 | 88 | 48,230 (21%) | 127,369 (55%) | 20 min |
 | Day 180 | 1,659 | 134 | 118 | 82,881 (36%) | 166,397 (71%) | 25 min |
 
-Of 232,824 library sentences with translations. Day 1 in the simulator spent a grammar place on a system page; with systems gone (built 28 November), day 1 has its first grammar.
+These numbers predate the chats in the library and the authored grammar order (6 December 2026); what learners can read now is under Findings in `docs/status.md`. Of 232,824 library sentences with translations. Day 1 in the simulator spent a grammar place on a system page; with systems gone (built 28 November), day 1 has its first grammar.
 
 What reading looks like: on day 1, 私よ！ (It's me!); in the first week, 行くよ。 (I'm going.) and とっても好きよ。 (I like it very much.); at a month, 何してるの？ (What are you doing?); at three months, 私は眠らなければなりません。 (I have to go to sleep.).
 
