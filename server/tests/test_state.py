@@ -1,7 +1,7 @@
 import random
 from datetime import datetime, timedelta
 
-from core.events import Event, Introduced, LookedUp, Retracted, Reviewed
+from core.events import Event, Introduced, LookedUp, Missed, Retracted, Reviewed
 from core.memory import recall
 from core.settings import Settings
 from core.state import State, derive
@@ -105,6 +105,15 @@ def test_value_is_zero_until_passed_one_while_on_schedule_then_recall_chance() -
 
     lapsed = derive([passed(at(1, 9)), failed(at(1, 10))], TOKYO).cards[CARD]
     assert value(lapsed, at(1, 11), TOKYO) == 0.0
+
+
+def test_a_miss_fails_the_items_first_card_as_a_failed_review_would() -> None:
+    history = [event(at(1, 9), Introduced(ITEM, "new")), passed(at(1, 9)), passed(at(2, 9))]
+    missed = event(at(4, 9), Missed(ITEM, "p1", "分かる", "よく分かる。"))
+
+    assert (
+        derive([*history, missed], TOKYO).cards == derive([*history, failed(at(4, 9))], TOKYO).cards
+    )
 
 
 def test_lookup_makes_the_item_due_next_study_day_until_reviewed() -> None:

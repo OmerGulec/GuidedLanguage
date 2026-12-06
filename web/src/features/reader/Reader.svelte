@@ -18,6 +18,7 @@
 	import Passage from '../../ui/Passage.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
+	import { shownItem } from './entry';
 	import Lookup from './Lookup.svelte';
 
 	let reading = $state<Reading | null>(null);
@@ -65,21 +66,21 @@
 		if (passage === null || passage === undefined || looked.has(where(span))) return;
 
 		looked = new Set([...looked, where(span)]);
+		const item = shownItem(passage, span);
+		if (item === null) return;
 		const surface = passage.text.slice(span.start, span.end);
-		for (const item of span.items) {
-			void tell({ kind: 'looked-up', item, passage: passage.id, surface, context: passage.text });
-		}
+		void tell({ kind: 'looked-up', item, passage: passage.id, surface, context: passage.text });
 	}
 
 	function miss(span: Span): void {
 		const passage = reading?.passage;
 		if (passage === null || passage === undefined || missed.has(where(span))) return;
 
+		const item = shownItem(passage, span);
+		if (item === null) return;
 		missed = new Set([...missed, where(span)]);
 		const surface = passage.text.slice(span.start, span.end);
-		for (const item of span.items) {
-			void tell({ kind: 'missed', item, passage: passage.id, surface, context: passage.text });
-		}
+		void tell({ kind: 'missed', item, passage: passage.id, surface, context: passage.text });
 	}
 
 	async function done(passage: string): Promise<void> {

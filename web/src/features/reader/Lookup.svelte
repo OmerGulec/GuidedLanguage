@@ -6,6 +6,7 @@
 	import Printed from '../../ui/Printed.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
+	import { shownItem } from './entry';
 
 	interface Props {
 		passage: Passage;
@@ -73,7 +74,7 @@
 		<Text>{STATUS[span.status]}</Text>
 		{#if missed}
 			<Text>Noted.</Text>
-		{:else}
+		{:else if shownItem(passage, span) !== null}
 			<Link onpress={onmiss}>I didn't get this</Link>
 		{/if}
 	{/if}

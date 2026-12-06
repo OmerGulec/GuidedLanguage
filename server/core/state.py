@@ -112,6 +112,10 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                     cards[card] = _reviewed(cards.get(card) or start, passed, event.at, settings)
                 for item in Card.parse(card).items:
                     made_due.pop(item, None)
+            case Missed(item=item) if missed := _first_cards(item, cards):
+                # The learner says they did not know it, which a look-up alone does not say.
+                for card in missed:
+                    cards[card] = _reviewed(cards[card], False, event.at, settings)
             case LookedUp(item=item) | Missed(item=item):
                 made_due[item] = day + timedelta(days=1)
             case Exercised(passed=False, items=items):
@@ -132,6 +136,14 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                 assert_never(event.payload)
 
     return State(introduced, marks, cards, made_due, read, withdrawn, shown)
+
+
+def _first_cards(item: str, cards: Mapping[str, CardState]) -> list[str]:
+    return [
+        card
+        for card in cards
+        if (parsed := Card.parse(card)).rung in FIRST_RUNGS and item in parsed.items
+    ]
 
 
 def _record_shown(
