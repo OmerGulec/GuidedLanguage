@@ -26,7 +26,7 @@ from pipeline import chats as corpora
 from pipeline import grammar as grammar_rules
 from pipeline.chats import Chat
 from pipeline.labels import SAMPLES, Place, read_agreed
-from pipeline.lessons import GRAMMAR, Lesson, read_lessons
+from pipeline.lessons import GRAMMAR, Lesson, read_lessons, read_seed_order
 from pipeline.splits import SPLITS, read_splits, split
 from store.pack import write_pack
 from store.paths import CONTENT, DATA, PACK
@@ -127,8 +127,11 @@ def build() -> None:
     lexicon = Lexicon(entries, read_readings(CONTENT / "readings.tsv"))
     analyser = Analyser()
     lessons = read_lessons(GRAMMAR).values()
+    position = {item: n for n, item in enumerate(read_seed_order(GRAMMAR))}
     graph = [
-        GrammarItem(i.id, i.header.kind, tuple(i.prerequisites), i.header.nuance)
+        GrammarItem(
+            i.id, i.header.kind, tuple(i.prerequisites), i.header.nuance, position.get(i.id)
+        )
         for i in lessons
         if i.header.kind != "form"
     ]

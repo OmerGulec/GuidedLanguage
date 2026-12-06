@@ -60,7 +60,7 @@ def ranking(pack: Pack, settings: Settings, eligible: NDArray[np.bool_]) -> Rank
 
     frequency = {item: n for item, n in zip(items, totals.tolist(), strict=True) if n}
     ranks = _ranks(frequency, pack.grammar, settings)
-    order = tuple(sorted(ranks, key=lambda item: (-ranks[item], item)))
+    order = tuple(sorted(ranks, key=lambda item: _place(item, ranks, pack.grammar)))
     return Ranking(frequency, ranks, spellings, pack.grammar, exemplified(pack, eligible), order)
 
 
@@ -81,6 +81,18 @@ def _ranks(
         return frequency.get(item, 0.0) / effort
 
     return {item: rank(item) for item in {*frequency, *grammar}}
+
+
+def _place(
+    item: str, ranks: Mapping[str, float], grammar: Mapping[str, GrammarItem]
+) -> tuple[int, float, str]:
+    """Grammar the authored order lists comes first, in that order, so that grammar is taught
+    as a system rather than as the library happens to use it; everything else follows by rank
+    (009)."""
+    position = grammar[item].position if item in grammar else None
+    if position is not None:
+        return (0, position, item)
+    return (1, -ranks[item], item)
 
 
 def ranked(frequency: Mapping[str, float], excluded: Set[str]) -> list[str]:

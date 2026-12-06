@@ -40,6 +40,9 @@ class GrammarItem:
     prerequisites: tuple[str, ...]
     # Nuance never counts as unknown (007).
     nuance: bool
+    # Its place in the authored order grammar is taught in (009); none where the order does not
+    # list it.
+    position: int | None = None
 
 
 @dataclass(frozen=True, slots=True)

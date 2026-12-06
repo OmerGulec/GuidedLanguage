@@ -1,6 +1,8 @@
-"""What a simulated learner can read in the texts as the months pass, with the curriculum ranked
-by Tatoeba alone and by the whole library."""
+"""What a simulated learner meets first and can read in the texts as the months pass, by
+curriculum: ranked by Tatoeba alone, by the whole library, and by the whole library with grammar
+in the authored order. Name curricula to run only those."""
 
+import sys
 from collections import Counter
 from dataclasses import replace
 
@@ -18,7 +20,8 @@ from store.paths import PACK
 DAYS = (14, 30, 60, 90, 180)
 # A text counts as one the learner can read once it holds a stretch this long (`docs/reading.md`).
 READABLE = 3
-FIRST_SHOWN = 30
+# Days whose grammar is listed, in the order the learner met it.
+FIRST_DAYS = 21
 
 
 def report() -> None:
@@ -28,14 +31,23 @@ def report() -> None:
     labels = {w.id: (w.spellings or w.readings)[0] for w in read_words(PACK)}
     text_sources = [text.split("-")[0] for text in pack.texts]
 
-    for name, ranked_by in (("Tatoeba alone", tatoeba_only(pack)), ("the library", pack)):
-        order = ranking(ranked_by, settings, eligible)
-        first = [labels.get(item, item) for item in order.order if item in order.examples]
-        print(f"\nranked by {name}; first words and forms: {' '.join(first[:FIRST_SHOWN])}")
+    curricula = {
+        "tatoeba": tatoeba_only(by_frequency(pack)),
+        "library": by_frequency(pack),
+        "authored": pack,
+    }
+    for name in sys.argv[1:] or curricula:
+        order = ranking(curricula[name], settings, eligible)
+        print(f"\n{name}")
         print("  day  readable texts by source              longest  words met")
         simulation = Simulation(Learner("regular", seed=3), pack, order, eligible, settings, START)
-        for day in DAYS:
+        for day in (FIRST_DAYS, *DAYS):
             simulation.run(day - len(simulation.days))
+            if day == FIRST_DAYS:
+                met = sorted(simulation.state.introduced.items(), key=lambda pair: pair[1])
+                grammar = [item for item, _ in met if item in pack.grammar]
+                print(f"  grammar met in the first {day} days: {' '.join(grammar)}")
+                continue
             at = simulation.events[-1].at
             reading = values(simulation.state, pack, settings, at, "reading")
             found = longest_stretches(reading, unknowns(reading, pack), pack)
@@ -44,6 +56,12 @@ def report() -> None:
             known = sum(1 for item in simulation.state.introduced if item in labels)
             counts = "  ".join(f"{source} {n:>5}" for source, n in sorted(readable.items()))
             print(f"  {day:>3}  {counts:<36}  {longest:>7}  {known:>9}")
+
+
+def by_frequency(pack: Pack) -> Pack:
+    """The pack with grammar ranked by frequency, as before the authored order (009)."""
+    grammar = {id: replace(item, position=None) for id, item in pack.grammar.items()}
+    return replace(pack, grammar=grammar)
 
 
 def tatoeba_only(pack: Pack) -> Pack:

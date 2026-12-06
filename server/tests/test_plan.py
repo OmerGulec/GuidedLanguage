@@ -280,6 +280,18 @@ def test_rank_is_frequency_over_effort_and_building_blocks_take_their_best_depen
     assert ranking(halved, TOKYO, everywhere(halved)).frequency == {TOPIC.id: 0.5}
 
 
+def test_grammar_the_authored_order_lists_comes_first_in_that_order_whatever_its_frequency() -> (
+    None
+):
+    rare = GrammarItem("rare", "use", (), nuance=False, position=0)
+    common = GrammarItem("common", "use", (), nuance=False, position=1)
+    unlisted = GrammarItem("unlisted", "use", (), nuance=False)
+    everyday = (Column("common", None), Column("unlisted", None), Column("word", None))
+    pack = pack_of(everyday, everyday, (Column("rare", None),), graph=[rare, common, unlisted])
+
+    assert ranking(pack, TOKYO, everywhere(pack)).order == ("rare", "common", "word", "unlisted")
+
+
 def test_grammar_waits_for_its_formation_page_and_never_for_a_system() -> None:
     def offered(history: list[Event]) -> list[str]:
         return candidates(derive(history, TOKYO), GRAMMAR_RANKING, "reader")

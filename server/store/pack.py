@@ -37,7 +37,8 @@ CREATE TABLE line_translations (
     PRIMARY KEY (text, number), FOREIGN KEY (text, number) REFERENCES lines
 );
 CREATE TABLE grammar (
-    id TEXT PRIMARY KEY, kind TEXT NOT NULL, prerequisites TEXT NOT NULL, nuance INTEGER NOT NULL
+    id TEXT PRIMARY KEY, kind TEXT NOT NULL, prerequisites TEXT NOT NULL, nuance INTEGER NOT NULL,
+    position INTEGER
 );
 CREATE TABLE occurrences (
     passage TEXT NOT NULL REFERENCES passages, item TEXT NOT NULL, spelling TEXT NOT NULL,
@@ -92,8 +93,8 @@ def write_pack(
             ),
         )
         db.executemany(
-            "INSERT INTO grammar VALUES (?, ?, ?, ?)",
-            ((g.id, g.kind, _json(g.prerequisites), g.nuance) for g in grammar),
+            "INSERT INTO grammar VALUES (?, ?, ?, ?, ?)",
+            ((g.id, g.kind, _json(g.prerequisites), g.nuance, g.position) for g in grammar),
         )
         db.executemany(
             "INSERT INTO passages VALUES (?, ?, ?, ?)",
@@ -208,8 +209,8 @@ def read_pack(path: Path) -> Pack:
             " MAX(probability) FROM occurrences GROUP BY passage, item, written"
         ).fetchall()
         grammar = [
-            GrammarItem(id, kind, tuple(json.loads(prerequisites)), bool(nuance))
-            for id, kind, prerequisites, nuance in db.execute("SELECT * FROM grammar")
+            GrammarItem(id, kind, tuple(json.loads(prerequisites)), bool(nuance), position)
+            for id, kind, prerequisites, nuance, position in db.execute("SELECT * FROM grammar")
         ]
         lines = db.execute("SELECT text, passage FROM lines ORDER BY text, number").fetchall()
         text_source = dict(db.execute("SELECT id, source FROM texts").fetchall())
