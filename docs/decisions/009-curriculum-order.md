@@ -18,7 +18,9 @@ All ranking lives here.
 
 **Overdue reviews** beyond the review cap: cards of the most frequent items first.
 
-**Reading** offers passages with the lowest unknowns, then the lowest difficulty, skipping passages already read and those whose display policy forbids it.
+**Learn this.** A word the learner chose in the reader comes first among new words, at most three a day; the rest wait in the order chosen, twenty at most. Frequency keeps the rest of the day, since the first thousand words matter most.
+
+**Reading** offers the text with the longest readable stretch among texts not read or skipped, taking in turn the sources that have one (the source cap), skipping those whose display policy forbids it. Texts that follow one script count as one. A stretch is consecutive sentences of one text with 95% of their words known (a fading word by its value; grammar, names and numbers left out of the count) and no sentence holding more than one unknown word or grammar form; a sentence of fewer than three words and forms neither breaks a stretch nor lengthens it. Until twenty unread texts hold a stretch of three sentences, Reading offers Tatoeba sentences, fewest unknowns first, and they fill a day the texts cannot. (Changed 6 December 2026 by the owner, from fewest unknowns, which served one-word sentences already known; `docs/reading.md`.)
 
 **The graph.** Grammar items, their parts and edges are authored data (010), seeded from a hand-ordered beginner list with vocabulary moved to words and the grammar natural text needs added: てしまう, ようだ/みたい/らしい, はず, わけ, ため, ように, ところ, ばかり, honorific and humble verbs, and the structures of 008.
 
