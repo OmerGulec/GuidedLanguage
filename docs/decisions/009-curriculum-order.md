@@ -6,7 +6,7 @@ All ranking lives here.
 
 **Candidates.** Items not yet introduced, marked known or marked ignored; rungs that have just unlocked; contrast cards whose two items are both known. Kana come first and are the only candidates until all are introduced.
 
-**Rank.** A candidate's frequency is the number of library passages containing its item, each source counting at most the source cap; a grammar use counts a passage by its highest probability there. Rank is frequency divided by the effort for its item kind. Ties break by id. A smarter ranking replaces this only after beating it in the simulator (012).
+**Rank.** Grammar is taught in the authored order (`content/ja/grammar/seed-order.txt`), which lists every item, each once its prerequisites are known, so that grammar is taught as a system and not as the library happens to use it; it comes before words in the day's queue, paced by the grammar cap. Words rank by frequency: the number of library passages containing its item, each source counting at most the source cap; a grammar use counts a passage by its highest probability there. Rank is frequency divided by the effort for its item kind. Ties break by id. A smarter ranking replaces this only after beating it in the simulator (012). (Changed 6 December 2026 by the owner: ranked by frequency, grammar moved with the library's makeup, ね third and the potential form eleventh once chats entered it. In the simulator the authored order costs about a tenth of the chats readable at days 30 and 60 and nothing by day 180.)
 
 **Kanji and kanji readings** rank by Σ (1 + lapses) over the learner's known words that contain them.
 
@@ -26,4 +26,4 @@ All ranking lives here.
 
 **Placement.** Systems and structures can be passed with a quick check, so learners whose first language already works this way (Turkish, Korean) skip them.
 
-**Check.** The computed order is compared with the hand-ordered list; large disagreements are reviewed before use.
+**Check.** Grammar added to the graph is placed in the authored order when it is written; the build refuses grammar the order leaves out.
