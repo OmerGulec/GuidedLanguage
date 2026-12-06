@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
-from core.pack import Column, Occurrence, Passage, Source, Word
+from core.pack import Column, Line, Occurrence, Passage, Source, Text, Word
 
 
 @dataclass(frozen=True, slots=True)
@@ -46,10 +46,16 @@ def write_texts(
     pages: Iterable[Page],
     ruby: Mapping[str, Sequence[Ruby]],
     page_ruby: Mapping[str, Sequence[Ruby]],
+    line_translations: Mapping[tuple[str, int], str],
 ) -> None:
-    """Ruby is kept per passage, and per run of Japanese in the pages' text."""
+    """Ruby is kept per passage, and per run of Japanese in the pages' text. A text's lines keep
+    their own translations, since one sentence may say different things in different texts."""
     with closing(sqlite3.connect(path)) as db:
         db.executemany("INSERT INTO translations VALUES (?, ?)", translations.items())
+        db.executemany(
+            "INSERT INTO line_translations VALUES (?, ?, ?)",
+            ((text, number, english) for (text, number), english in line_translations.items()),
+        )
         db.executemany(
             "INSERT INTO senses VALUES (?, ?)",
             ((word, json.dumps(glosses, ensure_ascii=False)) for word, glosses in senses.items()),
@@ -135,6 +141,26 @@ def read_word(db: sqlite3.Connection, id: str) -> Word | None:
 def read_passage(db: sqlite3.Connection, id: str) -> Passage | None:
     row = db.execute("SELECT * FROM passages WHERE id = ?", (id,)).fetchone()
     return None if row is None else Passage(*row)
+
+
+def read_text(db: sqlite3.Connection, id: str) -> Text | None:
+    row = db.execute("SELECT source FROM texts WHERE id = ?", (id,)).fetchone()
+    if row is None:
+        return None
+    lines = db.execute(
+        "SELECT passage, speaker FROM lines WHERE text = ? ORDER BY number", (id,)
+    ).fetchall()
+    return Text(id, row[0], tuple(Line(passage, speaker) for passage, speaker in lines))
+
+
+def read_line_translations(db: sqlite3.Connection, text: str) -> list[str | None]:
+    """The English of each line of a text, in order; none for a line not translated."""
+    rows = db.execute(
+        "SELECT t.english FROM lines l LEFT JOIN line_translations t"
+        " ON t.text = l.text AND t.number = l.number WHERE l.text = ? ORDER BY l.number",
+        (text,),
+    ).fetchall()
+    return [english for (english,) in rows]
 
 
 def read_occurrences(db: sqlite3.Connection, passage: str) -> list[Occurrence]:

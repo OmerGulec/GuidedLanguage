@@ -2,16 +2,29 @@ import bz2
 import urllib.request
 from collections import Counter
 from collections.abc import Iterable, Iterator, Mapping, Sequence, Set
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
-from core.pack import Column, GrammarItem, Occurrence, Passage, Source, Word, passage_id
+from core.pack import (
+    Column,
+    GrammarItem,
+    Line,
+    Occurrence,
+    Passage,
+    Source,
+    Text,
+    Word,
+    passage_id,
+)
 from langs.ja import ruby as analysed
 from langs.ja.analyser import Analyser, Lexicon, Link, Token, read_readings, word
 from langs.ja.checks import check_links
 from langs.ja.dictionary import Entry, read_jmdict
 from langs.ja.grammar import Found, Grammar, read_rules
+from pipeline import chats as corpora
 from pipeline import grammar as grammar_rules
+from pipeline.chats import Chat
 from pipeline.labels import SAMPLES, Place, read_agreed
 from pipeline.lessons import GRAMMAR, Lesson, read_lessons
 from pipeline.splits import SPLITS, read_splits, split
@@ -73,66 +86,115 @@ def page(lesson: Lesson, sentences: Mapping[int, str]) -> Page:
     return Page(lesson.id, h.kind, h.name, h.written, h.label, h.form, h.key, lesson.text, examples)
 
 
+@dataclass
+class Library:
+    """The library's passages as they are added, with the words, forms and readings found in
+    them. A sentence a source repeats is one passage."""
+
+    analyser: Analyser
+    lexicon: Lexicon
+    grammar: Grammar
+    weights: Mapping[str, float]
+    labels: Mapping[Place, str]
+    words: dict[str, Word]
+    unresolved: set[str] = field(default_factory=set[str])
+    passages: dict[str, Passage] = field(default_factory=dict[str, Passage])
+    occurrences: list[Occurrence] = field(default_factory=list[Occurrence])
+    ruby: dict[str, list[Ruby]] = field(default_factory=dict[str, list[Ruby]])
+
+    def add(self, source: str, position: int, text: str) -> str:
+        pid = passage_id(source, text)
+        if pid in self.passages:
+            return pid
+        self.passages[pid] = Passage(pid, source, position, text)
+        tokens = self.analyser.tokens(text)
+        found = list(self.lexicon.words(tokens))
+        forms = [form for form in self.grammar.find(tokens) if form.uses]
+        for token, link in words_outside(forms, tokens, found, self.lexicon):
+            if link.item not in self.words:
+                self.words[link.item] = self.lexicon.unresolved(token)
+                self.unresolved.add(link.item)
+            self.occurrences.append(
+                Occurrence(pid, link.item, link.spelling, link.phonetic, token.start, token.end, 1)
+            )
+        self.occurrences += grammar_occurrences(pid, text, forms, self.weights, self.labels)
+        self.ruby[pid] = [stored(r) for r in analysed.ruby(tokens, found, self.lexicon)]
+        return pid
+
+
 def build() -> None:
     entries = list(read_jmdict(fetch(JMDICT_URL)))
     lexicon = Lexicon(entries, read_readings(CONTENT / "readings.tsv"))
     analyser = Analyser()
-    grammar = Grammar(read_rules(grammar_rules.RULES))
-    weights = read_splits(SPLITS)
-    labels = read_agreed(SAMPLES)
     lessons = read_lessons(GRAMMAR).values()
     graph = [
         GrammarItem(i.id, i.header.kind, tuple(i.prerequisites), i.header.nuance)
         for i in lessons
         if i.header.kind != "form"
     ]
-    words = {w.id: w for w in map(word, entries)}
-    unresolved: set[str] = set()
-    passages: dict[str, Passage] = {}
-    occurrences: list[Occurrence] = []
-    passage_ruby: dict[str, list[Ruby]] = {}
+    library = Library(
+        analyser,
+        lexicon,
+        Grammar(read_rules(grammar_rules.RULES)),
+        read_splits(SPLITS),
+        read_agreed(SAMPLES),
+        {w.id: w for w in map(word, entries)},
+    )
+
+    sentences: dict[int, str] = {}
     for number, text in tatoeba_sentences(fetch(TATOEBA_URL)):
-        pid = passage_id(TATOEBA.id, text)
-        if pid in passages:
-            continue
-        passages[pid] = Passage(pid, TATOEBA.id, number, text)
-        tokens = analyser.tokens(text)
-        found = list(lexicon.words(tokens))
-        forms = [form for form in grammar.find(tokens) if form.uses]
-        for token, link in words_outside(forms, tokens, found, lexicon):
-            if link.item not in words:
-                words[link.item] = lexicon.unresolved(token)
-                unresolved.add(link.item)
-            occurrences.append(
-                Occurrence(pid, link.item, link.spelling, link.phonetic, token.start, token.end, 1)
-            )
-        occurrences += grammar_occurrences(pid, text, forms, weights, labels)
-        passage_ruby[pid] = [stored(r) for r in analysed.ruby(tokens, found, lexicon)]
+        if passage_id(TATOEBA.id, text) not in library.passages:
+            sentences[number] = library.add(TATOEBA.id, number, text)
+
+    chats = {
+        c.name: c
+        for c in corpora.read_chats(
+            corpora.clone(corpora.REAL_PERSONA_REPOSITORY),
+            corpora.clone(corpora.MULTI_PARTY_REPOSITORY),
+        )
+    }
+    english = corpora.read_translations(corpora.TRANSLATIONS)
+    texts = [text_of(chat, library) for chat in chats.values()]
+    line_english = {
+        (name, number): line for name, lines in english.items() for number, line in lines.items()
+    }
+
     meta = {
         "built": datetime.now(UTC).isoformat(timespec="seconds"),
         "analyser": "fugashi + unidic-lite",
         "dictionary": "JMdict_e",
     }
-    write_pack(PACK, meta, [TATOEBA], words.values(), graph, passages.values(), occurrences)
-    english = translations(
-        tatoeba_links(fetch(LINKS_URL)),
-        tatoeba_sentences(fetch(ENGLISH_URL)),
-        {p.position for p in passages.values()},
+    sources = [TATOEBA, corpora.REAL_PERSONA, corpora.MULTI_PARTY]
+    write_pack(
+        PACK,
+        meta,
+        sources,
+        library.words.values(),
+        graph,
+        library.passages.values(),
+        library.occurrences,
+        texts,
     )
-    sentences = {p.position: p.id for p in passages.values()}
+    tatoeba_english = translations(
+        tatoeba_links(fetch(LINKS_URL)), tatoeba_sentences(fetch(ENGLISH_URL)), set(sentences)
+    )
     write_texts(
         PACK,
-        {p.id: english[p.position] for p in passages.values() if p.position in english},
+        {sentences[n]: line for n, line in tatoeba_english.items()}
+        | passage_translations(texts, line_english),
         {word(entry).id: entry.senses for entry in entries},
         [page(lesson, sentences) for lesson in lessons],
-        passage_ruby,
+        library.ruby,
         page_ruby(lessons, analyser, lexicon),
+        line_english,
     )
-    report(words, unresolved, len(passages), occurrences)
+    report(library.words, library.unresolved, len(library.passages), library.occurrences)
+    print(f"{len(texts)} texts, {len(english)} translated")
     print(f"written {PACK}")
 
     failures = check_links(analyser, lexicon, CONTENT / "link-checks.tsv")
     failures += grammar_rules.check()
+    failures += corpora.misaligned(chats, english)
     failures += [
         f"{lesson.id} cites Tatoeba {number}, which the library lacks"
         for lesson in lessons
@@ -143,6 +205,30 @@ def build() -> None:
         print(f"check failed: {failure}")
     if failures:
         raise SystemExit(1)
+
+
+def text_of(chat: Chat, library: Library) -> Text:
+    return Text(
+        chat.name,
+        chat.source.id,
+        tuple(
+            Line(library.add(chat.source.id, chat.number, m.text), m.speaker) for m in chat.messages
+        ),
+    )
+
+
+def passage_translations(
+    texts: Iterable[Text], line_translations: Mapping[tuple[str, int], str]
+) -> dict[str, str]:
+    """A passage's translation where a card shows it alone: that of the first line that has
+    one."""
+    found: dict[str, str] = {}
+    for text in texts:
+        for number, line in enumerate(text.lines):
+            english = line_translations.get((text.id, number))
+            if english is not None:
+                found.setdefault(line.passage, english)
+    return found
 
 
 def words_outside(

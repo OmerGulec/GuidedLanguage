@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from numpy.typing import NDArray
 
-from core.pack import Column, GrammarItem, Occurrence, Pack, Passage, Source, Word
+from core.pack import Column, GrammarItem, Occurrence, Pack, Passage, Source, Text, Word
 
 SCHEMA = """
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -23,6 +23,17 @@ CREATE TABLE words (
 CREATE TABLE passages (
     id TEXT PRIMARY KEY, source TEXT NOT NULL REFERENCES sources,
     position INTEGER NOT NULL, text TEXT NOT NULL
+);
+CREATE TABLE texts (id TEXT PRIMARY KEY, source TEXT NOT NULL REFERENCES sources);
+CREATE TABLE lines (
+    text TEXT NOT NULL REFERENCES texts, number INTEGER NOT NULL,
+    passage TEXT NOT NULL REFERENCES passages, speaker TEXT NOT NULL,
+    PRIMARY KEY (text, number)
+);
+CREATE INDEX lines_by_passage ON lines (passage);
+CREATE TABLE line_translations (
+    text TEXT NOT NULL, number INTEGER NOT NULL, english TEXT NOT NULL,
+    PRIMARY KEY (text, number), FOREIGN KEY (text, number) REFERENCES lines
 );
 CREATE TABLE grammar (
     id TEXT PRIMARY KEY, kind TEXT NOT NULL, prerequisites TEXT NOT NULL, nuance INTEGER NOT NULL
@@ -61,6 +72,7 @@ def write_pack(
     grammar: Iterable[GrammarItem],
     passages: Iterable[Passage],
     occurrences: Iterable[Occurrence],
+    texts: Iterable[Text] = (),
 ) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.unlink(missing_ok=True)
@@ -93,6 +105,12 @@ def write_pack(
                 for o in occurrences
             ),
         )
+        for text in texts:
+            db.execute("INSERT INTO texts VALUES (?, ?)", (text.id, text.source))
+            db.executemany(
+                "INSERT INTO lines VALUES (?, ?, ?, ?)",
+                ((text.id, n, line.passage, line.speaker) for n, line in enumerate(text.lines)),
+            )
     db.close()
 
 
@@ -113,6 +131,10 @@ def sample_pack(source: Path, target: Path, every: int) -> None:
             INSERT INTO grammar SELECT * FROM source.grammar;
             INSERT INTO translations SELECT * FROM source.translations
                 WHERE passage IN (SELECT id FROM passages);
+            INSERT INTO lines SELECT * FROM source.lines WHERE passage IN (SELECT id FROM passages);
+            INSERT INTO texts SELECT * FROM source.texts WHERE id IN (SELECT text FROM lines);
+            INSERT INTO line_translations SELECT * FROM source.line_translations
+                WHERE (text, number) IN (SELECT text, number FROM lines);
             INSERT INTO senses SELECT * FROM source.senses WHERE word IN (SELECT id FROM words);
             INSERT INTO pages SELECT * FROM source.pages;
             INSERT INTO ruby SELECT * FROM source.ruby WHERE passage IN (SELECT id FROM passages);

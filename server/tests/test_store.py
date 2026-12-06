@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from core.pack import Column, GrammarItem, Occurrence, Passage, Source, Word
+from core.pack import Column, GrammarItem, Line, Occurrence, Passage, Source, Text, Word
 from store.pack import (
     read_pack,
     write_pack,
@@ -9,10 +9,12 @@ from store.texts import (
     Page,
     Ruby,
     open_texts,
+    read_line_translations,
     read_page,
     read_page_ruby,
     read_ruby,
     read_senses,
+    read_text,
     read_translation,
     write_texts,
 )
@@ -66,7 +68,9 @@ def test_texts_for_the_learner_come_back_as_written(tmp_path: Path) -> None:
     source = Source("tatoeba", "Tatoeba", "CC BY 2.0 FR", "full", "https://tatoeba.org/{position}")
     word = Word("w:1", ("飲む",), ("のむ",), ("to drink",), common=True)
     page = Page("teiru", "form", "ている", "ている", "V-ている", "te", "key", "body", ("a",))
-    write_pack(path, {}, [source], [word], [], [Passage("a", "tatoeba", 1, "飲む。")], [])
+    chat = Text("rpc-1", "tatoeba", (Line("a", "AA"), Line("b", "AB"), Line("a", "AA")))
+    passages = [Passage("a", "tatoeba", 1, "飲む。"), Passage("b", "tatoeba", 1, "うん")]
+    write_pack(path, {}, [source], [word], [], passages, [], [chat])
     drink = Ruby(0, 1, "の", Column("w:1", "飲む"))
     name = Ruby(0, 2, "たなか", None)
     write_texts(
@@ -76,6 +80,7 @@ def test_texts_for_the_learner_come_back_as_written(tmp_path: Path) -> None:
         [page],
         {"a": [drink]},
         {"田中さん": [name]},
+        {("rpc-1", 0): "Drink.", ("rpc-1", 2): "I'm drinking."},
     )
 
     db = open_texts(path)
@@ -87,3 +92,6 @@ def test_texts_for_the_learner_come_back_as_written(tmp_path: Path) -> None:
     assert read_ruby(db, "a") == [drink]
     assert read_page_ruby(db, "田中さん") == [name]
     assert read_page_ruby(db, "田中") == []
+    assert read_text(db, "rpc-1") == chat
+    assert read_text(db, "rpc-2") is None
+    assert read_line_translations(db, "rpc-1") == ["Drink.", None, "I'm drinking."]

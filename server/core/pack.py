@@ -51,6 +51,23 @@ class Passage:
 
 
 @dataclass(frozen=True, slots=True)
+class Line:
+    passage: str
+    # Who says it, as the source names them.
+    speaker: str
+
+
+@dataclass(frozen=True, slots=True)
+class Text:
+    """A whole piece of real Japanese as its source has it, its lines in order. A Tatoeba
+    sentence is a text of one line, and is kept only as its passage."""
+
+    id: str
+    source: str
+    lines: tuple[Line, ...]
+
+
+@dataclass(frozen=True, slots=True)
 class Occurrence:
     passage: str
     item: str
