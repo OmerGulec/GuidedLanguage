@@ -80,6 +80,8 @@ class Simulation:
         self.days: list[DayRecord] = []
         self._random = random.Random(learner.seed)
         self._traces: dict[str, _Trace] = {}
+        # Each item's cards' traces, so that understanding a word read needs no search.
+        self._item_traces: dict[str, list[_Trace]] = {}
         self._known: dict[str, _Trace] = {}
         self._passage_items: list[set[str]] = [set() for _ in pack.passages]
         passages: list[int] = pack.appearance_passages.tolist()
@@ -151,9 +153,9 @@ class Simulation:
         if trace is None:
             known = self._first_rung_known(card)
             if known is None:
-                self._traces[card] = _Trace(self._half_life(card, FIRST_HALF_LIFE_DAYS), at)
+                self._trace(card, _Trace(self._half_life(card, FIRST_HALF_LIFE_DAYS), at))
                 return self._random.random() < FIRST_ANSWER_PASS
-            trace = self._traces[card] = _Trace(known.half_life, known.seen)
+            trace = self._trace(card, _Trace(known.half_life, known.seen))
 
         chance = self._chance(trace, at)
         passed = self._random.random() < chance
@@ -211,8 +213,14 @@ class Simulation:
                     payloads.append(LookedUp(item, passage, surface="", context=""))
         return payloads
 
+    def _trace(self, card: str, trace: _Trace) -> _Trace:
+        self._traces[card] = trace
+        for item in Card.parse(card).items:
+            self._item_traces.setdefault(item, []).append(trace)
+        return trace
+
     def _understanding(self, item: str, at: datetime) -> float:
-        traces = [t for card, t in self._traces.items() if item in Card.parse(card).items]
+        traces = list(self._item_traces.get(item, ()))
         if item in self._known:
             traces.append(self._known[item])
         return max((self._chance(t, at) for t in traces), default=0.0)
