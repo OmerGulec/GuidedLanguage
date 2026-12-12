@@ -8,6 +8,9 @@ const REVIEWS_WALKED = 8;
 const TEXTS_TO_READ_ON = 5;
 // More sentences than a first day's reading holds, at a word or more each.
 const SENTENCES_TO_READ = 100;
+// More texts than a three-month learner's day of reading takes.
+const TEXTS_TO_END_DAY = 30;
+const DAY_DONE = "That was the day's reading. Read on as long as you like.";
 const LONGEST_NEW = 40;
 
 // A new learner's first three days: each day's New, met and then checked.
@@ -148,30 +151,36 @@ test('library: a real text read on, an item looked up, the next text', async ({
 	await walk.expectPlainWords(true);
 	await walk.snap('library-2-looked-up');
 
+	// The day's reading ends with whichever text its words run out in, said once.
+	let ended = false;
+	const press = async (name: string): Promise<void> => {
+		await walk.pressBoth(name);
+		ended ||= (await walk.lines()).includes(DAY_DONE);
+	};
+
 	// Next text, or Read on where the text goes on past its stretch, records the lines shown as
-	// read in their text; the day's reading, three sentences for now, ends with the first.
+	// read in their text.
 	const read = phone.waitForRequest((r) => r.url().endsWith('/api/events'));
 	const readOn = phone.getByRole('button', { name: 'Read on' });
 	const rest = (await readOn.count()) > 0;
-	await walk.pressBoth(rest ? 'Read on' : 'Next text');
+	await press(rest ? 'Read on' : 'Next text');
 	const recorded = (await read).postDataJSON() as { payload: { kind: string; text?: string } }[];
 	expect(recorded.length).toBeGreaterThanOrEqual(3);
 	expect(recorded.every((event) => event.payload.kind === 'read' && event.payload.text)).toBe(true);
-	expect(await walk.lines()).toContain("That was the day's reading. Read on as long as you like.");
 
 	// Read on shows the rest of a text, and then it can no longer be skipped.
 	let shown = opened;
 	if (!rest) {
 		for (let n = 0; n < TEXTS_TO_READ_ON && (await readOn.count()) === 0; n++) {
-			await walk.pressBoth('Next text');
+			await press('Next text');
 		}
 		shown = await lines.count();
-		await walk.pressBoth('Read on');
+		await press('Read on');
 	}
 	expect(await lines.count()).toBeGreaterThan(shown);
 	await expect(phone.getByRole('button', { name: 'Another text' })).toHaveCount(0);
 	await walk.snap('library-3-read-on');
-	await walk.pressBoth('Next text');
+	await press('Next text');
 
 	// The next text, which Another text skips for good.
 	const first = await lines.first().innerText();
@@ -180,6 +189,10 @@ test('library: a real text read on, an item looked up, the next text', async ({
 	await walk.pressBoth('Another text');
 	expect((await skipped).postData()).toContain('skipped');
 	await expect(lines.first()).not.toHaveText(first);
+
+	for (let n = 0; n < TEXTS_TO_END_DAY && !ended; n++) await press('Next text');
+	expect(ended).toBe(true);
+	await expect(phone.locator('header span')).toHaveCount(0);
 	await walk.end();
 });
 
