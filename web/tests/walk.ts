@@ -94,6 +94,32 @@ export class Walk {
 		await this.desktop.screenshot({ path: `${this.shots}/${name}-desktop.png`, fullPage: true });
 	}
 
+	/** Opens a place on both screens, for a scene played on both side by side, where what the
+	 * learner does changes what opening the place again would show. */
+	async openBoth(path: string): Promise<void> {
+		for (const page of [this.phone, this.desktop]) {
+			await loading(page, () => page.goto(`${this.base}${path}`));
+		}
+	}
+
+	/** Does the same on both screens. */
+	async both(action: (page: Page) => Promise<void>): Promise<void> {
+		await this.phone.waitForTimeout(LOOK);
+		for (const page of [this.phone, this.desktop]) await action(page);
+	}
+
+	/** Presses a key on both screens and waits for what it brings. */
+	async pressBoth(name: string): Promise<void> {
+		await this.both((page) => loading(page, () => page.getByRole('button', { name }).first().click()));
+	}
+
+	/** Both screens as they are, without opening either again. */
+	async snap(name: string): Promise<void> {
+		await this.phone.waitForTimeout(LOOK);
+		await this.phone.screenshot({ path: `${this.shots}/${name}-phone.png` });
+		await this.desktop.screenshot({ path: `${this.shots}/${name}-desktop.png`, fullPage: true });
+	}
+
 	async screen(page: Page = this.phone): Promise<Screen> {
 		const keys = await page.getByRole('button').allInnerTexts();
 		if (keys.some((key) => key.startsWith('Show'))) return 'card';

@@ -4,6 +4,8 @@ import { QUESTIONS } from '../src/features/study/wording';
 import { Walk } from './walk';
 
 const REVIEWS_WALKED = 8;
+// Texts tried in turn for one that goes on past its stretch.
+const TEXTS_TO_READ_ON = 5;
 const LONGEST_NEW = 40;
 
 // A new learner's first three days: each day's New, met and then checked.
@@ -91,36 +93,97 @@ test('reviews: practice only, each card asking its question in words', async ({
 	await walk.end();
 });
 
-test("library: a passage read, an item looked up, the day's reading counted down", async ({
+test('library: a real text read on, an item looked up, the next text', async ({
 	browser
 }, info) => {
 	const walk = await Walk.start(browser, 'three-months', info.outputPath('video'));
 	const phone = walk.phone;
+	await walk.openBoth('/library');
+
+	// The text opens on the line before its stretch, which a dimension line in the margin spans.
+	const lines = phone.locator('main .script .line');
+	const opened = await lines.count();
+	expect(opened).toBeGreaterThanOrEqual(3);
+	await expect(phone.locator('main .measure')).toHaveText(/^\d+ in a row$/);
+	await expect(phone.getByRole('link', { name: /^From / })).toHaveAttribute('href', /^https:/);
+	await walk.expectPlainWords(true);
+	await walk.snap('library-1-text');
+
+	// A tap shows what was tapped, is recorded as a lookup, and offers the line's English.
+	const lookup = phone.waitForRequest((r) => r.url().endsWith('/api/events'));
+	await walk.both(async (page) => {
+		const unknown = page.locator('main [role=button].unknown');
+		const any = page.locator('main [role=button]');
+		await ((await unknown.count()) > 0 ? unknown : any).first().click();
+	});
+	expect((await lookup).postData()).toContain('looked-up');
+	await walk.both((page) => page.getByRole('button', { name: 'Translate the line' }).click());
+	await expect(phone.locator('.sheet p.italic')).toBeVisible();
+	await walk.expectPlainWords(true);
+	await walk.snap('library-2-looked-up');
+
+	// Next text, or Read on where the text goes on past its stretch, records the lines shown as
+	// read in their text; the day's reading, three sentences for now, ends with the first.
+	const read = phone.waitForRequest((r) => r.url().endsWith('/api/events'));
+	const readOn = phone.getByRole('button', { name: 'Read on' });
+	const rest = (await readOn.count()) > 0;
+	await walk.pressBoth(rest ? 'Read on' : 'Next text');
+	const recorded = (await read).postDataJSON() as { payload: { kind: string; text?: string } }[];
+	expect(recorded.length).toBeGreaterThanOrEqual(3);
+	expect(recorded.every((event) => event.payload.kind === 'read' && event.payload.text)).toBe(true);
+	expect(await walk.lines()).toContain("That was the day's reading. Read on as long as you like.");
+
+	// Read on shows the rest of a text, and then it can no longer be skipped.
+	let shown = opened;
+	if (!rest) {
+		for (let n = 0; n < TEXTS_TO_READ_ON && (await readOn.count()) === 0; n++) {
+			await walk.pressBoth('Next text');
+		}
+		shown = await lines.count();
+		await walk.pressBoth('Read on');
+	}
+	expect(await lines.count()).toBeGreaterThan(shown);
+	await expect(phone.getByRole('button', { name: 'Another text' })).toHaveCount(0);
+	await walk.snap('library-3-read-on');
+	await walk.pressBoth('Next text');
+
+	// The next text, which Another text skips for good.
+	const first = await lines.first().innerText();
+	await walk.snap('library-4-next-text');
+	const skipped = phone.waitForRequest((r) => r.url().endsWith('/api/events'));
+	await walk.pressBoth('Another text');
+	expect((await skipped).postData()).toContain('skipped');
+	await expect(lines.first()).not.toHaveText(first);
+	await walk.end();
+});
+
+test("library: sentences on their own before texts open, the day's reading counted down", async ({
+	browser
+}, info) => {
+	const walk = await Walk.start(browser, 'second-day', info.outputPath('video'));
+	const phone = walk.phone;
 	await walk.open('/library');
 
 	await expect(phone.locator('main p[lang=ja]')).toBeVisible();
+	await expect(phone.locator('main .script')).toHaveCount(0);
 	await walk.expectPlainWords(true);
 	await expect(phone.getByRole('link', { name: /^From / })).toHaveAttribute('href', /^https:/);
-	await walk.shot('library-1-passage');
+	await walk.shot('library-1-sentence');
 
-	// A tap shows what was tapped and is recorded as a lookup.
 	const tap = async (page: Page): Promise<void> => {
 		const unknown = page.locator('main [role=button].unknown');
 		const any = page.locator('main [role=button]');
 		await ((await unknown.count()) > 0 ? unknown : any).first().click();
 	};
-	const lookup = phone.waitForRequest((r) => r.url().endsWith('/api/events'));
 	await tap(phone);
-	expect((await lookup).postData()).toContain('looked-up');
-	const shown = await walk.lines();
-	expect(['Word', 'Grammar', 'Grammar you have not met yet.'].some((l) => shown.includes(l))).toBe(
-		true
-	);
-	await walk.expectPlainWords(true);
+	await expect(phone.getByRole('button', { name: 'Translate the line' })).toHaveCount(0);
 	await walk.shot('library-2-looked-up', tap);
+	const miss = phone.getByRole('button', { name: "I didn't get this" });
+	if ((await miss.count()) > 0) {
+		await miss.click();
+		await expect(phone.getByText('Noted.')).toBeVisible();
+	}
 
-	await phone.getByRole('button', { name: "I didn't get this" }).click();
-	await expect(phone.getByText('Noted.')).toBeVisible();
 	await phone.getByRole('button', { name: 'Show translation' }).click();
 	await walk.shot('library-3-translation', async (page) => {
 		await page.getByRole('button', { name: 'Show translation' }).click();

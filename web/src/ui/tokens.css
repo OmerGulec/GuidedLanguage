@@ -30,6 +30,8 @@
 	/* Unknown words and the marks of a wrong answer, nothing else. */
 	--spot: #c4321c;
 	--ink-hover: #555555;
+	/* The fine rules a script is written on. */
+	--ink-faint: #d6d6d6;
 
 	--mincho:
 		'Hiragino Mincho ProN', 'Yu Mincho', 'BIZ UDPMincho', 'Noto Serif CJK JP', 'Noto Serif JP',
@@ -43,6 +45,8 @@
 	--type-title: 1.8rem;
 	--type-figure: 1.9rem;
 	--type-sentence: 2.55rem;
+	/* A line of a text, many of which share the page. */
+	--type-line: 1.6rem;
 	--type-word: 7.3rem;
 	/* Readings over kanji, against the text they are printed over. */
 	--type-ruby: 0.5em;
@@ -58,10 +62,13 @@
 	--rule-heavy: 5px;
 	--rule: 3px;
 	--rule-light: 1.5px;
+	--rule-hair: 1px;
 
 	--key-height: 56px;
 	--tap-height: 44px;
 	--bar-height: 60px;
+	/* The most a phone's sheet over the keys may take of the screen. */
+	--sheet-height: 40dvh;
 	--page-width: 1200px;
 	--gutter: 40px;
 }
@@ -74,6 +81,7 @@
 		--type-title: 1.45rem;
 		--type-figure: 1.55rem;
 		--type-sentence: 1.6rem;
+		--type-line: 1.25rem;
 		--type-word: 4.5rem;
 		--rule-heavy: 4px;
 		--gutter: 20px;

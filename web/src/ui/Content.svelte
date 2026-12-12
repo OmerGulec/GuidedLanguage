@@ -119,7 +119,7 @@
 		/* It lies over the content, so a rule keeps the two apart. */
 		.sheet {
 			flex-basis: 100%;
-			max-height: 40dvh;
+			max-height: var(--sheet-height);
 			overflow-y: auto;
 			padding: var(--space-3) 0;
 			border-top: var(--rule-light) solid var(--ink);

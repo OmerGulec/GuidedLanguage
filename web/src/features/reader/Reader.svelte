@@ -3,12 +3,14 @@
 	import { onMount } from 'svelte';
 
 	import {
-		nextPassage,
-		record,
+		nextReading,
+		recordAll,
 		SIGNED_OUT,
+		today,
 		type Payload,
 		type Reading,
-		type Span
+		type Span,
+		type TextOffer
 	} from '../../api/client';
 	import Band from '../../ui/Band.svelte';
 	import Content from '../../ui/Content.svelte';
@@ -16,88 +18,172 @@
 	import Link from '../../ui/Link.svelte';
 	import Notice from '../../ui/Notice.svelte';
 	import Passage from '../../ui/Passage.svelte';
+	import Script from '../../ui/Script.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
-	import { shownItem } from './entry';
+	import { type Items, shownItem } from './entry';
 	import Lookup from './Lookup.svelte';
 
+	/** A span tapped, in the line of the text it is in; a sentence on its own is line 0. */
+	interface Picked {
+		line: number;
+		span: Span;
+	}
+
 	let reading = $state<Reading | null>(null);
-	let picked = $state<Span | null>(null);
-	let translated = $state(false);
-	let busy = $state(false);
-	let clockAhead = $state(false);
-	// Whether the passage just read was the last of the day's reading.
+	// Sentences left in the day's reading.
+	let left = $state(0);
+	// Whether the day's reading has just been read to its end.
 	let finished = $state(false);
-	// Spans already looked up or missed in this passage, so each is recorded once.
+	let clockAhead = $state(false);
+	let busy = $state(false);
+	let picked = $state<Picked | null>(null);
+	// Spans looked up or missed in what is shown, so each is recorded once.
 	let looked = $state(new Set<string>());
 	let missed = $state(new Set<string>());
+	// A text's lines shown so far, the last included, and those already recorded as read.
+	let end = $state(0);
+	let recorded = $state(-1);
+	// Lines whose English is shown under them.
+	let translated = $state(new Set<number>());
+
+	const offer = $derived(reading?.offer ?? null);
+	const items = $derived<Items>(
+		offer === null ? {} : offer.kind === 'text' ? offer.text.items : offer.passage.items
+	);
 
 	async function load(): Promise<void> {
-		const found = await nextPassage();
+		const found = await nextReading();
 		if (found === SIGNED_OUT) {
 			await goto('/sign-in');
 			return;
 		}
-		finished = reading !== null && reading.left > 0 && found.left === 0;
 		reading = found;
+		count(found.left);
+		const shown = found.offer;
+		end = shown?.kind === 'text' ? shown.stretch.last : 0;
+		recorded = shown?.kind === 'text' ? shown.start - 1 : -1;
 		picked = null;
-		translated = false;
 		looked = new Set();
 		missed = new Set();
+		translated = new Set();
 	}
 
 	onMount(load);
 
-	async function tell(payload: Payload): Promise<void> {
-		const outcome = await record(payload);
+	function count(now: number): void {
+		finished = left > 0 && now === 0;
+		left = now;
+	}
+
+	async function recount(): Promise<void> {
+		const counted = await today();
+		if (counted === SIGNED_OUT) {
+			await goto('/sign-in');
+			return;
+		}
+		count(counted.reading);
+	}
+
+	async function tell(payloads: Payload[]): Promise<void> {
+		const outcome = await recordAll(payloads);
 		if (outcome === SIGNED_OUT) {
 			await goto('/sign-in');
 			return;
 		}
-		clockAhead = outcome === 'clock ahead';
+		clockAhead = outcome.length === 0;
 	}
 
-	const where = (span: Span): string => `${span.start}:${span.end}`;
+	/** The passage and sentence of a line of what is shown. */
+	function lineAt(line: number): { passage: string; text: string } | null {
+		if (offer === null) return null;
+		if (offer.kind === 'sentence') return { passage: offer.passage.id, text: offer.passage.text };
+		return offer.text.lines[line] ?? null;
+	}
+
+	const where = (line: number, span: Span): string => `${line}:${span.start}:${span.end}`;
 
 	/** A tap is a lookup, whether or not the reading was shown (v1, Library). */
-	function pick(span: Span): void {
-		picked = span;
-		const passage = reading?.passage;
-		if (passage === null || passage === undefined || looked.has(where(span))) return;
+	function pick(line: number, span: Span): void {
+		picked = { line, span };
+		const shown = lineAt(line);
+		if (shown === null || looked.has(where(line, span))) return;
 
-		looked = new Set([...looked, where(span)]);
-		const item = shownItem(passage, span);
+		looked = new Set([...looked, where(line, span)]);
+		const item = shownItem(items, span);
 		if (item === null) return;
-		const surface = passage.text.slice(span.start, span.end);
-		void tell({ kind: 'looked-up', item, passage: passage.id, surface, context: passage.text });
+		const surface = shown.text.slice(span.start, span.end);
+		void tell([
+			{ kind: 'looked-up', item, passage: shown.passage, surface, context: shown.text }
+		]);
 	}
 
-	function miss(span: Span): void {
-		const passage = reading?.passage;
-		if (passage === null || passage === undefined || missed.has(where(span))) return;
+	function miss(line: number, span: Span): void {
+		const shown = lineAt(line);
+		if (shown === null || missed.has(where(line, span))) return;
 
-		const item = shownItem(passage, span);
+		const item = shownItem(items, span);
 		if (item === null) return;
-		missed = new Set([...missed, where(span)]);
-		const surface = passage.text.slice(span.start, span.end);
-		void tell({ kind: 'missed', item, passage: passage.id, surface, context: passage.text });
+		missed = new Set([...missed, where(line, span)]);
+		const surface = shown.text.slice(span.start, span.end);
+		void tell([{ kind: 'missed', item, passage: shown.passage, surface, context: shown.text }]);
+	}
+
+	const pickedIn = (line: number): Span | null => (picked?.line === line ? picked.span : null);
+
+	function translate(line: number): void {
+		const shown = new Set(translated);
+		if (!shown.delete(line)) shown.add(line);
+		translated = shown;
+	}
+
+	/** The lines shown and not yet recorded, recorded as read in their text. */
+	async function readShown(text: TextOffer): Promise<void> {
+		const lines = text.text.lines.slice(recorded + 1, end + 1);
+		await tell(
+			lines.map((line) => ({
+				kind: 'read',
+				passage: line.passage,
+				modality: 'reading',
+				text: text.text.id
+			}))
+		);
+		recorded = end;
+	}
+
+	async function readOn(text: TextOffer): Promise<void> {
+		busy = true;
+		await readShown(text);
+		end = text.text.lines.length - 1;
+		await recount();
+		busy = false;
+	}
+
+	async function nextText(text: TextOffer): Promise<void> {
+		busy = true;
+		await readShown(text);
+		await load();
+		busy = false;
+	}
+
+	async function anotherText(text: TextOffer): Promise<void> {
+		busy = true;
+		await tell([{ kind: 'skipped', text: text.text.id, reason: 'another' }]);
+		await load();
+		busy = false;
 	}
 
 	async function done(passage: string): Promise<void> {
 		busy = true;
-		await tell({ kind: 'read', passage, modality: 'reading' });
+		await tell([{ kind: 'read', passage, modality: 'reading' }]);
 		await load();
 		busy = false;
 	}
 </script>
 
-<Band
-	title="Library"
-	note={reading === null || reading.left === 0 ? undefined : `${reading.left} left today`}
-/>
+<Band title="Library" note={left === 0 ? undefined : `${left} left today`} />
 
 {#if reading !== null}
-	{@const passage = reading.passage}
 	<Content>
 		<Stack gap="loose">
 			{#if clockAhead}
@@ -107,45 +193,101 @@
 				<Text>That was the day's reading. Read on as long as you like.</Text>
 			{/if}
 
-			{#if passage === null}
-				<Text size="lead">You have read every passage in the library.</Text>
-			{:else}
+			{#if offer === null}
+				<Text size="lead">You have read everything in the library.</Text>
+			{:else if offer.kind === 'sentence'}
+				{@const passage = offer.passage}
 				<Passage
 					text={passage.text}
 					ruby={passage.ruby}
 					taps={passage.spans}
-					{picked}
-					onpick={(tap) => pick(tap)}
+					picked={pickedIn(0)}
+					onpick={(tap) => pick(0, tap)}
 				/>
 				<Stack gap="tight">
-					{#if translated}
+					{#if translated.has(0)}
 						<Text italic size="lead">{passage.translation}</Text>
 					{:else}
-						<Link shortcut="t" onpress={() => (translated = true)}>Show translation</Link>
+						<Link shortcut="t" onpress={() => translate(0)}>Show translation</Link>
 					{/if}
 					<Link href={passage.source.link} external>From {passage.source.name}</Link>
 				</Stack>
+			{:else}
+				{@const shown = offer}
+				{@const text = shown.text}
+				{@const stretch = shown.stretch}
+				<Stack gap="tight">
+					<Link href={text.source.link} external>From {text.source.name}</Link>
+					<Text size="small">{text.lines.length} lines · {text.source.license}</Text>
+				</Stack>
+				<Script
+					speakers={text.lines.slice(shown.start, end + 1).map((line) => line.speaker)}
+					measure={{
+						first: stretch.first - shown.start,
+						last: stretch.last - shown.start,
+						label: `${stretch.last - stretch.first + 1} in a row`
+					}}
+					onmargin={(row) => translate(shown.start + row)}
+				>
+					{#snippet line(row)}
+						{@const number = shown.start + row}
+						{@const at = text.lines[number]}
+						{#if at !== undefined}
+							<Passage
+								size="line"
+								text={at.text}
+								ruby={at.ruby}
+								taps={at.spans}
+								picked={pickedIn(number)}
+								onpick={(tap) => pick(number, tap)}
+							/>
+							{#if translated.has(number)}
+								<Text italic>{at.translation ?? 'This line is not translated yet.'}</Text>
+							{/if}
+						{/if}
+					{/snippet}
+				</Script>
 			{/if}
 		</Stack>
 
 		{#snippet aside()}
-			{#if passage !== null && picked !== null}
-				{@const span = picked}
-				<Lookup
-					{passage}
-					{span}
-					missed={missed.has(where(span))}
-					onmiss={() => miss(span)}
-					onclose={() => (picked = null)}
-				/>
+			{#if picked !== null}
+				{@const { line, span } = picked}
+				{@const shown = lineAt(line)}
+				{#if shown !== null}
+					{#key where(line, span)}
+						<Lookup
+							{items}
+							text={shown.text}
+							{span}
+							missed={missed.has(where(line, span))}
+							onmiss={() => miss(line, span)}
+							translation={offer?.kind === 'text'
+								? (offer.text.lines[line]?.translation ?? null)
+								: undefined}
+							onclose={() => (picked = null)}
+						/>
+					{/key}
+				{/if}
 			{/if}
 		{/snippet}
 
 		{#snippet actions()}
-			{#if passage !== null}
+			{#if offer === null}
+				<Key shortcut="Enter" onpress={() => goto('/')}>Today</Key>
+			{:else if offer.kind === 'sentence'}
+				{@const passage = offer.passage}
 				<Key shortcut="Enter" disabled={busy} onpress={() => done(passage.id)}>Done</Key>
 			{:else}
-				<Key shortcut="Enter" onpress={() => goto('/')}>Today</Key>
+				{@const shown = offer}
+				{#if end < shown.text.lines.length - 1}
+					<Key shortcut="Enter" disabled={busy} onpress={() => readOn(shown)}>Read on</Key>
+				{:else}
+					<Key shortcut="Enter" disabled={busy} onpress={() => nextText(shown)}>Next text</Key>
+				{/if}
+				{#if recorded < shown.start}
+					<Link onpress={() => anotherText(shown)}>Another text</Link>
+				{/if}
 			{/if}
 		{/snippet}
 	</Content>

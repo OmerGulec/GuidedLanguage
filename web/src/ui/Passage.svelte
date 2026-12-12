@@ -25,9 +25,19 @@
 		taps?: T[];
 		picked?: Span | null;
 		onpick?: (tap: T) => void;
+		/** A sentence alone, or a line among many of a text. */
+		size?: 'sentence' | 'line';
 	}
 
-	let { text, ruby = [], marks = [], taps = [], picked = null, onpick }: Props = $props();
+	let {
+		text,
+		ruby = [],
+		marks = [],
+		taps = [],
+		picked = null,
+		onpick,
+		size = 'sentence'
+	}: Props = $props();
 
 	const pieces = $derived(cut(text, taps));
 
@@ -38,14 +48,19 @@
 		}));
 	}
 
-	function key(press: () => void): (event: KeyboardEvent) => void {
-		return (event) => {
-			if (event.key !== 'Enter' && event.key !== ' ') return;
-			// The screen's own Enter key would act too.
-			event.preventDefault();
-			event.stopPropagation();
-			press();
-		};
+	/** Picks a tap and keeps it in sight, above whatever its entry covers. */
+	function choose(tap: T, element: HTMLElement): void {
+		onpick?.(tap);
+		element.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+	}
+
+	/** Whether a key pressed on a tap picks it. Such a key goes no further, or the screen's own
+	 * Enter key would act too. */
+	function picks(event: KeyboardEvent): boolean {
+		if (event.key !== 'Enter' && event.key !== ' ') return false;
+		event.preventDefault();
+		event.stopPropagation();
+		return true;
 	}
 
 	const isPicked = (tap: Tap): boolean => picked?.start === tap.start && picked.end === tap.end;
@@ -53,14 +68,16 @@
 
 {#snippet marked(start: number, end: number)}{#each runs(start, end) as run, n (n)}{#if run.span !== null}<mark><Printed text={run.text} ruby={run.ruby} /></mark>{:else}<Printed text={run.text} ruby={run.ruby} />{/if}{/each}{/snippet}
 
-<p lang="ja">
+<p lang="ja" class={size}>
 	{#each pieces as piece, n (n)}{#if piece.span !== null && onpick !== undefined}{@const tap = piece.span}<span
 				class="tap {tap.status}"
 				role="button"
 				tabindex="0"
 				aria-pressed={isPicked(tap)}
-				onclick={() => onpick(tap)}
-				onkeydown={key(() => onpick(tap))}>{@render marked(piece.start, piece.end)}</span
+				onclick={(event) => choose(tap, event.currentTarget)}
+				onkeydown={(event) => {
+					if (picks(event)) choose(tap, event.currentTarget);
+				}}>{@render marked(piece.start, piece.end)}</span
 			>{:else}{@render marked(piece.start, piece.end)}{/if}{/each}
 </p>
 
@@ -68,8 +85,15 @@
 	p {
 		margin: 0;
 		font-family: var(--mincho);
-		font-size: var(--type-sentence);
 		line-height: 1.5;
+	}
+
+	.sentence {
+		font-size: var(--type-sentence);
+	}
+
+	.line {
+		font-size: var(--type-line);
 	}
 
 	mark {
@@ -105,5 +129,15 @@
 	.tap:focus-visible {
 		outline: 2px solid var(--ink);
 		outline-offset: 2px;
+	}
+
+	/* On a phone the entry is a sheet over the keys and the places, which a tapped word must
+	 * stay above. */
+	@media (max-width: 640px) {
+		.tap {
+			scroll-margin-bottom: calc(
+				var(--sheet-height) + var(--key-height) + var(--bar-height) + var(--space-5)
+			);
+		}
 	}
 </style>

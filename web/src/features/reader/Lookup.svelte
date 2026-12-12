@@ -1,23 +1,31 @@
 <script lang="ts">
-	import type { Passage, Span, Word } from '../../api/client';
+	import type { Span, Word } from '../../api/client';
 	import Japanese from '../../ui/Japanese.svelte';
 	import Label from '../../ui/Label.svelte';
 	import Link from '../../ui/Link.svelte';
 	import Printed from '../../ui/Printed.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
-	import { shownItem } from './entry';
+	import { type Items, shownItem } from './entry';
 
 	interface Props {
-		passage: Passage;
+		/** What a tap on any span of the text shows. */
+		items: Items;
+		/** The sentence the span is in. */
+		text: string;
 		span: Span;
 		/** Whether the learner has said they did not get it. */
 		missed: boolean;
 		onmiss: () => void;
+		/** The English of the span's line in a text, shown on request; none until the text is
+		 * translated. A sentence on its own shows its translation on the page instead. */
+		translation?: string | null | undefined;
 		onclose: () => void;
 	}
 
-	let { passage, span, missed, onmiss, onclose }: Props = $props();
+	let { items, text, span, missed, onmiss, translation, onclose }: Props = $props();
+
+	let translated = $state(false);
 
 	const STATUS: Record<Span['status'], string> = {
 		known: 'You know this.',
@@ -25,8 +33,8 @@
 		unknown: 'Not known yet.'
 	};
 
-	const views = $derived(span.items.flatMap((item) => passage.items[item] ?? []));
-	const written = $derived(passage.text.slice(span.start, span.end));
+	const views = $derived(span.items.flatMap((item) => items[item] ?? []));
+	const written = $derived(text.slice(span.start, span.end));
 
 	/** The word as the dictionary lists it, in the spelling the passage uses where it can. */
 	function listed(word: Word): string {
@@ -74,9 +82,14 @@
 		<Text>{STATUS[span.status]}</Text>
 		{#if missed}
 			<Text>Noted.</Text>
-		{:else if shownItem(passage, span) !== null}
+		{:else if shownItem(items, span) !== null}
 			<Link onpress={onmiss}>I didn't get this</Link>
 		{/if}
+	{/if}
+	{#if translated}
+		<Text italic>{translation ?? 'This line is not translated yet.'}</Text>
+	{:else if translation !== undefined}
+		<Link shortcut="t" onpress={() => (translated = true)}>Translate the line</Link>
 	{/if}
 	<Link shortcut="Escape" onpress={onclose}>Close</Link>
 </Stack>

@@ -6,6 +6,8 @@ type Schemas = components['schemas'];
 export type Today = Schemas['Today'];
 export type Next = Schemas['Next'];
 export type Reading = Schemas['Reading'];
+export type TextOffer = Schemas['TextOffer'];
+export type Line = Schemas['LineView'];
 export type Step = Next['step'];
 export type Passage = Schemas['PassageView'];
 export type Word = Schemas['WordView'];
@@ -50,20 +52,29 @@ export function nextStep(part: Part): Promise<Next | SignedOut> {
 	return read<Next>(`/api/study/next?part=${part}`);
 }
 
-export function nextPassage(): Promise<Reading | SignedOut> {
+export function nextReading(): Promise<Reading | SignedOut> {
 	return read<Reading>('/api/reader/next');
 }
 
 /** Records what the learner did; returns the event's id, or that the server's clock disagrees. */
 export async function record(payload: Payload): Promise<string | 'clock ahead' | SignedOut> {
-	const id = crypto.randomUUID();
+	const ids = await recordAll([payload]);
+	if (ids === SIGNED_OUT) return ids;
+	return ids[0] ?? 'clock ahead';
+}
+
+/** Records several things the learner did at once, such as the lines of a text read; returns
+ * the events' ids, none if the server's clock disagrees. */
+export async function recordAll(payloads: Payload[]): Promise<string[] | SignedOut> {
+	const at = new Date().toISOString();
+	const events = payloads.map((payload) => ({ id: crypto.randomUUID(), at, payload }));
 	const response = await call('/api/events', {
 		method: 'POST',
 		headers: JSON_HEADERS,
-		body: JSON.stringify([{ id, at: new Date().toISOString(), payload }])
+		body: JSON.stringify(events)
 	});
 	if (response === SIGNED_OUT) return response;
 
 	const received = (await response.json()) as Schemas['Received'];
-	return received.refused.length > 0 ? 'clock ahead' : id;
+	return received.refused.length > 0 ? [] : events.map((event) => event.id);
 }
