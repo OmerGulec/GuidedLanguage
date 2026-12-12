@@ -14,7 +14,7 @@ Below are several texts. Each starts with a line `=== name ===`, then a line sta
 - Keep the register: polite strangers sound polite, friends and family casual, net slang as English net slang. Do not explain slang.
 - Close to the Japanese and natural in English: keep its order of ideas where English allows. Keep hedges, softeners and sentence-final particles as an English speaker would say them (ね: "right?", "isn't it"; よ: emphasis). Backchannels and fillers get short English ones (うん: "Yeah", へえ: "Oh, really?").
 - Typos and slips: translate what the writer meant.
-- Names: keep them as the text has them, romanised (にんじん: Ninjin), with さん as -san where the text has it. Keep emoji and placeholders such as `<CA>` as they are; ｗ and 笑 become "lol" or "haha".
+- Usernames, the speakers' names in the speaker column, stay exactly as the Japanese writes them, wherever they appear, with whatever follows them (@にんじん, にんじんさん): never romanised, translated or respelled. Other people's names are romanised, with さん as -san where the text has it (田中さん: Tanaka-san). Keep emoji and placeholders such as `<CA>` as they are; ｗ and 笑 become "lol" or "haha".
 - Add nothing else: no notes, no brackets, no explanations.
 
 ## Output
