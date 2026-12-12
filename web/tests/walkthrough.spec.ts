@@ -119,6 +119,20 @@ test('library: a real text read on, an item looked up, the next text', async ({
 	await expect(tap('unknown')).toHaveCSS('text-decoration-line', 'underline');
 	await walk.snap('library-1-text');
 
+	// Word boundaries: a fine rule under every word, red in its place where a word is not known,
+	// kept for the learner's next visit.
+	await walk.both((page) => page.getByRole('button', { name: 'Show word boundaries' }).click());
+	await expect(tap('known')).toHaveCSS('text-decoration-line', 'underline');
+	const rules = await Promise.all(
+		['known', 'unknown'].map((status) =>
+			tap(status).evaluate((span) => getComputedStyle(span).textDecorationColor)
+		)
+	);
+	expect(new Set(rules).size).toBe(2);
+	await walk.openBoth('/library');
+	await expect(phone.getByRole('button', { name: 'Hide word boundaries' })).toBeVisible();
+	await walk.snap('library-1-boundaries');
+
 	// A tap shows what was tapped, is recorded as a lookup, and offers the line's English.
 	const lookup = phone.waitForRequest((r) => r.url().endsWith('/api/events'));
 	await walk.both(async (page) => {

@@ -29,6 +29,8 @@
 		onpick?: (tap: T) => void;
 		/** A sentence alone, or a line among many of a text. */
 		size?: 'sentence' | 'line';
+		/** A fine rule under each tap and a little space after it, where one word ends. */
+		boundaries?: boolean;
 	}
 
 	let {
@@ -38,7 +40,8 @@
 		taps = [],
 		picked = null,
 		onpick,
-		size = 'sentence'
+		size = 'sentence',
+		boundaries = false
 	}: Props = $props();
 
 	const pieces = $derived(cut(text, taps));
@@ -70,7 +73,7 @@
 
 {#snippet marked(start: number, end: number)}{#each runs(start, end) as run, n (n)}{#if run.span !== null}<mark><Printed text={run.text} ruby={run.ruby} /></mark>{:else}<Printed text={run.text} ruby={run.ruby} />{/if}{/each}{/snippet}
 
-<p lang="ja" class={size}>
+<p lang="ja" class={size} class:boundaries>
 	{#each pieces as piece, n (n)}{#if piece.span !== null && onpick !== undefined}{@const tap = piece.span}<span
 				class="tap {tap.status} {tap.role}"
 				role="button"
@@ -124,19 +127,28 @@
 		color: var(--ink-grammar);
 	}
 
-	.unknown,
-	.new,
-	.fading,
-	.partly {
+	.boundaries .tap {
+		margin-inline-end: var(--word-space);
+		text-decoration-line: underline;
+		text-decoration-color: var(--ink-boundary);
+		text-decoration-thickness: var(--rule-hair);
+		text-underline-offset: 0.25em;
+	}
+
+	/* What the learner knows takes the place of the boundary's rule. */
+	.tap.unknown,
+	.tap.new,
+	.tap.fading,
+	.tap.partly {
 		text-decoration-line: underline;
 		text-decoration-color: var(--spot);
 		text-decoration-thickness: var(--rule-light);
 		text-underline-offset: 0.25em;
 	}
 
-	.new,
-	.fading,
-	.partly {
+	.tap.new,
+	.tap.fading,
+	.tap.partly {
 		text-decoration-style: dotted;
 	}
 

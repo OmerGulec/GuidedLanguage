@@ -36,6 +36,8 @@
 	--ink-hover: #555555;
 	/* Under the word the pointer is on, which colour alone would not show. */
 	--paper-hover: #ececec;
+	/* The fine rule under each word where word boundaries are shown. */
+	--ink-boundary: #9a9a9a;
 	/* The fine rules a script is written on. */
 	--ink-faint: #d6d6d6;
 
@@ -64,6 +66,9 @@
 	--space-4: 1.25rem;
 	--space-5: 2rem;
 	--space-6: 3rem;
+
+	/* Between words where word boundaries are shown. */
+	--word-space: 0.2em;
 
 	--rule-heavy: 5px;
 	--rule: 3px;

@@ -5,10 +5,13 @@
 	import {
 		nextReading,
 		recordAll,
+		saveSettings,
+		settings,
 		SIGNED_OUT,
 		today,
 		type Payload,
 		type Reading,
+		type Settings,
 		type Span,
 		type TextOffer
 	} from '../../api/client';
@@ -46,6 +49,8 @@
 	let recorded = $state(-1);
 	// Lines whose English is shown under them.
 	let translated = $state(new Set<number>());
+	// How the learner has the page set, word boundaries among it.
+	let chosen = $state<Settings | null>(null);
 
 	const offer = $derived(reading?.offer ?? null);
 	const items = $derived<Items>(
@@ -69,7 +74,18 @@
 		translated = new Set();
 	}
 
-	onMount(load);
+	onMount(async () => {
+		await load();
+		const found = await settings();
+		if (found === SIGNED_OUT) return;
+		chosen = found;
+	});
+
+	async function toggleBoundaries(now: Settings): Promise<void> {
+		chosen = { ...now, boundaries: !now.boundaries };
+		const saved = await saveSettings(chosen);
+		if (saved === SIGNED_OUT) await goto('/sign-in');
+	}
 
 	function count(now: number): void {
 		finished = left > 0 && now === 0;
@@ -181,6 +197,15 @@
 	}
 </script>
 
+{#snippet wordBoundaries()}
+	{#if chosen !== null}
+		{@const now = chosen}
+		<Link shortcut="b" onpress={() => toggleBoundaries(now)}>
+			{now.boundaries ? 'Hide' : 'Show'} word boundaries
+		</Link>
+	{/if}
+{/snippet}
+
 <Band title="Library" note={left === 0 ? undefined : `${left} left today`} />
 
 {#if reading !== null}
@@ -203,6 +228,7 @@
 					taps={passage.spans}
 					picked={pickedIn(0)}
 					onpick={(tap) => pick(0, tap)}
+					boundaries={chosen?.boundaries ?? false}
 				/>
 				<Stack gap="tight">
 					{#if translated.has(0)}
@@ -210,6 +236,7 @@
 					{:else}
 						<Link shortcut="t" onpress={() => translate(0)}>Show translation</Link>
 					{/if}
+					{@render wordBoundaries()}
 					<Link href={passage.source.link} external>From {passage.source.name}</Link>
 				</Stack>
 			{:else}
@@ -219,6 +246,7 @@
 				<Stack gap="tight">
 					<Link href={text.source.link} external>From {text.source.name}</Link>
 					<Text size="small">{text.lines.length} lines · {text.source.license}</Text>
+					{@render wordBoundaries()}
 				</Stack>
 				<Script
 					speakers={text.lines.slice(shown.start, end + 1).map((line) => line.speaker)}
@@ -240,6 +268,7 @@
 								taps={at.spans}
 								picked={pickedIn(number)}
 								onpick={(tap) => pick(number, tap)}
+								boundaries={chosen?.boundaries ?? false}
 							/>
 							{#if translated.has(number)}
 								<Text italic>{at.translation ?? 'This line is not translated yet.'}</Text>

@@ -16,6 +16,7 @@ export type Example = Schemas['Example'];
 export type Span = Schemas['Span'];
 export type Part = 'reviews' | 'new';
 export type Payload = Schemas['Event']['payload'];
+export type Settings = Schemas['LearnerSettings'];
 
 export const SIGNED_OUT = 'signed out';
 export type SignedOut = typeof SIGNED_OUT;
@@ -54,6 +55,19 @@ export function nextStep(part: Part): Promise<Next | SignedOut> {
 
 export function nextReading(): Promise<Reading | SignedOut> {
 	return read<Reading>('/api/reader/next');
+}
+
+export function settings(): Promise<Settings | SignedOut> {
+	return read<Settings>('/api/settings');
+}
+
+export async function saveSettings(changed: Settings): Promise<Settings | SignedOut> {
+	const response = await call('/api/settings', {
+		method: 'PUT',
+		headers: JSON_HEADERS,
+		body: JSON.stringify(changed)
+	});
+	return response === SIGNED_OUT ? response : ((await response.json()) as Settings);
 }
 
 /** Records what the learner did; returns the event's id, or that the server's clock disagrees. */

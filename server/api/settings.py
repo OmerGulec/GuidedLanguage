@@ -35,6 +35,8 @@ class LearnerSettings(BaseModel):
     review_cap: Annotated[int, Field(ge=0)] = _DEFAULTS.review_cap
     reading_per_day: Annotated[int, Field(ge=0)] = _DEFAULTS.reading_per_day
     readings: Readings = "unknown"
+    # A fine rule under each word of the reading page, where one word ends and the next begins.
+    boundaries: bool = False
 
 
 def learner_settings(server: Server, account: int) -> LearnerSettings:
