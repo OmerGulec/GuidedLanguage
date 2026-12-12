@@ -23,6 +23,7 @@ from langs.ja.ruby import japanese
 from store.pack import read_eligible, read_pack
 from store.texts import (
     open_texts,
+    read_line_translations,
     read_occurrences,
     read_page,
     read_page_ruby,
@@ -30,6 +31,7 @@ from store.texts import (
     read_ruby,
     read_senses,
     read_sources,
+    read_text,
     read_translation,
     read_word,
 )
@@ -74,10 +76,11 @@ class Span(BaseModel):
 
 
 class SourceView(BaseModel):
-    """Where a passage comes from, so the learner can read it there."""
+    """Where a passage or a text comes from, so the learner can read it there."""
 
     name: str
     link: str
+    license: str
 
 
 class PassageView(BaseModel):
@@ -87,6 +90,27 @@ class PassageView(BaseModel):
     source: SourceView
     spans: list[Span]
     ruby: list[Ruby]
+    items: dict[str, WordView | GrammarView]
+
+
+class LineView(BaseModel):
+    """A line of a text: who says it, and the sentence with its English."""
+
+    passage: str
+    speaker: str
+    text: str
+    # None until the text is translated.
+    translation: str | None
+    spans: list[Span]
+    ruby: list[Ruby]
+
+
+class TextView(BaseModel):
+    """A whole text, with every item in it once, so a tap on any line needs no request."""
+
+    id: str
+    source: SourceView
+    lines: list[LineView]
     items: dict[str, WordView | GrammarView]
 
 
@@ -190,13 +214,59 @@ def passage_view(
 ) -> PassageView | None:
     """A passage with every item in it, so a tap needs no further request. No reading is
     printed over the item a card asks about."""
-    state, values = viewer.state, viewer.values
     passage = read_passage(library.db, id)
     if passage is None:
         return None
 
+    spans, ruby = _printed(library, id, viewer, asked)
+    return PassageView(
+        id=id,
+        text=passage.text,
+        translation=read_translation(library.db, id),
+        source=_source_view(library.sources[passage.source], passage.position),
+        spans=spans,
+        ruby=ruby,
+        items=_item_views(library, spans, viewer),
+    )
+
+
+def text_view(library: Library, id: str, viewer: Viewer) -> TextView | None:
+    text = read_text(library.db, id)
+    if text is None:
+        return None
+
+    lines: list[LineView] = []
+    for line, english in zip(text.lines, read_line_translations(library.db, id), strict=True):
+        passage = read_passage(library.db, line.passage)
+        if passage is None:
+            raise LookupError(f"{id} has a line in no passage of the pack")
+        spans, ruby = _printed(library, line.passage, viewer, None)
+        lines.append(
+            LineView(
+                passage=line.passage,
+                speaker=line.speaker,
+                text=passage.text,
+                translation=english,
+                spans=spans,
+                ruby=ruby,
+            )
+        )
+    every = [span for line in lines for span in line.spans]
+    return TextView(
+        id=id,
+        source=_source_view(library.sources[text.source], text.position),
+        lines=lines,
+        items=_item_views(library, every, viewer),
+    )
+
+
+def _printed(
+    library: Library, passage: str, viewer: Viewer, asked: str | None
+) -> tuple[list[Span], list[Ruby]]:
+    """A passage's items where they appear, and the readings printed over it."""
+    state, values = viewer.state, viewer.values
     forms: dict[tuple[int, int], list[tuple[str, float, str | None]]] = defaultdict(list)
-    for o in read_occurrences(library.db, id):
+    for o in read_occurrences(library.db, passage):
         forms[o.start, o.end].append((o.item, o.probability, None if o.phonetic else o.spelling))
     known = {item for item, mark in state.marks.items() if mark.status == "known"}
     taught = state.introduced.keys() | known
@@ -210,19 +280,22 @@ def passage_view(
     hidden = [(span.start, span.end) for span in spans if asked in span.items]
     ruby = [
         r
-        for r in chosen(read_ruby(library.db, id), viewer.readings, _knows(library, viewer))
+        for r in chosen(read_ruby(library.db, passage), viewer.readings, _knows(library, viewer))
         if not any(start <= r.start and r.end <= end for start, end in hidden)
     ]
+    return spans, ruby
+
+
+def _item_views(
+    library: Library, spans: list[Span], viewer: Viewer
+) -> dict[str, WordView | GrammarView]:
     views = {item: item_view(library, item, viewer) for span in spans for item in span.items}
-    source = library.sources[passage.source]
-    return PassageView(
-        id=id,
-        text=passage.text,
-        translation=read_translation(library.db, id),
-        source=SourceView(name=source.name, link=source.link.format(position=passage.position)),
-        spans=spans,
-        ruby=ruby,
-        items={item: view for item, view in views.items() if view is not None},
+    return {item: view for item, view in views.items() if view is not None}
+
+
+def _source_view(source: Source, position: int) -> SourceView:
+    return SourceView(
+        name=source.name, link=source.link.format(position=position), license=source.license
     )
 
 

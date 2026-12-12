@@ -133,7 +133,7 @@ def test_a_word_is_met_as_listed_and_said_in_the_translation_where_a_passage_off
             id=id,
             text=text,
             translation=translation,
-            source=SourceView(name="", link=""),
+            source=SourceView(name="", link="", license=""),
             spans=[span],
             ruby=[],
             items={},
