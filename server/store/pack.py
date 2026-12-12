@@ -218,6 +218,11 @@ def read_pack(path: Path) -> Pack:
             "SELECT passage, item, CASE WHEN phonetic THEN NULL ELSE spelling END AS written,"
             " MAX(probability) FROM occurrences GROUP BY passage, item, written"
         ).fetchall()
+        # A form with several possible uses is one span with an occurrence for each use.
+        spans = db.execute(
+            "SELECT passage, COUNT(*) FROM (SELECT DISTINCT passage, start, end FROM occurrences)"
+            " GROUP BY passage"
+        ).fetchall()
         grammar = [
             GrammarItem(id, kind, tuple(json.loads(prerequisites)), bool(nuance), position)
             for id, kind, prerequisites, nuance, position in db.execute("SELECT * FROM grammar")
@@ -236,10 +241,15 @@ def read_pack(path: Path) -> Pack:
     texts, text_lines, text_starts = _texts(
         [(text, passage_index[passage]) for text, passage in lines]
     )
+    words = np.zeros(len(passages), dtype=np.int32)
+    for passage, count in spans:
+        words[passage_index[passage]] = count
     return Pack(
         passages=tuple(passage for passage, _ in passages),
+        passage_index=passage_index,
         sources=tuple(sources),
         passage_sources=np.array([source_index[source] for _, source in passages], dtype=np.int32),
+        passage_words=words,
         columns=tuple(column_index),
         appearance_passages=np.array(
             [passage_index[passage] for passage, _, _, _ in appearances], dtype=np.int32

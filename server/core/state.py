@@ -5,7 +5,7 @@ from datetime import date, datetime, timedelta
 from typing import Literal, assert_never
 
 from core.cards import FIRST_RUNGS, Card
-from core.days import study_day
+from core.days import end_of, study_day
 from core.events import (
     Event,
     Exercised,
@@ -62,10 +62,15 @@ class State:
     withdrawn: Mapping[str, date]
     # The passages each item has shown, oldest first, each once (013).
     shown: Mapping[str, tuple[str, ...]]
+    # Every passage read, in order, with its study day: the day's reading counts them (013).
+    reads: tuple[tuple[date, Read], ...]
+    # The cards due as each study day began, among days with events; past a set number they
+    # halve the day's reading (013).
+    due: Mapping[date, int]
 
 
 NOTHING_READ: Mapping[Modality, Mapping[str, date]] = {"reading": {}, "listening": {}}
-EMPTY = State({}, {}, {}, {}, NOTHING_READ, NOTHING_READ, {}, {}, {})
+EMPTY = State({}, {}, {}, {}, NOTHING_READ, NOTHING_READ, {}, {}, {}, (), {})
 
 
 def derive(events: Iterable[Event], settings: Settings) -> State:
@@ -91,9 +96,14 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
     skipped = dict(state.skipped)
     withdrawn = dict(state.withdrawn)
     shown = dict(state.shown)
+    reads = list(state.reads)
+    due = dict(state.due)
 
     for event in sorted(events, key=lambda e: (e.at, e.id)):
         day = study_day(event.at, settings)
+        # An undo leaves the state as if the event undone never happened.
+        if day not in due and not isinstance(event.payload, Retracted):
+            due[day] = due_cards(cards, marks, made_due, day, settings)
         match event.payload:
             case Introduced(item=item, reason=reason, passage=passage):
                 introduced.setdefault(item, event.at)
@@ -134,10 +144,11 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                     marks.pop(item, None)
                 else:
                     marks[item] = Mark(status, event.at, reason)
-            case Read(passage=passage, modality=modality, text=text):
+            case Read(passage=passage, modality=modality, text=text) as payload:
                 read[modality][passage] = day
                 if text is not None:
                     texts_read[modality][text] = day
+                reads.append((day, payload))
             case Reviewed(card=card, passage=passage):
                 _record_shown(shown, Card.parse(card).items, passage)
             case Skipped(text=text):
@@ -147,7 +158,47 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
             case _:
                 assert_never(event.payload)
 
-    return State(introduced, marks, cards, made_due, read, texts_read, skipped, withdrawn, shown)
+    return State(
+        introduced,
+        marks,
+        cards,
+        made_due,
+        read,
+        texts_read,
+        skipped,
+        withdrawn,
+        shown,
+        tuple(reads),
+        due,
+    )
+
+
+def due_cards(
+    cards: Mapping[str, CardState],
+    marks: Mapping[str, Mark],
+    made_due: Mapping[str, date],
+    day: date,
+    settings: Settings,
+) -> int:
+    """The cards due on a study day as things stand: those scheduled for it and not suspended,
+    first cards a lookup made due, and first cards of items marked known whose starting memory
+    falls due (013). Cards the goal or the situation rule out count too."""
+    end = end_of(day, settings)
+    held_first: set[str] = set()
+    count = 0
+    for card, held in cards.items():
+        parsed = Card.parse(card)
+        first = parsed.rung in FIRST_RUNGS
+        if first:
+            held_first.update(parsed.items)
+        looked_up = first and any(made_due.get(item, date.max) <= day for item in parsed.items)
+        count += not held.suspended and (held.memory.due < end or looked_up)
+
+    for item, mark in marks.items():
+        if mark.status == "known" and item not in held_first:
+            looked_up = made_due.get(item, date.max) <= day
+            count += looked_up or starting(item, mark, settings).memory.due < end
+    return count
 
 
 def _first_cards(item: str, cards: Mapping[str, CardState]) -> list[str]:

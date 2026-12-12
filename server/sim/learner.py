@@ -1,5 +1,5 @@
 import random
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import date, datetime, time, timedelta
 
@@ -11,8 +11,10 @@ from core.cards import Card, Goal
 from core.events import Event, Introduced, LookedUp, Marked, Modality, Payload, Read, Reviewed
 from core.pack import Pack
 from core.plan import Situation, plan
+from core.reading import next_passages, next_text
 from core.settings import Settings
 from core.state import EMPTY, advance
+from core.stretches import longest_stretches
 from core.unknowns import unknowns
 from core.values import values
 
@@ -79,7 +81,6 @@ class Simulation:
         self._random = random.Random(learner.seed)
         self._traces: dict[str, _Trace] = {}
         self._known: dict[str, _Trace] = {}
-        self._passage_index = {passage: i for i, passage in enumerate(pack.passages)}
         self._passage_items: list[set[str]] = [set() for _ in pack.passages]
         passages: list[int] = pack.appearance_passages.tolist()
         columns: list[int] = pack.appearance_columns.tolist()
@@ -101,19 +102,15 @@ class Simulation:
 
     def _study_day(self) -> None:
         now = self._study_time()
-        unknown: dict[Modality, NDArray[np.float64]] = {
-            m: unknowns(values(self.state, self.pack, self.settings, now, m), self.pack)
-            for m in MODALITIES
-        }
+        value = {m: values(self.state, self.pack, self.settings, now, m) for m in MODALITIES}
+        unknown = {m: unknowns(value[m], self.pack) for m in MODALITIES}
         reviews = failed = new = 0
 
         for session in range(SESSIONS_PER_DAY):
             today = plan(
                 self.state,
-                unknown,
                 self.pack,
                 self.ranking,
-                self.eligible,
                 self.learner.goal,
                 self.learner.situation,
                 self.settings,
@@ -139,12 +136,13 @@ class Simulation:
                 passed = self._answer(card, now)
                 payloads.append(Reviewed(card, passed, "self"))
                 reviews, failed = reviews + 1, failed + (not passed)
-            if session == 0:
-                for modality, passages in today.passages.items():
-                    payloads.extend(self._read(passages, modality, now))
-            if not payloads:
+            reading: Mapping[Modality, int] = today.reading if session == 0 else {}
+            if not payloads and not any(reading.values()):
                 break
-            now = self._apply(now, payloads) + SESSION_GAP
+            now = self._apply(now, payloads)
+            for modality, words in reading.items():
+                now = self._read(modality, words, value[modality], unknown[modality], now)
+            now += SESSION_GAP
 
         self.days.append(DayRecord(self.day, reviews, failed, new))
 
@@ -166,11 +164,48 @@ class Simulation:
         trace.seen = at
         return passed
 
-    def _read(self, passages: Iterable[str], modality: Modality, at: datetime) -> list[Payload]:
+    def _read(
+        self,
+        modality: Modality,
+        words: int,
+        value: NDArray[np.float64],
+        unknown: NDArray[np.float64],
+        at: datetime,
+    ) -> datetime:
+        """Reads what Reading offers until the day's words are read, as the app offers it: a
+        text's stretch with the line before it, then sentences on their own once no text is
+        offered. Only reading offers texts so far."""
+        pack = self.pack
+        stretches = longest_stretches(value, unknown, pack) if modality == "reading" else []
+        while words > 0 and (stretch := next_text(stretches, pack, self.state)) is not None:
+            start = int(pack.text_starts[stretch.text])
+            lines = pack.text_lines[start + max(0, stretch.first - 1) : start + stretch.last + 1]
+            numbers: list[int] = lines.tolist()
+            passages = [pack.passages[i] for i in numbers]
+            words -= self._words(passages)
+            at = self._apply(at, self._lines(passages, modality, pack.texts[stretch.text], at))
+
+        read = self.state.read[modality].keys()
+        chosen: list[str] = []
+        for passage in next_passages(unknown, pack, read, self.eligible, max(0, words)):
+            if words <= 0:
+                break
+            chosen.append(passage)
+            words -= self._words([passage])
+        return self._apply(at, self._lines(chosen, modality, None, at))
+
+    def _words(self, passages: Iterable[str]) -> int:
+        """The words the day's reading counts in passages read together, each once."""
+        pack = self.pack
+        return sum(int(pack.passage_words[pack.passage_index[p]]) for p in set(passages))
+
+    def _lines(
+        self, passages: Iterable[str], modality: Modality, text: str | None, at: datetime
+    ) -> list[Payload]:
         payloads: list[Payload] = []
         for passage in passages:
-            payloads.append(Read(passage, modality))
-            for item in sorted(self._passage_items[self._passage_index[passage]]):
+            payloads.append(Read(passage, modality, text))
+            for item in sorted(self._passage_items[self.pack.passage_index[passage]]):
                 understood = self._random.random() < self._understanding(item, at)
                 if not understood and self._random.random() < LOOKUP_CHANCE:
                     payloads.append(LookedUp(item, passage, surface="", context=""))

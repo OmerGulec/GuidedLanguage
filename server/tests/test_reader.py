@@ -25,26 +25,28 @@ def client(tmp_path: Path) -> TestClient:
     return client
 
 
-def test_the_reader_counts_down_the_days_reading_then_reads_on_never_repeating(
+def test_the_reader_counts_down_the_days_words_then_reads_on_never_repeating(
     client: TestClient,
 ) -> None:
-    beyond = 2
+    pack = LIBRARY.pack
+    expected = Settings().reading_start
     read: list[str] = []
-    left: list[int] = []
-    for n in range(Settings().reading_per_day + beyond):
+    beyond = 2
+    while beyond > 0:
         reading = Reading.model_validate(client.get("/api/reader/next").json())
         assert isinstance(reading.offer, SentenceOffer)
         passage = reading.offer.passage
         assert passage.id not in read and passage.translation is not None
+        assert reading.left == max(0, expected)
+        beyond -= reading.left == 0
         read.append(passage.id)
-        left.append(reading.left)
+        expected -= int(pack.passage_words[pack.passage_index[passage.id]])
 
-        when = (NOW - timedelta(minutes=5) + timedelta(seconds=n)).isoformat()
+        when = (NOW - timedelta(minutes=5) + timedelta(seconds=len(read))).isoformat()
         payload = {"kind": "read", "passage": passage.id, "modality": "reading"}
-        event = {"id": f"r{n}", "at": when, "payload": payload}
+        event = {"id": f"r{len(read)}", "at": when, "payload": payload}
         assert client.post("/api/events", json=[event]).json()["refused"] == []
 
-    assert left == [*range(Settings().reading_per_day, 0, -1), *[0] * beyond]
     assert client.get("/api/today").json()["reading"] == 0
 
 
@@ -60,15 +62,15 @@ def test_a_passage_names_its_source_and_links_to_it_there(client: TestClient) ->
 
 
 @pytest.fixture(scope="module")
-def three_months(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    """The simulator's three-month learner, who can read enough texts for texts to be offered."""
-    return learner_database("three-months", FIXTURE, tmp_path_factory.mktemp("learner"), NOW)
+def texts_open(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """The simulator's learner the day after real texts first took over, with texts unread."""
+    return learner_database("texts-open", FIXTURE, tmp_path_factory.mktemp("learner"), NOW)
 
 
 @pytest.fixture
-def reader(three_months: Path, tmp_path: Path) -> TestClient:
-    users = tmp_path / three_months.name
-    shutil.copy(three_months, users)
+def reader(texts_open: Path, tmp_path: Path) -> TestClient:
+    users = tmp_path / texts_open.name
+    shutil.copy(texts_open, users)
     client = app_client(users)
     client.post("/api/session", json={"email": EMAIL, "password": PASSWORD})
     return client

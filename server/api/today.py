@@ -16,7 +16,7 @@ from core.plan import Situation
 
 class Today(BaseModel):
     day: date
-    # Left: steps of Reviews, items of New, passages to read.
+    # Left: steps of Reviews, items of New, words to read.
     reviews: int
     new: int
     reading: int
@@ -39,7 +39,7 @@ def routes(server: Server, library: Library, signed_in: Callable[..., int]) -> A
             day=when,
             reviews=len(sequence("reviews", day, library)),
             new=len({item_of(step, library) for step in sequence("new", day, library)}),
-            reading=sum(len(passages) for passages in day.plan.passages.values()),
+            reading=day.plan.reading["reading"],
             reviewed=sum(
                 held.learned < when and study_day(held.memory.last_review, day.settings) == when
                 for held in day.state.cards.values()

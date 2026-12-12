@@ -2,14 +2,11 @@ from dataclasses import replace
 from datetime import timedelta
 from typing import Literal
 
-import numpy as np
-from numpy.typing import NDArray
-
 from core.candidates import candidates, ranking
 from core.cards import Card
-from core.events import Event, Introduced, LookedUp, Marked, Modality, Read, Reviewed
+from core.events import Event, Introduced, LookedUp, Marked, Reviewed
 from core.pack import Column, GrammarItem
-from core.plan import Plan, Situation, next_passages, plan
+from core.plan import Plan, Situation, plan
 from core.settings import Settings
 from core.state import derive
 from tests.history import TOKYO, at, event
@@ -42,22 +39,7 @@ def learned(card: str, item: str = WAKARU) -> list[Event]:
 
 def planned(history: list[Event], day: int, settings: Settings = TOKYO, **situation: bool) -> Plan:
     state = derive(history, settings)
-    nothing_unknown = np.zeros(len(PACK.passages))
-    unknowns: dict[Modality, NDArray[np.float64]] = {
-        "reading": nothing_unknown,
-        "listening": nothing_unknown,
-    }
-    return plan(
-        state,
-        unknowns,
-        PACK,
-        RANKING,
-        everywhere(PACK),
-        "listener",
-        Situation(**situation),
-        settings,
-        at(day, 20),
-    )
+    return plan(state, PACK, RANKING, "listener", Situation(**situation), settings, at(day, 20))
 
 
 def test_new_items_start_in_their_most_common_spelling_most_frequent_first() -> None:
@@ -110,7 +92,7 @@ def test_without_sound_listening_cards_wait_and_only_reading_is_offered() -> Non
 
     silent = planned(history, later, sound=False)
     assert LISTEN not in silent.reviews and RECOGNIZE in silent.reviews
-    assert list(silent.passages) == ["reading"]
+    assert list(silent.reading) == ["reading"]
 
 
 def test_suspended_items_are_retaught_first_out_of_the_new_budget() -> None:
@@ -156,14 +138,10 @@ def test_a_missed_new_card_comes_first_once_due_and_waits_to_last_until_then() -
         review(KOTO_RECOGNIZE, 30, passed=False, hour=9),
     ]
     state = derive(history, TOKYO)
-    nothing = np.zeros(len(PACK.passages))
-    unknowns: dict[Modality, NDArray[np.float64]] = {"reading": nothing, "listening": nothing}
 
     def minutes_after(minutes: int) -> Plan:
         now = at(30, 9) + timedelta(minutes=minutes)
-        return plan(
-            state, unknowns, PACK, RANKING, everywhere(PACK), "reader", Situation(), TOKYO, now
-        )
+        return plan(state, PACK, RANKING, "reader", Situation(), TOKYO, now)
 
     soon, later = minutes_after(1), minutes_after(60)
     assert (soon.reviews, soon.later) == ((RECOGNIZE,), (KOTO_RECOGNIZE,))
@@ -181,64 +159,6 @@ def test_a_lookup_makes_the_first_rung_due_the_next_day() -> None:
     history = [*learned(RECOGNIZE), event(at(3, 12), LookedUp(WAKARU, "p0", "分かる", "分かる。"))]
     assert RECOGNIZE not in planned(history, 3).reviews
     assert RECOGNIZE in planned(history, 4).reviews
-
-
-def test_reading_takes_the_fewest_unknowns_then_the_easiest_and_skips_what_it_may_not_show() -> (
-    None
-):
-    pack = pack_of(
-        (IN_KANA,),
-        (IN_KANA, KOTO_IN_KANA),
-        (KOTO_IN_KANA,),
-        (IN_KANJI, KOTO_IN_KANA),
-        (),
-        (KOTO_IN_KANA,),
-    )
-    unknowns = np.array([1.0, 0.0, 0.0, 2.0, 0.0, 0.0])
-    # The last passage is as easy as the easiest, but may not be shown.
-    shown = np.array([True, True, True, True, True, False])
-
-    assert next_passages(unknowns, pack, set(), shown, 3) == ("p2", "p1", "p0")
-    assert next_passages(unknowns, pack, {"p2"}, shown, 3) == ("p1", "p0", "p3")
-    assert next_passages(unknowns, pack, {"p0", "p1", "p2", "p3"}, shown, 3) == ()
-
-
-def test_a_line_of_a_text_is_not_read_on_its_own() -> None:
-    pack = pack_of((KOTO_IN_KANA,), (KOTO_IN_KANA,), (IN_KANA,), texts=[[0, 2]])
-    unknowns = np.array([0.0, 1.0, 0.0])
-
-    assert next_passages(unknowns, pack, set(), everywhere(pack), 3) == ("p1",)
-
-
-def test_passages_read_today_count_toward_the_days_reading_so_that_it_ends() -> None:
-    pack = pack_of(*[(KOTO_IN_KANA,)] * 5)
-    settings = replace(TOKYO, reading_per_day=2)
-    nothing = np.zeros(len(pack.passages))
-    unknowns: dict[Modality, NDArray[np.float64]] = {"reading": nothing, "listening": nothing}
-    pack_ranking = ranking(pack, settings, everywhere(pack))
-
-    def reading(history: list[Event], day: int) -> tuple[str, ...]:
-        state = derive(history, settings)
-        when = at(day, 20)
-        today = plan(
-            state,
-            unknowns,
-            pack,
-            pack_ranking,
-            everywhere(pack),
-            "reader",
-            Situation(),
-            settings,
-            when,
-        )
-        return today.passages["reading"]
-
-    first, second = reading([], 1)
-    one = [event(at(1, 9), Read(first, "reading"))]
-    both = [*one, event(at(1, 10), Read(second, "reading"))]
-    assert reading(one, 1) == (second,)
-    assert reading(both, 1) == ()
-    assert len(reading(both, 2)) == 2 and not {first, second} & set(reading(both, 2))
 
 
 # Grammar: a system, a formation built on it, a frequent use built on the formation, a use
@@ -259,20 +179,8 @@ TE_UNDO = Card((TE.id,), None, "undo").id
 
 
 def grammar_plan(history: list[Event], day: int, settings: Settings = TOKYO) -> Plan:
-    nothing: NDArray[np.float64] = np.zeros(len(GRAMMAR_PACK.passages))
-    unknowns: dict[Modality, NDArray[np.float64]] = {"reading": nothing, "listening": nothing}
     state = derive(history, settings)
-    return plan(
-        state,
-        unknowns,
-        GRAMMAR_PACK,
-        GRAMMAR_RANKING,
-        everywhere(GRAMMAR_PACK),
-        "reader",
-        Situation(),
-        settings,
-        at(day, 20),
-    )
+    return plan(state, GRAMMAR_PACK, GRAMMAR_RANKING, "reader", Situation(), settings, at(day, 20))
 
 
 def test_rank_is_frequency_over_effort_and_building_blocks_take_their_best_dependent() -> None:

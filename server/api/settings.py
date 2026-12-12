@@ -33,7 +33,6 @@ class LearnerSettings(BaseModel):
     new_budget: Annotated[int, Field(ge=0)] = _DEFAULTS.new_budget
     grammar_cap: Annotated[int, Field(ge=0)] = _DEFAULTS.grammar_cap
     review_cap: Annotated[int, Field(ge=0)] = _DEFAULTS.review_cap
-    reading_per_day: Annotated[int, Field(ge=0)] = _DEFAULTS.reading_per_day
     readings: Readings = "unknown"
     # A fine rule under each word of the reading page, where one word ends and the next begins.
     boundaries: bool = False
@@ -52,7 +51,6 @@ def core_settings(settings: LearnerSettings) -> Settings:
         new_budget=settings.new_budget,
         grammar_cap=settings.grammar_cap,
         review_cap=settings.review_cap,
-        reading_per_day=settings.reading_per_day,
     )
 
 

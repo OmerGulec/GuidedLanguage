@@ -1,16 +1,14 @@
 from collections import Counter
-from collections.abc import Mapping, Set
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
-
-import numpy as np
-from numpy.typing import NDArray
 
 from core.candidates import LADDER_OF, Ranking, offers, showable
 from core.cards import FIRST_RUNGS, LADDERS, RUNGS, Card, Goal, ladder
 from core.days import next_boundary, study_day
 from core.events import Modality
 from core.pack import Pack
+from core.reading import words_left
 from core.settings import Settings
 from core.state import State, starting
 
@@ -30,22 +28,19 @@ class Plan:
     later: tuple[str, ...]
     reteach: tuple[str, ...]
     new: tuple[str, ...]
-    passages: Mapping[Modality, tuple[str, ...]]
+    # Words left in the day's reading, in each modality the goal and situation allow (013).
+    reading: Mapping[Modality, int]
 
 
 def plan(
     state: State,
-    unknowns: Mapping[Modality, NDArray[np.float64]],
     pack: Pack,
     ranking: Ranking,
-    eligible: NDArray[np.bool_],
     goal: Goal,
     situation: Situation,
     settings: Settings,
     now: datetime,
 ) -> Plan:
-    """Eligible passages are those the shell may show: translated, and allowed by their
-    source's display policy."""
     suspended = (Card.parse(card).items for card, held in state.cards.items() if held.suspended)
     reteach = sorted({item for items in suspended for item in items})
 
@@ -88,12 +83,9 @@ def plan(
     modalities: list[Modality] = ["reading"]
     if goal in LISTENING_GOALS and situation.sound:
         modalities.append("listening")
-    passages: dict[Modality, tuple[str, ...]] = {}
-    for modality in modalities:
-        # Passages read today count toward the day's reading, so that it ends.
-        read = state.read[modality]
-        left = max(0, settings.reading_per_day - sum(day == today for day in read.values()))
-        passages[modality] = next_passages(unknowns[modality], pack, read.keys(), eligible, left)
+    reading: dict[Modality, int] = {
+        m: words_left(state, pack, ranking, m, today, settings) for m in modalities
+    }
 
     reviews, later = _reviews(state, ranking, goal, situation, settings, now)
     return Plan(
@@ -101,29 +93,8 @@ def plan(
         later=later,
         reteach=tuple(reteach),
         new=tuple(new),
-        passages=passages,
+        reading=reading,
     )
-
-
-def next_passages(
-    unknowns: NDArray[np.float64],
-    pack: Pack,
-    read: Set[str],
-    eligible: NDArray[np.bool_],
-    count: int,
-) -> tuple[str, ...]:
-    """The sentences to read on their own next, such as Tatoeba's: the fewest unknowns, then the
-    lowest difficulty (009), skipping those read and those the shell may not show. A line of a
-    text is read in its text, where who says it and what came before make sense of it."""
-    difficulty = np.bincount(pack.appearance_passages, minlength=len(pack.passages))
-    unread = np.array([passage not in read for passage in pack.passages], dtype=bool)
-    alone = np.ones(len(pack.passages), dtype=bool)
-    alone[pack.text_lines] = False
-    readable = unread & eligible & alone & (difficulty > 0)
-
-    order = np.lexsort((difficulty, unknowns))
-    chosen: list[int] = order[readable[order]][:count].tolist()
-    return tuple(pack.passages[i] for i in chosen)
 
 
 def _formation(offer: str, ranking: Ranking) -> bool:

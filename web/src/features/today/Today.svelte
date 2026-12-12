@@ -65,7 +65,7 @@
 					{
 						name: 'Reading',
 						amount: day.reading,
-						unit: counted(day.reading, 'passage'),
+						unit: counted(day.reading, 'word'),
 						empty: 'Done'
 					}
 				]}

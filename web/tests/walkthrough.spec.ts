@@ -6,6 +6,8 @@ import { Walk } from './walk';
 const REVIEWS_WALKED = 8;
 // Texts tried in turn for one that goes on past its stretch.
 const TEXTS_TO_READ_ON = 5;
+// More sentences than a first day's reading holds, at a word or more each.
+const SENTENCES_TO_READ = 100;
 const LONGEST_NEW = 40;
 
 // A new learner's first three days: each day's New, met and then checked.
@@ -213,13 +215,17 @@ test("library: sentences on their own before texts open, the day's reading count
 		await page.getByRole('button', { name: 'Show translation' }).click();
 	});
 
-	// The day's reading counts down to its end, and the Library reads on.
+	// The day's reading counts down in words to its end, and the Library reads on.
 	const left = phone.locator('header span');
-	const first = Number((await left.innerText()).split(' ')[0]);
-	expect(first).toBeGreaterThan(0);
-	for (let n = first; n > 0; n--) {
-		await expect(left).toHaveText(`${n} left today`);
+	const words = async (): Promise<number> =>
+		(await left.count()) === 0 ? 0 : Number((await left.innerText()).split(' ')[0]);
+	let now = await words();
+	expect(now).toBeGreaterThan(0);
+	for (let read = 0; now > 0 && read < SENTENCES_TO_READ; read++) {
+		await expect(left).toHaveText(new RegExp(`^${now} words? left today$`));
 		await walk.press('Done');
+		await expect.poll(words).toBeLessThan(now);
+		now = await words();
 	}
 	await expect(left).toHaveCount(0);
 	expect(await walk.lines()).toContain("That was the day's reading. Read on as long as you like.");

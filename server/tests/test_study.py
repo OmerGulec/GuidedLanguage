@@ -182,9 +182,9 @@ def test_settings_are_checked_and_take_effect_at_once(client: TestClient) -> Non
 
 
 def test_today_counts_what_is_left_and_what_is_done(client: TestClient, tmp_path: Path) -> None:
-    budget, passages = Settings().new_budget, Settings().reading_per_day
+    budget, words = Settings().new_budget, Settings().reading_start
     fresh = client.get("/api/today").json()
-    assert (fresh["reviews"], fresh["new"], fresh["reading"]) == (0, budget, passages)
+    assert (fresh["reviews"], fresh["new"], fresh["reading"]) == (0, budget, words)
     assert (fresh["reviewed"], fresh["met"]) == (0, 0)
 
     for n in range(2):

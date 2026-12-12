@@ -1,14 +1,23 @@
+from collections.abc import Sequence
 from dataclasses import replace
+from datetime import date, timedelta
 
 import numpy as np
 
-from core.events import Read, Skipped
-from core.pack import Pack
-from core.reading import OPEN_TEXTS, next_text
+from core.candidates import ranking
+from core.cards import Card
+from core.days import study_day
+from core.events import Event, Introduced, LookedUp, Marked, Read, Reviewed, Skipped
+from core.pack import Column, Pack
+from core.reading import OPEN_TEXTS, next_passages, next_text, words_left
+from core.settings import Settings
 from core.state import derive
 from core.stretches import Stretch
 from tests.history import TOKYO, at, event
-from tests.packs import pack_of
+from tests.packs import everywhere, pack_of
+
+WAKARU, KOTO = "w:1606560", "w:1313580"
+IN_KANA, IN_KANJI, KOTO_IN_KANA = Column(WAKARU, None), Column(WAKARU, "分かる"), Column(KOTO, None)
 
 
 def texts(*sources: int) -> Pack:
@@ -46,3 +55,133 @@ def test_sources_take_turns_whatever_their_stretches() -> None:
     state = derive([event(at(1, 9), Read("p", "reading", "t0"))], TOKYO)
 
     assert next_text(found, pack, state) == found[2]
+
+
+def test_reading_takes_the_fewest_unknowns_then_the_easiest_and_skips_what_it_may_not_show() -> (
+    None
+):
+    pack = pack_of(
+        (IN_KANA,),
+        (IN_KANA, KOTO_IN_KANA),
+        (KOTO_IN_KANA,),
+        (IN_KANJI, KOTO_IN_KANA),
+        (),
+        (KOTO_IN_KANA,),
+    )
+    unknowns = np.array([1.0, 0.0, 0.0, 2.0, 0.0, 0.0])
+    # The last passage is as easy as the easiest, but may not be shown.
+    shown = np.array([True, True, True, True, True, False])
+
+    assert next_passages(unknowns, pack, set(), shown, 3) == ("p2", "p1", "p0")
+    assert next_passages(unknowns, pack, {"p2"}, shown, 3) == ("p1", "p0", "p3")
+    assert next_passages(unknowns, pack, {"p0", "p1", "p2", "p3"}, shown, 3) == ()
+
+
+def test_a_line_of_a_text_is_not_read_on_its_own() -> None:
+    pack = pack_of((KOTO_IN_KANA,), (KOTO_IN_KANA,), (IN_KANA,), texts=[[0, 2]])
+    unknowns = np.array([0.0, 1.0, 0.0])
+
+    assert next_passages(unknowns, pack, set(), everywhere(pack), 3) == ("p1",)
+
+
+# Lines of ten words each, and a line holding only a grammar use.
+TOPIC = "wa.topic"
+LINES = pack_of(
+    *[tuple(Column(f"w:{line}-{n}", None) for n in range(10)) for line in range(12)],
+    (Column(TOPIC, None),),
+    grammar={TOPIC},
+)
+LINES_RANKING = ranking(LINES, TOKYO, everywhere(LINES))
+READING = replace(TOKYO, reading_start=30, reading_per_word=2.0, reading_step=0.5)
+FIRST_DAY = date(2026, 11, 1)
+
+
+def left(history: list[Event], day: int, settings: Settings = READING) -> int:
+    today = study_day(at(day, 20), settings)
+    state = derive(history, settings)
+    return words_left(state, LINES, LINES_RANKING, "reading", today, settings)
+
+
+def texts_read(day: int, *texts: Sequence[int]) -> list[Event]:
+    """Each text read on a day, in order, as its lines; a text of one line is a sentence read on
+    its own."""
+    read: list[Event] = []
+    for lines in texts:
+        text = None if len(lines) == 1 else f"t{lines[0]}"
+        for line in lines:
+            when = at(day, 9) + timedelta(minutes=len(read))
+            read.append(event(when, Read(f"p{line}", "reading", text)))
+    return read
+
+
+def test_the_days_reading_grows_with_the_words_met_before_it_began() -> None:
+    history = [
+        event(at(1, 9), Introduced("w:0-0", "new")),
+        event(at(1, 9), Introduced(TOPIC, "new")),
+        event(at(1, 10), Marked("w:0-1", "known", "import")),
+        event(at(2, 9), Introduced("w:0-2", "new")),
+    ]
+
+    assert left([], 1) == 30
+    assert left(history, 1) == 30
+    assert left(history, 2) == 30 + 2 * 2
+    assert left(history, 3) == 30 + 3 * 2
+
+
+def test_words_read_on_the_day_count_it_down_each_line_once_so_that_it_ends() -> None:
+    once = texts_read(1, [0, 1])
+    twice = [*once, event(at(1, 11), Read("p1", "reading", "t0"))]
+    beyond = [*once, *texts_read(1, [2], [3])]
+
+    assert left(once, 1) == 10
+    assert left(twice, 1) == 10
+    assert left(beyond, 1) == 0
+
+
+def test_after_a_day_read_past_its_amount_the_next_holds_a_step_more_and_steps_add_up() -> None:
+    # The last text was begun before the amount was read: the day was finished, not read past.
+    finished = texts_read(1, [0, 1], [2, 3])
+    past = [*finished, *texts_read(1, [4])]
+    again = [*past, *texts_read(2, [5, 6, 7], [8, 9], [10])]
+
+    assert left(finished, 2) == 30
+    assert left(past, 2) == 45
+    assert left(again, 3) == round(30 * 1.5 * 1.5)
+
+
+def test_after_a_day_left_unfinished_or_mostly_skipped_the_next_holds_a_step_less() -> None:
+    skips = [event(at(1, 12 + n), Skipped(f"s{n}", "another")) for n in range(2)]
+    skipped_more = [*texts_read(1, [0, 1, 2]), *skips]
+    # A day with no reading says nothing about how much the learner reads.
+    away = [event(at(1, 9), LookedUp("w:0-0", "p0", "", ""))]
+
+    assert left(texts_read(1, [0, 1]), 2) == 15
+    assert left(skipped_more, 2) == 15
+    assert left(skipped_more[:-1], 2) == 30
+    assert left(away, 2) == 30
+
+
+def test_a_day_whose_due_cards_pass_the_set_number_reads_half_even_once_they_are_reviewed() -> None:
+    card = Card(("w:0-0",), None, "recognize").id
+    learned = [
+        event(at(1, 8), Introduced("w:0-0", "new")),
+        event(at(1, 9), Reviewed(card, passed=True, method="self")),
+        event(at(2, 9), Reviewed(card, passed=True, method="self")),
+    ]
+    due = study_day(derive(learned, READING).cards[card].memory.due, READING)
+    day = (due - FIRST_DAY).days + 1
+    reviewed = [
+        *learned,
+        event(at(day, 10), Reviewed(card, passed=True, method="self")),
+        event(at(day, 11), Marked("w:0-5", "ignored", "hand")),
+    ]
+    one_due = replace(READING, halving_due=1)
+    none_due = replace(READING, halving_due=0)
+    unhalved = 30 + 2
+
+    assert left(learned, day, one_due) == unhalved
+    assert left(learned, day, none_due) == unhalved // 2
+    assert left(reviewed, day, none_due) == unhalved // 2
+    assert left(reviewed, day + 1, none_due) == unhalved
+    # A halved day is judged by its halved amount: twenty words of sixteen finished it.
+    assert left([*reviewed, *texts_read(day, [0, 1])], day + 1, none_due) == unhalved

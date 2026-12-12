@@ -1,10 +1,19 @@
-"""Which text Reading offers next (009)."""
+"""What Reading offers next (009), and how many words a study day's reading holds (013)."""
 
+from bisect import bisect_left
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Iterable, Set
+from datetime import date
 
+import numpy as np
+from numpy.typing import NDArray
+
+from core.candidates import Ranking
+from core.days import study_day
+from core.events import Modality
 from core.pack import Pack
-from core.state import State
+from core.settings import Settings
+from core.state import State, due_cards
 from core.stretches import Stretch
 
 # A text counts as one the learner can read once it holds a stretch this long.
@@ -32,3 +41,92 @@ def next_text(stretches: Iterable[Stretch], pack: Pack, state: State) -> Stretch
             best[source] = stretch
     source = min(best, key=lambda s: (read_per_source[s], -best[s].sentences, s))
     return best[source]
+
+
+def next_passages(
+    unknowns: NDArray[np.float64],
+    pack: Pack,
+    read: Set[str],
+    eligible: NDArray[np.bool_],
+    count: int,
+) -> tuple[str, ...]:
+    """The sentences to read on their own next, such as Tatoeba's: the fewest unknowns, then the
+    lowest difficulty (009), skipping those read and those the shell may not show. A line of a
+    text is read in its text, where who says it and what came before make sense of it."""
+    difficulty = np.bincount(pack.appearance_passages, minlength=len(pack.passages))
+    unread = np.array([passage not in read for passage in pack.passages], dtype=bool)
+    alone = np.ones(len(pack.passages), dtype=bool)
+    alone[pack.text_lines] = False
+    readable = unread & eligible & alone & (difficulty > 0)
+
+    order = np.lexsort((difficulty, unknowns))
+    chosen: list[int] = order[readable[order]][:count].tolist()
+    return tuple(pack.passages[i] for i in chosen)
+
+
+def words_left(
+    state: State,
+    pack: Pack,
+    ranking: Ranking,
+    modality: Modality,
+    today: date,
+    settings: Settings,
+) -> int:
+    """Words left in the study day's reading: its amount less the words read on it, so that it
+    ends (013). Each earlier day the learner read or skipped on moves the amount a step: down
+    after one they left unfinished or skipped more texts than they read, up after one they began
+    a text on once its amount was read. Time on screen never moves it."""
+    texts = _texts_read(state, pack, modality)
+    skipped = Counter(state.skipped.values())
+    met = _words_met(state, ranking, settings)
+
+    def amount(day: date, factor: float) -> int:
+        words = settings.reading_start + settings.reading_per_word * bisect_left(met, day)
+        due = state.due.get(day)
+        if due is None:
+            due = due_cards(state.cards, state.marks, state.made_due, day, settings)
+        return round(words * factor / (2 if due > settings.halving_due else 1))
+
+    factor = 1.0
+    for day in sorted(texts.keys() | skipped.keys()):
+        if day >= today:
+            break
+        read = texts.get(day, [])
+        asked = amount(day, factor)
+        if sum(read) < asked or skipped[day] > len(read):
+            factor *= 1 - settings.reading_step
+        elif sum(read[:-1]) >= asked:
+            factor *= 1 + settings.reading_step
+    return max(0, amount(today, factor) - sum(texts.get(today, [])))
+
+
+def _texts_read(state: State, pack: Pack, modality: Modality) -> dict[date, list[int]]:
+    """The words read in each text, per study day, in the order the texts were begun. A sentence
+    read on its own is a text of one sentence, and a line read twice in a text counts once."""
+    passages: dict[date, dict[str, set[str]]] = {}
+    for day, read in state.reads:
+        if read.modality == modality:
+            text = read.text or read.passage
+            passages.setdefault(day, {}).setdefault(text, set()).add(read.passage)
+
+    words: list[int] = pack.passage_words.tolist()
+    # A passage the pack no longer holds counts nothing; refusing such a pack is 011's check.
+    index = pack.passage_index
+    return {
+        day: [sum(words[index[p]] for p in lines if p in index) for lines in begun.values()]
+        for day, begun in passages.items()
+    }
+
+
+def _words_met(state: State, ranking: Ranking, settings: Settings) -> list[date]:
+    """The study day each word was met on, introduced or marked known, in order."""
+    met = {
+        item: study_day(at, settings)
+        for item, at in state.introduced.items()
+        if item in ranking.spellings
+    }
+    for item, mark in state.marks.items():
+        if mark.status == "known" and item in ranking.spellings:
+            day = study_day(mark.at, settings)
+            met[item] = min(met.get(item, day), day)
+    return sorted(met.values())

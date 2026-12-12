@@ -25,5 +25,12 @@ class Settings:
     # Marks nobody has checked come up for review within this many days (014).
     doubtful_review_days: float = 21
     review_cap: int = 200
-    reading_per_day: int = 3
+    # The day's reading, in words (013): where it starts and what each word met adds, about ten
+    # minutes at the pace assumed in docs/reading.md; the share it grows by after a day read past
+    # it and shrinks by after one left unfinished; and the due cards past which it is halved, as
+    # at about nine seconds a card they alone take over twenty minutes.
+    reading_start: int = 100
+    reading_per_word: float = 0.2
+    reading_step: float = 0.1
+    halving_due: int = 150
     spacing_days: int = 3

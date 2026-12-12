@@ -150,17 +150,7 @@ def planned(server: Server, library: Library, account: int, situation: Situation
     now = server.clock()
     reading = values(state, library.pack, settings, next_boundary(now, settings), "reading")
     unknown = unknowns(reading, library.pack)
-    today = plan(
-        state,
-        {"reading": unknown},
-        library.pack,
-        library.ranking,
-        library.eligible,
-        GOAL,
-        situation,
-        settings,
-        now,
-    )
+    today = plan(state, library.pack, library.ranking, GOAL, situation, settings, now)
     return Day(today, state, settings, study_day(now, settings), reading, unknown, learner.readings)
 
 
@@ -308,7 +298,7 @@ def _examples(item: str, day: Day, library: Library) -> list[Example]:
     cited = (
         []
         if page is None
-        else [library.passages[p] for p in page.examples if p in library.passages]
+        else [pack.passage_index[p] for p in page.examples if p in pack.passage_index]
     )
     found = examples(columns, EXAMPLES, day.reading, day.unknown, pack, library.eligible, cited)
     taught = showing(item, pack)

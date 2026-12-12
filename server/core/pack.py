@@ -104,8 +104,13 @@ class Column:
 @dataclass(frozen=True, slots=True, eq=False)
 class Pack:
     passages: tuple[str, ...]
+    # Each passage's place in passages.
+    passage_index: Mapping[str, int]
     sources: tuple[str, ...]
     passage_sources: NDArray[np.int32]
+    # Each passage's words and grammar forms as the page marks them, one for each place one
+    # appears: what the day's reading counts (013).
+    passage_words: NDArray[np.int32]
     columns: tuple[Column, ...]
     # Each appearance is one column present in one passage, at most once per passage, with the
     # highest probability it has there.

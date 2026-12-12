@@ -16,6 +16,8 @@ IMPORTED_WORDS = 1000
 IMPORT_POOL = 2000
 THREE_MONTHS = 90
 HEAVY_NEW_BUDGET = 15
+# Real texts open for the regular learner in the first months, if the pack has any.
+TEXTS_OPEN_BY = 365
 
 
 def day_zero(
@@ -47,6 +49,19 @@ def importer(
     simulation = Simulation(Learner("importer", seed=2), pack, ranking, eligible, settings, START)
     pool = ranked(ranking.frequency, excluded=frozenset())[:IMPORT_POOL]
     simulation.import_known(random.Random(2).sample(pool, min(IMPORTED_WORDS, len(pool))))
+    return simulation
+
+
+def texts_open(
+    pack: Pack, ranking: Ranking, eligible: NDArray[np.bool_], settings: Settings
+) -> Simulation:
+    """The regular learner after the first day Reading offered real texts in place of Tatoeba's
+    sentences: on a pack with few texts, the three-month learner has read them all."""
+    simulation = Simulation(Learner("texts-open", seed=3), pack, ranking, eligible, settings, START)
+    while not simulation.state.texts_read["reading"]:
+        if len(simulation.days) == TEXTS_OPEN_BY:
+            raise LookupError(f"no real text opened in {TEXTS_OPEN_BY} days")
+        simulation.run(1)
     return simulation
 
 

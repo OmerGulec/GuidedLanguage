@@ -29,10 +29,13 @@ def pack_of(
     chances = probabilities or {}
     items = {use: GrammarItem(use, "use", (), use in nuance) for use in grammar}
     items |= {item.id: item for item in graph}
+    ids = tuple(f"p{i}" for i in range(len(passages)))
     return Pack(
-        passages=tuple(f"p{i}" for i in range(len(passages))),
+        passages=ids,
+        passage_index={passage: i for i, passage in enumerate(ids)},
         sources=("tatoeba",),
         passage_sources=np.zeros(len(passages), dtype=np.int32),
+        passage_words=np.array([len(passage) for passage in passages], dtype=np.int32),
         columns=tuple(columns),
         appearance_passages=np.array([p for p, _ in appearances], dtype=np.int32),
         appearance_columns=np.array([c for _, c in appearances], dtype=np.int32),

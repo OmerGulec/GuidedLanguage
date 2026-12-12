@@ -5,7 +5,7 @@ from numpy.typing import NDArray
 
 from core.candidates import candidates, ranking
 from core.cards import Card
-from core.events import Event, Introduced, Marked, Modality, Reviewed
+from core.events import Event, Introduced, Marked, Reviewed
 from core.pack import Column, GrammarItem, Pack
 from core.passages import card_passages, columns_showing, examples
 from core.plan import Situation, plan
@@ -106,10 +106,6 @@ def test_a_use_no_passage_settles_is_neither_offered_nor_brought_due() -> None:
         event(at(1, 8), Introduced(TOPIC.id, "new")),
         event(at(1, 9), Reviewed(TOPIC_SENTENCE, passed=True, method="self")),
     ]
-    nothing: dict[Modality, NDArray[np.float64]] = {
-        "reading": np.zeros(1),
-        "listening": np.zeros(1),
-    }
     later = at(int(TOKYO.doubtful_review_days) + 1, 20)
 
     def offered_and_due(probability: float, eligible: bool = True) -> tuple[bool, bool, bool]:
@@ -119,9 +115,7 @@ def test_a_use_no_passage_settles_is_neither_offered_nor_brought_due() -> None:
 
         def due(history: list[Event]) -> bool:
             state = derive(history, TOKYO)
-            today = plan(
-                state, nothing, pack, pack_ranking, shown, "reader", Situation(), TOKYO, later
-            )
+            today = plan(state, pack, pack_ranking, "reader", Situation(), TOKYO, later)
             return TOPIC_SENTENCE in today.reviews
 
         offered = TOPIC_SENTENCE in candidates(derive([], TOKYO), pack_ranking, "reader")

@@ -49,7 +49,7 @@ def test_retracting_a_review_undoes_it() -> None:
 def test_multiple_choice_never_changes_memory() -> None:
     first = passed(at(1, 9))
     guess = event(at(2, 9), Reviewed(CARD, passed=False, method="choice"))
-    assert derive([first, guess], TOKYO) == derive([first], TOKYO)
+    assert derive([first, guess], TOKYO).cards == derive([first], TOKYO).cards
 
 
 def test_graduating_needs_a_pass_on_a_later_study_day() -> None:

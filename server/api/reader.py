@@ -14,8 +14,8 @@ from pydantic import BaseModel, Field
 from api.library import Library, PassageView, TextView, passage_view, text_view
 from api.server import Server
 from api.study import Day, planned
-from core.plan import Situation, next_passages
-from core.reading import next_text
+from core.plan import Situation
+from core.reading import next_passages, next_text
 from core.stretches import longest_stretches
 
 
@@ -45,7 +45,7 @@ type Offer = Annotated[TextOffer | SentenceOffer, Field(discriminator="kind")]
 class Reading(BaseModel):
     # None once nothing is left that may be shown.
     offer: Offer | None
-    # Sentences left in the day's reading.
+    # Words left in the day's reading.
     left: int
 
 
@@ -57,7 +57,7 @@ def routes(server: Server, library: Library, signed_in: Callable[..., int]) -> A
         account: Annotated[int, Depends(signed_in)], sound: bool = False, keyboard: bool = False
     ) -> Reading:
         day = planned(server, library, account, Situation(sound, keyboard))
-        return Reading(offer=_offer(day, library), left=len(day.plan.passages["reading"]))
+        return Reading(offer=_offer(day, library), left=day.plan.reading["reading"])
 
     return router
 

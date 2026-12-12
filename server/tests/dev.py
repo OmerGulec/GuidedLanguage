@@ -23,7 +23,15 @@ from core.events import Event
 from core.pack import Pack
 from core.settings import Settings
 from sim.learner import Simulation
-from sim.learners import day_zero, heavy_user, importer, second_day, third_day, three_months
+from sim.learners import (
+    day_zero,
+    heavy_user,
+    importer,
+    second_day,
+    texts_open,
+    third_day,
+    three_months,
+)
 from store.accounts import create_account
 from store.database import open_database
 from store.events import append
@@ -35,6 +43,7 @@ LEARNERS: dict[str, Callable[[Pack, Ranking, NDArray[np.bool_], Settings], Simul
     "second-day": second_day,
     "third-day": third_day,
     "importer": importer,
+    "texts-open": texts_open,
     "three-months": three_months,
     "heavy-user": heavy_user,
 }

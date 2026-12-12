@@ -65,6 +65,30 @@ def test_the_grammar_graph_survives_and_each_passage_keeps_its_highest_probabili
     assert pack.appearance_probabilities.tolist() == [1.0]
 
 
+def test_a_passages_words_count_each_place_once_whatever_its_uses(tmp_path: Path) -> None:
+    path = tmp_path / "pack.sqlite"
+    source = Source("tatoeba", "Tatoeba", "CC BY 2.0 FR", "full", "https://tatoeba.org/{position}")
+    uses = [
+        GrammarItem("wa.topic", "use", (), nuance=False),
+        GrammarItem("wa.contrast", "use", (), nuance=False),
+    ]
+    word = Word("w:1", ("猫",), ("ねこ",), ("cat",), common=True, role="thing")
+    passages = [Passage("a", "tatoeba", 1, "猫は猫は"), Passage("b", "tatoeba", 2, "。")]
+    occurrences = [
+        Occurrence("a", "w:1", "猫", False, 0, 1, 1),
+        Occurrence("a", "wa.topic", "は", True, 1, 2, 0.5),
+        Occurrence("a", "wa.contrast", "は", True, 1, 2, 0.5),
+        Occurrence("a", "w:1", "猫", False, 2, 3, 1),
+        Occurrence("a", "wa.topic", "は", True, 3, 4, 0.5),
+        Occurrence("a", "wa.contrast", "は", True, 3, 4, 0.5),
+    ]
+    write_pack(path, {}, [source], [word], uses, passages, occurrences)
+
+    pack = read_pack(path)
+    assert pack.passage_words.tolist() == [4, 0]
+    assert pack.passage_index == {"a": 0, "b": 1}
+
+
 def test_texts_for_the_learner_come_back_as_written(tmp_path: Path) -> None:
     path = tmp_path / "pack.sqlite"
     source = Source("tatoeba", "Tatoeba", "CC BY 2.0 FR", "full", "https://tatoeba.org/{position}")

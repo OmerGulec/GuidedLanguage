@@ -131,7 +131,6 @@ class Library:
     ranking: Ranking
     eligible: NDArray[np.bool_]
     columns: dict[Column, int]
-    passages: dict[str, int]
     sources: dict[str, Source]
 
 
@@ -149,7 +148,6 @@ class Viewer:
 def load_library(path: Path, settings: Settings) -> Library:
     pack, eligible = read_pack(path), read_eligible(path)
     columns = {column: i for i, column in enumerate(pack.columns)}
-    passages = {passage: i for i, passage in enumerate(pack.passages)}
     texts = per_thread(lambda: open_texts(path))
     return Library(
         texts,
@@ -157,7 +155,6 @@ def load_library(path: Path, settings: Settings) -> Library:
         ranking(pack, settings, eligible),
         eligible,
         columns,
-        passages,
         read_sources(texts()),
     )
 

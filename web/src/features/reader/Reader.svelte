@@ -34,7 +34,7 @@
 	}
 
 	let reading = $state<Reading | null>(null);
-	// Sentences left in the day's reading.
+	// Words left in the day's reading.
 	let left = $state(0);
 	// Whether the day's reading has just been read to its end.
 	let finished = $state(false);
@@ -206,7 +206,10 @@
 	{/if}
 {/snippet}
 
-<Band title="Library" note={left === 0 ? undefined : `${left} left today`} />
+<Band
+	title="Library"
+	note={left === 0 ? undefined : `${left} ${left === 1 ? 'word' : 'words'} left today`}
+/>
 
 {#if reading !== null}
 	<Content>
