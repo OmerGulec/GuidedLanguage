@@ -2,6 +2,7 @@
 
 import sqlite3
 import threading
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -22,7 +23,7 @@ class _Held:
 
 
 class Learners:
-    def __init__(self, db: sqlite3.Connection) -> None:
+    def __init__(self, db: Callable[[], sqlite3.Connection]) -> None:
         self._db = db
         self._held: dict[int, _Held] = {}
         self._lock = threading.Lock()
@@ -36,7 +37,7 @@ class Learners:
             if held is not None and held.settings != settings:
                 held = None
             after = 0 if held is None else held.sequence
-            new = history(self._db, account, after)
+            new = history(self._db(), account, after)
             if held is not None and not new:
                 return held.state
 
@@ -45,7 +46,7 @@ class Learners:
                 state = advance(held.state, events, settings)
                 latest = max(_order(e) for e in events)
             else:
-                everything = [event for _, event in history(self._db, account)]
+                everything = [event for _, event in history(self._db(), account)]
                 state = derive(everything, settings)
                 latest = max((_order(e) for e in everything), default=None)
             sequence = new[-1][0] if new else after

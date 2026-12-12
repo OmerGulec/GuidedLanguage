@@ -11,7 +11,7 @@ from api.learners import Learners
 from api.library import load_library
 from api.server import Server
 from core.settings import Settings
-from store.database import open_database
+from store.database import connect, open_database, per_thread
 
 
 def create_app(
@@ -21,7 +21,9 @@ def create_app(
     secure_cookies: bool = False,
     built_web: Path | None = None,
 ) -> FastAPI:
-    db = open_database(users)
+    # Created or migrated once, before the threads that answer requests connect to it.
+    open_database(users).close()
+    db = per_thread(lambda: connect(users))
     server = Server(db, Learners(db), clock, secure_cookies)
     library = load_library(pack, Settings())
     signed_in = session.signed_in(server)

@@ -24,7 +24,7 @@ def db(tmp_path: Path) -> sqlite3.Connection:
 def test_the_kept_state_always_equals_deriving_the_whole_history(db: sqlite3.Connection) -> None:
     owner = create_account(db, "owner@example.com", "pw", at(1, 9))
     assert owner is not None
-    learners = Learners(db)
+    learners = Learners(lambda: db)
     count = 0
 
     def add(day: int, payload: Payload) -> None:

@@ -304,7 +304,7 @@ def _form(passage: PassageView, word: WordView) -> str | None:
 def _examples(item: str, day: Day, library: Library) -> list[Example]:
     pack = library.pack
     columns = columns_showing(item, pack)
-    page = read_page(library.db, item)
+    page = read_page(library.db(), item)
     cited = (
         []
         if page is None

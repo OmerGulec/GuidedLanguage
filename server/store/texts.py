@@ -96,8 +96,7 @@ def _ruby_row(text: str, ruby: Ruby) -> tuple[str, int, int, str, str | None, st
 
 
 def open_texts(path: Path) -> sqlite3.Connection:
-    """One read-only connection, shared by the server's threads."""
-    return sqlite3.connect(f"file:{path}?mode=ro", uri=True, check_same_thread=False)
+    return sqlite3.connect(f"file:{path}?mode=ro", uri=True)
 
 
 def read_sources(db: sqlite3.Connection) -> dict[str, Source]:

@@ -40,7 +40,7 @@ class LearnerSettings(BaseModel):
 
 
 def learner_settings(server: Server, account: int) -> LearnerSettings:
-    stored = read_settings(server.db, account)
+    stored = read_settings(server.db(), account)
     return LearnerSettings() if stored is None else LearnerSettings.model_validate_json(stored)
 
 
@@ -65,7 +65,7 @@ def routes(server: Server, signed_in: Callable[..., int]) -> APIRouter:
 
     @router.put("")
     def put(body: LearnerSettings, account: Annotated[int, Depends(signed_in)]) -> LearnerSettings:
-        write_settings(server.db, account, body.model_dump_json())
+        write_settings(server.db(), account, body.model_dump_json())
         return body
 
     return router

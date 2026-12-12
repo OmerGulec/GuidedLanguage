@@ -1,3 +1,4 @@
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -8,6 +9,10 @@ from core import events as core
 from store.database import open_database
 from store.events import history
 from tests.server import NOW, OWNER, app_client, owner_database
+
+# Enough requests in flight that two meet in the server whenever they can.
+THREADS = 8
+ROUNDS = 24
 
 
 @pytest.fixture
@@ -84,3 +89,32 @@ def test_a_malformed_batch_is_refused_whole(client: TestClient) -> None:
 
     assert client.post("/api/events", json=unknown_kind).status_code == 422
     assert client.post("/api/events", json=no_zone).status_code == 422
+
+
+def test_requests_made_at_once_all_succeed(client: TestClient, users: Path) -> None:
+    """The reader asks for the settings and the next text together and records a look-up while
+    the next text loads, and a learner may read on a phone and a computer at once."""
+    client.post("/api/session", json=OWNER)
+
+    def read(n: int) -> list[int]:
+        look_up = event(
+            f"e{n}",
+            NOW,
+            kind="looked-up",
+            item="w:1579110",
+            passage="001697f98092bdb2",
+            surface="今日",
+            context="今日はそんなに蒸し暑くない。",
+        )
+        return [
+            client.get("/api/settings").status_code,
+            client.get("/api/reader/next").status_code,
+            client.post("/api/events", json=[look_up]).status_code,
+        ]
+
+    with client, ThreadPoolExecutor(THREADS) as pool:
+        statuses = [code for codes in pool.map(read, range(ROUNDS)) for code in codes]
+
+    owner = 1
+    assert statuses == [200] * len(statuses)
+    assert len(history(open_database(users), owner)) == ROUNDS

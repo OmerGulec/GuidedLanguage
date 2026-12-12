@@ -42,7 +42,7 @@ def a_form_with_a_rare_use() -> tuple[UnsettledForm, dict[str, float]]:
     for form in read_unsettled_forms(FIXTURE):
         shares = {
             o.item: o.probability
-            for o in read_occurrences(LIBRARY.db, form.passage)
+            for o in read_occurrences(LIBRARY.db(), form.passage)
             if (o.start, o.end) == (form.start, form.end)
         }
         if min(shares.values()) < 1 - TOKYO.retention:
@@ -81,7 +81,7 @@ def test_every_use_is_written_as_itself_or_its_form() -> None:
 def two_words_in_kanji() -> tuple[str, list[Ruby], list[str]]:
     """A passage with two words written in kanji that cards can teach, its ruby and the words."""
     for passage in LIBRARY.pack.passages:
-        found = read_ruby(LIBRARY.db, passage)
+        found = read_ruby(LIBRARY.db(), passage)
         words = [r.word.item for r in found if r.word is not None and r.word in LIBRARY.columns]
         if len(set(words)) >= 2:
             return passage, found, words

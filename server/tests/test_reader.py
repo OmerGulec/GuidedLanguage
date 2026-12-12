@@ -53,7 +53,7 @@ def test_a_passage_names_its_source_and_links_to_it_there(client: TestClient) ->
     assert isinstance(reading.offer, SentenceOffer)
     source = reading.offer.passage.source
 
-    stored = read_passage(LIBRARY.db, reading.offer.passage.id)
+    stored = read_passage(LIBRARY.db(), reading.offer.passage.id)
     assert stored is not None
     assert source.name == "Tatoeba"
     assert source.link == f"https://tatoeba.org/en/sentences/show/{stored.position}"
@@ -86,7 +86,7 @@ def test_a_text_opens_on_the_line_before_its_stretch_with_its_speakers_and_engli
     offer = offered_text(reader)
     text, stretch = offer.text, offer.stretch
 
-    stored = read_text(LIBRARY.db, text.id)
+    stored = read_text(LIBRARY.db(), text.id)
     assert stored is not None
     assert [line.passage for line in text.lines] == [line.passage for line in stored.lines]
     assert [line.speaker for line in text.lines] == [line.speaker for line in stored.lines]
@@ -114,7 +114,7 @@ def test_every_text_links_to_itself_at_its_source_not_to_where_a_line_was_first_
     # A line such as よろしくお願いします is one passage, kept with the first chat it was found in.
     viewer = Viewer(EMPTY, np.zeros(len(LIBRARY.pack.columns)), "unknown", Settings())
     for id in LIBRARY.pack.texts:
-        stored = read_text(LIBRARY.db, id)
+        stored = read_text(LIBRARY.db(), id)
         view = text_view(LIBRARY, id, viewer)
         assert stored is not None and view is not None
 

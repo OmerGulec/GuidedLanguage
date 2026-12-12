@@ -22,7 +22,7 @@ def signed_in(server: Server) -> Callable[..., int]:
     """A dependency giving the signed-in account; anyone else gets 401."""
 
     def account(session: Annotated[str | None, Cookie()] = None) -> int:
-        found = None if session is None else account_of(server.db, session, server.clock())
+        found = None if session is None else account_of(server.db(), session, server.clock())
         if found is None:
             raise HTTPException(status.HTTP_401_UNAUTHORIZED)
         return found
@@ -35,7 +35,7 @@ def routes(server: Server) -> APIRouter:
 
     @router.post("", status_code=status.HTTP_204_NO_CONTENT)
     def open_session(body: SignIn, response: Response) -> None:
-        token = sign_in(server.db, body.email, body.password, server.clock())
+        token = sign_in(server.db(), body.email, body.password, server.clock())
         if token is None:
             raise HTTPException(status.HTTP_401_UNAUTHORIZED)
         response.set_cookie(
@@ -50,7 +50,7 @@ def routes(server: Server) -> APIRouter:
     @router.delete("", status_code=status.HTTP_204_NO_CONTENT)
     def close_session(response: Response, session: Annotated[str | None, Cookie()] = None) -> None:
         if session is not None:
-            sign_out(server.db, session)
+            sign_out(server.db(), session)
         response.delete_cookie(COOKIE)
 
     return router

@@ -10,7 +10,8 @@ from api.learners import Learners
 
 @dataclass(frozen=True, slots=True)
 class Server:
-    db: sqlite3.Connection
+    # The calling thread's connection to the user database.
+    db: Callable[[], sqlite3.Connection]
     learners: Learners
     # The time now; development moves it forward to show any day of a learner's path (012).
     clock: Callable[[], datetime]

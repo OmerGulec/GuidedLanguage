@@ -21,6 +21,7 @@ from core.passages import SETTLED
 from core.settings import Settings
 from core.state import State
 from langs.ja.ruby import japanese
+from store.database import per_thread
 from store.pack import read_eligible, read_pack
 from store.texts import (
     open_texts,
@@ -124,7 +125,8 @@ class TextView(BaseModel):
 
 @dataclass(frozen=True, slots=True, eq=False)
 class Library:
-    db: sqlite3.Connection
+    # The calling thread's connection to the pack.
+    db: Callable[[], sqlite3.Connection]
     pack: Pack
     ranking: Ranking
     eligible: NDArray[np.bool_]
@@ -148,7 +150,7 @@ def load_library(path: Path, settings: Settings) -> Library:
     pack, eligible = read_pack(path), read_eligible(path)
     columns = {column: i for i, column in enumerate(pack.columns)}
     passages = {passage: i for i, passage in enumerate(pack.passages)}
-    texts = open_texts(path)
+    texts = per_thread(lambda: open_texts(path))
     return Library(
         texts,
         pack,
@@ -156,15 +158,15 @@ def load_library(path: Path, settings: Settings) -> Library:
         eligible,
         columns,
         passages,
-        read_sources(texts),
+        read_sources(texts()),
     )
 
 
 def word_view(library: Library, id: str) -> WordView | None:
-    word = read_word(library.db, id)
+    word = read_word(library.db(), id)
     if word is None:
         return None
-    senses = read_senses(library.db, id)
+    senses = read_senses(library.db(), id)
     return WordView(
         id=id,
         spellings=list(word.spellings),
@@ -175,10 +177,10 @@ def word_view(library: Library, id: str) -> WordView | None:
 
 
 def grammar_view(library: Library, id: str, viewer: Viewer) -> GrammarView | None:
-    page = read_page(library.db, id)
+    page = read_page(library.db(), id)
     if page is None or page.kind == "form":
         return None
-    form = None if page.form is None else read_page(library.db, page.form)
+    form = None if page.form is None else read_page(library.db(), page.form)
     written = form.written if page.written is None and form is not None else page.written
 
     def ruby(text: str) -> list[Ruby]:
@@ -212,7 +214,7 @@ def page_ruby(library: Library, text: str, viewer: Viewer) -> list[Ruby]:
     knows = _knows(library, viewer)
     found: list[Ruby] = []
     for start, end in japanese(text):
-        stored = read_page_ruby(library.db, text[start:end])
+        stored = read_page_ruby(library.db(), text[start:end])
         for r in chosen(stored, viewer.readings, knows):
             found.append(Ruby(start=start + r.start, end=start + r.end, kana=r.kana))
     return found
@@ -223,7 +225,7 @@ def passage_view(
 ) -> PassageView | None:
     """A passage with every item in it, so a tap needs no further request. No reading is
     printed over the item a card asks about."""
-    passage = read_passage(library.db, id)
+    passage = read_passage(library.db(), id)
     if passage is None:
         return None
 
@@ -231,7 +233,7 @@ def passage_view(
     return PassageView(
         id=id,
         text=passage.text,
-        translation=read_translation(library.db, id),
+        translation=read_translation(library.db(), id),
         source=_source_view(library.sources[passage.source], passage.position),
         spans=spans,
         ruby=ruby,
@@ -240,14 +242,14 @@ def passage_view(
 
 
 def text_view(library: Library, id: str, viewer: Viewer) -> TextView | None:
-    text = read_text(library.db, id)
+    text = read_text(library.db(), id)
     if text is None:
         return None
 
     new = _new(viewer.state)
     lines: list[LineView] = []
-    for line, english in zip(text.lines, read_line_translations(library.db, id), strict=True):
-        passage = read_passage(library.db, line.passage)
+    for line, english in zip(text.lines, read_line_translations(library.db(), id), strict=True):
+        passage = read_passage(library.db(), line.passage)
         if passage is None:
             raise LookupError(f"{id} has a line in no passage of the pack")
         spans, ruby = _printed(library, line.passage, viewer, new, None)
@@ -276,12 +278,12 @@ def _printed(
     """A passage's items where they appear, and the readings printed over it."""
     state = viewer.state
     forms: dict[tuple[int, int], list[tuple[str, float, float]]] = defaultdict(list)
-    for o in read_occurrences(library.db, passage):
+    for o in read_occurrences(library.db(), passage):
         spelling = None if o.phonetic else o.spelling
         forms[o.start, o.end].append(
             (o.item, o.probability, _value(library, viewer.values, o.item, spelling))
         )
-    roles = read_roles(library.db, passage)
+    roles = read_roles(library.db(), passage)
     known = {item for item, mark in state.marks.items() if mark.status == "known"}
     taught = state.introduced.keys() | known
     spans: list[Span] = []
@@ -298,7 +300,7 @@ def _printed(
     hidden = [(span.start, span.end) for span in spans if asked in span.items]
     ruby = [
         r
-        for r in chosen(read_ruby(library.db, passage), viewer.readings, _knows(library, viewer))
+        for r in chosen(read_ruby(library.db(), passage), viewer.readings, _knows(library, viewer))
         if not any(start <= r.start and r.end <= end for start, end in hidden)
     ]
     return spans, ruby

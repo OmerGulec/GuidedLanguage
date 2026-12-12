@@ -107,7 +107,7 @@ def routes(server: Server, signed_in: Callable[..., int]) -> APIRouter:
         kept = [
             core.Event(e.id, e.at, ORIGIN, _payload(e.payload)) for e in events if e.id not in ahead
         ]
-        return Received(added=append(server.db, account, kept, now), refused=sorted(ahead))
+        return Received(added=append(server.db(), account, kept, now), refused=sorted(ahead))
 
     return router
 
