@@ -30,6 +30,7 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Stretch | Consecutive sentences of one text the learner can read now: 95% of the words known, names and numbers left out, at most one unknown word or grammar form per sentence (`docs/reading.md`). |
 | Register | Whether a text is spoken or written, and casual, polite or formal. |
 | Ruby | A reading printed over the kanji of a word, never over the kana around them. The learner's readings setting chooses which are printed (v1, Library). |
+| Role | What a word does in a sentence: a thing or person, an action, a describing word, or other; taken from its dictionary entry's main sense. The reading page inks words by it, and grammar in grey (`docs/reading.md`). |
 | Occurrence | An item at a span of a passage, in a given spelling, with the probability that it is the item meant: 1 for a word, a share for each possible use of a grammar form. |
 | Grammar rule | A token pattern over the analyser's output that finds a form and lists the uses it may have (`content/ja/grammar/rules.tsv`). |
 | Modality | Reading or listening. |

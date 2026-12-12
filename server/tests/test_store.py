@@ -12,10 +12,12 @@ from store.texts import (
     read_line_translations,
     read_page,
     read_page_ruby,
+    read_roles,
     read_ruby,
     read_senses,
     read_text,
     read_translation,
+    read_word,
     write_texts,
 )
 
@@ -23,7 +25,7 @@ from store.texts import (
 def test_read_pack_merges_sound_spellings_and_keeps_kanji_spellings(tmp_path: Path) -> None:
     path = tmp_path / "pack.sqlite"
     source = Source("tatoeba", "Tatoeba", "CC BY 2.0 FR", "full", "https://tatoeba.org/{position}")
-    word = Word("w:1", ("分かる",), ("わかる",), ("to understand",), common=True)
+    word = Word("w:1", ("分かる",), ("わかる",), ("to understand",), common=True, role="action")
     passages = [
         Passage("a", "tatoeba", 1, "わかった。ワカッタ。分かった。"),
         Passage("b", "tatoeba", 2, "。"),
@@ -66,11 +68,12 @@ def test_the_grammar_graph_survives_and_each_passage_keeps_its_highest_probabili
 def test_texts_for_the_learner_come_back_as_written(tmp_path: Path) -> None:
     path = tmp_path / "pack.sqlite"
     source = Source("tatoeba", "Tatoeba", "CC BY 2.0 FR", "full", "https://tatoeba.org/{position}")
-    word = Word("w:1", ("飲む",), ("のむ",), ("to drink",), common=True)
+    word = Word("w:1", ("飲む",), ("のむ",), ("to drink",), common=True, role="action")
     page = Page("teiru", "form", "ている", "ている", "V-ている", "te", "key", "body", ("a",))
     chat = Text("rpc-1", "tatoeba", 7, (Line("a", "AA"), Line("b", "AB"), Line("a", "AA")))
     passages = [Passage("a", "tatoeba", 1, "飲む。"), Passage("b", "tatoeba", 1, "うん")]
-    write_pack(path, {}, [source], [word], [], passages, [], [chat])
+    drinking = Occurrence("a", "w:1", "飲む", False, 0, 2, 1)
+    write_pack(path, {}, [source], [word], [], passages, [drinking], [chat])
     drink = Ruby(0, 1, "の", Column("w:1", "飲む"))
     name = Ruby(0, 2, "たなか", None)
     write_texts(
@@ -84,6 +87,9 @@ def test_texts_for_the_learner_come_back_as_written(tmp_path: Path) -> None:
     )
 
     db = open_texts(path)
+    assert read_word(db, "w:1") == word
+    assert read_roles(db, "a") == {"w:1": "action"}
+    assert read_roles(db, "b") == {}
     assert read_translation(db, "a") == "I drink."
     assert read_translation(db, "b") is None
     assert read_senses(db, "w:1") == (("to drink", "to swallow"), ("to smoke",))

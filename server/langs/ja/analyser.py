@@ -6,7 +6,7 @@ from typing import Protocol, cast
 
 import fugashi  # pyright: ignore[reportMissingTypeStubs]
 
-from core.pack import Word
+from core.pack import Role, Word
 from langs.ja.content import rows
 from langs.ja.dictionary import Entry
 
@@ -23,6 +23,16 @@ WORD_PARTS_OF_SPEECH: dict[str, tuple[str, ...]] = {
     "感動詞": ("int",),
     "接頭辞": ("pref",),
     "接尾辞": ("suf", "n-suf", "ctr"),
+}
+# What a word the dictionary lacks does, by its part of speech; the rest are "other".
+ROLES: dict[str, Role] = {
+    "名詞": "thing",
+    "代名詞": "thing",
+    "動詞": "action",
+    "形容詞": "describing",
+    "形状詞": "describing",
+    "副詞": "describing",
+    "連体詞": "describing",
 }
 NUMBER = "数詞"
 VERB = "動詞"
@@ -100,7 +110,9 @@ class Link:
 
 
 def word(entry: Entry) -> Word:
-    return Word(f"w:{entry.id}", entry.spellings, entry.readings, entry.glosses, entry.common)
+    return Word(
+        f"w:{entry.id}", entry.spellings, entry.readings, entry.glosses, entry.common, entry.role
+    )
 
 
 _KATAKANA_TO_HIRAGANA = ord("ア") - ord("あ")
@@ -275,4 +287,5 @@ class Lexicon:
 
     def unresolved(self, token: Token) -> Word:
         item = f"u:{token.lemma}/{token.reading}"
-        return Word(item, (token.base,), (token.reading,), glosses=(), common=False)
+        role = ROLES.get(token.part_of_speech, "other")
+        return Word(item, (token.base,), (token.reading,), glosses=(), common=False, role=role)

@@ -16,8 +16,8 @@ from integrations.renshuu import (
 )
 from pipeline.lessons import GRAMMAR, read_lessons
 
-AU = Word("w:1198180", ("会う", "逢う"), ("あう",), ("to meet",), common=True)
-STUDY = Word("w:1403020", ("勉強",), ("べんきょう",), ("study",), common=True)
+AU = Word("w:1198180", ("会う", "逢う"), ("あう",), ("to meet",), common=True, role="action")
+STUDY = Word("w:1403020", ("勉強",), ("べんきょう",), ("study",), common=True, role="thing")
 KNOWN = {w.id: w for w in (AU, STUDY)}
 
 

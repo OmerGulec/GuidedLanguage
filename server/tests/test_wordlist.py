@@ -3,18 +3,20 @@ from pathlib import Path
 from core.pack import Word
 from integrations.wordlist import match, read_word_list
 
-WAKARU = Word("w:1", ("分かる",), ("わかる",), ("to understand",), common=True)
-KAKERU_HANG = Word("w:2", ("掛ける", "懸ける"), ("かける",), ("to hang",), common=True)
-KAKERU_LACK = Word("w:3", ("欠ける",), ("かける",), ("to be lacking",), common=True)
-COFFEE = Word("w:4", (), ("コーヒー",), ("coffee",), common=True)
-EASY = Word("w:5", ("易々",), ("いい",), ("easily",), common=False)
-GOOD = Word("w:6", ("良い",), ("いい",), ("good",), common=True)
-BODY = Word("w:7", ("体",), ("たい",), ("body",), common=True)
-TIE = Word("w:8", (), ("タイ",), ("tie",), common=True)
-STUDY = Word("w:9", ("勉強",), ("べんきょう",), ("study",), common=True)
-SNAKE = Word("w:10", ("蛇",), ("へび", "じゃ"), ("snake",), common=True)
-WELL = Word("w:11", (), ("じゃあ", "じゃ"), ("well then",), common=True)
-EVIL = Word("w:12", ("邪",), ("じゃ",), ("evil",), common=True)
+WAKARU = Word("w:1", ("分かる",), ("わかる",), ("to understand",), common=True, role="action")
+KAKERU_HANG = Word(
+    "w:2", ("掛ける", "懸ける"), ("かける",), ("to hang",), common=True, role="action"
+)
+KAKERU_LACK = Word("w:3", ("欠ける",), ("かける",), ("to be lacking",), common=True, role="action")
+COFFEE = Word("w:4", (), ("コーヒー",), ("coffee",), common=True, role="thing")
+EASY = Word("w:5", ("易々",), ("いい",), ("easily",), common=False, role="describing")
+GOOD = Word("w:6", ("良い",), ("いい",), ("good",), common=True, role="describing")
+BODY = Word("w:7", ("体",), ("たい",), ("body",), common=True, role="thing")
+TIE = Word("w:8", (), ("タイ",), ("tie",), common=True, role="thing")
+STUDY = Word("w:9", ("勉強",), ("べんきょう",), ("study",), common=True, role="thing")
+SNAKE = Word("w:10", ("蛇",), ("へび", "じゃ"), ("snake",), common=True, role="thing")
+WELL = Word("w:11", (), ("じゃあ", "じゃ"), ("well then",), common=True, role="other")
+EVIL = Word("w:12", ("邪",), ("じゃ",), ("evil",), common=True, role="describing")
 WORDS = [WAKARU, KAKERU_HANG, KAKERU_LACK, COFFEE, EASY, GOOD, BODY, TIE, STUDY, SNAKE, WELL, EVIL]
 FREQUENCY = {"w:1": 30, "w:2": 10, "w:3": 50, "w:4": 5, "w:7": 80, "w:8": 1, "w:10": 40, "w:11": 20}
 

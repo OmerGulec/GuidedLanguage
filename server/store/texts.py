@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
-from core.pack import Column, Line, Occurrence, Passage, Source, Text, Word
+from core.pack import Column, Line, Occurrence, Passage, Role, Source, Text, Word
 
 
 @dataclass(frozen=True, slots=True)
@@ -124,18 +124,29 @@ def read_page(db: sqlite3.Connection, id: str) -> Page | None:
 
 def read_word(db: sqlite3.Connection, id: str) -> Word | None:
     row = db.execute(
-        "SELECT spellings, readings, glosses, common FROM words WHERE id = ?", (id,)
+        "SELECT spellings, readings, glosses, common, role FROM words WHERE id = ?", (id,)
     ).fetchone()
     if row is None:
         return None
-    spellings, readings, glosses, common = row
+    spellings, readings, glosses, common, role = row
     return Word(
         id,
         tuple(json.loads(spellings)),
         tuple(json.loads(readings)),
         tuple(json.loads(glosses)),
         bool(common),
+        role,
     )
+
+
+def read_roles(db: sqlite3.Connection, passage: str) -> dict[str, Role]:
+    """What each word in a passage does."""
+    rows = db.execute(
+        "SELECT DISTINCT w.id, w.role FROM occurrences o JOIN words w ON w.id = o.item"
+        " WHERE o.passage = ?",
+        (passage,),
+    ).fetchall()
+    return dict(rows)
 
 
 def read_passage(db: sqlite3.Connection, id: str) -> Passage | None:

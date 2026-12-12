@@ -19,7 +19,7 @@ CREATE TABLE sources (
 );
 CREATE TABLE words (
     id TEXT PRIMARY KEY, spellings TEXT NOT NULL, readings TEXT NOT NULL, glosses TEXT NOT NULL,
-    common INTEGER NOT NULL
+    common INTEGER NOT NULL, role TEXT NOT NULL
 );
 CREATE TABLE passages (
     id TEXT PRIMARY KEY, source TEXT NOT NULL REFERENCES sources,
@@ -88,9 +88,9 @@ def write_pack(
             ((s.id, s.name, s.license, s.display, s.link) for s in sources),
         )
         db.executemany(
-            "INSERT INTO words VALUES (?, ?, ?, ?, ?)",
+            "INSERT INTO words VALUES (?, ?, ?, ?, ?, ?)",
             (
-                (w.id, _json(w.spellings), _json(w.readings), _json(w.glosses), w.common)
+                (w.id, _json(w.spellings), _json(w.readings), _json(w.glosses), w.common, w.role)
                 for w in words
             ),
         )
@@ -156,7 +156,9 @@ def sample_pack(source: Path, target: Path, every: int, texts: Iterable[str]) ->
 
 def read_words(path: Path) -> list[Word]:
     with closing(sqlite3.connect(path)) as db:
-        rows = db.execute("SELECT id, spellings, readings, glosses, common FROM words").fetchall()
+        rows = db.execute(
+            "SELECT id, spellings, readings, glosses, common, role FROM words"
+        ).fetchall()
     return [
         Word(
             id,
@@ -164,8 +166,9 @@ def read_words(path: Path) -> list[Word]:
             tuple(json.loads(readings)),
             tuple(json.loads(glosses)),
             bool(common),
+            role,
         )
-        for id, spellings, readings, glosses, common in rows
+        for id, spellings, readings, glosses, common, role in rows
     ]
 
 

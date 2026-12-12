@@ -9,6 +9,8 @@ from numpy.typing import NDArray
 
 type Display = Literal["full", "excerpt", "analysis"]
 type GrammarKind = Literal["use", "formation", "system"]
+# What a word does in a sentence, which the reading page colours it by.
+type Role = Literal["thing", "action", "describing", "other"]
 
 PASSAGE_ID_LENGTH = 16
 
@@ -30,6 +32,7 @@ class Word:
     readings: tuple[str, ...]
     glosses: tuple[str, ...]
     common: bool
+    role: Role
 
 
 @dataclass(frozen=True, slots=True)
