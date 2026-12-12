@@ -26,7 +26,21 @@ def test_chats_are_named_as_their_translations_name_them(tmp_path: Path) -> None
     chats = list(read_chats(rpc, mpc))
 
     assert [(c.name, c.number) for c in chats] == [("rpc-13996", 13996), ("mpc-B10701", 10701)]
-    assert chats[0].messages == (Message("AA", "眠い"), Message("AB", "ね"))
+
+
+def test_strangers_are_lettered_in_the_order_they_speak_and_nicknames_kept(
+    tmp_path: Path,
+) -> None:
+    rpc, mpc = tmp_path / "rpc", tmp_path / "mpc"
+    talk = (("BF", "眠い"), ("AA", "ね"), ("BF", "うん"))
+    dialogue(rpc / "real_persona_chat/dialogues/00007.json", 7, *talk)
+    family = mpc / "multi_relational_multi_party_chat_corpus/dialogues/B_family/B10701.json"
+    dialogue(family, "B10701", ("うさぎ", "おはよう"), ("ねこ", "おはよう"))
+
+    strangers, relatives = read_chats(rpc, mpc)
+
+    assert strangers.messages == (Message("A", "眠い"), Message("B", "ね"), Message("A", "うん"))
+    assert [m.speaker for m in relatives.messages] == ["うさぎ", "ねこ"]
 
 
 def test_a_chat_whose_messages_skip_a_number_is_refused(tmp_path: Path) -> None:
@@ -62,9 +76,9 @@ def test_english_must_be_one_line_per_message() -> None:
 
 def test_a_repeated_sentence_takes_the_first_translation_it_has() -> None:
     texts = [
-        Text("rpc-1", "rpc", (Line("hai", "AA"), Line("neko", "AB"))),
-        Text("rpc-2", "rpc", (Line("hai", "AA"), Line("inu", "AB"))),
-        Text("rpc-3", "rpc", (Line("hai", "AA"),)),
+        Text("rpc-1", "rpc", 1, (Line("hai", "AA"), Line("neko", "AB"))),
+        Text("rpc-2", "rpc", 2, (Line("hai", "AA"), Line("inu", "AB"))),
+        Text("rpc-3", "rpc", 3, (Line("hai", "AA"),)),
     ]
     english = {
         ("rpc-1", 1): "A cat.",

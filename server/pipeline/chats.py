@@ -68,14 +68,26 @@ def read_chats(real_persona: Path, multi_party: Path) -> Iterator[Chat]:
         if [u["utterance_id"] for u in utterances] != list(range(len(utterances))):
             raise ValueError(f"{path}: messages are not numbered in order")
         messages = tuple(Message(u["interlocutor_id"], u["text"]) for u in utterances)
+        if source == REAL_PERSONA:
+            messages = lettered(messages)
         yield Chat(f"{source.id}-{id}", source, int(id.lstrip("AB")), messages)
 
 
-def read_translations(folder: Path) -> dict[str, dict[int, str]]:
+def lettered(messages: tuple[Message, ...]) -> tuple[Message, ...]:
+    """Speakers as A, B and on, in the order they first speak. RealPersonaChat names each person
+    by a code kept across the corpus (AA, AB), which tells a reader nothing; the three-person
+    chats keep their nicknames, since the speakers call each other by them."""
+    letters: dict[str, str] = {}
+    for message in messages:
+        letters.setdefault(message.speaker, chr(ord("A") + len(letters)))
+    return tuple(Message(letters[m.speaker], m.text) for m in messages)
+
+
+def read_translations(folder: Path, batches: str = "*.tsv") -> dict[str, dict[int, str]]:
     """Per chat, its English by message number: each file a `## name` line per chat, then
     `number<TAB>English` per message."""
     chats: dict[str, dict[int, str]] = {}
-    for path in sorted(folder.glob("*.tsv")):
+    for path in sorted(folder.glob(batches)):
         lines: dict[int, str] = {}
         for line in path.read_text(encoding="utf-8").splitlines():
             if line.startswith("## "):

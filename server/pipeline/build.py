@@ -214,6 +214,7 @@ def text_of(chat: Chat, library: Library) -> Text:
     return Text(
         chat.name,
         chat.source.id,
+        chat.number,
         tuple(
             Line(library.add(chat.source.id, chat.number, m.text), m.speaker) for m in chat.messages
         ),

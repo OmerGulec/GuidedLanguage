@@ -67,6 +67,9 @@ class Text:
 
     id: str
     source: str
+    # Where its source has it, which the source's link takes; a line's passage cannot say, since
+    # one sentence (はい) is in thousands of texts.
+    position: int
     lines: tuple[Line, ...]
 
 

@@ -68,7 +68,7 @@ def test_texts_for_the_learner_come_back_as_written(tmp_path: Path) -> None:
     source = Source("tatoeba", "Tatoeba", "CC BY 2.0 FR", "full", "https://tatoeba.org/{position}")
     word = Word("w:1", ("飲む",), ("のむ",), ("to drink",), common=True)
     page = Page("teiru", "form", "ている", "ている", "V-ている", "te", "key", "body", ("a",))
-    chat = Text("rpc-1", "tatoeba", (Line("a", "AA"), Line("b", "AB"), Line("a", "AA")))
+    chat = Text("rpc-1", "tatoeba", 7, (Line("a", "AA"), Line("b", "AB"), Line("a", "AA")))
     passages = [Passage("a", "tatoeba", 1, "飲む。"), Passage("b", "tatoeba", 1, "うん")]
     write_pack(path, {}, [source], [word], [], passages, [], [chat])
     drink = Ruby(0, 1, "の", Column("w:1", "飲む"))

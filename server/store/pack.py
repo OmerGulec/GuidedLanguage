@@ -25,7 +25,9 @@ CREATE TABLE passages (
     id TEXT PRIMARY KEY, source TEXT NOT NULL REFERENCES sources,
     position INTEGER NOT NULL, text TEXT NOT NULL
 );
-CREATE TABLE texts (id TEXT PRIMARY KEY, source TEXT NOT NULL REFERENCES sources);
+CREATE TABLE texts (
+    id TEXT PRIMARY KEY, source TEXT NOT NULL REFERENCES sources, position INTEGER NOT NULL
+);
 CREATE TABLE lines (
     text TEXT NOT NULL REFERENCES texts, number INTEGER NOT NULL,
     passage TEXT NOT NULL REFERENCES passages, speaker TEXT NOT NULL,
@@ -108,7 +110,7 @@ def write_pack(
             ),
         )
         for text in texts:
-            db.execute("INSERT INTO texts VALUES (?, ?)", (text.id, text.source))
+            db.execute("INSERT INTO texts VALUES (?, ?, ?)", (text.id, text.source, text.position))
             db.executemany(
                 "INSERT INTO lines VALUES (?, ?, ?, ?)",
                 ((text.id, n, line.passage, line.speaker) for n, line in enumerate(text.lines)),
@@ -116,16 +118,21 @@ def write_pack(
     db.close()
 
 
-def sample_pack(source: Path, target: Path, every: int) -> None:
-    """Copy every n-th passage of a pack, with its occurrences and the items they use."""
+def sample_pack(source: Path, target: Path, every: int, texts: Iterable[str]) -> None:
+    """Copy every n-th passage that stands alone in a pack, and the named texts whole, with
+    their occurrences and the items they use."""
     target.unlink(missing_ok=True)
     with closing(sqlite3.connect(target)) as db:
         db.executescript(SCHEMA)
+        db.execute("CREATE TEMPORARY TABLE whole (text TEXT PRIMARY KEY)")
+        db.executemany("INSERT INTO whole VALUES (?)", ((text,) for text in texts))
         db.execute("ATTACH DATABASE ? AS source", (str(source),))
         db.executescript(f"""
             INSERT INTO meta SELECT * FROM source.meta;
             INSERT INTO sources SELECT * FROM source.sources;
-            INSERT INTO passages SELECT * FROM source.passages WHERE rowid % {every} = 0;
+            INSERT INTO passages SELECT * FROM source.passages
+                WHERE rowid % {every} = 0 AND id NOT IN (SELECT passage FROM source.lines)
+                OR id IN (SELECT passage FROM source.lines WHERE text IN (SELECT text FROM whole));
             INSERT INTO occurrences SELECT * FROM source.occurrences
                 WHERE passage IN (SELECT id FROM passages);
             INSERT INTO words SELECT * FROM source.words
@@ -133,7 +140,7 @@ def sample_pack(source: Path, target: Path, every: int) -> None:
             INSERT INTO grammar SELECT * FROM source.grammar;
             INSERT INTO translations SELECT * FROM source.translations
                 WHERE passage IN (SELECT id FROM passages);
-            INSERT INTO lines SELECT * FROM source.lines WHERE passage IN (SELECT id FROM passages);
+            INSERT INTO lines SELECT * FROM source.lines WHERE text IN (SELECT text FROM whole);
             INSERT INTO texts SELECT * FROM source.texts WHERE id IN (SELECT text FROM lines);
             INSERT INTO line_translations SELECT * FROM source.line_translations
                 WHERE (text, number) IN (SELECT text, number FROM lines);

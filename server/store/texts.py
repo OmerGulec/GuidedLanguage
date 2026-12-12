@@ -144,13 +144,14 @@ def read_passage(db: sqlite3.Connection, id: str) -> Passage | None:
 
 
 def read_text(db: sqlite3.Connection, id: str) -> Text | None:
-    row = db.execute("SELECT source FROM texts WHERE id = ?", (id,)).fetchone()
+    row = db.execute("SELECT source, position FROM texts WHERE id = ?", (id,)).fetchone()
     if row is None:
         return None
     lines = db.execute(
         "SELECT passage, speaker FROM lines WHERE text = ? ORDER BY number", (id,)
     ).fetchall()
-    return Text(id, row[0], tuple(Line(passage, speaker) for passage, speaker in lines))
+    source, position = row
+    return Text(id, source, position, tuple(Line(passage, speaker) for passage, speaker in lines))
 
 
 def read_line_translations(db: sqlite3.Connection, text: str) -> list[str | None]:
