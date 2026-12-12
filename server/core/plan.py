@@ -112,11 +112,14 @@ def next_passages(
     eligible: NDArray[np.bool_],
     count: int,
 ) -> tuple[str, ...]:
-    """The passages to read next: the fewest unknowns, then the lowest difficulty (009),
-    skipping those read and those the shell may not show."""
+    """The sentences to read on their own next, such as Tatoeba's: the fewest unknowns, then the
+    lowest difficulty (009), skipping those read and those the shell may not show. A line of a
+    text is read in its text, where who says it and what came before make sense of it."""
     difficulty = np.bincount(pack.appearance_passages, minlength=len(pack.passages))
     unread = np.array([passage not in read for passage in pack.passages], dtype=bool)
-    readable = unread & eligible & (difficulty > 0)
+    alone = np.ones(len(pack.passages), dtype=bool)
+    alone[pack.text_lines] = False
+    readable = unread & eligible & alone & (difficulty > 0)
 
     order = np.lexsort((difficulty, unknowns))
     chosen: list[int] = order[readable[order]][:count].tolist()

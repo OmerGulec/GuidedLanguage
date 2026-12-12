@@ -203,6 +203,13 @@ def test_reading_takes_the_fewest_unknowns_then_the_easiest_and_skips_what_it_ma
     assert next_passages(unknowns, pack, {"p0", "p1", "p2", "p3"}, shown, 3) == ()
 
 
+def test_a_line_of_a_text_is_not_read_on_its_own() -> None:
+    pack = pack_of((KOTO_IN_KANA,), (KOTO_IN_KANA,), (IN_KANA,), texts=[[0, 2]])
+    unknowns = np.array([0.0, 1.0, 0.0])
+
+    assert next_passages(unknowns, pack, set(), everywhere(pack), 3) == ("p1",)
+
+
 def test_passages_read_today_count_toward_the_days_reading_so_that_it_ends() -> None:
     pack = pack_of(*[(KOTO_IN_KANA,)] * 5)
     settings = replace(TOKYO, reading_per_day=2)
