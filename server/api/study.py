@@ -140,7 +140,7 @@ class Day:
 
     @property
     def viewer(self) -> Viewer:
-        return Viewer(self.state, self.reading, self.readings)
+        return Viewer(self.state, self.reading, self.readings, self.settings)
 
 
 def planned(server: Server, library: Library, account: int, situation: Situation) -> Day:

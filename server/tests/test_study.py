@@ -128,7 +128,7 @@ def test_a_word_is_met_as_listed_and_said_in_the_translation_where_a_passage_off
     suru = WordView(id="w:1157170", spellings=[], readings=["する"], meaning=["to do"], senses=[])
 
     def passage(id: str, text: str, translation: str, start: int, end: int) -> PassageView:
-        span = Span(start=start, end=end, status="unknown", items=[suru.id])
+        span = Span(start=start, end=end, status="unknown", role="action", items=[suru.id])
         return PassageView(
             id=id,
             text=text,

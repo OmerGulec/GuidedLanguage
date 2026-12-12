@@ -2,8 +2,10 @@
 	import type { Span } from './spans';
 
 	export interface Tap extends Span {
-		/** Unknown in the spot colour, fading underlined in it, known plain. */
-		status: 'known' | 'fading' | 'unknown';
+		/** Drawn under it in the spot colour: solid when unknown, dotted when only partly held. */
+		status: 'known' | 'new' | 'fading' | 'partly' | 'unknown';
+		/** Its ink: what the word does, or grammar. */
+		role: 'thing' | 'action' | 'describing' | 'other' | 'grammar';
 	}
 </script>
 
@@ -70,7 +72,7 @@
 
 <p lang="ja" class={size}>
 	{#each pieces as piece, n (n)}{#if piece.span !== null && onpick !== undefined}{@const tap = piece.span}<span
-				class="tap {tap.status}"
+				class="tap {tap.status} {tap.role}"
 				role="button"
 				tabindex="0"
 				aria-pressed={isPicked(tap)}
@@ -107,18 +109,35 @@
 	}
 
 	.tap:hover {
-		color: var(--ink-hover);
+		background: var(--paper-hover);
+	}
+
+	.action {
+		color: var(--ink-action);
+	}
+
+	.describing {
+		color: var(--ink-describing);
+	}
+
+	.grammar {
+		color: var(--ink-grammar);
 	}
 
 	.unknown,
-	.unknown:hover {
-		color: var(--spot);
+	.new,
+	.fading,
+	.partly {
+		text-decoration-line: underline;
+		text-decoration-color: var(--spot);
+		text-decoration-thickness: var(--rule-light);
+		text-underline-offset: 0.25em;
 	}
 
-	.fading {
-		text-decoration: underline dotted var(--spot);
-		text-decoration-thickness: var(--rule-light);
-		text-underline-offset: 0.2em;
+	.new,
+	.fading,
+	.partly {
+		text-decoration-style: dotted;
 	}
 
 	.tap[aria-pressed='true'] {

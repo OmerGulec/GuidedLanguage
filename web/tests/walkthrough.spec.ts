@@ -107,6 +107,16 @@ test('library: a real text read on, an item looked up, the next text', async ({
 	await expect(phone.locator('main .measure')).toHaveText(/^\d+ in a row$/);
 	await expect(phone.getByRole('link', { name: /^From / })).toHaveAttribute('href', /^https:/);
 	await walk.expectPlainWords(true);
+
+	// Each word in the ink of what it does, what is not yet learned drawn under it.
+	const tap = (kind: string) => phone.locator(`main [role=button].${kind}`).first();
+	const inks = await Promise.all(
+		['thing', 'action', 'describing', 'grammar'].map((role) =>
+			tap(role).evaluate((span) => getComputedStyle(span).color)
+		)
+	);
+	expect(new Set(inks).size).toBe(inks.length);
+	await expect(tap('unknown')).toHaveCSS('text-decoration-line', 'underline');
 	await walk.snap('library-1-text');
 
 	// A tap shows what was tapped, is recorded as a lookup, and offers the line's English.

@@ -2,7 +2,7 @@
 
 import sqlite3
 from collections import defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Set
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
@@ -15,7 +15,8 @@ from api.prose import Block, blocks, taught
 from api.ruby import Printed, Ruby, chosen
 from api.settings import Readings
 from core.candidates import Ranking, ranking
-from core.pack import Column, Pack, Source
+from core.cards import Card
+from core.pack import Column, Pack, Role, Source
 from core.passages import SETTLED
 from core.settings import Settings
 from core.state import State
@@ -28,6 +29,7 @@ from store.texts import (
     read_page,
     read_page_ruby,
     read_passage,
+    read_roles,
     read_ruby,
     read_senses,
     read_sources,
@@ -36,7 +38,12 @@ from store.texts import (
     read_word,
 )
 
-type Status = Literal["known", "fading", "unknown"]
+# Known; new, held in memory less than three weeks; fading; partly known, a form whose uses here
+# may include one not met yet; unknown.
+type Status = Literal["known", "new", "fading", "partly", "unknown"]
+
+# Memory that lasts less than this many days is new (docs/reading.md).
+NEW_STABILITY_DAYS = 21
 
 
 class WordView(BaseModel):
@@ -71,6 +78,7 @@ class Span(BaseModel):
     start: int
     end: int
     status: Status
+    role: Role | Literal["grammar"]
     # A word, or grammar: the use where settled, otherwise the uses the learner was taught.
     items: list[str]
 
@@ -133,6 +141,7 @@ class Viewer:
     state: State
     values: NDArray[np.float64]
     readings: Readings
+    settings: Settings
 
 
 def load_library(path: Path, settings: Settings) -> Library:
@@ -218,7 +227,7 @@ def passage_view(
     if passage is None:
         return None
 
-    spans, ruby = _printed(library, id, viewer, asked)
+    spans, ruby = _printed(library, id, viewer, _new(viewer.state), asked)
     return PassageView(
         id=id,
         text=passage.text,
@@ -235,12 +244,13 @@ def text_view(library: Library, id: str, viewer: Viewer) -> TextView | None:
     if text is None:
         return None
 
+    new = _new(viewer.state)
     lines: list[LineView] = []
     for line, english in zip(text.lines, read_line_translations(library.db, id), strict=True):
         passage = read_passage(library.db, line.passage)
         if passage is None:
             raise LookupError(f"{id} has a line in no passage of the pack")
-        spans, ruby = _printed(library, line.passage, viewer, None)
+        spans, ruby = _printed(library, line.passage, viewer, new, None)
         lines.append(
             LineView(
                 passage=line.passage,
@@ -261,21 +271,29 @@ def text_view(library: Library, id: str, viewer: Viewer) -> TextView | None:
 
 
 def _printed(
-    library: Library, passage: str, viewer: Viewer, asked: str | None
+    library: Library, passage: str, viewer: Viewer, new: Set[str], asked: str | None
 ) -> tuple[list[Span], list[Ruby]]:
     """A passage's items where they appear, and the readings printed over it."""
-    state, values = viewer.state, viewer.values
-    forms: dict[tuple[int, int], list[tuple[str, float, str | None]]] = defaultdict(list)
+    state = viewer.state
+    forms: dict[tuple[int, int], list[tuple[str, float, float]]] = defaultdict(list)
     for o in read_occurrences(library.db, passage):
-        forms[o.start, o.end].append((o.item, o.probability, None if o.phonetic else o.spelling))
+        spelling = None if o.phonetic else o.spelling
+        forms[o.start, o.end].append(
+            (o.item, o.probability, _value(library, viewer.values, o.item, spelling))
+        )
+    roles = read_roles(library.db, passage)
     known = {item for item, mark in state.marks.items() if mark.status == "known"}
     taught = state.introduced.keys() | known
     spans: list[Span] = []
     for (start, end), found in sorted(forms.items()):
         settled = [item for item, p, _ in found if p >= SETTLED]
         shown = settled or [item for item, _, _ in found if item in taught]
-        value = min(_value(library, values, item, spelling) for item, _, spelling in found)
-        spans.append(Span(start=start, end=end, status=_status(value), items=shown))
+        status = _status(found, viewer.settings.retention)
+        if status == "known" and shown and all(item in new for item in shown):
+            status = "new"
+        words: list[Role] = [roles[item] for item, _, _ in found if item in roles]
+        role = words[0] if words else "grammar"
+        spans.append(Span(start=start, end=end, status=status, role=role, items=shown))
 
     hidden = [(span.start, span.end) for span in spans if asked in span.items]
     ruby = [
@@ -315,7 +333,22 @@ def _value(library: Library, values: NDArray[np.float64], item: str, spelling: s
     return 0.0 if column is None else float(values[column])
 
 
-def _status(value: float) -> Status:
-    if value >= 1.0:
+def _status(found: list[tuple[str, float, float]], retention: float) -> Status:
+    """How well a span is understood: a form with several possible uses by each use's share and
+    value, as unknowns count it (013), so a rare use not met yet leaves the form known."""
+    value = sum(p * v for _, p, v in found) / sum(p for _, p, _ in found)
+    if value == 0.0:
+        return "unknown"
+    if value >= retention:
         return "known"
-    return "unknown" if value == 0.0 else "fading"
+    return "partly" if any(v == 0.0 for _, _, v in found) else "fading"
+
+
+def _new(state: State) -> frozenset[str]:
+    """Items whose best card's memory lasts less than three weeks."""
+    best: dict[str, float] = {}
+    for id, card in state.cards.items():
+        items = Card.parse(id).items
+        if card.passed and len(items) == 1:
+            best[items[0]] = max(best.get(items[0], 0.0), card.memory.stability)
+    return frozenset(item for item, days in best.items() if days < NEW_STABILITY_DAYS)

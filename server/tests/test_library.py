@@ -4,8 +4,8 @@ from api.settings import Readings
 from core.events import Event, Marked
 from core.state import derive
 from core.values import values
-from store.pack import read_unsettled_forms
-from store.texts import Ruby, read_ruby
+from store.pack import UnsettledForm, read_unsettled_forms
+from store.texts import Ruby, read_occurrences, read_ruby
 from tests.history import TOKYO, at, event
 from tests.packs import FIXTURE
 
@@ -14,7 +14,7 @@ LIBRARY = load_library(FIXTURE, TOKYO)
 
 def viewer(events: list[Event], readings: Readings) -> Viewer:
     state = derive(events, TOKYO)
-    return Viewer(state, values(state, LIBRARY.pack, TOKYO, at(2, 4), "reading"), readings)
+    return Viewer(state, values(state, LIBRARY.pack, TOKYO, at(2, 4), "reading"), readings, TOKYO)
 
 
 def knowing(item: str) -> list[Event]:
@@ -34,6 +34,36 @@ def test_an_unsettled_form_lists_the_uses_taught_never_one_marked_ignored() -> N
     span = next(span for span in view.spans if span.start == form.start)
     assert span.items == [known]
     assert set(view.items) >= {known}
+
+
+def a_form_with_a_rare_use() -> tuple[UnsettledForm, dict[str, float]]:
+    """A form that may have several uses, with each use's share where it stands, the rarest
+    under what a learner may miss of a known item."""
+    for form in read_unsettled_forms(FIXTURE):
+        shares = {
+            o.item: o.probability
+            for o in read_occurrences(LIBRARY.db, form.passage)
+            if (o.start, o.end) == (form.start, form.end)
+        }
+        if min(shares.values()) < 1 - TOKYO.retention:
+            return form, shares
+    raise AssertionError("the fixture has no form with a use under a tenth of it")
+
+
+def test_a_form_is_known_when_the_uses_known_make_up_nearly_all_of_it() -> None:
+    form, shares = a_form_with_a_rare_use()
+    rarest = min(shares, key=lambda use: shares[use])
+    others = [use for use in shares if use != rarest]
+
+    def status(known: list[str]) -> str:
+        events = [e for use in known for e in knowing(use)]
+        view = passage_view(LIBRARY, form.passage, viewer(events, "unknown"), None)
+        assert view is not None
+        return next(span.status for span in view.spans if span.start == form.start)
+
+    assert status(others) == "known"
+    assert status([rarest]) == "partly"
+    assert status([]) == "unknown"
 
 
 def test_every_use_is_written_as_itself_or_its_form() -> None:

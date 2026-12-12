@@ -98,9 +98,21 @@ def test_a_text_opens_on_the_line_before_its_stretch_with_its_speakers_and_engli
     } <= text.items.keys()
 
 
+def test_a_text_inks_each_word_by_what_it_does_and_draws_what_is_learned_under_it(
+    reader: TestClient,
+) -> None:
+    spans = [span for line in offered_text(reader).text.lines for span in line.spans]
+    grammar = LIBRARY.pack.grammar
+
+    taught = [span for span in spans if span.items]
+    assert all((span.role == "grammar") == (span.items[0] in grammar) for span in taught)
+    assert {span.role for span in spans} >= {"thing", "action", "describing", "grammar"}
+    assert {span.status for span in spans} >= {"known", "new"}
+
+
 def test_every_text_links_to_itself_at_its_source_not_to_where_a_line_was_first_seen() -> None:
     # A line such as よろしくお願いします is one passage, kept with the first chat it was found in.
-    viewer = Viewer(EMPTY, np.zeros(len(LIBRARY.pack.columns)), "unknown")
+    viewer = Viewer(EMPTY, np.zeros(len(LIBRARY.pack.columns)), "unknown", Settings())
     for id in LIBRARY.pack.texts:
         stored = read_text(LIBRARY.db, id)
         view = text_view(LIBRARY, id, viewer)

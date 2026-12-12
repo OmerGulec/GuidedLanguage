@@ -29,7 +29,13 @@
 	--paper: #ffffff;
 	/* Unknown words and the marks of a wrong answer, nothing else. */
 	--spot: #c4321c;
+	/* What each word does on the reading page; things and people stay in ink. */
+	--ink-action: #1b3f8b;
+	--ink-describing: #a85400;
+	--ink-grammar: #8a8a8a;
 	--ink-hover: #555555;
+	/* Under the word the pointer is on, which colour alone would not show. */
+	--paper-hover: #ececec;
 	/* The fine rules a script is written on. */
 	--ink-faint: #d6d6d6;
 
