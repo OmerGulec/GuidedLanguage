@@ -35,17 +35,18 @@ def test_real_texts_take_over_once_enough_are_readable() -> None:
 
 
 def test_a_text_read_or_skipped_is_not_offered_again() -> None:
-    pack = texts(0, 0, 0)
-    found = [Stretch(0, 0, 9, 9), Stretch(1, 0, 5, 5), Stretch(2, 0, 3, 3)]
+    pack = texts(0, 0, 0, 0)
+    found = [Stretch(0, 0, 9, 9), Stretch(1, 0, 5, 5), Stretch(2, 0, 4, 4), Stretch(3, 0, 3, 3)]
     state = derive(
         [
             event(at(1, 9), Read("p", "reading", "t0")),
             event(at(1, 10), Skipped("t1", "another")),
+            event(at(1, 11), Skipped("t2", "reads-wrong")),
         ],
         TOKYO,
     )
 
-    assert next_text(found, pack, state) == found[2]
+    assert next_text(found, pack, state) == found[3]
 
 
 def test_sources_take_turns_whatever_their_stretches() -> None:
@@ -172,6 +173,13 @@ def test_after_a_day_left_unfinished_or_mostly_skipped_the_next_holds_a_step_les
     assert left(skipped_more, 2) == 15
     assert left(skipped_more[:-1], 2) == 30
     assert left(away, 2) == 30
+
+
+def test_texts_that_read_wrong_say_nothing_about_how_much_the_learner_reads() -> None:
+    wrong = [event(at(1, 12 + n), Skipped(f"s{n}", "reads-wrong")) for n in range(2)]
+
+    assert left([*texts_read(1, [0, 1, 2]), *wrong], 2) == 30
+    assert left(wrong, 2) == 30
 
 
 def test_a_day_whose_due_cards_pass_the_set_number_reads_half_even_once_they_are_reviewed() -> None:

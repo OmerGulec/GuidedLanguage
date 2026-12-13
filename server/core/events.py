@@ -3,6 +3,8 @@ from datetime import datetime
 from typing import Literal
 
 type Modality = Literal["reading", "listening"]
+# Another text, or This reads wrong; either way the text is not offered again.
+type SkipReason = Literal["another", "reads-wrong"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -61,8 +63,7 @@ class Missed:
 @dataclass(frozen=True, slots=True)
 class Skipped:
     text: str
-    # Another text, or This reads wrong; either way the text is not offered again.
-    reason: Literal["another", "reads-wrong"]
+    reason: SkipReason
 
 
 @dataclass(frozen=True, slots=True)

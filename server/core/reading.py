@@ -75,10 +75,11 @@ def words_left(
 ) -> int:
     """Words left in the study day's reading: its amount less the words read on it, so that it
     ends (013). Each earlier day the learner read or skipped on moves the amount a step: down
-    after one they left unfinished or skipped more texts than they read, up after one they began
-    a text on once its amount was read. Time on screen never moves it."""
+    after one they left unfinished or skipped more texts than they read with Another text, up
+    after one they began a text on once its amount was read. Time on screen never moves it."""
     texts = _texts_read(state, pack, modality)
-    skipped = Counter(state.skipped.values())
+    # A text that reads wrong says nothing about how much the learner reads.
+    skipped = Counter(skip.day for skip in state.skipped.values() if skip.reason == "another")
     met = _words_met(state, ranking, settings)
 
     def amount(day: date, factor: float) -> int:

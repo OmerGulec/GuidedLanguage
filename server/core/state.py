@@ -19,6 +19,7 @@ from core.events import (
     Retracted,
     Reviewed,
     Skipped,
+    SkipReason,
 )
 from core.memory import Memory, review
 from core.settings import Settings
@@ -59,6 +60,12 @@ class Choice:
 
 
 @dataclass(frozen=True, slots=True)
+class Skip:
+    day: date
+    reason: SkipReason
+
+
+@dataclass(frozen=True, slots=True)
 class State:
     introduced: Mapping[str, datetime]
     marks: Mapping[str, Mark]
@@ -69,8 +76,8 @@ class State:
     read: Mapping[Modality, Mapping[str, date]]
     # The study day each text was last read in.
     texts_read: Mapping[Modality, Mapping[str, date]]
-    # The study day each text was skipped, never to be offered again.
-    skipped: Mapping[str, date]
+    # Texts skipped, never to be offered again.
+    skipped: Mapping[str, Skip]
     # Items whose mark a failed first review withdrew, by study day (014).
     withdrawn: Mapping[str, date]
     # The passages each item has shown, oldest first, each once (013).
@@ -167,8 +174,8 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                 reads.append((day, payload))
             case Reviewed(card=card, passage=passage):
                 _record_shown(shown, Card.parse(card).items, passage)
-            case Skipped(text=text):
-                skipped[text] = day
+            case Skipped(text=text, reason=reason):
+                skipped[text] = Skip(day, reason)
             case Chosen(item=item, passage=passage) if (
                 item not in introduced
                 and item not in marks
