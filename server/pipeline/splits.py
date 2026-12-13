@@ -38,7 +38,7 @@ type Labels = dict[str, list[dict[str, float] | None]]
 
 def read_labels(path: Path) -> Labels:
     labels: Labels = {}
-    for line in path.read_text().splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if line.strip():
             sentence = _Sentence.model_validate_json(line)
             forms = sorted(sentence.forms, key=lambda f: f.n)
@@ -85,7 +85,7 @@ def read_splits(path: Path) -> dict[str, float]:
 def write_splits(weights: Mapping[str, float], path: Path, source: str) -> None:
     lines = [f"# Measured shares of each use (pipeline.splits), from {source}.", "# use\tshare"]
     lines += [f"{use}\t{weight:.4f}" for use, weight in weights.items()]
-    path.write_text("\n".join(lines) + "\n")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

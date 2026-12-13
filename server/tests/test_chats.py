@@ -72,8 +72,10 @@ def test_a_chat_whose_messages_skip_a_number_is_refused(tmp_path: Path) -> None:
 
 
 def test_translations_are_read_per_chat_and_message(tmp_path: Path) -> None:
-    (tmp_path / "001.tsv").write_text("## mpc-B1\n0\tMorning!\n1\tA\tB\n\n## rpc-2\n0\tHi.\n")
-    (tmp_path / "002.tsv").write_text("## rpc-3\n0\tYes.\n")
+    (tmp_path / "001.tsv").write_text(
+        "## mpc-B1\n0\tMorning!\n1\tA\tB\n\n## rpc-2\n0\tHi.\n", encoding="utf-8"
+    )
+    (tmp_path / "002.tsv").write_text("## rpc-3\n0\tYes.\n", encoding="utf-8")
 
     assert read_translations(tmp_path) == {
         "mpc-B1": {0: "Morning!", 1: "A\tB"},

@@ -40,7 +40,7 @@ def test_kana_shared_by_several_words_is_guessed_most_common_first() -> None:
 
 def test_readings_may_follow_a_tab_or_a_slash(tmp_path: Path) -> None:
     words = tmp_path / "words.txt"
-    words.write_text("会う/あう\nアパート\n欠ける\tかける\n")
+    words.write_text("会う/あう\nアパート\n欠ける\tかける\n", encoding="utf-8")
     assert read_word_list(words) == [("会う", "あう"), ("アパート", None), ("欠ける", "かける")]
 
 

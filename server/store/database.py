@@ -63,4 +63,5 @@ def _migrate(db: sqlite3.Connection) -> None:
     for script in sorted(MIGRATIONS.glob("*.sql")):
         number = int(script.stem)
         if number > version:
-            db.executescript(f"BEGIN; {script.read_text()} PRAGMA user_version = {number}; COMMIT;")
+            sql = script.read_text(encoding="utf-8")
+            db.executescript(f"BEGIN; {sql} PRAGMA user_version = {number}; COMMIT;")

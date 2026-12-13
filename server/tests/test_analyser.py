@@ -196,7 +196,8 @@ def test_link_checks_report_words_linked_elsewhere_or_not_at_all(
         "# sentence\tword\tspelling\treading\n"
         "ここにいる。\tいる\t居る\tいる\n"
         "ここにいる。\tいる\t要る\tいる\n"
-        "ここにいる。\tねこ\t猫\tねこ\n"
+        "ここにいる。\tねこ\t猫\tねこ\n",
+        encoding="utf-8",
     )
     assert check_links(analyser, lexicon, checks) == [
         "ここにいる。 いる: linked to 居る (いる), expected 要る (いる)",

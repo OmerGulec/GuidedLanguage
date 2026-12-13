@@ -66,7 +66,7 @@ def agreed(places: Mapping[str, list[int]], first: Labels, second: Labels) -> di
 def _places(path: Path) -> dict[str, list[int]]:
     """Each sentence's form starts, in the order of their numbers, as the labellings list them."""
     places: dict[str, list[int]] = {}
-    for line in path.read_text().splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if line.strip():
             sentence = _Sentence.model_validate_json(line)
             places[sentence.id] = [f.at for f in sorted(sentence.forms, key=lambda f: f.n)]

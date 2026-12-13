@@ -20,11 +20,13 @@ def write(folder: Path, lesson_id: str, **header: Value) -> None:
         f"{k} = {str(v).lower() if isinstance(v, bool) else json.dumps(v)}"
         for k, v in header.items()
     ]
-    (folder / f"{lesson_id}.md").write_text("+++\n" + "\n".join(lines) + "\n+++\n")
+    (folder / f"{lesson_id}.md").write_text(
+        "+++\n" + "\n".join(lines) + "\n+++\n", encoding="utf-8"
+    )
 
 
 def problems(folder: Path, seed_order: list[str]) -> list[str]:
-    (folder / SEED_ORDER).write_text("\n".join(seed_order) + "\n")
+    (folder / SEED_ORDER).write_text("\n".join(seed_order) + "\n", encoding="utf-8")
     return check(read_lessons(folder), read_seed_order(folder))
 
 

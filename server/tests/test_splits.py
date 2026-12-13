@@ -13,7 +13,7 @@ def labels_file(path: Path, sentences: list[list[dict[str, float] | None]]) -> P
             {"n": n, "probabilities": p or {}, "none_fit": p is None} for n, p in enumerate(forms)
         ]
         lines.append(json.dumps({"id": f"s{number}", "forms": written}))
-    path.write_text("\n".join(lines) + "\n")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return path
 
 

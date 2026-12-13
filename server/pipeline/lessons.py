@@ -90,7 +90,7 @@ def read_lessons(folder: Path) -> dict[str, Lesson]:
     for path in sorted(folder.glob("*.md")):
         if path.name.endswith(NOTES):
             continue
-        text = path.read_text()
+        text = path.read_text(encoding="utf-8")
         if not text.startswith(FENCE) or text.count(FENCE) < 2:
             raise ValueError(f"{path.name}: no header between {FENCE.strip()} lines")
         _, header, body = text.split(FENCE, 2)

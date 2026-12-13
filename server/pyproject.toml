@@ -26,7 +26,10 @@ dev = [
 line-length = 100
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "ANN"]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "ANN", "PLW1514"]
+# PLW1514 (text I/O without an encoding) is still a preview rule; this enables it alone.
+preview = true
+explicit-preview-rules = true
 
 [tool.pyright]
 typeCheckingMode = "strict"

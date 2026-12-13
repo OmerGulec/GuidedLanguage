@@ -80,7 +80,7 @@ def choose(name: str, parts: int) -> None:
     lines = [_line(texts[passage], forms[passage]) for passage in chosen]
     _write_lines(SAMPLES / f"{name}.jsonl", lines)
     met = sorted({use for passage in chosen for form in forms[passage] for use in form.uses})
-    (SAMPLES / f"{name}.guide.md").write_text(_guide(name, met))
+    (SAMPLES / f"{name}.guide.md").write_text(_guide(name, met), encoding="utf-8", newline="\n")
     folder = PARTS / name
     folder.mkdir(parents=True, exist_ok=True)
     for part in range(parts):
@@ -170,18 +170,18 @@ class Labelled(BaseModel):
 def merge(name: str, model: str) -> None:
     labelled: dict[str, tuple[str, Labelled]] = {}
     for path in (PARTS / name).glob(f"part-*.{model}.jsonl"):
-        for line in path.read_text().splitlines():
+        for line in path.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 sentence = Labelled.model_validate_json(line)
                 labelled[sentence.id] = (line, sentence)
-    lines = (SAMPLES / f"{name}.jsonl").read_text().splitlines()
+    lines = (SAMPLES / f"{name}.jsonl").read_text(encoding="utf-8").splitlines()
     sentences = [ToLabel.model_validate_json(line) for line in lines if line.strip()]
 
     wrong = [s.id for s in sentences if s.id not in labelled or not matches(s, labelled[s.id][1])]
     if wrong:
         raise SystemExit(f"{len(wrong)} sentences missing or mislabelled: {' '.join(wrong)}")
     merged = "".join(labelled[s.id][0] + "\n" for s in sentences)
-    (SAMPLES / f"{name}.{model}.jsonl").write_text(merged)
+    (SAMPLES / f"{name}.{model}.jsonl").write_text(merged, encoding="utf-8", newline="\n")
     print(f"{len(sentences)} sentences labelled by {model}")
 
 
@@ -220,11 +220,19 @@ def _guide(name: str, uses: list[str]) -> str:
 
 
 def _ids(path: Path) -> list[str]:
-    return [json.loads(line)["id"] for line in path.read_text().splitlines() if line.strip()]
+    return [
+        json.loads(line)["id"]
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
 
 
 def _write_lines(path: Path, lines: Sequence[Mapping[str, object]]) -> None:
-    path.write_text("".join(json.dumps(line, ensure_ascii=False) + "\n" for line in lines))
+    path.write_text(
+        "".join(json.dumps(line, ensure_ascii=False) + "\n" for line in lines),
+        encoding="utf-8",
+        newline="\n",
+    )
 
 
 if __name__ == "__main__":

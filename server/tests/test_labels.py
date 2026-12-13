@@ -32,9 +32,11 @@ def test_a_label_stands_only_where_both_models_are_sure_of_the_same_use() -> Non
 def test_a_set_waiting_for_labels_is_left_out_and_a_half_labelled_one_refused(
     tmp_path: Path,
 ) -> None:
-    (tmp_path / "waiting.jsonl").write_text('{"id": "s", "forms": [{"n": 0, "at": 3}]}\n')
+    (tmp_path / "waiting.jsonl").write_text(
+        '{"id": "s", "forms": [{"n": 0, "at": 3}]}\n', encoding="utf-8"
+    )
     assert read_agreed(tmp_path) == {}
 
-    (tmp_path / "waiting.first.jsonl").write_text("")
+    (tmp_path / "waiting.first.jsonl").write_text("", encoding="utf-8")
     with pytest.raises(ValueError, match="not two"):
         read_agreed(tmp_path)

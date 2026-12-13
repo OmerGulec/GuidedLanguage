@@ -173,7 +173,7 @@ def test_the_saved_words_and_grammar_go_into_the_account_named_once(tmp_path: Pa
     point = point_term(OBJECT_POINT, [("2025/01/02", "yes")], "2025/01/01")
     for name, term in (("vocab-1.json", word), ("grammar-1.json", point)):
         page = {"contents": {"total_pg": 1, "terms": [term]}}
-        (dump / name).write_text(json.dumps(page, ensure_ascii=False))
+        (dump / name).write_text(json.dumps(page, ensure_ascii=False), encoding="utf-8")
     db = open_database(tmp_path / "users.sqlite")
     other = create_account(db, "other@example.com", "password", NOW)
     owner = create_account(db, "owner@example.com", "password", NOW)
