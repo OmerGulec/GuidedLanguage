@@ -126,7 +126,7 @@ def examples(
     return chosen
 
 
-def teachable(
+def only_unknown(
     columns: Iterable[int],
     values: NDArray[np.float64],
     unknowns: NDArray[np.float64],

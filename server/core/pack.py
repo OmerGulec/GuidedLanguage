@@ -124,3 +124,6 @@ class Pack:
     # entry in text_starts, which ends with the number of lines.
     text_lines: NDArray[np.int32]
     text_starts: NDArray[np.int32]
+    # Words the dictionary lacks, made by the analyser for a token no entry fits: they have no
+    # meaning to teach.
+    unlisted: frozenset[str] = frozenset()

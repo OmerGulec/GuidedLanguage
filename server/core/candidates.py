@@ -24,9 +24,9 @@ class Ranking:
     # Each word's most common spelling in the library; None for a sound spelling.
     spellings: Mapping[str, str | None]
     grammar: Mapping[str, GrammarItem]
-    # Items an eligible passage shows: only these are taught, since nothing is taught without
-    # an example.
-    examples: frozenset[str]
+    # The items that can be taught: those an eligible passage shows, since nothing is taught
+    # without an example, but for words the dictionary lacks, which have no meaning.
+    teachable: frozenset[str]
     # Every ranked item, highest rank first, ties by id (009).
     order: tuple[str, ...]
 
@@ -61,7 +61,8 @@ def ranking(pack: Pack, settings: Settings, eligible: NDArray[np.bool_]) -> Rank
     frequency = {item: n for item, n in zip(items, totals.tolist(), strict=True) if n}
     ranks = _ranks(frequency, pack.grammar, settings)
     order = tuple(sorted(ranks, key=lambda item: _place(item, ranks, pack.grammar)))
-    return Ranking(frequency, ranks, spellings, pack.grammar, exemplified(pack, eligible), order)
+    teachable = exemplified(pack, eligible) - pack.unlisted
+    return Ranking(frequency, ranks, spellings, pack.grammar, teachable, order)
 
 
 def _ranks(
@@ -121,7 +122,7 @@ def offers(state: State, ranking: Ranking, goal: Goal) -> Iterator[str]:
             known(p, state, ranking, held) for p in grammar.prerequisites
         ):
             continue
-        if item not in ranking.examples:
+        if item not in ranking.teachable:
             continue
         if grammar is not None and grammar.kind == "formation":
             if mark is None and item not in state.introduced:
@@ -142,7 +143,7 @@ def offers(state: State, ranking: Ranking, goal: Goal) -> Iterator[str]:
 def showable(item: str, ranking: Ranking) -> bool:
     """A grammar use's cards need a passage that settles it (013)."""
     grammar = ranking.grammar.get(item)
-    return grammar is None or grammar.kind != "use" or item in ranking.examples
+    return grammar is None or grammar.kind != "use" or item in ranking.teachable
 
 
 def offered_item(offer: str, ranking: Ranking) -> str:

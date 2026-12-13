@@ -23,7 +23,7 @@ from api.library import (
 from api.server import Server
 from api.study import Day, planned
 from core.pack import Column
-from core.passages import teachable
+from core.passages import only_unknown
 from core.plan import Situation
 from core.reading import next_passages, next_text
 from core.state import MOST_WAITING, waiting
@@ -123,15 +123,14 @@ def _unmet(
         for id, view in items.items()
         if id not in state.introduced and id not in state.marks
     }
-    # A word is taught in its most common spelling, so that is the one a sentence must show; and
-    # with its meaning, which a word the dictionary lacks does not have.
+    # A word is taught in its most common spelling, so that is the one a sentence must show.
     columns = {
         id: library.columns.get(Column(id, library.ranking.spellings.get(id)))
         for id, view in unmet.items()
-        if isinstance(view, WordView) and view.meaning
+        if isinstance(view, WordView) and id in library.ranking.teachable
     }
     shown = [column for column in columns.values() if column is not None]
-    can_teach = teachable(shown, day.reading, day.unknown, library.pack, library.eligible)
+    can_teach = only_unknown(shown, day.reading, day.unknown, library.pack, library.eligible)
     full = len(waiting(state)) >= MOST_WAITING
 
     def offered(id: str, view: WordView | GrammarView) -> Unmet:

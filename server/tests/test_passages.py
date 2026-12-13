@@ -7,7 +7,7 @@ from core.candidates import candidates, ranking
 from core.cards import Card
 from core.events import Event, Introduced, Marked, Reviewed
 from core.pack import Column, GrammarItem, Pack
-from core.passages import card_passages, columns_showing, examples, teachable
+from core.passages import card_passages, columns_showing, examples, only_unknown
 from core.plan import Situation, plan
 from core.state import derive
 from core.unknowns import unknowns
@@ -186,7 +186,9 @@ def test_a_word_is_teachable_where_a_shown_sentence_holds_it_and_nothing_else_un
         if known is not None:
             held[index[known]] = 1.0
         shown = np.array(eligible, dtype=np.bool_)
-        return {pack.columns[c] for c in teachable(words, held, unknowns(held, pack), pack, shown)}
+        return {
+            pack.columns[c] for c in only_unknown(words, held, unknowns(held, pack), pack, shown)
+        }
 
     assert found([True, True, True]) == {IN_KANA}
     assert found([True, True, False]) == set()

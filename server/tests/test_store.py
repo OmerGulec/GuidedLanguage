@@ -1,7 +1,13 @@
+import sqlite3
+from contextlib import closing
 from pathlib import Path
 
+from core.candidates import candidates, offered_item, ranking
 from core.pack import Column, GrammarItem, Line, Occurrence, Passage, Source, Text, Word
+from core.settings import Settings
+from core.state import EMPTY
 from store.pack import (
+    read_eligible,
     read_pack,
     write_pack,
 )
@@ -20,6 +26,7 @@ from store.texts import (
     read_word,
     write_texts,
 )
+from tests.packs import FIXTURE
 
 
 def test_read_pack_merges_sound_spellings_and_keeps_kanji_spellings(tmp_path: Path) -> None:
@@ -125,3 +132,16 @@ def test_texts_for_the_learner_come_back_as_written(tmp_path: Path) -> None:
     assert read_text(db, "rpc-1") == chat
     assert read_text(db, "rpc-2") is None
     assert read_line_translations(db, "rpc-1") == ["Drink.", None, "I'm drinking."]
+
+
+def test_the_words_the_dictionary_lacks_are_named_and_never_offered() -> None:
+    pack, eligible = read_pack(FIXTURE), read_eligible(FIXTURE)
+    with closing(sqlite3.connect(FIXTURE)) as db:
+        glosses = dict(db.execute("SELECT id, glosses FROM words").fetchall())
+    shown = {column.item for column in pack.columns}
+
+    ranked = ranking(pack, Settings(), eligible)
+    offered = {offered_item(offer, ranked) for offer in candidates(EMPTY, ranked, "reader")}
+    assert pack.unlisted and pack.unlisted <= shown
+    assert all(glosses[word] == "[]" for word in pack.unlisted)
+    assert not pack.unlisted & offered

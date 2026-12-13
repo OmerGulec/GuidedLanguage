@@ -193,6 +193,19 @@ def test_chosen_words_come_first_the_next_day_three_a_day_in_the_order_chosen() 
     assert words_plan(learned, 3)[:3] == tuple(map(first_card, WORDS[3:0:-1]))
 
 
+def test_a_word_the_dictionary_lacks_is_never_taught_however_frequent_or_chosen() -> None:
+    pack = pack_of(
+        *((Column(word, None),) for n, word in enumerate(WORDS) for _ in range(5 - n)),
+        unlisted={WORDS[0]},
+    )
+    lacking = ranking(pack, TOKYO, everywhere(pack))
+    history = [event(at(1, 9), Chosen(WORDS[0], "p0"))]
+    state = derive(history, TOKYO)
+
+    offered = plan(state, pack, lacking, "reader", Situation(), TOKYO, at(2, 20)).new
+    assert offered == tuple(map(first_card, WORDS[1:]))
+
+
 def test_a_chosen_word_met_but_not_yet_asked_keeps_its_place() -> None:
     chosen = [event(at(1, 9), Chosen(WORDS[4], "p0"))]
     met = [*chosen, event(at(2, 9), Introduced(WORDS[4], "new"))]

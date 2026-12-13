@@ -1,6 +1,7 @@
 import shutil
 from datetime import datetime, timedelta
 from pathlib import Path
+from uuid import uuid4
 
 import numpy as np
 import pytest
@@ -154,7 +155,7 @@ def test_a_text_read_or_skipped_is_never_offered_again(reader: TestClient) -> No
 
 def tell(client: TestClient, payload: dict[str, object], when: datetime = NOW) -> None:
     event = {
-        "id": f"{payload['kind']}-{payload['item']}",
+        "id": uuid4().hex,
         "at": when.isoformat(),
         "payload": payload,
     }
@@ -273,3 +274,16 @@ def test_with_twenty_chosen_words_waiting_no_more_can_be_chosen(reader: TestClie
 
     after = reading(reader)
     assert learnable and {i for i, o in after.unmet.items() if o == "full"} == learnable
+
+
+def test_a_word_the_dictionary_lacks_is_never_offered_learn_this(reader: TestClient) -> None:
+    seen: dict[str, str] = {}
+    for _ in LIBRARY.pack.texts:
+        offered = reading(reader)
+        if not isinstance(offered.offer, TextOffer):
+            break
+        unmet = offered.unmet
+        seen |= {item: unmet[item] for item in unmet if item in LIBRARY.pack.unlisted}
+        tell(reader, {"kind": "skipped", "text": offered.offer.text.id, "reason": "another"})
+
+    assert seen and all(offered == "unteachable" for offered in seen.values())

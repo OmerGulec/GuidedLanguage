@@ -111,8 +111,8 @@ def _chosen(state: State, ranking: Ranking, goal: Goal, today: date, room: int) 
     for item in waiting(state):
         if len(cards) >= room:
             break
-        teachable = item in ranking.examples and item not in ranking.grammar
-        if state.chosen[item].day < today and teachable:
+        earlier = state.chosen[item].day < today
+        if earlier and item in ranking.teachable and item not in ranking.grammar:
             cards.append(Card((item,), ranking.spellings.get(item), first).id)
     return cards
 
