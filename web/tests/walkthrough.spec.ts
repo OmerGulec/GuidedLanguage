@@ -6,8 +6,8 @@ import { Walk } from './walk';
 const REVIEWS_WALKED = 8;
 // Texts tried in turn for one that goes on past its stretch.
 const TEXTS_TO_READ_ON = 5;
-// More sentences than a first day's reading holds, at a word or more each.
-const SENTENCES_TO_READ = 100;
+// More sentences than a first day's reading holds, at three words or more each.
+const SENTENCES_TO_READ = 50;
 // More presses of Read on and Next text than a three-month learner's day of reading takes.
 const PRESSES_TO_END_DAY = 40;
 const DAY_DONE = "That was the day's reading. Read on as long as you like.";

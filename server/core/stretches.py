@@ -11,8 +11,9 @@ from core.pack import Pack
 KNOWN_SHARE = 0.95
 # Unknowns are summed misses, so one unknown with a few fading words around it stays below this.
 MOST_UNKNOWNS = 1.5
-# A sentence with fewer words and forms (はい) neither breaks a stretch nor lengthens it.
-FEWEST_ITEMS = 3
+# A sentence with fewer words and forms as the page marks them (はい) neither breaks a stretch
+# nor lengthens it, and is not offered on its own.
+FEWEST_WORDS = 3
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,12 +40,11 @@ def longest_stretches(
         weights=word_appearances * values[pack.appearance_columns],
         minlength=passages,
     )
-    items = np.bincount(pack.appearance_passages, minlength=passages)
     # How far each sentence's known words exceed the share a stretch needs: a stretch holds
     # the share exactly when these sum to zero or more over it.
     margin = (known - KNOWN_SHARE * words).tolist()
     readable = (unknowns < MOST_UNKNOWNS).tolist()
-    counted = (items >= FEWEST_ITEMS).tolist()
+    counted = (pack.passage_words >= FEWEST_WORDS).tolist()
 
     found: list[Stretch] = []
     starts: list[int] = pack.text_starts.tolist()

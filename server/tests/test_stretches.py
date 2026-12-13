@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import numpy as np
 
 from core.pack import Column
@@ -41,6 +43,17 @@ def test_short_sentences_neither_break_nor_lengthen_a_stretch() -> None:
     found = longest(plain, (NEW, NEWER), plain, value={NEW: 0.0, NEWER: 0.0})
 
     assert found == [Stretch(0, 0, 2, 2)]
+
+
+def test_a_form_with_two_possible_uses_is_one_word_of_a_sentences_three() -> None:
+    plain = (KNOWN, OTHER, ALSO)
+    two_uses = (FORM, Column("form.other", None), NEW)
+    pack = pack_of(plain, two_uses, plain, grammar={"form", "form.other"}, texts=[range(3)])
+    # The page marks two words in the middle line: the form, and the new word.
+    marked = replace(pack, passage_words=np.array([3, 2, 3], dtype=np.int32))
+    values = np.array([0.0 if c in two_uses else 1.0 for c in pack.columns])
+
+    assert longest_stretches(values, unknowns(values, marked), marked) == [Stretch(0, 0, 2, 2)]
 
 
 def test_grammar_stays_out_of_the_share_known() -> None:

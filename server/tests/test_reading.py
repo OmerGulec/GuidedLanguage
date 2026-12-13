@@ -16,8 +16,7 @@ from core.stretches import Stretch
 from tests.history import TOKYO, at, event
 from tests.packs import everywhere, pack_of
 
-WAKARU, KOTO = "w:1606560", "w:1313580"
-IN_KANA, IN_KANJI, KOTO_IN_KANA = Column(WAKARU, None), Column(WAKARU, "分かる"), Column(KOTO, None)
+TOPIC, CONTRAST = "wa.topic", "wa.contrast"
 
 
 def texts(*sources: int) -> Pack:
@@ -57,35 +56,49 @@ def test_sources_take_turns_whatever_their_stretches() -> None:
     assert next_text(found, pack, state) == found[2]
 
 
+def sentence(*words: int) -> tuple[Column, ...]:
+    return tuple(Column(f"w:{word}", None) for word in words)
+
+
 def test_reading_takes_the_fewest_unknowns_then_the_easiest_and_skips_what_it_may_not_show() -> (
     None
 ):
     pack = pack_of(
-        (IN_KANA,),
-        (IN_KANA, KOTO_IN_KANA),
-        (KOTO_IN_KANA,),
-        (IN_KANJI, KOTO_IN_KANA),
+        sentence(1, 2, 3),
+        sentence(1, 2, 3, 4),
+        sentence(2, 3, 4),
+        sentence(1, 2, 3, 4, 5),
         (),
-        (KOTO_IN_KANA,),
+        sentence(3, 4, 5),
+        # Fewer words than count in a stretch: never offered on its own.
+        sentence(4, 5),
     )
-    unknowns = np.array([1.0, 0.0, 0.0, 2.0, 0.0, 0.0])
-    # The last passage is as easy as the easiest, but may not be shown.
-    shown = np.array([True, True, True, True, True, False])
+    unknowns = np.array([1.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0])
+    # The sixth passage is as easy as the easiest, but may not be shown.
+    shown = np.array([True, True, True, True, True, False, True])
 
     assert next_passages(unknowns, pack, set(), shown, 3) == ("p2", "p1", "p0")
     assert next_passages(unknowns, pack, {"p2"}, shown, 3) == ("p1", "p0", "p3")
     assert next_passages(unknowns, pack, {"p0", "p1", "p2", "p3"}, shown, 3) == ()
 
 
+def test_a_form_with_two_possible_uses_is_one_word_of_a_sentences_three() -> None:
+    two_uses = (Column(TOPIC, None), Column(CONTRAST, None))
+    pack = pack_of((*two_uses, *sentence(1)), (*two_uses, *sentence(1, 2)))
+    # Two words on the page: the form, and the word after it.
+    marked = replace(pack, passage_words=np.array([2, 3], dtype=np.int32))
+
+    assert next_passages(np.zeros(2), marked, set(), everywhere(marked), 2) == ("p1",)
+
+
 def test_a_line_of_a_text_is_not_read_on_its_own() -> None:
-    pack = pack_of((KOTO_IN_KANA,), (KOTO_IN_KANA,), (IN_KANA,), texts=[[0, 2]])
+    pack = pack_of(sentence(1, 2, 3), sentence(1, 2, 4), sentence(1, 2, 5), texts=[[0, 2]])
     unknowns = np.array([0.0, 1.0, 0.0])
 
     assert next_passages(unknowns, pack, set(), everywhere(pack), 3) == ("p1",)
 
 
 # Lines of ten words each, and a line holding only a grammar use.
-TOPIC = "wa.topic"
 LINES = pack_of(
     *[tuple(Column(f"w:{line}-{n}", None) for n in range(10)) for line in range(12)],
     (Column(TOPIC, None),),

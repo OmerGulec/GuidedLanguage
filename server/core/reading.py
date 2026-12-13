@@ -14,7 +14,7 @@ from core.events import Modality
 from core.pack import Pack
 from core.settings import Settings
 from core.state import State, due_cards
-from core.stretches import Stretch
+from core.stretches import FEWEST_WORDS, Stretch
 
 # A text counts as one the learner can read once it holds a stretch this long.
 READABLE = 3
@@ -51,13 +51,14 @@ def next_passages(
     count: int,
 ) -> tuple[str, ...]:
     """The sentences to read on their own next, such as Tatoeba's: the fewest unknowns, then the
-    lowest difficulty (009), skipping those read and those the shell may not show. A line of a
-    text is read in its text, where who says it and what came before make sense of it."""
+    lowest difficulty (009), skipping those read, those the shell may not show and those too short
+    to count in a stretch, which would fill a day of words one word at a time. A line of a text
+    is read in its text, where who says it and what came before make sense of it."""
     difficulty = np.bincount(pack.appearance_passages, minlength=len(pack.passages))
     unread = np.array([passage not in read for passage in pack.passages], dtype=bool)
     alone = np.ones(len(pack.passages), dtype=bool)
     alone[pack.text_lines] = False
-    readable = unread & eligible & alone & (difficulty > 0)
+    readable = unread & eligible & alone & (pack.passage_words >= FEWEST_WORDS)
 
     order = np.lexsort((difficulty, unknowns))
     chosen: list[int] = order[readable[order]][:count].tolist()
