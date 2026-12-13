@@ -2,6 +2,7 @@ from datetime import UTC, datetime
 
 import numpy as np
 
+import console
 from core.candidates import ranked, ranking
 from core.events import Event, Marked
 from core.settings import Settings
@@ -35,4 +36,5 @@ def report() -> None:
 
 
 if __name__ == "__main__":
+    console.use_utf8()
     report()

@@ -3,6 +3,7 @@
 import sys
 from collections import Counter
 
+import console
 from langs.ja.analyser import Analyser
 from langs.ja.grammar import Grammar, check_grammar, read_rules
 from pipeline.lessons import GRAMMAR, read_lessons
@@ -69,6 +70,7 @@ def report() -> None:
 
 
 if __name__ == "__main__":
+    console.use_utf8()
     match sys.argv[1:]:
         case []:
             report()

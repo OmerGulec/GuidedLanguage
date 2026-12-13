@@ -17,6 +17,7 @@ from typing import Literal
 import numpy as np
 from pydantic import BaseModel, ConfigDict, Field
 
+import console
 from core.cards import Card
 from core.events import Event, Introduced, Reviewed
 from core.pack import Word
@@ -302,6 +303,7 @@ def report(dump: Path) -> None:
 
 
 if __name__ == "__main__":
+    console.use_utf8()
     match sys.argv[1:]:
         case ["fetch"]:
             fetch(os.environ[KEY_VARIABLE], DUMP)

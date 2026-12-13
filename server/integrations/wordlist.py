@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
+import console
 from core.candidates import Ranking, offered_item, offers, ranking
 from core.events import Event, Marked
 from core.pack import Word
@@ -134,4 +135,5 @@ def report(path: Path) -> None:
 
 
 if __name__ == "__main__":
+    console.use_utf8()
     report(Path(sys.argv[1]))

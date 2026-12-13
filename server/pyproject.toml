@@ -44,9 +44,9 @@ pythonpath = ["."]
 filterwarnings = ["error::EncodingWarning", "ignore::EncodingWarning:unidic_lite.unidic"]
 
 [tool.importlinter]
-root_packages = ["core", "langs", "store", "pipeline", "integrations", "api", "sim"]
+root_packages = ["core", "langs", "store", "console", "pipeline", "integrations", "api", "sim"]
 
 [[tool.importlinter.contracts]]
 name = "Layers (011)"
 type = "layers"
-layers = ["api | pipeline | integrations | sim", "langs | store", "core"]
+layers = ["api | pipeline | integrations | sim", "langs | store | console", "core"]

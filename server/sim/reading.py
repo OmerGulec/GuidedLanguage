@@ -6,6 +6,7 @@ import sys
 from collections import Counter
 from dataclasses import replace
 
+import console
 from core.candidates import ranking
 from core.pack import Pack
 from core.settings import Settings
@@ -77,4 +78,5 @@ def tatoeba_only(pack: Pack) -> Pack:
 
 
 if __name__ == "__main__":
+    console.use_utf8()
     report()

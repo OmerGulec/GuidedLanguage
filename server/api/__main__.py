@@ -9,6 +9,7 @@ import sys
 
 import uvicorn
 
+import console
 from api.app import create_app, now
 from api.web import BUILD
 from store.paths import PACK, USERS
@@ -17,6 +18,7 @@ EVERY_ADDRESS = "0.0.0.0"
 DEFAULT_PORT = 8000
 
 if __name__ == "__main__":
+    console.use_utf8()
     match sys.argv[1:]:
         case []:
             port = DEFAULT_PORT

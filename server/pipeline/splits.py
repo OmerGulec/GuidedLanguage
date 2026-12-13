@@ -11,6 +11,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
+import console
 from langs.ja.content import rows
 from pipeline.lessons import GRAMMAR
 
@@ -89,6 +90,7 @@ def write_splits(weights: Mapping[str, float], path: Path, source: str) -> None:
 
 
 if __name__ == "__main__":
+    console.use_utf8()
     match sys.argv[1:]:
         case [primary, *others]:
             labels = read_labels(Path(primary))

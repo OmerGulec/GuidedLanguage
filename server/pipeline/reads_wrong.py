@@ -7,6 +7,7 @@ many learners said so, the text, its source and where the source has it.
 import sqlite3
 from collections.abc import Mapping
 
+import console
 from store.database import open_database
 from store.events import reads_wrong
 from store.paths import PACK, USERS
@@ -29,5 +30,6 @@ def listing(flagged: Mapping[str, int], texts: sqlite3.Connection) -> list[str]:
 
 
 if __name__ == "__main__":
+    console.use_utf8()
     for line in listing(reads_wrong(open_database(USERS)), open_texts(PACK)):
         print(line)

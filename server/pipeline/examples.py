@@ -9,6 +9,7 @@ import sys
 
 import numpy as np
 
+import console
 from core.passages import columns_showing, examples
 from core.unknowns import unknowns
 from store.pack import read_eligible, read_pack
@@ -40,6 +41,7 @@ def show(item: str, count: int) -> None:
 
 
 if __name__ == "__main__":
+    console.use_utf8()
     match sys.argv[1:]:
         case [item]:
             show(item, DEFAULT_COUNT)

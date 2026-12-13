@@ -2,6 +2,7 @@ from dataclasses import replace
 
 import numpy as np
 
+import console
 from core.candidates import ranking
 from core.plan import Situation
 from core.settings import Settings
@@ -50,4 +51,5 @@ def report() -> None:
 
 
 if __name__ == "__main__":
+    console.use_utf8()
     report()

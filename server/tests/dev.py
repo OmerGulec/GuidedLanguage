@@ -20,6 +20,7 @@ import numpy as np
 import uvicorn
 from numpy.typing import NDArray
 
+import console
 from api.app import create_app, now
 from api.web import BUILD
 from core.candidates import Ranking, ranking
@@ -118,6 +119,7 @@ def learner_database(name: str, pack: Path, folder: Path, today: datetime) -> Pa
 
 
 if __name__ == "__main__":
+    console.use_utf8()
     match sys.argv[1:]:
         case [name] if name in LEARNERS:
             port, pack = DEFAULT_PORT, PACK

@@ -9,6 +9,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import console
 from api.app import create_app
 
 
@@ -19,6 +20,7 @@ def schema(pack: Path) -> str:
 
 
 if __name__ == "__main__":
+    console.use_utf8()
     match sys.argv[1:]:
         case [pack]:
             sys.stdout.write(schema(Path(pack)))

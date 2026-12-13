@@ -18,6 +18,7 @@ import numpy as np
 from numpy.typing import NDArray
 from pydantic import BaseModel, ConfigDict
 
+import console
 from core.candidates import Ranking, ranked, ranking
 from core.pack import Pack, Passage
 from core.passages import SETTLED
@@ -236,6 +237,7 @@ def _write_lines(path: Path, lines: Sequence[Mapping[str, object]]) -> None:
 
 
 if __name__ == "__main__":
+    console.use_utf8()
     match sys.argv[1:]:
         case ["choose", name, parts]:
             choose(name, int(parts))

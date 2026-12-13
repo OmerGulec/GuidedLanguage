@@ -3,6 +3,7 @@ whole, as the first translation batch holds them."""
 
 from pathlib import Path
 
+import console
 from pipeline.chats import TRANSLATIONS, read_translations
 from store.pack import sample_pack
 from store.paths import PACK
@@ -13,6 +14,7 @@ FIRST_BATCH = "001.tsv"
 
 
 if __name__ == "__main__":
+    console.use_utf8()
     chats = read_translations(TRANSLATIONS, FIRST_BATCH)
     sample_pack(PACK, FIXTURE, EVERY, chats)
     print(f"written {FIXTURE}")

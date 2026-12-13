@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import assert_never
 
+import console
 from api.app import now
 from api.events import ORIGIN
 from core.events import Event, Marked
@@ -66,6 +67,7 @@ def mark_known(
 
 
 if __name__ == "__main__":
+    console.use_utf8()
     match sys.argv[1:]:
         case [email, *items] if items:
             result = mark_known(open_database(USERS), email, items, read_grammar(PACK), now())

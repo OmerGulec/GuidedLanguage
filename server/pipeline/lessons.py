@@ -15,6 +15,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
+import console
 from langs.ja.content import rows
 from store.paths import CONTENT
 
@@ -170,6 +171,7 @@ def report(folder: Path) -> None:
 
 
 if __name__ == "__main__":
+    console.use_utf8()
     match sys.argv[1:]:
         case []:
             report(GRAMMAR)

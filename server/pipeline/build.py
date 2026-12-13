@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
+import console
 from core.pack import (
     Column,
     GrammarItem,
@@ -338,4 +339,5 @@ def label(word: Word) -> str:
 
 
 if __name__ == "__main__":
+    console.use_utf8()
     build()
