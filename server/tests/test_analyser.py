@@ -44,6 +44,36 @@ def test_kanji_surface_keeps_its_kanji_spelling(analyser: Analyser, lexicon: Lex
     assert found == Link(item("分かる", "わかる"), "分かる", phonetic=False)
 
 
+def test_a_word_is_found_as_spelled_with_katakana_or_as_written_in_kana(
+    analyser: Analyser,
+) -> None:
+    # As JMdict lists them: 筋トレ, a spelling with katakana in it; つくね, a dish the analyser
+    # reads as a form of 捏ねる.
+    training = Entry(
+        2112490,
+        ("筋トレ",),
+        ("きんトレ",),
+        (("strength training",),),
+        frozenset({"n"}),
+        False,
+        "thing",
+    )
+    dish = Entry(
+        1567400, ("捏ね",), ("つくね",), (("meatball",),), frozenset({"n"}), False, "thing"
+    )
+    knead = Entry(
+        1567410, ("捏ねる",), ("こねる",), (("to knead",),), frozenset({"v1"}), False, "action"
+    )
+    lexicon = Lexicon([training, dish, knead], READINGS)
+
+    assert links(analyser, lexicon, "筋トレに行く。")["筋トレ"] == Link(
+        word(training).id, "筋トレ", False
+    )
+    assert links(analyser, lexicon, "つくねを食べた。")["つくね"] == Link(
+        word(dish).id, "つくね", True
+    )
+
+
 def test_reading_separates_words_that_share_a_spelling(lexicon: Lexicon) -> None:
     for reading in ("わたし", "あたし"):
         token = Token(

@@ -126,6 +126,12 @@ def is_kana(text: str) -> bool:
     return all("ぁ" <= c <= "ゖ" or "ァ" <= c <= "ヺ" or c == "ー" for c in text)
 
 
+def _filed(form: str) -> str:
+    """How the lexicon files a form: kana as hiragana, a spelling with kanji as written, so that
+    筋トレ is not looked up as 筋とれ."""
+    return hiragana(form) if is_kana(form) else form
+
+
 class _Tagger(Protocol):
     def __call__(self, text: str) -> list[_Node]: ...
 
@@ -248,8 +254,11 @@ class Lexicon:
         return None
 
     def _listed(self, compound: Token) -> Entry | None:
-        form = hiragana(compound.base) if is_kana(compound.base) else compound.base
-        entries = [e for e in self._by_form.get(form, ()) if SET_PHRASE not in e.parts_of_speech]
+        entries = [
+            e
+            for e in self._by_form.get(_filed(compound.base), ())
+            if SET_PHRASE not in e.parts_of_speech
+        ]
         # Sounds change where words join (日曜日 is にちようび, not にちようひ), so the reading only
         # chooses between entries that share the spelling.
         return min(
@@ -263,10 +272,20 @@ class Lexicon:
         # forms first would pick whichever entry shares the reading and has the lowest id.
         for reading in self.readings(token):
             for forms in ((token.lemma,), (token.base, token.surface)):
-                found = {e.id: e for f in forms for e in self._by_form.get(hiragana(f), ())}
+                found = {e.id: e for f in forms for e in self._by_form.get(_filed(f), ())}
                 heard = [e for e in found.values() if reading in map(hiragana, e.readings)]
                 if heard:
                     return self._best(heard, token)
+
+        # Kana the analyser took for another word, as つくね (a dish) for a form of 捏ねる, may
+        # still be a word as written.
+        if is_kana(token.surface):
+            written = hiragana(token.surface)
+            heard = [
+                e for e in self._by_form.get(written, ()) if written in map(hiragana, e.readings)
+            ]
+            if heard:
+                return self._best(heard, token)
         return None
 
     def _best(self, entries: list[Entry], token: Token) -> Entry:
@@ -280,7 +299,11 @@ class Lexicon:
             return Link(self.unresolved(token).id, token.base, phonetic)
         if phonetic:
             readings = self.readings(token)
-            spelling = next((r for r in entry.readings if hiragana(r) in readings), token.base)
+            heard = next((r for r in entry.readings if hiragana(r) in readings), None)
+            written = next(
+                (r for r in entry.readings if hiragana(r) == hiragana(token.surface)), None
+            )
+            spelling = heard or written or token.base
         else:
             spelling = token.base if token.base in entry.spellings else token.lemma
         return Link(word(entry).id, spelling, phonetic)
