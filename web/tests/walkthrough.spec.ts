@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 import type { Reading } from '../src/api/client';
 import { QUESTIONS } from '../src/features/study/wording';
-import { Walk } from './walk';
+import { Walk, ZONE } from './walk';
 
 const REVIEWS_WALKED = 8;
 // Texts tried in turn for one that goes on past its stretch.
@@ -17,6 +17,8 @@ const DAY = 24 * 60 * 60 * 1000;
 // Words chosen with Learn this that a day teaches first (009).
 const CHOSEN_A_DAY = 3;
 const CHOSEN_IN = 'Where you chose to learn it:';
+// How long a change on You may take to be saved, so a change never sent fails fast.
+const SAVING = 10_000;
 
 // A new learner's first three days: each day's New, met and then checked.
 const FIRST_DAYS = ['day-zero', 'second-day', 'third-day'] as const;
@@ -339,5 +341,90 @@ test("library: sentences on their own before texts open, the day's reading count
 
 	const today = await phone.request.get(new URL('/api/today', phone.url()).href);
 	expect((await today.json()).reading).toBe(0);
+	await walk.end();
+});
+
+test('you: how Japanese is shown, the day\'s amounts, then signing out', async ({
+	browser
+}, info) => {
+	const walk = await Walk.start(browser, 'three-months', info.outputPath('video'));
+	const phone = walk.phone;
+	const words = phone.locator('main .word');
+	const rubies = phone.locator('main rt');
+	const colours = async (status: string): Promise<Set<string>> =>
+		new Set(
+			await phone
+				.locator(`main .word${status}`)
+				.evaluateAll((spans) => spans.map((span) => getComputedStyle(span).color))
+		);
+	const saving = async (action: () => Promise<void>): Promise<void> => {
+		const saved = phone.waitForResponse(
+			(r) => r.url().endsWith('/api/settings') && r.request().method() === 'PUT',
+			{ timeout: SAVING }
+		);
+		await action();
+		await saved;
+	};
+	const choose = (group: string, option: string): Promise<void> =>
+		saving(() => phone.getByRole('group', { name: group }).getByLabel(option).check());
+
+	// The Library as a learner first finds it: each word in the ink of what it does.
+	await walk.open('/library');
+	await expect(words.first()).toBeVisible();
+	const inked = (await colours('.known')).size;
+	expect(inked).toBeGreaterThan(1);
+	const readOverUnknown = await rubies.count();
+
+	await walk.open('/you');
+	await walk.expectPlainWords();
+	await walk.shot('you-1-settings');
+
+	// Coloured by what the learner knows: every known word in ink, unknown ones red, whatever
+	// they do; and still underlined.
+	await choose('Colour', 'What you know');
+	await walk.shot('you-2-by-knowledge');
+	await walk.open('/library');
+	expect((await colours('.known')).size).toBe(1);
+	const unknown = await colours('.unknown');
+	expect(unknown.size).toBe(1);
+	expect([...unknown][0]).not.toBe([...(await colours('.known'))][0]);
+	await expect(phone.locator('main .word.unknown').first()).toHaveCSS(
+		'text-decoration-line',
+		'underline'
+	);
+	await walk.shot('you-3-library-by-knowledge');
+
+	// No colour at all, and readings over every word in kanji: more readings than over the
+	// words not known yet; then none.
+	await walk.open('/you');
+	await choose('Colour', 'None');
+	await choose('Readings over kanji', 'Over every word in kanji');
+	await walk.open('/library');
+	expect((await colours('')).size).toBe(1);
+	expect(await rubies.count()).toBeGreaterThan(readOverUnknown);
+	await walk.shot('you-4-library-plain');
+	await walk.open('/you');
+	await choose('Readings over kanji', 'None');
+	await walk.open('/library');
+	await expect(words.first()).toBeVisible();
+	await expect(rubies).toHaveCount(0);
+
+	// The day's amounts reach Today at once, and the device's time zone is a press away.
+	await walk.open('/you');
+	const budget = phone.getByLabel('New words and grammar a day');
+	await budget.fill('3');
+	await saving(() => budget.blur());
+	await saving(() => phone.getByRole('button', { name: `Use this device's, ${ZONE}` }).click());
+	await expect(phone.getByText(ZONE, { exact: true })).toBeVisible();
+	await walk.open('/');
+	await expect(phone.getByRole('listitem').filter({ hasText: 'New' })).toContainText('3 items');
+	await walk.shot('you-5-today');
+
+	// Signing out ends the session for good.
+	await walk.open('/you');
+	await phone.getByRole('button', { name: 'Sign out' }).click();
+	await phone.waitForURL(/\/sign-in$/);
+	const today = await phone.request.get(new URL('/api/today', phone.url()).href);
+	expect(today.status()).toBe(401);
 	await walk.end();
 });

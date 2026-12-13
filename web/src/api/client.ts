@@ -47,6 +47,10 @@ export async function signIn(email: string, password: string): Promise<'signed i
 	return response === SIGNED_OUT ? 'refused' : 'signed in';
 }
 
+export async function signOut(): Promise<void> {
+	await call('/api/session', { method: 'DELETE' });
+}
+
 export function today(): Promise<Today | SignedOut> {
 	return read<Today>('/api/today');
 }

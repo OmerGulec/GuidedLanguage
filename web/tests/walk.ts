@@ -8,8 +8,10 @@ import { devices, expect, type Browser, type BrowserContext, type Page } from '@
 import { DONE } from '../src/features/study/wording';
 import { address, type Learner } from './learners';
 
-const PHONE = devices['iPhone 13'];
-const DESKTOP = { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 };
+// The learner's devices keep a time zone other than the server's default, as most will.
+export const ZONE = 'Europe/Istanbul';
+const PHONE = { ...devices['iPhone 13'], timezoneId: ZONE };
+const DESKTOP = { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, timezoneId: ZONE };
 // A person's pace, so the recording can be followed.
 const LOOK = 1200;
 const EMAIL = 'learner@example.com';
@@ -78,8 +80,9 @@ export class Walk {
 		// A phone scrolls inside the screen, so what lies below the keys needs a shot of its own.
 		const main = this.phone.locator('main');
 		if (await main.evaluate((m) => m.scrollHeight > m.clientHeight)) {
-			// The keys must show that the screen runs on below them.
-			await expect(main.locator('.actions')).toHaveClass(/more/);
+			// Keys held at the bottom must show that the screen runs on below them.
+			const keys = main.locator('.actions');
+			if ((await keys.count()) > 0) await expect(keys).toHaveClass(/more/);
 			await main.evaluate((m) => m.scrollTo(0, m.scrollHeight));
 			await this.phone.screenshot({ path: `${this.shots}/${name}-phone-below.png` });
 			await main.evaluate((m) => m.scrollTo(0, 0));
@@ -193,7 +196,9 @@ async function signIn(page: Page, base: string): Promise<void> {
 
 /** Does what leads to a new screen, then waits until the screen has drawn what the server sent. */
 async function loading(page: Page, action: () => Promise<unknown>): Promise<void> {
-	const answered = page.waitForResponse((r) => /\/api\/(study\/next|today|reader\/next)/.test(r.url()));
+	const answered = page.waitForResponse((r) =>
+		/\/api\/(study\/next|today|reader\/next|settings)/.test(r.url())
+	);
 	await action();
 	await answered;
 	await page.waitForFunction(() => {
