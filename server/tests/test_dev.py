@@ -1,4 +1,5 @@
 import os
+from contextlib import closing
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -53,16 +54,16 @@ def test_another_pack_or_learner_is_simulated_anew(tmp_path: Path) -> None:
     pack.write_bytes(b"pack")
     kept = fingerprint(LEARNER, pack)
 
-    rebuilt = pack.stat().st_mtime_ns + 1
-    os.utime(pack, ns=(rebuilt, rebuilt))
+    rebuilt = pack.stat().st_mtime + 1
+    os.utime(pack, (rebuilt, rebuilt))
 
     assert fingerprint(LEARNER, pack) != kept
     assert fingerprint("three-months", pack) != fingerprint(LEARNER, pack)
 
 
 def events_in(path: Path) -> list[Event]:
-    db = open_database(path)
-    token = sign_in(db, EMAIL, PASSWORD, NOW)
-    account = None if token is None else account_of(db, token, NOW)
-    assert account is not None
-    return [found for _, found in history(db, account)]
+    with closing(open_database(path)) as db:
+        token = sign_in(db, EMAIL, PASSWORD, NOW)
+        account = None if token is None else account_of(db, token, NOW)
+        assert account is not None
+        return [found for _, found in history(db, account)]
