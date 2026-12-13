@@ -4,7 +4,7 @@ from typing import Literal
 
 from core.candidates import candidates, ranking
 from core.cards import Card
-from core.events import Event, Introduced, LookedUp, Marked, Reviewed
+from core.events import Chosen, Event, Introduced, LookedUp, Marked, Reviewed
 from core.pack import Column, GrammarItem
 from core.plan import Plan, Situation, plan
 from core.settings import Settings
@@ -159,6 +159,44 @@ def test_a_lookup_makes_the_first_rung_due_the_next_day() -> None:
     history = [*learned(RECOGNIZE), event(at(3, 12), LookedUp(WAKARU, "p0", "分かる", "分かる。"))]
     assert RECOGNIZE not in planned(history, 3).reviews
     assert RECOGNIZE in planned(history, 4).reviews
+
+
+# Five words, the first the most frequent.
+WORDS = tuple(f"w:{n}" for n in range(1, 6))
+WORDS_PACK = pack_of(*((Column(word, None),) for n, word in enumerate(WORDS) for _ in range(5 - n)))
+WORDS_RANKING = ranking(WORDS_PACK, TOKYO, everywhere(WORDS_PACK))
+
+
+def first_card(word: str) -> str:
+    return Card((word,), None, "recognize").id
+
+
+def words_plan(history: list[Event], day: int, hour: int = 20) -> tuple[str, ...]:
+    settings = replace(TOKYO, new_budget=4)
+    state = derive(history, settings)
+    return plan(
+        state, WORDS_PACK, WORDS_RANKING, "reader", Situation(), settings, at(day, hour)
+    ).new
+
+
+def test_chosen_words_come_first_the_next_day_three_a_day_in_the_order_chosen() -> None:
+    chosen = [event(at(1, 9), Chosen(word, "p0")) for word in reversed(WORDS[1:])]
+    assert words_plan(chosen, 1) == tuple(map(first_card, WORDS[:4]))
+    assert words_plan(chosen, 2) == tuple(map(first_card, (*WORDS[:1:-1], WORDS[0])))
+
+    learned = [
+        *chosen,
+        event(at(2, 9), Introduced(WORDS[4], "new")),
+        review(first_card(WORDS[4]), 2),
+    ]
+    assert words_plan(learned, 2) == tuple(map(first_card, (WORDS[3], WORDS[2], WORDS[0])))
+    assert words_plan(learned, 3)[:3] == tuple(map(first_card, WORDS[3:0:-1]))
+
+
+def test_a_chosen_word_met_but_not_yet_asked_keeps_its_place() -> None:
+    chosen = [event(at(1, 9), Chosen(WORDS[4], "p0"))]
+    met = [*chosen, event(at(2, 9), Introduced(WORDS[4], "new"))]
+    assert words_plan(met, 2)[0] == first_card(WORDS[4])
 
 
 # Grammar: a system, a formation built on it, a frequent use built on the formation, a use

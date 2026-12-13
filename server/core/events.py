@@ -66,6 +66,15 @@ class Skipped:
 
 
 @dataclass(frozen=True, slots=True)
+class Chosen:
+    """Learn this, on a word not met yet (009)."""
+
+    item: str
+    # The line it was looked up in, a second example when it is taught.
+    passage: str
+
+
+@dataclass(frozen=True, slots=True)
 class Marked:
     item: str
     status: Literal["known", "ignored", "unknown"]
@@ -79,7 +88,16 @@ class Retracted:
 
 
 type Payload = (
-    Introduced | Reviewed | LookedUp | Read | Exercised | Missed | Skipped | Marked | Retracted
+    Introduced
+    | Reviewed
+    | LookedUp
+    | Read
+    | Exercised
+    | Missed
+    | Skipped
+    | Chosen
+    | Marked
+    | Retracted
 )
 
 

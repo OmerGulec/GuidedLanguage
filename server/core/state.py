@@ -7,6 +7,7 @@ from typing import Literal, assert_never
 from core.cards import FIRST_RUNGS, Card
 from core.days import end_of, study_day
 from core.events import (
+    Chosen,
     Event,
     Exercised,
     Introduced,
@@ -26,6 +27,9 @@ from core.settings import Settings
 STARTING_DIFFICULTY = 5.0
 # Marks nobody has checked: their first review comes sooner (014).
 DOUBTFUL = frozenset({"hand", "course"})
+# Words chosen with Learn this wait at most this many at once; frequency keeps the rest of each
+# day (009).
+MOST_WAITING = 20
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,6 +47,15 @@ class Mark:
     status: Literal["known", "ignored"]
     at: datetime
     reason: Literal["hand", "placement", "course", "import"]
+
+
+@dataclass(frozen=True, slots=True)
+class Choice:
+    """A word chosen with Learn this (009)."""
+
+    # The line it was looked up in.
+    passage: str
+    day: date
 
 
 @dataclass(frozen=True, slots=True)
@@ -67,10 +80,12 @@ class State:
     # The cards due as each study day began, among days with events; past a set number they
     # halve the day's reading (013).
     due: Mapping[date, int]
+    # Words chosen with Learn this, in the order chosen (009).
+    chosen: Mapping[str, Choice]
 
 
 NOTHING_READ: Mapping[Modality, Mapping[str, date]] = {"reading": {}, "listening": {}}
-EMPTY = State({}, {}, {}, {}, NOTHING_READ, NOTHING_READ, {}, {}, {}, (), {})
+EMPTY = State({}, {}, {}, {}, NOTHING_READ, NOTHING_READ, {}, {}, {}, (), {}, {})
 
 
 def derive(events: Iterable[Event], settings: Settings) -> State:
@@ -98,6 +113,7 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
     shown = dict(state.shown)
     reads = list(state.reads)
     due = dict(state.due)
+    chosen = dict(state.chosen)
 
     for event in sorted(events, key=lambda e: (e.at, e.id)):
         day = study_day(event.at, settings)
@@ -153,7 +169,14 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                 _record_shown(shown, Card.parse(card).items, passage)
             case Skipped(text=text):
                 skipped[text] = day
-            case Exercised() | Retracted():
+            case Chosen(item=item, passage=passage) if (
+                item not in introduced
+                and item not in marks
+                and item not in chosen
+                and len(_waiting(chosen, cards, marks)) < MOST_WAITING
+            ):
+                chosen[item] = Choice(passage, day)
+            case Exercised() | Chosen() | Retracted():
                 pass
             case _:
                 assert_never(event.payload)
@@ -170,7 +193,20 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
         shown,
         tuple(reads),
         due,
+        chosen,
     )
+
+
+def waiting(state: State) -> list[str]:
+    """Words chosen with Learn this whose cards have not begun, in the order chosen (009)."""
+    return _waiting(state.chosen, state.cards, state.marks)
+
+
+def _waiting(
+    chosen: Mapping[str, Choice], cards: Mapping[str, CardState], marks: Mapping[str, Mark]
+) -> list[str]:
+    learned = {item for card in cards for item in Card.parse(card).items}
+    return [item for item in chosen if item not in learned and item not in marks]
 
 
 def due_cards(

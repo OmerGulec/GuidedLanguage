@@ -2,6 +2,7 @@ from collections import Counter
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
+from itertools import chain
 
 from core.candidates import LADDER_OF, Ranking, offers, showable
 from core.cards import FIRST_RUNGS, LADDERS, RUNGS, Card, Goal, ladder
@@ -10,7 +11,7 @@ from core.events import Modality
 from core.pack import Pack
 from core.reading import words_left
 from core.settings import Settings
-from core.state import State, starting
+from core.state import State, starting, waiting
 
 LISTENING_GOALS: frozenset[Goal] = frozenset({"listener", "complete"})
 
@@ -66,8 +67,13 @@ def plan(
         card.rung in FIRST_RUNGS and card.items[0] in ranking.grammar for card in learned_today
     )
     grammar_left = max(0, settings.grammar_cap - grammar_started - len(formations_today))
+    chosen_started = sum(
+        card.rung in FIRST_RUNGS and card.items[0] in state.chosen for card in learned_today
+    )
+    chosen = _chosen(state, ranking, goal, today, settings.chosen_per_day - chosen_started)
+    ranked = (offer for offer in offers(state, ranking, goal) if offer not in chosen)
     new: list[str] = []
-    for offer in offers(state, ranking, goal):
+    for offer in chain(chosen, ranked):
         if allowance[True] == 0 and allowance[False] == 0:
             break
         card = None if _formation(offer, ranking) else Card.parse(offer)
@@ -95,6 +101,20 @@ def plan(
         new=tuple(new),
         reading=reading,
     )
+
+
+def _chosen(state: State, ranking: Ranking, goal: Goal, today: date, room: int) -> list[str]:
+    """First cards of words chosen with Learn this on an earlier study day, in the order chosen,
+    as many as the day has room for: they come first among new words (009)."""
+    first = ladder("word", goal)[0].name
+    cards: list[str] = []
+    for item in waiting(state):
+        if len(cards) >= room:
+            break
+        teachable = item in ranking.examples and item not in ranking.grammar
+        if state.chosen[item].day < today and teachable:
+            cards.append(Card((item,), ranking.spellings.get(item), first).id)
+    return cards
 
 
 def _formation(offer: str, ranking: Ranking) -> bool:

@@ -1,10 +1,20 @@
 import random
 from datetime import datetime, timedelta
 
-from core.events import Event, Introduced, LookedUp, Missed, Read, Retracted, Reviewed
+from core.events import (
+    Chosen,
+    Event,
+    Introduced,
+    LookedUp,
+    Marked,
+    Missed,
+    Read,
+    Retracted,
+    Reviewed,
+)
 from core.memory import recall
 from core.settings import Settings
-from core.state import State, derive
+from core.state import MOST_WAITING, State, derive, waiting
 from core.values import value
 from tests.history import TOKYO, at, event
 
@@ -128,3 +138,34 @@ def test_lookup_makes_the_item_due_next_study_day_until_reviewed() -> None:
 
     reviewed = derive([passed(at(1, 9)), lookup, passed(at(3, 9))], TOKYO)
     assert ITEM not in reviewed.made_due
+
+
+def test_twenty_chosen_words_wait_at_most_and_a_word_already_met_is_never_chosen() -> None:
+    words = [f"w:{n}" for n in range(MOST_WAITING + 2)]
+    met = [
+        event(at(1, 8), Introduced(words[0], "new")),
+        event(at(1, 8), Marked(words[1], "known", "hand")),
+    ]
+    chosen = [
+        event(at(1, 9) + timedelta(minutes=n), Chosen(word, "p0")) for n, word in enumerate(words)
+    ]
+    assert waiting(derive([*met, *chosen], TOKYO)) == words[2 : MOST_WAITING + 2]
+
+    full = [
+        event(at(1, 9) + timedelta(minutes=n), Chosen(word, "p0")) for n, word in enumerate(words)
+    ]
+    assert waiting(derive(full, TOKYO)) == words[:MOST_WAITING]
+
+    begun = [
+        *full,
+        passed_card(words[0], at(2, 9)),
+        event(at(2, 9), Marked(words[1], "known", "hand")),
+    ]
+    assert waiting(derive([*begun, event(at(2, 10), Chosen(words[-1], "p0"))], TOKYO)) == [
+        *words[2:MOST_WAITING],
+        words[-1],
+    ]
+
+
+def passed_card(item: str, when: datetime) -> Event:
+    return event(when, Reviewed(f"{item}/recognize", passed=True, method="self"))

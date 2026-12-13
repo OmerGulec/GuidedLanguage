@@ -9,6 +9,7 @@ from datetime import datetime
 from pydantic import TypeAdapter
 
 from core.events import (
+    Chosen,
     Event,
     Exercised,
     Introduced,
@@ -33,6 +34,7 @@ _KINDS: tuple[type[Payload], ...] = (
     Exercised,
     Missed,
     Skipped,
+    Chosen,
     Marked,
     Retracted,
 )
