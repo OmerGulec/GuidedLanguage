@@ -1,5 +1,7 @@
 # Working on GuidedLanguage
 
+It runs on the owner's Windows PC, in PowerShell; ignore the WSL rules in the owner's `workstation` repository, which are superseded.
+
 Decisions live in `docs/decisions/`. Read the ones your change touches before writing code.
 Where things stand, what is next and how we work: `docs/status.md`. Keep it current.
 
