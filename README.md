@@ -24,7 +24,7 @@ the pack, `data\packs\ja\pack.sqlite` (about 6 minutes on this PC, downloads inc
 are kept, so a rebuild skips them). `npm run api` writes the API's types for the web app;
 `npm run build` writes the web app to `web\build\`.
 
-Make your account once (it asks for a password):
+Make your account once (it asks for a password twice; nothing shows as you type):
 
 ```powershell
 cd D:\Projects\GuidedLanguage\server
