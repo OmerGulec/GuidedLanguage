@@ -44,7 +44,11 @@ on the home network can open `http://<this PC's address>:8000`.
 
 Checks, before every commit (from `server\`): `uv run ruff check .`, `uv run ruff format --check .`,
 `uv run pyright`, `uv run lint-imports`, `uv run python -X warn_default_encoding -m pytest`. The
-web app: `npm run check` in `web\`.
+web app: `npm run check` in `web\`. The running app, recorded on a phone and a desktop screen:
+`npm run walkthrough` in `web\` (several minutes; four learner servers of about 3 GB each).
+
+If a server is running when the pack is rebuilt, the build leaves the new pack as
+`data\packs\ja\pack.partial` and says so: stop the server and rename it to `pack.sqlite`.
 
 ## Needs
 
@@ -53,6 +57,9 @@ web app: `npm run check` in `web\`.
 - **Node 26** (26.15.0 here, `C:\Node`); `web\package.json` refuses any other major version.
   Packages are pinned in `web\package-lock.json`.
 - **Git**, which the pack build uses to fetch the chat corpora.
+- For the walkthrough, **Playwright's Chromium** at the build `@playwright/test` names
+  (`npx playwright install chromium`; here in `C:\Playwright`, with `PLAYWRIGHT_BROWSERS_PATH`
+  set to it for the user).
 - A Japanese serif for the web app: Yu Mincho and BIZ UDMincho come with Windows.
 - No GPU.
 - The Renshuu import reads its read-only key from the environment variable `read_only_renshuu`;
