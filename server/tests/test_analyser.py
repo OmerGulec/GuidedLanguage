@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 from core.pack import passage_id
-from langs.ja.analyser import Analyser, Lexicon, Link, Token, read_readings, word
+from langs.ja.analyser import Analyser, Lexicon, Link, Token, names, read_readings, word
 from langs.ja.checks import check_links
 from langs.ja.dictionary import Entry, read_jmdict
 
@@ -115,6 +115,17 @@ def test_katakana_loanword_is_a_phonetic_spelling(analyser: Analyser, lexicon: L
 def test_names_numbers_and_particles_are_not_words(analyser: Analyser, lexicon: Lexicon) -> None:
     assert list(links(analyser, lexicon, "東京に行く。")) == ["行く"]
     assert links(analyser, lexicon, "三") == {}
+
+
+def test_a_name_stays_a_name_unless_a_dictionary_word_takes_it_in(
+    analyser: Analyser, lexicon: Lexicon
+) -> None:
+    def named(text: str) -> list[str]:
+        tokens = analyser.tokens(text)
+        return [name.surface for name in names(tokens, list(lexicon.words(tokens)))]
+
+    assert named("トムは東京に住んでいる。") == ["トム", "東京"]
+    assert named("日本語を話す。") == []
 
 
 def test_unknown_word_gets_an_unresolved_item(analyser: Analyser, lexicon: Lexicon) -> None:

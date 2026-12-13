@@ -13,10 +13,12 @@ from store.pack import (
     write_pack,
 )
 from store.texts import (
+    Name,
     Page,
     Ruby,
     open_texts,
     read_line_translations,
+    read_names,
     read_page,
     read_page_ruby,
     read_roles,
@@ -118,6 +120,7 @@ def test_texts_for_the_learner_come_back_as_written(tmp_path: Path) -> None:
         {"a": [drink]},
         {"田中さん": [name]},
         {("rpc-1", 0): "Drink.", ("rpc-1", 2): "I'm drinking."},
+        {"b": [Name(0, 2, "うん")]},
     )
 
     db = open_texts(path)
@@ -132,6 +135,8 @@ def test_texts_for_the_learner_come_back_as_written(tmp_path: Path) -> None:
     assert read_ruby(db, "a") == [drink]
     assert read_page_ruby(db, "田中さん") == [name]
     assert read_page_ruby(db, "田中") == []
+    assert read_names(db, "b") == [Name(0, 2, "うん")]
+    assert read_names(db, "a") == []
     assert read_text(db, "rpc-1") == chat
     assert read_text(db, "mpc-A1") == undated
     assert read_text(db, "rpc-2") is None

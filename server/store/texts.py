@@ -40,6 +40,15 @@ class Ruby:
     word: Column | None
 
 
+@dataclass(frozen=True, slots=True)
+class Name:
+    """A name at a span of a passage, with how it is read there."""
+
+    start: int
+    end: int
+    reading: str
+
+
 def write_texts(
     path: Path,
     translations: Mapping[str, str],
@@ -48,6 +57,7 @@ def write_texts(
     ruby: Mapping[str, Sequence[Ruby]],
     page_ruby: Mapping[str, Sequence[Ruby]],
     line_translations: Mapping[tuple[str, int], str],
+    names: Mapping[str, Sequence[Name]],
 ) -> None:
     """Ruby is kept per passage, and per run of Japanese in the pages' text. A text's lines keep
     their own translations, since one sentence may say different things in different texts."""
@@ -85,6 +95,14 @@ def write_texts(
         db.executemany(
             "INSERT INTO page_ruby VALUES (?, ?, ?, ?, ?, ?)",
             (_ruby_row(text, r) for text, found in page_ruby.items() for r in found),
+        )
+        db.executemany(
+            "INSERT INTO names VALUES (?, ?, ?, ?)",
+            (
+                (passage, name.start, name.end, name.reading)
+                for passage, found in names.items()
+                for name in found
+            ),
         )
         db.commit()
 
@@ -198,6 +216,13 @@ def read_ruby(db: sqlite3.Connection, passage: str) -> list[Ruby]:
         (passage,),
     ).fetchall()
     return [_ruby(*row) for row in rows]
+
+
+def read_names(db: sqlite3.Connection, passage: str) -> list[Name]:
+    rows = db.execute(
+        "SELECT start, end, reading FROM names WHERE passage = ? ORDER BY start", (passage,)
+    ).fetchall()
+    return [Name(*row) for row in rows]
 
 
 def read_page_ruby(db: sqlite3.Connection, text: str) -> list[Ruby]:

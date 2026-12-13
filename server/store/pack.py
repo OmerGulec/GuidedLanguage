@@ -57,6 +57,11 @@ CREATE TABLE ruby (
     kana TEXT NOT NULL, item TEXT, spelling TEXT
 );
 CREATE INDEX ruby_by_passage ON ruby (passage);
+CREATE TABLE names (
+    passage TEXT NOT NULL REFERENCES passages, start INTEGER NOT NULL, end INTEGER NOT NULL,
+    reading TEXT NOT NULL
+);
+CREATE INDEX names_by_passage ON names (passage);
 CREATE TABLE page_ruby (
     text TEXT NOT NULL, start INTEGER NOT NULL, end INTEGER NOT NULL, kana TEXT NOT NULL,
     item TEXT, spelling TEXT
@@ -152,6 +157,7 @@ def sample_pack(source: Path, target: Path, every: int, texts: Iterable[str]) ->
             INSERT INTO senses SELECT * FROM source.senses WHERE word IN (SELECT id FROM words);
             INSERT INTO pages SELECT * FROM source.pages;
             INSERT INTO ruby SELECT * FROM source.ruby WHERE passage IN (SELECT id FROM passages);
+            INSERT INTO names SELECT * FROM source.names WHERE passage IN (SELECT id FROM passages);
             INSERT INTO page_ruby SELECT * FROM source.page_ruby;
         """)
         db.commit()

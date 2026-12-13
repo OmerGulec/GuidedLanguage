@@ -55,6 +55,9 @@
 		unknown: 'Not known yet.'
 	};
 
+	// A name in kana says how it is read; one with kanji needs its reading beside it.
+	const KANJI = /[\u3400-\u4dbf\u4e00-\u9fff々]/;
+
 	const views = $derived(span.items.flatMap((item) => items[item] ?? []));
 	const written = $derived(text.slice(span.start, span.end));
 	const item = $derived(shownItem(items, span));
@@ -74,7 +77,18 @@
 </script>
 
 <Stack gap="normal">
-	{#if views.length === 0}
+	{#if span.role === 'name'}
+		<Stack gap="tight">
+			<Label>Name</Label>
+			<Text>
+				<Japanese size="title">{written}</Japanese>
+				{#if span.reading !== null && KANJI.test(written)}
+					<Japanese size="lead">{span.reading}</Japanese>
+				{/if}
+			</Text>
+			<Text>A person, a place or the like. Names count as known: there is nothing to learn.</Text>
+		</Stack>
+	{:else if views.length === 0}
 		<Stack gap="tight">
 			<Japanese size="title">{written}</Japanese>
 			<Text>Grammar you have not met yet.</Text>

@@ -4,8 +4,8 @@
 	export interface Tap extends Span {
 		/** Drawn under it in the spot colour: solid when unknown, dotted when only partly held. */
 		status: 'known' | 'new' | 'fading' | 'partly' | 'unknown';
-		/** Its ink: what the word does, or grammar. */
-		role: 'thing' | 'action' | 'describing' | 'other' | 'grammar';
+		/** Its ink: what the word does, grammar, or a name, inked as things and people are. */
+		role: 'thing' | 'action' | 'describing' | 'other' | 'grammar' | 'name';
 	}
 </script>
 

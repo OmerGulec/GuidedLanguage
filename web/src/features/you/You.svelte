@@ -80,7 +80,7 @@
 				/>
 				<Choice
 					legend="Readings over kanji"
-					note="Everywhere, except over what a card asks about."
+					note="Everywhere, except over what a card asks about. Names always have theirs."
 					options={[
 						{ value: 'unknown', label: 'Over words not known yet' },
 						{ value: 'kanji', label: 'Over every word in kanji' },

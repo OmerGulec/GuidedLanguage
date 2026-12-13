@@ -27,6 +27,7 @@ from store.pack import read_eligible, read_pack
 from store.texts import (
     open_texts,
     read_line_translations,
+    read_names,
     read_occurrences,
     read_page,
     read_page_ruby,
@@ -75,14 +76,17 @@ class GrammarView(BaseModel):
 
 
 class Span(BaseModel):
-    """An item where it appears in a passage, with what a tap on it shows."""
+    """An item or a name where it appears in a passage, with what a tap on it shows."""
 
     start: int
     end: int
     status: Status
-    role: Role | Literal["grammar"]
-    # A word, or grammar: the use where settled, otherwise the uses the learner was taught.
+    role: Role | Literal["grammar", "name"]
+    # A word, or grammar: the use where settled, otherwise the uses the learner was taught. A
+    # name has none, and counts as known (013).
     items: list[str]
+    # How a name is read; nothing else has one here.
+    reading: str | None
 
 
 class SourceView(BaseModel):
@@ -298,15 +302,23 @@ def _printed(
             status = "new"
         words: list[Role] = [roles[item] for item, _, _ in found if item in roles]
         role = words[0] if words else "grammar"
-        spans.append(Span(start=start, end=end, status=status, role=role, items=shown))
+        spans.append(
+            Span(start=start, end=end, status=status, role=role, items=shown, reading=None)
+        )
+    names = read_names(library.db(), passage)
+    spans += [
+        Span(start=n.start, end=n.end, status="known", role="name", items=[], reading=n.reading)
+        for n in names
+    ]
 
     hidden = [(span.start, span.end) for span in spans if asked in span.items]
+    found = read_ruby(library.db(), passage)
     ruby = [
         r
-        for r in chosen(read_ruby(library.db(), passage), viewer.readings, _knows(library, viewer))
+        for r in chosen(found, viewer.readings, _knows(library, viewer), names)
         if not any(start <= r.start and r.end <= end for start, end in hidden)
     ]
-    return spans, ruby
+    return sorted(spans, key=lambda span: span.start), ruby
 
 
 def _item_views(

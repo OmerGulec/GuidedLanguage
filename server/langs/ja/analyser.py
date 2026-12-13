@@ -35,10 +35,11 @@ ROLES: dict[str, Role] = {
     "連体詞": "describing",
 }
 NUMBER = "数詞"
+PROPER_NOUN = "固有名詞"
 VERB = "動詞"
 LOWER_ICHIDAN = "下一段"
 # Names and numbers never count as unknown (013), so they produce no occurrence.
-FREE_SUBTYPES = frozenset({"固有名詞", NUMBER})
+FREE_SUBTYPES = frozenset({PROPER_NOUN, NUMBER})
 # JMdict's expressions are set phrases (その時, よくなる). Whether one is meant as a whole
 # depends on context, so they are left to the model pass (006) and read as their parts here.
 SET_PHRASE = "exp"
@@ -93,6 +94,10 @@ class Token:
         return self.subtype == NUMBER
 
     @property
+    def is_name(self) -> bool:
+        return self.subtype == PROPER_NOUN
+
+    @property
     def is_potential(self) -> bool:
         """A godan verb's potential form, which UniDic files under the plain verb (読める, 読む)."""
         return (
@@ -107,6 +112,18 @@ class Link:
     item: str
     spelling: str
     phonetic: bool
+
+
+def names(tokens: Sequence[Token], words: Sequence[tuple[Token, Entry | None]]) -> list[Token]:
+    """The names in a text: a person, a place or the like, shown with its reading and counted as
+    known (013); not one a dictionary word takes in, as 日本語 takes in 日本."""
+    taken = [(word.start, word.end) for word, _ in words]
+    return [
+        token
+        for token in tokens
+        if token.is_name
+        and not any(start <= token.start and token.end <= end for start, end in taken)
+    ]
 
 
 def word(entry: Entry) -> Word:

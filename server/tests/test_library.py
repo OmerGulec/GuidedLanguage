@@ -5,7 +5,7 @@ from core.events import Event, Marked
 from core.state import derive
 from core.values import values
 from store.pack import UnsettledForm, read_unsettled_forms
-from store.texts import Ruby, read_occurrences, read_ruby
+from store.texts import Name, Ruby, read_names, read_occurrences, read_ruby
 from tests.history import TOKYO, at, event
 from tests.packs import FIXTURE
 
@@ -92,6 +92,11 @@ def starts(found: list[Ruby], leaving: str | None = None) -> set[int]:
     return {r.start for r in found if r.word is None or r.word.item != leaving}
 
 
+def over_names(passage: str, found: list[Ruby]) -> set[int]:
+    names = read_names(LIBRARY.db(), passage)
+    return {r.start for r in found if any(n.start <= r.start and r.end <= n.end for n in names)}
+
+
 def test_readings_are_printed_over_words_not_yet_known() -> None:
     passage, found, (known, *_) = two_words_in_kanji()
 
@@ -100,7 +105,7 @@ def test_readings_are_printed_over_words_not_yet_known() -> None:
         assert view is not None
         return {r.start for r in view.ruby}
 
-    assert printed("off") == set()
+    assert printed("off") == over_names(passage, found)
     assert printed("kanji") == starts(found)
     assert printed("unknown") == starts(found, leaving=known)
 
@@ -120,3 +125,23 @@ def test_a_page_prints_readings_over_its_japanese_where_it_stands() -> None:
     over = {key.key.text[r.start : r.end]: r.kana for r in key.key.ruby}
     assert over["私"] == "わたし"
     assert over["日本"] == "にほん"
+
+
+def a_name_in_kanji() -> tuple[str, Name]:
+    for passage in LIBRARY.pack.passages:
+        found = read_ruby(LIBRARY.db(), passage)
+        for name in read_names(LIBRARY.db(), passage):
+            if any(name.start <= r.start and r.end <= name.end for r in found):
+                return passage, name
+    raise AssertionError("the fixture has no name written in kanji")
+
+
+def test_a_name_is_shown_as_a_name_with_its_reading_whatever_the_setting() -> None:
+    passage, name = a_name_in_kanji()
+
+    view = passage_view(LIBRARY, passage, viewer([], "off"), None)
+    assert view is not None
+    span = next(span for span in view.spans if span.start == name.start)
+    assert (span.role, span.status, span.items) == ("name", "known", [])
+    assert span.reading == name.reading
+    assert any(name.start <= r.start and r.end <= name.end for r in view.ruby)

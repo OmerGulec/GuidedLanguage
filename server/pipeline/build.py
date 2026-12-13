@@ -18,7 +18,7 @@ from core.pack import (
     passage_id,
 )
 from langs.ja import ruby as analysed
-from langs.ja.analyser import Analyser, Lexicon, Link, Token, read_readings, word
+from langs.ja.analyser import Analyser, Lexicon, Link, Token, names, read_readings, word
 from langs.ja.checks import check_links
 from langs.ja.dictionary import Entry, read_jmdict
 from langs.ja.grammar import Found, Grammar, read_rules
@@ -31,7 +31,7 @@ from pipeline.lessons import GRAMMAR, Lesson, read_lessons, read_seed_order
 from pipeline.splits import SPLITS, read_splits, split
 from store.pack import write_pack
 from store.paths import CONTENT, DATA, PACK
-from store.texts import Page, Ruby, write_texts
+from store.texts import Name, Page, Ruby, write_texts
 
 JMDICT_URL = "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz"
 TATOEBA_URL = "https://downloads.tatoeba.org/exports/per_language/jpn/jpn_sentences.tsv.bz2"
@@ -102,6 +102,7 @@ class Library:
     passages: dict[str, Passage] = field(default_factory=dict[str, Passage])
     occurrences: list[Occurrence] = field(default_factory=list[Occurrence])
     ruby: dict[str, list[Ruby]] = field(default_factory=dict[str, list[Ruby]])
+    names: dict[str, list[Name]] = field(default_factory=dict[str, list[Name]])
     politeness: dict[str, Politeness | None] = field(default_factory=dict[str, Politeness | None])
 
     def add(self, source: str, position: int, text: str) -> str:
@@ -121,6 +122,9 @@ class Library:
             )
         self.occurrences += grammar_occurrences(pid, text, forms, self.weights, self.labels)
         self.ruby[pid] = [stored(r) for r in analysed.ruby(tokens, found, self.lexicon)]
+        self.names[pid] = [
+            Name(t.start, t.end, self.lexicon.reading_here(t)) for t in names(tokens, found)
+        ]
         self.politeness[pid] = politeness(tokens)
         return pid
 
@@ -193,6 +197,7 @@ def build() -> None:
         library.ruby,
         page_ruby(lessons, analyser, lexicon),
         line_english,
+        library.names,
     )
     report(library.words, library.unresolved, len(library.passages), library.occurrences)
     print(f"{len(texts)} texts, {len(english)} translated")

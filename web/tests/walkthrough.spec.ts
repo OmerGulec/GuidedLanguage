@@ -192,6 +192,11 @@ test('library: a real text read on, an item looked up, the next text', async ({
 	await expect(phone.locator('main [role=button].unknown', { hasText: spelled })).toHaveCount(0);
 	await walk.snap('library-2-i-know-this');
 
+	// A name is tapped as any word is, and says it is one, read as the text reads it.
+	await walk.both((page) => page.locator('main [role=button].name').first().click());
+	await expect(phone.getByText('Names count as known', { exact: false })).toBeVisible();
+	await walk.snap('library-2-name');
+
 	// The day's reading ends with whichever text its words run out in, said once.
 	let ended = false;
 	const press = async (name: string): Promise<void> => {
@@ -453,7 +458,7 @@ test('you: how Japanese is shown, the day\'s amounts, then signing out', async (
 	await choose('Readings over kanji', 'None');
 	await walk.open('/library');
 	await expect(words.first()).toBeVisible();
-	await expect(rubies).toHaveCount(0);
+	await expect(phone.locator('main .word:not(.name) rt')).toHaveCount(0);
 
 	// The day's amounts reach Today at once, and the device's time zone is a press away.
 	await walk.open('/you');
