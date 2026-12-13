@@ -8,8 +8,8 @@ const REVIEWS_WALKED = 8;
 const TEXTS_TO_READ_ON = 5;
 // More sentences than a first day's reading holds, at a word or more each.
 const SENTENCES_TO_READ = 100;
-// More texts than a three-month learner's day of reading takes.
-const TEXTS_TO_END_DAY = 30;
+// More presses of Read on and Next text than a three-month learner's day of reading takes.
+const PRESSES_TO_END_DAY = 40;
 const DAY_DONE = "That was the day's reading. Read on as long as you like.";
 const LONGEST_NEW = 40;
 
@@ -190,7 +190,9 @@ test('library: a real text read on, an item looked up, the next text', async ({
 	expect((await skipped).postData()).toContain('skipped');
 	await expect(lines.first()).not.toHaveText(first);
 
-	for (let n = 0; n < TEXTS_TO_END_DAY && !ended; n++) await press('Next text');
+	for (let n = 0; n < PRESSES_TO_END_DAY && !ended; n++) {
+		await press((await readOn.count()) > 0 ? 'Read on' : 'Next text');
+	}
 	expect(ended).toBe(true);
 	await expect(phone.locator('header span')).toHaveCount(0);
 	await walk.end();
