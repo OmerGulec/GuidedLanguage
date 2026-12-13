@@ -163,7 +163,8 @@ def _reviews(
         return reviewed_card == card_id or study_day(reviewed_at, settings) + spacing <= today
 
     # The cap limits reviews of learned cards. Same-day learning steps are never capped, or
-    # reaching the cap would leave just-learned words half taught.
+    # reaching the cap would leave just-learned words half taught; a step left from an earlier
+    # study day is overdue like any other card.
     reviewed_today = sum(
         study_day(held.memory.last_review, settings) == today and held.learned < today
         for held in state.cards.values()
@@ -185,7 +186,8 @@ def _reviews(
             state.made_due.get(item, date.max) <= today for item in card.items
         )
         scheduled = held.memory.due < end_of_day and all(spaced(i, card_id) for i in card.items)
-        if scheduled and held.memory.phase != "review":
+        stepping = held.memory.phase != "review" and study_day(held.memory.due, settings) == today
+        if scheduled and stepping:
             steps.append((held.memory.due, card_id))
         elif made_due or scheduled:
             frequency = max(ranking.frequency.get(item, 0) for item in card.items)

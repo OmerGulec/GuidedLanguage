@@ -120,7 +120,7 @@ def test_past_the_review_cap_the_most_frequent_items_come_first() -> None:
     assert planned(history, 60, replace(TOKYO, review_cap=1)).reviews == (RECOGNIZE,)
 
 
-def test_the_cap_counts_todays_reviews_but_never_holds_back_learning_steps() -> None:
+def test_the_cap_counts_todays_reviews_but_never_holds_back_todays_learning_steps() -> None:
     history = [*learned(RECOGNIZE), *learned(KOTO_RECOGNIZE, KOTO)]
     capped = replace(TOKYO, review_cap=1)
     history.append(review(RECOGNIZE, 60, hour=8))
@@ -129,6 +129,14 @@ def test_the_cap_counts_todays_reviews_but_never_holds_back_learning_steps() -> 
     missed = review(KOTO_RECOGNIZE, 5, passed=False, hour=8)
     learning = [event(at(5, 8), Introduced(KOTO, "new")), missed]
     assert planned(learning, 5, replace(TOKYO, review_cap=0)).reviews == (KOTO_RECOGNIZE,)
+
+
+def test_a_learning_step_left_from_an_earlier_day_waits_with_the_overdue_cards() -> None:
+    missed = review(KOTO_RECOGNIZE, 5, passed=False, hour=8)
+    learning = [event(at(5, 8), Introduced(KOTO, "new")), missed]
+
+    assert planned(learning, 6, replace(TOKYO, review_cap=0)).reviews == ()
+    assert planned(learning, 6, replace(TOKYO, review_cap=1)).reviews == (KOTO_RECOGNIZE,)
 
 
 def test_a_missed_new_card_comes_first_once_due_and_waits_to_last_until_then() -> None:
