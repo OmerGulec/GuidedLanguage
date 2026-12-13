@@ -38,6 +38,8 @@
 	let left = $state(0);
 	// Whether the day's reading has just been read to its end.
 	let finished = $state(false);
+	// Whether the text before this one was hidden as reading wrong.
+	let hidden = $state(false);
 	let clockAhead = $state(false);
 	let busy = $state(false);
 	let picked = $state<Picked | null>(null);
@@ -72,6 +74,7 @@
 		end = shown?.kind === 'text' ? shown.stretch.last : 0;
 		recorded = shown?.kind === 'text' ? shown.start - 1 : -1;
 		picked = null;
+		hidden = false;
 		looked = new Set();
 		missed = new Set();
 		chosenWords = new Set();
@@ -222,6 +225,16 @@
 		busy = false;
 	}
 
+	/** This reads wrong: hidden from this learner for good, and listed for the next cleaning of
+	 * its source (`docs/reading.md`). */
+	async function readsWrong(text: TextOffer): Promise<void> {
+		busy = true;
+		await tell([{ kind: 'skipped', text: text.text.id, reason: 'reads-wrong' }]);
+		await load();
+		hidden = true;
+		busy = false;
+	}
+
 	async function done(passage: string): Promise<void> {
 		busy = true;
 		await tell([{ kind: 'read', passage, modality: 'reading' }]);
@@ -253,6 +266,12 @@
 			{#if finished}
 				<Text>That was the day's reading. Read on as long as you like.</Text>
 			{/if}
+			{#if hidden}
+				<Text>
+					That text will not be shown to you again. It is listed to be checked when its source
+					is next cleaned.
+				</Text>
+			{/if}
 
 			{#if offer === null}
 				<Text size="lead">You have read everything in the library.</Text>
@@ -283,6 +302,7 @@
 					<Link href={text.source.link} external>From {text.source.name}</Link>
 					<Text size="small">{text.lines.length} lines · {text.source.license}</Text>
 					{@render wordBoundaries()}
+					<Link onpress={() => readsWrong(shown)}>This reads wrong</Link>
 				</Stack>
 				<Script
 					speakers={text.lines.slice(shown.start, end + 1).map((line) => line.speaker)}

@@ -224,6 +224,17 @@ test('library: a real text read on, an item looked up, the next text', async ({
 	expect((await skipped).postData()).toContain('skipped');
 	await expect(lines.first()).not.toHaveText(first);
 
+	// This reads wrong hides a text for good too, and says what becomes of it.
+	const wrong = await lines.first().innerText();
+	const flagged = phone.waitForRequest((r) => r.url().endsWith('/api/events'));
+	await walk.pressBoth('This reads wrong');
+	expect((await flagged).postData()).toContain('reads-wrong');
+	await expect(lines.first()).not.toHaveText(wrong);
+	await expect(
+		phone.getByText('That text will not be shown to you again.', { exact: false })
+	).toBeVisible();
+	await walk.snap('library-5-reads-wrong');
+
 	for (let n = 0; n < PRESSES_TO_END_DAY && !ended; n++) {
 		await press((await readOn.count()) > 0 ? 'Read on' : 'Next text');
 	}

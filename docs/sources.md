@@ -4,6 +4,8 @@ Modern Japanese text that may be shown with credit, found, sampled and measured 
 
 Fetching through the session's proxy: public GitHub repositories clone anonymously, but their Git LFS files do not come with them (`media.githubusercontent.com/media/OWNER/REPO/BRANCH/PATH` serves those); Hugging Face, GitLab, Aozora Bunko and the Diet API answer directly; 政府広報オンライン refuses requests without a browser's User-Agent.
 
+Before a source is cleaned again, `uv run python -m pipeline.reads_wrong` lists its texts learners said read wrong (`docs/reading.md`): each is a sign of what the cleaning missed.
+
 ## Free to show with credit
 
 | Source | What | Licence and conditions | Where |
