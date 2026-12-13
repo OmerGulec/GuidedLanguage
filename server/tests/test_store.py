@@ -1,5 +1,6 @@
 import sqlite3
 from contextlib import closing
+from datetime import date
 from pathlib import Path
 
 from core.candidates import candidates, offered_item, ranking
@@ -101,10 +102,12 @@ def test_texts_for_the_learner_come_back_as_written(tmp_path: Path) -> None:
     source = Source("tatoeba", "Tatoeba", "CC BY 2.0 FR", "full", "https://tatoeba.org/{position}")
     word = Word("w:1", ("飲む",), ("のむ",), ("to drink",), common=True, role="action")
     page = Page("teiru", "form", "ている", "ている", "V-ている", "te", "key", "body", ("a",))
-    chat = Text("rpc-1", "tatoeba", 7, (Line("a", "AA"), Line("b", "AB"), Line("a", "AA")))
+    lines = (Line("a", "AA"), Line("b", "AB"), Line("a", "AA"))
+    chat = Text("rpc-1", "tatoeba", 7, lines, date(2022, 8, 6), "mixed")
+    undated = Text("mpc-A1", "tatoeba", 8, (Line("b", "こまつな"),), None, None)
     passages = [Passage("a", "tatoeba", 1, "飲む。"), Passage("b", "tatoeba", 1, "うん")]
     drinking = Occurrence("a", "w:1", "飲む", False, 0, 2, 1)
-    write_pack(path, {}, [source], [word], [], passages, [drinking], [chat])
+    write_pack(path, {}, [source], [word], [], passages, [drinking], [chat, undated])
     drink = Ruby(0, 1, "の", Column("w:1", "飲む"))
     name = Ruby(0, 2, "たなか", None)
     write_texts(
@@ -130,6 +133,7 @@ def test_texts_for_the_learner_come_back_as_written(tmp_path: Path) -> None:
     assert read_page_ruby(db, "田中さん") == [name]
     assert read_page_ruby(db, "田中") == []
     assert read_text(db, "rpc-1") == chat
+    assert read_text(db, "mpc-A1") == undated
     assert read_text(db, "rpc-2") is None
     assert read_line_translations(db, "rpc-1") == ["Drink.", None, "I'm drinking."]
 

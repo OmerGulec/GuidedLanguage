@@ -22,6 +22,7 @@ from langs.ja.analyser import Analyser, Lexicon, Link, Token, read_readings, wor
 from langs.ja.checks import check_links
 from langs.ja.dictionary import Entry, read_jmdict
 from langs.ja.grammar import Found, Grammar, read_rules
+from langs.ja.register import Politeness, politeness, register
 from pipeline import chats as corpora
 from pipeline import grammar as grammar_rules
 from pipeline.chats import Chat
@@ -101,6 +102,7 @@ class Library:
     passages: dict[str, Passage] = field(default_factory=dict[str, Passage])
     occurrences: list[Occurrence] = field(default_factory=list[Occurrence])
     ruby: dict[str, list[Ruby]] = field(default_factory=dict[str, list[Ruby]])
+    politeness: dict[str, Politeness | None] = field(default_factory=dict[str, Politeness | None])
 
     def add(self, source: str, position: int, text: str) -> str:
         pid = passage_id(source, text)
@@ -119,6 +121,7 @@ class Library:
             )
         self.occurrences += grammar_occurrences(pid, text, forms, self.weights, self.labels)
         self.ruby[pid] = [stored(r) for r in analysed.ruby(tokens, found, self.lexicon)]
+        self.politeness[pid] = politeness(tokens)
         return pid
 
 
@@ -211,14 +214,11 @@ def build() -> None:
 
 
 def text_of(chat: Chat, library: Library) -> Text:
-    return Text(
-        chat.name,
-        chat.source.id,
-        chat.number,
-        tuple(
-            Line(library.add(chat.source.id, chat.number, m.text), m.speaker) for m in chat.messages
-        ),
+    lines = tuple(
+        Line(library.add(chat.source.id, chat.number, m.text), m.speaker) for m in chat.messages
     )
+    endings = register(library.politeness[line.passage] for line in lines)
+    return Text(chat.name, chat.source.id, chat.number, lines, chat.written, endings)
 
 
 def passage_translations(

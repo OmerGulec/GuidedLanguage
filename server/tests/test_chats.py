@@ -1,4 +1,6 @@
 import json
+from collections.abc import Sequence
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -8,12 +10,16 @@ from pipeline.build import passage_translations
 from pipeline.chats import MULTI_PARTY, Chat, Message, misaligned, read_chats, read_translations
 
 
-def dialogue(path: Path, id: str | int, *messages: tuple[str, str]) -> None:
+def dialogue(
+    path: Path, id: str | int, *messages: tuple[str, str], timestamps: Sequence[str] = ()
+) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    utterances = [
+    utterances: list[dict[str, str | int]] = [
         {"utterance_id": n, "interlocutor_id": speaker, "text": text}
         for n, (speaker, text) in enumerate(messages)
     ]
+    for utterance, timestamp in zip(utterances, timestamps, strict=False):
+        utterance["timestamp"] = timestamp
     path.write_text(json.dumps({"dialogue_id": id, "utterances": utterances}), encoding="utf-8")
 
 
@@ -43,6 +49,18 @@ def test_strangers_are_lettered_in_the_order_they_speak_and_nicknames_kept(
     assert [m.speaker for m in relatives.messages] == ["うさぎ", "ねこ"]
 
 
+def test_a_chat_is_dated_by_its_first_message_with_a_time(tmp_path: Path) -> None:
+    rpc, mpc = tmp_path / "rpc", tmp_path / "mpc"
+    talk = (("AA", "眠い"), ("AB", "ね"))
+    dated = ("NaT", "2022-08-06T23:59:48.482000")
+    dialogue(rpc / "real_persona_chat/dialogues/00001.json", 1, *talk, timestamps=dated)
+    dialogue(rpc / "real_persona_chat/dialogues/00002.json", 2, *talk, timestamps=("NaT", "NaT"))
+    family = mpc / "multi_relational_multi_party_chat_corpus/dialogues/B_family/B10701.json"
+    dialogue(family, "B10701", ("うさぎ", "おはよう"))
+
+    assert [c.written for c in read_chats(rpc, mpc)] == [date(2022, 8, 6), None, None]
+
+
 def test_a_chat_whose_messages_skip_a_number_is_refused(tmp_path: Path) -> None:
     path = tmp_path / "real_persona_chat/dialogues/00001.json"
     path.parent.mkdir(parents=True)
@@ -65,7 +83,7 @@ def test_translations_are_read_per_chat_and_message(tmp_path: Path) -> None:
 
 
 def test_english_must_be_one_line_per_message() -> None:
-    chat = Chat("mpc-B1", MULTI_PARTY, 1, (Message("a", "うん"), Message("b", "ね")))
+    chat = Chat("mpc-B1", MULTI_PARTY, 1, (Message("a", "うん"), Message("b", "ね")), None)
     chats = {chat.name: chat}
 
     assert misaligned(chats, {"mpc-B1": {0: "Yeah.", 1: "Right?"}}) == []
@@ -76,9 +94,9 @@ def test_english_must_be_one_line_per_message() -> None:
 
 def test_a_repeated_sentence_takes_the_first_translation_it_has() -> None:
     texts = [
-        Text("rpc-1", "rpc", 1, (Line("hai", "AA"), Line("neko", "AB"))),
-        Text("rpc-2", "rpc", 2, (Line("hai", "AA"), Line("inu", "AB"))),
-        Text("rpc-3", "rpc", 3, (Line("hai", "AA"),)),
+        Text("rpc-1", "rpc", 1, (Line("hai", "AA"), Line("neko", "AB")), None, None),
+        Text("rpc-2", "rpc", 2, (Line("hai", "AA"), Line("inu", "AB")), None, None),
+        Text("rpc-3", "rpc", 3, (Line("hai", "AA"),), None, None),
     ]
     english = {
         ("rpc-1", 1): "A cat.",

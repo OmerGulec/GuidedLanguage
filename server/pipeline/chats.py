@@ -4,8 +4,9 @@ family. The English is made ahead from batches (`content/ja/translations/`)."""
 
 import json
 import subprocess
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass
+from datetime import date, datetime
 from pathlib import Path
 
 from core.pack import Source
@@ -47,6 +48,8 @@ class Chat:
     # The corpus's number for the chat, which its source's link takes.
     number: int
     messages: tuple[Message, ...]
+    # RealPersonaChat times each message; the three-person chats are not dated.
+    written: date | None
 
 
 def clone(repository: str) -> Path:
@@ -70,7 +73,16 @@ def read_chats(real_persona: Path, multi_party: Path) -> Iterator[Chat]:
         messages = tuple(Message(u["interlocutor_id"], u["text"]) for u in utterances)
         if source == REAL_PERSONA:
             messages = lettered(messages)
-        yield Chat(f"{source.id}-{id}", source, int(id.lstrip("AB")), messages)
+        yield Chat(f"{source.id}-{id}", source, int(id.lstrip("AB")), messages, begun(utterances))
+
+
+def begun(utterances: Iterable[Mapping[str, str]]) -> date | None:
+    """The day of the first message with a time; the corpus writes a missing one as NaT."""
+    for utterance in utterances:
+        timestamp = utterance.get("timestamp", "NaT")
+        if timestamp != "NaT":
+            return datetime.fromisoformat(timestamp).date()
+    return None
 
 
 def lettered(messages: tuple[Message, ...]) -> tuple[Message, ...]:

@@ -2,6 +2,7 @@ import hashlib
 import unicodedata
 from collections.abc import Mapping
 from dataclasses import dataclass
+from datetime import date
 from typing import Literal
 
 import numpy as np
@@ -11,6 +12,9 @@ type Display = Literal["full", "excerpt", "analysis"]
 type GrammarKind = Literal["use", "formation", "system"]
 # What a word does in a sentence, which the reading page colours it by.
 type Role = Literal["thing", "action", "describing", "other"]
+# How polite a text is, shown in its source line: "mixed" where both run through it, as in a family
+# chatting with a stranger.
+type Register = Literal["casual", "polite", "mixed"]
 
 PASSAGE_ID_LENGTH = 16
 
@@ -74,6 +78,10 @@ class Text:
     # one sentence (はい) is in thousands of texts.
     position: int
     lines: tuple[Line, ...]
+    # When it was written, where its source records it.
+    written: date | None
+    # None where no line says enough to tell.
+    register: Register | None
 
 
 @dataclass(frozen=True, slots=True)

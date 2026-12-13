@@ -26,7 +26,8 @@ CREATE TABLE passages (
     position INTEGER NOT NULL, text TEXT NOT NULL
 );
 CREATE TABLE texts (
-    id TEXT PRIMARY KEY, source TEXT NOT NULL REFERENCES sources, position INTEGER NOT NULL
+    id TEXT PRIMARY KEY, source TEXT NOT NULL REFERENCES sources, position INTEGER NOT NULL,
+    written TEXT, register TEXT
 );
 CREATE TABLE lines (
     text TEXT NOT NULL REFERENCES texts, number INTEGER NOT NULL,
@@ -110,7 +111,11 @@ def write_pack(
             ),
         )
         for text in texts:
-            db.execute("INSERT INTO texts VALUES (?, ?, ?)", (text.id, text.source, text.position))
+            written = None if text.written is None else text.written.isoformat()
+            db.execute(
+                "INSERT INTO texts VALUES (?, ?, ?, ?, ?)",
+                (text.id, text.source, text.position, written, text.register),
+            )
             db.executemany(
                 "INSERT INTO lines VALUES (?, ?, ?, ?)",
                 ((text.id, n, line.passage, line.speaker) for n, line in enumerate(text.lines)),
