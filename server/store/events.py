@@ -78,3 +78,16 @@ def history(db: sqlite3.Connection, account: int, after: int = 0) -> list[tuple[
         (sequence, Event(id, datetime.fromisoformat(at), origin, _ADAPTERS[kind].validate_json(p)))
         for sequence, id, at, origin, kind, p in rows
     ]
+
+
+def reads_wrong(db: sqlite3.Connection) -> dict[str, int]:
+    """The texts learners said read wrong, each with how many of them said so, for the next
+    cleaning of its source; a skip undone does not count."""
+    rows = db.execute(
+        "SELECT json_extract(s.payload, '$.text'), COUNT(DISTINCT s.account) FROM events s"
+        " WHERE s.kind = 'Skipped' AND json_extract(s.payload, '$.reason') = 'reads-wrong'"
+        " AND NOT EXISTS (SELECT 1 FROM events r WHERE r.account = s.account"
+        " AND r.kind = 'Retracted' AND json_extract(r.payload, '$.event') = s.id)"
+        " GROUP BY 1"
+    )
+    return dict(rows.fetchall())
