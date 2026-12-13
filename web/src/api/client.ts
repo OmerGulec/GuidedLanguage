@@ -7,6 +7,7 @@ export type Today = Schemas['Today'];
 export type Next = Schemas['Next'];
 export type Reading = Schemas['Reading'];
 export type TextOffer = Schemas['TextOffer'];
+export type TextView = Schemas['TextView'];
 export type Unmet = Reading['unmet'][string];
 export type Line = Schemas['LineView'];
 export type Step = Next['step'];

@@ -90,14 +90,17 @@ def offered_text(client: TestClient) -> TextOffer:
     return reading.offer
 
 
-def test_a_text_opens_on_the_line_before_its_stretch_with_its_speakers_and_english(
+def test_a_text_opens_on_the_line_before_its_stretch_with_its_speakers_english_and_register(
     reader: TestClient,
 ) -> None:
-    offer = offered_text(reader)
+    sent = reader.get("/api/reader/next").json()["offer"]
+    offer = TextOffer.model_validate(sent)
     text, stretch = offer.text, offer.stretch
 
     stored = read_text(LIBRARY.db(), text.id)
     assert stored is not None
+    assert sent["text"]["register"] == stored.register and stored.register is not None
+    assert text.written == stored.written
     assert [line.passage for line in text.lines] == [line.passage for line in stored.lines]
     assert [line.speaker for line in text.lines] == [line.speaker for line in stored.lines]
     assert 0 <= stretch.first < stretch.last < len(text.lines)

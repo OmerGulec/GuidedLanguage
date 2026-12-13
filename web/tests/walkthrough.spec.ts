@@ -116,6 +116,11 @@ test('library: a real text read on, an item looked up, the next text', async ({
 	expect(opened).toBeGreaterThanOrEqual(3);
 	await expect(phone.locator('main .measure')).toHaveText(/^\d+ in a row$/);
 	await expect(phone.getByRole('link', { name: /^From / })).toHaveAttribute('href', /^https:/);
+	// The source line: when it was written, where its source says, then how polite, how long and
+	// under what licence.
+	await expect(phone.getByText(/ lines · /)).toHaveText(
+		/^([A-Z][a-z]+ \d{4} · )?(casual|polite|casual and polite) · \d+ lines · CC BY/i
+	);
 	await walk.expectPlainWords(true);
 
 	// Each word in the ink of what it does, what is not yet learned drawn under it.

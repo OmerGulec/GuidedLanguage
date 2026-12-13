@@ -13,7 +13,8 @@
 		type Reading,
 		type Settings,
 		type Span,
-		type TextOffer
+		type TextOffer,
+		type TextView
 	} from '../../api/client';
 	import Band from '../../ui/Band.svelte';
 	import Content from '../../ui/Content.svelte';
@@ -26,6 +27,30 @@
 	import Text from '../../ui/Text.svelte';
 	import { type Items, shownItem } from './entry';
 	import Lookup from './Lookup.svelte';
+
+	const REGISTERS: Record<NonNullable<TextView['register']>, string> = {
+		casual: 'casual',
+		polite: 'polite',
+		mixed: 'casual and polite'
+	};
+
+	/** The source line after the source's name: when the text was written, how polite it is, how
+	 * long and under what licence, leaving out what its source does not record. */
+	function described(text: TextView): string {
+		const written =
+			text.written === null
+				? null
+				: new Date(text.written).toLocaleDateString('en-GB', {
+						month: 'long',
+						year: 'numeric',
+						timeZone: 'UTC'
+					});
+		const register = text.register === null ? null : REGISTERS[text.register];
+		const line = [written, register, `${text.lines.length} lines`, text.source.license]
+			.filter((part) => part !== null)
+			.join(' · ');
+		return line.charAt(0).toUpperCase() + line.slice(1);
+	}
 
 	/** A span tapped, in the line of the text it is in; a sentence on its own is line 0. */
 	interface Picked {
@@ -300,7 +325,7 @@
 				{@const stretch = shown.stretch}
 				<Stack gap="tight">
 					<Link href={text.source.link} external>From {text.source.name}</Link>
-					<Text size="small">{text.lines.length} lines · {text.source.license}</Text>
+					<Text size="small">{described(text)}</Text>
 					{@render wordBoundaries()}
 					<Link onpress={() => readsWrong(shown)}>This reads wrong</Link>
 				</Stack>

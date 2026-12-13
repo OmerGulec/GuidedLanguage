@@ -4,19 +4,20 @@ import sqlite3
 from collections import defaultdict
 from collections.abc import Callable, Set
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from typing import Literal
 
 import numpy as np
 from numpy.typing import NDArray
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from api.prose import Block, blocks, taught
 from api.ruby import Printed, Ruby, chosen
 from api.settings import Readings
 from core.candidates import Ranking, ranking
 from core.cards import Card
-from core.pack import Column, Pack, Role, Source
+from core.pack import Column, Pack, Register, Role, Source
 from core.passages import SETTLED
 from core.settings import Settings
 from core.state import State
@@ -119,6 +120,9 @@ class TextView(BaseModel):
 
     id: str
     source: SourceView
+    written: date | None
+    # Sent as "register"; a field may not take the name of BaseModel's own register.
+    register_: Register | None = Field(alias="register")
     lines: list[LineView]
     items: dict[str, WordView | GrammarView]
 
@@ -264,6 +268,8 @@ def text_view(library: Library, id: str, viewer: Viewer) -> TextView | None:
     return TextView(
         id=id,
         source=_source_view(library.sources[text.source], text.position),
+        written=text.written,
+        register=text.register,
         lines=lines,
         items=_item_views(library, every, viewer),
     )
