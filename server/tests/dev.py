@@ -3,8 +3,13 @@
 `uv run python -m tests.dev LEARNER [PORT [PACK]]` simulates the learner into a fresh user
 database, with their history ending yesterday, and serves the app on the real pack unless another
 is named. Sign in with the email and password it prints.
+
+A simulation takes minutes, so each learner's history is kept and simulated again only once the
+pack or the code that decides it has changed.
 """
 
+import hashlib
+import pickle
 import sys
 from collections.abc import Callable
 from dataclasses import replace
@@ -52,6 +57,10 @@ PASSWORD = "learner"
 DEFAULT_PORT = 8000
 EVERY_ADDRESS = "0.0.0.0"
 USAGE = f"usage: python -m tests.dev {{{','.join(LEARNERS)}}} [PORT [PACK]]"
+SERVER = Path(__file__).resolve().parents[1]
+# The packages whose code decides what a simulated learner does, and the versions of those it uses.
+SIMULATED_BY = ("core", "langs", "sim", "store")
+LOCKED = SERVER / "uv.lock"
 
 
 def ending_yesterday(events: list[Event], today: datetime, settings: Settings) -> list[Event]:
@@ -64,11 +73,38 @@ def ending_yesterday(events: list[Event], today: datetime, settings: Settings) -
     return [replace(event, at=event.at + timedelta(days=days)) for event in events]
 
 
+def fingerprint(name: str, pack: Path) -> str:
+    """Changes whenever the learner's simulation could: another pack, or other code."""
+    stat = pack.stat()
+    digest = hashlib.sha256(f"{name}:{pack.resolve()}:{stat.st_size}:{stat.st_mtime_ns}".encode())
+    digest.update(LOCKED.read_bytes())
+    for package in SIMULATED_BY:
+        for source in sorted((SERVER / package).rglob("*.py")):
+            digest.update(source.read_bytes())
+    return digest.hexdigest()
+
+
+def simulated(name: str, pack: Path, folder: Path, settings: Settings) -> list[Event]:
+    """The named learner's history as simulated, kept in `folder` for as long as it holds."""
+    kept = folder / "simulated" / f"{name}-{fingerprint(name, pack)}.pickle"
+    if kept.exists():
+        return pickle.loads(kept.read_bytes())
+
+    read, eligible = read_pack(pack), read_eligible(pack)
+    events = LEARNERS[name](read, ranking(read, settings, eligible), eligible, settings).events
+    kept.parent.mkdir(parents=True, exist_ok=True)
+    for stale in kept.parent.glob(f"{name}-*.pickle"):
+        stale.unlink()
+    written = kept.with_suffix(".partial")
+    written.write_bytes(pickle.dumps(events))
+    written.replace(kept)
+    return events
+
+
 def learner_database(name: str, pack: Path, folder: Path, today: datetime) -> Path:
     """A fresh user database holding one account with the named learner's history."""
     settings = Settings()
-    read, eligible = read_pack(pack), read_eligible(pack)
-    simulation = LEARNERS[name](read, ranking(read, settings, eligible), eligible, settings)
+    events = simulated(name, pack, folder, settings)
 
     path = folder / f"{name}.sqlite"
     for stale in folder.glob(f"{name}.sqlite*"):
@@ -76,7 +112,7 @@ def learner_database(name: str, pack: Path, folder: Path, today: datetime) -> Pa
     db = open_database(path)
     account = create_account(db, EMAIL, PASSWORD, today)
     assert account is not None
-    append(db, account, ending_yesterday(simulation.events, today, settings), today)
+    append(db, account, ending_yesterday(events, today, settings), today)
     db.close()
     return path
 
