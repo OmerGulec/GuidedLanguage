@@ -1,6 +1,10 @@
-"""A learner's Renshuu history, fetched through its API and replayed as our events (013)."""
+"""A learner's Renshuu history, fetched through its API and replayed as our events (013).
+
+`uv run python -m integrations.renshuu fetch` saves it, with the read-only key in the environment;
+`... import EMAIL` adds it to that account's history; `... report` shows what it amounts to."""
 
 import os
+import sqlite3
 import sys
 import urllib.request
 from collections import Counter
@@ -22,8 +26,11 @@ from core.unknowns import unknowns
 from core.values import values
 from integrations.wordlist import match
 from langs.ja.content import rows
+from store.accounts import account_by_email
+from store.database import open_database
+from store.events import append
 from store.pack import read_pack, read_words
-from store.paths import CONTENT, DATA, PACK
+from store.paths import CONTENT, DATA, PACK, USERS
 
 API = "https://api.renshuu.org/v1"
 KEY_VARIABLE = "read_only_renshuu"
@@ -248,26 +255,43 @@ def _at(day: str) -> datetime:
     return datetime(year, month, number, ANSWER_HOUR, tzinfo=UTC)
 
 
-def report(dump: Path) -> None:
-    pack, words = read_pack(PACK), read_words(PACK)
+def replay_dump(dump: Path, words: Iterable[Word]) -> list[Event]:
+    """The saved history of words and grammar points as events, naming what found nothing here."""
     renshuu_words = read_words_dump(dump)
     imported = replay(renshuu_words, {w.id: w for w in words})
     print(f"{len(renshuu_words)} words, {len(imported.unmatched)} not in the dictionary")
     if imported.unmatched:
         print("  not found:", ", ".join(imported.unmatched))
+
     points = read_grammar_dump(dump)
     grammar = replay_grammar(points, read_grammar_map(GRAMMAR_MAP))
     print(f"{len(points)} grammar points, {len(grammar.unmatched)} not mapped")
     if grammar.unmatched:
         print("  not mapped:", ", ".join(grammar.unmatched))
-    imported = Imported(imported.events + grammar.events, imported.unmatched)
+    return imported.events + grammar.events
 
-    reviews = [e.payload for e in imported.events if isinstance(e.payload, Reviewed)]
+
+def add_history(
+    db: sqlite3.Connection, email: str, events: list[Event], now: datetime
+) -> int | None:
+    """How many of the events the account did not have yet, or None when no account has the
+    email."""
+    account = account_by_email(db, email)
+    if account is None:
+        return None
+    return append(db, account, events, now)
+
+
+def report(dump: Path) -> None:
+    pack = read_pack(PACK)
+    events = replay_dump(dump, read_words(PACK))
+
+    reviews = [e.payload for e in events if isinstance(e.payload, Reviewed)]
     rungs = Counter(Card.parse(review.card).rung for review in reviews)
     print(f"{len(reviews)} reviews by rung:", ", ".join(f"{r} {n}" for r, n in rungs.most_common()))
 
     settings = Settings()
-    state = derive(imported.events, settings)
+    state = derive(events, settings)
     now = datetime.now(UTC)
     overdue = sum(card.memory.due < now for card in state.cards.values())
     print(f"{len(state.cards)} cards, {overdue} due now")
@@ -281,7 +305,13 @@ if __name__ == "__main__":
     match sys.argv[1:]:
         case ["fetch"]:
             fetch(os.environ[KEY_VARIABLE], DUMP)
+        case ["import", email]:
+            events = replay_dump(DUMP, read_words(PACK))
+            added = add_history(open_database(USERS), email, events, datetime.now(UTC))
+            if added is None:
+                sys.exit(f"no account has {email}; make one with python -m api.accounts")
+            print(f"{added} events added, {len(events) - added} already there")
         case ["report"]:
             report(DUMP)
         case _:
-            sys.exit("usage: python -m integrations.renshuu fetch|report")
+            sys.exit("usage: python -m integrations.renshuu fetch|import EMAIL|report")

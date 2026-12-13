@@ -27,6 +27,11 @@ def create_account(db: sqlite3.Connection, email: str, password: str, now: datet
     return cursor.lastrowid
 
 
+def account_by_email(db: sqlite3.Connection, email: str) -> int | None:
+    row = db.execute("SELECT id FROM accounts WHERE email = ?", (_normal(email),)).fetchone()
+    return None if row is None else row[0]
+
+
 def sign_in(db: sqlite3.Connection, email: str, password: str, now: datetime) -> str | None:
     """A new session's token, or None when the email or password is wrong."""
     row = db.execute(

@@ -1,5 +1,6 @@
 import json
 from datetime import UTC, date, datetime
+from pathlib import Path
 
 from core.cards import LADDERS, Card, LadderKind
 from core.events import Introduced, Reviewed
@@ -10,15 +11,42 @@ from integrations.renshuu import (
     GRAMMAR_MAP,
     RenshuuGrammar,
     RenshuuWord,
+    add_history,
     read_grammar_map,
     replay,
+    replay_dump,
     replay_grammar,
 )
 from pipeline.lessons import GRAMMAR, read_lessons
+from store.accounts import create_account
+from store.database import open_database
+from store.events import history
 
 AU = Word("w:1198180", ("会う", "逢う"), ("あう",), ("to meet",), common=True, role="action")
 STUDY = Word("w:1403020", ("勉強",), ("べんきょう",), ("study",), common=True, role="thing")
 KNOWN = {w.id: w for w in (AU, STUDY)}
+# を as the direct object, which the grammar map sends to its sentence card.
+OBJECT_POINT = 421
+NOW = datetime(2026, 12, 13, 9, tzinfo=UTC)
+
+
+def word_term(
+    vectors: dict[str, list[tuple[str, str]]],
+    entry: str | None = "1198180",
+    spelling: str = "会う",
+    reading: str = "あう",
+) -> dict[str, object]:
+    """A word as Renshuu's API lists it."""
+    history = {
+        name: {"name": name, "study_history": [{"date": d, "correct": c} for d, c in answers]}
+        for name, answers in vectors.items()
+    }
+    return {
+        "edict_ent": entry,
+        "kanji_full": spelling,
+        "hiragana_full": reading,
+        "user_data": {"introduced_date": "2025/01/01", "study_vectors": history},
+    }
 
 
 def renshuu_word(
@@ -27,16 +55,7 @@ def renshuu_word(
     spelling: str = "会う",
     reading: str = "あう",
 ) -> RenshuuWord:
-    history = {
-        name: {"name": name, "study_history": [{"date": d, "correct": c} for d, c in answers]}
-        for name, answers in vectors.items()
-    }
-    term = {
-        "edict_ent": entry,
-        "kanji_full": spelling,
-        "hiragana_full": reading,
-        "user_data": {"introduced_date": "2025/01/01", "study_vectors": history},
-    }
+    term = word_term(vectors, entry, spelling, reading)
     return RenshuuWord.model_validate_json(json.dumps(term))
 
 
@@ -95,12 +114,16 @@ def test_the_replayed_history_ends_on_the_last_answer() -> None:
     assert card.memory.last_review == datetime(2025, 3, 1, 12, tzinfo=UTC)
 
 
-def renshuu_point(term: int, answers: list[tuple[str, str]], introduced: str) -> RenshuuGrammar:
+def point_term(term: int, answers: list[tuple[str, str]], introduced: str) -> dict[str, object]:
+    """A grammar point as Renshuu's API lists it."""
     history = [{"date": d, "correct": c} for d, c in answers]
     vectors = {"Main": {"name": "Main", "study_history": history}}
     progress = {"introduced_date": introduced, "study_vectors": vectors}
-    point = {"id": term, "title_japanese": f"point {term}", "user_data": progress}
-    return RenshuuGrammar.model_validate_json(json.dumps(point))
+    return {"id": term, "title_japanese": f"point {term}", "user_data": progress}
+
+
+def renshuu_point(term: int, answers: list[tuple[str, str]], introduced: str) -> RenshuuGrammar:
+    return RenshuuGrammar.model_validate_json(json.dumps(point_term(term, answers, introduced)))
 
 
 def test_grammar_points_that_share_a_card_make_one_review_a_day_and_systems_are_introduced() -> (
@@ -141,3 +164,28 @@ def test_the_grammar_map_names_items_and_rungs_of_their_ladders() -> None:
             else:
                 rungs = [rung.name for rung in LADDERS[ladders[lesson.header.kind]]]
                 assert card.rung in rungs, target
+
+
+def test_the_saved_words_and_grammar_go_into_the_account_named_once(tmp_path: Path) -> None:
+    dump = tmp_path / "renshuu"
+    dump.mkdir()
+    word = word_term({"Kanji > Kana": [("2025/01/02", "yes")]})
+    point = point_term(OBJECT_POINT, [("2025/01/02", "yes")], "2025/01/01")
+    for name, term in (("vocab-1.json", word), ("grammar-1.json", point)):
+        page = {"contents": {"total_pg": 1, "terms": [term]}}
+        (dump / name).write_text(json.dumps(page, ensure_ascii=False))
+    db = open_database(tmp_path / "users.sqlite")
+    other = create_account(db, "other@example.com", "password", NOW)
+    owner = create_account(db, "owner@example.com", "password", NOW)
+    assert owner is not None and other is not None
+
+    events = replay_dump(dump, KNOWN.values())
+    first = add_history(db, "owner@example.com", events, NOW)
+    again = add_history(db, "owner@example.com", events, NOW)
+
+    assert (first, again) == (len(events), 0)
+    assert add_history(db, "nobody@example.com", events, NOW) is None
+    added = [event.payload for _, event in history(db, owner)]
+    cards = {payload.card for payload in added if isinstance(payload, Reviewed)}
+    assert cards == {Card((AU.id,), "会う", "recognize").id, "o.object/sentence"}
+    assert history(db, other) == []

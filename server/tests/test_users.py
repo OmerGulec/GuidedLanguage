@@ -15,7 +15,14 @@ from core.events import (
     Retracted,
     Reviewed,
 )
-from store.accounts import SESSION_LENGTH, account_of, create_account, sign_in, sign_out
+from store.accounts import (
+    SESSION_LENGTH,
+    account_by_email,
+    account_of,
+    create_account,
+    sign_in,
+    sign_out,
+)
 from store.database import open_database
 from store.events import append, history
 from tests.history import at
@@ -32,6 +39,8 @@ def test_only_the_right_password_opens_a_session_and_it_lasts_until_it_expires(
     now = at(1, 9)
     owner = create_account(db, "Owner@Example.com ", "kana and kanji", now)
     assert create_account(db, "owner@example.com", "other", now) is None
+    assert account_by_email(db, " OWNER@example.com") == owner
+    assert account_by_email(db, "nobody@example.com") is None
 
     assert sign_in(db, "owner@example.com", "wrong", now) is None
     assert sign_in(db, "nobody@example.com", "kana and kanji", now) is None
