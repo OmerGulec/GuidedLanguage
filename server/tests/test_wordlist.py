@@ -1,7 +1,12 @@
 from pathlib import Path
 
+from core.candidates import ranking
 from core.pack import Word
-from integrations.wordlist import match, read_word_list
+from core.settings import Settings
+from core.state import derive
+from integrations.wordlist import SHOWN, match, next_words, read_word_list
+from store.pack import read_eligible, read_pack, read_words
+from tests.packs import FIXTURE
 
 WAKARU = Word("w:1", ("分かる",), ("わかる",), ("to understand",), common=True, role="action")
 KAKERU_HANG = Word(
@@ -60,3 +65,14 @@ def test_a_suru_verb_falls_back_to_its_noun() -> None:
 
 def test_the_word_whose_main_form_was_written_beats_one_where_it_is_a_minor_reading() -> None:
     assert match([("じゃ", None)], WORDS, FREQUENCY).guessed == {"じゃ": ("w:11", "w:12", "w:10")}
+
+
+def test_the_next_words_are_words_though_a_new_learner_is_offered_grammar_first() -> None:
+    settings = Settings()
+    pack_ranking = ranking(read_pack(FIXTURE), settings, read_eligible(FIXTURE))
+    words = {w.id for w in read_words(FIXTURE)}
+
+    shown = next_words(derive([], settings), pack_ranking)
+
+    assert len(shown) == SHOWN
+    assert set(shown) <= words

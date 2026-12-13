@@ -3,16 +3,16 @@ from collections import defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from itertools import islice
 from pathlib import Path
 
 import numpy as np
 
-from core.candidates import candidates, ranking
-from core.cards import Card
+from core.candidates import Ranking, offered_item, offers, ranking
 from core.events import Event, Marked
 from core.pack import Word
 from core.settings import Settings
-from core.state import derive
+from core.state import State, derive
 from core.unknowns import unknowns
 from core.values import values
 from langs.ja.analyser import hiragana, is_kana
@@ -97,6 +97,13 @@ def match(
     return Matches(known, guessed, missing)
 
 
+def next_words(state: State, ranking: Ranking) -> list[str]:
+    """The words the learner would be offered next, in the app's order. Grammar is offered in
+    the same order and is left out."""
+    offered = (offered_item(offer, ranking) for offer in offers(state, ranking, "reader"))
+    return list(islice((item for item in offered if item not in ranking.grammar), SHOWN))
+
+
 def report(path: Path) -> None:
     pack, words = read_pack(PACK), read_words(PACK)
     settings = Settings()
@@ -122,9 +129,8 @@ def report(path: Path) -> None:
     print(f"passages fully known: {np.mean(per_passage < 0.5):.1%}")
     print(f"passages with one unknown: {np.mean((per_passage >= 0.5) & (per_passage < 1.5)):.1%}")
 
-    next_words = candidates(state, pack_ranking, "reader")[:SHOWN]
     print("most frequent words not yet known:")
-    print("  " + ", ".join(labels[Card.parse(card).items[0]] for card in next_words))
+    print("  " + ", ".join(labels[item] for item in next_words(state, pack_ranking)))
 
 
 if __name__ == "__main__":
