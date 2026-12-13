@@ -7,7 +7,7 @@ from core.candidates import candidates, ranking
 from core.cards import Card
 from core.events import Event, Introduced, Marked, Reviewed
 from core.pack import Column, GrammarItem, Pack
-from core.passages import card_passages, columns_showing, examples
+from core.passages import card_passages, columns_showing, examples, teachable
 from core.plan import Situation, plan
 from core.state import derive
 from core.unknowns import unknowns
@@ -171,3 +171,23 @@ def test_a_page_shows_the_passages_its_lesson_cites_first() -> None:
 
     assert shown([]) == ["p0", "p2", "p1"]
     assert shown([1]) == ["p1", "p0", "p2"]
+
+
+def test_a_word_is_teachable_where_a_shown_sentence_holds_it_and_nothing_else_unknown() -> None:
+    # Each of わかる and 猫 shares a sentence with こと, which is unknown; わかる alone is also
+    # in a sentence with nothing else, but one the shell may not show unless allowed.
+    pack = pack_of((IN_KANA, KOTO_IN_KANA), (NEKO_IN_KANA, KOTO_IN_KANA), (IN_KANA,))
+    values = np.zeros(len(pack.columns), dtype=np.float64)
+    index = {column: i for i, column in enumerate(pack.columns)}
+    words = [index[IN_KANA], index[NEKO_IN_KANA]]
+
+    def found(eligible: list[bool], known: Column | None = None) -> set[Column]:
+        held = values.copy()
+        if known is not None:
+            held[index[known]] = 1.0
+        shown = np.array(eligible, dtype=np.bool_)
+        return {pack.columns[c] for c in teachable(words, held, unknowns(held, pack), pack, shown)}
+
+    assert found([True, True, True]) == {IN_KANA}
+    assert found([True, True, False]) == set()
+    assert found([True, True, False], known=KOTO_IN_KANA) == {IN_KANA, NEKO_IN_KANA}

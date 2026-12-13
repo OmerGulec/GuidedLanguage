@@ -1,22 +1,40 @@
 """The reader (005, 009): the text with the longest stretch the learner can read, or a sentence on
 its own until enough texts are readable, read on past the day's amount.
 
-The client shows what is offered with everything a tap needs, posts lookups, misses, the lines read
-and the texts skipped as events, and asks for the next.
+The client shows what is offered with everything a tap needs, posts lookups, misses, words chosen
+or marked known, the lines read and the texts skipped as events, and asks for the next.
 """
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
-from api.library import Library, PassageView, TextView, passage_view, text_view
+from api.library import (
+    GrammarView,
+    Library,
+    PassageView,
+    TextView,
+    WordView,
+    passage_view,
+    text_view,
+)
 from api.server import Server
 from api.study import Day, planned
+from core.pack import Column
+from core.passages import teachable
 from core.plan import Situation
 from core.reading import next_passages, next_text
+from core.state import MOST_WAITING, waiting
 from core.stretches import longest_stretches
+
+# What the entry of an item the learner has not met offers (docs/reading.md). A word: Learn this,
+# where a translated sentence shows it as the only unknown and fewer than twenty chosen words wait
+# ("learnable"); that it was chosen; that twenty wait ("full"); or no sentence to teach it from
+# ("unteachable"); and I know this in every case. Grammar: neither, since it is taught in its
+# authored order and placed by its own check (009, 014).
+type Unmet = Literal["learnable", "chosen", "full", "unteachable", "grammar"]
 
 
 class StretchView(BaseModel):
@@ -47,6 +65,8 @@ class Reading(BaseModel):
     offer: Offer | None
     # Words left in the day's reading.
     left: int
+    # The items of the offer the learner has not met: neither introduced nor marked.
+    unmet: dict[str, Unmet]
 
 
 def routes(server: Server, library: Library, signed_in: Callable[..., int]) -> APIRouter:
@@ -57,7 +77,10 @@ def routes(server: Server, library: Library, signed_in: Callable[..., int]) -> A
         account: Annotated[int, Depends(signed_in)], sound: bool = False, keyboard: bool = False
     ) -> Reading:
         day = planned(server, library, account, Situation(sound, keyboard))
-        return Reading(offer=_offer(day, library), left=day.plan.reading["reading"])
+        offer = _offer(day, library)
+        return Reading(
+            offer=offer, left=day.plan.reading["reading"], unmet=_unmet(_items(offer), day, library)
+        )
 
     return router
 
@@ -79,3 +102,45 @@ def _offer(day: Day, library: Library) -> TextOffer | SentenceOffer | None:
     found = next_passages(day.unknown, library.pack, read, library.eligible, 1)
     view = None if not found else passage_view(library, found[0], day.viewer, None)
     return None if view is None else SentenceOffer(passage=view)
+
+
+def _items(offer: TextOffer | SentenceOffer | None) -> Mapping[str, WordView | GrammarView]:
+    match offer:
+        case TextOffer(text=text):
+            return text.items
+        case SentenceOffer(passage=passage):
+            return passage.items
+        case None:
+            return {}
+
+
+def _unmet(
+    items: Mapping[str, WordView | GrammarView], day: Day, library: Library
+) -> dict[str, Unmet]:
+    state = day.state
+    unmet = {
+        id: view
+        for id, view in items.items()
+        if id not in state.introduced and id not in state.marks
+    }
+    # A word is taught in its most common spelling, so that is the one a sentence must show; and
+    # with its meaning, which a word the dictionary lacks does not have.
+    columns = {
+        id: library.columns.get(Column(id, library.ranking.spellings.get(id)))
+        for id, view in unmet.items()
+        if isinstance(view, WordView) and view.meaning
+    }
+    shown = [column for column in columns.values() if column is not None]
+    can_teach = teachable(shown, day.reading, day.unknown, library.pack, library.eligible)
+    full = len(waiting(state)) >= MOST_WAITING
+
+    def offered(id: str, view: WordView | GrammarView) -> Unmet:
+        if isinstance(view, GrammarView):
+            return "grammar"
+        if id in state.chosen:
+            return "chosen"
+        if columns.get(id) not in can_teach:
+            return "unteachable"
+        return "full" if full else "learnable"
+
+    return {id: offered(id, view) for id, view in unmet.items()}

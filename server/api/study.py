@@ -92,6 +92,8 @@ class MeetingStep(BaseModel):
     passage: PassageView | None
     # How the passage writes the word, when not as the dictionary lists it: しろ for する.
     form: str | None
+    # The line the learner chose to learn it from with Learn this, a second example (009).
+    chosen_in: PassageView | None
 
 
 class DoneStep(BaseModel):
@@ -250,6 +252,7 @@ def _step(
                 item=view,
                 passage=passage,
                 form=None if passage is None else _form(passage, view),
+                chosen_in=_chosen_in(view, passage, day, library),
             )
         case None:
             return DoneStep()
@@ -264,6 +267,16 @@ def _meeting_passage(card: Card, word: WordView, day: Day, library: Library) -> 
     )
     views = (passage_view(library, passage, day.viewer, None) for passage in found)
     return clearest([view for view in views if view is not None], word)
+
+
+def _chosen_in(
+    word: WordView, meeting: PassageView | None, day: Day, library: Library
+) -> PassageView | None:
+    """The line a word was chosen from with Learn this, unless it is met there anyway."""
+    choice = day.state.chosen.get(word.id)
+    if choice is None or (meeting is not None and choice.passage == meeting.id):
+        return None
+    return passage_view(library, choice.passage, day.viewer, None)
 
 
 def clearest(passages: Sequence[PassageView], word: WordView) -> PassageView | None:

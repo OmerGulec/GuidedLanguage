@@ -126,6 +126,29 @@ def examples(
     return chosen
 
 
+def teachable(
+    columns: Iterable[int],
+    values: NDArray[np.float64],
+    unknowns: NDArray[np.float64],
+    pack: Pack,
+    eligible: NDArray[np.bool_],
+) -> frozenset[int]:
+    """The columns some eligible passage shows with the rest known, so that a word met there is
+    its only unknown (docs/reading.md)."""
+    wanted = np.zeros(len(pack.columns), dtype=bool)
+    wanted[list(columns)] = True
+
+    rows = np.flatnonzero(
+        wanted[pack.appearance_columns]
+        & eligible[pack.appearance_passages]
+        & (pack.appearance_probabilities >= SETTLED)
+    )
+    passages = pack.appearance_passages[rows]
+    found = pack.appearance_columns[rows]
+    rest = unknowns[passages] - (1.0 - values[found])
+    return frozenset(np.unique(found[rest < KNOWN_REST]).tolist())
+
+
 def columns_showing(item: str, pack: Pack) -> list[int]:
     """The columns whose appearances show an item on its page."""
     shown = showing(item, pack)

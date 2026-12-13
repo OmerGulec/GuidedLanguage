@@ -1,15 +1,16 @@
 import shutil
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
-from api.library import Viewer, load_library, text_view
+from api.library import Viewer, WordView, load_library, text_view
 from api.reader import Reading, SentenceOffer, TextOffer
+from api.study import MeetingStep, Next
 from core.settings import Settings
-from core.state import EMPTY
+from core.state import EMPTY, MOST_WAITING
 from store.texts import read_passage, read_text
 from tests.dev import EMAIL, PASSWORD, learner_database
 from tests.packs import FIXTURE
@@ -67,13 +68,19 @@ def texts_open(tmp_path_factory: pytest.TempPathFactory) -> Path:
     return learner_database("texts-open", FIXTURE, tmp_path_factory.mktemp("learner"), NOW)
 
 
-@pytest.fixture
-def reader(texts_open: Path, tmp_path: Path) -> TestClient:
-    users = tmp_path / texts_open.name
-    shutil.copy(texts_open, users)
+def signed_in(learner: Path, folder: Path) -> TestClient:
+    """A client signed in as a copy of the learner, so that what it does changes only the copy."""
+    folder.mkdir(exist_ok=True)
+    users = folder / learner.name
+    shutil.copy(learner, users)
     client = app_client(users)
     client.post("/api/session", json={"email": EMAIL, "password": PASSWORD})
     return client
+
+
+@pytest.fixture
+def reader(texts_open: Path, tmp_path: Path) -> TestClient:
+    return signed_in(texts_open, tmp_path)
 
 
 def offered_text(client: TestClient) -> TextOffer:
@@ -143,3 +150,126 @@ def test_a_text_read_or_skipped_is_never_offered_again(reader: TestClient) -> No
         assert reader.post("/api/events", json=events).json()["refused"] == []
 
     assert len(set(offered)) == len(offered)
+
+
+def tell(client: TestClient, payload: dict[str, object], when: datetime = NOW) -> None:
+    event = {
+        "id": f"{payload['kind']}-{payload['item']}",
+        "at": when.isoformat(),
+        "payload": payload,
+    }
+    assert client.post("/api/events", json=[event]).json()["refused"] == []
+
+
+def reading(client: TestClient) -> Reading:
+    return Reading.model_validate(client.get("/api/reader/next").json())
+
+
+def holding(word: str) -> set[str]:
+    """The sentences of the pack that hold a word, in any spelling."""
+    pack = LIBRARY.pack
+    columns = [i for i, column in enumerate(pack.columns) if column.item == word]
+    found: list[int] = pack.appearance_passages[np.isin(pack.appearance_columns, columns)].tolist()
+    return {pack.passages[i] for i in found}
+
+
+def learnable(offer: Reading) -> tuple[str, str]:
+    """A word the reader offers to teach that the pack holds in more than one sentence, and the line
+    of the text it is in."""
+    assert isinstance(offer.offer, TextOffer)
+    word = next(
+        item
+        for item, offered in offer.unmet.items()
+        if offered == "learnable" and len(holding(item)) > 1
+    )
+    line = next(
+        line.passage
+        for line in offer.offer.text.lines
+        if any(word in span.items for span in line.spans)
+    )
+    return word, line
+
+
+def meeting(client: TestClient, word: str, passage: str) -> MeetingStep:
+    """Chooses a word from a sentence the day before, and meets it."""
+    tell(client, {"kind": "chosen", "item": word, "passage": passage}, NOW - timedelta(days=1))
+    step = Next.model_validate(client.get("/api/study/next?part=new").json()).step
+    assert isinstance(step, MeetingStep) and step.item.id == word
+    return step
+
+
+def test_a_word_chosen_in_the_reader_is_met_first_the_next_day_and_is_then_met(
+    reader: TestClient,
+) -> None:
+    before = reading(reader)
+    word, line = learnable(before)
+
+    step = meeting(reader, word, line)
+    after = reading(reader)
+    assert after.offer == before.offer and after.unmet[word] == "chosen"
+    assert line in [p.id for p in (step.passage, step.chosen_in) if p is not None]
+
+    tell(reader, {"kind": "introduced", "item": word, "reason": "new"})
+    assert word not in reading(reader).unmet
+
+
+def test_the_sentence_a_word_was_chosen_in_is_shown_beside_the_one_it_is_met_in(
+    texts_open: Path, tmp_path: Path
+) -> None:
+    first = signed_in(texts_open, tmp_path / "first")
+    word, line = learnable(reading(first))
+    met_in = meeting(first, word, line).passage
+    assert met_in is not None
+
+    # The same learner, having chosen it from another sentence, meets it in the same one.
+    elsewhere = sorted(holding(word) - {met_in.id})[0]
+    second = meeting(signed_in(texts_open, tmp_path / "second"), word, elsewhere)
+    assert second.passage is not None and second.passage.id == met_in.id
+    assert second.chosen_in is not None and second.chosen_in.id == elsewhere
+
+
+def test_learn_this_is_offered_only_for_a_word_with_a_meaning_and_a_sentence_to_teach_it(
+    reader: TestClient,
+) -> None:
+    offer = reading(reader)
+    assert isinstance(offer.offer, TextOffer)
+    items = offer.offer.text.items
+
+    def offered(kind: str) -> list[WordView]:
+        return [
+            view
+            for item, unmet in offer.unmet.items()
+            if unmet == kind and isinstance(view := items[item], WordView)
+        ]
+
+    assert offered("learnable") and all(word.meaning for word in offered("learnable"))
+    assert any(word.meaning for word in offered("unteachable"))
+    assert all(
+        offer.unmet[item] == "grammar" for item in offer.unmet if item in LIBRARY.pack.grammar
+    )
+
+
+def test_a_word_marked_known_in_the_reader_is_met(reader: TestClient) -> None:
+    before = reading(reader)
+    assert isinstance(before.offer, TextOffer)
+    items = before.offer.text.items
+    word = next(item for item in before.unmet if isinstance(items[item], WordView))
+
+    tell(reader, {"kind": "marked", "item": word, "status": "known"})
+    after = reading(reader)
+    assert isinstance(after.offer, TextOffer)
+    spans = [span for line in after.offer.text.lines for span in line.spans if word in span.items]
+    assert spans and word not in after.unmet
+    assert all(span.status == "known" for span in spans)
+
+
+def test_with_twenty_chosen_words_waiting_no_more_can_be_chosen(reader: TestClient) -> None:
+    before = reading(reader)
+    learnable = {item for item, offered in before.unmet.items() if offered == "learnable"}
+    rarest = [item for item in reversed(LIBRARY.ranking.order) if item not in LIBRARY.pack.grammar]
+    yesterday = NOW - timedelta(days=1)
+    for word in rarest[:MOST_WAITING]:
+        tell(reader, {"kind": "chosen", "item": word, "passage": "p"}, yesterday)
+
+    after = reading(reader)
+    assert learnable and {i for i, o in after.unmet.items() if o == "full"} == learnable
