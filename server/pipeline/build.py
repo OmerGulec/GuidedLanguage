@@ -175,8 +175,10 @@ def build() -> None:
         "dictionary": "JMdict_e",
     }
     sources = [TATOEBA, corpora.REAL_PERSONA, corpora.MULTI_PARTY]
+    # Written beside the pack and moved into place whole, so a server never opens half a pack.
+    written = PACK.with_suffix(".partial")
     write_pack(
-        PACK,
+        written,
         meta,
         sources,
         library.words.values(),
@@ -189,7 +191,7 @@ def build() -> None:
         tatoeba_links(fetch(LINKS_URL)), tatoeba_sentences(fetch(ENGLISH_URL)), set(sentences)
     )
     write_texts(
-        PACK,
+        written,
         {sentences[n]: line for n, line in tatoeba_english.items()}
         | passage_translations(texts, line_english),
         {word(entry).id: entry.senses for entry in entries},
@@ -199,6 +201,14 @@ def build() -> None:
         line_english,
         library.names,
     )
+    try:
+        written.replace(PACK)
+    except PermissionError:
+        message = (
+            f"{PACK} is open in a running server: "
+            f"stop it, then rename {written.name} to {PACK.name}"
+        )
+        raise SystemExit(message) from None
     report(library.words, library.unresolved, len(library.passages), library.occurrences)
     print(f"{len(texts)} texts, {len(english)} translated")
     print(f"written {PACK}")
