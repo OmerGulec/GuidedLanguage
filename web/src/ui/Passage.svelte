@@ -23,7 +23,8 @@
 		ruby?: Ruby[];
 		/** Where the item being studied stands in the text. */
 		marks?: Span[];
-		/** Parts of the text that can be tapped, and the one tapped last. */
+		/** The words of the text, inked and underlined, tapped where `onpick` is given; and the
+		 * one tapped last. */
 		taps?: T[];
 		picked?: Span | null;
 		onpick?: (tap: T) => void;
@@ -31,6 +32,8 @@
 		size?: 'sentence' | 'line';
 		/** A fine rule under each tap and a little space after it, where one word ends. */
 		boundaries?: boolean;
+		/** The ink of each tap: what it does, what the learner knows, or black alone. */
+		colour?: 'role' | 'knowledge' | 'off';
 	}
 
 	let {
@@ -41,7 +44,8 @@
 		picked = null,
 		onpick,
 		size = 'sentence',
-		boundaries = false
+		boundaries = false,
+		colour = 'role'
 	}: Props = $props();
 
 	const pieces = $derived(cut(text, taps));
@@ -73,9 +77,12 @@
 
 {#snippet marked(start: number, end: number)}{#each runs(start, end) as run, n (n)}{#if run.span !== null}<mark><Printed text={run.text} ruby={run.ruby} /></mark>{:else}<Printed text={run.text} ruby={run.ruby} />{/if}{/each}{/snippet}
 
-<p lang="ja" class={size} class:boundaries>
-	{#each pieces as piece, n (n)}{#if piece.span !== null && onpick !== undefined}{@const tap = piece.span}<span
-				class="tap {tap.status} {tap.role}"
+<p lang="ja" class="{size} {colour}" class:boundaries>
+	{#each pieces as piece, n (n)}{#if piece.span === null}{@render marked(piece.start, piece.end)}{:else if onpick === undefined}<span
+				class="word {piece.span.status} {piece.span.role}"
+				>{@render marked(piece.start, piece.end)}</span
+			>{:else}{@const tap = piece.span}<span
+				class="word tap {tap.status} {tap.role}"
 				role="button"
 				tabindex="0"
 				aria-pressed={isPicked(tap)}
@@ -83,7 +90,7 @@
 				onkeydown={(event) => {
 					if (picks(event)) choose(tap, event.currentTarget);
 				}}>{@render marked(piece.start, piece.end)}</span
-			>{:else}{@render marked(piece.start, piece.end)}{/if}{/each}
+			>{/if}{/each}
 </p>
 
 <style>
@@ -115,19 +122,29 @@
 		background: var(--paper-hover);
 	}
 
-	.action {
+	.role .action {
 		color: var(--ink-action);
 	}
 
-	.describing {
+	.role .describing {
 		color: var(--ink-describing);
 	}
 
-	.grammar {
+	.role .grammar {
 		color: var(--ink-grammar);
 	}
 
-	.boundaries .tap {
+	.knowledge .new,
+	.knowledge .fading,
+	.knowledge .partly {
+		color: var(--spot-deep);
+	}
+
+	.knowledge .unknown {
+		color: var(--spot);
+	}
+
+	.boundaries .word {
 		margin-inline-end: var(--word-space);
 		text-decoration-line: underline;
 		text-decoration-color: var(--ink-boundary);
@@ -136,19 +153,19 @@
 	}
 
 	/* What the learner knows takes the place of the boundary's rule. */
-	.tap.unknown,
-	.tap.new,
-	.tap.fading,
-	.tap.partly {
+	.word.unknown,
+	.word.new,
+	.word.fading,
+	.word.partly {
 		text-decoration-line: underline;
 		text-decoration-color: var(--spot);
 		text-decoration-thickness: var(--rule-light);
 		text-underline-offset: 0.25em;
 	}
 
-	.tap.new,
-	.tap.fading,
-	.tap.partly {
+	.word.new,
+	.word.fading,
+	.word.partly {
 		text-decoration-style: dotted;
 	}
 

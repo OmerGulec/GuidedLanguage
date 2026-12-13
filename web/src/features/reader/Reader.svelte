@@ -309,6 +309,7 @@
 					picked={pickedIn(0)}
 					onpick={(tap) => pick(0, tap)}
 					boundaries={chosen?.boundaries ?? false}
+					colour={chosen?.colour ?? 'role'}
 				/>
 				<Stack gap="tight">
 					{#if translated.has(0)}
@@ -350,6 +351,7 @@
 								picked={pickedIn(number)}
 								onpick={(tap) => pick(number, tap)}
 								boundaries={chosen?.boundaries ?? false}
+								colour={chosen?.colour ?? 'role'}
 							/>
 							{#if translated.has(number)}
 								<Text italic>{at.translation ?? 'This line is not translated yet.'}</Text>

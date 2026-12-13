@@ -173,6 +173,7 @@ def test_settings_are_checked_and_take_effect_at_once(client: TestClient) -> Non
     assert client.put("/api/settings", json={"zone": "Mars/Olympus"}).status_code == 422
     assert client.put("/api/settings", json={"new_budget": -1}).status_code == 422
     assert client.put("/api/settings", json={"colour": "red"}).status_code == 422
+    assert client.put("/api/settings", json={"theme": "dark"}).status_code == 422
     assert next_step(client, "new").kind in ("meeting", "page")
 
     stored = client.put("/api/settings", json={"zone": "Europe/Istanbul", "new_budget": 0})

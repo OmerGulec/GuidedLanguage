@@ -19,6 +19,10 @@ _DEFAULTS = Settings()
 # kanji. A tap is a lookup either way.
 type Readings = Literal["off", "unknown", "kanji"]
 
+# The reading page's ink: what each word does (its role), what the learner knows, or black only.
+# What the learner knows is underlined whichever is chosen.
+type Colour = Literal["role", "knowledge", "off"]
+
 
 def _zone(name: str) -> str:
     if name not in available_timezones():
@@ -34,6 +38,7 @@ class LearnerSettings(BaseModel):
     grammar_cap: Annotated[int, Field(ge=0)] = _DEFAULTS.grammar_cap
     review_cap: Annotated[int, Field(ge=0)] = _DEFAULTS.review_cap
     readings: Readings = "unknown"
+    colour: Colour = "role"
     # A fine rule under each word of the reading page, where one word ends and the next begins.
     boundaries: bool = False
 

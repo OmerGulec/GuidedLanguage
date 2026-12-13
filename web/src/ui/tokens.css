@@ -29,6 +29,8 @@
 	--paper: #ffffff;
 	/* Unknown words and the marks of a wrong answer, nothing else. */
 	--spot: #c4321c;
+	/* Words partly held, where the reading page is coloured by what the learner knows. */
+	--spot-deep: #852618;
 	/* What each word does on the reading page; things and people stay in ink. */
 	--ink-action: #1b3f8b;
 	--ink-describing: #a85400;
