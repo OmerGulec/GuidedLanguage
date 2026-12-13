@@ -140,6 +140,7 @@ From `server/`:
 
 ## Open
 
+- A sentence offered on its own may be all grammar (13 December, for the owner): the second-day learner's first is トム、だよね？, whose three marked forms are だ, よ and ね, so it passes the three-word rule (009). Should such a sentence also need one word that is not grammar? A one-line change in `core/reading.next_passages`.
 - Renshuu does not record how an answer was given; multiple choice counts as recall in the import. Kanji (10) and grammar (25) are fetched but not imported until those items exist.
 - A learner back from a break: the owner would return to 2,558 due cards. The cap and frequency order handle it, at 200 a day for about two weeks; it may deserve a design of its own.
 - Button type: the owner finds the small-caps serif on keys "a bit ridiculous"; revisit once tokens exist.
