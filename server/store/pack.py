@@ -209,6 +209,11 @@ def read_unsettled_forms(path: Path) -> list[UnsettledForm]:
     return [UnsettledForm(p, s, e, tuple(sorted(uses.split()))) for p, s, e, uses in rows]
 
 
+def read_grammar(path: Path) -> dict[str, GrammarItem]:
+    with closing(sqlite3.connect(path)) as db:
+        return _grammar(db)
+
+
 def read_eligible(path: Path) -> NDArray[np.bool_]:
     """Per passage, in the pack's order: whether the app may show it, being translated and
     allowed by its source's display policy (011)."""
@@ -234,10 +239,7 @@ def read_pack(path: Path) -> Pack:
             "SELECT passage, COUNT(*) FROM (SELECT DISTINCT passage, start, end FROM occurrences)"
             " GROUP BY passage"
         ).fetchall()
-        grammar = [
-            GrammarItem(id, kind, tuple(json.loads(prerequisites)), bool(nuance), position)
-            for id, kind, prerequisites, nuance, position in db.execute("SELECT * FROM grammar")
-        ]
+        grammar = _grammar(db)
         lines = db.execute("SELECT text, passage FROM lines ORDER BY text, number").fetchall()
         text_source = dict(db.execute("SELECT id, source FROM texts").fetchall())
         unlisted = frozenset(i for (i,) in db.execute("SELECT id FROM words WHERE glosses = '[]'"))
@@ -268,7 +270,7 @@ def read_pack(path: Path) -> Pack:
         ),
         appearance_columns=np.array(appearance_columns, dtype=np.int32),
         appearance_probabilities=np.array([p for *_, p in appearances], dtype=np.float64),
-        grammar={item.id: item for item in grammar},
+        grammar=grammar,
         texts=texts,
         text_sources=np.array([source_index[text_source[t]] for t in texts], dtype=np.int32),
         text_lines=text_lines,
@@ -285,6 +287,14 @@ def _texts(
     texts = tuple(per_text)
     starts = np.cumsum([0] + [per_text[t] for t in texts], dtype=np.int32)
     return texts, np.array([passage for _, passage in lines], dtype=np.int32), starts
+
+
+def _grammar(db: sqlite3.Connection) -> dict[str, GrammarItem]:
+    rows = db.execute("SELECT id, kind, prerequisites, nuance, position FROM grammar")
+    return {
+        id: GrammarItem(id, kind, tuple(json.loads(prerequisites)), bool(nuance), position)
+        for id, kind, prerequisites, nuance, position in rows
+    }
 
 
 def _json(values: tuple[str, ...]) -> str:
