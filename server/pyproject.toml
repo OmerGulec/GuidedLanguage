@@ -39,6 +39,9 @@ pythonVersion = "3.14"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+# Run as `python -X warn_default_encoding -m pytest`: text read or written in the platform's
+# encoding instead of UTF-8 then fails. unidic-lite reads its own ASCII version file that way.
+filterwarnings = ["error::EncodingWarning", "ignore::EncodingWarning:unidic_lite.unidic"]
 
 [tool.importlinter]
 root_packages = ["core", "langs", "store", "pipeline", "integrations", "api", "sim"]

@@ -10,7 +10,7 @@ Where things stand, what is next and how we work: `docs/status.md`. Keep it curr
 Run from `server/` before every commit:
 
 ```
-uv run ruff check . && uv run ruff format --check . && uv run pyright && uv run lint-imports && uv run pytest
+uv run ruff check . && uv run ruff format --check . && uv run pyright && uv run lint-imports && uv run python -X warn_default_encoding -m pytest
 ```
 
 ## Code

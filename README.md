@@ -43,7 +43,8 @@ Windows asks whether Python may use the network: allow it on private networks on
 on the home network can open `http://<this PC's address>:8000`.
 
 Checks, before every commit (from `server\`): `uv run ruff check .`, `uv run ruff format --check .`,
-`uv run pyright`, `uv run lint-imports`, `uv run pytest`. The web app: `npm run check` in `web\`.
+`uv run pyright`, `uv run lint-imports`, `uv run python -X warn_default_encoding -m pytest`. The
+web app: `npm run check` in `web\`.
 
 ## Needs
 
