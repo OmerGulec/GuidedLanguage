@@ -1,9 +1,14 @@
-/** A handler for the window's key presses that calls `press` for one key, typed outside a field. */
-export function shortcut(key: string, press: () => void): (event: KeyboardEvent) => void {
+/** A handler for the window's key presses that calls `press` for one key, typed outside a field;
+ * held down, only once unless it `repeats`. */
+export function shortcut(
+	key: string,
+	press: () => void,
+	repeats = false
+): (event: KeyboardEvent) => void {
 	return (event) => {
 		const typing =
 			event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement;
-		const plain = !(event.ctrlKey || event.metaKey || event.altKey || event.repeat);
+		const plain = !(event.ctrlKey || event.metaKey || event.altKey || (event.repeat && !repeats));
 		if (event.key !== key || !plain || typing) return;
 
 		event.preventDefault();

@@ -250,6 +250,52 @@ test('library: a real text read on, an item looked up, the next text', async ({
 	await walk.end();
 });
 
+test('library: the keyboard cursor moves word by word, and Enter looks one up', async ({
+	browser
+}, info) => {
+	const walk = await Walk.start(browser, 'three-months', info.outputPath('video'));
+	const page = walk.desktop;
+	await walk.openBoth('/library');
+	// The script's rows, not the sentences in them, which share the name.
+	const lines = page.locator('main .script > .line');
+	const words = page.locator('main [role=button]');
+	const events = (): Promise<string> =>
+		page.waitForRequest((r) => r.url().endsWith('/api/events')).then((r) => r.postData() ?? '');
+
+	// Where a keyboard is in use, the entry's empty place says how to reach a word without the
+	// mouse; a phone shows nothing there.
+	const hint = 'to see what it is';
+	await expect(page.getByText(hint, { exact: false })).toBeVisible();
+	await expect(walk.phone.getByText(hint, { exact: false })).toHaveCount(0);
+
+	// → starts on the first word on the page and goes on into the next line; ← comes back.
+	await page.keyboard.press('ArrowRight');
+	await expect(words.first()).toBeFocused();
+	const firstLine = await lines.first().locator('[role=button]').count();
+	for (let n = 0; n < firstLine; n++) await page.keyboard.press('ArrowRight');
+	await expect(lines.nth(1).locator('[role=button]').first()).toBeFocused();
+	await page.keyboard.press('ArrowLeft');
+	await expect(lines.first().locator('[role=button]').last()).toBeFocused();
+	await walk.snap('library-keyboard-1-cursor');
+
+	// Enter looks up the word the cursor is on, and nothing else.
+	const lookedUp = events();
+	await page.keyboard.press('Enter');
+	expect(await lookedUp).toContain('looked-up');
+	await expect(lines.first().locator('[role=button]').last()).toHaveAttribute('aria-pressed', 'true');
+	await expect(page.getByRole('button', { name: 'Close' })).toBeVisible();
+	await walk.snap('library-keyboard-2-looked-up');
+
+	// Esc closes the entry and leaves the words, so Enter is the page's key again.
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('button', { name: 'Close' })).toHaveCount(0);
+	await expect(page.locator('main [role=button]:focus')).toHaveCount(0);
+	const read = events();
+	await page.keyboard.press('Enter');
+	expect(await read).toContain('"read"');
+	await walk.end();
+});
+
 test('learn this: words chosen in yesterday\'s reading are met first, with their lines', async ({
 	browser
 }, info) => {

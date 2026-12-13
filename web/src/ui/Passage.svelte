@@ -28,6 +28,8 @@
 		taps?: T[];
 		picked?: Span | null;
 		onpick?: (tap: T) => void;
+		/** The tap the keyboard cursor is on, which holds the focus, so Enter picks it. */
+		cursor?: Span | null;
 		/** A sentence alone, or a line among many of a text. */
 		size?: 'sentence' | 'line';
 		/** A fine rule under each tap and a little space after it, where one word ends. */
@@ -43,12 +45,28 @@
 		taps = [],
 		picked = null,
 		onpick,
+		cursor = null,
 		size = 'sentence',
 		boundaries = false,
 		colour = 'role'
 	}: Props = $props();
 
 	const pieces = $derived(cut(text, taps));
+
+	let paragraph = $state<HTMLElement>();
+
+	// The cursor is the focus: it follows the cursor here and leaves when the cursor does.
+	$effect(() => {
+		if (paragraph === undefined) return;
+		const focused = document.activeElement;
+		if (cursor === null) {
+			if (focused instanceof HTMLElement && paragraph.contains(focused)) focused.blur();
+			return;
+		}
+		const tap = paragraph.querySelector<HTMLElement>(`[data-start="${cursor.start}"]`);
+		tap?.focus({ preventScroll: true });
+		tap?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+	});
 
 	function runs(start: number, end: number) {
 		return cut(text.slice(start, end), within(marks, start, end)).map((run) => ({
@@ -77,14 +95,15 @@
 
 {#snippet marked(start: number, end: number)}{#each runs(start, end) as run, n (n)}{#if run.span !== null}<mark><Printed text={run.text} ruby={run.ruby} /></mark>{:else}<Printed text={run.text} ruby={run.ruby} />{/if}{/each}{/snippet}
 
-<p lang="ja" class="{size} {colour}" class:boundaries>
+<p lang="ja" class="{size} {colour}" class:boundaries bind:this={paragraph}>
 	{#each pieces as piece, n (n)}{#if piece.span === null}{@render marked(piece.start, piece.end)}{:else if onpick === undefined}<span
 				class="word {piece.span.status} {piece.span.role}"
 				>{@render marked(piece.start, piece.end)}</span
 			>{:else}{@const tap = piece.span}<span
 				class="word tap {tap.status} {tap.role}"
 				role="button"
-				tabindex="0"
+				tabindex="-1"
+				data-start={tap.start}
 				aria-pressed={isPicked(tap)}
 				onclick={(event) => choose(tap, event.currentTarget)}
 				onkeydown={(event) => {
@@ -174,9 +193,10 @@
 		color: var(--paper);
 	}
 
+	/* The keyboard cursor, drawn close so it does not cover the words beside it. */
 	.tap:focus-visible {
 		outline: 2px solid var(--ink);
-		outline-offset: 2px;
+		outline-offset: 0;
 	}
 
 	/* On a phone the entry is a sheet over the keys and the places, which a tapped word must

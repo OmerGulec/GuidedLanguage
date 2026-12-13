@@ -18,11 +18,14 @@
 	} from '../../api/client';
 	import Band from '../../ui/Band.svelte';
 	import Content from '../../ui/Content.svelte';
+	import Hint from '../../ui/Hint.svelte';
 	import Key from '../../ui/Key.svelte';
 	import Link from '../../ui/Link.svelte';
 	import Notice from '../../ui/Notice.svelte';
 	import Passage from '../../ui/Passage.svelte';
 	import Script from '../../ui/Script.svelte';
+	import { shortcut } from '../../ui/shortcut';
+	import { cut } from '../../ui/spans';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
 	import { type Items, shownItem } from './entry';
@@ -68,6 +71,8 @@
 	let clockAhead = $state(false);
 	let busy = $state(false);
 	let picked = $state<Picked | null>(null);
+	// The word the keyboard cursor is on (← and →); Enter there looks it up.
+	let cursor = $state<Picked | null>(null);
 	// Spans looked up or missed in what is shown, so each is recorded once.
 	let looked = $state(new Set<string>());
 	let missed = $state(new Set<string>());
@@ -87,6 +92,22 @@
 		offer === null ? {} : offer.kind === 'text' ? offer.text.items : offer.passage.items
 	);
 
+	/** Every word on the page in reading order, as the keyboard cursor moves through them. */
+	const words = $derived.by((): Picked[] => {
+		if (offer === null) return [];
+		const lines =
+			offer.kind === 'sentence'
+				? [{ number: 0, line: offer.passage }]
+				: offer.text.lines
+						.slice(offer.start, end + 1)
+						.map((line, row) => ({ number: offer.start + row, line }));
+		return lines.flatMap(({ number, line }) =>
+			cut(line.text, line.spans).flatMap((piece) =>
+				piece.span === null ? [] : [{ line: number, span: piece.span }]
+			)
+		);
+	});
+
 	async function load(): Promise<void> {
 		const found = await nextReading();
 		if (found === SIGNED_OUT) {
@@ -99,6 +120,7 @@
 		end = shown?.kind === 'text' ? shown.stretch.last : 0;
 		recorded = shown?.kind === 'text' ? shown.start - 1 : -1;
 		picked = null;
+		cursor = null;
 		hidden = false;
 		looked = new Set();
 		missed = new Set();
@@ -155,6 +177,7 @@
 	/** A tap is a lookup, whether or not the reading was shown (v1, Library). */
 	function pick(line: number, span: Span): void {
 		picked = { line, span };
+		cursor = picked;
 		const shown = lineAt(line);
 		if (shown === null || looked.has(where(line, span))) return;
 
@@ -207,6 +230,28 @@
 	}
 
 	const pickedIn = (line: number): Span | null => (picked?.line === line ? picked.span : null);
+	const cursorIn = (line: number): Span | null => (cursor?.line === line ? cursor.span : null);
+
+	/** Moves the cursor a word on or back, from the first or last word when it is on none. */
+	function move(step: 1 | -1): void {
+		const at = words.findIndex(
+			(word) => word.line === cursor?.line && word.span.start === cursor.span.start
+		);
+		const next = at === -1 ? (step === 1 ? 0 : words.length - 1) : at + step;
+		cursor = words[Math.min(Math.max(next, 0), words.length - 1)] ?? null;
+	}
+
+	/** Esc closes the entry and leaves the words, so Enter is the page's key again. */
+	function leave(): void {
+		picked = null;
+		cursor = null;
+	}
+
+	const keys = [
+		shortcut('ArrowRight', () => move(1), true),
+		shortcut('ArrowLeft', () => move(-1), true),
+		shortcut('Escape', leave)
+	];
 
 	function translate(line: number): void {
 		const shown = new Set(translated);
@@ -277,6 +322,8 @@
 	{/if}
 {/snippet}
 
+<svelte:window onkeydown={(event) => keys.forEach((key) => key(event))} />
+
 <Band
 	title="Library"
 	note={left === 0 ? undefined : `${left} ${left === 1 ? 'word' : 'words'} left today`}
@@ -308,6 +355,7 @@
 					taps={inked(passage.spans)}
 					picked={pickedIn(0)}
 					onpick={(tap) => pick(0, tap)}
+					cursor={cursorIn(0)}
 					boundaries={chosen?.boundaries ?? false}
 					colour={chosen?.colour ?? 'role'}
 				/>
@@ -350,6 +398,7 @@
 								taps={inked(at.spans)}
 								picked={pickedIn(number)}
 								onpick={(tap) => pick(number, tap)}
+								cursor={cursorIn(number)}
 								boundaries={chosen?.boundaries ?? false}
 								colour={chosen?.colour ?? 'role'}
 							/>
@@ -382,10 +431,15 @@
 							translation={offer?.kind === 'text'
 								? (offer.text.lines[line]?.translation ?? null)
 								: undefined}
-							onclose={() => (picked = null)}
+							onclose={leave}
 						/>
 					{/key}
 				{/if}
+			{:else if offer !== null}
+				<Hint>
+					Click a word, or move to one with <kbd>←</kbd> and <kbd>→</kbd> and press
+					<kbd>enter</kbd>, to see what it is.
+				</Hint>
 			{/if}
 		{/snippet}
 
