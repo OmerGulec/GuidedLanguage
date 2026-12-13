@@ -35,3 +35,16 @@
 		{/if}
 	</Stack>
 {/if}
+{#if meeting.chosen_in !== null}
+	<Stack gap="tight">
+		<Text size="small">Where you chose to learn it:</Text>
+		<Passage
+			text={meeting.chosen_in.text}
+			ruby={meeting.chosen_in.ruby}
+			marks={marks(meeting.chosen_in, item.id)}
+		/>
+		{#if meeting.chosen_in.translation !== null}
+			<Text italic>{meeting.chosen_in.translation}</Text>
+		{/if}
+	</Stack>
+{/if}

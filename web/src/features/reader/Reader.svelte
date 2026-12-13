@@ -44,6 +44,9 @@
 	// Spans looked up or missed in what is shown, so each is recorded once.
 	let looked = $state(new Set<string>());
 	let missed = $state(new Set<string>());
+	// Words chosen with Learn this or marked known in what is shown.
+	let chosenWords = $state(new Set<string>());
+	let knownWords = $state(new Set<string>());
 	// A text's lines shown so far, the last included, and those already recorded as read.
 	let end = $state(0);
 	let recorded = $state(-1);
@@ -71,6 +74,8 @@
 		picked = null;
 		looked = new Set();
 		missed = new Set();
+		chosenWords = new Set();
+		knownWords = new Set();
 		translated = new Set();
 	}
 
@@ -143,6 +148,34 @@
 		missed = new Set([...missed, where(line, span)]);
 		const surface = shown.text.slice(span.start, span.end);
 		void tell([{ kind: 'missed', item, passage: shown.passage, surface, context: shown.text }]);
+	}
+
+	/** Learn this: the word comes first among the next day's new words, with this line (009). */
+	function choose(line: number, span: Span): void {
+		const shown = lineAt(line);
+		const item = shownItem(items, span);
+		if (shown === null || item === null || chosenWords.has(item)) return;
+
+		chosenWords = new Set([...chosenWords, item]);
+		void tell([{ kind: 'chosen', item, passage: shown.passage }]);
+	}
+
+	/** I know this: the word is marked known, to be checked by a review (014). */
+	function know(span: Span): void {
+		const item = shownItem(items, span);
+		if (item === null || knownWords.has(item)) return;
+
+		knownWords = new Set([...knownWords, item]);
+		void tell([{ kind: 'marked', item, status: 'known' }]);
+	}
+
+	/** Spans with a word just marked known drawn as known, as the server will next show it. */
+	function inked(spans: Span[]): Span[] {
+		return spans.map((span) =>
+			span.items.length > 0 && span.items.every((item) => knownWords.has(item))
+				? { ...span, status: 'known' }
+				: span
+		);
 	}
 
 	const pickedIn = (line: number): Span | null => (picked?.line === line ? picked.span : null);
@@ -228,7 +261,7 @@
 				<Passage
 					text={passage.text}
 					ruby={passage.ruby}
-					taps={passage.spans}
+					taps={inked(passage.spans)}
 					picked={pickedIn(0)}
 					onpick={(tap) => pick(0, tap)}
 					boundaries={chosen?.boundaries ?? false}
@@ -268,7 +301,7 @@
 								size="line"
 								text={at.text}
 								ruby={at.ruby}
-								taps={at.spans}
+								taps={inked(at.spans)}
 								picked={pickedIn(number)}
 								onpick={(tap) => pick(number, tap)}
 								boundaries={chosen?.boundaries ?? false}
@@ -294,6 +327,11 @@
 							{span}
 							missed={missed.has(where(line, span))}
 							onmiss={() => miss(line, span)}
+							unmet={reading?.unmet ?? {}}
+							chosen={span.items.some((item) => chosenWords.has(item))}
+							known={span.items.some((item) => knownWords.has(item))}
+							onchoose={() => choose(line, span)}
+							onknow={() => know(span)}
 							translation={offer?.kind === 'text'
 								? (offer.text.lines[line]?.translation ?? null)
 								: undefined}

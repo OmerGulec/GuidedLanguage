@@ -45,10 +45,10 @@ export type Screen = 'card' | 'answer' | 'page' | 'done';
 export class Walk {
 	private constructor(
 		readonly phone: Page,
-		private readonly desktop: Page,
+		readonly desktop: Page,
 		private readonly contexts: BrowserContext[],
 		private readonly shots: string,
-		private readonly base: string
+		readonly base: string
 	) {}
 
 	static async start(browser: Browser, learner: Learner, videos: string): Promise<Walk> {

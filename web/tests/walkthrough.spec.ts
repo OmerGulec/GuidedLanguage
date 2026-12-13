@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
+import type { Reading } from '../src/api/client';
 import { QUESTIONS } from '../src/features/study/wording';
 import { Walk } from './walk';
 
@@ -12,6 +13,10 @@ const SENTENCES_TO_READ = 50;
 const PRESSES_TO_END_DAY = 40;
 const DAY_DONE = "That was the day's reading. Read on as long as you like.";
 const LONGEST_NEW = 40;
+const DAY = 24 * 60 * 60 * 1000;
+// Words chosen with Learn this that a day teaches first (009).
+const CHOSEN_A_DAY = 3;
+const CHOSEN_IN = 'Where you chose to learn it:';
 
 // A new learner's first three days: each day's New, met and then checked.
 const FIRST_DAYS = ['day-zero', 'second-day', 'third-day'] as const;
@@ -151,6 +156,35 @@ test('library: a real text read on, an item looked up, the next text', async ({
 	await walk.expectPlainWords(true);
 	await walk.snap('library-2-looked-up');
 
+	// A word not met yet offers Learn this, where the app can teach it, and I know this.
+	const unknowns = phone.locator('main [role=button].unknown');
+	const offering = async (name: string, besides = ''): Promise<number> => {
+		for (let n = 0; n < (await unknowns.count()); n++) {
+			if ((await unknowns.nth(n).innerText()) === besides) continue;
+			await unknowns.nth(n).click();
+			if ((await phone.getByRole('button', { name }).count()) > 0) return n;
+		}
+		throw new Error(`no word in the text offers ${name}`);
+	};
+	const choosing = await offering('Learn this');
+	const chosenWord = await unknowns.nth(choosing).innerText();
+	await walk.desktop.locator('main [role=button].unknown').nth(choosing).click();
+	const chosen = phone.waitForRequest((r) => r.url().endsWith('/api/events'));
+	await walk.both((page) => page.getByRole('button', { name: 'Learn this' }).click());
+	expect((await chosen).postData()).toContain('"chosen"');
+	await expect(phone.getByText('You chose to learn this.', { exact: false })).toBeVisible();
+	await walk.snap('library-2-learn-this');
+
+	const knowing = await offering('I know this', chosenWord);
+	const word = unknowns.nth(knowing);
+	const spelled = await word.innerText();
+	await walk.desktop.locator('main [role=button].unknown').nth(knowing).click();
+	await walk.both((page) => page.getByRole('button', { name: 'I know this' }).click());
+	await expect(phone.getByText('Marked as known.', { exact: false })).toBeVisible();
+	await expect(phone.getByText('Not known yet.')).toHaveCount(0);
+	await expect(phone.locator('main [role=button].unknown', { hasText: spelled })).toHaveCount(0);
+	await walk.snap('library-2-i-know-this');
+
 	// The day's reading ends with whichever text its words run out in, said once.
 	let ended = false;
 	const press = async (name: string): Promise<void> => {
@@ -195,6 +229,47 @@ test('library: a real text read on, an item looked up, the next text', async ({
 	}
 	expect(ended).toBe(true);
 	await expect(phone.locator('header span')).toHaveCount(0);
+	await walk.end();
+});
+
+test('learn this: words chosen in yesterday\'s reading are met first, with their lines', async ({
+	browser
+}, info) => {
+	const walk = await Walk.start(browser, 'three-months', info.outputPath('video'));
+	const phone = walk.phone;
+	const api = (path: string): string => new URL(path, walk.base).href;
+
+	// Time does not pass in the walkthrough, so the words are chosen as yesterday's reading did.
+	const reading = (await (await phone.request.get(api('/api/reader/next'))).json()) as Reading;
+	expect(reading.offer?.kind).toBe('text');
+	const lines = reading.offer?.kind === 'text' ? reading.offer.text.lines : [];
+	const learnable = Object.keys(reading.unmet).filter((item) => reading.unmet[item] === 'learnable');
+	const yesterday = new Date(Date.now() - DAY).toISOString();
+	const choices = learnable.slice(0, CHOSEN_A_DAY).map((item, n) => ({
+		id: `chosen-yesterday-${n}`,
+		at: yesterday,
+		payload: {
+			kind: 'chosen',
+			item,
+			passage: lines.find((line) => line.spans.some((span) => span.items.includes(item)))?.passage
+		}
+	}));
+	expect(choices).toHaveLength(CHOSEN_A_DAY);
+	const sent = await phone.request.post(api('/api/events'), { data: choices });
+	expect((await sent.json()).refused).toEqual([]);
+
+	await walk.open('/new');
+	let shown = false;
+	for (let n = 0; n < CHOSEN_A_DAY; n++) {
+		expect(await walk.lines()).toContain('New word');
+		if (!shown && (await walk.lines()).includes(CHOSEN_IN)) {
+			await walk.expectPlainWords();
+			await walk.shot('learn-this-met');
+			shown = true;
+		}
+		await walk.press('Continue');
+	}
+	expect(shown).toBe(true);
 	await walk.end();
 });
 

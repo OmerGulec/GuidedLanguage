@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Span, Word } from '../../api/client';
+	import type { Span, Unmet, Word } from '../../api/client';
 	import Japanese from '../../ui/Japanese.svelte';
 	import Label from '../../ui/Label.svelte';
 	import Link from '../../ui/Link.svelte';
@@ -17,13 +17,33 @@
 		/** Whether the learner has said they did not get it. */
 		missed: boolean;
 		onmiss: () => void;
+		/** What the entry offers for each item shown that the learner has not met. */
+		unmet: Record<string, Unmet>;
+		/** Whether the learner has chosen to learn the word here, or said they know it. */
+		chosen: boolean;
+		known: boolean;
+		onchoose: () => void;
+		onknow: () => void;
 		/** The English of the span's line in a text, shown on request; none until the text is
 		 * translated. A sentence on its own shows its translation on the page instead. */
 		translation?: string | null | undefined;
 		onclose: () => void;
 	}
 
-	let { items, text, span, missed, onmiss, translation, onclose }: Props = $props();
+	let {
+		items,
+		text,
+		span,
+		missed,
+		onmiss,
+		unmet,
+		chosen,
+		known,
+		onchoose,
+		onknow,
+		translation,
+		onclose
+	}: Props = $props();
 
 	let translated = $state(false);
 
@@ -37,6 +57,9 @@
 
 	const views = $derived(span.items.flatMap((item) => items[item] ?? []));
 	const written = $derived(text.slice(span.start, span.end));
+	const item = $derived(shownItem(items, span));
+	// Undefined for an item the learner has met.
+	const offered = $derived(item === null ? undefined : unmet[item]);
 
 	/** The word as the dictionary lists it, in the spelling the passage uses where it can. */
 	function listed(word: Word): string {
@@ -81,11 +104,26 @@
 				</Stack>
 			{/if}
 		{/each}
-		<Text>{STATUS[span.status]}</Text>
-		{#if missed}
-			<Text>Noted.</Text>
-		{:else if shownItem(items, span) !== null}
-			<Link onpress={onmiss}>I didn't get this</Link>
+		{#if !known}<Text>{STATUS[span.status]}</Text>{/if}
+		{#if item !== null && offered === undefined}
+			{#if missed}
+				<Text>Noted.</Text>
+			{:else}
+				<Link onpress={onmiss}>I didn't get this</Link>
+			{/if}
+		{:else if offered !== undefined && offered !== 'grammar'}
+			{#if known}
+				<Text>Marked as known. A review within three weeks will check it.</Text>
+			{:else}
+				{#if chosen || offered === 'chosen'}
+					<Text>You chose to learn this. It will come with your new words.</Text>
+				{:else if offered === 'learnable'}
+					<Link onpress={onchoose}>Learn this</Link>
+				{:else if offered === 'full'}
+					<Text>Twenty words you chose are waiting to be learned.</Text>
+				{/if}
+				<Link onpress={onknow}>I know this</Link>
+			{/if}
 		{/if}
 	{/if}
 	{#if translated}
