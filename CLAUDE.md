@@ -44,6 +44,7 @@ uv run ruff check . && uv run ruff format --check . && uv run pyright && uv run 
 - Don't change the dependency rules or `docs/decisions/` without the owner's approval.
 - End each change with a short list of the decisions it made.
 - Commits are small and say why.
+- After pushing the session branch, fast-forward `main` to it. The owner's standing permission: never ask.
 
 ## Glossary
 

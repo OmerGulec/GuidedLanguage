@@ -194,7 +194,7 @@ A review on 1 November found seven items; all are fixed: ignored items no longer
 - Discussion before anything big; small tasks are just done. When the owner asks a question, answer it; build only once they agree.
 - The owner's feedback is blunt and meant literally. Fix what they name without overcorrecting elsewhere, and push back with reasons when they seem wrong.
 - Replies are plain and short. Each change ends with the decisions it made.
-- Before a compaction or a new session, bring this file up to date, push, and fast-forward `main`.
+- Before a compaction or a new session, bring this file up to date and push. After every push of the session branch, fast-forward `main` to it without asking (the owner, 13 December: never ask).
 - Development runs in the session's container: build, tests, the dev server, screenshots. Results reach the owner in the chat (screenshots, files); never ask the owner to run something on their computer to see them. Their computer is where the finished app runs (v1, Hosting: local), and anything it needs must be declared in the project's own files.
 - Before any model work on the owner's accounts, estimate its share of the week's limit, and have the owner run a small sample first to check the estimate.
 - Model work the session itself can do (labelling, drafting, checking) is done by agents in-session rather than through the paid API, as the owner prefers; the API is for the full library.
