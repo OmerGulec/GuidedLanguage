@@ -7,10 +7,11 @@ port 8000 of this PC, for the browser here and a phone on the same network. What
 
 ## How to run
 
-In PowerShell, on Windows. First time, or after pulling changes:
+In PowerShell, on Windows, from the project's folder (`D:\Projects\GuidedLanguage` on the
+owner's PC; any folder works). First time, or after pulling changes:
 
 ```powershell
-cd D:\Projects\GuidedLanguage\server
+cd server
 uv sync
 uv run python -m pipeline.build
 cd ..\web
@@ -24,17 +25,16 @@ the pack, `data\packs\ja\pack.sqlite` (about 6 minutes on this PC, downloads inc
 are kept, so a rebuild skips them). `npm run api` writes the API's types for the web app;
 `npm run build` writes the web app to `web\build\`.
 
-Make your account once (it asks for a password twice; nothing shows as you type):
+Make your account once, from `server\` (it asks for a password twice; nothing shows as you
+type). The email is only a name to sign in with; nothing is sent to it:
 
 ```powershell
-cd D:\Projects\GuidedLanguage\server
 uv run python -m api.accounts you@example.com
 ```
 
-Start the server, then open http://localhost:8000:
+Start the server from `server\`, then open http://localhost:8000:
 
 ```powershell
-cd D:\Projects\GuidedLanguage\server
 uv run python -m api
 ```
 
@@ -61,7 +61,10 @@ If a server is running when the pack is rebuilt, the build leaves the new pack a
   (`npx playwright install chromium`; here in `C:\Playwright`, with `PLAYWRIGHT_BROWSERS_PATH`
   set to it for the user).
 - A Japanese serif for the web app: Yu Mincho and BIZ UDMincho come with Windows.
-- No GPU.
+- No GPU. Memory, measured on the owner's PC with `capped` (14 December 2026): the server about
+  3.5 GB, most of it the pack; the pack build peaks at 4.4 GB; the tests at 1 GB; the walkthrough
+  runs four servers at once, about 14 GB, or fewer with `WALKERS` (`playwright.config.ts`).
+  About 2 GB of disk for the pack and its sources, and half a GB for the packages.
 - The Renshuu import reads its read-only key from the environment variable `read_only_renshuu`;
   type it into your own window, never into a file in this folder.
 - Data, all in `data\` (never in git):
@@ -71,3 +74,22 @@ If a server is running when the pack is rebuilt, the build leaves the new pack a
   - `packs\` (about 1.4 GB) and `sources\` (about 185 MB): rebuilt by `pipeline.build`, so
     the backup skips them.
 - Never send anyone `data\users.sqlite`, `data\renshuu\` or the Renshuu key.
+
+## On another PC
+
+Nothing here depends on the owner's PC: the code finds its data beside it, and the tools are the
+ones under Needs. Portable copies work without installing anything (unzipped Git, uv and Node,
+put on `PATH` for the PowerShell window that uses them). Then:
+
+```powershell
+git clone https://github.com/OmerGulec/GuidedLanguage
+cd GuidedLanguage
+```
+
+and How to run, from the top. The pack build needs the internet once (about 200 MB of
+downloads). Each PC keeps its own `data\users.sqlite`, so a new account starts empty; to take
+the study history along, copy that file over while no server is running on either PC.
+
+On a PC that isn't yours, signing in to GitHub to push leaves the login in its Windows
+Credential Manager (an entry named `git:https://github.com`): remove it before you leave. The
+Renshuu key lives only in the window it was typed into.
