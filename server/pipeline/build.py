@@ -202,17 +202,8 @@ def build() -> None:
         line_english,
         library.names,
     )
-    try:
-        written.replace(PACK)
-    except PermissionError:
-        message = (
-            f"{PACK} is open in a running server: "
-            f"stop it, then rename {written.name} to {PACK.name}"
-        )
-        raise SystemExit(message) from None
     report(library.words, library.unresolved, len(library.passages), library.occurrences)
     print(f"{len(texts)} texts, {len(english)} translated")
-    print(f"written {PACK}")
 
     failures = check_links(analyser, lexicon, CONTENT / "link-checks.tsv")
     failures += grammar_rules.check()
@@ -225,6 +216,16 @@ def build() -> None:
     ]
     for failure in failures:
         print(f"check failed: {failure}")
+
+    try:
+        written.replace(PACK)
+    except PermissionError:
+        message = (
+            f"{PACK} is open in a running server: "
+            f"stop it, then rename {written.name} to {PACK.name}"
+        )
+        raise SystemExit(message) from None
+    print(f"written {PACK}")
     if failures:
         raise SystemExit(1)
 
