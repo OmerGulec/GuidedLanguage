@@ -306,7 +306,10 @@ if __name__ == "__main__":
     console.use_utf8()
     match sys.argv[1:]:
         case ["fetch"]:
-            fetch(os.environ[KEY_VARIABLE], DUMP)
+            key = os.environ.get(KEY_VARIABLE)
+            if not key:
+                sys.exit(f"set {KEY_VARIABLE} to the read-only Renshuu API key first")
+            fetch(key, DUMP)
         case ["import", email]:
             events = replay_dump(DUMP, read_words(PACK))
             added = add_history(open_database(USERS), email, events, datetime.now(UTC))
