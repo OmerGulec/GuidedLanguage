@@ -45,7 +45,7 @@ on the home network can open `http://<this PC's address>:8000`.
 Checks, before every commit (from `server\`): `uv run ruff check .`, `uv run ruff format --check .`,
 `uv run pyright`, `uv run lint-imports`, `uv run python -X warn_default_encoding -m pytest`. The
 web app: `npm run check` in `web\`. The running app, recorded on a phone and a desktop screen:
-`npm run walkthrough` in `web\` (several minutes; four learner servers of about 3 GB each).
+`npm run walkthrough` in `web\` (about 11 minutes).
 
 If a server is running when the pack is rebuilt, the build leaves the new pack as
 `data\packs\ja\pack.partial` and says so: stop the server and rename it to `pack.sqlite`.
@@ -63,7 +63,7 @@ If a server is running when the pack is rebuilt, the build leaves the new pack a
 - A Japanese serif for the web app: Yu Mincho and BIZ UDMincho come with Windows.
 - No GPU. Memory, measured on the owner's PC with `capped` (14 December 2026): the server about
   3.5 GB, most of it the pack; the pack build peaks at 4.4 GB; the tests at 1 GB; the walkthrough
-  runs four servers at once, about 14 GB, or fewer with `WALKERS` (`playwright.config.ts`).
+  runs four servers and a browser at once, 15 GB, or fewer with `WALKERS` (`playwright.config.ts`).
   About 2 GB of disk for the pack and its sources, and half a GB for the packages.
 - The Renshuu import reads its read-only key from the environment variable `read_only_renshuu`;
   type it into your own window, never into a file in this folder.
