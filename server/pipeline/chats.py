@@ -4,7 +4,7 @@ family. The English is made ahead from batches (`content/ja/translations/`)."""
 
 import json
 import subprocess
-from collections.abc import Iterable, Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping, Set
 from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
@@ -83,6 +83,24 @@ def begun(utterances: Iterable[Mapping[str, str]]) -> date | None:
         if timestamp != "NaT":
             return datetime.fromisoformat(timestamp).date()
     return None
+
+
+def addressed(text: str, speakers: Set[str]) -> list[tuple[int, int]]:
+    """Where a message addresses a speaker as @name, the name's span. The three-person chats
+    call each other by nicknames that are words too (たまご, くじら); there they are names. Only
+    a name followed by a space or the line's end: one run into the next word could be part of
+    it (いか in @いかがですか), and a nickname read as a word costs less than a word lost."""
+    spans: list[tuple[int, int]] = []
+    at = text.find("@")
+    while at >= 0:
+        start = at + 1
+        for name in sorted(speakers, key=len, reverse=True):
+            end = start + len(name)
+            if text.startswith(name, start) and (end == len(text) or text[end].isspace()):
+                spans.append((start, end))
+                break
+        at = text.find("@", start)
+    return spans
 
 
 def lettered(messages: tuple[Message, ...]) -> tuple[Message, ...]:

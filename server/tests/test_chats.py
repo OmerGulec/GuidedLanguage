@@ -7,7 +7,15 @@ import pytest
 
 from core.pack import Line, Text
 from pipeline.build import passage_translations
-from pipeline.chats import MULTI_PARTY, Chat, Message, misaligned, read_chats, read_translations
+from pipeline.chats import (
+    MULTI_PARTY,
+    Chat,
+    Message,
+    addressed,
+    misaligned,
+    read_chats,
+    read_translations,
+)
 
 
 def dialogue(
@@ -112,3 +120,17 @@ def test_a_repeated_sentence_takes_the_first_translation_it_has() -> None:
         "hai": "Yes.",
         "inu": "A dog.",
     }
+
+
+def test_a_speaker_addressed_by_nickname_is_found_and_a_stray_at_sign_is_not() -> None:
+    speakers = {"くま", "くまのみ", "たまご"}
+
+    assert addressed("@たまご 免許取ったんですね", speakers) == [(1, 4)]
+    assert addressed("@くまのみ @くま ありがとう", speakers) == [(1, 5), (7, 9)]
+    assert addressed("ありがとう\u3000@たまご", speakers) == [(7, 10)]
+    assert addressed("@そうです", speakers) == []
+
+
+def test_a_nickname_run_into_the_next_word_is_left_to_be_read_as_words() -> None:
+    assert addressed("@いかがですか", {"いか", "たまご"}) == []
+    assert addressed("@たまごどうですか", {"たまご"}) == []

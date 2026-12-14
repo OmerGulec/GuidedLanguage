@@ -8,7 +8,13 @@ from langs.ja.analyser import Analyser, Lexicon, read_readings
 from langs.ja.dictionary import read_jmdict
 from langs.ja.grammar import Grammar, read_rules
 from langs.ja.ruby import japanese
-from pipeline.build import grammar_occurrences, page_japanese, translations, words_outside
+from pipeline.build import (
+    Library,
+    grammar_occurrences,
+    page_japanese,
+    translations,
+    words_outside,
+)
 from pipeline.grammar import RULES
 from pipeline.lessons import GRAMMAR, read_lessons
 
@@ -92,3 +98,27 @@ def test_every_run_of_japanese_a_page_serves_has_its_ruby_built() -> None:
 
     assert len(served) > 100
     assert served <= page_japanese(lessons)
+
+
+def test_a_nickname_addressed_in_a_chat_is_a_name_not_its_words_and_grammar(
+    analyser: Analyser, lexicon: Lexicon, grammar: Grammar
+) -> None:
+    text = "@くまのみ 車は持ってないです"
+    nickname = (1, 5)
+
+    def library() -> Library:
+        return Library(analyser, lexicon, grammar, {}, {}, {})
+
+    def counted(found: Library, pid: str) -> list[tuple[int, int]]:
+        return [(o.start, o.end) for o in found.occurrences if o.passage == pid]
+
+    among_strangers = library()
+    plain = among_strangers.add("mpc", 1, text)
+    among_friends = library()
+    addressing = among_friends.add("mpc", 1, text, speakers={"くまのみ", "たまご"})
+
+    assert any(start < nickname[1] for start, _ in counted(among_strangers, plain))
+    assert all(start >= nickname[1] for start, _ in counted(among_friends, addressing))
+    assert [(n.start, n.end, n.reading) for n in among_friends.names[addressing]] == [
+        (1, 5, "くまのみ")
+    ]

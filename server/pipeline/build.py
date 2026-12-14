@@ -106,12 +106,19 @@ class Library:
     names: dict[str, list[Name]] = field(default_factory=dict[str, list[Name]])
     politeness: dict[str, Politeness | None] = field(default_factory=dict[str, Politeness | None])
 
-    def add(self, source: str, position: int, text: str) -> str:
+    def add(self, source: str, position: int, text: str, speakers: Set[str] = frozenset()) -> str:
+        """The passage's id. A speaker addressed by name is a name there, whatever words the
+        name is made of."""
         pid = passage_id(source, text)
         if pid in self.passages:
             return pid
         self.passages[pid] = Passage(pid, source, position, text)
-        tokens = self.analyser.tokens(text)
+        named = corpora.addressed(text, speakers)
+        tokens = [
+            t
+            for t in self.analyser.tokens(text)
+            if not any(t.start < end and start < t.end for start, end in named)
+        ]
         found = list(self.lexicon.words(tokens))
         forms = [form for form in self.grammar.find(tokens) if form.uses]
         for token, link in words_outside(forms, tokens, found, self.lexicon):
@@ -123,9 +130,11 @@ class Library:
             )
         self.occurrences += grammar_occurrences(pid, text, forms, self.weights, self.labels)
         self.ruby[pid] = [stored(r) for r in analysed.ruby(tokens, found, self.lexicon)]
-        self.names[pid] = [
-            Name(t.start, t.end, self.lexicon.reading_here(t)) for t in names(tokens, found)
-        ]
+        self.names[pid] = sorted(
+            [Name(start, end, text[start:end]) for start, end in named]
+            + [Name(t.start, t.end, self.lexicon.reading_here(t)) for t in names(tokens, found)],
+            key=lambda name: name.start,
+        )
         self.politeness[pid] = politeness(tokens)
         return pid
 
@@ -231,8 +240,10 @@ def build() -> None:
 
 
 def text_of(chat: Chat, library: Library) -> Text:
+    speakers = {m.speaker for m in chat.messages}
     lines = tuple(
-        Line(library.add(chat.source.id, chat.number, m.text), m.speaker) for m in chat.messages
+        Line(library.add(chat.source.id, chat.number, m.text, speakers), m.speaker)
+        for m in chat.messages
     )
     endings = register(library.politeness[line.passage] for line in lines)
     return Text(chat.name, chat.source.id, chat.number, lines, chat.written, endings)
