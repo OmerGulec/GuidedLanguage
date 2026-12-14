@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 from api.library import Library
 from api.server import Server
-from api.study import item_of, planned, sequence
+from api.study import Day, item_of, planned, sequence
 from core.days import study_day
 from core.plan import Situation
 
@@ -32,19 +32,21 @@ def routes(server: Server, library: Library, signed_in: Callable[..., int]) -> A
     def today(
         account: Annotated[int, Depends(signed_in)], sound: bool = False, keyboard: bool = False
     ) -> Today:
-        day = planned(server, library, account, Situation(sound, keyboard))
-        when = day.study_day
-
-        return Today(
-            day=when,
-            reviews=len(sequence("reviews", day, library)),
-            new=len({item_of(step, library) for step in sequence("new", day, library)}),
-            reading=day.plan.reading["reading"],
-            reviewed=sum(
-                held.learned < when and study_day(held.memory.last_review, day.settings) == when
-                for held in day.state.cards.values()
-            ),
-            met=sum(study_day(at, day.settings) == when for at in day.state.introduced.values()),
-        )
+        return today_of(planned(server, library, account, Situation(sound, keyboard)), library)
 
     return router
+
+
+def today_of(day: Day, library: Library) -> Today:
+    when = day.study_day
+    return Today(
+        day=when,
+        reviews=len(sequence("reviews", day, library)),
+        new=len({item_of(step, library) for step in sequence("new", day, library)}),
+        reading=day.plan.reading["reading"],
+        reviewed=sum(
+            held.learned < when and study_day(held.memory.last_review, day.settings) == when
+            for held in day.state.cards.values()
+        ),
+        met=sum(study_day(at, day.settings) == when for at in day.state.introduced.values()),
+    )

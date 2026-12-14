@@ -236,3 +236,13 @@ def read_page_ruby(db: sqlite3.Connection, text: str) -> list[Ruby]:
 
 def _ruby(start: int, end: int, kana: str, item: str | None, spelling: str | None) -> Ruby:
     return Ruby(start, end, kana, None if item is None else Column(item, spelling))
+
+
+def texts_with(db: sqlite3.Connection, words: str) -> list[str]:
+    """The texts with a line that holds these words."""
+    rows = db.execute(
+        "SELECT DISTINCT l.text FROM lines l JOIN passages p ON p.id = l.passage"
+        " WHERE instr(p.text, ?) > 0 ORDER BY l.text",
+        (words,),
+    )
+    return [text for (text,) in rows]

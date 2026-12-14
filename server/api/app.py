@@ -8,7 +8,7 @@ from fastapi import FastAPI
 
 from api import events, reader, session, settings, study, today, web
 from api.learners import Learners
-from api.library import load_library
+from api.library import Library, load_library
 from api.server import Server
 from core.settings import Settings
 from store.database import connect, open_database, per_thread
@@ -21,11 +21,7 @@ def create_app(
     secure_cookies: bool = False,
     built_web: Path | None = None,
 ) -> FastAPI:
-    # Created or migrated once, before the threads that answer requests connect to it.
-    open_database(users).close()
-    db = per_thread(lambda: connect(users))
-    server = Server(db, Learners(db), clock, secure_cookies)
-    library = load_library(pack, Settings())
+    server, library = serving(users, pack, clock, secure_cookies)
     signed_in = session.signed_in(server)
 
     app = FastAPI(title="GuidedLanguage")
@@ -38,6 +34,17 @@ def create_app(
     if built_web is not None:
         app.include_router(web.routes(built_web))
     return app
+
+
+def serving(
+    users: Path, pack: Path, clock: Callable[[], datetime], secure_cookies: bool = False
+) -> tuple[Server, Library]:
+    """What the app answers from: the learners and the library. Commands that report on an
+    account start from the same."""
+    # Created or migrated once, before the threads that answer requests connect to it.
+    open_database(users).close()
+    db = per_thread(lambda: connect(users))
+    return Server(db, Learners(db), clock, secure_cookies), load_library(pack, Settings())
 
 
 def now() -> datetime:
