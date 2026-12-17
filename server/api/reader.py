@@ -45,11 +45,12 @@ class StretchView(BaseModel):
 
 
 class TextOffer(BaseModel):
+    """A text whole, and the stretch in it the learner reads; the page shows a few lines around
+    the stretch as context (005)."""
+
     kind: Literal["text"] = "text"
     text: TextView
     stretch: StretchView
-    # The line the page opens on: the one before the stretch, which sets it in context (005).
-    start: int
 
 
 class SentenceOffer(BaseModel):
@@ -92,11 +93,7 @@ def _offer(day: Day, library: Library) -> TextOffer | SentenceOffer | None:
         text = text_view(library, library.pack.texts[stretch.text], day.viewer)
         if text is None:
             raise LookupError(f"text {stretch.text} is in the pack's index but not its texts")
-        return TextOffer(
-            text=text,
-            stretch=StretchView(first=stretch.first, last=stretch.last),
-            start=max(0, stretch.first - 1),
-        )
+        return TextOffer(text=text, stretch=StretchView(first=stretch.first, last=stretch.last))
 
     read = day.state.read["reading"].keys()
     found = next_passages(day.unknown, library.pack, read, library.eligible, 1)

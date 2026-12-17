@@ -42,6 +42,8 @@
 	--ink-boundary: #9a9a9a;
 	/* The fine rules a script is written on. */
 	--ink-faint: #d6d6d6;
+	/* How much of a line beside what is read shows next to it, fading from there to nothing. */
+	--context: 0.6;
 
 	--mincho:
 		'Hiragino Mincho ProN', 'Yu Mincho', 'BIZ UDPMincho', 'Noto Serif CJK JP', 'Noto Serif JP',

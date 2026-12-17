@@ -3,7 +3,14 @@
  * desktop width. Screenshots go to `screenshots/`, the phone recording to `test-results/`.
  */
 
-import { devices, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import {
+	devices,
+	expect,
+	type Browser,
+	type BrowserContext,
+	type Locator,
+	type Page
+} from '@playwright/test';
 
 import { DONE } from '../src/features/study/wording';
 import { address, type Learner } from './learners';
@@ -185,6 +192,21 @@ async function prepare(context: BrowserContext): Promise<void> {
 		await context.route('**/japanese-font', (route) => route.fulfill({ path: font }));
 		await context.addInitScript(JAPANESE_FONT);
 	}
+}
+
+/** Whether the screen opened on an element: as near its top as the page lets it come. */
+export async function openedOn(element: Locator): Promise<boolean> {
+	return element.evaluate((shown) => {
+		let screen = shown.parentElement;
+		while (screen !== null && !['auto', 'scroll'].includes(getComputedStyle(screen).overflowY)) {
+			screen = screen.parentElement;
+		}
+		const scroller = screen ?? document.documentElement;
+		const top = shown.getBoundingClientRect().top - (screen?.getBoundingClientRect().top ?? 0);
+		const margin = parseFloat(getComputedStyle(shown).scrollMarginTop);
+		const atEnd = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+		return Math.abs(top - margin) < 2 || (atEnd && top > margin);
+	});
 }
 
 async function signIn(page: Page, base: string): Promise<void> {

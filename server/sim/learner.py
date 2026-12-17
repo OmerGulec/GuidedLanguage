@@ -174,14 +174,14 @@ class Simulation:
         unknown: NDArray[np.float64],
         at: datetime,
     ) -> datetime:
-        """Reads what Reading offers until the day's words are read, as the app offers it: a
-        text's stretch with the line before it, then sentences on their own once no text is
-        offered. Only reading offers texts so far."""
+        """Reads what Reading offers until the day's words are read, as the app records it: a
+        text's stretch, then sentences on their own once no text is offered. Only reading offers
+        texts so far."""
         pack = self.pack
         stretches = longest_stretches(value, unknown, pack) if modality == "reading" else []
         while words > 0 and (stretch := next_text(stretches, pack, self.state)) is not None:
             start = int(pack.text_starts[stretch.text])
-            lines = pack.text_lines[start + max(0, stretch.first - 1) : start + stretch.last + 1]
+            lines = pack.text_lines[start + stretch.first : start + stretch.last + 1]
             numbers: list[int] = lines.tolist()
             passages = [pack.passages[i] for i in numbers]
             words -= self._words(passages)

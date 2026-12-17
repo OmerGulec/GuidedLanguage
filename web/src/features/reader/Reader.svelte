@@ -8,7 +8,6 @@
 		saveSettings,
 		settings,
 		SIGNED_OUT,
-		today,
 		type Payload,
 		type Reading,
 		type Settings,
@@ -30,6 +29,9 @@
 	import Text from '../../ui/Text.svelte';
 	import { type Items, shownItem } from './entry';
 	import Lookup from './Lookup.svelte';
+
+	// Lines shown above and below the stretch for context, fading out.
+	const CONTEXT = 3;
 
 	const REGISTERS: Record<NonNullable<TextView['register']>, string> = {
 		casual: 'casual',
@@ -53,6 +55,14 @@
 			.filter((part) => part !== null)
 			.join(' · ');
 		return line.charAt(0).toUpperCase() + line.slice(1);
+	}
+
+	/** The lines of a text on the page, the last included: its stretch and the context around it. */
+	function onPage(text: TextOffer): { first: number; last: number } {
+		return {
+			first: Math.max(0, text.stretch.first - CONTEXT),
+			last: Math.min(text.text.lines.length - 1, text.stretch.last + CONTEXT)
+		};
 	}
 
 	/** A span tapped, in the line of the text it is in; a sentence on its own is line 0. */
@@ -79,9 +89,6 @@
 	// Words chosen with Learn this or marked known in what is shown.
 	let chosenWords = $state(new Set<string>());
 	let knownWords = $state(new Set<string>());
-	// A text's lines shown so far, the last included, and those already recorded as read.
-	let end = $state(0);
-	let recorded = $state(-1);
 	// Lines whose English is shown under them.
 	let translated = $state(new Set<number>());
 	// How the learner has the page set, word boundaries among it.
@@ -95,15 +102,12 @@
 	/** Every word on the page in reading order, as the keyboard cursor moves through them. */
 	const words = $derived.by((): Picked[] => {
 		if (offer === null) return [];
-		const lines =
-			offer.kind === 'sentence'
-				? [{ number: 0, line: offer.passage }]
-				: offer.text.lines
-						.slice(offer.start, end + 1)
-						.map((line, row) => ({ number: offer.start + row, line }));
-		return lines.flatMap(({ number, line }) =>
+		const page = offer.kind === 'text' ? onPage(offer) : { first: 0, last: 0 };
+		const lines: { text: string; spans: Span[] }[] =
+			offer.kind === 'sentence' ? [offer.passage] : offer.text.lines.slice(page.first, page.last + 1);
+		return lines.flatMap((line, row) =>
 			cut(line.text, line.spans).flatMap((piece) =>
-				piece.span === null ? [] : [{ line: number, span: piece.span }]
+				piece.span === null ? [] : [{ line: page.first + row, span: piece.span }]
 			)
 		);
 	});
@@ -116,9 +120,6 @@
 		}
 		reading = found;
 		count(found.left);
-		const shown = found.offer;
-		end = shown?.kind === 'text' ? shown.stretch.last : 0;
-		recorded = shown?.kind === 'text' ? shown.start - 1 : -1;
 		picked = null;
 		cursor = null;
 		hidden = false;
@@ -145,15 +146,6 @@
 	function count(now: number): void {
 		finished = left > 0 && now === 0;
 		left = now;
-	}
-
-	async function recount(): Promise<void> {
-		const counted = await today();
-		if (counted === SIGNED_OUT) {
-			await goto('/sign-in');
-			return;
-		}
-		count(counted.reading);
 	}
 
 	async function tell(payloads: Payload[]): Promise<void> {
@@ -232,12 +224,18 @@
 	const pickedIn = (line: number): Span | null => (picked?.line === line ? picked.span : null);
 	const cursorIn = (line: number): Span | null => (cursor?.line === line ? cursor.span : null);
 
-	/** Moves the cursor a word on or back, from the first or last word when it is on none. */
+	/** Whether a word is in what is read, not the context around it. */
+	const inStretch = (word: Picked): boolean =>
+		offer?.kind !== 'text' ||
+		(word.line >= offer.stretch.first && word.line <= offer.stretch.last);
+
+	/** Moves the cursor a word on or back; on none, from the first or last word read. */
 	function move(step: 1 | -1): void {
 		const at = words.findIndex(
 			(word) => word.line === cursor?.line && word.span.start === cursor.span.start
 		);
-		const next = at === -1 ? (step === 1 ? 0 : words.length - 1) : at + step;
+		const next =
+			at === -1 ? (step === 1 ? words.findIndex(inStretch) : words.findLastIndex(inStretch)) : at + step;
 		cursor = words[Math.min(Math.max(next, 0), words.length - 1)] ?? null;
 	}
 
@@ -259,36 +257,23 @@
 		translated = shown;
 	}
 
-	/** The lines shown and not yet recorded, recorded as read in their text. */
-	async function readShown(text: TextOffer): Promise<void> {
-		const lines = text.text.lines.slice(recorded + 1, end + 1);
+	/** Done: the stretch is recorded as read in its text; the context around it is not. */
+	async function read(text: TextOffer): Promise<void> {
+		busy = true;
+		const { first, last } = text.stretch;
 		await tell(
-			lines.map((line) => ({
+			text.text.lines.slice(first, last + 1).map((line) => ({
 				kind: 'read',
 				passage: line.passage,
 				modality: 'reading',
 				text: text.text.id
 			}))
 		);
-		recorded = end;
-	}
-
-	async function readOn(text: TextOffer): Promise<void> {
-		busy = true;
-		await readShown(text);
-		end = text.text.lines.length - 1;
-		await recount();
-		busy = false;
-	}
-
-	async function nextText(text: TextOffer): Promise<void> {
-		busy = true;
-		await readShown(text);
 		await load();
 		busy = false;
 	}
 
-	async function anotherText(text: TextOffer): Promise<void> {
+	async function skip(text: TextOffer): Promise<void> {
 		busy = true;
 		await tell([{ kind: 'skipped', text: text.text.id, reason: 'another' }]);
 		await load();
@@ -372,42 +357,43 @@
 				{@const shown = offer}
 				{@const text = shown.text}
 				{@const stretch = shown.stretch}
+				{@const page = onPage(shown)}
 				<Stack gap="tight">
 					<Link href={text.source.link} external>From {text.source.name}</Link>
 					<Text size="small">{described(text)}</Text>
 					{@render wordBoundaries()}
 					<Link onpress={() => readsWrong(shown)}>This reads wrong</Link>
 				</Stack>
-				<Script
-					speakers={text.lines.slice(shown.start, end + 1).map((line) => line.speaker)}
-					measure={{
-						first: stretch.first - shown.start,
-						last: stretch.last - shown.start,
-						label: `${stretch.last - stretch.first + 1} in a row`
-					}}
-					onmargin={(row) => translate(shown.start + row)}
-				>
-					{#snippet line(row)}
-						{@const number = shown.start + row}
-						{@const at = text.lines[number]}
-						{#if at !== undefined}
-							<Passage
-								size="line"
-								text={at.text}
-								ruby={at.ruby}
-								taps={inked(at.spans)}
-								picked={pickedIn(number)}
-								onpick={(tap) => pick(number, tap)}
-								cursor={cursorIn(number)}
-								boundaries={chosen?.boundaries ?? false}
-								colour={chosen?.colour ?? 'role'}
-							/>
-							{#if translated.has(number)}
-								<Text italic>{at.translation ?? 'This line is not translated yet.'}</Text>
+				<!-- A new script for each text, so that each opens on its own stretch. -->
+				{#key text.id}
+					<Script
+						speakers={text.lines.slice(page.first, page.last + 1).map((line) => line.speaker)}
+						focus={{ first: stretch.first - page.first, last: stretch.last - page.first }}
+						fade={CONTEXT}
+						onmargin={(row) => translate(page.first + row)}
+					>
+						{#snippet line(row)}
+							{@const number = page.first + row}
+							{@const at = text.lines[number]}
+							{#if at !== undefined}
+								<Passage
+									size="line"
+									text={at.text}
+									ruby={at.ruby}
+									taps={inked(at.spans)}
+									picked={pickedIn(number)}
+									onpick={(tap) => pick(number, tap)}
+									cursor={cursorIn(number)}
+									boundaries={chosen?.boundaries ?? false}
+									colour={chosen?.colour ?? 'role'}
+								/>
+								{#if translated.has(number)}
+									<Text italic>{at.translation ?? 'This line is not translated yet.'}</Text>
+								{/if}
 							{/if}
-						{/if}
-					{/snippet}
-				</Script>
+						{/snippet}
+					</Script>
+				{/key}
 			{/if}
 		</Stack>
 
@@ -451,14 +437,8 @@
 				<Key shortcut="Enter" disabled={busy} onpress={() => done(passage.id)}>Done</Key>
 			{:else}
 				{@const shown = offer}
-				{#if end < shown.text.lines.length - 1}
-					<Key shortcut="Enter" disabled={busy} onpress={() => readOn(shown)}>Read on</Key>
-				{:else}
-					<Key shortcut="Enter" disabled={busy} onpress={() => nextText(shown)}>Next text</Key>
-				{/if}
-				{#if recorded < shown.start}
-					<Link onpress={() => anotherText(shown)}>Another text</Link>
-				{/if}
+				<Key shortcut="Enter" disabled={busy} onpress={() => read(shown)}>Done</Key>
+				<Link onpress={() => skip(shown)}>Skip this chat</Link>
 			{/if}
 		{/snippet}
 	</Content>

@@ -90,7 +90,7 @@ def offered_text(client: TestClient) -> TextOffer:
     return reading.offer
 
 
-def test_a_text_opens_on_the_line_before_its_stretch_with_its_speakers_english_and_register(
+def test_a_text_comes_whole_with_its_stretch_speakers_english_and_register(
     reader: TestClient,
 ) -> None:
     sent = reader.get("/api/reader/next").json()["offer"]
@@ -104,7 +104,6 @@ def test_a_text_opens_on_the_line_before_its_stretch_with_its_speakers_english_a
     assert [line.passage for line in text.lines] == [line.passage for line in stored.lines]
     assert [line.speaker for line in text.lines] == [line.speaker for line in stored.lines]
     assert 0 <= stretch.first < stretch.last < len(text.lines)
-    assert offer.start == max(0, stretch.first - 1)
     assert all(line.translation is not None for line in text.lines)
     assert {
         i for line in text.lines for span in line.spans for i in span.items

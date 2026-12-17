@@ -2,15 +2,15 @@ import { expect, test, type Page } from '@playwright/test';
 
 import type { Reading } from '../src/api/client';
 import { QUESTIONS } from '../src/features/study/wording';
-import { Walk, ZONE } from './walk';
+import { openedOn, Walk, ZONE } from './walk';
 
 const REVIEWS_WALKED = 8;
-// Texts tried in turn for one that goes on past its stretch.
-const TEXTS_TO_READ_ON = 5;
 // More sentences than a first day's reading holds, at three words or more each.
 const SENTENCES_TO_READ = 50;
-// More presses of Read on and Next text than a three-month learner's day of reading takes.
+// More presses of Done than a three-month learner's day of reading takes.
 const PRESSES_TO_END_DAY = 40;
+// Lines shown above and below a stretch for context.
+const CONTEXT = 3;
 const DAY_DONE = "That was the day's reading. Read on as long as you like.";
 const LONGEST_NEW = 40;
 const DAY = 24 * 60 * 60 * 1000;
@@ -105,18 +105,25 @@ test('reviews: practice only, each card asking its question in words', async ({
 	await walk.end();
 });
 
-test('library: a real text read on, an item looked up, the next text', async ({
+test('library: a real text read, an item looked up, the next text', async ({
 	browser
 }, info) => {
 	const walk = await Walk.start(browser, 'three-months', info.outputPath('video'));
 	const phone = walk.phone;
+	const answered = phone.waitForResponse((r) => r.url().endsWith('/api/reader/next'));
 	await walk.openBoth('/library');
+	const { offer } = (await (await answered).json()) as Reading;
+	if (offer?.kind !== 'text') throw new Error('the three-month learner is offered no text');
 
-	// The text opens on the line before its stretch, which a dimension line in the margin spans.
+	// The stretch in ink, with up to three lines before and after it fading out for context; the
+	// page opens on it, not on the context above.
+	const { first, last } = offer.stretch;
+	const around = Math.min(first, CONTEXT) + Math.min(offer.text.lines.length - 1 - last, CONTEXT);
 	const lines = phone.locator('main .script .line');
-	const opened = await lines.count();
-	expect(opened).toBeGreaterThanOrEqual(3);
-	await expect(phone.locator('main .measure')).toHaveText(/^\d+ in a row$/);
+	const stretch = phone.locator('main .script > .row:not(.faded)');
+	await expect(stretch).toHaveCount(last - first + 1);
+	await expect(phone.locator('main .script > .row.faded')).toHaveCount(around);
+	expect(await openedOn(phone.locator('main .script > .row.first'))).toBe(true);
 	await expect(phone.getByRole('link', { name: /^From / })).toHaveAttribute('href', /^https:/);
 	// The source line: when it was written, where its source says, then how polite, how long and
 	// under what licence.
@@ -204,37 +211,21 @@ test('library: a real text read on, an item looked up, the next text', async ({
 		ended ||= (await walk.lines()).includes(DAY_DONE);
 	};
 
-	// Next text, or Read on where the text goes on past its stretch, records the lines shown as
-	// read in their text.
+	// Done records the stretch as read in its text, and not the context around it.
 	const read = phone.waitForRequest((r) => r.url().endsWith('/api/events'));
-	const readOn = phone.getByRole('button', { name: 'Read on' });
-	const rest = (await readOn.count()) > 0;
-	await press(rest ? 'Read on' : 'Next text');
+	await press('Done');
 	const recorded = (await read).postDataJSON() as { payload: { kind: string; text?: string } }[];
-	expect(recorded.length).toBeGreaterThanOrEqual(3);
+	expect(recorded).toHaveLength(last - first + 1);
 	expect(recorded.every((event) => event.payload.kind === 'read' && event.payload.text)).toBe(true);
 
-	// Read on shows the rest of a text, and then it can no longer be skipped.
-	let shown = opened;
-	if (!rest) {
-		for (let n = 0; n < TEXTS_TO_READ_ON && (await readOn.count()) === 0; n++) {
-			await press('Next text');
-		}
-		shown = await lines.count();
-		await press('Read on');
-	}
-	expect(await lines.count()).toBeGreaterThan(shown);
-	await expect(phone.getByRole('button', { name: 'Another text' })).toHaveCount(0);
-	await walk.snap('library-3-read-on');
-	await press('Next text');
-
-	// The next text, which Another text skips for good.
-	const first = await lines.first().innerText();
-	await walk.snap('library-4-next-text');
+	// The next text opens on its own stretch, and Skip this chat skips it for good.
+	expect(await openedOn(phone.locator('main .script > .row.first'))).toBe(true);
+	const next = await lines.first().innerText();
+	await walk.snap('library-3-next-text');
 	const skipped = phone.waitForRequest((r) => r.url().endsWith('/api/events'));
-	await walk.pressBoth('Another text');
+	await walk.pressBoth('Skip this chat');
 	expect((await skipped).postData()).toContain('skipped');
-	await expect(lines.first()).not.toHaveText(first);
+	await expect(lines.first()).not.toHaveText(next);
 
 	// This reads wrong hides a text for good too, and says what becomes of it.
 	const wrong = await lines.first().innerText();
@@ -245,11 +236,9 @@ test('library: a real text read on, an item looked up, the next text', async ({
 	await expect(
 		phone.getByText('That text will not be shown to you again.', { exact: false })
 	).toBeVisible();
-	await walk.snap('library-5-reads-wrong');
+	await walk.snap('library-4-reads-wrong');
 
-	for (let n = 0; n < PRESSES_TO_END_DAY && !ended; n++) {
-		await press((await readOn.count()) > 0 ? 'Read on' : 'Next text');
-	}
+	for (let n = 0; n < PRESSES_TO_END_DAY && !ended; n++) await press('Done');
 	expect(ended).toBe(true);
 	await expect(phone.locator('header span')).toHaveCount(0);
 	await walk.end();
@@ -261,9 +250,8 @@ test('library: the keyboard cursor moves word by word, and Enter looks one up', 
 	const walk = await Walk.start(browser, 'three-months', info.outputPath('video'));
 	const page = walk.desktop;
 	await walk.openBoth('/library');
-	// The script's rows, not the sentences in them, which share the name.
-	const lines = page.locator('main .script > .line');
-	const words = page.locator('main [role=button]');
+	// The stretch's rows, in ink, not the context around them.
+	const lines = page.locator('main .script > .row:not(.faded)');
 	const events = (): Promise<string> =>
 		page.waitForRequest((r) => r.url().endsWith('/api/events')).then((r) => r.postData() ?? '');
 
@@ -273,9 +261,10 @@ test('library: the keyboard cursor moves word by word, and Enter looks one up', 
 	await expect(page.getByText(hint, { exact: false })).toBeVisible();
 	await expect(walk.phone.getByText(hint, { exact: false })).toHaveCount(0);
 
-	// → starts on the first word on the page and goes on into the next line; ← comes back.
+	// → starts on the first word read, past the context above it, and goes on into the next line;
+	// ← comes back.
 	await page.keyboard.press('ArrowRight');
-	await expect(words.first()).toBeFocused();
+	await expect(lines.first().locator('[role=button]').first()).toBeFocused();
 	const firstLine = await lines.first().locator('[role=button]').count();
 	for (let n = 0; n < firstLine; n++) await page.keyboard.press('ArrowRight');
 	await expect(lines.nth(1).locator('[role=button]').first()).toBeFocused();
