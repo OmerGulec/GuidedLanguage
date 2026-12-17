@@ -40,7 +40,8 @@ uv run python -m api
 
 It loads the pack (about 40 seconds) and listens on every address of this PC. The first time,
 Windows asks whether Python may use the network: allow it on private networks only, and a phone
-on the home network can open `http://<this PC's address>:8000`.
+on the home network can open `http://<this PC's address>:8000`. With no phone to serve, start it
+as `uv run python -m api --localhost`: it listens on this PC alone, and Windows doesn't ask.
 
 Checks, before every commit (from `server\`): `uv run ruff check .`, `uv run ruff format --check .`,
 `uv run pyright`, `uv run lint-imports`, `uv run python -X warn_default_encoding -m pytest`. The
@@ -90,6 +91,7 @@ and How to run, from the top. The pack build needs the internet once (about 200 
 downloads). Each PC keeps its own `data\users.sqlite`, so a new account starts empty; to take
 the study history along, copy that file over while no server is running on either PC.
 
-On a PC that isn't yours, signing in to GitHub to push leaves the login in its Windows
+On a PC that isn't yours, start the server with `--localhost`, so its firewall is left as it
+was. Signing in to GitHub to push leaves the login in its Windows
 Credential Manager (an entry named `git:https://github.com`): remove it before you leave. The
 Renshuu key lives only in the window it was typed into.

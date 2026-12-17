@@ -1,10 +1,12 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
+from ipaddress import ip_address
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
+from api.app import address
 from core import events as core
 from store.database import open_database
 from store.events import history
@@ -118,3 +120,14 @@ def test_requests_made_at_once_all_succeed(client: TestClient, users: Path) -> N
     owner = 1
     assert statuses == [200] * len(statuses)
     assert len(history(open_database(users), owner)) == ROUNDS
+
+
+def test_localhost_listens_on_this_computer_alone_wherever_it_is_given() -> None:
+    host, rest = address(["three-months", "8101"])
+    assert not ip_address(host).is_loopback
+    assert rest == ["three-months", "8101"]
+
+    for arguments in (["8001", "--localhost"], ["--localhost", "8001"]):
+        host, rest = address(arguments)
+        assert ip_address(host).is_loopback
+        assert rest == ["8001"]

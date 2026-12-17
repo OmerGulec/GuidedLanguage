@@ -20,7 +20,7 @@ export default defineConfig({
 	workers: 1,
 	use: { browserName: 'chromium', trace: 'off' },
 	webServer: started.map(([learner, port]) => ({
-		command: `cd ../server && uv run python -m tests.dev ${learner} ${port}`,
+		command: `cd ../server && uv run python -m tests.dev ${learner} ${port} --localhost`,
 		url: `http://127.0.0.1:${port}/sign-in`,
 		timeout: SERVER_START,
 		reuseExistingServer: false

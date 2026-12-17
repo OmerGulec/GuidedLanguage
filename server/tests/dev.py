@@ -1,8 +1,8 @@
 """The development server: the app as a named learner (012).
 
-`uv run python -m tests.dev LEARNER [PORT [PACK]]` simulates the learner into a fresh user
-database, with their history ending yesterday, and serves the app on the real pack unless another
-is named. Sign in with the email and password it prints.
+`uv run python -m tests.dev LEARNER [PORT [PACK]] [--localhost]` simulates the learner into a
+fresh user database, with their history ending yesterday, and serves the app on the real pack
+unless another is named, as `python -m api` does. Sign in with the email and password it prints.
 
 A simulation takes minutes, so each learner's history is kept and simulated again only once the
 pack or the code that decides it has changed.
@@ -21,7 +21,7 @@ import uvicorn
 from numpy.typing import NDArray
 
 import console
-from api.app import create_app, now
+from api.app import address, create_app, now
 from api.web import BUILD
 from core.candidates import Ranking, ranking
 from core.days import study_day
@@ -56,8 +56,7 @@ LEARNERS: dict[str, Callable[[Pack, Ranking, NDArray[np.bool_], Settings], Simul
 EMAIL = "learner@example.com"
 PASSWORD = "learner"
 DEFAULT_PORT = 8000
-EVERY_ADDRESS = "0.0.0.0"
-USAGE = f"usage: python -m tests.dev {{{','.join(LEARNERS)}}} [PORT [PACK]]"
+USAGE = f"usage: python -m tests.dev {{{','.join(LEARNERS)}}} [PORT [PACK]] [--localhost]"
 SERVER = Path(__file__).resolve().parents[1]
 # The packages whose code decides what a simulated learner does, and the versions of those it uses.
 SIMULATED_BY = ("core", "langs", "sim", "store")
@@ -120,7 +119,8 @@ def learner_database(name: str, pack: Path, folder: Path, today: datetime) -> Pa
 
 if __name__ == "__main__":
     console.use_utf8()
-    match sys.argv[1:]:
+    host, arguments = address(sys.argv[1:])
+    match arguments:
         case [name] if name in LEARNERS:
             port, pack = DEFAULT_PORT, PACK
         case [name, number] if name in LEARNERS and number.isdigit():
@@ -133,4 +133,4 @@ if __name__ == "__main__":
     users = learner_database(name, pack, DATA / "dev", now())
     print(f"{name}: sign in as {EMAIL} with the password {PASSWORD}", flush=True)
     built_web = BUILD if BUILD.is_dir() else None
-    uvicorn.run(create_app(users, pack, now, built_web=built_web), host=EVERY_ADDRESS, port=port)
+    uvicorn.run(create_app(users, pack, now, built_web=built_web), host=host, port=port)

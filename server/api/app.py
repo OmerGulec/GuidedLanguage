@@ -13,6 +13,18 @@ from api.server import Server
 from core.settings import Settings
 from store.database import connect, open_database, per_thread
 
+EVERY_ADDRESS = "0.0.0.0"
+THIS_COMPUTER = "127.0.0.1"
+LOCALHOST = "--localhost"
+
+
+def address(arguments: list[str]) -> tuple[str, list[str]]:
+    """Where the server listens, and the arguments left once `--localhost` is taken out. On this
+    computer alone, Windows lets it listen without asking to open the firewall."""
+    if LOCALHOST in arguments:
+        return THIS_COMPUTER, [argument for argument in arguments if argument != LOCALHOST]
+    return EVERY_ADDRESS, arguments
+
 
 def create_app(
     users: Path,
