@@ -20,6 +20,7 @@ def owner_database(folder: Path) -> Path:
     return path
 
 
-def app_client(users: Path) -> TestClient:
-    """A client of the app at a fixed instant, not yet signed in."""
-    return TestClient(create_app(users, FIXTURE, clock=lambda: NOW))
+def app_client(users: Path, questions: Path | None = None) -> TestClient:
+    """A client of the app at a fixed instant, not yet signed in, asking the questions written in
+    the folder given and none otherwise."""
+    return TestClient(create_app(users, FIXTURE, clock=lambda: NOW, questions=questions))

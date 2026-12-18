@@ -20,6 +20,7 @@ from api.library import (
     passage_view,
     text_view,
 )
+from api.questions import Questions
 from api.server import Server
 from api.study import Day, planned
 from core.pack import Column
@@ -51,6 +52,8 @@ class TextOffer(BaseModel):
     kind: Literal["text"] = "text"
     text: TextView
     stretch: StretchView
+    # Asked once the text is read, where they have been written for it.
+    questions: Questions | None = None
 
 
 class SentenceOffer(BaseModel):
@@ -70,7 +73,12 @@ class Reading(BaseModel):
     unmet: dict[str, Unmet]
 
 
-def routes(server: Server, library: Library, signed_in: Callable[..., int]) -> APIRouter:
+def routes(
+    server: Server,
+    library: Library,
+    signed_in: Callable[..., int],
+    questions: Mapping[str, Questions],
+) -> APIRouter:
     router = APIRouter(prefix="/api/reader")
 
     @router.get("/next")
@@ -78,7 +86,7 @@ def routes(server: Server, library: Library, signed_in: Callable[..., int]) -> A
         account: Annotated[int, Depends(signed_in)], sound: bool = False, keyboard: bool = False
     ) -> Reading:
         day = planned(server, library, account, Situation(sound, keyboard))
-        offer = _offer(day, library)
+        offer = _offer(day, library, questions)
         return Reading(
             offer=offer, left=day.plan.reading["reading"], unmet=_unmet(_items(offer), day, library)
         )
@@ -86,14 +94,20 @@ def routes(server: Server, library: Library, signed_in: Callable[..., int]) -> A
     return router
 
 
-def _offer(day: Day, library: Library) -> TextOffer | SentenceOffer | None:
+def _offer(
+    day: Day, library: Library, questions: Mapping[str, Questions]
+) -> TextOffer | SentenceOffer | None:
     stretches = longest_stretches(day.reading, day.unknown, library.pack)
     stretch = next_text(stretches, library.pack, day.state)
     if stretch is not None:
         text = text_view(library, library.pack.texts[stretch.text], day.viewer)
         if text is None:
             raise LookupError(f"text {stretch.text} is in the pack's index but not its texts")
-        return TextOffer(text=text, stretch=StretchView(first=stretch.first, last=stretch.last))
+        return TextOffer(
+            text=text,
+            stretch=StretchView(first=stretch.first, last=stretch.last),
+            questions=questions.get(text.id),
+        )
 
     read = day.state.read["reading"].keys()
     found = next_passages(day.unknown, library.pack, read, library.eligible, 1)

@@ -19,6 +19,7 @@
 	import Content from '../../ui/Content.svelte';
 	import Hint from '../../ui/Hint.svelte';
 	import Key from '../../ui/Key.svelte';
+	import Label from '../../ui/Label.svelte';
 	import Link from '../../ui/Link.svelte';
 	import Notice from '../../ui/Notice.svelte';
 	import Passage from '../../ui/Passage.svelte';
@@ -27,6 +28,7 @@
 	import { cut } from '../../ui/spans';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
+	import Asking from './Asking.svelte';
 	import { type Items, shownItem } from './entry';
 	import Lookup from './Lookup.svelte';
 
@@ -91,6 +93,9 @@
 	let knownWords = $state(new Set<string>());
 	// Lines whose English is shown under them.
 	let translated = $state(new Set<number>());
+	// Once a text with questions is read, the one being asked; and the option picked for each.
+	let asking = $state<number | null>(null);
+	let picks = $state<Record<number, number>>({});
 	// How the learner has the page set, word boundaries among it.
 	let chosen = $state<Settings | null>(null);
 
@@ -128,6 +133,8 @@
 		chosenWords = new Set();
 		knownWords = new Set();
 		translated = new Set();
+		asking = null;
+		picks = {};
 	}
 
 	onMount(async () => {
@@ -257,7 +264,8 @@
 		translated = shown;
 	}
 
-	/** Done: the stretch is recorded as read in its text; the context around it is not. */
+	/** Done: the stretch is recorded as read in its text, the context around it is not, and the
+	 * questions written for the text are asked. */
 	async function read(text: TextOffer): Promise<void> {
 		busy = true;
 		const { first, last } = text.stretch;
@@ -269,6 +277,48 @@
 				text: text.text.id
 			}))
 		);
+		if ((text.questions?.questions.length ?? 0) > 0) {
+			picked = null;
+			cursor = null;
+			asking = 0;
+		} else {
+			await load();
+		}
+		busy = false;
+	}
+
+	/** The first pick is the answer, kept as an exercise: a wrong one names the items misread, a
+	 * right one those it held. */
+	function answer(text: TextOffer, number: number, option: number): void {
+		const question = text.questions?.questions[number];
+		const line = question === undefined ? undefined : text.text.lines[question.lines[0] ?? -1];
+		if (question === undefined || line === undefined || number in picks) return;
+
+		picks = { ...picks, [number]: option };
+		const passed = option === question.answer;
+		const misread = Object.values(question.misreadings);
+		const items = passed
+			? [...new Set(misread.flatMap((m) => m.items))]
+			: (question.misreadings[String(option)]?.items ?? []);
+		void tell([
+			{
+				kind: 'exercised',
+				exercise: 'question',
+				passage: line.passage,
+				passed,
+				items,
+				answer: `${question.prompt} → ${question.options[option] ?? ''}`
+			}
+		]);
+	}
+
+	async function nextQuestion(text: TextOffer): Promise<void> {
+		const count = text.questions?.questions.length ?? 0;
+		if (asking !== null && asking < count - 1) {
+			asking += 1;
+			return;
+		}
+		busy = true;
 		await load();
 		busy = false;
 	}
@@ -297,6 +347,38 @@
 		busy = false;
 	}
 </script>
+
+{#snippet entry()}
+	{#if picked !== null}
+		{@const { line, span } = picked}
+		{@const shown = lineAt(line)}
+		{#if shown !== null}
+			{#key where(line, span)}
+				<Lookup
+					{items}
+					text={shown.text}
+					{span}
+					missed={missed.has(where(line, span))}
+					onmiss={() => miss(line, span)}
+					unmet={reading?.unmet ?? {}}
+					chosen={span.items.some((item) => chosenWords.has(item))}
+					known={span.items.some((item) => knownWords.has(item))}
+					onchoose={() => choose(line, span)}
+					onknow={() => know(span)}
+					translation={offer?.kind === 'text'
+						? (offer.text.lines[line]?.translation ?? null)
+						: undefined}
+					onclose={leave}
+				/>
+			{/key}
+		{/if}
+	{:else if offer !== null && asking === null}
+		<Hint>
+			Click a word, or move to one with <kbd>←</kbd> and <kbd>→</kbd> and press
+			<kbd>enter</kbd>, to see what it is.
+		</Hint>
+	{/if}
+{/snippet}
 
 {#snippet wordBoundaries()}
 	{#if chosen !== null}
@@ -398,34 +480,35 @@
 		</Stack>
 
 		{#snippet aside()}
-			{#if picked !== null}
-				{@const { line, span } = picked}
-				{@const shown = lineAt(line)}
-				{#if shown !== null}
-					{#key where(line, span)}
-						<Lookup
-							{items}
-							text={shown.text}
-							{span}
-							missed={missed.has(where(line, span))}
-							onmiss={() => miss(line, span)}
-							unmet={reading?.unmet ?? {}}
-							chosen={span.items.some((item) => chosenWords.has(item))}
-							known={span.items.some((item) => knownWords.has(item))}
-							onchoose={() => choose(line, span)}
-							onknow={() => know(span)}
-							translation={offer?.kind === 'text'
-								? (offer.text.lines[line]?.translation ?? null)
-								: undefined}
-							onclose={leave}
-						/>
-					{/key}
-				{/if}
-			{:else if offer !== null}
-				<Hint>
-					Click a word, or move to one with <kbd>←</kbd> and <kbd>→</kbd> and press
-					<kbd>enter</kbd>, to see what it is.
-				</Hint>
+			{#if offer?.kind === 'text' && offer.questions}
+				{@const shown = offer}
+				{@const asked = offer.questions}
+				<Stack gap="loose">
+					{#if asking === null}
+						<Stack gap="tight">
+							<Text size="small">{asked.setup}</Text>
+							<Label>Find out</Label>
+							<Text>{asked.questions[0]?.prompt}</Text>
+						</Stack>
+					{:else}
+						{@const number = asking}
+						{@const question = asked.questions[number]}
+						{#if question !== undefined}
+							{#key number}
+								<Asking
+									{question}
+									number={number + 1}
+									count={asked.questions.length}
+									picked={picks[number]}
+									onpick={(option) => answer(shown, number, option)}
+								/>
+							{/key}
+						{/if}
+					{/if}
+					{@render entry()}
+				</Stack>
+			{:else}
+				{@render entry()}
 			{/if}
 		{/snippet}
 
@@ -437,8 +520,17 @@
 				<Key shortcut="Enter" disabled={busy} onpress={() => done(passage.id)}>Done</Key>
 			{:else}
 				{@const shown = offer}
-				<Key shortcut="Enter" disabled={busy} onpress={() => read(shown)}>Done</Key>
-				<Link onpress={() => skip(shown)}>Skip this chat</Link>
+				{#if asking === null}
+					<Key shortcut="Enter" disabled={busy} onpress={() => read(shown)}>Done</Key>
+					<Link onpress={() => skip(shown)}>Skip this chat</Link>
+				{:else}
+					{@const last = asking === (shown.questions?.questions.length ?? 0) - 1}
+					<Key
+						shortcut="Enter"
+						disabled={busy || !(asking in picks)}
+						onpress={() => nextQuestion(shown)}>{last ? 'Next chat' : 'Next question'}</Key
+					>
+				{/if}
 			{/if}
 		{/snippet}
 	</Content>

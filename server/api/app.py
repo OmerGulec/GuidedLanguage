@@ -1,6 +1,6 @@
 """The server: one process serving the API, and later the built web app (011)."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -9,9 +9,11 @@ from fastapi import FastAPI
 from api import events, reader, session, settings, study, today, web
 from api.learners import Learners
 from api.library import Library, load_library
+from api.questions import Questions, read_questions
 from api.server import Server
 from core.settings import Settings
 from store.database import connect, open_database, per_thread
+from store.paths import QUESTIONS
 
 EVERY_ADDRESS = "0.0.0.0"
 THIS_COMPUTER = "127.0.0.1"
@@ -32,9 +34,11 @@ def create_app(
     clock: Callable[[], datetime],
     secure_cookies: bool = False,
     built_web: Path | None = None,
+    questions: Path | None = QUESTIONS,
 ) -> FastAPI:
     server, library = serving(users, pack, clock, secure_cookies)
     signed_in = session.signed_in(server)
+    asked: Mapping[str, Questions] = {} if questions is None else read_questions(questions)
 
     app = FastAPI(title="GuidedLanguage")
     app.include_router(session.routes(server))
@@ -42,7 +46,7 @@ def create_app(
     app.include_router(settings.routes(server, signed_in))
     app.include_router(study.routes(server, library, signed_in))
     app.include_router(today.routes(server, library, signed_in))
-    app.include_router(reader.routes(server, library, signed_in))
+    app.include_router(reader.routes(server, library, signed_in, asked))
     if built_web is not None:
         app.include_router(web.routes(built_web))
     return app

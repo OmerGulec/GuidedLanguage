@@ -1,3 +1,4 @@
+import json
 import shutil
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -10,8 +11,11 @@ from fastapi.testclient import TestClient
 from api.library import Viewer, WordView, load_library, text_view
 from api.reader import Reading, SentenceOffer, TextOffer
 from api.study import MeetingStep, Next
+from core.events import Exercised
 from core.settings import Settings
 from core.state import EMPTY, MOST_WAITING
+from store.database import open_database
+from store.events import history
 from store.texts import read_passage, read_text
 from tests.dev import EMAIL, PASSWORD, learner_database
 from tests.packs import FIXTURE
@@ -69,12 +73,12 @@ def texts_open(tmp_path_factory: pytest.TempPathFactory) -> Path:
     return learner_database("texts-open", FIXTURE, tmp_path_factory.mktemp("learner"), NOW)
 
 
-def signed_in(learner: Path, folder: Path) -> TestClient:
+def signed_in(learner: Path, folder: Path, questions: Path | None = None) -> TestClient:
     """A client signed in as a copy of the learner, so that what it does changes only the copy."""
     folder.mkdir(exist_ok=True)
     users = folder / learner.name
     shutil.copy(learner, users)
-    client = app_client(users)
+    client = app_client(users, questions)
     client.post("/api/session", json={"email": EMAIL, "password": PASSWORD})
     return client
 
@@ -108,6 +112,49 @@ def test_a_text_comes_whole_with_its_stretch_speakers_english_and_register(
     assert {
         i for line in text.lines for span in line.spans for i in span.items
     } <= text.items.keys()
+
+
+def test_a_text_carries_the_questions_written_for_it_and_an_answer_is_kept_as_an_exercise(
+    texts_open: Path, tmp_path: Path
+) -> None:
+    offered = offered_text(signed_in(texts_open, tmp_path / "unasked"))
+    assert offered.questions is None
+    first = offered.stretch.first
+    line = offered.text.lines[first]
+    misread = next(item for span in line.spans for item in span.items)
+    question = {
+        "prompt": "Who is tired?",
+        "options": ["A", "B", "Both"],
+        "answer": 1,
+        "lines": [first],
+        "misreadings": {
+            "0": {"items": [misread], "note": "B says it of B."},
+            "2": {"items": [misread], "note": "Only B says it."},
+        },
+    }
+    folder = tmp_path / "questions"
+    folder.mkdir()
+    written = [{"text": offered.text.id, "setup": "Two people talk.", "questions": [question]}]
+    (folder / "trial.json").write_text(json.dumps(written), encoding="utf-8")
+
+    asked = signed_in(texts_open, tmp_path / "asked", folder)
+    offer = offered_text(asked)
+    assert offer.text.id == offered.text.id
+    assert offer.questions is not None and offer.questions.questions[0].answer == 1
+
+    answer = {
+        "kind": "exercised",
+        "exercise": "question",
+        "passage": line.passage,
+        "passed": False,
+        "items": [misread],
+        "answer": "Who is tired? A",
+    }
+    event = {"id": str(uuid4()), "at": NOW.isoformat(), "payload": answer}
+    assert asked.post("/api/events", json=[event]).json() == {"added": 1, "refused": []}
+    account = 1
+    _, kept = history(open_database(tmp_path / "asked" / texts_open.name), account)[-1]
+    assert kept.payload == Exercised(line.passage, "question", False, (misread,), "Who is tired? A")
 
 
 def test_a_text_inks_each_word_by_what_it_does_and_draws_what_is_learned_under_it(

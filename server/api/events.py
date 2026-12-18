@@ -52,6 +52,16 @@ class Read(_Payload):
     text: str | None = None
 
 
+class Exercised(_Payload):
+    kind: Literal["exercised"]
+    exercise: Literal["question"]
+    passage: str
+    passed: bool
+    # The items a wrong answer misread; those a right one held.
+    items: list[str]
+    answer: str | None = None
+
+
 class Missed(_Payload):
     kind: Literal["missed"]
     item: str
@@ -84,7 +94,16 @@ class Retracted(_Payload):
 
 
 type Payload = Annotated[
-    Introduced | Reviewed | LookedUp | Read | Missed | Skipped | Chosen | Marked | Retracted,
+    Introduced
+    | Reviewed
+    | LookedUp
+    | Read
+    | Exercised
+    | Missed
+    | Skipped
+    | Chosen
+    | Marked
+    | Retracted,
     Field(discriminator="kind"),
 ]
 
@@ -123,6 +142,7 @@ def _payload(
     | Reviewed
     | LookedUp
     | Read
+    | Exercised
     | Missed
     | Skipped
     | Chosen
@@ -138,6 +158,10 @@ def _payload(
             return core.LookedUp(item, passage, surface, context)
         case Read(passage=passage, modality=modality, text=text):
             return core.Read(passage, modality, text)
+        case Exercised(
+            exercise=exercise, passage=passage, passed=passed, items=items, answer=answer
+        ):
+            return core.Exercised(passage, exercise, passed, tuple(items), answer)
         case Missed(item=item, passage=passage, surface=surface, context=context):
             return core.Missed(item, passage, surface, context)
         case Skipped(text=text, reason=reason):
