@@ -1,0 +1,1156 @@
+[
+ {
+  "text": "mpc-B11503",
+  "setup": "Three people chat about where they might like to live one day.",
+  "questions": [
+   {
+    "prompt": "How does ぱんだ respond to Nagano as a place to live?",
+    "options": [
+     "Likes only the Karuizawa area",
+     "Likes it as well, Karuizawa say",
+     "Likes it more than Amami now"
+    ],
+    "answer": 1,
+    "lines": [
+     73,
+     74
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "took とか as 'only'",
+      "items": [
+       "toka"
+      ],
+      "note": "軽井沢とか means 'Karuizawa, for example': とか gives one nice place in Nagano, it doesn't rule out the rest."
+     },
+     "2": {
+      "misreading": "took も as a comparison",
+      "items": [
+       "mo.also"
+      ],
+      "note": "長野もいいですね uses も, 'also': Nagano is nice as well as Amami Oshima, not better than it."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "rpc-6579",
+  "setup": "Two strangers chat about the weather where they are.",
+  "questions": [],
+  "skip_reason": "Small talk whose every answer follows from common sense ('I get it', 'true', 'the right temperature is best', 'I like spring'); a blind reader picked the key on both questions and no question here needs the Japanese."
+ },
+ {
+  "text": "mpc-B13810",
+  "setup": "Three people chat about going out and driving.",
+  "questions": [
+   {
+    "prompt": "Does たまご have a car?",
+    "options": [
+     "No; still getting a licence.",
+     "No, but has a licence now.",
+     "Yes, and has a licence too."
+    ],
+    "answer": 1,
+    "lines": [
+     17,
+     18
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "took 取りました as a plan",
+      "items": [
+       "ta",
+       "masu"
+      ],
+      "note": "取りました is past: たまご already got the licence. Only the car is missing."
+     },
+     "2": {
+      "misreading": "missed the negative ない",
+      "items": [
+       "nai"
+      ],
+      "note": "持ってないです has ない: たまご does not have a car."
+     }
+    }
+   },
+   {
+    "prompt": "After praising たまご, what does くじら ask about?",
+    "options": [
+     "A car たまご has driven",
+     "A car たまご would like to drive",
+     "A car くじら would like to drive"
+    ],
+    "answer": 1,
+    "lines": [
+     20
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "took 乗りたい as 乗った, 'rode'",
+      "items": [
+       "tai"
+      ],
+      "note": "乗りたい has たい, 'want to', not the past た: くじら asks about a car たまご would like to drive."
+     },
+     "2": {
+      "misreading": "read the question as くじら's own wish",
+      "items": [
+       "tai"
+      ],
+      "note": "あります？ is a question to たまご, and in a question 乗りたい is about the listener's wish: is there a car you'd like to drive?"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "rpc-11361",
+  "setup": "Two strangers chat about their plans for tomorrow.",
+  "questions": [
+   {
+    "prompt": "What does A ask after hearing B's plan?",
+    "options": [
+     "Which songs B sings",
+     "Why B likes karaoke",
+     "Which songs B sang last time"
+    ],
+    "answer": 0,
+    "lines": [
+     6
+    ],
+    "misreadings": {
+     "1": {
+      "misreading": "took 何…んですか as 'why'",
+      "items": [
+       "nda"
+      ],
+      "note": "何 means 'what', and んですか only makes the question sound curious: A asks what B sings, not why."
+     },
+     "2": {
+      "misreading": "took 歌う as past",
+      "items": [
+       "w:1588120"
+      ],
+      "note": "歌う is non-past: A asks what B sings, not what B sang."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "mpc-A00302",
+  "setup": "Three people talk about washing children's dirty clothes.",
+  "questions": [
+   {
+    "prompt": "What do くらげ and あずき say about Utamaro?",
+    "options": [
+     "Both are going to try it.",
+     "Only くらげ uses it.",
+     "Both already use it."
+    ],
+    "answer": 2,
+    "lines": [
+     68,
+     69
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "took つかってます as a plan",
+      "items": [
+       "masu"
+      ],
+      "note": "つかってます is short for つかっています, 'I use it': くらげ already uses Utamaro, and あずき says the same."
+     },
+     "1": {
+      "misreading": "missed what 同じです means",
+      "items": [
+       "w:1451750"
+      ],
+      "note": "同じです means 'same here': あずき uses it too."
+     }
+    }
+   },
+   {
+    "prompt": "What does たらこ say about Utamaro?",
+    "options": [
+     "Says stains won't come out.",
+     "Asks if it gets stains out.",
+     "Says it gets stains out."
+    ],
+    "answer": 1,
+    "lines": [
+     71
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "took 落ちます as negative",
+      "items": [
+       "masu"
+      ],
+      "note": "落ちますか is positive, 'does it come out?'. 'Won't come out' would be 落ちません."
+     },
+     "2": {
+      "misreading": "read the question as a statement",
+      "items": [
+       "ka.question"
+      ],
+      "note": "落ちますか ends in か: たらこ is asking the others whether it works."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "rpc-13606",
+  "setup": "Two strangers talk about a burger restaurant.",
+  "questions": [
+   {
+    "prompt": "How long did A wait in line, and how did it feel?",
+    "options": [
+     "Two hours; it dragged on",
+     "Two hours; it went by quickly",
+     "Two hours expected next time"
+    ],
+    "answer": 0,
+    "lines": [
+     16,
+     18
+    ],
+    "misreadings": {
+     "1": {
+      "misreading": "missed that 長かった is 'was long'",
+      "items": [
+       "w:1429750",
+       "ta"
+      ],
+      "note": "長かったです is the past of 長い, 'long', and とても makes it 'very long': the wait dragged."
+     },
+     "2": {
+      "misreading": "took 待ちました as a plan",
+      "items": [
+       "ta",
+       "masu"
+      ],
+      "note": "待ちました is past: A has already waited two hours."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "mpc-A01601",
+  "setup": "Three people chat about an anime series they all know.",
+  "questions": [
+   {
+    "prompt": "How does がんも know the series?",
+    "options": [
+     "Is reading it at the moment.",
+     "Read it a long time ago.",
+     "Watched the anime of it."
+    ],
+    "answer": 0,
+    "lines": [
+     10
+    ],
+    "misreadings": {
+     "1": {
+      "misreading": "took 読んでます as finished",
+      "items": [
+       "masu"
+      ],
+      "note": "読んでます is short for 読んでいます, 'am reading': がんも is partway through it now."
+     },
+     "2": {
+      "misreading": "took 読む as watching",
+      "items": [
+       "w:1456360"
+      ],
+      "note": "読んでます comes from 読む, 'read': がんも is reading it, not watching it."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "rpc-13749",
+  "setup": "Two strangers talk about comedians they like.",
+  "questions": [
+   {
+    "prompt": "What does A say about watching Kamaitachi?",
+    "options": [
+     "A used to watch them a lot",
+     "A watches Jarujaru instead",
+     "A watches them a lot"
+    ],
+    "answer": 2,
+    "lines": [
+     6,
+     8
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "took みてます as past",
+      "items": [
+       "masu"
+      ],
+      "note": "よくみてます is a habit now, 'I watch them a lot'. 'Used to' would be みてました."
+     },
+     "1": {
+      "misreading": "took も as 'instead'",
+      "items": [
+       "mo.also"
+      ],
+      "note": "ジャルジャルもすきです uses も, 'also': A likes Jarujaru as well as Kamaitachi."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "mpc-A02104",
+  "setup": "Three people talk about trips they've taken and places they'd like to go.",
+  "questions": [
+   {
+    "prompt": "Has みたらし been to Okinawa?",
+    "options": [
+     "Yes, on last summer's trip.",
+     "No, never once.",
+     "Yes, but not lately."
+    ],
+    "answer": 1,
+    "lines": [
+     17
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "missed the negative ない",
+      "items": [
+       "w:1529520"
+      ],
+      "note": "いったことないです ends in ない: みたらし has not been to Okinawa."
+     },
+     "2": {
+      "misreading": "took ～たことない as 'not lately'",
+      "items": [
+       "koto"
+      ],
+      "note": "～たことない means 'have never': みたらし has never been to Okinawa, not just not recently."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "rpc-5003",
+  "setup": "Two strangers chat about animals; one of them keeps birds.",
+  "questions": [
+   {
+    "prompt": "How do cats come up?",
+    "options": [
+     "A names them as a favourite animal",
+     "A says A keeps one as a pet",
+     "A guesses they are B's favourite"
+    ],
+    "answer": 0,
+    "lines": [
+     15,
+     16
+    ],
+    "misreadings": {
+     "1": {
+      "misreading": "took いますか as owning a pet",
+      "items": [
+       "w:1577980"
+      ],
+      "note": "好きな動物はいますか asks which animal A likes; いる here means 'is there', not keeping a pet. A answers with a favourite."
+     },
+     "2": {
+      "misreading": "read ですかね as a question to B",
+      "items": [
+       "ka.question"
+      ],
+      "note": "猫ちゃんですかね is A's answer: かね softens it, 'cats, I guess'. B had asked about A, with あなたは."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "mpc-A03602",
+  "setup": "Three people who have just met talk about stiff shoulders.",
+  "questions": [
+   {
+    "prompt": "What do we learn about stiff shoulders here?",
+    "options": [
+     "くらげ's are mild, apart from now.",
+     "くらげ's are bad, even right now.",
+     "つぶあん's are bad all the time."
+    ],
+    "answer": 1,
+    "lines": [
+     9,
+     10,
+     11
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "took すごく as 'a little'",
+      "items": [
+       "w:1374550",
+       "adverbial"
+      ],
+      "note": "すごくします means 'I get them really badly': すごく is 'very'."
+     },
+     "2": {
+      "misreading": "read ずっと、ですか？ as a statement",
+      "items": [
+       "ka.question"
+      ],
+      "note": "ずっと、ですか？ ends in か: つぶあん is asking くらげ whether it's all the time."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "rpc-5112",
+  "setup": "Two strangers ask about the weather where each of them is.",
+  "questions": [
+   {
+    "prompt": "Who says the wind and rain are fierce where they are?",
+    "options": [
+     "A",
+     "B",
+     "Both A and B"
+    ],
+    "answer": 1,
+    "lines": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "read A's questions as statements",
+      "items": [
+       "ka.question"
+      ],
+      "note": "風すごいですか？ ends in か, and 雨はどうです？ asks 'how about the rain?': A is asking, and B answers."
+     },
+     "2": {
+      "misreading": "took も as 'for me too'",
+      "items": [
+       "mo.also"
+      ],
+      "note": "雨も means 'the rain too', adding the rain to the wind at B's place; it doesn't say A has the same weather."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "mpc-A07703",
+  "setup": "Three people who have just met chat about the baseball season starting.",
+  "questions": [
+   {
+    "prompt": "Who says they watch sports?",
+    "options": [
+     "くまのみ and ちくわぶ",
+     "Only くまのみ",
+     "くまのみ and さんま"
+    ],
+    "answer": 1,
+    "lines": [
+     7,
+     8,
+     9,
+     10
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "missed the negative in 見なくて",
+      "items": [
+       "nai"
+      ],
+      "note": "テレビ見なくて has なく, the negative: ちくわぶ doesn't watch TV."
+     },
+     "2": {
+      "misreading": "read さんま's question as a statement",
+      "items": [
+       "ka.question"
+      ],
+      "note": "スポーツはみますか ends in か: さんま is asking the others, not saying they watch."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "rpc-5655",
+  "setup": "Two strangers chat about summer fun.",
+  "questions": [
+   {
+    "prompt": "What does B do right after A mentions the sea?",
+    "options": [
+     "Asks if A has been this year",
+     "Asks if A is going this year",
+     "Says B has been this year"
+    ],
+    "answer": 0,
+    "lines": [
+     5
+    ],
+    "misreadings": {
+     "1": {
+      "misreading": "took いきました as a plan",
+      "items": [
+       "ta",
+       "masu"
+      ],
+      "note": "いきました is past: B asks whether A has already been this year."
+     },
+     "2": {
+      "misreading": "read the question as B's own news",
+      "items": [
+       "w:1578850"
+      ],
+      "note": "いきました？ with a question mark asks A: B wants to know whether A went, and A answers in the next line."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "mpc-A09105",
+  "setup": "Three people talk about keeping pets at home.",
+  "questions": [
+   {
+    "prompt": "What does くまのみ say about getting a cat?",
+    "options": [
+     "It'd be fine if it stayed indoors",
+     "Cats are nice, as they stay inside",
+     "Their old cat lived happily indoors"
+    ],
+    "answer": 0,
+    "lines": [
+     20
+    ],
+    "misreadings": {
+     "1": {
+      "misreading": "took たら as 'because'",
+      "items": [
+       "ba-ii"
+      ],
+      "note": "たら means 'if': it would be nice if the cat stayed inside. That's a condition, not a reason."
+     },
+     "2": {
+      "misreading": "took だったら as plain past",
+      "items": [
+       "da",
+       "ba-ii"
+      ],
+      "note": "だったらいい is 'it would be good if': くまのみ is setting a condition, not remembering a cat of their own."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "rpc-6041",
+  "setup": "Two strangers chat about pets.",
+  "questions": [
+   {
+    "prompt": "What do we learn about B's feelings for the pet?",
+    "options": [
+     "B adores it still",
+     "B adored it once",
+     "A adores it; B less so"
+    ],
+    "answer": 0,
+    "lines": [
+     22,
+     23
+    ],
+    "misreadings": {
+     "1": {
+      "misreading": "took あいしてます as past",
+      "items": [
+       "masu"
+      ],
+      "note": "あいしてます is short for あいしています, ongoing: B loves the pet now. 'Used to' would be あいしてました."
+     },
+     "2": {
+      "misreading": "took すきなんですね as A's own feeling",
+      "items": [
+       "nda"
+      ],
+      "note": "すきなんですね is A checking how B feels, 'you really love it, don't you?'. B answers あいしてます."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "mpc-A09904",
+  "setup": "Three people talk about fashion shows abroad.",
+  "questions": [
+   {
+    "prompt": "What do we learn about なると and the show?",
+    "options": [
+     "Will watch it, for a Korean idol",
+     "Watched it, as it was held in Korea",
+     "Watched it, for a Korean idol"
+    ],
+    "answer": 2,
+    "lines": [
+     41,
+     44
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "took 見てました as a plan",
+      "items": [
+       "ta",
+       "masu"
+      ],
+      "note": "見てました is past: なると was watching it, because a favourite idol was in it."
+     },
+     "1": {
+      "misreading": "took 韓国の as the show's place",
+      "items": [
+       "no.link"
+      ],
+      "note": "韓国のですね uses の for 'one': 'a Korean one', meaning the idol. It says nothing about the show being in Korea."
+     }
+    }
+   },
+   {
+    "prompt": "What does ちくわぶ ask なると?",
+    "options": [
+     "Which idol なると is a fan of",
+     "Which of them is a fan of idols",
+     "Why なると is a fan of the idol"
+    ],
+    "answer": 0,
+    "lines": [
+     43
+    ],
+    "misreadings": {
+     "1": {
+      "misreading": "took 誰が as the one who likes",
+      "items": [
+       "ga.subject",
+       "ga.object"
+      ],
+      "note": "With 好き, が marks what is liked: 誰が好きなんですか asks who なると likes, not which of them likes idols."
+     },
+     "2": {
+      "misreading": "took んです as asking 'why'",
+      "items": [
+       "nda"
+      ],
+      "note": "んですか only makes the question sound curious; 誰 means 'who', so ちくわぶ asks which idol, not why."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "rpc-6214",
+  "setup": "Two strangers talk about the darts games they play.",
+  "questions": [
+   {
+    "prompt": "How often does A play ぜろわん?",
+    "options": [
+     "Whenever B invites A",
+     "Only once in a while",
+     "Almost every day"
+    ],
+    "answer": 1,
+    "lines": [
+     23,
+     24
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "took やりますか as an invitation",
+      "items": [
+       "ka.question",
+       "w:1012980"
+      ],
+      "note": "やりますか here asks 'do you play it?', and A answers how often: たまーに. It isn't 'shall we play?'."
+     },
+     "2": {
+      "misreading": "took たまーに as 'often'",
+      "items": [
+       "w:1634500"
+      ],
+      "note": "たまーに is a drawn-out たまに, 'once in a while': A plays it only sometimes."
+     }
+    }
+   },
+   {
+    "prompt": "What do A and B agree on in the closing lines?",
+    "options": [
+     "Both rate クリケ the best",
+     "A says ぜろわん is better",
+     "A isn't sure which is best"
+    ],
+    "answer": 0,
+    "lines": [
+     25,
+     26,
+     27
+    ],
+    "misreadings": {
+     "1": {
+      "misreading": "took まちがい as 'you're wrong'",
+      "items": [
+       "w:1215320"
+      ],
+      "note": "まちがいないです is 'there's no mistake': A firmly agrees that クリケ is the one."
+     },
+     "2": {
+      "misreading": "took ない as doubt",
+      "items": [
+       "w:1529520"
+      ],
+      "note": "まちがいないです, 'no mistake about it', is a firm yes, and B answers わかってるなあ, 'you get it'."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "mpc-B10601",
+  "setup": "Three people talk about hay fever and what helps with it.",
+  "questions": [
+   {
+    "prompt": "Has たまねぎ had the shots?",
+    "options": [
+     "Not yet; scared of the injection itself",
+     "Yes; the side effects were bad",
+     "Not yet; scared of the side effects"
+    ],
+    "answer": 2,
+    "lines": [
+     45,
+     46,
+     47
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "guessed 副反応 as the injection",
+      "items": [
+       "w:2836383"
+      ],
+      "note": "副反応 means 'side effects': that's what たまねぎ is scared of."
+     },
+     "1": {
+      "misreading": "missed まだない, 'not yet'",
+      "items": [
+       "w:1527110",
+       "w:1529520"
+      ],
+      "note": "まだないんです means 'not yet': たまねぎ hasn't had them, and is only worried about side effects."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "rpc-6244",
+  "setup": "Two strangers chat about places they like to spend time.",
+  "questions": [
+   {
+    "prompt": "What does A say about cafés?",
+    "options": [
+     "A went to them often in the past",
+     "A plans to go to them more often",
+     "A goes to them often"
+    ],
+    "answer": 2,
+    "lines": [
+     9,
+     10
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "took いきます as past",
+      "items": [
+       "masu"
+      ],
+      "note": "いきます is non-past: with よく, 'often', A goes a lot these days. 'Used to' would be いってました."
+     },
+     "1": {
+      "misreading": "took いきます as a plan",
+      "items": [
+       "masu"
+      ],
+      "note": "よくいきます is a habit already, 'I often go', not a plan to go more."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "mpc-B12601",
+  "setup": "Three people talk about the films shown on Friday-night TV.",
+  "questions": [
+   {
+    "prompt": "How does えのき answer てばさき's jab about grown-ups?",
+    "options": [
+     "Points out they're an adult themself",
+     "Admits adults are like that",
+     "Asks whether てばさき is an adult"
+    ],
+    "answer": 0,
+    "lines": [
+     65,
+     66
+    ],
+    "misreadings": {
+     "1": {
+      "misreading": "took が, 'but', as a concession",
+      "items": [
+       "ga-but"
+      ],
+      "note": "大人ですが？ says えのき is an adult and leaves 'but…?' hanging as a challenge, 'so what?'. It doesn't concede the point."
+     },
+     "2": {
+      "misreading": "took 大人ですが？ as a question about てばさき",
+      "items": [
+       "ga-but"
+      ],
+      "note": "大人ですが？ is えのき talking about themself: 'I'm an adult — so?'"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "rpc-6670",
+  "setup": "Two strangers talk about watching television.",
+  "questions": [
+   {
+    "prompt": "What does B say about TV?",
+    "options": [
+     "Had one, and watched it daily",
+     "Has one, and has it on right now",
+     "Has one, and watches it daily"
+    ],
+    "answer": 2,
+    "lines": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "took もってます as past",
+      "items": [
+       "masu"
+      ],
+      "note": "もってます is short for もっています, 'I have one': B owns a TV now."
+     },
+     "1": {
+      "misreading": "took みてます as 'watching right now'",
+      "items": [
+       "w:1259290",
+       "masu"
+      ],
+      "note": "みてますね answers 毎日見てます？, 'do you watch it every day?': here ている is a habit, not something happening at this moment."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "rpc-6830",
+  "setup": "Two strangers chat about a food one of them is craving.",
+  "questions": [
+   {
+    "prompt": "How is A's hunt for a pizza place going?",
+    "options": [
+     "Not found yet; there are very few",
+     "Found one: B came across it",
+     "Not found yet; there are loads"
+    ],
+    "answer": 2,
+    "lines": [
+     25,
+     26,
+     27,
+     28
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "took いっぱい as 'few'",
+      "items": [
+       "w:1165670"
+      ],
+      "note": "いっぱいあります means 'there are loads': A has plenty to choose from."
+     },
+     "1": {
+      "misreading": "read B's question as B's news",
+      "items": [
+       "w:1296400",
+       "ta"
+      ],
+      "note": "ありました？ asks A, 'did you find one?', and A answers まだないです, 'not yet'."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "mpc-A00101",
+  "setup": "Three people greet each other on a cold morning.",
+  "questions": [],
+  "skip_reason": "Greetings only: all three lines say it's cold (寒いですね, まだまだ寒いですね), so there is nothing to understand beyond the word 寒い."
+ },
+ {
+  "text": "rpc-6893",
+  "setup": "Two strangers talk about their favourite kinds of bread.",
+  "questions": [
+   {
+    "prompt": "How does B bring up cornets?",
+    "options": [
+     "As the one other bread B likes",
+     "As a bread B asks A about",
+     "As one example of other breads B likes"
+    ],
+    "answer": 2,
+    "lines": [
+     8,
+     9
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "took とか as 'only'",
+      "items": [
+       "toka"
+      ],
+      "note": "コロネとか means 'cornets, for example': とか gives one example and leaves room for more."
+     },
+     "1": {
+      "misreading": "read コロネとか as a question",
+      "items": [
+       "toka"
+      ],
+      "note": "コロネとか is B's answer to 他には？, 'anything else?'. とか lists an example; it isn't asking."
+     }
+    }
+   },
+   {
+    "prompt": "Why does A like cream buns?",
+    "options": [
+     "B likes sweet things, A guesses",
+     "A has a sweet tooth",
+     "A likes sweet things, but not these"
+    ],
+    "answer": 1,
+    "lines": [
+     6
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "put the dropped subject on B",
+      "items": [
+       "w:1277450"
+      ],
+      "note": "甘いの好きで has no subject, so it's the writer, A: A is the one who likes sweet things."
+     },
+     "2": {
+      "misreading": "took で as 'but'",
+      "items": [
+       "da"
+      ],
+      "note": "好きで is the て-form of 好きだ, 'I like sweet things, (so)': it gives A's reason, not a 'but'."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "mpc-A00701",
+  "setup": "Three people chat about the seasons and this year's weather.",
+  "questions": [
+   {
+    "prompt": "How do the other two react to たらこ's feeling about autumn?",
+    "options": [
+     "ししとう doubts it; あずき agrees.",
+     "あずき doesn't get it; ししとう agrees.",
+     "They both agree with たらこ."
+    ],
+    "answer": 2,
+    "lines": [
+     77,
+     78
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "took 確かに as doubt",
+      "items": [
+       "w:1596930",
+       "adverbial"
+      ],
+      "note": "確かに means 'true, indeed': ししとう agrees with たらこ."
+     },
+     "1": {
+      "misreading": "took わかります as negative",
+      "items": [
+       "masu"
+      ],
+      "note": "わかります means 'I know what you mean'; 'I don't get it' would be わかりません."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "rpc-6901",
+  "setup": "Two strangers chat on a cold day.",
+  "questions": [
+   {
+    "prompt": "Who says they are outdoors?",
+    "options": [
+     "Both A and B",
+     "Only A",
+     "Only B"
+    ],
+    "answer": 2,
+    "lines": [
+     6,
+     7
+    ],
+    "misreadings": {
+     "0": {
+      "misreading": "took ね in 外ですね as 'both of us'",
+      "items": [
+       "ne"
+      ],
+      "note": "外ですね answers A's question, 'yes, I'm outside'; ね only softens it and doesn't include A."
+     },
+     "1": {
+      "misreading": "read A's question as a statement",
+      "items": [
+       "ka.question"
+      ],
+      "note": "外ですか？ ends in か: A is asking whether B is outside, and B answers 外ですね."
+     }
+    }
+   },
+   {
+    "prompt": "Does B have a jacket on?",
+    "options": [
+     "Yes, B is wearing one.",
+     "No, but one is being brought.",
+     "Not yet; about to put one on."
+    ],
+    "answer": 0,
+    "lines": [
+     10,
+     11
+    ],
+    "misreadings": {
+     "1": {
+      "misreading": "took きてます as 来る, 'come'",
+      "items": [
+       "w:1547720"
+      ],
+      "note": "きてます here is 着ています, from 着る, 'wear': B already has a jacket on. It isn't 来ています, 'is coming'."
+     },
+     "2": {
+      "misreading": "took きてます as a plan",
+      "items": [
+       "masu"
+      ],
+      "note": "きてます is short for きています, a state: B is wearing it right now."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "mpc-A01503",
+  "setup": "Three people talk about manga and anime they're into.",
+  "questions": [
+   {
+    "prompt": "Who says the series is good?",
+    "options": [
+     "がんも",
+     "あずき",
+     "きなこ"
+    ],
+    "answer": 0,
+    "lines": [
+     13,
+     14,
+     15
+    ],
+    "misreadings": {
+     "1": {
+      "misreading": "read 面白いですか as a statement",
+      "items": [
+       "ka.question"
+      ],
+      "note": "面白いですか？ ends in か: あずき is asking. がんも answers 面白いれすよ (a playful です), 'it's good'."
+     },
+     "2": {
+      "misreading": "took 気になる as liking it",
+      "items": [
+       "w:1221520",
+       "ni.result",
+       "w:1375610"
+      ],
+      "note": "気になる means 'I'm curious about it': きなこ hasn't seen it yet."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "rpc-774",
+  "setup": "Two strangers who have just met talk about their hobbies.",
+  "questions": [
+   {
+    "prompt": "What does A want to know about B's music?",
+    "options": [
+     "Whether B plays it",
+     "What B listens to",
+     "Why B is into it"
+    ],
+    "answer": 0,
+    "lines": [
+     4
+    ],
+    "misreadings": {
+     "1": {
+      "misreading": "guessed ひく as listening",
+      "items": [
+       "w:1169250"
+      ],
+      "note": "ひく here is 弾く, 'to play' an instrument: A asks whether B plays."
+     },
+     "2": {
+      "misreading": "took んですか as asking 'why'",
+      "items": [
+       "nda"
+      ],
+      "note": "んですか only makes the question warmer; there's no 'why' (なぜ or どうして) in it."
+     }
+    }
+   }
+  ]
+ },
+ {
+  "text": "mpc-A02001",
+  "setup": "Three people talk about keeping up with exercise at home.",
+  "questions": [],
+  "skip_reason": "Every point in the stretch (the videos are free, there's everything online now, it's handy) follows from common knowledge about online videos; a blind reader picked the key, and nothing else here needs the Japanese."
+ }
+]
