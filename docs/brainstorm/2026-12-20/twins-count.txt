@@ -1,0 +1,193 @@
+﻿grammar ids: ['sentence-shape', 'da', 'wa.topic', 'ka.question', 'no.link', 'mo.also', 'copula-forms', 'nai', 'ta', 'desu', 'kosoado', 'ga.subject', 'to.and', 'ya', 'toka', 'ne', 'yo', 'kara.from', 'made', 'counters', 'adjective-classes', 'i-adjective-forms', 'verb-classes', 'o.object', 'ni.time', 'ni.goal', 'e', 'ni.place', 'de.place', 'de.means', 'de.cause', 'to.with', 'ni.target', 'ni.rate', 'o.motion', 'masu-stem', 'ni.purpose', 'masu', 'volitional.invite', 'masen-ka', 'te-ta', 'nai-form', 'te.and', 'te.cause', 'te-kudasai', 'teiru.ongoing', 'teiru.state', 'transitivity', 'ga.object', 'tai', 'adverbial', 'ni.result', 'wa.contrast', 'to.quote', 'tte.quote', 'tte.topic', 'kara.because', 'kedo', 'ga-but', 'node', 'ka.or', 'dake', 'shika', 'mo.even', 'yori', 'hou-ga', 'darou.guess', 'darou.confirm', 'janai', 'kamoshirenai', 'no.nominalizer', 'nda', 'no.one', 'ka.embedded', 'na-final', 'kana', 'relative.gap', 'relative.role', 'relative.content', 'relative.no-as-subject', 'mama', 'long-modifiers', 'toki', 'mae-ni', 'ato-de', 'te-kara', 'koto', 'ta-koto-ga-aru', 'koto-ga-dekiru', 'koto-ga-aru', 'temo', 'temo-ii', 'te-wa-ikenai', 'nakute-mo-ii', 'nakereba-naranai', 'hou-ga-ii', 'beki', 'naide', 'potential-form', 'potential', 'volitional-form', 'you-to-omou', 'you-to-suru', 'ba-form', 'ba', 'tara.if', 'tara.discovery', 'to-conditional.whenever', 'to-conditional.discovery', 'nara', 'tara-dou', 'ba-ii', 'tsumori', 'hazu', 'you.seems', 'you.like', 'mitai.seems', 'mitai.like', 'rashii.apparently', 'rashii.typical', 'souda.looks', 'souda.hearsay', 'giving-receiving', 'te-ageru', 'te-kureru', 'te-morau', 'te-hoshii', 'tagaru', 'te-miru', 'te-oku', 'te-shimau.complete', 'te-shimau.regret', 'te-aru', 'teiru.habit', 'te-iku.away', 'te-iku.change', 'te-kuru.toward', 'te-kuru.change', 'tari', 'shi', 'nagara', 'noni.despite', 'noni.purpose', 'tame.purpose', 'tame.cause', 'tokoro.about-to', 'tokoro.in-progress', 'tokoro.just-done', 'bakari.only', 'bakari.just-done', 'youni.purpose', 'youni.request', 'you-ni-naru', 'you-ni-suru', 'passive-form', 'passive.direct', 'ni.agent', 'passive.suffering', 'causative-form', 'causative.make', 'causative.let', 'causative-passive', 'imperative-form', 'imperative', 'na-prohibition', 'nasai', 'sugiru', 'yasui', 'nikui', 'kata', 'toiu.called', 'toiu.content', 'ka-dou-ka', 'koto-ni-suru', 'koto-ni-naru', 'keigo', 'o-ni-naru', 'o-suru', 'o-kudasai', 'passive.respect', 'ni-tsuite', 'ni-yoru-to', 'ni-yotte.means', 'ni-yotte.varies', 'ni-totte', 'toshite', 'zutsu', 'kurai', 'hodo', 'demo.even', 'demo.example', 'nado', 'made-ni', 'de.scope', 'aida.throughout', 'aida.within', 'wake.reason', 'wake.not', 'nante', 'sae', 'to-wa-kagiranai']
+passages with English: 296598
+content keys with 2+ translated passages: 15265
+form-only paraphrase pairs (style diff or same English): 25046
+twin pairs: 126375
+  minimal (exactly one meaning form differs): 33840
+  all words common: 123718
+  by content-key size: [(1, 68590), (2, 46034), (3, 8637), (4, 2266), (5, 646), (6, 202)]
+  by source pair: [(('tatoeba', 'tatoeba'), 45523), (('mpc', 'tatoeba'), 21327), (('mpc', 'mpc'), 20186), (('mpc', 'rpc'), 19427), (('rpc', 'tatoeba'), 13060), (('rpc', 'rpc'), 6852)]
+
+per form, in curriculum order: form, position, twin pairs, minimal pairs, distinct passages
+  ka                              3    29442     4606    15812
+  mo                              5    12243     1651     7873
+  nai                             7    20257     1056    12459
+  ta                              8    36134     4658    17829
+  ga                             11    10087     1217     7881
+  to                             12     5738      498     4394
+  ya                             13       89       14      103
+  toka                           14     2872      533     2537
+  kara                           17     4015      557     3027
+  made                           18      736       55      710
+  o                              23     9581      443     6205
+  ni                             24    11596     1270     6756
+  e                              26     1773      127     1194
+  de                             28     6070      520     4663
+  volitional                     38     4016      210     3274
+  masen-ka                       39     1471       84     1373
+  te                             42     6459      578     5077
+  te-kudasai                     44     3564      241     3009
+  teiru                          45    18568      836     9307
+  tai                            49     8622      290     4980
+  adverbial                      50     1018      269      726
+  tte                            54     5314      773     4415
+  kedo                           57     2596      340     2622
+  ga-but                         58     1857      248     2024
+  node                           59     1433      220     1597
+  dake                           61     1583      111     1603
+  shika                          62      702       45      591
+  yori                           64      746       97      708
+  hou-ga                         65      319       42      372
+  darou                          66     3315      540     2873
+  janai                          68     3257       55     3030
+  kamoshirenai                   69      892       12      908
+  nda                            71    29622     3622    16438
+  na-final                       74     5270     1002     4384
+  relative                       76     3568      676     3468
+  mama                           80      414       53      416
+  toki                           82      779       38      661
+  mae-ni                         83      107        1      129
+  ato-de                         84       28        0       35
+  te-kara                        85      111       10      125
+  koto                           86     1384       47      920
+  ta-koto-ga-aru                 87      836       25      588
+  koto-ga-dekiru                 88      570       30      631
+  temo                           90      243       15      256
+  temo-ii                        91     1748       55     1546
+  te-wa-ikenai                   92      978       44      969
+  nakute-mo-ii                   93      355       17      343
+  nakereba-naranai               94     1729       73     1689
+  hou-ga-ii                      95     1594       36     1550
+  beki                           96      601       17      659
+  naide                          97     1506       70     1377
+  potential                      99     8815      133     4958
+  you-to-omou                   101       22        0       29
+  you-to-suru                   102      433       15      386
+  ba                            104     1006       25      880
+  tara                          105     1079       61     1178
+  to-conditional                107      732       88      782
+  nara                          109     1110      128     1096
+  tara-dou                      110      280        0      291
+  ba-ii                         111     1795       18     1495
+  tsumori                       112     1650       56     1612
+  hazu                          113      294       35      344
+  you                           114     1427      127     1557
+  mitai                         116     1500      244     1566
+  rashii                        118      284       44      337
+  souda                         120     6662     1987     4189
+  te-ageru                      123     1197       33      871
+  te-kureru                     124     2175       52     1679
+  te-morau                      125     1245       22     1052
+  te-hoshii                     126     1277       59     1125
+  tagaru                        127      519        7      447
+  te-miru                       128     3574      143     1917
+  te-oku                        129      913       44      719
+  te-shimau                     130     3425      304     2162
+  te-aru                        132       62        0       55
+  te-iku                        134      636       19      577
+  te-kuru                       136     3246      179     2079
+  tari                          138      187       19      211
+  shi                           139     1183      342      994
+  nagara                        140      121        6      137
+  noni                          141     1121       62     1157
+  tame                          143      272        3      293
+  tokoro                        145      252       20      290
+  bakari                        148      706       76      695
+  youni                         150      324        0      342
+  you-ni-naru                   152      181        1      209
+  you-ni-suru                   153      551        8      544
+  passive                       155     4555       10     2967
+  causative                     159     1632       22     1342
+  causative-passive             161       16        0       26
+  na-prohibition                164      949       69     1026
+  nasai                         165     2076      103     2102
+  sugiru                        166     2372      534     1674
+  yasui                         167      438       50      467
+  nikui                         168      210       13      233
+  kata                          169      736       57      547
+  toiu                          170      555        2      260
+  ka-dou-ka                     172      104        0      119
+  koto-ni-suru                  173      606       14      626
+  koto-ni-naru                  174      275       39      279
+  o-ni-naru                     176      178        9      169
+  o-suru                        177      518       28      392
+  o-kudasai                     178      423       25      383
+  ni-tsuite                     180      297       22      268
+  ni-yoru-to                    181        3        0        5
+  ni-yotte                      182      117       11      129
+  ni-totte                      184        9        2       11
+  toshite                       185       69        5       91
+  zutsu                         186       15        6       21
+  kurai                         187     1594      355     1045
+  hodo                          188      528       40      449
+  nado                          191       73        7       93
+  made-ni                       192       80        1       68
+  aida                          194       13        1       19
+  wake                          196       73        0       88
+  nante                         198      405       25      440
+  sae                           199       58        1       82
+  to-wa-kagiranai               200       18        2       26
+
+forms with no twin at all: ['kosoado', 'counters', 'adjective-classes', 'i-adjective-forms', 'verb-classes', 'te-ta', 'nai-form', 'transitivity', 'long-modifiers', 'koto-ga-aru', 'potential-form', 'volitional-form', 'ba-form', 'giving-receiving', 'passive-form', 'causative-form', 'imperative-form', 'imperative', 'keigo', 'demo']
+
+samples (minimal twins, short content keys):
+[nai] 痛いです  =  it hurts
+      痛くないよね？  =  It doesn't hurt, does it?
+[nai] @あざらし 分かります〜  =  @あざらし I know what you mean~
+      わからないです。。  =  I don't know it...
+[nai] @ぱんだ いないですね  =  @ぱんだ We don't.
+      います！  =  I do!
+[ta] 羨ましかった？  =  Were you jealous?
+      うらやましいです  =  I'm jealous.
+[ta] そこにいたんだよね？  =  You were there, right?
+      そこにいるの？  =  Are you there?
+[ta] 残念です。  =  That's a shame.
+      @たまねぎ 残念でしたね  =  @たまねぎ That's too bad.
+[tai] 信じたいですよね  =  You want them to believe, don't you?
+      しんじます！  =  I do!
+[tai] 私も見てみたいです。  =  I'd like to see it too.
+      私もOKみてみます！  =  I'll check OK too!
+[tai] しますね。  =  I do that too.
+      したい！  =  Me too!
+[passive] 見られてるぞ。  =  They're looking at you.
+      みてますー  =  I watch it
+[passive] お酒は飲まれますか？  =  Do you drink alcohol?
+      お酒は飲めますか？  =  Can you drink alcohol?
+[passive] 寝れないです  =  I can't sleep.
+      @ちくわ 寝られない！  =  @ちくわ Can't sleep!
+[causative] 敵を近づけない。  =  He does not let the opponent come near him.
+      敵を近づけさせない。  =  Don't let the enemy get close.
+[causative] もう一度やらせてください。  =  Please let me try it again.
+      もう一度やってください。  =  Please do that again.
+[causative] ハマらせます・・・  =  I'll get her hooked...
+      ハマりますよ。  =  You'll get hooked.
+[tara] 2時間あったら〜、  =  With two hours~,
+      時間はあります。  =  I'm free.
+[tara] @ハンバーグ ぜひ！  =  @ハンバーグ Please do!
+      でしたら、ぜひ！  =  In that case, definitely!
+[tara] 寝たら？  =  Why don't you go to bed?
+      寝ますね  =  You do fall asleep.
+[te-shimau] @おでん けっこう見ます。  =  @おでん I watch quite a lot.
+      結構見ちゃいます  =  I end up watching them quite a lot.
+[te-shimau] もうケーキは食べましたか？  =  Have you already eaten some cake?
+      ケーキはもう食べてしまいましたか。  =  Have you eaten the cake yet?
+[te-shimau] 叫んじゃった  =  I shouted it.
+      叫んだ！！！  =  You screamed!!!
+[nakereba-naranai] 警察を呼ばなきゃ。  =  I need to call the cops.
+      警察を呼べ！  =  Call the police!
+[nakereba-naranai] トムはボストンに戻ったよ。  =  Tom returned to Boston.
+      トムはボストンに戻らなければならなかった。  =  Tom had to go back to Boston.
+[nakereba-naranai] 寝ますね  =  You do fall asleep.
+      寝なきゃ。  =  I have to go to sleep.
+[kamoshirenai] トムは忙しいかもしれない。  =  Tom might be busy.
+      トムは忙しくないよね。  =  Tom isn't busy, is he?
+[kamoshirenai] @きなこ あまりしないかもしれないです。  =  @きなこ Not very often, I think.
+      あんまりしないですね。  =  Not really.
+[kamoshirenai] 今、父は家にいません。  =  My dad is not home at the moment.
+      父は今家にいるかもしれません。  =  My father may be at home now.
+[ba] しがらみはないです  =  There aren't social ties.
+      しがらみなければ  =  If there weren't all the social ties.
+[ba] そういいますね  =  That's what they call it
+      そういえば？   =  Come to think of it?
+[ba] 早ければ11時ですね。  =  11 at the earliest.
+      4時！早い  =  4! That's early
