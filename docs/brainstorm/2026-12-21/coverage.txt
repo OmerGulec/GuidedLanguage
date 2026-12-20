@@ -1,0 +1,56 @@
+﻿distinct passages: 701,910; left out with unanalysed Japanese: 157,471
+counted: 544,439
+
+commonest 30: ['wa.topic', 'desu', 'ta', 'masu', 'ne', 'no.link', 'ga.subject', 'ni.target', 'o.object', 'teiru.state', 'w:1157170', 'ka.question', 'mo.even', 'nai', 'yo', 'de.place', 'nda', 'to.quote', 'da', 'te.and', 'w:1311110', 'w:1296400', 'adverbial', 'w:1375610', 'w:1483070', 'passive.direct', 'toka', 'ga-but', 'no.nominalizer', 'w:2137720'] 
+
+ top N  fully known  of them >=8 chars  with English   one new   by source (fully known)
+    50        4,262              2,808         1,232    43,475   {'tatoeba': 259, 'rpc': 1036, 'mpc': 1513}
+   100       12,451              9,298         4,024    73,191   {'tatoeba': 1461, 'rpc': 4175, 'mpc': 3662}
+   200       29,932             24,167        10,519   115,117   {'tatoeba': 5358, 'rpc': 11727, 'mpc': 7082}
+   300       48,077             40,483        18,377   142,070   {'tatoeba': 10879, 'rpc': 19902, 'mpc': 9702}
+   500       83,503             72,999        32,581   170,992   {'tatoeba': 21277, 'rpc': 37198, 'mpc': 14524}
+  1000      152,125            137,833        63,975   195,056   {'tatoeba': 47668, 'rpc': 68045, 'mpc': 22120}
+  2000      237,511            219,751       102,930   188,595   {'tatoeba': 82137, 'rpc': 107586, 'mpc': 30028}
+  4000      327,843            306,860       142,356   156,996   {'tatoeba': 117583, 'rpc': 150828, 'mpc': 38449}
+
+--- 12 random fully known passages of 8+ characters, top 100 ---
+[rpc] 見てなかったです！見てみたかったなー。  |  -
+[tatoeba] 分かってないんでしょう？  |  You don't get it, do you?
+[rpc] ですね。何作るんですか？  |  -
+[rpc] 北海道とかそうですよね。  |  Like Hokkaido, right?
+[mpc] 自分でするのですね  |  So you do it yourself.
+[mpc] @いそべ 見ますか？  |  @いそべ Do you watch them?
+[mpc] 行ってしまいます  |  -
+[mpc] @げんまい 何を食べられましたか？  |  -
+[rpc] わかります。私はすき家よく行きます。  |  I get it. I go to Sukiya a lot.
+[rpc] 見たことはありませんが、知ってはいます  |  -
+[mpc] 軽井沢は好きです  |  I like Karuizawa.
+[tatoeba] 彼女を知っている。  |  I know her.
+
+--- 12 random fully known passages of 8+ characters, top 300 ---
+[rpc] どっちが好きでしたか？  |  -
+[rpc] 家で食べたんですか？  |  Did you eat at home?
+[mpc] そこまでではなかったです  |  It wasn't that much
+[tatoeba] 夜には雨になるかもしれない。  |  It may rain in the evening.
+[rpc] たいへんそうです、、！  |  -
+[rpc] そうですねー、あんまりテレビを見てなかったからかもです。  |  -
+[rpc] 観るのはお好きですか？どんなのを観ますか？  |  -
+[mpc] 家の近くにしまむらがあります！  |  -
+[tatoeba] 私はトムに会えない。  |  I can't meet Tom.
+[rpc] おお、います！山田孝之さんです！  |  -
+[tatoeba] 私はどこにもいかないから。  |  I never go anywhere.
+[tatoeba] 誰がこの仕事をやれますか。  |  Who can do this work?
+
+--- 12 random fully known passages of 8+ characters, top 1000 ---
+[tatoeba] 彼は、「彼女はなんてかわいい子だろう」と言った。  |  He said. "What a pretty girl she is!"
+[tatoeba] 彼女は今コーヒーを飲んでいます。  |  She is having coffee now.
+[rpc] 私もです。何が好きですか？  |  -
+[rpc] 暑いから出かける気分になれないですよね。  |  -
+[rpc] 高いお肉ですか？量ですか？  |  Expensive meat? Or quantity?
+[tatoeba] 日本人は魚をたくさん食べますか。  |  Do Japanese eat a lot of fish?
+[rpc] いや本当ですよ。食べる機会ありますか  |  -
+[rpc] 是非読んでみてください。  |  Please do give it a read.
+[mpc] @てばさき さんわかります！頭痛くなりますね  |  @てばさき さん, I know what you mean! They give you headaches, don't they.
+[rpc] 名前は聞いたことがありますが、よく知らないです。  |  -
+[rpc] YouTubeに上がっている動画を見たことあります！ライブにも行ったことあるんですね，羨ましいです．  |  -
+[rpc] 1話でも結構長かったりするんですね、それは知りませんでした。飽きずに見れるのはいいですね。  |  -
