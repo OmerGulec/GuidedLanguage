@@ -170,7 +170,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 |---|---|---|
 | 0 | the form pages, gaps 1, 2, 3 and 5 | 23 Dec |
 | 1 | sentence-shape, kosoado, counters, adjective-classes, verb-classes | |
-| 2 | ni.target, ni.rate, ni.result, o.motion | |
+| 2 | ni.target, ni.rate, ni.result, o.motion | 23 Dec |
 | 3 | masu-stem, ni.purpose, masu, volitional.invite, masen-ka | |
 | 4 | te-ta, nai-form, te.and, te.cause, te-kudasai | 23 Dec |
 | 5 | teiru.ongoing, teiru.state, teiru.habit, transitivity | |
