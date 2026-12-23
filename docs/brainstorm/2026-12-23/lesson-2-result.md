@@ -60,4 +60,21 @@ None was marked as a guess, though asked to.
 
 ## After the lesson
 
-Awaited.
+| # | Sentence | Answer | Owner's words | Right? | How て joins |
+|---|---|---|---|---|---|
+| 1 | 冬が終わって、春が来ました。 | landed | winter ended and spring has arrived | yes | one after the other |
+| 2 | うれしくて涙が出るよ。 | hmm, "because i approximate it with turkish" | mutluluktan gozyasi dokuyorum (I'm shedding tears of joy) | yes | the reason |
+| 3 | 彼女は、目を閉じて床に座った。 | landed | she closed her eyes and sat on [word] | yes, but for 床, floor | how |
+| 4 | 私は父に写真を撮ってもらった。 | landed | babama fotograf cektirdim (I had my father take a photo) | yes | does not join |
+| 5 | それを聞いて安心した。 | hmm, "just a guess" | bunu duymak beni rahatlatti (hearing this relieved me) | yes | the reason |
+| 6 | 彼は成長して医者になった。 | landed | he grew up and becamse a doctor | yes | one after the other |
+
+Three of 1, 2, 3, 5 and 6 landed. The bar, set before: four or five, it worked; two or fewer, it didn't; three says nothing
+either way. So it says nothing either way, though none of four had landed before the lesson.
+
+- The two that did not land are the two where て gives the reason, both of them for a feeling. The app already lists that as a
+  point of its own (`te.cause`, after `te.and`), and the lesson put both in one, with one example of a reason. Two
+  sentences only, and 5 may as well be its word, 安心; not asked.
+- 4 landed, so the lesson did not spread て too widely, and てもらう still held, after a second lesson on something else.
+- Meanings: ten of ten right over both reads, before the lesson and after. Landings: none of four, then three of five.
+  Only the owner's own word tells the two apart.
