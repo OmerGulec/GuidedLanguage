@@ -281,7 +281,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 21 | you.seems, you.like, mitai.seems, mitai.like | 24 Dec |
 | 22 | rashii.apparently, rashii.typical, souda.looks, souda.hearsay | 24 Dec |
 | 23 | giving-receiving, te-ageru, te-kureru, te-morau, te-hoshii | |
-| 24 | te-oku, te-aru, te-shimau.complete, te-shimau.regret | |
+| 24 | te-oku, te-aru, te-shimau.complete, te-shimau.regret | 24 Dec |
 | 25 | te-iku.away, te-iku.change, te-kuru.toward, te-kuru.change | |
 | 26 | tari, nagara, nado, demo.example, zutsu | |
 | 27 | noni.despite, noni.purpose, tame.purpose, tame.cause, youni.purpose | |
