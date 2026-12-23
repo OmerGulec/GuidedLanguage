@@ -129,11 +129,11 @@ English often has "to" where Japanese has one of these clauses. With 時間 it's
 - 六時に帰る約束をした。 I promised to be home at six.
 - トムと映画を見る約束を忘れていた。 I'd forgotten that I was going to see a movie with Tom.
 
-予定 is anything you've planned, and nobody else has to be part of it. With だ, it's "I'm planning to":
+予定 is something you've fixed, usually for a day or a time, and nobody else has to be part of it. In English it's often just "I'm moving" or "we're getting married":
 
-- 来月引っ越す予定だ。 I'm planning to move next month.
-- 来年結婚する予定だ。 We're planning to get married next year.
-- 明日は家で仕事をする予定だ。 I'm planning to work at home tomorrow.
+- 来月引っ越す予定だ。 I'm moving next month.
+- 来年結婚する予定だ。 We're getting married next year.
+- 明日は家で仕事をする予定だ。 I'm working at home tomorrow.
 
 A timetable has a 予定 too: 電車は九時に着く予定だ, the train's due at nine. If you've got nothing planned, use ない: 明日は出かける予定がない, I've no plans to go out tomorrow.
 

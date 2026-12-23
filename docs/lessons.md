@@ -243,7 +243,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 15 | ta-koto-ga-aru, koto-ga-aru, koto-ga-dekiru, koto-ni-suru, koto-ni-naru | 23 Dec |
 | 16 | temo, temo-ii, te-wa-ikenai, nakute-mo-ii, nakereba-naranai | 23 Dec |
 | 17 | naide, potential-form, potential, beki, hazu | 23 Dec |
-| 18 | volitional-form, you-to-omou, you-to-suru, te-miru, tsumori | |
+| 18 | volitional-form, you-to-omou, you-to-suru, te-miru, tsumori | 23 Dec |
 | 19 | ba-form, ba, tara.if, to-conditional.whenever, nara | |
 | 20 | tara.discovery, to-conditional.discovery, tara-dou, ba-ii | 23 Dec |
 | 21 | you.seems, you.like, mitai.seems, mitai.like | |

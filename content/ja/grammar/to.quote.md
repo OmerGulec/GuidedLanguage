@@ -202,7 +202,7 @@ In the last three, the one who does the thinking has は, and the one it's about
 
 思っている can be about you as well, for something that's been on your mind for a while:
 
-- 日本に行きたいと思っている。 I'd like to go to Japan. (You've been saving up for it.)
+- 日本に行きたいと思っている。 I'd like to go to Japan. (You've wanted to for years.)
 - 仕事をやめたいと思っている。 I've been wanting to quit my job.
 - 私はトムが正しいと思っている。 I believe Tom's right.
 

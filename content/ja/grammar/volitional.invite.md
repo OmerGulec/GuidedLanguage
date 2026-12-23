@@ -106,7 +106,7 @@ It can sound a bit forceful, as if you've settled it for everyone. 私が洗い�
 
 ## ます or ましょう
 
-You need that 私が, and a job to be done, for ましょう to be about you alone. Without them it's "let's". If you're telling someone your own plans, use ます:
+You'll usually need that 私が, and a job to be done, for ましょう to be about you alone. Without them it's "let's". If you're telling someone your own plans, use ます:
 
 - 明日京都に行きます。 I'm going to Kyoto tomorrow.
 - 明日京都に行きましょう。 Let's go to Kyoto tomorrow.
