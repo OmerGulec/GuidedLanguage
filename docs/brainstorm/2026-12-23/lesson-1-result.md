@@ -28,4 +28,24 @@ The plan, the bet and the bar are in `lesson-1-key.md`, written before any answe
 
 ## The read
 
-Awaited.
+| # | Sentence | Answer | Owner's words | Right? |
+|---|---|---|---|---|
+| 1 | 彼にかばんを運んでもらった。 | landed | (i) made him carry the backbag | who did it: yes; "made" again, for got |
+| 2 | トムにたくさんのお金を渡した。 | hmm | (i) gave lots of money to tom | yes, the plain に the right way round |
+| 3 | その子供は、その医者に面倒を見てもらっている。 | landed | these children are being looked after by this doctor (as a favour) | yes (one child) |
+| 4 | 彼女は家にエアコンを付けてもらった。 | landed | she had someone attach ac to the house | yes, the unnamed doer and the に of place too |
+| 5 | 彼は娘にドレスを買った。 | landed | he bought a dress (for his) daughter | yes |
+| 6 | 彼に払ってもらっておいしい食事をした。 | "i dont know.." | none given | |
+
+The bar was three or four of 1, 3, 4 and 6 landing, with 2 and 5 the right way round. Three landed and both were: met.
+
+Before the lesson てもらう had landed in none of six sentences (22 December: "hmmm", hmm, nah; 23 December: nah, nah, "words i forgot"),
+through a mention, pairs and building. After it, three of four.
+
+6 also has a て that means "and" (払ってもらって、…), whose card the owner has failed; every word in it has been reviewed.
+Whether that is what stopped them was not asked before writing this.
+
+What it does not show: that it lasts, the read being minutes after the lesson; that the lesson did it alone, since the owner's
+questions and Turkish were part of it, and building came between; or that it works for another form or another learner.
+
+What it costs: the app has a lesson written for 7 of its 181 grammar uses.
