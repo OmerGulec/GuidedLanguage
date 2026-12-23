@@ -116,20 +116,25 @@ A lesson may point to a later one only if that item will cover the point. Whoeve
 
 | Item | Promised by | What |
 |---|---|---|
-| demo.even | nai, mo.also | 誰でも and 何でも, anyone and anything |
-| to.quote | toka, tai | 行くと言ってた; 帰りたいと言っている, learnt so far as one piece |
 | potential | ga.object | 泳げる, can swim, and が with it |
-| ka.or | ka.question | コーヒーか紅茶 |
-| ga-but | the form page `ga.md`, desu | 高いですが、おいしいです |
 | ba, tara.if, nara, to-conditional.whenever | i-adjective-forms | the other ways to say "if" |
 | giving-receiving | ni.target, te-kudasai | くれる, giving to you; もらう |
 | te-hoshii | tai, tagaru | トムに来てほしい, I want Tom to come: に on the person |
 | you-ni-naru | ni.result | 飲むようになった, started drinking |
 | tame.purpose | ni.purpose | 休むために座った, I sat down to rest |
-| volitional-form | volitional.invite, verb-classes | 行こう, 食べよう, 帰ろう; 行こうか to a friend |
-| no.nominalizer | masu-stem, volitional.invite | 食べるのが好きだ; 行くのはやめましょう |
+| volitional-form | volitional.invite, verb-classes, kana, shi | 行こう, 食べよう, 帰ろう; 行こうか to a friend; 帰ろうかな |
+| you-to-omou | to.quote | 帰ろうと思う for your own plans, where 帰ると思う is a guess about yourself |
+| relative.gap | toiu.content | だ can't stand right in front of a noun |
+| relative.content | toiu.content | 魚を焼く匂い; 仕事, 夢, 気持ち and 事故 with a plain clause in front |
+| ba-ii | hou-ga-ii | ばよかった beside ほうがよかった, two ways to say "should have" |
+| tara-dou | hou-ga-ii | たらどう, lighter than ほうがいい |
+| na-prohibition | na-final | 行くな, don't go |
+| demo.example | demo.even | お茶でも飲む？ |
+| nakereba-naranai, te-wa-ikenai | hou-ga-ii | come first in the order; its pairs with ほうがいい must stay true |
 | te-kara | te.and | 食べてから寝た |
 | tara.if, tari | te-ta | たら and たり go on a verb the way た does |
+| tari | shi | 料理をしたり、掃除をしたりする, which `shi` sets beside し |
+| koto-ga-dekiru, koto-ga-aru, ta-koto-ga-aru | koto | the set phrases with こと, where の can't take its place |
 
 Rows whose lesson is written are taken out.
 
@@ -138,6 +143,8 @@ Rows whose lesson is written are taken out.
 Lines on the cards that no longer agree with their lesson. Not changed yet.
 
 - `o.motion`: 公園を歩く is "walk in the park"; the lesson says "through", and "in" is で.
+- `node`: "because (as a fact)" and "as a plain fact"; the lesson says that ので is softer and more polite than から, and that who is listening
+  matters more than whether it's a fact.
 - `masu-stem` and `nai-form`: "moves to the い (あ) row"; the lessons say "changes to the one with an い (あ) sound", since a row is か, き, く, け, こ.
 
 ## The rest of the lessons
@@ -179,7 +186,18 @@ Settled in the first round, to keep to in the rest:
 - 知る is "find out, know", 知らない "don't know". Pairs like 着る and 切る "look the same in kana". A "row" is か, き, く, け, こ, so a last kana
   "changes to the one with an あ sound". 要る is written いる beside other verbs, and 要る, 要らない where it is taught (`ga.object`).
 - 来る is for coming to where you are now, 行く for going away from it, even where English says "come".
-- Pieces learnt whole before their lesson: てもらえませんか, てくれない？, たいと言っている, のはやめましょう, 行こう, 食べよう, 帰ろう.
+- Pieces learnt whole before their lesson: てもらえませんか, てくれない？, 行こう, 食べよう, 帰ろう.
+
+Settled in the second round:
+
+- A lesson whose item has no certain sentence in the library, or only ones that work against it, has no Examples section (`ka.or`,
+  `demo.even`, `darou.guess`, `darou.confirm`). Every example in it is then ours.
+- から can sound blunt to a boss or when you turn somebody down; ので is softer, and no more than that is said about either.
+- だろう is "usually" for when you're fairly sure. For your own plans it sounds odd, as if they weren't up to you.
+- は inside a question or a clause normally turns into が (誕生日がいつか). In front of から, が is usual when the halves are about different people.
+- 知らない is for what you haven't been told, わからない for what you can't work out or can't say yet. 調べる is "look up, check".
+- A statement keeps its だ in front of と, って and という; a word or a name that is only being quoted has none.
+- When people chat they leave は out, and writing shows the pause with a comma (この部屋、寒いと思わない？): said once, in `to.quote`.
 
 Commit each group once its lessons are read and the checks pass, and mark it done in the
 table below in the same commit, so that whoever picks the run up knows where it is. After each round of groups, add its promises to the table above
@@ -198,8 +216,9 @@ When to stop:
 How it goes: the first window, 23 December 13:20 to 14:00, did groups 0 to 6, 28 lessons, from 2% to about 86% of the 5-hour limit and from 34% to
 49% of the week's. One writer and one new checker a group; a checker finds 40 to 55 points, nearly all worth following.
 
-After that round 146 lessons are left. At its rate they take about 440 points of 5-hour limits and 73 of a week's. The week's limit resets on
-25 December at 13:00, this PC's clock.
+The second window, 23 December 18:10 on, did groups 7 to 12, 32 lessons, for about 58 points of the 5-hour limit and 10 of the week's: near 10
+and 1.7 a group. A checker finds 59 to 70 points. The session keeps a copy of the lessons before the checker corrects them and reads only the
+differences afterwards (`changes.ps1`). The week's limit resets on 25 December at 13:00, this PC's clock.
 
 The groups, items that get mixed up together; the guides' pages for all of them are saved in `data/guides/`. 0 is the form pages and the gaps.
 
@@ -212,7 +231,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 4 | te-ta, nai-form, te.and, te.cause, te-kudasai | 23 Dec |
 | 5 | teiru.ongoing, teiru.state, teiru.habit, transitivity | 23 Dec |
 | 6 | ga.object, tai, tagaru, adverbial, wa.contrast | 23 Dec |
-| 7 | to.quote, tte.quote, tte.topic, toiu.called, toiu.content | |
+| 7 | to.quote, tte.quote, tte.topic, toiu.called, toiu.content | 23 Dec |
 | 8 | kara.because, node, kedo, ga-but, shi | 23 Dec |
 | 9 | ka.or, dake, shika, mo.even, demo.even | 23 Dec |
 | 10 | yori, hou-ga, hou-ga-ii, hodo, kurai | 23 Dec |
@@ -272,5 +291,6 @@ The app shows new lessons only once the pack is built again, which on the stick 
 ## Running things on the stick
 
 - `F:\Tools\uv\uv.exe run --offline ...` from `server/`, with `$env:PYTHONUTF8 = '1'`; the scripts in `docs/` also need `$env:PYTHONPATH = '.'`.
-- In `docs/brainstorm/2026-12-23/`: `checks.ps1` runs the checks of `CLAUDE.md` side by side, in about 20 seconds; `commit-group.ps1` runs them,
+- In `docs/brainstorm/2026-12-23/`: `checks.ps1` runs the checks of `CLAUDE.md` side by side, in about 16 seconds; `commit-group.ps1` runs them,
+  marks the group done above and commits it; `show.ps1` prints lessons, and `changes.ps1` saves them and shows what a checker changed.
 - Git is `F:\Tools\Git\cmd\git.exe`; commit with `-c user.name=Claude -c user.email=noreply@anthropic.com`. Don't push without the owner's yes.
