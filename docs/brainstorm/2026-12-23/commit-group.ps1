@@ -4,7 +4,7 @@ $r = (Resolve-Path "$PSScriptRoot\..\..\..").Path; $git = (Resolve-Path "$r\..\.
 $out = & "$r\docs\brainstorm\2026-12-23\checks.ps1"
 $bad = @($out | Where-Object { $_ -match '-> exit (?!0$)' })
 if ($bad.Count -gt 0) { $out; throw 'checks failed, nothing committed' }
-"checks: $(@($out -match '-> exit 0').Count) of 9 pass; $(($out -match '\d+ passed') -join '; ')"
+"checks: $(@($out -match '-> exit 0').Count) of $(@($out -match '-> exit ').Count) pass; $(($out | Select-String '(\d+) passed' | ForEach-Object { [int]$_.Matches[0].Groups[1].Value } | Measure-Object -Sum).Sum) tests"
 $p = "$r\docs\lessons.md"; $t = [IO.File]::ReadAllText($p, $enc)
 foreach ($n in $groups) { $t = [regex]::Replace($t, "(?m)^(\| $n \| .*?\|) \|$", { param($m) $m.Groups[1].Value + " $((Get-Date).ToString('d MMM',[Globalization.CultureInfo]::InvariantCulture))".TrimEnd() + ' |' }) }
 [IO.File]::WriteAllText($p, $t, $enc)
