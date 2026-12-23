@@ -46,7 +46,7 @@ If it's something said, written or thought, you'll usually need という. 噂, 
 - 値段が高すぎるという意見が多い。 A lot of people think the price is too high.
 - みんな同じだという考えは間違っている。 The idea that everyone's the same is wrong.
 
-You may come across 会社がなくなる噂, but people would normally put という in there. A reason, 理由, goes with these nouns, as in 駅から遠いという理由.
+You may come across 会社がなくなる噂, but people would normally put という in there. 理由 takes という when the clause is the reason itself, as in 駅から遠いという理由. For "the reason why" there's no という: 遅れた理由, the reason I was late.
 
 If it's a job or something that happens, you can do either. It's shorter without という. With it, you're spelling out what the job is, or what happened:
 

@@ -124,8 +124,8 @@ A lesson may point to a later one only if that item will cover the point. Whoeve
 | tame.purpose | ni.purpose | 休むために座った, I sat down to rest |
 | volitional-form | volitional.invite, verb-classes, kana, shi | 行こう, 食べよう, 帰ろう; 行こうか to a friend; 帰ろうかな |
 | you-to-omou | to.quote | 帰ろうと思う for your own plans, where 帰ると思う is a guess about yourself |
-| relative.gap | toiu.content | だ can't stand right in front of a noun |
-| relative.content | toiu.content | 魚を焼く匂い; 仕事, 夢, 気持ち and 事故 with a plain clause in front |
+| wake.not | long-modifiers | わけではない, "not necessarily", learnt so far as one piece |
+| toki, mae-ni | relative.gap | た in a clause means it has happened by the time of the main verb: 行く時 beside 行った時 |
 | ba-ii | hou-ga-ii | ばよかった beside ほうがよかった, two ways to say "should have" |
 | tara-dou | hou-ga-ii | たらどう, lighter than ほうがいい |
 | na-prohibition | na-final | 行くな, don't go |
@@ -145,6 +145,7 @@ Lines on the cards that no longer agree with their lesson. Not changed yet.
 - `o.motion`: 公園を歩く is "walk in the park"; the lesson says "through", and "in" is で.
 - `node`: "because (as a fact)" and "as a plain fact"; the lesson says that ので is softer and more polite than から, and that who is listening
   matters more than whether it's a fact.
+- `long-modifiers`: "a final ない or わけではない reverses everything before it"; わけではない only says that it isn't quite so.
 - `masu-stem` and `nai-form`: "moves to the い (あ) row"; the lessons say "changes to the one with an い (あ) sound", since a row is か, き, く, け, こ.
 
 ## The rest of the lessons
@@ -216,8 +217,8 @@ When to stop:
 How it goes: the first window, 23 December 13:20 to 14:00, did groups 0 to 6, 28 lessons, from 2% to about 86% of the 5-hour limit and from 34% to
 49% of the week's. One writer and one new checker a group; a checker finds 40 to 55 points, nearly all worth following.
 
-The second window, 23 December 18:10 on, did groups 7 to 12, 32 lessons, for about 58 points of the 5-hour limit and 10 of the week's: near 10
-and 1.7 a group. A checker finds 59 to 70 points. The session keeps a copy of the lessons before the checker corrects them and reads only the
+The second window, 23 December 18:10 to 19:05, did groups 7 to 13, 37 lessons, for 71 points of the 5-hour limit and 12 of the week's: near 10
+and 1.7 a group. 109 lessons are left, groups 14 to 37, so the week's limit stops the run before the 5-hour one does. A checker finds 59 to 70 points. The session keeps a copy of the lessons before the checker corrects them and reads only the
 differences afterwards (`changes.ps1`). The week's limit resets on 25 December at 13:00, this PC's clock.
 
 The groups, items that get mixed up together; the guides' pages for all of them are saved in `data/guides/`. 0 is the form pages and the gaps.
@@ -237,7 +238,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 10 | yori, hou-ga, hou-ga-ii, hodo, kurai | 23 Dec |
 | 11 | darou.guess, darou.confirm, janai, kamoshirenai, na-final, kana | 23 Dec |
 | 12 | no.nominalizer, no.one, koto, nda, ka.embedded, ka-dou-ka | 23 Dec |
-| 13 | relative.gap, relative.role, relative.content, relative.no-as-subject, long-modifiers | |
+| 13 | relative.gap, relative.role, relative.content, relative.no-as-subject, long-modifiers | 23 Dec |
 | 14 | toki, mae-ni, ato-de, te-kara, mama | |
 | 15 | ta-koto-ga-aru, koto-ga-aru, koto-ga-dekiru, koto-ni-suru, koto-ni-naru | |
 | 16 | temo, temo-ii, te-wa-ikenai, nakute-mo-ii, nakereba-naranai | |
