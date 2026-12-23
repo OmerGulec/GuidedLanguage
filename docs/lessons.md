@@ -242,7 +242,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 14 | toki, mae-ni, ato-de, te-kara, mama | |
 | 15 | ta-koto-ga-aru, koto-ga-aru, koto-ga-dekiru, koto-ni-suru, koto-ni-naru | |
 | 16 | temo, temo-ii, te-wa-ikenai, nakute-mo-ii, nakereba-naranai | |
-| 17 | naide, potential-form, potential, beki, hazu | |
+| 17 | naide, potential-form, potential, beki, hazu | 23 Dec |
 | 18 | volitional-form, you-to-omou, you-to-suru, te-miru, tsumori | |
 | 19 | ba-form, ba, tara.if, to-conditional.whenever, nara | |
 | 20 | tara.discovery, to-conditional.discovery, tara-dou, ba-ii | |
@@ -269,7 +269,8 @@ The app shows new lessons only once the pack is built again, which on the stick 
 ## Prompt for a writer
 
 > Write the grammar lessons ITEMS for GuidedLanguage, a Japanese study app. First read `F:\Projects\GuidedLanguage\docs\lessons.md` (the
-> sections "What the owner wants", "A lesson" and "The guides"), then the two model lessons `content/ja/grammar/wa.topic.md` and
+> sections "What the owner wants", "A lesson" and "The guides", the rows for your items in "What the written lessons promise", and what was
+> settled in the earlier rounds), then the two model lessons `content/ja/grammar/wa.topic.md` and
 > `ga.subject.md`, then the headers of your items and their form pages in `content/ja/grammar/`, and the saved pages PAGES, several
 > files to a message. Write each lesson into its own file in `content/ja/grammar/`, header unchanged. These items get mixed up with
 > each other, so make the lessons agree and point out the differences where a learner would trip. Point to a later lesson only if an
