@@ -284,7 +284,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 24 | te-oku, te-aru, te-shimau.complete, te-shimau.regret | 24 Dec |
 | 25 | te-iku.away, te-iku.change, te-kuru.toward, te-kuru.change | 24 Dec |
 | 26 | tari, nagara, nado, demo.example, zutsu | 24 Dec |
-| 27 | noni.despite, noni.purpose, tame.purpose, tame.cause, youni.purpose | |
+| 27 | noni.despite, noni.purpose, tame.purpose, tame.cause, youni.purpose | 24 Dec |
 | 28 | tokoro.about-to, tokoro.in-progress, tokoro.just-done, bakari.only, bakari.just-done | |
 | 29 | youni.request, you-ni-naru, you-ni-suru | |
 | 30 | passive-form, passive.direct, ni.agent, passive.suffering, passive.respect | |
