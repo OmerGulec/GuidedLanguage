@@ -68,46 +68,99 @@ Agents read these files and don't fetch from the web.
 
 ## The batch of 25
 
-The first 25 points a learner meets but for は and が, in groups of points that get mixed up. Items marked * have a lesson already, in the
-old tone or too short, and are written again.
+Done on 23 December 2026: the first 25 points a learner meets but for は and が, which got more examples first. Written, checked,
+corrected and read through as one course; the owner has not read them yet.
 
-| Group | Items | State |
-|---|---|---|
-| 1 | da*, copula-forms*, nai, ta, desu, i-adjective-forms | |
-| 2 | ka.question*, ne*, yo, mo.also*, no.link* | |
-| 3 | to.and*, ya, toka, to.with, o.object* | |
-| 4 | kara.from, made, ni.time, ni.goal, e | |
-| 5 | ni.place, de.place, de.means, de.cause | |
+| Group | Items |
+|---|---|
+| 1 | da, copula-forms, nai, ta, desu, i-adjective-forms |
+| 2 | ka.question, ne, yo, mo.also, no.link |
+| 3 | to.and, ya, toka, to.with, o.object |
+| 4 | kara.from, made, ni.time, ni.goal, e |
+| 5 | ni.place, de.place, de.means, de.cause |
 
-Before group 1: give は and が more examples of each kind, by the rule above, since the writers copy them.
-
-Each group:
+A group is four to six items that get mixed up. Each group:
 
 1. Save the guides' pages for its items (no tokens).
 2. One writer agent writes all the group's lessons. It reads the pages itself; don't paste them into the prompt.
-3. One checker agent, new, given the lessons and the pages and not the writer's reasons.
-4. The checker's findings go to the same writer (`SendMessage`), which fixes them or says why not.
-5. The session running the batch reads every lesson, runs the checks and commits the group.
+3. One checker agent, new, given the lessons and the pages and not the writer's reasons. It writes its findings to a file, so that
+   nobody has to copy them out.
+4. The session reads the findings, then sends the writer (`SendMessage`) the file's path and what it disagrees with. The writer fixes
+   them or says why not.
+5. The session reads every lesson, runs the checks and commits the group.
 
-Group 1 runs alone. Then tell the owner what it cost (the tokens each agent reports) and give them the lessons to read. On
-their yes, groups 2 to 5 run side by side. The estimate to check it against: 1 to 1.5 million tokens for the 25, so 200,000 to
-300,000 for a group, checker included. Agents get no `model` setting, so they run on the session's own; the session must be
-Opus 5.6.
+Groups run side by side. Agents get no `model` setting, so they run on the session's own; the session must be Opus 5.6. Tell an agent
+nothing about what the owner wants that isn't in their words above: on 23 December a session's own wish for short lessons got into two
+prompts and this page, and a group had to be gone over again for what it had left out.
 
-After the 25: `teiru.ongoing` and `teiru.state` in the new tone, then the rest of `seed-order.txt`. For `te-morau`, `te.and` and `te.cause` read
-`docs/brainstorm/2026-12-23/lesson-texts.md` first. The app shows new lessons only once the pack is built again, which on the stick
-needs a 185 MB download: ask the owner first.
+**What it cost.** The agents reported 2.5 million tokens for the five groups, 435,000 to 645,000 a group, against an estimate of 1 to 1.5
+million. On the owner's Team plan that was 52 points of a 5-hour limit and 9 of the week's, so about 2 points and a third of a point a
+lesson, with the going over again in it. A group takes about 20 minutes. Two more agents compared all 27 lessons with the guides
+afterwards: 670,000 tokens, 8 points of a 5-hour limit.
+
+## Gaps, for the owner to decide
+
+Found by that comparison and by reading the lessons in order. None is filled yet.
+
+1. "Nobody" and "nothing", 誰もいない and 何もない: Tofugu and Tae Kim teach them, we have one line in a note of `mo.also` and no later item. A
+   section in `nai`, after "ない by itself". "Anybody" and "anything", 誰でも and 何でも, could go to `demo.even`, with its key changed.
+2. には, では and にも (家では英語を話す) are only in notes, which the study page hides. A section in `de.place`, when に and で have both been met.
+3. 一時間で読んだ, I read it in an hour, is in no lesson and no key. Three examples in `ni.time`, beside 一時間読んだ, I read for an hour.
+4. Five pages in this stretch have no lesson at all, only a key: `sentence-shape` (the very first), `kosoado`, `counters`,
+   `adjective-classes` and `verb-classes`. The lessons around them explain what they need as they go.
+5. The key of `ni.place` has 東京に住む as "live in Tokyo", and its lesson says that sounds like a plan. 東京に住んでいる would agree.
+
+## What the written lessons promise
+
+A lesson may point to a later one only if that item will cover the point. Whoever writes these must cover what is promised:
+
+| Item | Promised by | What |
+|---|---|---|
+| masu | desu | ます, ません and ました, which desu, ka.question, ne and yo already use whole |
+| nai-form | nai | how each kind of verb makes ない |
+| te-ta | ta, to.and | the rest of the た rules; 食べて for "I ate and..." |
+| te.and | ni.goal | 歩いて行く, go on foot |
+| teiru.ongoing | kara.from | "I've been working since yesterday", 昨日から働いている |
+| ni.target | o.object | 会う and 勝つ with に |
+| o.motion | o.object | 公園を歩く, 家を出る |
+| ga.object | the form page `ga.md` | 好き and わかる with が; o.object already shows them |
+| wa.contrast | wa.topic | 肉は食べない |
+| to.quote | toka | 行くと言ってた |
+| ka.or | ka.question | コーヒーか紅茶 |
+| ga-but | the form page `ga.md` | 高いですが、買います; desu already shows it |
+| ba, tara.if, nara, to-conditional.whenever | i-adjective-forms | the other ways to say "if" |
+
+Not promised, but `counters` is the place for 三人の学生, a number with の: it is only in a note of `no.link`.
+
+## The rest of the lessons
+
+The owner's plan, 23 December: "when i okay it, tomorrow we will make it so we will cover any gaps we identify, then i will start another
+chat, tell it to go, and it will make it so when 5hr window reaches say 85% or something.. based on how long a lesson takes .. it will
+pause itself. start a timer for when the 5hr window resets, and it will do the entire thing like that." Not started; it waits for their
+yes to the lessons above.
+
+- 172 items of `seed-order.txt` have no lesson. At the rate above they take about 360 points of 5-hour limits, so five windows stopped at
+  85%, and about 65 points of a week's limit.
+- `get_usage` (the session tools) gives the percent used and when the window resets. Read it before starting each round of groups, and
+  don't start one that would go past 85%: a group in flight costs about 11 points.
+- `CronCreate` with `recurring: false` wakes the same session once, a few minutes after the reset. It works only while the app is open and
+  the PC awake: ask the owner to turn on "Keep awake for this session", and commit before pausing.
+- First `teiru.ongoing` and `teiru.state` in the new tone, then the order of `seed-order.txt`. For `te-morau`, `te.and` and `te.cause` read
+  `docs/brainstorm/2026-12-23/lesson-texts.md` first.
+- After each round, add its promises to the table above and check that every "later" and "you've seen" in the new lessons is true.
+
+The app shows new lessons only once the pack is built again, which on the stick needs a 185 MB download: ask the owner first.
 
 ## Prompt for a writer
 
 > Write the grammar lessons ITEMS for GuidedLanguage, a Japanese study app. First read `F:\Projects\GuidedLanguage\docs\lessons.md` (the
 > sections "What the owner wants", "A lesson" and "The guides"), then the two model lessons `content/ja/grammar/wa.topic.md` and
-> `ga.subject.md`, then the headers of your items and their form pages in `content/ja/grammar/`, and the saved pages PAGES. Write each
-> lesson into its own file in `content/ja/grammar/`, header unchanged. These items get mixed up with each other, so make the lessons
-> agree and point out the differences where a learner would trip. Cite only sentences the example script shows as certain. Change
-> no other file, commit nothing, fetch nothing from the web, start no agents. Then read each lesson once as a learner who has
-> met only what comes before it, and fix what they would have to guess. Reply with, for each lesson: its word count and anything you
-> were unsure of. Nothing else.
+> `ga.subject.md`, then the headers of your items and their form pages in `content/ja/grammar/`, and the saved pages PAGES, several
+> files to a message. Write each lesson into its own file in `content/ja/grammar/`, header unchanged. These items get mixed up with
+> each other, so make the lessons agree and point out the differences where a learner would trip. Point to a later lesson only if an
+> item in `seed-order.txt` will cover the point. Cite only sentences the example script shows as certain. Change no other file, commit
+> nothing, fetch nothing from the web, start no agents. Then read each lesson once as a learner who has met only what comes before
+> it, and fix what they would have to guess. Reply with, for each lesson: its word count and anything you were unsure of. Nothing else.
 
 ## Prompt for a checker
 
@@ -117,9 +170,9 @@ needs a 185 MB download: ask the owner first.
 > support, or unnatural Japanese, with the page that shows it; where no page covers a claim, say so. (2) As a beginner who has met only
 > the items before this one in `seed-order.txt`: list each place where you would have to work out a rule from examples that differ in
 > kind, where a rule has fewer than three examples, or where a question is left open. (3) As the owner: quote each line that sounds
-> like a machine wrote it, or says nothing. (4) Where the lessons contradict each other or `wa.topic.md` and `ga.subject.md`. Change no file,
-> fetch nothing, start no agents. Reply with a numbered list for each lesson, worst first, each with the line quoted and
-> what to do about it. Leave out praise and anything that is fine.
+> like a machine wrote it, or says nothing. (4) Where the lessons contradict each other or `wa.topic.md` and `ga.subject.md`. Change none of
+> the project's files, fetch nothing, start no agents. Write to the file FINDINGS a numbered list for each lesson, worst first, each
+> with the line quoted and what to do about it. Leave out praise and anything that is fine. Reply with the number of findings only.
 
 ## Running things on the stick
 
