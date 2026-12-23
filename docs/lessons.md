@@ -116,19 +116,11 @@ A lesson may point to a later one only if that item will cover the point. Whoeve
 
 | Item | Promised by | What |
 |---|---|---|
-| giving-receiving | ni.target, te-kudasai | くれる, giving to you; もらう |
-| te-hoshii | tai, tagaru | トムに来てほしい, I want Tom to come: に on the person |
-| you-ni-naru | ni.result, koto-ni-naru | 飲むようになった, started drinking: a change, often little by little, where ことになった is an arrangement |
-| you-ni-suru | you-to-suru, koto-ni-suru | 水を飲むようにしている, I try to; 怒らないようにする, try not to; beside ことにしている, a rule of your own. Learnt so far as one piece |
-| nagara | mama | doing two things at once, where 歩いたまま食べた sounds wrong |
 | passive-form, passive.direct | potential-form | 食べられる, is eaten, the same form as "can eat" |
-| noni.despite | ba, tara.if, tara.discovery, ba-ii | のに on the end, for what a pity it is: 買ったのに, 安ければいいのに. Learnt so far as one piece |
-| tame.purpose | ni.purpose | 休むために座った, I sat down to rest |
+| passive.direct | youni.request | 医者に毎日歩くように言われた, was told by the doctor to walk every day |
 | wake.not | long-modifiers | わけではない, "not necessarily", learnt so far as one piece |
 | na-prohibition | na-final | 行くな, don't go |
-| demo.example | demo.even | お茶でも飲む？ |
-| tari | te-ta | たり goes on a verb the way た does |
-| tari | shi | 料理をしたり、掃除をしたりする, which `shi` sets beside し |
+| nante | nado | なんて with a "not", what friends say where など is stiff: トムの話なんて聞きたくない |
 
 Rows whose lesson is written are taken out.
 
@@ -145,6 +137,10 @@ Lines on the cards that no longer agree with their lesson. Not changed yet.
 - `koto-ni-naru`: "not by the speaker's choice"; people also say ことになりました about what they chose, to announce it.
 - `tsumori`: "After a dictionary-form verb"; it goes after ない, た, ている and a noun with の as well.
 - `ba-ii`: has "should" and "should have"; the lesson also teaches 晴れるといいな, I hope, and 安ければいいのに, I wish, which no other item covers.
+- `te-morau`: its name is "have someone do" and its key "(I) had (him) teach me"; the lesson says "got him to", since "had" was misread.
+- `te-iku.change`: "a change continuing from now on"; the lesson also teaches keeping something up, これからも勉強していく.
+- `youni.request`: only "tells someone to"; the lesson also teaches 遅れないように。 as an order and ますように as a wish, which no other item covers.
+- `you-ni-suru`: "make an effort to"; the lesson also teaches setting something up so that it happens, 外から見えないようにした.
 
 ## The rest of the lessons
 
@@ -224,6 +220,20 @@ Settled in the fourth round:
 - A shop that closes down is なくなる, and 閉まる is for the day. To a customer a colleague has no さん, so such a line goes to a boss or a friend.
 - Mr and Ms have no full stop.
 
+Settled in the fifth round:
+
+- くれる is for the one of the two who's closer to you, family first; between two in the family, or two outsiders, it's usually あげる. In a question
+  about what somebody got, it's their side.
+- てあげる to the person's face is for children and family. A friend is offered 手伝おうか？, anybody else ましょうか.
+- Asking a favour: てくれる？ and てくれない？ ("can you", both) for friends, てくれますか and てくれませんか for people you'd say です to, てもらえませんか for a boss or a stranger.
+- てしまった with nothing else beside it is heard as being sorry. For "finished" the sentence needs 全部, もう, 残りの, a time or おう.
+- 寒くなってきた is "it's getting cold", and it can be cold already. ている on a slow change (増える, 溶ける) can be "-ing" or "has".
+- のに and the ため for reasons can't lead to a request, a suggestion or a plan, but on notices ため can; ように can. 必要 takes のに or ためには, and には is for what's
+  true for anybody. 家を買うのに働く "sounds odd".
+- With 聞こえる and 見える, the one who hears or sees has に.
+- でも (or something) is for what's still open, など and とか also for what happened. んじゃない？ is "I think".
+- 切符 is for trains, チケット for films and concerts.
+
 Commit each group once its lessons are read and the checks pass, and mark it done in the
 table below in the same commit, so that whoever picks the run up knows where it is. After each round of groups, add its promises to the table above
 and check that every "later" and "you've seen" in the new lessons is true.
@@ -252,6 +262,10 @@ its corrections 10 to 14.
 Groups 21 and 22, 8 lessons, went on in the same window, 24 December 00:46 to 01:15, past the 85% at the owner's word: "if you think we will end before
 100%.. then we can start now." They took it from 75% to about 98%, and the week's from 74% to 77%: near 2.8 points a lesson, so count a little more than 2.2
 when a chat is already long. The checkers found 53 and 63 points. 67 lessons are left, groups 23 to 37.
+
+The fourth window, 24 December 01:26 to 02:16, was on the owner's other account, a Pro plan, whose week resets on 28 December at 01:00. Groups 23 to 27 and 29,
+26 lessons, took the 5-hour limit from 7% to 84% and the week's from 6% to 16%: near 3 points a lesson and 0.4 of the week's, so about 26 lessons fit in a
+window there. The checkers found 60 to 83 points. 41 lessons are left: groups 28 and 30 to 37.
 
 The groups, items that get mixed up together; the guides' pages for all of them are saved in `data/guides/`. 0 is the form pages and the gaps.
 
@@ -286,7 +300,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 26 | tari, nagara, nado, demo.example, zutsu | 24 Dec |
 | 27 | noni.despite, noni.purpose, tame.purpose, tame.cause, youni.purpose | 24 Dec |
 | 28 | tokoro.about-to, tokoro.in-progress, tokoro.just-done, bakari.only, bakari.just-done | |
-| 29 | youni.request, you-ni-naru, you-ni-suru | |
+| 29 | youni.request, you-ni-naru, you-ni-suru | 24 Dec |
 | 30 | passive-form, passive.direct, ni.agent, passive.suffering, passive.respect | |
 | 31 | causative-form, causative.make, causative.let, causative-passive | |
 | 32 | imperative-form, imperative, na-prohibition, nasai | |

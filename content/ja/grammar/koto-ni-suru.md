@@ -76,7 +76,7 @@ You could say 六時に起きよう as well. That's a plain "let's get up at six
 If you decided something once and you've stuck to it ever since, it's ことにしている:
 
 - 夜はコーヒーを飲まないことにしている。 I don't drink coffee at night.
-- 毎晩日記を書くことにしている。 I make a point of writing in my diary every evening.
+- 毎晩日記を書くことにしている。 I always write in my diary in the evening.
 - 昼ご飯は外で食べることにしている。 I always go out for lunch.
 
 It's for rules you've made for yourself. 毎日学校に行くことにしている sounds odd if you're twelve, because going to school wasn't your idea.
