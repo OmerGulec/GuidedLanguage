@@ -98,9 +98,9 @@ million. On the owner's Team plan that was 52 points of a 5-hour limit and 9 of 
 lesson, with the going over again in it. A group takes about 20 minutes. Two more agents compared all 27 lessons with the guides
 afterwards: 670,000 tokens, 8 points of a 5-hour limit.
 
-## Gaps, for the owner to decide
+## Gaps
 
-Found by that comparison and by reading the lessons in order. None is filled yet.
+Found by that comparison and by reading the lessons in order. None is filled yet; the run below fills them first.
 
 1. "Nobody" and "nothing", 誰もいない and 何もない: Tofugu and Tae Kim teach them, we have one line in a note of `mo.also` and no later item. A
    section in `nai`, after "ない by itself". "Anybody" and "anything", 誰でも and 何でも, could go to `demo.even`, with its key changed.
@@ -136,21 +136,35 @@ Not promised, but `counters` is the place for 三人の学生, a number with の
 
 The owner's plan, 23 December: "when i okay it, tomorrow we will make it so we will cover any gaps we identify, then i will start another
 chat, tell it to go, and it will make it so when 5hr window reaches say 85% or something.. based on how long a lesson takes .. it will
-pause itself. start a timer for when the 5hr window resets, and it will do the entire thing like that." Not started; it waits for their
-yes to the lessons above.
+pause itself. start a timer for when the 5hr window resets, and it will do the entire thing like that." And later that day: "stop to not reach
+the 5hr limit. and also stop before reaching the weekly." The run starts when the owner says go in its chat.
 
-- "any lesson prior to last night's polished approach is null and void" (the owner, 23 December). So 174 lessons are to be written: the
-  172 items of `seed-order.txt` with none, and `teiru.ongoing` and `teiru.state`, whose lessons are from 5 December. At the rate above
-  they take about 360 points of 5-hour limits, so five windows stopped at 85%, and about 65 points of a week's limit.
-- Five form pages have text from before too, a paragraph or two shown above the lessons: `wa.md`, `ga.md`, `o.md`, `no.md` and
-  `teiru.md`. Write them again as well, and keep what the table above says `ga.md` promises. The other form pages have no text.
-- `get_usage` (the session tools) gives the percent used and when the window resets. Read it before starting each round of groups, and
-  don't start one that would go past 85%: a group in flight costs about 11 points.
-- `CronCreate` with `recurring: false` wakes the same session once, a few minutes after the reset. It works only while the app is open and
-  the PC awake: ask the owner to turn on "Keep awake for this session", and commit before pausing.
-- First `teiru.ongoing` and `teiru.state` in the new tone, then the order of `seed-order.txt`. For `te-morau`, `te.and` and `te.cause` read
-  `docs/brainstorm/2026-12-23/lesson-texts.md` first.
-- After each round, add its promises to the table above and check that every "later" and "you've seen" in the new lessons is true.
+What to write, in this order:
+
+1. The five form pages with text from before, a paragraph or two shown above the lessons: `wa.md`, `ga.md`, `o.md`, `no.md` and `teiru.md`
+   ("ok all need rewriting"). Keep what the table above says `ga.md` promises. The other form pages have no text.
+2. Gaps 1, 2, 3 and 5 above. Gap 4 is five of the lessons below. A writer and a checker for these two steps together, as for a group.
+3. 174 lessons, `teiru.ongoing` and `teiru.state` first, then the order of `seed-order.txt`: the 172 items with none, and those two, since
+   "any lesson prior to last night's polished approach is null and void". For `te-morau`, `te.and` and `te.cause` read
+   `docs/brainstorm/2026-12-23/lesson-texts.md` first.
+
+The work is in groups, as in "The batch of 25". Commit each group once its lessons are read and the checks pass, and list it under "Done"
+below in the same commit, so that whoever picks the run up knows where it is. After each round of groups, add its promises to the table above
+and check that every "later" and "you've seen" in the new lessons is true.
+
+When to stop:
+
+- Read `get_usage` (the session tools) before starting any group. A group costs about 11 points of a 5-hour limit and 2 of the week's from
+  start to finish, so count the ones in flight at that. Start none that would take the 5-hour limit past 85% or the week's past 90%.
+- Then finish the groups in flight, commit, and set `CronCreate` with `recurring: false` for a few minutes after the limit that stopped it
+  resets. It wakes the same session, and only while the app is open and the PC awake: the owner turns on "Keep awake for this session".
+- On waking, read `get_usage` again before going on; if the limit has not reset, set the timer again.
+- If an agent is cut off by a limit, continue the same one with `SendMessage` after the reset.
+
+At the batch's rate the whole takes about 360 points of 5-hour limits, so five windows, and about 65 of a week's. On 23 December at 13:15
+(this PC's clock) the week stood at 34%, resetting on 25 December at 13:00: about 150 lessons fit before 90%, the rest after the reset.
+
+Done: nothing yet.
 
 The app shows new lessons only once the pack is built again, which on the stick needs a 185 MB download: ask the owner first.
 
@@ -180,6 +194,5 @@ The app shows new lessons only once the pack is built again, which on the stick 
 ## Running things on the stick
 
 - `F:\Tools\uv\uv.exe run --offline ...` from `server/`, with `$env:PYTHONUTF8 = '1'`; the scripts in `docs/` also need `$env:PYTHONPATH = '.'`.
-- The checks of `CLAUDE.md` take about half a minute run side by side as jobs, with pytest split in three by file; pyright needs
-  `F:\Tools\Node` on PATH.
+- `docs/brainstorm/2026-12-23/checks.ps1` runs the checks of `CLAUDE.md` side by side, in about half a minute.
 - Git is `F:\Tools\Git\cmd\git.exe`; commit with `-c user.name=Claude -c user.email=noreply@anthropic.com`. Don't push without the owner's yes.
