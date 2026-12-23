@@ -242,12 +242,11 @@ When to stop:
 
 - Read `get_usage` (the session tools) before starting any group. A lesson costs about 2.2 points of a 5-hour limit and 0.35 of the week's from
   start to finish, so count the ones in flight at that: about 36 lessons fit in a window. Start none that would take the 5-hour limit past 85% or the week's past 90%.
-- Then finish the groups in flight, commit, and stop. Since 24 December a scheduled task of the app starts a new chat after each reset, at the owner's wish: this
-  chat was at 440,000 tokens after one window, and a new one starts near 100,000. A chat started that way may not make or change scheduled tasks, so the starts
-  were all set beforehand: 03:14, 08:20 and 13:30 on 24 December. They run only while the app is open and the PC awake.
-- A new chat looks at the table below, `git log` and `git status` first. If a commit or a lesson file is less than 30 minutes old, another chat is at work, so stop.
-  Uncommitted lessons older than that were left by a chat that was cut off: give them a new checker and finish that group first. Then read `get_usage`. If the limit
-  has not reset, set `CronCreate` with `recurring: false` for a few minutes after it does, which wakes that same chat.
+- Then finish the groups in flight, commit, and stop. From 24 December the owner starts a new chat after each reset, on extra high effort as before: a long chat costs
+  more with every step, near 440,000 tokens after one window against 100,000 for a new one. Set a timer only if their message asks for one: `CronCreate` with
+  `recurring: false`, a few minutes after the reset, which wakes the same chat while the app is open and the PC awake.
+- A new chat looks at the table below, `git log` and `git status` first. Uncommitted lessons were left by a chat that was cut off: give them a new checker and finish
+  that group first. Then read `get_usage`. A chat woken by a timer that finds work that isn't its own stops, since a new chat has taken over.
 - Start about five groups side by side, and read `get_usage` again when their writers are done. A group's writer is near 5 points, its checker 3, the corrections 3.
 - If an agent is cut off by a limit, continue the same one with `SendMessage` after the reset.
 
