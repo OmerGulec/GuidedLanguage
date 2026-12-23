@@ -42,8 +42,10 @@ The bar was three or four of 1, 3, 4 and 6 landing, with 2 and 5 the right way r
 Before the lesson てもらう had landed in none of six sentences (22 December: "hmmm", hmm, nah; 23 December: nah, nah, "words i forgot"),
 through a mention, pairs and building. After it, three of four.
 
-6 also has a て that means "and" (払ってもらって、…), whose card the owner has failed; every word in it has been reviewed.
-Whether that is what stopped them was not asked before writing this.
+6 also has a て that means "and" (払ってもらって、…), whose card the owner has failed. Asked, the owner: "yeah the joining stopped me
+plus the shita on the food". So two things, neither of them てもらう: the joining て, and 食事をする, "do a meal", for having one.
+The app counts 食事 and する as known, one by one, and would not have seen the second: a set phrase hiding behind known
+words, the case left to measure in `docs/understanding.md`.
 
 What it does not show: that it lasts, the read being minutes after the lesson; that the lesson did it alone, since the owner's
 questions and Turkish were part of it, and building came between; or that it works for another form or another learner.
