@@ -233,7 +233,7 @@ The second window, 23 December 18:10 to 19:05, did groups 7 to 13, 37 lessons, f
 and 1.7 a group. A checker finds 59 to 70 points. The session keeps a copy of the lessons before the checker corrects them and reads only the
 differences afterwards (`changes.ps1`). The week's limit resets on 25 December at 13:00, this PC's clock.
 
-The third window, 23 December 23:14 to 24 December, did groups 14 to 20, 34 lessons, for 74 points of the 5-hour limit and 12 of the week's. 75
+The third window, 23 December 23:14 to 23:41, did groups 14 to 20, 34 lessons, for 74 points of the 5-hour limit and 12 of the week's. 75
 lessons are left, groups 21 to 37. A checker found 43 to 71 points a group. Seven writers side by side took 9 to 11 minutes, a checker 6 to 9, and
 its corrections 10 to 14.
 
