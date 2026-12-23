@@ -263,7 +263,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 19 | ba-form, ba, tara.if, to-conditional.whenever, nara | 23 Dec |
 | 20 | tara.discovery, to-conditional.discovery, tara-dou, ba-ii | 23 Dec |
 | 21 | you.seems, you.like, mitai.seems, mitai.like | |
-| 22 | rashii.apparently, rashii.typical, souda.looks, souda.hearsay | |
+| 22 | rashii.apparently, rashii.typical, souda.looks, souda.hearsay | 24 Dec |
 | 23 | giving-receiving, te-ageru, te-kureru, te-morau, te-hoshii | |
 | 24 | te-oku, te-aru, te-shimau.complete, te-shimau.regret | |
 | 25 | te-iku.away, te-iku.change, te-kuru.toward, te-kuru.change | |

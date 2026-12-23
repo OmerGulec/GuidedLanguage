@@ -150,7 +150,7 @@ Younger people do it with かも about their own feelings:
 2. Some people, mostly men, say かもしれん, and you'll hear it in some dialects too. かもしれぬ is how old men talk in historical dramas.
 3. かもね can be a whole answer: "could be".
 4. You'll also see のかもしれない: 病気なのかもしれない, maybe he's ill (and that's why he isn't here). The の comes from のだ, which has its own lesson soon.
-5. ひょっとしたら is used in the same way as もしかしたら. もしかして goes with かもしれない too, and in a question it's "by any chance": もしかして、田中さん？, are you Ms. Tanaka, by any chance?
+5. ひょっとしたら is used in the same way as もしかしたら. もしかして goes with かもしれない too, and in a question it's "by any chance": もしかして、田中さん？, are you Ms Tanaka, by any chance?
 
 ## Further reading
 

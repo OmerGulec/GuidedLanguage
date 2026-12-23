@@ -57,7 +57,7 @@ You say はず when you could tell somebody why you think so. Here the reason is
 Often you leave the reason out, but there still is one:
 
 - 今日は道が混んでいるはずだ。 The roads should be busy today. (It's the first day of the holidays.)
-- 田中さんは英語が話せるはずだ。 Ms. Tanaka should be able to speak English. (She grew up in Canada.)
+- 田中さんは英語が話せるはずだ。 Ms Tanaka should be able to speak English. (She grew up in Canada.)
 - テストは難しくないはずだ。 The test shouldn't be difficult. (The teacher's told you what's in it.)
 
 With もう and た or ている, it's about what should have happened by now:

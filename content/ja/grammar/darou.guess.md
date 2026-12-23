@@ -68,7 +68,7 @@ With most verbs in the dictionary form, the guess is about later. If you mean wh
 
 - トムは部屋にいるだろう。 Tom's probably in his room.
 - まだ時間があるだろう。 There's probably still time.
-- 田中さんは英語がわかるだろう。 Mr. Tanaka probably understands English.
+- 田中さんは英語がわかるだろう。 Mr Tanaka probably understands English.
 
 ## How sure you are
 
@@ -95,7 +95,7 @@ Now and then it's only a hunch, and then you can usually hear in someone's voice
 
 - 明日は晴れるでしょう。 It'll probably be sunny tomorrow.
 - 会議は長いでしょう。 The meeting will probably be long.
-- 田中さんは休みでしょう。 Mr. Tanaka's probably off today.
+- 田中さんは休みでしょう。 Mr Tanaka's probably off today.
 
 でしょう already makes the sentence polite, so what's in front of it normally stays plain:
 
@@ -116,7 +116,7 @@ In writing, だろう is just a guess, and you'll see it all the time. When you 
 It does the same for でしょう, and でしょうね is fine with a teacher or your boss:
 
 - 会議は長いでしょうね。 The meeting will probably be long.
-- 田中さんは来ないでしょうね。 I don't suppose Mr. Tanaka will come.
+- 田中さんは来ないでしょうね。 I don't suppose Mr Tanaka will come.
 - あの店は高いでしょうね。 That place must be expensive.
 
 You can also say that you think so. To a friend it's 明日は雨だと思う, I think it'll rain tomorrow, or たぶん雨 and nothing else. To a teacher it's 明日は雨だと思います.
