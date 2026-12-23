@@ -5,3 +5,191 @@ form = "ni"
 key = "Marks the time something happens: 三時に起きる, get up at three."
 after = ["verb-classes"]
 +++
+
+に goes after a time and says that's when something happens.
+
+- 七時に起きる。 I get up at seven.
+- 十日に友達が来る。 A friend's coming on the tenth.
+- 八月に旅行する。 I'm going on a trip in August.
+
+English switches between "at", "on" and "in". Japanese has に for all three. Some times don't take it, though.
+
+## Which times take に
+
+Some times have the same name whenever you say them. 三時, 十日 and 八月 are like that, and they take に.
+
+Others change with the day you say them. If you say 明日 on a Monday, it's Tuesday. If you say it on a Tuesday, it's Wednesday. Times like that normally don't take に.
+
+## Clock times, dates, months and years
+
+These have names that stay the same, so keep the に. Clock times:
+
+- 十二時に昼ご飯を食べる。 I eat lunch at twelve.
+- 授業は八時半に始まる。 Class starts at half past eight.
+- 昨日は十一時に寝た。 I went to bed at eleven yesterday.
+
+Dates:
+
+- 三日に会議がある。 There's a meeting on the third.
+- 二十五日にテストがある。 There's a test on the twenty-fifth.
+- 誕生日に時計を買った。 I bought a watch on my birthday.
+
+Months and years:
+
+- 四月に学校が始まる。 School starts in April.
+- 十二月に雪が降った。 It snowed in December.
+- 二〇〇五年に生まれた。 I was born in 2005.
+
+## 明日, 来週 and 去年
+
+These change with the day you say them, so they normally go without に. Days:
+
+- 明日テストがある。 There's a test tomorrow.
+- 昨日映画を見た。 I saw a movie yesterday.
+- 今夜電話する。 I'll call tonight.
+
+今日 and 今朝, this morning, belong here too. Weeks, months and years:
+
+- 来週友達が来る。 A friend's coming next week.
+- 来月旅行する。 I'm going on a trip next month.
+- 去年車を買った。 I bought a car last year.
+
+明日に is an easy mistake to make. You don't say "on tomorrow" or "in next week" in English either.
+
+You may still come across 来年に or 先週に. The に is there to stress when it happens, and the sentence is fine without it.
+
+Words with 毎, every, don't take に either:
+
+- 毎朝コーヒーを飲む。 I drink coffee every morning.
+- 毎日野菜を食べる。 I eat vegetables every day.
+- 毎週テストがある。 There's a test every week.
+
+## With it or without it
+
+Days of the week keep their names, but they're fine either way:
+
+- 土曜日に映画を見る。 I'm seeing a movie on Saturday.
+- 土曜日、映画を見る。 I'm seeing a movie on Saturday.
+- 水曜日に友達が来た。 A friend came on Wednesday.
+- 水曜日、友達が来た。 A friend came on Wednesday.
+- 金曜日に会議がある。 There's a meeting on Friday.
+- 金曜日、会議がある。 There's a meeting on Friday.
+
+So are the weekend, the seasons and 夜:
+
+- 週末にゲームをする。 I play games on weekends.
+- 週末、ゲームをする。 I play games on weekends.
+- 夏に旅行する。 I'm going on a trip in the summer.
+- 夏、旅行する。 I'm going on a trip in the summer.
+- 夜に電話する。 I'll call in the evening.
+- 夜、電話する。 I'll call in the evening.
+
+に makes the time stand out a little more. If you can't decide, put it in. 朝, morning, usually goes without: 朝、コーヒーを飲む.
+
+## Two times together
+
+You can join two times with の, as in 明日の三時, three o'clock tomorrow. に goes on the end, and the last time decides whether you need it. 三時 takes に, so 明日の三時 does too:
+
+- 明日の三時に電話する。 I'll call at three tomorrow.
+- 来週の月曜日にテストがある。 There's a test on Monday next week.
+- 来年の四月に結婚する。 I'm getting married in April next year.
+
+## How long something lasts
+
+に says when. It doesn't go with how long:
+
+- 八時間寝た。 I slept for eight hours.
+- 一週間休んだ。 I took a week off.
+- 一年待った。 I waited a year.
+
+八時 is eight o'clock, but 八時間 is eight hours, so 八時間に寝た is wrong.
+
+三日 can be "the third" or "three days", and most dates up to the tenth work like that. に tells you which one it is:
+
+- 三日に休んだ。 I took the third off.
+- 三日休んだ。 I took three days off.
+- 五日に勉強した。 I studied on the fifth.
+- 五日勉強した。 I studied for five days.
+- 十日に働いた。 I worked on the tenth.
+- 十日働いた。 I worked for ten days.
+
+## Asking when
+
+何時, 何曜日 and 何月 take に:
+
+- 何時に起きる？ What time do you get up?
+- 何曜日に働く？ What day do you work?
+- 何月に始まる？ What month does it start?
+
+いつ, when, doesn't:
+
+- いつ起きる？ When do you get up?
+- いつ働く？ When do you work?
+- いつ始まる？ When does it start?
+
+いつに起きる is wrong.
+
+## 日曜日に or 日曜日は
+
+に says when something happens, so there's usually a verb after it. If you're only saying what a time is like, the time is what you're talking about, and it takes は:
+
+- 日曜日は休みだ。 I'm off on Sundays.
+- 八月は暑い。 August is hot.
+- 夜は静かだ。 It's quiet at night.
+
+日曜日に休みだ is wrong, even though English says "on Sundays". 休む is a verb, so 日曜日に休む, I take Sundays off, is fine.
+
+With a verb you can use either. に only says when it happened. With は you're talking about that day, maybe because someone asked what you did then:
+
+- 日曜日に走った。 I went running on Sunday.
+- 日曜日は走った。 On Sunday I went running.
+- 月曜日に働いた。 I worked on Monday.
+- 月曜日は働いた。 On Monday I worked.
+- 八月に旅行した。 I went on a trip in August.
+- 八月は旅行した。 In August I went on a trip.
+
+## No に before だ
+
+If だ or です comes straight after the time, leave に out:
+
+- テストは九時だ。 The test's at nine.
+- 会議は三時です。 The meeting's at three.
+- 誕生日は五月だ。 My birthday's in May.
+
+テストは九時にだ is wrong. から and まで can go there, as in 九時からだ, but に can't.
+
+## に, から and まで
+
+九時に is one moment. With 九時から you start then and carry on, and with 九時まで you carry on and stop then.
+
+- 九時に勉強する。 I'll study at nine.
+- 九時から勉強する。 I'll study from nine.
+- 九時まで勉強する。 I'll study until nine.
+- 三時に雨が降った。 It rained at three.
+- 三時から雨が降った。 It rained from three on.
+- 三時まで雨が降った。 It rained until three.
+- 七時にテレビを見る。 I'll watch TV at seven.
+- 七時からテレビを見る。 I'll watch TV from seven.
+- 七時までテレビを見る。 I'll watch TV until seven.
+
+寝る is both "go to bed" and "sleep", so 十時に寝る is "I go to bed at ten" and 十時まで寝る is "I'll sleep until ten".
+
+With 始まる, start, you can say either 授業は九時に始まる or 授業は九時から始まる. Both are "class starts at nine". から makes you think of the class going on after that.
+
+## Examples
+
+- 7時半ぐらいに電話してください。 Please call me around 7:30. (Tatoeba 12439995)
+- 日曜日の３時にうかがいます。 I'll come and see you at 3:00 p.m. on Sunday. (Tatoeba 122147)
+- 今日の夕方にはお届けできます。 We can deliver it this evening. (Tatoeba 171838)
+
+## Notes
+
+1. ごろ after a time is "about", and に after ごろ is up to you: 七時ごろ起きた and 七時ごろに起きた are both "I got up at about seven".
+2. は can go after に when the time is what you're talking about: 日曜日には掃除をする, on Sundays I clean the house.
+3. The に in 一日に三回, three times a day, is a different use.
+
+## Further reading
+
+- Tofugu, [Particle に: For Pin Pointing Locations](https://www.tofugu.com/japanese-grammar/particle-ni/)
+- Bunpro, [に](https://bunpro.jp/grammar_points/%E3%81%AB)
+- Tae Kim, [Particles used with verbs](https://guidetojapanese.org/learn/grammar/verbparticles)
