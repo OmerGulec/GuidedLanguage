@@ -42,3 +42,22 @@ Words, with readings: 手, 洗う, ご飯, 食べる, 歩く, 帰る, おいし�
 | 5 | I got my father to make food, and ate it. | 父にご飯を作ってもらって食べた。 |
 
 The bet: 4 slips, on おいしくて; 2 comes out with 洗って unchanged.
+
+| # | Owner's | By hand |
+|---|---|---|
+| 1 | te wo aratte shokuji wo shita | right |
+| 2 | te wo aratte shokuji wo suru | right |
+| 3 | arukute ie ni kaeta | joined right; 歩いて and 帰った are the forms |
+| 4 | shokuji no oishii te takusan wo tabeta | joined in the right place; が for の, おいしくて, and no を after たくさん |
+| 5 | chichi ni shokuji wo tsukuttemoratte wo tabeta | right but for a stray を: てもらう and a joining て together, what stopped the owner in the last read |
+
+None was marked as a guess, though asked to.
+
+- The bet held. て stands where it should in all five, and the end carries the time in 1 and 2.
+- What went wrong is the form before て, in 3 and 4. The lesson gave い to くて in one line and never said how a verb makes
+  its て form, taking it as known. "arukute" may even come from that one line; not asked, so not known.
+- 食事をする, explained in passing just before the lesson, came back twice unprompted, with ご飯 and 食べる given.
+
+## After the lesson
+
+Awaited.
