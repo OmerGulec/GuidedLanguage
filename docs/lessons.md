@@ -218,8 +218,8 @@ and check that every "later" and "you've seen" in the new lessons is true.
 
 When to stop:
 
-- Read `get_usage` (the session tools) before starting any group. A group costs about 12 points of a 5-hour limit and 2 of the week's from
-  start to finish, so count the ones in flight at that. Start none that would take the 5-hour limit past 85% or the week's past 90%.
+- Read `get_usage` (the session tools) before starting any group. A lesson costs about 2.2 points of a 5-hour limit and 0.35 of the week's from
+  start to finish, so count the ones in flight at that: about 36 lessons fit in a window. Start none that would take the 5-hour limit past 85% or the week's past 90%.
 - Then finish the groups in flight, commit, and set `CronCreate` with `recurring: false` for a few minutes after the limit that stopped it
   resets. It wakes the same session, and only while the app is open and the PC awake: the owner turns on "Keep awake for this session".
 - On waking, look at the table below, `git log` and `git status` first: if there is work that isn't yours, a new chat has taken over, so stop.
@@ -230,8 +230,12 @@ How it goes: the first window, 23 December 13:20 to 14:00, did groups 0 to 6, 28
 49% of the week's. One writer and one new checker a group; a checker finds 40 to 55 points, nearly all worth following.
 
 The second window, 23 December 18:10 to 19:05, did groups 7 to 13, 37 lessons, for 71 points of the 5-hour limit and 12 of the week's: near 10
-and 1.7 a group. 109 lessons are left, groups 14 to 37, so the week's limit stops the run before the 5-hour one does. A checker finds 59 to 70 points. The session keeps a copy of the lessons before the checker corrects them and reads only the
+and 1.7 a group. A checker finds 59 to 70 points. The session keeps a copy of the lessons before the checker corrects them and reads only the
 differences afterwards (`changes.ps1`). The week's limit resets on 25 December at 13:00, this PC's clock.
+
+The third window, 23 December 23:14 to 24 December, did groups 14 to 20, 34 lessons, for 74 points of the 5-hour limit and 12 of the week's. 75
+lessons are left, groups 21 to 37. A checker found 43 to 71 points a group. Seven writers side by side took 9 to 11 minutes, a checker 6 to 9, and
+its corrections 10 to 14.
 
 The groups, items that get mixed up together; the guides' pages for all of them are saved in `data/guides/`. 0 is the form pages and the gaps.
 
