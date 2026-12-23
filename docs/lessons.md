@@ -171,8 +171,8 @@ How a group goes, changed after the first round (in "The batch of 25" the writer
 The owner, on that: "can a model that just wrote a section a minute ago fact check itself meaningfully?" Only partly: in the first round
 each writer had read its lessons again before handing them in, and new checkers still found 38 to 57 points a group.
 
-A chat costs more the longer it gets, since each step reads all of it again: the first round took it from 120,000 tokens to 400,000. So when
-the owner is there at a reset, they start a new chat, which needs only this page; otherwise the timer wakes the same one. Few and full
+A chat costs more the longer it gets, since each step reads all of it again: the first round took it from 120,000 tokens to 400,000. So each
+window gets a new chat, which needs only this page. Few and full
 messages; end the turn while agents work.
 
 Settled in the first round, to keep to in the rest:
@@ -242,10 +242,13 @@ When to stop:
 
 - Read `get_usage` (the session tools) before starting any group. A lesson costs about 2.2 points of a 5-hour limit and 0.35 of the week's from
   start to finish, so count the ones in flight at that: about 36 lessons fit in a window. Start none that would take the 5-hour limit past 85% or the week's past 90%.
-- Then finish the groups in flight, commit, and set `CronCreate` with `recurring: false` for a few minutes after the limit that stopped it
-  resets. It wakes the same session, and only while the app is open and the PC awake: the owner turns on "Keep awake for this session".
-- On waking, look at the table below, `git log` and `git status` first: if there is work that isn't yours, a new chat has taken over, so stop.
-  Then read `get_usage`; if the limit has not reset, set the timer again.
+- Then finish the groups in flight, commit, and stop. Since 24 December a scheduled task of the app starts a new chat after each reset, at the owner's wish: this
+  chat was at 440,000 tokens after one window, and a new one starts near 100,000. A chat started that way may not make or change scheduled tasks, so the starts
+  were all set beforehand: 03:14, 08:20 and 13:30 on 24 December. They run only while the app is open and the PC awake.
+- A new chat looks at the table below, `git log` and `git status` first. If a commit or a lesson file is less than 30 minutes old, another chat is at work, so stop.
+  Uncommitted lessons older than that were left by a chat that was cut off: give them a new checker and finish that group first. Then read `get_usage`. If the limit
+  has not reset, set `CronCreate` with `recurring: false` for a few minutes after it does, which wakes that same chat.
+- Start about five groups side by side, and read `get_usage` again when their writers are done. A group's writer is near 5 points, its checker 3, the corrections 3.
 - If an agent is cut off by a limit, continue the same one with `SendMessage` after the reset.
 
 How it goes: the first window, 23 December 13:20 to 14:00, did groups 0 to 6, 28 lessons, from 2% to about 86% of the 5-hour limit and from 34% to
@@ -340,6 +343,17 @@ When two groups that get compared are written side by side, tell each writer whi
 > like a machine wrote it, or says nothing. (4) Where the lessons contradict each other or `wa.topic.md` and `ga.subject.md`. Change none of
 > the project's files for now, fetch nothing, start no agents: you'll be told afterwards which findings to correct. Write to the file FINDINGS a numbered list for each lesson, worst first, each
 > with the line quoted and what to do about it. Leave out praise and anything that is fine. Reply with the number of findings only.
+
+## Prompt for the corrections
+
+To the same checker, once the session has read the findings:
+
+> Good findings. Now correct the lessons yourself, in place, headers between +++ unchanged. Follow all your findings, as you proposed them, except as settled here:
+> SETTLED. Everything you write follows "A lesson" in docs/lessons.md: three or more of a kind, our own examples, common words, glosses for anything a reader hasn't
+> met, plain English a second-language reader follows, no summing up, no em dashes. Nobody checks your new sentences but me, so hold each new claim against the pages,
+> and don't add claims the pages don't support unless your finding said so. The lessons must agree with each other and with NEIGHBOURS. Then read each lesson through
+> once from the top as a learner and fix what the changes broke. Change no other file and commit nothing. Reply only with what you did differently from the above, and
+> any new claim no page covers.
 
 ## Running things on the stick
 
