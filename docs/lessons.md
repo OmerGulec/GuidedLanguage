@@ -169,8 +169,9 @@ How a group goes, changed after the first round (in "The batch of 25" the writer
 The owner, on that: "can a model that just wrote a section a minute ago fact check itself meaningfully?" Only partly: in the first round
 each writer had read its lessons again before handing them in, and new checkers still found 38 to 57 points a group.
 
-A chat costs more the longer it gets, since each step reads all of it again: the first round took it from 120,000 tokens to 400,000. So each
-5-hour window gets a new chat, which starts from this page and nothing else. Few and full messages; end the turn while agents work.
+A chat costs more the longer it gets, since each step reads all of it again: the first round took it from 120,000 tokens to 400,000. So when
+the owner is there at a reset, they start a new chat, which needs only this page; otherwise the timer wakes the same one. Few and full
+messages; end the turn while agents work.
 
 Settled in the first round, to keep to in the rest:
 
@@ -190,7 +191,8 @@ When to stop:
   start to finish, so count the ones in flight at that. Start none that would take the 5-hour limit past 85% or the week's past 90%.
 - Then finish the groups in flight, commit, and set `CronCreate` with `recurring: false` for a few minutes after the limit that stopped it
   resets. It wakes the same session, and only while the app is open and the PC awake: the owner turns on "Keep awake for this session".
-- On waking, read `get_usage` again before going on; if the limit has not reset, set the timer again.
+- On waking, look at the table below, `git log` and `git status` first: if there is work that isn't yours, a new chat has taken over, so stop.
+  Then read `get_usage`; if the limit has not reset, set the timer again.
 - If an agent is cut off by a limit, continue the same one with `SendMessage` after the reset.
 
 How it goes: the first window, 23 December 13:20 to 14:00, did groups 0 to 6, 28 lessons, from 2% to about 86% of the 5-hour limit and from 34% to
