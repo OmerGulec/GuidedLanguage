@@ -1,12 +1,12 @@
-# Runs the checks of CLAUDE.md side by side with the stick's own tools, the tests in three parts. Prints the end of each and its exit code.
+# Runs the checks of CLAUDE.md side by side with the stick's own tools, the tests in five parts. Prints the end of each and its exit code.
 $project = (Resolve-Path "$PSScriptRoot\..\..\..").Path
 $tools = (Resolve-Path "$project\..\..\Tools").Path
 $env:PYTHONUTF8 = '1'
 $env:PATH = "$tools\Node;$tools\uv;$env:PATH"
 
 $tests = @(Get-ChildItem "$project\server\tests" -Recurse -Filter 'test_*.py' | ForEach-Object { $_.FullName })
-$parts = @(@(), @(), @())
-for ($n = 0; $n -lt $tests.Count; $n++) { $parts[$n % 3] += $tests[$n] }
+$parts = @(@(), @(), @(), @(), @())
+for ($n = 0; $n -lt $tests.Count; $n++) { $parts[$n % $parts.Count] += $tests[$n] }
 
 $check = {
     param($server, $line, $files)

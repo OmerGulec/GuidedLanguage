@@ -100,7 +100,7 @@ afterwards: 670,000 tokens, 8 points of a 5-hour limit.
 
 ## Gaps
 
-Found by that comparison and by reading the lessons in order. Group 0 of the run below filled 1, 2, 3 and 5; 4 is group 1.
+Found by that comparison and by reading the lessons in order. The run below filled them all: 1, 2, 3 and 5 in group 0, 4 in group 1.
 
 1. "Nobody" and "nothing", 誰もいない and 何もない: Tofugu and Tae Kim teach them, we have one line in a note of `mo.also` and no later item. A
    section in `nai`, after "ない by itself". "Anybody" and "anything", 誰でも and 何でも, could go to `demo.even`, with its key changed.
@@ -116,21 +116,31 @@ A lesson may point to a later one only if that item will cover the point. Whoeve
 
 | Item | Promised by | What |
 |---|---|---|
-| masu | desu | ます, ません and ました, which desu, ka.question, ne and yo already use whole |
 | demo.even | nai, mo.also | 誰でも and 何でも, anyone and anything | how each kind of verb makes ない |
-| te-ta | ta, to.and | the rest of the た rules; 食べて for "I ate and..." |
-| te.and | ni.goal | 歩いて行く, go on foot |
-| teiru.ongoing | kara.from | "I've been working since yesterday", 昨日から働いている |
-| ni.target | o.object | 会う and 勝つ with に |
-| o.motion | o.object | 公園を歩く, 家を出る |
 | ga.object | the form page `ga.md` | 好き and わかる with が; o.object already shows them |
 | wa.contrast | wa.topic | 肉は食べない |
 | to.quote | toka | 行くと言ってた |
 | ka.or | ka.question | コーヒーか紅茶 |
 | ga-but | the form page `ga.md`, desu | 高いですが、おいしいです |
 | ba, tara.if, nara, to-conditional.whenever | i-adjective-forms | the other ways to say "if" |
+| giving-receiving | ni.target, te-kudasai | くれる, giving to you; もらう |
+| te-hoshii | tai, tagaru | トムに来てほしい, I want Tom to come: に on the person |
+| tagaru | ga.object, tai | ほしがる and たがる, what someone else wants |
+| you-ni-naru | ni.result | 飲むようになった, started drinking |
+| tame.purpose | ni.purpose | 休むために座った, I sat down to rest |
+| volitional-form | volitional.invite, verb-classes | 行こう, 食べよう, 帰ろう; 行こうか to a friend |
+| no.nominalizer | masu-stem, volitional.invite | 食べるのが好きだ; 行くのはやめましょう |
+| te-kara | te.and | 食べてから寝た |
+| tara.if, tari | te-ta | たら and たり go on a verb the way た does |
 
-Not promised, but `counters` is the place for 三人の学生, a number with の: it is only in a note of `no.link`.
+Rows whose lesson is written are taken out.
+
+## Keys to change, for the owner
+
+Lines on the cards that no longer agree with their lesson. Not changed yet.
+
+- `o.motion`: 公園を歩く is "walk in the park"; the lesson says "through", and "in" is で.
+- `masu-stem` and `nai-form`: "moves to the い (あ) row"; the lessons say "changes to the one with an い (あ) sound", since a row is か, き, く, け, こ.
 
 ## The rest of the lessons
 
@@ -169,7 +179,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | Group | Items | Done |
 |---|---|---|
 | 0 | the form pages, gaps 1, 2, 3 and 5 | 23 Dec |
-| 1 | sentence-shape, kosoado, counters, adjective-classes, verb-classes | |
+| 1 | sentence-shape, kosoado, counters, adjective-classes, verb-classes | 23 Dec |
 | 2 | ni.target, ni.rate, ni.result, o.motion | 23 Dec |
 | 3 | masu-stem, ni.purpose, masu, volitional.invite, masen-ka | 23 Dec |
 | 4 | te-ta, nai-form, te.and, te.cause, te-kudasai | 23 Dec |
