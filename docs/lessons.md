@@ -139,8 +139,11 @@ chat, tell it to go, and it will make it so when 5hr window reaches say 85% or s
 pause itself. start a timer for when the 5hr window resets, and it will do the entire thing like that." Not started; it waits for their
 yes to the lessons above.
 
-- 172 items of `seed-order.txt` have no lesson. At the rate above they take about 360 points of 5-hour limits, so five windows stopped at
-  85%, and about 65 points of a week's limit.
+- "any lesson prior to last night's polished approach is null and void" (the owner, 23 December). So 174 lessons are to be written: the
+  172 items of `seed-order.txt` with none, and `teiru.ongoing` and `teiru.state`, whose lessons are from 5 December. At the rate above
+  they take about 360 points of 5-hour limits, so five windows stopped at 85%, and about 65 points of a week's limit.
+- Five form pages have text from before too, a paragraph or two shown above the lessons: `wa.md`, `ga.md`, `o.md`, `no.md` and
+  `teiru.md`. Write them again as well, and keep what the table above says `ga.md` promises. The other form pages have no text.
 - `get_usage` (the session tools) gives the percent used and when the window resets. Read it before starting each round of groups, and
   don't start one that would go past 85%: a group in flight costs about 11 points.
 - `CronCreate` with `recurring: false` wakes the same session once, a few minutes after the reset. It works only while the app is open and
