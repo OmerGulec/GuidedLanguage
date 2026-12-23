@@ -66,7 +66,7 @@ And two are irregular:
 A verb with ない can be a whole sentence, and you'll hear these every day:
 
 - わからない。 I don't understand. (From わかる, understand.)
-- 知らない。 I don't know. (From 知る, know.)
+- 知らない。 I don't know. (From 知る, find out, know.)
 - できない。 I can't do it. (From できる, can do.)
 
 じゃない doesn't go on verbs. 行くじゃない is wrong for "I'm not going".
