@@ -212,6 +212,18 @@ Settled in the third round:
 - With "can", が is the safe one for the thing and を for a person; 見られる is "can watch", 見える "can see".
 - Spelling: apologize, but practise.
 
+Settled in the fourth round:
+
+- ようだ and みたい are for what it looks like from something you've noticed, and you could be wrong. はずだ is what you've reasoned must be so. The same
+  sign can lead to either.
+- そうだ hands on one thing you were told or read, らしい what you've gathered from what people say. みたい can pass on news between friends. らしい sounds
+  odd about what people would expect you to know for yourself.
+- おいしそう is how it looks. おいしいみたい needs something else to go on, like a queue.
+- For "like", the "not" goes at the end (のようじゃない, みたいじゃない). For "seems" it goes in front (じゃないようだ, じゃないみたい).
+- "As I said" is 前に言ったように, and "as Tom said" is トムが言っていたように.
+- A shop that closes down is なくなる, and 閉まる is for the day. To a customer a colleague has no さん, so such a line goes to a boss or a friend.
+- Mr and Ms have no full stop.
+
 Commit each group once its lessons are read and the checks pass, and mark it done in the
 table below in the same commit, so that whoever picks the run up knows where it is. After each round of groups, add its promises to the table above
 and check that every "later" and "you've seen" in the new lessons is true.
@@ -233,9 +245,13 @@ The second window, 23 December 18:10 to 19:05, did groups 7 to 13, 37 lessons, f
 and 1.7 a group. A checker finds 59 to 70 points. The session keeps a copy of the lessons before the checker corrects them and reads only the
 differences afterwards (`changes.ps1`). The week's limit resets on 25 December at 13:00, this PC's clock.
 
-The third window, 23 December 23:14 to 23:41, did groups 14 to 20, 34 lessons, for 74 points of the 5-hour limit and 12 of the week's. 75
-lessons are left, groups 21 to 37. A checker found 43 to 71 points a group. Seven writers side by side took 9 to 11 minutes, a checker 6 to 9, and
+The third window, 23 December 23:14 to 23:41, did groups 14 to 20, 34 lessons, for 74 points of the 5-hour limit and 12 of the week's. A checker
+found 43 to 71 points a group. Seven writers side by side took 9 to 11 minutes, a checker 6 to 9, and
 its corrections 10 to 14.
+
+Groups 21 and 22, 8 lessons, went on in the same window, 24 December 00:46 to 01:15, past the 85% at the owner's word: "if you think we will end before
+100%.. then we can start now." They took it from 75% to about 98%, and the week's from 74% to 77%: near 2.8 points a lesson, so count a little more than 2.2
+when a chat is already long. The checkers found 53 and 63 points. 67 lessons are left, groups 23 to 37.
 
 The groups, items that get mixed up together; the guides' pages for all of them are saved in `data/guides/`. 0 is the form pages and the gaps.
 
@@ -262,7 +278,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 18 | volitional-form, you-to-omou, you-to-suru, te-miru, tsumori | 23 Dec |
 | 19 | ba-form, ba, tara.if, to-conditional.whenever, nara | 23 Dec |
 | 20 | tara.discovery, to-conditional.discovery, tara-dou, ba-ii | 23 Dec |
-| 21 | you.seems, you.like, mitai.seems, mitai.like | |
+| 21 | you.seems, you.like, mitai.seems, mitai.like | 24 Dec |
 | 22 | rashii.apparently, rashii.typical, souda.looks, souda.hearsay | 24 Dec |
 | 23 | giving-receiving, te-ageru, te-kureru, te-morau, te-hoshii | |
 | 24 | te-oku, te-aru, te-shimau.complete, te-shimau.regret | |
