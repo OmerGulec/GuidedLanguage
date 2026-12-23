@@ -124,7 +124,7 @@ You also say た at the moment you find what you were looking for, even though i
 
 - あった！ There it is! (You've found your keys.)
 - いた！ There you are! (You've found your friend in the crowd.)
-- ここだった！ This is the place! (You've found the shop.)
+- まだあった！ There's still some left! (You've looked in the fridge for the cake.)
 
 あった is the past of ある, and いた is the past of いる.
 
@@ -133,6 +133,7 @@ You also say た at the moment you find what you were looking for, even though i
 - 会議は三時だった！ Oh no, the meeting's at three!
 - 傘は車の中だった！ Oh right, my umbrella's in the car!
 - 今日は水曜日だった！ Oh, today's Wednesday!
+- ここだった！ This is the place! (You've been here once before.)
 
 You'd say all of these to family and friends. The polite versions come with です and ます.
 

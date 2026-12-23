@@ -94,7 +94,7 @@ With 会う the two are close. If you ran into Tom by chance, either one works.
 
 - 昨日と同じ服だ。 They're the same clothes as yesterday.
 - トムと同じクラスだ。 I'm in the same class as Tom.
-- 母と同じ会社で働く。 I work at the same company as my mother.
+- 母と同じ会社で働いている。 I work at the same company as my mother.
 
 It takes no な there. 同じな服 is wrong.
 
