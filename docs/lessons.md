@@ -172,7 +172,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 1 | sentence-shape, kosoado, counters, adjective-classes, verb-classes | |
 | 2 | ni.target, ni.rate, ni.result, o.motion | |
 | 3 | masu-stem, ni.purpose, masu, volitional.invite, masen-ka | |
-| 4 | te-ta, nai-form, te.and, te.cause, te-kudasai | |
+| 4 | te-ta, nai-form, te.and, te.cause, te-kudasai | 23 Dec |
 | 5 | teiru.ongoing, teiru.state, teiru.habit, transitivity | |
 | 6 | ga.object, tai, tagaru, adverbial, wa.contrast | |
 | 7 | to.quote, tte.quote, tte.topic, toiu.called, toiu.content | |

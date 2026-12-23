@@ -28,7 +28,7 @@ Or why you're tired or busy:
 
 ## It needs a noun
 
-This で goes after a noun, like 雨, 仕事 or 頭痛. If the reason is a verb or an i-adjective, で won't work. You need から, because, which goes straight after them:
+This で goes after a noun, like 雨, 仕事 or 頭痛. If the reason is a verb or an i-adjective, で won't work. You can use から, because, which goes straight after them:
 
 - 雨で靴がぬれた。 My shoes got wet because of the rain.
 - 雨が降ったから靴がぬれた。 My shoes got wet because it rained.
