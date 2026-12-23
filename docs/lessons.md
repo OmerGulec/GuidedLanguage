@@ -239,7 +239,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 11 | darou.guess, darou.confirm, janai, kamoshirenai, na-final, kana | 23 Dec |
 | 12 | no.nominalizer, no.one, koto, nda, ka.embedded, ka-dou-ka | 23 Dec |
 | 13 | relative.gap, relative.role, relative.content, relative.no-as-subject, long-modifiers | 23 Dec |
-| 14 | toki, mae-ni, ato-de, te-kara, mama | |
+| 14 | toki, mae-ni, ato-de, te-kara, mama | 23 Dec |
 | 15 | ta-koto-ga-aru, koto-ga-aru, koto-ga-dekiru, koto-ni-suru, koto-ni-naru | |
 | 16 | temo, temo-ii, te-wa-ikenai, nakute-mo-ii, nakereba-naranai | 23 Dec |
 | 17 | naide, potential-form, potential, beki, hazu | 23 Dec |
