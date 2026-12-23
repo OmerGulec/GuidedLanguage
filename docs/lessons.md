@@ -216,7 +216,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 8 | kara.because, node, kedo, ga-but, shi | 23 Dec |
 | 9 | ka.or, dake, shika, mo.even, demo.even | |
 | 10 | yori, hou-ga, hou-ga-ii, hodo, kurai | 23 Dec |
-| 11 | darou.guess, darou.confirm, janai, kamoshirenai, na-final, kana | |
+| 11 | darou.guess, darou.confirm, janai, kamoshirenai, na-final, kana | 23 Dec |
 | 12 | no.nominalizer, no.one, koto, nda, ka.embedded, ka-dou-ka | |
 | 13 | relative.gap, relative.role, relative.content, relative.no-as-subject, long-modifiers | |
 | 14 | toki, mae-ni, ato-de, te-kara, mama | |
