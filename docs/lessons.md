@@ -245,7 +245,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 17 | naide, potential-form, potential, beki, hazu | 23 Dec |
 | 18 | volitional-form, you-to-omou, you-to-suru, te-miru, tsumori | |
 | 19 | ba-form, ba, tara.if, to-conditional.whenever, nara | |
-| 20 | tara.discovery, to-conditional.discovery, tara-dou, ba-ii | |
+| 20 | tara.discovery, to-conditional.discovery, tara-dou, ba-ii | 23 Dec |
 | 21 | you.seems, you.like, mitai.seems, mitai.like | |
 | 22 | rashii.apparently, rashii.typical, souda.looks, souda.hearsay | |
 | 23 | giving-receiving, te-ageru, te-kureru, te-morau, te-hoshii | |
