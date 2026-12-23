@@ -298,6 +298,11 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 
 The app shows new lessons only once the pack is built again, which on the stick needs a 185 MB download: ask the owner first.
 
+Seen by a checker on 24 December, not looked into yet: the pack counts every のようだ as certain for `you.like`, "seems" included (今夜は雨のようだ), and has one
+certain sentence for `you.seems`. So the study page of `you.like` can show sentences that belong to the other lesson.
+
+When two groups that get compared are written side by side, tell each writer which lesson carries the comparison (らしい beside みたい went to `rashii`).
+
 ## Prompt for a writer
 
 > Write the grammar lessons ITEMS for GuidedLanguage, a Japanese study app. First read `F:\Projects\GuidedLanguage\docs\lessons.md` (the
