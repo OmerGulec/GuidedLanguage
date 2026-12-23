@@ -26,7 +26,13 @@ Today isn't rain. You're talking about today, and what you have to say about it 
 
 ## What can be a topic
 
-Often it's the person doing something, like Tom above. It can also be a time:
+Often it's the person doing something:
+
+- 父は毎日働く。 My father works every day.
+- 妹はよく笑う。 My little sister laughs a lot.
+- 友達は明日来る。 My friend's coming tomorrow.
+
+It can also be a time:
 
 - 日曜日は休みだ。 I'm off on Sundays.
 - 今日は忙しい。 I'm busy today.
@@ -44,17 +50,17 @@ Or a thing somebody does something to:
 - 宿題はもうやった。 I've already done my homework.
 - その映画は昨日見た。 I saw that movie yesterday.
 
-The coffee didn't drink anything. You did. It goes in front of は because coffee is what the conversation is about, maybe because someone offered you a cup.
+The coffee didn't drink anything. You did. It goes in front of は because coffee is what the conversation is about, maybe because someone offered you a cup. When the topic is a thing like this, there's often a small "but" behind it: I've had my coffee, but I haven't eaten.
 
 ## They have to know what you mean
 
 You can only make something the topic if the other person knows what you're talking about. It might be something everybody knows:
 
-- 月は丸い。 The moon is round.
-- 空は青い。 The sky is blue.
-- 日本は島国だ。 Japan is an island country.
+- 地球は丸い。 The earth is round.
+- 富士山は高い。 Mount Fuji is high.
+- 海は広い。 The sea is huge.
 
-Or something you can both see. You could say these while pointing or holding the thing up:
+Or something you're both looking at:
 
 - これは何？ What's this?
 - それは高い。 That's expensive.
@@ -64,13 +70,13 @@ In the first one, what it is comes after は, because that's the part you don't 
 
 Or it came up a moment ago. Something they haven't heard of yet normally comes in with が first, and gets は after that:
 
-- 犬がいる。犬は白い。 There's a dog. The dog is white.
-- 女の人が来た。女の人は医者だった。 A woman came. The woman was a doctor.
-- 箱があった。箱は空だった。 There was a box. The box was empty.
+- 犬がいる。その犬は白い。 There's a dog. The dog is white.
+- 女の人が来た。その人は医者だった。 A woman came. The woman was a doctor.
+- 箱があった。その箱は空だった。 There was a box. The box was empty.
 
 English does nearly the same thing with "a dog" and then "the dog". が has its own lesson soon.
 
-This is also why は doesn't go after question words like 誰, who. If you're asking who it is, it can't be something you both know already. They take が:
+This is also why は doesn't go after question words like 誰, who. If you're asking who it is, it can't be something you both know already. When you're asking who or what does something, or which one it is, use が:
 
 - 誰が来る？ Who's coming?
 - 何がおかしい？ What's so funny?
@@ -84,9 +90,11 @@ Once it's clear what you're talking about, Japanese stops saying it. English put
 
 - トムは学生だ。とても元気だ。 Tom is a student. He's full of energy.
 - 母は先生だ。毎日忙しい。 My mother's a teacher. She's busy every day.
-- これは新しい本だ。とても面白い。 This is a new book. It's really good.
+- これは新しい本だ。とても面白い。 This is a new book. It's really interesting.
 
-It works from the very first sentence too, if the topic is obvious:
+So say it once with は, then leave it out until you start talking about something else.
+
+You can leave it out of the very first sentence too, if it's obvious:
 
 - 田中です。 I'm Tanaka.
 - 眠い。 I'm sleepy.
@@ -94,7 +102,7 @@ It works from the very first sentence too, if the topic is obvious:
 
 You're introducing yourself in the first one, so nobody will think you mean someone else.
 
-Most learners start every sentence with 私は, because English needs its "I":
+It's easy to start every sentence with 私は, because English needs its "I":
 
 - 私は学生だ。私は二十歳だ。私は元気だ。 I'm a student. I'm twenty. I'm well.
 
@@ -106,18 +114,17 @@ It's correct Japanese, but it sounds like you keep bringing the conversation bac
 
 - ここは病院です。 This is a hospital. (Tatoeba 2604697)
 - うちは４人家族だよ。 We are a family of four. (Tatoeba 10637406)
-- コーヒーは熱いのが好きだ。 I like coffee hot. (Tatoeba 224900)
+- 彼はアメリカ人です。 He is an American. (Tatoeba 114812)
 
 ## Notes
 
 1. は can also set one thing against others: 肉は食べない, I don't eat meat (but I do eat other things). That's a later lesson.
-2. は can follow some other particles, as in 日本では, in Japan. It never follows が. When a word would have both, you only get は.
-3. In writing there's sometimes a comma after は, where a speaker would pause: 私は、学生だ.
-4. In grammar books the topic is 主題.
+2. In writing there's sometimes a comma after は, where a speaker would pause: 私は、学生だ.
+3. In grammar books the topic is 主題.
 
 ## Further reading
 
 - Tofugu, [Particle は: Topic Marker](https://www.tofugu.com/japanese-grammar/particle-wa/)
 - Bunpro, [は](https://bunpro.jp/grammar_points/%E3%81%AF)
-- Tae Kim, [The 「は」 topic particle](https://guidetojapanese.org/learn/grammar/particlesintro)
+- Tae Kim, [Introduction to Particles](https://guidetojapanese.org/learn/grammar/particlesintro)
 - Imabi, [The Particle は I: The Topic/Contrast Marker](https://imabi.org/the-particle-wa-%e3%81%af-i-the-topic-contrast-marker/)

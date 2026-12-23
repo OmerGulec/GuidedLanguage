@@ -6,45 +6,112 @@ key = "Joins a noun or na-adjective to what it describes: 猫だ, (it) is a cat.
 after = ["sentence-shape"]
 +++
 
-だ means "is" after a noun, and after some describing words: it says what something is, or what it is like.
+だ goes after a noun and means "is".
 
-トムは学生だ。 Tom is a student.
+- 猫だ。 It's a cat.
+- 学生だ。 I'm a student.
+- トムだ。 It's Tom.
 
-## How it is built
+It comes last in the sentence, and it stays the same for "am" and "are". The "it" and the "I" aren't in the Japanese at all. They're left out when it's clear who or what you mean, so if you were talking about your sister, 学生だ would be "she's a student".
 
-The noun or describing word, then だ, at the end of the sentence: 学生だ, is a student; 静かだ, is quiet.
+When you do say who or what you're talking about, it goes first, with は after it:
 
-What the sentence is about usually comes first, with は: 私は学生だ, I am a student. だ is the same for "am", "are" and "is". When it is clear what the sentence is about, that part is left out, and English adds "it", "he" or "I": 猫だ, it's a cat.
+- トムは学生だ。 Tom is a student.
+- これは本だ。 This is a book.
+- 今日は日曜日だ。 Today is Sunday.
 
-The describing words that take だ just as nouns do are called na-adjectives: 静か, quiet; 元気, well; 大丈夫, all right; きれい, pretty.
+は is the next lesson. The "is" in these sentences is still だ, at the end.
 
-The other kind of describing word, the i-adjectives, end in い, such as 高い, expensive, and 大きい, big. They mean "is ..." by themselves, so they never take だ: 高い, (it) is expensive, not 高いだ. Neither do verbs: 読む, not 読むだ. A few na-adjectives end in い too, most often きれい, pretty: きれいだ is right.
+## Describing words
 
-"Is not" and "was" use other forms of だ, such as じゃない and だった, which come soon.
+Some of the words that say what something is like take だ too, just as a noun does:
 
-## Polite and casual speech
+- 静かだ。 It's quiet.
+- 元気だ。 I'm well. (Or "I'm full of energy". 元気 is both.)
+- 簡単だ。 It's easy.
 
-だ is the plain way to say "is", for friends and family. Its polite partner, です, comes soon: トムは学生です means the same, said politely, as to a teacher or a stranger. です can also follow an i-adjective, though だ cannot: 高いです.
+They're called na-adjectives. The other describing words end in い and are called i-adjectives. They already have the "is" in them, so they never take だ:
 
-In casual speech だ is often left out: 猫 alone can mean "it's a cat", and 学生？ asks "(are you) a student?". With だ, a statement sounds firmer, or shows surprise: あ、雨だ！, oh, it's raining! Ending on a bare だ sounds a little blunt, and men do it more than women; with よ or ね after it, which come later, it sounds friendly from anyone.
+- 高い。 It's expensive.
+- 寒い。 It's cold.
+- 大きい。 It's big.
+
+高いだ is wrong, and so is 寒いだ.
+
+Be careful with these three. Their kana ends in い, but they're na-adjectives, so they do take だ:
+
+- きれいだ。 It's pretty. (Or "it's clean". きれい is both.)
+- 有名だ。 She's famous.
+- 嫌いだ。 I hate it.
+
+Kanji can tell you which kind you have. An i-adjective has its い outside the kanji, as in 高い. The last い of 有名 (ゆうめい) is inside the kanji 名, so it isn't an i-adjective. That leaves きれい, which is usually written in kana, and 嫌い, which has its い outside anyway. Learn those two by heart.
+
+Verbs don't take だ either:
+
+- 行く。 I'm going.
+- 食べる。 I'll eat it.
+- 読む。 I'll read it.
+
+行くだ is wrong.
+
+## Who you say it to
+
+When you're talking to someone, だ is for family and friends. With a teacher, a stranger or someone in a shop you'd use です, the polite version.
+
+## Leaving だ out
+
+Even with friends, だ often isn't said. Questions go without it, and your voice goes up at the end instead:
+
+- 学生？ Are you a student?
+- 元気？ How are you?
+- 本当？ Really?
+
+学生だ？ is wrong for "are you a student?". The answers usually leave だ out too:
+
+- うん、学生。 Yeah, I'm a student.
+- うん、元気。 Yeah, I'm good.
+- うん、本当。 Yeah, really.
+
+With だ on the end you sound surer of yourself, sometimes quite forceful:
+
+- 本当だ。 It's true.
+- 嘘だ。 That's a lie.
+- 無理だ。 It's impossible.
+
+You'll also hear it when someone has just noticed something:
+
+- あ、雨だ！ Oh, it's raining!
+- あ、虹だ！ Oh, a rainbow!
+- あ、トムだ！ Oh, it's Tom!
+
+あ、雨！ is fine too.
+
+Ending on だ and nothing else can sound blunt in a conversation, and men do it more than women. With よ or ね after it, it sounds friendly. よ is for telling someone something, and ね is for when you think they'll agree:
+
+- 学生だよ。 I'm a student.
+- 雨だね。 It's raining, isn't it?
+- きれいだね。 It's pretty, isn't it?
+
+So if a friend asks what you do, say 学生 or 学生だよ.
+
+In formal writing だ isn't blunt. It sounds neutral there, because writers who want to sound firm use a different word, である. These lessons use plain だ because it shows you where the "is" goes.
 
 ## Examples
 
 - 本だ。 It is a book. (Tatoeba 11367248)
 - トムは大人だ。 Tom is an adult. (Tatoeba 2337382)
 - トムは親切だ。 Tom is kind. (Tatoeba 2622309)
-- トムだ。 It's Tom. (Tatoeba 4344739)
 
 ## Notes
 
-1. Grammars call だ the copula. Japanese school grammar calls it 断定の助動詞, the auxiliary verb of assertion, and calls na-adjectives 形容動詞.
-2. Na-adjectives are named after the な they take before a noun: 静かな部屋, a quiet room. That comes soon, with the other forms of だ.
-3. With よ or ね after it (both later lessons), だ sounds friendly rather than firm: 学生だよ.
-4. だ also comes in the middle of longer sentences, before から, because, and けど, but; and at the start of one as だから, so.
-5. Formal writing often uses である in place of だ: 日本は島国である, Japan is an island country.
+1. With a word for a time that hasn't come yet, だ can be "will be": 来週はテストだ, there'll be a test next week.
+2. だ also turns up inside longer sentences and at the start of new ones: だから, so; だけど, but.
+3. A sentence with である looks like this: 日本は島国である, Japan is an island country.
+4. Grammars call だ the copula. In Japanese school grammar it's 断定の助動詞, the auxiliary verb of assertion, and na-adjectives are 形容動詞.
 
 ## Further reading
 
-- Tae Kim, [Expressing state-of-being](https://guidetojapanese.org/learn/grammar/stateofbeing)
 - Tofugu, [だ: Japanese Word for Present/Positiveness with a "Punch"](https://www.tofugu.com/japanese-grammar/da/)
-- Imabi, [Copular Sentences I: Plain Speech](https://imabi.org/copular-sentences-i%e3%80%80%e3%82%b3%e3%83%94%e3%83%a5%e3%83%a9%e6%96%87%ef%bc%88%e6%99%ae%e9%80%9a%e4%bd%93%ef%bc%89/)
+- Bunpro, [だ](https://bunpro.jp/grammar_points/%E3%81%A0)
+- Tae Kim, [Expressing state-of-being](https://guidetojapanese.org/learn/grammar/stateofbeing)
+- Imabi, [The Copula Verb だ](https://imabi.org/copular-sentences-i%e3%80%80%e3%82%b3%e3%83%94%e3%83%a5%e3%83%a9%e6%96%87%ef%bc%88%e6%99%ae%e9%80%9a%e4%bd%93%ef%bc%89/)

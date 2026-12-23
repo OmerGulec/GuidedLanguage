@@ -29,6 +29,14 @@ uses of the same word are other lessons; name one in a note at most.
 - How a form is made comes before how it is used, with every kind of word it applies to.
 - Length follows the point: と "and" is short, は is not.
 
+What the first checker kept finding, so look for it before handing a lesson in:
+
+- Kinds mixed in one list without saying so: verbs that change in different ways, "how" beside "when". Split the list or say it.
+- Our example taken from a guide with the noun changed, or its setting kept. Make up another.
+- A word whose English differs from another lesson's (きれい pretty, then clean). Give both meanings the first time.
+- "Always", "never" and "wrong" where a guide says "usually". A form used before its lesson and not glossed.
+- Lines that only say more is coming, and pointers to other lessons: one per lesson, where the reader would be stuck without it.
+
 Tone: talk to the reader, as Tofugu does. Short plain sentences, contractions, "you". No slogans, no summing up at the end, no
 "it's not X, it's Y", no lists of three for rhythm, no em dashes, no bold openings to paragraphs, no "simply", "crucial", "key" or
 "the trick is". A heading says what follows. Grammar terms only where they save words, explained once; school-grammar names go in

@@ -12,7 +12,7 @@ after = ["wa.topic"]
 - 犬が走っている。 A dog's running.
 - 空が青い。 The sky's blue.
 
-That part is easy. What trips people up is that は can go after the very same word, and English often comes out the same either way. So most of this page is about when to pick が.
+は can go after the very same word, and English often comes out the same either way. So most of this page is about when to pick が.
 
 ## When it's news
 
@@ -40,21 +40,21 @@ Stories often do both. A character comes in with が, and once you've met them t
 
 ## This one, not the others
 
-が also picks one out. Say a few of you are standing in a classroom and a visitor asks which one is the teacher. You'd say the first of these:
+が also picks one out. Say a delivery driver walks into the office and asks which of you is Tanaka. You'd say the first of these:
 
-- 私が先生です。 I'm the teacher.
+- 私が田中です。 I'm Tanaka.
 - これが私の傘です。 This is my umbrella. (This one, out of the whole stand.)
 - トムがリーダーだ。 Tom's the leader. (Him, if you're wondering which of them it is.)
 
 With は nobody is being picked out. You're saying something about yourself, or the umbrella, or Tom:
 
-- 私は先生です。 I'm a teacher.
+- 私は田中です。 I'm Tanaka.
 - これは私の傘です。 This is my umbrella.
 - トムはリーダーだ。 Tom's the leader.
 
-You'd say 私は先生です if they'd asked what you do for a living. In English you'd lean on the "I" in the first set: *I'm* the teacher, *this* is my umbrella. In Japanese が does that for you.
+You'd say 私は田中です when you're introducing yourself. In English you'd lean on the first word in the first set: **I'm** Tanaka, **this** is my umbrella. In Japanese が does that for you.
 
-Question words work the same way. If you ask who or what did something, or which one it is, you want one picked out, so it's が, and the answer keeps it:
+Question words work the same way. If you ask who or what did something, or which one it is, you want one picked out, so it's が, and the answer usually keeps it:
 
 - 誰が来た？ Who came?
 - トムが来た。 Tom did.
@@ -67,11 +67,11 @@ Question words work the same way. If you ask who or what did something, or which
 
 When the question is about something you do both know, that thing gets は and the question word goes after it:
 
-- トイレはどこですか。 Where's the toilet?
+- 駅はどこですか。 Where's the station?
 - 誕生日はいつ？ When's your birthday?
 - あの人は誰？ Who's that person?
 
-You're sure there is a toilet. You only need to know where.
+You both know the town has a station. You only need to know where.
 
 ## は and が together
 
@@ -82,24 +82,24 @@ You'll see a lot of sentences with both. は says what you're talking about, and
 - 私はお腹が痛い。 My stomach hurts.
 - 東京は人が多い。 Tokyo has a lot of people.
 
-Word for word, the first is "as for elephants, the nose is long", and the second is "as for Tom, the head is good". English likes to use "have" for this. Japanese likes は and が.
+Word for word, the first is "as for elephants, the nose is long", and the second is "as for Tom, the head is good". English often says "have" for this.
 
 They don't go on the same word, though. トムがは来た is wrong, and so is トムはが来た. If the subject is also the topic, you only get は, which is why は so often looks like it's marking the subject.
 
 ## When you can't decide
 
-Look for the news. With は it comes after: you both know the thing, and here's something about it. With が the news is the word in front, or the whole sentence.
+With は, the new part comes after it: you both know the thing, and here's something about it. With が, the new part is the word in front, or the whole sentence.
 
 When it's the word in front, が is picking one out, like the umbrella above. When it's the whole sentence, you've usually just noticed something:
 
-- 月はきれいだ。 The moon is beautiful. (The moon in general. It always is.)
-- 月がきれいだ。 The moon is beautiful. (You've looked up, and tonight it really is.)
-- 海は青い。 The sea is blue. (That's what colour the sea is.)
-- 海が青い。 The sea's so blue. (You've come round the corner and there it is.)
-- ここの水は冷たい。 The water here is cold. (You know this place, and you're telling a friend about it.)
-- 水が冷たい！ The water's cold! (You've just put your foot in.)
+- 空は青い。 The sky is blue. (That's the colour skies are.)
+- 空が青い。 The sky's blue. (It rained all week, and now you've opened the curtains.)
+- 桜はきれいだ。 Cherry blossoms are pretty. (Everyone thinks so.)
+- 桜がきれいだ。 The cherry blossoms are pretty. (You're walking under them.)
+- コーヒーは苦い。 Coffee is bitter. (That's how coffee tastes.)
+- コーヒーが苦い。 The coffee's bitter. (You've just had a sip of this one.)
 
-Plenty of sentences are fine with either one, and the difference can be tiny. Even people who grew up with Japanese have trouble explaining their choice. You'll get a feel for it by reading.
+Plenty of sentences are fine with either one, and the difference can be tiny. Even people who grew up with Japanese have trouble explaining their choice.
 
 ## Examples
 
@@ -109,14 +109,12 @@ Plenty of sentences are fine with either one, and the difference can be tiny. Ev
 
 ## Notes
 
-1. Friends often drop が: 雨降ってる, it's raining. It stays when you're picking someone out: 私がやる, I'll do it.
-2. Not every story starts with が. Novels often use は from the first line, so it feels as if you already know the character.
-3. Inside a phrase that describes a noun, the subject takes が: 彼が書いた本, the book he wrote.
-4. With 好き, like, and a few others, が goes on the thing you like: 猫が好き, I like cats. That's a later lesson.
+1. Not every story starts with が. Novels often use は from the first line, so it feels as if you already know the character.
+2. Inside a phrase that describes a noun, the subject usually takes が: 彼が書いた本, the book he wrote.
 
 ## Further reading
 
 - Tofugu, [Particle が: Subject Marker](https://www.tofugu.com/japanese-grammar/particle-ga/) and [は and が: What's the Difference, Really?](https://www.tofugu.com/japanese/wa-and-ga/)
 - Bunpro, [が](https://bunpro.jp/grammar_points/%E3%81%8C)
-- Tae Kim, [The が identifier particle](https://guidetojapanese.org/learn/grammar/particlesintro)
+- Tae Kim, [Introduction to Particles](https://guidetojapanese.org/learn/grammar/particlesintro)
 - Imabi, [The Subject Marker が](https://imabi.org/the-particle-ga-i%e3%80%80%e6%a0%bc%e5%8a%a9%e8%a9%9e%e3%80%8c%e3%81%8c%e3%80%8d%e2%91%a0/)
