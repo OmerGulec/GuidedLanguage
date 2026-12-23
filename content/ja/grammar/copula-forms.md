@@ -112,7 +112,24 @@ So で won't do for "my father was a doctor and my mother is a teacher". It woul
 
 ## Not for i-adjectives
 
-I-adjectives have endings of their own, so "isn't expensive" is 高くない, "was expensive" is 高かった, and 高いだった is wrong.
+I-adjectives never take だ, so they can't use any of these. They change their own ending instead. Here's a na-adjective each time, and then an i-adjective:
+
+- テストは簡単じゃない。 The test isn't easy.
+- テストは難しくない。 The test isn't difficult.
+- テストは簡単だった。 The test was easy.
+- テストは難しかった。 The test was difficult.
+- 簡単なテスト an easy test
+- 難しいテスト a difficult test
+- 部屋は静かで、きれいだ。 The room is quiet and clean.
+- 部屋は広くて、きれいだ。 The room is big and clean.
+
+難しいだった, 難しいなテスト and 広いで are wrong. So is 難しいじゃない when you mean "it isn't difficult". You'll get the right endings one at a time, starting with くない in the next lesson.
+
+The na-adjectives whose kana ends in い do use the forms of だ:
+
+- 花はきれいだった。 The flowers were pretty.
+- トムは有名じゃない。 Tom isn't famous.
+- 学校は嫌いだった。 I hated school.
 
 ## Examples
 
@@ -124,7 +141,7 @@ I-adjectives have endings of their own, so "isn't expensive" is 高くない, "w
 
 1. じゃない can also be "isn't it?", depending on how your voice goes: いいじゃない？, that's nice, isn't it?
 2. The で in ではない is the same で as in 父は医者で.
-3. There's another で that means "at", "by" or "with". It goes after nouns too, but it isn't a form of だ.
+3. There's another で that means "at", "by", "with" or "because of". It goes after nouns too, but it isn't a form of だ.
 4. 同じ, same, ends a sentence like a na-adjective but takes no な before a noun: 同じ本, the same book.
 
 ## Further reading

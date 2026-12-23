@@ -63,7 +63,19 @@ With く the adjective says how someone does something or how something happens,
 - 先生は優しく話した。 The teacher spoke kindly.
 - 雨が強く降った。 It rained hard.
 
-短い答えた is wrong. 早い, early, works like this too: 今朝は早く起きた, I got up early this morning.
+短い答えた is wrong.
+
+It can also be how something turns out when you've done it:
+
+- 名前は大きく書いた。 I wrote my name big.
+- ケーキは小さく切った。 I cut the cake up small.
+- 髪は短く切った。 I cut my hair short.
+
+早い, early, becomes 早く, and that one is about when:
+
+- 今朝は早く起きた。 I got up early this morning.
+- 昨日は早く寝た。 I went to bed early yesterday.
+- 明日は早く帰る。 I'm going home early tomorrow.
 
 ## ければ, if
 
@@ -77,7 +89,7 @@ For "if it isn't", start from くない and change its last い. 安くない be
 - 寒くなければ、行く。 I'll go if it isn't cold.
 - 忙しくなければ、トムも来る。 Tom will come too if he isn't busy.
 
-Japanese has other words for "if", and choosing between them comes later.
+Japanese has a few other ways to say "if". They have lessons of their own later.
 
 ## いい, good
 
@@ -91,13 +103,25 @@ Japanese has other words for "if", and choosing between them comes later.
 - よく well
 - よければ if it's good
 
-いくない and いかった are wrong. In a sentence:
+いくない and いかった are wrong. Here they are in sentences:
 
 - 今日は天気がよくない。 The weather isn't good today.
 - 映画はとてもよかった。 The movie was really good.
+- 昨日は天気がよくなかった。 The weather wasn't good yesterday.
+- 今日は天気がよくて、暖かい。 The weather's good today, and it's warm.
+- 昨日はよく寝た。 I slept well last night.
 - 天気がよければ、行く。 I'll go if the weather's good.
 
-かっこいい, cool, has いい in it, so it does the same: かっこよくない, かっこよかった. かわいい, cute, only looks as if it does. It's regular: かわいくない, かわいかった.
+かっこいい, cool, has いい in it, so it changes the same way. かわいい, cute, only looks as if it does. It's a regular i-adjective:
+
+- かっこよくない isn't cool
+- かわいくない isn't cute
+- かっこよかった was cool
+- かわいかった was cute
+- かっこよくて cool and...
+- かわいくて cute and...
+
+かっこいくない is wrong, and so is かわよくない.
 
 ## Not for na-adjectives
 
@@ -109,6 +133,12 @@ Na-adjectives use the forms of だ. Here are the two kinds side by side:
 - この店は静かだった。 This place was quiet.
 - この店は安くて、おいしい。 This place is cheap and the food's good.
 - この店は静かで、おいしい。 This place is quiet and the food's good.
+- 父は優しく話す。 My father speaks kindly.
+- 父は静かに話す。 My father speaks quietly.
+- 安ければ、入る。 I'll go in if it's cheap.
+- 静かなら、入る。 I'll go in if it's quiet.
+
+The last four show what na-adjectives have in place of く and ければ. It's に for how you do something, and なら for "if".
 
 安いだった and 安いで are wrong, and so is 安いじゃない when you mean "it isn't cheap".
 
@@ -138,9 +168,40 @@ And so does くなかった:
 - 安くなかった車 a car that wasn't cheap
 - おいしくなかったケーキ a cake that wasn't delicious
 
+Na-adjectives do this as well. Only the plain one needs な:
+
+- 静かな町 a quiet town
+- 静かじゃない町 a town that isn't quiet
+- 静かだった町 a town that was quiet
+- 静かじゃなかった町 a town that wasn't quiet
+
+静かだったな町 is wrong.
+
 ## Being polite
 
-です goes after any of the four that can end a sentence: 高いです, 高くないです, 高かったです and 高くなかったです, with 高くありません as the stiffer way to say "isn't".
+Four of these forms can end a sentence. To be polite, put です after them:
+
+- この本は難しいです。 This book is difficult.
+- この本は難しくないです。 This book isn't difficult.
+- この本は難しかったです。 This book was difficult.
+- この本は難しくなかったです。 This book wasn't difficult.
+
+です never changes here. 難しいでした is wrong.
+
+For the two with ない there's a stiffer way, which you'll mostly see in writing. ない becomes ありません, and なかった becomes ありませんでした:
+
+- この本は難しくありません。 This book is not difficult.
+- この本は難しくありませんでした。 This book was not difficult.
+- 部屋は大きくありません。 The room is not big.
+- 部屋は大きくありませんでした。 The room was not big.
+- 今日は暑くありません。 It is not hot today.
+- 昨日は暑くありませんでした。 It was not hot yesterday.
+
+くて, く and ければ don't end the sentence, so they stay as they are. The polite part goes on whatever comes last:
+
+- この店は安くて、おいしいです。 This place is cheap and the food's good.
+- 今朝は早く起きました。 I got up early this morning.
+- 寒ければ、行きません。 I won't go if it's cold.
 
 ## Examples
 

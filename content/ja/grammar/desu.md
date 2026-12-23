@@ -107,13 +107,27 @@ A lot of learners say 高いでした. It's wrong, and so is 高かったでし�
 - 父は先生じゃありませんでした。 My father wasn't a teacher.
 - テストは簡単じゃありませんでした。 The test wasn't easy.
 
+It's the same for ではありません, so the most formal version is 父は先生ではありませんでした. And it's the same for くありません:
+
+- 昨日は寒くありませんでした。 It was not cold yesterday.
+- 父は忙しくありませんでした。 My father was not busy.
+- 映画は面白くありませんでした。 The movie was not interesting.
+
 ## The rest of the sentence stays plain
 
-です goes at the end of the sentence, or at the end of the half before "but" or "because". な and で stay as they are:
+です goes at the end of the sentence. な and で stay as they are:
 
 - 静かな部屋です。 It's a quiet room.
 - 父は医者で、母は先生です。 My father's a doctor and my mother's a teacher.
 - 部屋は静かで、きれいです。 The room is quiet and clean.
+
+When you join two sentences with a word like が, "but", you'll often hear です at the end of each half:
+
+- 高いですが、おいしいです。 It's expensive, but it's delicious.
+- 小さいですが、静かです。 It's small, but it's quiet.
+- 古いですが、きれいです。 It's old, but it's clean.
+
+This isn't the が of お金がない. It goes after a whole sentence, and the other one goes after a noun.
 
 ## Not after 行く or 行った
 
@@ -122,6 +136,12 @@ A lot of learners say 高いでした. It's wrong, and so is 高かったでし�
 - 行きます。 I'm going.
 - 食べます。 I'll eat it.
 - 読みます。 I'll read it.
+
+The past of ます is ました:
+
+- 行きました。 I went.
+- 食べました。 I ate it.
+- 読みました。 I read it.
 
 You will hear です after a verb with ない, though:
 

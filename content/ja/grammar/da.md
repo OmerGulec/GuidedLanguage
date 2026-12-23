@@ -22,6 +22,12 @@ When you do say who or what you're talking about, it goes first, with は after 
 
 は is the next lesson. The "is" in these sentences is still だ, at the end.
 
+だ can be about something that hasn't happened yet, too. The word for when it is tells you:
+
+- 明日は休みだ。 I'm off tomorrow.
+- 来週はテストだ。 There's a test next week.
+- 誕生日は来月だ。 My birthday's next month.
+
 ## Describing words
 
 Some of the words that say what something is like take だ too, just as a noun does:
@@ -84,13 +90,19 @@ You'll also hear it when someone has just noticed something:
 - あ、虹だ！ Oh, a rainbow!
 - あ、トムだ！ Oh, it's Tom!
 
-あ、雨！ is fine too.
+あ、雨！, あ、虹！ and あ、トム！ are fine too.
 
-Ending on だ and nothing else can sound blunt in a conversation, and men do it more than women. With よ or ね after it, it sounds friendly. よ is for telling someone something, and ね is for when you think they'll agree:
+Ending on だ and nothing else can sound blunt in a conversation, and men do it more than women. With よ or ね after it, it sounds friendly. よ is for telling someone something:
 
 - 学生だよ。 I'm a student.
+- 本当だよ。 It's true.
+- 簡単だよ。 It's easy.
+
+ね is for when you think they'll agree:
+
 - 雨だね。 It's raining, isn't it?
 - きれいだね。 It's pretty, isn't it?
+- 静かだね。 It's quiet, isn't it?
 
 So if a friend asks what you do, say 学生 or 学生だよ.
 
@@ -104,10 +116,9 @@ In formal writing だ isn't blunt. It sounds neutral there, because writers who 
 
 ## Notes
 
-1. With a word for a time that hasn't come yet, だ can be "will be": 来週はテストだ, there'll be a test next week.
-2. だ also turns up inside longer sentences and at the start of new ones: だから, so; だけど, but.
-3. A sentence with である looks like this: 日本は島国である, Japan is an island country.
-4. Grammars call だ the copula. In Japanese school grammar it's 断定の助動詞, the auxiliary verb of assertion, and na-adjectives are 形容動詞.
+1. だ also turns up inside longer sentences and at the start of new ones: だから, so; だけど, but.
+2. A sentence with である looks like this: 日本は島国である, Japan is an island country.
+3. Grammars call だ the copula. In Japanese school grammar it's 断定の助動詞, the auxiliary verb of assertion, and na-adjectives are 形容動詞.
 
 ## Further reading
 

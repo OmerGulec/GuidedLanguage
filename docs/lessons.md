@@ -27,7 +27,7 @@ uses of the same word are other lessons; name one in a note at most.
 - Say why, where there is a why, and show the mistake learners make, marked as wrong in words ("誰は来た is wrong").
 - Give the neighbour it gets mixed up with its own section, with paired sentences that differ only there.
 - How a form is made comes before how it is used, with every kind of word it applies to.
-- Length follows the point: と "and" is short, は is not.
+- Length follows how deep the point is, in the owner's words above. Cut a line for repeating another or saying nothing, not to save length.
 
 What the first checker kept finding, so look for it before handing a lesson in:
 

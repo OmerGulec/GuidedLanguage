@@ -30,7 +30,13 @@ The last い turns into く, and then comes ない. 高い becomes 高くない.
 - 今日は寒くない。 It isn't cold today.
 - 私は忙しくない。 I'm not busy.
 
-One is irregular. いい, good, becomes よくない, not いくない.
+One is irregular. いい, good, becomes よくない:
+
+- 天気はよくない。 The weather isn't good.
+- この店はよくない。 This place isn't any good.
+- それはよくない。 That's not good.
+
+いくない is wrong.
 
 Learners often say 高いじゃない for "it isn't expensive". If you hear a Japanese person say it, they mean "it's expensive, isn't it!".
 
@@ -81,6 +87,22 @@ It can just as well be about what isn't going to happen:
 
 Nothing in the verb tells you which. A word like 今日 or 明日 usually does.
 
+## Not very, and not at all
+
+あまり goes with ない, and together they mean "not very" or "not much":
+
+- この本はあまり難しくない。 This book isn't very difficult.
+- 駅はあまり近くない。 The station isn't very close.
+- 私はあまり飲まない。 I don't drink much.
+
+With 全然 it's "not at all":
+
+- この本は全然難しくない。 This book isn't difficult at all.
+- 今日は全然寒くない。 It isn't cold at all today.
+- トムは全然話さない。 Tom doesn't talk at all.
+
+You still need the ない. あまり難しい is wrong for "not very difficult".
+
 ## No だ after ない
 
 ない ends in い, and it acts like an i-adjective. So だ can't go after it:
@@ -107,7 +129,11 @@ For people and animals the verb is いる, and its "not" is いない:
 - 客がいない。 There aren't any customers.
 - 子供がいない。 There aren't any children.
 
-"Tom isn't here" is トムはいない. He gets は because you both know who Tom is, and you're saying something about him.
+If it's someone or something you both know about, it gets は, because you're saying something about it:
+
+- トムはいない。 Tom isn't here.
+- 先生はいない。 The teacher isn't here.
+- 車はない。 The car isn't here.
 
 ## When ない isn't "not"
 
@@ -117,7 +143,11 @@ Some i-adjectives happen to end in ない:
 - 汚い (きたない) dirty
 - 少ない (すくない) few
 
-You make these negative like any other i-adjective: 危なくない, not dangerous.
+You make these negative like any other i-adjective:
+
+- 危なくない not dangerous
+- 汚くない not dirty
+- 少なくない quite a few
 
 ## Examples
 
@@ -128,9 +158,8 @@ You make these negative like any other i-adjective: 危なくない, not dangero
 ## Notes
 
 1. With your voice going up, ない is often an invitation, 行かない？, want to go?, or asks someone to agree, 寒くない？, isn't it cold?
-2. あまり with ない is "not very", and 全然 is "not at all": あまり高くない, not very expensive; 全然高くない, not expensive at all.
-3. In rough speech ない becomes ねえ: 知らねえ, dunno.
-4. School grammar splits ない in two. After a verb it's an auxiliary verb (助動詞), and after じゃ or く it's an adjective (形容詞).
+2. In rough speech ない becomes ねえ: 知らねえ, dunno.
+3. School grammar splits ない in two. After a verb it's an auxiliary verb (助動詞), and after じゃ or く it's an adjective (形容詞).
 
 ## Further reading
 

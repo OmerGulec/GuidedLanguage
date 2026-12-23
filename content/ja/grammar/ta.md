@@ -30,7 +30,13 @@ Take off the last い and put かった there. 高い becomes 高かった.
 - 父は忙しかった。 My father was busy.
 - 映画は面白かった。 The movie was interesting.
 
-いい is irregular here too. It becomes よかった, not いかった.
+いい is irregular here too. It becomes よかった:
+
+- 天気はよかった。 The weather was good.
+- 旅行はよかった。 The trip was good.
+- 昔はよかった。 Things were better in the old days.
+
+いかった is wrong.
 
 The "was" is already in かった, so you don't need だ or だった as well. 高いだった is wrong, and so is 高かっただ. With きれい it's the opposite, because it's a na-adjective: きれいだった is right and きれかった is wrong.
 
@@ -112,6 +118,22 @@ And you use it when something has changed and you're in the new state now. Engli
 
 You got tired, and you still are, so Japanese says 疲れた.
 
+## When you find something, or remember it
+
+You also say た at the moment you find what you were looking for, even though it's right there in front of you:
+
+- あった！ There it is! (You've found your keys.)
+- いた！ There you are! (You've found your friend in the crowd.)
+- ここだった！ This is the place! (You've found the shop.)
+
+あった is the past of ある, and いた is the past of いる.
+
+だった can show that something has just come back to you. It isn't in the past, but you knew it before:
+
+- 会議は三時だった！ Oh no, the meeting's at three!
+- 傘は車の中だった！ Oh right, my umbrella's in the car!
+- 今日は水曜日だった！ Oh, today's Wednesday!
+
 You'd say all of these to family and friends. The polite versions come with です and ます.
 
 ## Examples
@@ -122,11 +144,9 @@ You'd say all of these to family and friends. The polite versions come with で�
 
 ## Notes
 
-1. When you find what you were looking for, you say あった！, there it is! It's the past of ある.
-2. だった can also show that you've just remembered something you knew: そうだ、今日は休みだった！, oh right, I'm off today!
-3. You'll also see んだ after a whole word, as in 行くんだ or 高いんだ. That one isn't past.
-4. A past form can go in front of a noun to describe it: 昨日見た映画, the movie I saw yesterday.
-5. Grammars call た the past tense auxiliary verb (助動詞).
+1. You'll also see んだ after a whole word, as in 行くんだ or 高いんだ. That one isn't past.
+2. A past form can go in front of a noun to describe it: 昨日見た映画, the movie I saw yesterday.
+3. Grammars call た the past tense auxiliary verb (助動詞).
 
 ## Further reading
 
