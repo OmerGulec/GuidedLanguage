@@ -156,13 +156,37 @@ What to write, in this order:
    "any lesson prior to last night's polished approach is null and void". For `te-morau`, `te.and` and `te.cause` read
    `docs/brainstorm/2026-12-23/lesson-texts.md` first.
 
-The work is in groups, as in "The batch of 25". Commit each group once its lessons are read and the checks pass, and mark it done in the
+How a group goes, changed after the first round (in "The batch of 25" the writer corrected its own lessons):
+
+1. One writer, with "Prompt for a writer". The guides' pages are already saved, for all groups; list the folder and name the ones that fit.
+2. One checker, new, with "Prompt for a checker". It changes nothing yet.
+3. The session reads the findings at once and tells the same checker (`SendMessage`) which to follow and how to settle the open ones, and the
+   checker corrects the lessons. An agent's saved context lasts about five minutes; writers who waited longer for their checker had to
+   load everything again, about 12% of the first round's cost.
+4. Nobody else checks the corrections, so the session reads every lesson and holds each new claim in the changes against the guides' pages. A
+   section that is wholly new goes to another agent.
+
+The owner, on that: "can a model that just wrote a section a minute ago fact check itself meaningfully?" Only partly: in the first round
+each writer had read its lessons again before handing them in, and new checkers still found 38 to 57 points a group.
+
+A chat costs more the longer it gets, since each step reads all of it again: the first round took it from 120,000 tokens to 400,000. So each
+5-hour window gets a new chat, which starts from this page and nothing else. Few and full messages; end the turn while agents work.
+
+Settled in the first round, to keep to in the rest:
+
+- A form page is shown above every lesson on its form, so it has no "first" or "later" lesson, and one example for a use that has a lesson.
+- 知る is "find out, know", 知らない "don't know". Pairs like 着る and 切る "look the same in kana". A "row" is か, き, く, け, こ, so a last kana
+  "changes to the one with an あ sound". 要る is written いる beside other verbs, and 要る, 要らない where it is taught (`ga.object`).
+- 来る is for coming to where you are now, 行く for going away from it, even where English says "come".
+- Pieces learnt whole before their lesson: てもらえませんか, てくれない？, たいと言っている, のはやめましょう, 行こう, 食べよう, 帰ろう.
+
+Commit each group once its lessons are read and the checks pass, and mark it done in the
 table below in the same commit, so that whoever picks the run up knows where it is. After each round of groups, add its promises to the table above
 and check that every "later" and "you've seen" in the new lessons is true.
 
 When to stop:
 
-- Read `get_usage` (the session tools) before starting any group. A group costs about 11 points of a 5-hour limit and 2 of the week's from
+- Read `get_usage` (the session tools) before starting any group. A group costs about 12 points of a 5-hour limit and 2 of the week's from
   start to finish, so count the ones in flight at that. Start none that would take the 5-hour limit past 85% or the week's past 90%.
 - Then finish the groups in flight, commit, and set `CronCreate` with `recurring: false` for a few minutes after the limit that stopped it
   resets. It wakes the same session, and only while the app is open and the PC awake: the owner turns on "Keep awake for this session".
@@ -172,8 +196,8 @@ When to stop:
 How it goes: the first window, 23 December 13:20 to 14:00, did groups 0 to 6, 28 lessons, from 2% to about 86% of the 5-hour limit and from 34% to
 49% of the week's. One writer and one new checker a group; a checker finds 40 to 55 points, nearly all worth following.
 
-At the batch's rate the whole takes about 360 points of 5-hour limits, so five windows, and about 65 of a week's. On 23 December at 13:15
-(this PC's clock) the week stood at 34%, resetting on 25 December at 13:00: about 150 lessons fit before 90%, the rest after the reset.
+After that round 146 lessons are left. At its rate they take about 440 points of 5-hour limits and 73 of a week's. The week's limit resets on
+25 December at 13:00, this PC's clock.
 
 The groups, items that get mixed up together; the guides' pages for all of them are saved in `data/guides/`. 0 is the form pages and the gaps.
 
@@ -240,11 +264,11 @@ The app shows new lessons only once the pack is built again, which on the stick 
 > the items before this one in `seed-order.txt`: list each place where you would have to work out a rule from examples that differ in
 > kind, where a rule has fewer than three examples, or where a question is left open. (3) As the owner: quote each line that sounds
 > like a machine wrote it, or says nothing. (4) Where the lessons contradict each other or `wa.topic.md` and `ga.subject.md`. Change none of
-> the project's files, fetch nothing, start no agents. Write to the file FINDINGS a numbered list for each lesson, worst first, each
+> the project's files for now, fetch nothing, start no agents: you'll be told afterwards which findings to correct. Write to the file FINDINGS a numbered list for each lesson, worst first, each
 > with the line quoted and what to do about it. Leave out praise and anything that is fine. Reply with the number of findings only.
 
 ## Running things on the stick
 
 - `F:\Tools\uv\uv.exe run --offline ...` from `server/`, with `$env:PYTHONUTF8 = '1'`; the scripts in `docs/` also need `$env:PYTHONPATH = '.'`.
-- `docs/brainstorm/2026-12-23/checks.ps1` runs the checks of `CLAUDE.md` side by side, in about half a minute.
+- In `docs/brainstorm/2026-12-23/`: `checks.ps1` runs the checks of `CLAUDE.md` side by side, in about 20 seconds; `commit-group.ps1` runs them,
 - Git is `F:\Tools\Git\cmd\git.exe`; commit with `-c user.name=Claude -c user.email=noreply@anthropic.com`. Don't push without the owner's yes.
