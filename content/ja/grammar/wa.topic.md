@@ -10,53 +10,97 @@ after = ["sentence-shape"]
 
 - 私は学生だ。 I'm a student.
 - トムは来る。 Tom's coming.
+- 母は元気だ。 My mother's doing well.
 
 You'll often see は explained as "as for": as for me, I'm a student. That gives you the idea, but nobody talks like that in English, and Japanese uses は constantly. In a normal translation it usually disappears.
 
 ## は doesn't mean "is"
 
-In 私は学生だ it's easy to read は as "am". The "am" is だ, at the end. You can see it here:
+In 私は学生だ it's easy to read は as "am". The "am" is だ, at the end. These make it easier to see:
 
 - 今日は雨だ。 It's raining today.
+- 明日はテストだ。 I've got a test tomorrow.
+- 私はコーヒーだ。 I'll have coffee.
 
-Today isn't rain. You're talking about today, and what you have to say about it is "rain".
+Today isn't rain. You're talking about today, and what you have to say about it is "rain". The last one is how you'd order in a café when everyone's saying what they want. You're not claiming to be a coffee.
 
 ## What can be a topic
 
-Often it's the person doing something, like Tom above. It can also be a time, a place, or a thing somebody does something to:
+Often it's the person doing something, like Tom above. It can also be a time:
 
 - 日曜日は休みだ。 I'm off on Sundays.
-- 東京は大きい。 Tokyo is big.
-- コーヒーはもう飲んだ。 I've already had my coffee.
+- 今日は忙しい。 I'm busy today.
+- 夏は暑い。 Summers are hot.
 
-The coffee didn't drink anything in that last one. You did. It goes in front of は because coffee is what the conversation is about, maybe because someone offered you a cup.
+Or a place:
+
+- 東京は大きい。 Tokyo is big.
+- ここは静かだ。 It's quiet here.
+- 駅は近い。 The station's close.
+
+Or a thing somebody does something to:
+
+- コーヒーはもう飲んだ。 I've already had my coffee.
+- 宿題はもうやった。 I've already done my homework.
+- その映画は昨日見た。 I saw that movie yesterday.
+
+The coffee didn't drink anything. You did. It goes in front of は because coffee is what the conversation is about, maybe because someone offered you a cup.
 
 ## They have to know what you mean
 
-You can only make something the topic if the other person knows what you're talking about. Maybe it came up a minute ago, maybe you can both see it, or maybe it's something everybody knows, like the moon:
+You can only make something the topic if the other person knows what you're talking about. It might be something everybody knows:
 
 - 月は丸い。 The moon is round.
+- 空は青い。 The sky is blue.
+- 日本は島国だ。 Japan is an island country.
+
+Or something you can both see. You could say these while pointing or holding the thing up:
+
 - これは何？ What's this?
+- それは高い。 That's expensive.
+- この犬は大きい。 This dog is big.
 
-You could say the second one while holding the thing up. They can see it, so it's fine as a topic. What it is comes after は, because that's the part you don't know.
+In the first one, what it is comes after は, because that's the part you don't know.
 
-Something they haven't heard of yet normally comes in with が first, and gets は after that:
+Or it came up a moment ago. Something they haven't heard of yet normally comes in with が first, and gets は after that:
 
 - 犬がいる。犬は白い。 There's a dog. The dog is white.
+- 女の人が来た。女の人は医者だった。 A woman came. The woman was a doctor.
+- 箱があった。箱は空だった。 There was a box. The box was empty.
 
 English does nearly the same thing with "a dog" and then "the dog". が has its own lesson soon.
 
-This is also why は doesn't go after question words like 誰, who. If you're asking who it is, it can't be something you both know already. "Who's coming?" is 誰が来る？, with が.
+This is also why は doesn't go after question words like 誰, who. If you're asking who it is, it can't be something you both know already. They take が:
+
+- 誰が来る？ Who's coming?
+- 何がおかしい？ What's so funny?
+- どれが安い？ Which one's cheap?
+
+誰は来る is wrong, and so are 何は and どれは.
 
 ## Leaving it out
 
 Once it's clear what you're talking about, Japanese stops saying it. English puts in "he" or "it" instead. Japanese puts in nothing:
 
 - トムは学生だ。とても元気だ。 Tom is a student. He's full of energy.
+- 母は先生だ。毎日忙しい。 My mother's a teacher. She's busy every day.
+- これは新しい本だ。とても面白い。 This is a new book. It's really good.
 
-It works from the very first sentence too, if the topic is obvious. When you introduce yourself, 田中です, "I'm Tanaka", is enough. Nobody will think you mean someone else.
+It works from the very first sentence too, if the topic is obvious:
 
-Most learners start every sentence with 私は, because English needs its "I". It's correct Japanese, but do it every time and it sounds like you keep bringing the conversation back to yourself. Say 私は when you're switching to you, and then drop it.
+- 田中です。 I'm Tanaka.
+- 眠い。 I'm sleepy.
+- もう食べた？ Have you eaten yet?
+
+You're introducing yourself in the first one, so nobody will think you mean someone else.
+
+Most learners start every sentence with 私は, because English needs its "I":
+
+- 私は学生だ。私は二十歳だ。私は元気だ。 I'm a student. I'm twenty. I'm well.
+
+It's correct Japanese, but it sounds like you keep bringing the conversation back to yourself. Say 私は when you're switching to you, and then drop it:
+
+- 私は学生だ。二十歳だ。元気だ。 I'm a student. I'm twenty. I'm well.
 
 ## Examples
 
