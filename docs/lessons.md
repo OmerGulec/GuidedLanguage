@@ -116,16 +116,14 @@ A lesson may point to a later one only if that item will cover the point. Whoeve
 
 | Item | Promised by | What |
 |---|---|---|
-| demo.even | nai, mo.also | 誰でも and 何でも, anyone and anything | how each kind of verb makes ない |
-| ga.object | the form page `ga.md` | 好き and わかる with が; o.object already shows them |
-| wa.contrast | wa.topic | 肉は食べない |
-| to.quote | toka | 行くと言ってた |
+| demo.even | nai, mo.also | 誰でも and 何でも, anyone and anything |
+| to.quote | toka, tai | 行くと言ってた; 帰りたいと言っている, learnt so far as one piece |
+| potential | ga.object | 泳げる, can swim, and が with it |
 | ka.or | ka.question | コーヒーか紅茶 |
 | ga-but | the form page `ga.md`, desu | 高いですが、おいしいです |
 | ba, tara.if, nara, to-conditional.whenever | i-adjective-forms | the other ways to say "if" |
 | giving-receiving | ni.target, te-kudasai | くれる, giving to you; もらう |
 | te-hoshii | tai, tagaru | トムに来てほしい, I want Tom to come: に on the person |
-| tagaru | ga.object, tai | ほしがる and たがる, what someone else wants |
 | you-ni-naru | ni.result | 飲むようになった, started drinking |
 | tame.purpose | ni.purpose | 休むために座った, I sat down to rest |
 | volitional-form | volitional.invite, verb-classes | 行こう, 食べよう, 帰ろう; 行こうか to a friend |
@@ -171,6 +169,9 @@ When to stop:
 - On waking, read `get_usage` again before going on; if the limit has not reset, set the timer again.
 - If an agent is cut off by a limit, continue the same one with `SendMessage` after the reset.
 
+How it goes: the first window, 23 December 13:20 to 14:00, did groups 0 to 6, 28 lessons, from 2% to about 86% of the 5-hour limit and from 34% to
+49% of the week's. One writer and one new checker a group; a checker finds 40 to 55 points, nearly all worth following.
+
 At the batch's rate the whole takes about 360 points of 5-hour limits, so five windows, and about 65 of a week's. On 23 December at 13:15
 (this PC's clock) the week stood at 34%, resetting on 25 December at 13:00: about 150 lessons fit before 90%, the rest after the reset.
 
@@ -184,7 +185,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 3 | masu-stem, ni.purpose, masu, volitional.invite, masen-ka | 23 Dec |
 | 4 | te-ta, nai-form, te.and, te.cause, te-kudasai | 23 Dec |
 | 5 | teiru.ongoing, teiru.state, teiru.habit, transitivity | 23 Dec |
-| 6 | ga.object, tai, tagaru, adverbial, wa.contrast | |
+| 6 | ga.object, tai, tagaru, adverbial, wa.contrast | 23 Dec |
 | 7 | to.quote, tte.quote, tte.topic, toiu.called, toiu.content | |
 | 8 | kara.because, node, kedo, ga-but, shi | |
 | 9 | ka.or, dake, shika, mo.even, demo.even | |
