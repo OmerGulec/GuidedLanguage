@@ -213,7 +213,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 5 | teiru.ongoing, teiru.state, teiru.habit, transitivity | 23 Dec |
 | 6 | ga.object, tai, tagaru, adverbial, wa.contrast | 23 Dec |
 | 7 | to.quote, tte.quote, tte.topic, toiu.called, toiu.content | |
-| 8 | kara.because, node, kedo, ga-but, shi | |
+| 8 | kara.because, node, kedo, ga-but, shi | 23 Dec |
 | 9 | ka.or, dake, shika, mo.even, demo.even | |
 | 10 | yori, hou-ga, hou-ga-ii, hodo, kurai | 23 Dec |
 | 11 | darou.guess, darou.confirm, janai, kamoshirenai, na-final, kana | |
