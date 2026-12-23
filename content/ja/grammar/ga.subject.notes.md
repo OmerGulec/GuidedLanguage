@@ -127,3 +127,7 @@ Summary of what a beginner who follows the rules gets wrong: naming a thing in s
 ## The owner's reading (4 December 2026)
 
 The owner found the Look-alikes sections of the first lessons cryptic: paragraphs opening on bold labels made a set of notes out of what should be explanation. Its points now sit where they belong, in plain sentences: は is a section headed が and は, with both in one sentence at its end; the later use with 好き and 分かる is left to the form page, which is shown above the lesson and already says it. The content is unchanged, so the check above still holds.
+
+## Rewritten (23 December 2026)
+
+The owner asked for the tone of Tofugu, Imabi and Bunpro, and for more than a summary. The page was written again from the same sources, read again that day, with Bunpro's page added; the points agreed above are unchanged. The examples in the text are ours, but for well-known ones every guide uses (象は鼻が長い, 月はきれいだ against 月がきれいだ). No second model checked this version.

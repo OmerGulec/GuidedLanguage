@@ -6,37 +6,74 @@ key = "Marks what the sentence is about; the rest says something about it: 私�
 after = ["sentence-shape"]
 +++
 
-The word before は is what the sentence is about, and the rest says something about it.
+は goes after the thing you're talking about. That thing is called the topic, and the rest of the sentence says something about it.
 
-私は学生だ。 I am a student.
+- 私は学生だ。 I'm a student.
+- トムは来る。 Tom's coming.
 
-## How it is built
+You'll often see は explained as "as for": as for me, I'm a student. That gives you the idea, but nobody talks like that in English, and Japanese uses は constantly. In a normal translation it usually disappears.
 
-The topic, then は, then what you say about it: 私は学生だ.
+## は doesn't mean "is"
 
-は comes after the word it marks. 私は is close to "as for me" with the order turned round, but English rarely says "as for": it just starts with the topic, "I am a student".
+In 私は学生だ it's easy to read は as "am". The "am" is だ, at the end. You can see it here:
 
-The sentence usually ends with what it says about the topic: 学生だ, (am) a student; 暑い, (is) hot; 来る, comes. Small words such as か, よ and ね can still follow.
+- 今日は雨だ。 It's raining today.
 
-The topic is usually something the listener already knows of, or something you are turning the talk to: 夏は暑い, summer is hot. It need not be the one doing anything: 今日は雨だ, it's rainy today. Something new to the talk usually comes in with が instead, which you will meet in a few days, and after that it is named with は. Both can follow the one who does or is something, and English often translates them alike.
+Today isn't rain. You're talking about today, and what you have to say about it is "rain".
 
-Once the topic is clear, it is left out until the talk moves on. Japanese leaves out whatever is clear, most of all the person or thing a sentence is about. Asked 学生？, (are you a) student?, you can answer just 学生, (I'm a) student, with no 私は.
+## What can be a topic
+
+Often it's the person doing something, like Tom above. It can also be a time, a place, or a thing somebody does something to:
+
+- 日曜日は休みだ。 I'm off on Sundays.
+- 東京は大きい。 Tokyo is big.
+- コーヒーはもう飲んだ。 I've already had my coffee.
+
+The coffee didn't drink anything in that last one. You did. It goes in front of は because coffee is what the conversation is about, maybe because someone offered you a cup.
+
+## They have to know what you mean
+
+You can only make something the topic if the other person knows what you're talking about. Maybe it came up a minute ago, maybe you can both see it, or maybe it's something everybody knows, like the moon:
+
+- 月は丸い。 The moon is round.
+- これは何？ What's this?
+
+You could say the second one while holding the thing up. They can see it, so it's fine as a topic. What it is comes after は, because that's the part you don't know.
+
+Something they haven't heard of yet normally comes in with が first, and gets は after that:
+
+- 犬がいる。犬は白い。 There's a dog. The dog is white.
+
+English does nearly the same thing with "a dog" and then "the dog". が has its own lesson soon.
+
+This is also why は doesn't go after question words like 誰, who. If you're asking who it is, it can't be something you both know already. "Who's coming?" is 誰が来る？, with が.
+
+## Leaving it out
+
+Once it's clear what you're talking about, Japanese stops saying it. English puts in "he" or "it" instead. Japanese puts in nothing:
+
+- トムは学生だ。とても元気だ。 Tom is a student. He's full of energy.
+
+It works from the very first sentence too, if the topic is obvious. When you introduce yourself, 田中です, "I'm Tanaka", is enough. Nobody will think you mean someone else.
+
+Most learners start every sentence with 私は, because English needs its "I". It's correct Japanese, but do it every time and it sounds like you keep bringing the conversation back to yourself. Say 私は when you're switching to you, and then drop it.
 
 ## Examples
 
-- トムはいつでも明るい。 Tom is always cheerful. (Tatoeba 2694313)
+- ここは病院です。 This is a hospital. (Tatoeba 2604697)
 - うちは４人家族だよ。 We are a family of four. (Tatoeba 10637406)
 - コーヒーは熱いのが好きだ。 I like coffee hot. (Tatoeba 224900)
 
 ## Notes
 
-1. Grammars call は a particle (助詞), a small word that follows another and shows its part in the sentence. What it marks is the topic (主題). The part at the end, a noun with だ, an adjective or a verb, is the predicate (述語).
-2. は can also set one thing against others: 肉は食べない, meat (at least) I don't eat. That is a later use.
-3. A question word is usually not followed by は. "Who is coming?" is 誰が来る？, with が.
-4. The topic can be more than one word: この本は, this book. In writing, a comma sometimes follows は where a speaker would pause: 私は、学生だ.
+1. は can also set one thing against others: 肉は食べない, I don't eat meat (but I do eat other things). That's a later lesson.
+2. は can follow some other particles, as in 日本では, in Japan. It never follows が. When a word would have both, you only get は.
+3. In writing there's sometimes a comma after は, where a speaker would pause: 私は、学生だ.
+4. In grammar books the topic is 主題.
 
 ## Further reading
 
-- Tae Kim, [The 「は」 topic particle](https://guidetojapanese.org/learn/grammar/particlesintro)
 - Tofugu, [Particle は: Topic Marker](https://www.tofugu.com/japanese-grammar/particle-wa/)
+- Bunpro, [は](https://bunpro.jp/grammar_points/%E3%81%AF)
+- Tae Kim, [The 「は」 topic particle](https://guidetojapanese.org/learn/grammar/particlesintro)
 - Imabi, [The Particle は I: The Topic/Contrast Marker](https://imabi.org/the-particle-wa-%e3%81%af-i-the-topic-contrast-marker/)
