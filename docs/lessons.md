@@ -116,25 +116,19 @@ A lesson may point to a later one only if that item will cover the point. Whoeve
 
 | Item | Promised by | What |
 |---|---|---|
-| potential | ga.object | 泳げる, can swim, and が with it |
-| ba, tara.if, nara, to-conditional.whenever | i-adjective-forms | the other ways to say "if" |
 | giving-receiving | ni.target, te-kudasai | くれる, giving to you; もらう |
 | te-hoshii | tai, tagaru | トムに来てほしい, I want Tom to come: に on the person |
-| you-ni-naru | ni.result | 飲むようになった, started drinking |
+| you-ni-naru | ni.result, koto-ni-naru | 飲むようになった, started drinking: a change, often little by little, where ことになった is an arrangement |
+| you-ni-suru | you-to-suru, koto-ni-suru | 水を飲むようにしている, I try to; 怒らないようにする, try not to; beside ことにしている, a rule of your own. Learnt so far as one piece |
+| nagara | mama | doing two things at once, where 歩いたまま食べた sounds wrong |
+| passive-form, passive.direct | potential-form | 食べられる, is eaten, the same form as "can eat" |
+| noni.despite | ba, tara.if, tara.discovery, ba-ii | のに on the end, for what a pity it is: 買ったのに, 安ければいいのに. Learnt so far as one piece |
 | tame.purpose | ni.purpose | 休むために座った, I sat down to rest |
-| volitional-form | volitional.invite, verb-classes, kana, shi | 行こう, 食べよう, 帰ろう; 行こうか to a friend; 帰ろうかな |
-| you-to-omou | to.quote | 帰ろうと思う for your own plans, where 帰ると思う is a guess about yourself |
 | wake.not | long-modifiers | わけではない, "not necessarily", learnt so far as one piece |
-| toki, mae-ni | relative.gap | た in a clause means it has happened by the time of the main verb: 行く時 beside 行った時 |
-| ba-ii | hou-ga-ii | ばよかった beside ほうがよかった, two ways to say "should have" |
-| tara-dou | hou-ga-ii | たらどう, lighter than ほうがいい |
 | na-prohibition | na-final | 行くな, don't go |
 | demo.example | demo.even | お茶でも飲む？ |
-| nakereba-naranai, te-wa-ikenai | hou-ga-ii | come first in the order; its pairs with ほうがいい must stay true |
-| te-kara | te.and | 食べてから寝た |
-| tara.if, tari | te-ta | たら and たり go on a verb the way た does |
+| tari | te-ta | たり goes on a verb the way た does |
 | tari | shi | 料理をしたり、掃除をしたりする, which `shi` sets beside し |
-| koto-ga-dekiru, koto-ga-aru, ta-koto-ga-aru | koto | the set phrases with こと, where の can't take its place |
 
 Rows whose lesson is written are taken out.
 
@@ -146,7 +140,11 @@ Lines on the cards that no longer agree with their lesson. Not changed yet.
 - `node`: "because (as a fact)" and "as a plain fact"; the lesson says that ので is softer and more polite than から, and that who is listening
   matters more than whether it's a fact.
 - `long-modifiers`: "a final ない or わけではない reverses everything before it"; わけではない only says that it isn't quite so.
-- `masu-stem` and `nai-form`: "moves to the い (あ) row"; the lessons say "changes to the one with an い (あ) sound", since a row is か, き, く, け, こ.
+- `masu-stem`, `nai-form`, `potential-form`, `ba-form` and `volitional-form`: "moves to the い (あ, え, お) row"; the lessons say "changes to the
+  one with an い sound", since a row is か, き, く, け, こ.
+- `koto-ni-naru`: "not by the speaker's choice"; people also say ことになりました about what they chose, to announce it.
+- `tsumori`: "After a dictionary-form verb"; it goes after ない, た, ている and a noun with の as well.
+- `ba-ii`: has "should" and "should have"; the lesson also teaches 晴れるといいな, I hope, and 安ければいいのに, I wish, which no other item covers.
 
 ## The rest of the lessons
 
@@ -200,6 +198,20 @@ Settled in the second round:
 - A statement keeps its だ in front of と, って and という; a word or a name that is only being quoted has none.
 - When people chat they leave は out, and writing shows the pause with a comma (この部屋、寒いと思わない？): said once, in `to.quote`.
 
+Settled in the third round:
+
+- ば: when the same person does both halves, it can't lead to a request, a suggestion, a wish or a plan. After a state it can, and when the
+  first half is about somebody or something else. たら is the safe one for a request. ば sounds odd in a warning.
+- たら and と with a past ending: the second half can't be your own choice after たら. と is mostly for writing, たら for talk. なら has no order.
+- べきだった is what was right, ほうがよかった compares two things you could have done, ばよかった says that you're sorry.
+- つもり is what you mean to do, ようと思う can still change, ことにした is a decision made, 予定 has been fixed, usually with a time, and ことになっている
+  has been arranged with somebody or is a rule. たい is about the wish, and leaves open whether you'll do anything.
+- はずだ: you still think so. たつもりだった: you've found out that you didn't.
+- 前にここに来た and 前にここに来たことがある are both "I've been here before".
+- For "must", ないといけない is the one to say, なきゃ the one friends say, なければならない the one for writing and rules.
+- With "can", が is the safe one for the thing and を for a person; 見られる is "can watch", 見える "can see".
+- Spelling: apologize, but practise.
+
 Commit each group once its lessons are read and the checks pass, and mark it done in the
 table below in the same commit, so that whoever picks the run up knows where it is. After each round of groups, add its promises to the table above
 and check that every "later" and "you've seen" in the new lessons is true.
@@ -244,7 +256,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 16 | temo, temo-ii, te-wa-ikenai, nakute-mo-ii, nakereba-naranai | 23 Dec |
 | 17 | naide, potential-form, potential, beki, hazu | 23 Dec |
 | 18 | volitional-form, you-to-omou, you-to-suru, te-miru, tsumori | 23 Dec |
-| 19 | ba-form, ba, tara.if, to-conditional.whenever, nara | |
+| 19 | ba-form, ba, tara.if, to-conditional.whenever, nara | 23 Dec |
 | 20 | tara.discovery, to-conditional.discovery, tara-dou, ba-ii | 23 Dec |
 | 21 | you.seems, you.like, mitai.seems, mitai.like | |
 | 22 | rashii.apparently, rashii.typical, souda.looks, souda.hearsay | |
