@@ -4,11 +4,10 @@ name = "particle を"
 written = "を"
 +++
 
-を goes after a noun and ties it to the verb that follows. Most often that noun is what the action is done to: 本を読む, read a book. With verbs of moving it can instead be the place moved through or left (公園を歩く, walk through the park), a use that comes later.
+を shows what a verb is done to, like the book in 本を読む, read a book. With a verb of moving, it shows the place you go over or through, or the place you leave: 橋を渡る, cross a bridge; 部屋を出る, leave a room.
 
-を is said お, the same sound as the kana お.
+You write it with a kana of its own, but you say it like お, so 本を sounds like ほんお. In today's spelling that kana isn't used for anything else. When you see を, a noun has just ended and there's normally a verb on the way.
 
 ## Notes
 
-1. を was once said wo. Some speakers still say wo in songs or when they speak very clearly.
-2. In today's spelling the kana を is used only for this particle.
+1. を used to be said "wo". You'll still hear that in songs, in some dialects, and from people who are speaking very clearly.

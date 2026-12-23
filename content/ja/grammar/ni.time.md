@@ -113,6 +113,39 @@ You can join two times with の, as in 明日の三時, three o'clock tomorrow. 
 - 十日に働いた。 I worked on the tenth.
 - 十日働いた。 I worked for ten days.
 
+## For an hour, in an hour
+
+To say how long it took to get something done, put で after the length of time. This で is a particle with lessons of its own soon. It isn't the で in トムは学生で、二十歳だ.
+
+- 一時間読んだ。 I read for an hour.
+- 一時間で読んだ。 I read it in an hour.
+- 二時間書いた。 I wrote for two hours.
+- 二時間で書いた。 I wrote it in two hours.
+- 三十分掃除した。 I cleaned for half an hour.
+- 三十分で掃除した。 I got the cleaning done in half an hour.
+
+一時間読んだ doesn't say whether you got to the end. 一時間で読んだ says you read the whole thing, and an hour was all you needed.
+
+It works for getting somewhere, and for things that come to an end:
+
+- 五分で着く。 I'll be there in five minutes. (It's a five-minute walk.)
+- 会議は一時間で終わった。 The meeting was over in an hour.
+- 宿題は三十分で終わった。 My homework was done in half an hour.
+
+You can't leave で out of these. Reading can go on for an hour, but arriving is over in a second, so 五分着く is wrong.
+
+English says "in August" and "in an hour", so it's easy to use に for both. 一時間に読んだ is wrong for "I read it in an hour".
+
+## An hour from now
+
+"In an hour" can also mean that an hour has to pass first, as in "I'll call in an hour". The call doesn't take an hour, so 一時間で電話する is wrong. Put 後, after, on the length of time. It's said ご here:
+
+- 一時間後に電話する。 I'll call in an hour.
+- 三日後に会議がある。 There's a meeting in three days.
+- 一年後に結婚する。 I'm getting married in a year.
+
+These count from now, just like 明日 and 来週, but they usually keep their に.
+
 ## Asking when
 
 何時, 何曜日 and 何月 take に:
@@ -185,11 +218,10 @@ With 始まる, start, you can say either 授業は九時に始まる or 授業�
 ## Notes
 
 1. ごろ after a time is "about", and に after ごろ is up to you: 七時ごろ起きた and 七時ごろに起きた are both "I got up at about seven".
-2. は can go after に when the time is what you're talking about: 日曜日には掃除をする, on Sundays I clean the house.
-3. The に in 一日に三回, three times a day, is a different use.
+2. The に in 一日に三回, three times a day, is a different use.
 
 ## Further reading
 
-- Tofugu, [Particle に: For Pin Pointing Locations](https://www.tofugu.com/japanese-grammar/particle-ni/)
+- Tofugu, [Particle に: For Pin Pointing Locations](https://www.tofugu.com/japanese-grammar/particle-ni/) and [Particle で: To Specify How / Where](https://www.tofugu.com/japanese-grammar/particle-de/)
 - Bunpro, [に](https://bunpro.jp/grammar_points/%E3%81%AB)
 - Tae Kim, [Particles used with verbs](https://guidetojapanese.org/learn/grammar/verbparticles)

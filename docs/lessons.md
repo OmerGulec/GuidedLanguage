@@ -100,7 +100,7 @@ afterwards: 670,000 tokens, 8 points of a 5-hour limit.
 
 ## Gaps
 
-Found by that comparison and by reading the lessons in order. None is filled yet; the run below fills them first.
+Found by that comparison and by reading the lessons in order. Group 0 of the run below filled 1, 2, 3 and 5; 4 is group 1.
 
 1. "Nobody" and "nothing", 誰もいない and 何もない: Tofugu and Tae Kim teach them, we have one line in a note of `mo.also` and no later item. A
    section in `nai`, after "ない by itself". "Anybody" and "anything", 誰でも and 何でも, could go to `demo.even`, with its key changed.
@@ -117,7 +117,7 @@ A lesson may point to a later one only if that item will cover the point. Whoeve
 | Item | Promised by | What |
 |---|---|---|
 | masu | desu | ます, ません and ました, which desu, ka.question, ne and yo already use whole |
-| nai-form | nai | how each kind of verb makes ない |
+| demo.even | nai, mo.also | 誰でも and 何でも, anyone and anything | how each kind of verb makes ない |
 | te-ta | ta, to.and | the rest of the た rules; 食べて for "I ate and..." |
 | te.and | ni.goal | 歩いて行く, go on foot |
 | teiru.ongoing | kara.from | "I've been working since yesterday", 昨日から働いている |
@@ -127,7 +127,7 @@ A lesson may point to a later one only if that item will cover the point. Whoeve
 | wa.contrast | wa.topic | 肉は食べない |
 | to.quote | toka | 行くと言ってた |
 | ka.or | ka.question | コーヒーか紅茶 |
-| ga-but | the form page `ga.md` | 高いですが、買います; desu already shows it |
+| ga-but | the form page `ga.md`, desu | 高いですが、おいしいです |
 | ba, tara.if, nara, to-conditional.whenever | i-adjective-forms | the other ways to say "if" |
 
 Not promised, but `counters` is the place for 三人の学生, a number with の: it is only in a note of `no.link`.
@@ -137,7 +137,7 @@ Not promised, but `counters` is the place for 三人の学生, a number with の
 The owner's plan, 23 December: "when i okay it, tomorrow we will make it so we will cover any gaps we identify, then i will start another
 chat, tell it to go, and it will make it so when 5hr window reaches say 85% or something.. based on how long a lesson takes .. it will
 pause itself. start a timer for when the 5hr window resets, and it will do the entire thing like that." And later that day: "stop to not reach
-the 5hr limit. and also stop before reaching the weekly." The run starts when the owner says go in its chat.
+the 5hr limit. and also stop before reaching the weekly." Started 23 December, 13:25, at their word.
 
 What to write, in this order:
 
@@ -148,8 +148,8 @@ What to write, in this order:
    "any lesson prior to last night's polished approach is null and void". For `te-morau`, `te.and` and `te.cause` read
    `docs/brainstorm/2026-12-23/lesson-texts.md` first.
 
-The work is in groups, as in "The batch of 25". Commit each group once its lessons are read and the checks pass, and list it under "Done"
-below in the same commit, so that whoever picks the run up knows where it is. After each round of groups, add its promises to the table above
+The work is in groups, as in "The batch of 25". Commit each group once its lessons are read and the checks pass, and mark it done in the
+table below in the same commit, so that whoever picks the run up knows where it is. After each round of groups, add its promises to the table above
 and check that every "later" and "you've seen" in the new lessons is true.
 
 When to stop:
@@ -164,7 +164,48 @@ When to stop:
 At the batch's rate the whole takes about 360 points of 5-hour limits, so five windows, and about 65 of a week's. On 23 December at 13:15
 (this PC's clock) the week stood at 34%, resetting on 25 December at 13:00: about 150 lessons fit before 90%, the rest after the reset.
 
-Done: nothing yet.
+The groups, items that get mixed up together; the guides' pages for all of them are saved in `data/guides/`. 0 is the form pages and the gaps.
+
+| Group | Items | Done |
+|---|---|---|
+| 0 | the form pages, gaps 1, 2, 3 and 5 | 23 Dec |
+| 1 | sentence-shape, kosoado, counters, adjective-classes, verb-classes | |
+| 2 | ni.target, ni.rate, ni.result, o.motion | |
+| 3 | masu-stem, ni.purpose, masu, volitional.invite, masen-ka | |
+| 4 | te-ta, nai-form, te.and, te.cause, te-kudasai | |
+| 5 | teiru.ongoing, teiru.state, teiru.habit, transitivity | |
+| 6 | ga.object, tai, tagaru, adverbial, wa.contrast | |
+| 7 | to.quote, tte.quote, tte.topic, toiu.called, toiu.content | |
+| 8 | kara.because, node, kedo, ga-but, shi | |
+| 9 | ka.or, dake, shika, mo.even, demo.even | |
+| 10 | yori, hou-ga, hou-ga-ii, hodo, kurai | |
+| 11 | darou.guess, darou.confirm, janai, kamoshirenai, na-final, kana | |
+| 12 | no.nominalizer, no.one, koto, nda, ka.embedded, ka-dou-ka | |
+| 13 | relative.gap, relative.role, relative.content, relative.no-as-subject, long-modifiers | |
+| 14 | toki, mae-ni, ato-de, te-kara, mama | |
+| 15 | ta-koto-ga-aru, koto-ga-aru, koto-ga-dekiru, koto-ni-suru, koto-ni-naru | |
+| 16 | temo, temo-ii, te-wa-ikenai, nakute-mo-ii, nakereba-naranai | |
+| 17 | naide, potential-form, potential, beki, hazu | |
+| 18 | volitional-form, you-to-omou, you-to-suru, te-miru, tsumori | |
+| 19 | ba-form, ba, tara.if, to-conditional.whenever, nara | |
+| 20 | tara.discovery, to-conditional.discovery, tara-dou, ba-ii | |
+| 21 | you.seems, you.like, mitai.seems, mitai.like | |
+| 22 | rashii.apparently, rashii.typical, souda.looks, souda.hearsay | |
+| 23 | giving-receiving, te-ageru, te-kureru, te-morau, te-hoshii | |
+| 24 | te-oku, te-aru, te-shimau.complete, te-shimau.regret | |
+| 25 | te-iku.away, te-iku.change, te-kuru.toward, te-kuru.change | |
+| 26 | tari, nagara, nado, demo.example, zutsu | |
+| 27 | noni.despite, noni.purpose, tame.purpose, tame.cause, youni.purpose | |
+| 28 | tokoro.about-to, tokoro.in-progress, tokoro.just-done, bakari.only, bakari.just-done | |
+| 29 | youni.request, you-ni-naru, you-ni-suru | |
+| 30 | passive-form, passive.direct, ni.agent, passive.suffering, passive.respect | |
+| 31 | causative-form, causative.make, causative.let, causative-passive | |
+| 32 | imperative-form, imperative, na-prohibition, nasai | |
+| 33 | sugiru, yasui, nikui, kata | |
+| 34 | keigo, o-ni-naru, o-suru, o-kudasai | |
+| 35 | ni-tsuite, ni-yoru-to, ni-yotte.means, ni-yotte.varies, ni-totte, toshite | |
+| 36 | made-ni, aida.throughout, aida.within, de.scope | |
+| 37 | wake.reason, wake.not, to-wa-kagiranai, sae, nante | |
 
 The app shows new lessons only once the pack is built again, which on the stick needs a 185 MB download: ask the owner first.
 

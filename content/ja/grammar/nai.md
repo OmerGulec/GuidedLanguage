@@ -135,6 +135,41 @@ If it's someone or something you both know about, it gets は, because you're sa
 - 先生はいない。 The teacher isn't here.
 - 車はない。 The car isn't here.
 
+## Nobody and nothing
+
+誰も with ない is "nobody":
+
+- 誰もいない。 There's nobody here. (You've looked into the classroom.)
+- 誰も来ない。 Nobody's coming.
+- 誰も知らない。 Nobody knows.
+
+何も with ない is "nothing", or "not anything". It's said なにも:
+
+- 何もない。 There's nothing here. (You've opened the fridge.)
+- 何もわからない。 I don't understand anything.
+- 何も知らない。 I don't know anything.
+
+It's the も you've seen in 私も行かない, I'm not going either. Go through everyone who could be in the classroom, and each time it's "not here either".
+
+誰も doesn't mean "nobody" until there's a ない, and it's the same with 何も. が and を drop out before も, as usual:
+
+- 誰も行かない。 Nobody's going. (誰も行く is wrong.)
+- 何も話さない。 He doesn't say anything. (何も話す is wrong.)
+- 何も飲まない。 I won't drink anything. (何もを飲まない is wrong.)
+
+誰も行く doesn't mean "everyone's going" either. "Everyone" is みんな, as in みんな行く, and "everything" is 全部.
+
+You've also met 誰か, someone, and 何か, something. You can use them to ask. If the answer's no, it's 誰も or 何も with ない:
+
+- 誰かいる？ Is anyone there?
+- 誰もいない。 There isn't anyone here.
+- 何かある？ Is there anything in there?
+- 何もない。 There isn't anything in here.
+- 何か食べる？ Do you want something to eat?
+- 何も食べない。 I won't have anything.
+
+If the answer's yes, it's still 誰か: 誰かいる, someone's here. You can put が or を after 誰か and 何か, as in 誰かがいる, but people often leave them out.
+
 ## When ない isn't "not"
 
 Some i-adjectives happen to end in ない:
@@ -163,7 +198,7 @@ You make these negative like any other i-adjective:
 
 ## Further reading
 
-- Tofugu, [Japanese Verb Negative Plain ない Form](https://www.tofugu.com/japanese-grammar/verb-negative-nai-form/), [Japanese い-Adjective Negative Form くない](https://www.tofugu.com/japanese-grammar/i-adjective-negative-form-kunai/) and [〜じゃない・〜ではない For "Not"](https://www.tofugu.com/japanese-grammar/janai-dewanai/)
+- Tofugu, [Japanese Verb Negative Plain ない Form](https://www.tofugu.com/japanese-grammar/verb-negative-nai-form/), [Japanese い-Adjective Negative Form くない](https://www.tofugu.com/japanese-grammar/i-adjective-negative-form-kunai/), [〜じゃない・〜ではない For "Not"](https://www.tofugu.com/japanese-grammar/janai-dewanai/) and [Particle も: Addition Marker](https://www.tofugu.com/japanese-grammar/particle-mo/)
 - Bunpro, [じゃない](https://bunpro.jp/grammar_points/%E3%81%98%E3%82%83%E3%81%AA%E3%81%84)
-- Tae Kim, [Negative Verbs](https://guidetojapanese.org/learn/grammar/negativeverbs)
+- Tae Kim, [Negative Verbs](https://guidetojapanese.org/learn/grammar/negativeverbs) and [The Question Marker](https://guidetojapanese.org/learn/grammar/question)
 - Imabi, [Adjectives 形容詞](https://imabi.org/adjectives%e3%80%80%e5%bd%a2%e5%ae%b9%e8%a9%9e/)

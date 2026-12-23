@@ -4,11 +4,13 @@ name = "particle が"
 written = "が"
 +++
 
-が comes after a noun, and the rest of the sentence says what that noun does or what it is: 雨が降る, rain falls; 猫がいる, a cat is there. Most often that noun is the subject, who or what does or is. With a few words, such as 好き, liked, and 分かる, understood, it is instead what is liked or understood: 猫が好き, (I) like cats. That use comes later.
+が goes after whoever or whatever does something, or is like something. In ドアが開いた, the door opened, what opened? The door. In 水が冷たい, the water's cold, what's cold? The water. は is for what you're both already talking about, and が is for who or what it is that opened, or is cold.
 
-After a whole sentence, が means "but", as in 高いですが、買います, it's expensive, but I'll buy it: another word, met later.
+With words like 好き and わかる it goes on what you like or understand: 猫が好きだ, I like cats; 英語がわかる, I understand English. It helps to think of 好き as "liked" and わかる as "clear". What's liked? Cats.
+
+The が in 高いですが、おいしいです, it's expensive, but it's delicious, is another word. It goes after a whole sentence and means "but".
 
 ## Notes
 
-1. In casual speech が is often left out: 雨降ってる, it's raining. It stays when it picks one out: 私が行く, I'll go (I'm the one).
-2. Grammars call this が a case particle (格助詞), and the "but" が a conjunctive particle (接続助詞).
+1. With friends, が often isn't said: 雨降ってる, it's raining. (降ってる is 降っている said quickly.) It stays when you're picking someone out, as in 私が払う, I'll pay, when everyone's reaching for the bill.
+2. Grammar books call the が that goes after a noun a case particle (格助詞), and the "but" one a conjunctive particle (接続助詞).

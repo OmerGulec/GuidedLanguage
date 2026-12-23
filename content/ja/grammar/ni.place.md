@@ -2,7 +2,7 @@
 kind = "use"
 name = "place of being"
 form = "ni"
-key = "Marks where something is, with ある, いる and 住む: 東京に住む, live in Tokyo."
+key = "Marks where something is, with ある, いる and 住む: 東京に住んでいる, live in Tokyo."
 after = ["ga.subject", "verb-classes"]
 +++
 
@@ -127,8 +127,7 @@ You've had に for where someone's going. It's the verb that tells you which one
 
 ## Notes
 
-1. When the place is what you're talking about, は goes after に: この町には駅がない, this town doesn't have a station.
-2. ある and いる are also how you say what somebody has: 時間がある, I have time; 兄がいる, I have an older brother.
+1. ある and いる are also how you say what somebody has: 時間がある, I have time; 兄がいる, I have an older brother.
 
 ## Further reading
 

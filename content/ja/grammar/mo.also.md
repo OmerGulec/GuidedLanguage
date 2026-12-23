@@ -91,11 +91,10 @@ With も twice it's "neither":
 
 ## Notes
 
-1. Particles other than は, が and を stay, and も goes after them: 日本にも, in Japan too.
-2. この店もカフェだ says that some other place is a café and so is this one. To say that this place is a café as well as a bookshop, it's この店はカフェでもある.
-3. も can also mean "even": 猿も木から落ちる, even monkeys fall from trees. It's a saying, and it means anyone can make a mistake.
-4. After a question word も takes in all of them: どれも, every one of them; いつも, always. 何も goes with ない and means "nothing".
-5. を and も do meet as をも, in old writing or when someone wants to sound weighty.
+1. この店もカフェだ says that some other place is a café and so is this one. To say that this place is a café as well as a bookshop, it's この店はカフェでもある.
+2. も can also mean "even": 猿も木から落ちる, even monkeys fall from trees. It's a saying, and it means anyone can make a mistake.
+3. After a question word も takes in all of them: どれも, every one of them; いつも, always.
+4. を and も do meet as をも, in old writing or when someone wants to sound weighty.
 
 ## Further reading
 

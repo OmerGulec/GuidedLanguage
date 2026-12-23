@@ -4,12 +4,19 @@ name = "particle は"
 written = "は"
 +++
 
-は marks what a sentence is about: the rest of the sentence says something about it. Sometimes it also sets that thing against others, as in "this one, at least". That is a later use.
+は is written like the "ha" in はな, flower, but the particle is said わ:
 
-This は, the one that follows a word, is said わ. Inside words the kana keeps its own sound: はな, flower. You may know it from こんにちは, hello, which ends in this は and so ends in the sound わ.
+- これは this (said これわ)
+- 今日は today (said きょうわ)
+- 母は my mother (said ははわ)
+
+Inside a word は is still "ha", so 母 by itself is はは. You may already know the particle from こんにちは, hello. It's the は at the end, so こんにちわ is a spelling mistake.
+
+は picks out what you want to say something about. There's often a little contrast in that, as if you were adding "this one, at least". Sometimes the contrast is the whole point, as in 肉は食べない, I don't eat meat, when there are other things you do eat. How much of it people hear depends on the situation and on how you say it.
 
 ## Notes
 
-1. は does not follow が. When a word that would take が is the topic, it takes は alone: 私は, never 私がは. After some other particles, は is added: 日本では, in Japan.
-2. The particle was once said like は at the start of a word. Almost every は in the middle of a word came to be said わ, and the particle went the same way. When spelling was brought in line with speech, around 1946, those words were respelled with わ, but the particle kept は because it is so common. The particles へ, said え, and を, said お, kept their spelling the same way.
-3. Japanese school grammar counts は among the adverbial particles (副助詞); many grammars call it a binding particle (係助詞). It is not a case particle (格助詞) like が and を: it does not say what part a word plays in the sentence.
+1. Long ago this は was said the way it's written. Then almost every は in the middle or at the end of a word came to be said わ, and the particle went along with them. A spelling reform in 1946 gave those words a わ but left the particle as it was. Two other particles kept their old spelling as well: へ, said え, and を, said お.
+2. こんにちは started out as "today" with は after it and the rest of the sentence left off. 今日 is usually said きょう, but it can also be read こんにち. こんばんは, good evening, ends in the same は.
+3. On a keyboard you type these particles the way they're written: "ha" for は, "he" for へ and "wo" for を.
+4. Grammar books have two names for は: 係助詞, binding particle, and 副助詞, adverbial particle. が and を are in a different group, the case particles (格助詞).

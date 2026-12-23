@@ -91,6 +91,76 @@ Compare them with things that are just there:
 
 A festival is something that goes on in the park for a day or two. You could walk past the pond any time. 公園にお祭りがある is wrong. If you say when it is as well, the time keeps its に: 日曜日に公園でお祭りがある, there's a festival in the park on Sunday.
 
+## には and では
+
+A place can be what you're talking about, and then it gets は. If it would have に or で without the は, that stays, and は goes after it. 東京は大きい has only は, because there's no に in it to begin with.
+
+Say you're telling a friend about your town, or you've both come to look at a room. With に:
+
+- この町には大学がある。 This town has a university.
+- この部屋には窓がない。 This room doesn't have any windows.
+- うちには犬がいる。 We have a dog at home.
+
+この町に大学がある tells someone there's a university, and the town is only where it is. With この町には, you're already talking about the town, and the university is something you say about it.
+
+With で:
+
+- 日本では四月に学校が始まる。 In Japan, school starts in April.
+- 会社ではコーヒーを飲まない。 I don't drink coffee at work.
+- 図書館では話さない。 We don't talk in the library.
+
+は always comes second. 部屋はに and 日本はで are wrong.
+
+With this は there's often a small "but" about some other place. You saw the same thing in コーヒーはもう飲んだ, where it was about food:
+
+- 家で英語を話す。 I speak English at home.
+- 家では英語を話す。 At home I speak English. (At school it's Japanese.)
+- 二階にトイレがある。 There's a toilet upstairs.
+- 二階にはトイレがある。 There's a toilet upstairs. (There isn't one down here.)
+- 海に行った。 I went to the sea.
+- 海には行った。 I did go to the sea. (I didn't get to the mountains.)
+
+The に you use with times can have は after it too. 日曜日には is very close to the 日曜日は you've seen:
+
+- 日曜日には掃除をする。 On Sundays I clean the house.
+- 夏には海に行く。 In summer we go to the sea.
+- 誕生日にはケーキを食べる。 On birthdays we eat cake.
+
+When people talk, に often drops out before は:
+
+- この部屋は窓がない。 This room doesn't have any windows.
+- この町は駅がない。 This town doesn't have a station.
+- 京都はもう行った。 I've already been to Kyoto.
+
+で has to stay. 家は英語を話す is wrong for "at home I speak English".
+
+This では looks just like the one in 学生ではない, but there で is a form of だ.
+
+## にも and でも
+
+も goes after に and で in the same way. It means "too", and it's the place you're adding:
+
+- この駅にもトイレがある。 This station has a toilet too. (The last one had one as well.)
+- 庭にも猫がいる。 There's a cat in the garden too. (There's one on the roof as well.)
+- 京都にも行った。 I went to Kyoto too. (I went to Osaka as well.)
+- 家でも日本語を話す。 I speak Japanese at home too. (I speak it at school as well.)
+- 学校でもテニスをする。 I play tennis at school too. (I play in the park as well.)
+- 電車でも勉強した。 I studied on the train too. (I studied at home as well.)
+
+If you're adding yourself, も goes on you: 私も京都に行った, I went to Kyoto too, like Tom did.
+
+## Nowhere
+
+You've had 誰も, nobody, and 何も, nothing, with ない. With verbs that take に, like 行く, ある and いる, "nowhere" is どこにも:
+
+- どこにも行かない。 I'm not going anywhere.
+- 鍵がどこにもない。 I can't find my keys anywhere. (You've just turned out your bag.)
+- トムがどこにもいない。 I can't find Tom anywhere. (You've just looked in every room.)
+
+Word for word, the last two say that the keys, or Tom, aren't anywhere. You know the keys and you know Tom, but it's news that they're gone, so they get が.
+
+どこもに is wrong. どこでも is a different word. It's the "anywhere" in "you can buy it anywhere".
+
 ## Examples
 
 - ここで何をしてるの？ What are you doing here? (Tatoeba 224574)
@@ -99,14 +169,14 @@ A festival is something that goes on in the park for a day or two. You could wal
 
 ## Notes
 
-1. When the place is what you're talking about, は goes after で: 家では英語を話す, at home I speak English. It looks like the では in 学生ではない, but there で is a form of だ.
-2. 勤める, work for, takes に: 市役所に勤めている, I work for the city. It says where you belong, and 働く says what you do there.
-3. With verbs like 走る and 歩く you'll also see を: 公園を走った, I ran through the park. を is for the ground you covered.
-4. In formal writing you may see にて for this で.
+1. 勤める, work for, takes に: 市役所に勤めている, I work for the city. It says where you belong, and 働く says what you do there.
+2. With verbs like 走る and 歩く you'll also see を: 公園を走った, I ran through the park. を is for the ground you covered.
+3. In formal writing you may see にて for this で.
+4. 家でも can also mean "even at home". You can tell from the situation which one it is.
 
 ## Further reading
 
-- Tofugu, [Particle で: To Specify How / Where](https://www.tofugu.com/japanese-grammar/particle-de/)
+- Tofugu, [Particle で: To Specify How / Where](https://www.tofugu.com/japanese-grammar/particle-de/) and [Particle は: Topic Marker](https://www.tofugu.com/japanese-grammar/particle-wa/)
 - Bunpro, [で](https://bunpro.jp/grammar_points/%E3%81%A7)
 - Tae Kim, [Particles used with verbs](https://guidetojapanese.org/learn/grammar/verbparticles)
 - Imabi, [The Particle で I](https://imabi.org/the-particle-de-%e3%81%a7-i/)
