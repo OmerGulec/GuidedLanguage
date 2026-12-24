@@ -143,6 +143,29 @@ def test_texts_for_the_learner_come_back_as_written(tmp_path: Path) -> None:
     assert read_line_translations(db, "rpc-1") == ["Drink.", None, "I'm drinking."]
 
 
+def test_a_text_may_be_offered_once_every_line_has_english_and_its_source_allows_it(
+    tmp_path: Path,
+) -> None:
+    path = tmp_path / "pack.sqlite"
+    shown = Source("s", "S", "CC BY 4.0", "full", "https://example.org")
+    hidden = Source("h", "H", "none", "analysis", "https://example.org")
+    lines = (Line("a", "A"), Line("a", "B"))
+    texts = [Text(f"s-{n}", "s", n, lines, None, None) for n in range(2)]
+    texts.append(Text("h-1", "h", 1, lines, None, None))
+    write_pack(path, {}, [shown, hidden], [], [], [Passage("a", "s", 1, "うん")], [], texts)
+    english = {("s-0", 0): "Yes.", ("s-1", 0): "Yes.", ("s-1", 1): "Yes."}
+    english |= {("h-1", 0): "Yes.", ("h-1", 1): "Yes."}
+    write_texts(path, {}, {}, [], {}, {}, english, {})
+
+    pack = read_pack(path)
+
+    assert dict(zip(pack.texts, pack.text_offered.tolist(), strict=True)) == {
+        "h-1": False,
+        "s-0": False,
+        "s-1": True,
+    }
+
+
 def test_the_words_the_dictionary_lacks_are_named_and_never_offered() -> None:
     pack, eligible = read_pack(FIXTURE), read_eligible(FIXTURE)
     with closing(sqlite3.connect(FIXTURE)) as db:

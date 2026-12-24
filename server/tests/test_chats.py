@@ -7,16 +7,8 @@ import pytest
 
 from core.pack import Line, Text
 from pipeline.build import passage_translations
-from pipeline.chats import (
-    MULTI_PARTY,
-    Chat,
-    Message,
-    addressed,
-    misaligned,
-    read_chats,
-    read_named,
-    read_translations,
-)
+from pipeline.chats import MULTI_PARTY, read_chats, read_named
+from pipeline.scripts import Script, Utterance, addressed, misaligned, read_translations
 
 
 def dialogue(
@@ -55,8 +47,12 @@ def test_strangers_are_lettered_in_the_order_they_speak_and_nicknames_kept(
 
     strangers, relatives = read_chats(rpc, mpc)
 
-    assert strangers.messages == (Message("A", "眠い"), Message("B", "ね"), Message("A", "うん"))
-    assert [m.speaker for m in relatives.messages] == ["うさぎ", "ねこ"]
+    assert strangers.utterances == (
+        Utterance("A", "眠い"),
+        Utterance("B", "ね"),
+        Utterance("A", "うん"),
+    )
+    assert [m.speaker for m in relatives.utterances] == ["うさぎ", "ねこ"]
 
 
 def test_a_chat_is_dated_by_its_first_message_with_a_time(tmp_path: Path) -> None:
@@ -95,7 +91,8 @@ def test_translations_are_read_per_chat_and_message(tmp_path: Path) -> None:
 
 
 def test_english_must_be_one_line_per_message() -> None:
-    chat = Chat("mpc-B1", MULTI_PARTY, 1, (Message("a", "うん"), Message("b", "ね")), None)
+    talk = (Utterance("a", "うん"), Utterance("b", "ね"))
+    chat = Script("mpc-B1", MULTI_PARTY, 1, talk, None, "")
     chats = {chat.name: chat}
 
     assert misaligned(chats, {"mpc-B1": {0: "Yeah.", 1: "Right?"}}) == []

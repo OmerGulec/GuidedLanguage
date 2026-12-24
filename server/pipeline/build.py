@@ -24,11 +24,11 @@ from langs.ja.checks import check_links
 from langs.ja.dictionary import Entry, read_jmdict
 from langs.ja.grammar import Found, Grammar, read_rules
 from langs.ja.register import Politeness, politeness, register
-from pipeline import chats as corpora
 from pipeline import grammar as grammar_rules
-from pipeline.chats import Chat
+from pipeline import library as sources
 from pipeline.labels import SAMPLES, Place, read_agreed
 from pipeline.lessons import GRAMMAR, Lesson, read_lessons, read_seed_order
+from pipeline.scripts import Script, misaligned, named
 from pipeline.splits import SPLITS, read_splits, split
 from store.pack import write_pack
 from store.paths import CONTENT, DATA, PACK
@@ -106,18 +106,19 @@ class Library:
     names: dict[str, list[Name]] = field(default_factory=dict[str, list[Name]])
     politeness: dict[str, Politeness | None] = field(default_factory=dict[str, Politeness | None])
 
-    def add(self, source: str, position: int, text: str, speakers: Set[str] = frozenset()) -> str:
-        """The passage's id. A speaker addressed by name is a name there, whatever words the
-        name is made of."""
+    def add(
+        self, source: str, position: int, text: str, people: Sequence[tuple[int, int]] = ()
+    ) -> str:
+        """The passage's id. Where the text names its people, those spans are names, whatever
+        words the names are made of."""
         pid = passage_id(source, text)
         if pid in self.passages:
             return pid
         self.passages[pid] = Passage(pid, source, position, text)
-        named = corpora.addressed(text, speakers)
         tokens = [
             t
             for t in self.analyser.tokens(text)
-            if not any(t.start < end and start < t.end for start, end in named)
+            if not any(t.start < end and start < t.end for start, end in people)
         ]
         found = list(self.lexicon.words(tokens))
         forms = [form for form in self.grammar.find(tokens) if form.uses]
@@ -131,7 +132,7 @@ class Library:
         self.occurrences += grammar_occurrences(pid, text, forms, self.weights, self.labels)
         self.ruby[pid] = [stored(r) for r in analysed.ruby(tokens, found, self.lexicon)]
         self.names[pid] = sorted(
-            [Name(start, end, text[start:end]) for start, end in named]
+            [Name(start, end, text[start:end]) for start, end in people]
             + [Name(t.start, t.end, self.lexicon.reading_here(t)) for t in names(tokens, found)],
             key=lambda name: name.start,
         )
@@ -166,15 +167,9 @@ def build() -> None:
         if passage_id(TATOEBA.id, text) not in library.passages:
             sentences[number] = library.add(TATOEBA.id, number, text)
 
-    chats = {
-        c.name: c
-        for c in corpora.read_chats(
-            corpora.clone(corpora.REAL_PERSONA_REPOSITORY),
-            corpora.clone(corpora.MULTI_PARTY_REPOSITORY),
-        )
-    }
-    english = corpora.read_translations(corpora.TRANSLATIONS)
-    texts = [text_of(chat, library) for chat in chats.values()]
+    scripts = {script.name: script for script in sources.read_scripts()}
+    english = sources.read_english(scripts)
+    texts = [text_of(script, library) for script in scripts.values()]
     line_english = {
         (name, number): line for name, lines in english.items() for number, line in lines.items()
     }
@@ -184,13 +179,12 @@ def build() -> None:
         "analyser": "fugashi + unidic-lite",
         "dictionary": "JMdict_e",
     }
-    sources = [TATOEBA, corpora.REAL_PERSONA, corpora.MULTI_PARTY]
     # Written beside the pack and moved into place whole, so a server never opens half a pack.
     written = PACK.with_suffix(".partial")
     write_pack(
         written,
         meta,
-        sources,
+        [TATOEBA, *sources.SOURCES],
         library.words.values(),
         graph,
         library.passages.values(),
@@ -216,7 +210,7 @@ def build() -> None:
 
     failures = check_links(analyser, lexicon, CONTENT / "link-checks.tsv")
     failures += grammar_rules.check()
-    failures += corpora.misaligned(chats, english)
+    failures += misaligned(scripts, english)
     failures += [
         f"{lesson.id} cites Tatoeba {number}, which the library lacks"
         for lesson in lessons
@@ -239,14 +233,13 @@ def build() -> None:
         raise SystemExit(1)
 
 
-def text_of(chat: Chat, library: Library) -> Text:
-    speakers = {m.speaker for m in chat.messages}
+def text_of(script: Script, library: Library) -> Text:
     lines = tuple(
-        Line(library.add(chat.source.id, chat.number, m.text, speakers), m.speaker)
-        for m in chat.messages
+        Line(library.add(script.source.id, script.number, u.text, named(script, u.text)), u.speaker)
+        for u in script.utterances
     )
     endings = register(library.politeness[line.passage] for line in lines)
-    return Text(chat.name, chat.source.id, chat.number, lines, chat.written, endings)
+    return Text(script.name, script.source.id, script.number, lines, script.written, endings)
 
 
 def passage_translations(

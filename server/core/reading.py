@@ -23,12 +23,18 @@ OPEN_TEXTS = 20
 
 
 def next_text(stretches: Iterable[Stretch], pack: Pack, state: State) -> Stretch | None:
-    """The longest stretch among texts not read or skipped, taking in turn the sources that have
-    one, so that no one source fills the day. None while too few texts are readable for real
-    texts to take over from Tatoeba's sentences."""
+    """The longest stretch among texts that may be offered and are not read or skipped, taking in
+    turn the sources that have one, so that no one source fills the day. None while too few texts
+    are readable for real texts to take over from Tatoeba's sentences."""
     read = state.texts_read["reading"]
     closed = read.keys() | state.skipped.keys()
-    unread = [s for s in stretches if s.sentences >= READABLE and pack.texts[s.text] not in closed]
+    unread = [
+        s
+        for s in stretches
+        if s.sentences >= READABLE
+        and pack.text_offered[s.text]
+        and pack.texts[s.text] not in closed
+    ]
     if not unread or (len(unread) < OPEN_TEXTS and not read):
         return None
 

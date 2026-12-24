@@ -271,7 +271,7 @@ def text_view(library: Library, id: str, viewer: Viewer) -> TextView | None:
     every = [span for line in lines for span in line.spans]
     return TextView(
         id=id,
-        source=_source_view(library.sources[text.source], text.position),
+        source=_source_view(library.sources[text.source], text.position, id),
         written=text.written,
         register=text.register,
         lines=lines,
@@ -328,10 +328,8 @@ def _item_views(
     return {item: view for item, view in views.items() if view is not None}
 
 
-def _source_view(source: Source, position: int) -> SourceView:
-    return SourceView(
-        name=source.name, link=source.link.format(position=position), license=source.license
-    )
+def _source_view(source: Source, position: int, text: str | None = None) -> SourceView:
+    return SourceView(name=source.name, link=source.address(position, text), license=source.license)
 
 
 def _knows(library: Library, viewer: Viewer) -> Callable[[Column], bool]:

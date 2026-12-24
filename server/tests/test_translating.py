@@ -1,6 +1,8 @@
 import pytest
 
-from pipeline.chats import MULTI_PARTY, REAL_PERSONA, Chat, Message
+from pipeline.chats import MULTI_PARTY, REAL_PERSONA
+from pipeline.novels import NOVELS
+from pipeline.scripts import Script, Utterance
 from pipeline.translating import (
     Correction,
     batches,
@@ -11,17 +13,32 @@ from pipeline.translating import (
     read_english,
 )
 
-FAMILY = Chat(
+FAMILY = Script(
     "mpc-B1",
     MULTI_PARTY,
     1,
     (
-        Message("えのき", "@てばさき 寒いね"),
-        Message("てばさき", "えのきさんは"),
-        Message("えのき", "寒い"),
+        Utterance("えのき", "@てばさき 寒いね"),
+        Utterance("てばさき", "えのきさんは"),
+        Utterance("えのき", "寒い"),
     ),
     None,
-    ("えのき", "てばさき"),
+    "えのき and てばさき are family.",
+    frozenset({"えのき", "てばさき"}),
+)
+SCENE = Script(
+    "vn-09-1",
+    NOVELS,
+    1,
+    (
+        Utterance("ルミネ", "アーベンお兄さま！"),
+        Utterance("", "ルミネは走った。"),
+        Utterance("アーベン", "ルミネか。王都へ行こう。ルミネも来い"),
+    ),
+    None,
+    "A scene.",
+    frozenset({"ルミネ", "アーベン"}),
+    fiction=True,
 )
 GOOD = (
     "## mpc-B1\n"
@@ -54,6 +71,30 @@ def test_japanese_that_is_no_username_is_a_problem() -> None:
     assert len(found(GOOD.replace("I'm cold.", "寒い."))) == 1
 
 
+def test_fiction_keeps_every_name_as_its_line_writes_it() -> None:
+    good = (
+        "## vn-09-1\n0\tルミネ\tBrother アーベン!\n1\t-\tルミネ ran.\n"
+        "2\tアーベン\tルミネ? Let's go to 王都. You come too.\n"
+    )
+
+    def scene(english: str) -> list[str]:
+        return problems([SCENE], read_english(english))
+
+    assert scene(good) == []
+    assert len(scene(good.replace("王都", "玉都"))) == 1
+    assert len(scene(good.replace("2\tアーベン", "2\t-"))) == 1
+
+
+def test_a_name_that_runs_through_a_scene_and_never_through_its_english_is_seen() -> None:
+    lines = tuple(Utterance("", "ルミネだ。") for _ in range(3))
+    scene = Script("vn-09-2", NOVELS, 2, lines, None, "", frozenset({"ルミネ"}), fiction=True)
+    english = "## vn-09-2\n" + "".join(f"{n}\t-\tIt's Lumine.\n" for n in range(3))
+
+    assert problems([scene], read_english(english)) == [
+        "vn-09-2: ルミネ is in 3 lines and never in the English"
+    ]
+
+
 def test_corrections_replace_lines_and_one_that_spoils_a_username_is_refused() -> None:
     given = {"mpc-B1": {0: "@てばさき Cold.", 1: "And えのきさん?", 2: "Cold."}}
     better = Correction("mpc-B1", 2, "I'm cold.")
@@ -80,7 +121,7 @@ def test_a_review_cut_short_is_not_taken_for_a_clean_one() -> None:
 
 def test_batches_keep_their_order_and_a_long_chat_is_never_cut() -> None:
     chats = [
-        Chat(f"rpc-{n}", REAL_PERSONA, n, (Message("A", "あ" * size),), None)
+        Script(f"rpc-{n}", REAL_PERSONA, n, (Utterance("A", "あ" * size),), None, "")
         for n, size in enumerate((40, 50, 30, 200, 10))
     ]
     names = [[chat.name for chat in batch] for batch in batches(chats, 100)]

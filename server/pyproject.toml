@@ -28,6 +28,8 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "ANN"]
+# Japanese punctuation, which is what the text has.
+allowed-confusables = ["！", "？", "（", "）"]
 
 [tool.pyright]
 typeCheckingMode = "strict"

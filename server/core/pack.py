@@ -25,8 +25,14 @@ class Source:
     name: str
     license: str
     display: Display
-    # Where a passage can be read at its source: a URL with {position} in it.
+    # Where a passage can be read at its source: a URL, with {position} in it where the source
+    # numbers its texts and {page} where it names them.
     link: str
+
+    def address(self, position: int, text: str | None = None) -> str:
+        """Where a text is, or a passage on its own, which knows only its position."""
+        page = "" if text is None else text.removeprefix(f"{self.id}-")
+        return self.link.format(position=position, page=page)
 
 
 @dataclass(frozen=True, slots=True)
@@ -132,6 +138,8 @@ class Pack:
     # entry in text_starts, which ends with the number of lines.
     text_lines: NDArray[np.int32]
     text_starts: NDArray[np.int32]
+    # Whether the app may offer each text: every line has English, and its source allows it.
+    text_offered: NDArray[np.bool_]
     # Words the dictionary lacks, made by the analyser for a token no entry fits: they have no
     # meaning to teach.
     unlisted: frozenset[str] = frozenset()

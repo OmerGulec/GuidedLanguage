@@ -23,9 +23,7 @@ def listing(flagged: Mapping[str, int], texts: sqlite3.Connection) -> list[str]:
             lines.append(f"{learners}\t{id}\tnot in this pack")
             continue
         source = sources[text.source]
-        lines.append(
-            f"{learners}\t{id}\t{source.name}\t{source.link.format(position=text.position)}"
-        )
+        lines.append(f"{learners}\t{id}\t{source.name}\t{source.address(text.position, id)}")
     return lines
 
 

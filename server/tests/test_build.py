@@ -115,7 +115,7 @@ def test_a_nickname_addressed_in_a_chat_is_a_name_not_its_words_and_grammar(
     among_strangers = library()
     plain = among_strangers.add("mpc", 1, text)
     among_friends = library()
-    addressing = among_friends.add("mpc", 1, text, speakers={"くまのみ", "たまご"})
+    addressing = among_friends.add("mpc", 1, text, people=[nickname])
 
     assert any(start < nickname[1] for start, _ in counted(among_strangers, plain))
     assert all(start >= nickname[1] for start, _ in counted(among_friends, addressing))

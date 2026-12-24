@@ -73,6 +73,13 @@ CREATE TABLE pages (
 );
 """
 
+# The texts the app may offer: a learner who is stuck on a line can always see its English.
+OFFERED = """
+SELECT t.id FROM texts t JOIN sources s ON s.id = t.source
+WHERE s.display != 'analysis' AND (SELECT count(*) FROM lines l WHERE l.text = t.id)
+    = (SELECT count(*) FROM line_translations e WHERE e.text = t.id)
+"""
+
 # Room for a whole pack, in KiB.
 WRITING_CACHE = 2_000_000
 
@@ -256,6 +263,7 @@ def read_pack(path: Path) -> Pack:
         grammar = _grammar(db)
         lines = db.execute("SELECT text, passage FROM lines ORDER BY text, number").fetchall()
         text_source = dict(db.execute("SELECT id, source FROM texts").fetchall())
+        offered = {text for (text,) in db.execute(OFFERED)}
         unlisted = frozenset(i for (i,) in db.execute("SELECT id FROM words WHERE glosses = '[]'"))
 
     source_index = {source: i for i, source in enumerate(sources)}
@@ -289,6 +297,7 @@ def read_pack(path: Path) -> Pack:
         text_sources=np.array([source_index[text_source[t]] for t in texts], dtype=np.int32),
         text_lines=text_lines,
         text_starts=text_starts,
+        text_offered=np.array([text in offered for text in texts], dtype=np.bool_),
         unlisted=unlisted,
     )
 

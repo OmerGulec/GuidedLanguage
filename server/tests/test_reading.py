@@ -57,6 +57,14 @@ def test_sources_take_turns_whatever_their_stretches() -> None:
     assert next_text(found, pack, state) == found[2]
 
 
+def test_a_text_without_english_is_not_offered() -> None:
+    pack = replace(texts(0, 0), text_offered=np.array([False, True]))
+    found = [Stretch(0, 0, 9, 9), Stretch(1, 0, 3, 3)]
+    state = derive([event(at(1, 9), Read("p", "reading", "elsewhere"))], TOKYO)
+
+    assert next_text(found, pack, state) == found[1]
+
+
 def sentence(*words: int) -> tuple[Column, ...]:
     return tuple(Column(f"w:{word}", None) for word in words)
 
