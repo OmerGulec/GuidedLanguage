@@ -7,6 +7,7 @@
     status           how many batches are at each step, and the next of each
     check BATCH...   checks new English against its batch and lays it beside the Japanese
     finished NAME... lays kept English (001, or a batch's number) beside the Japanese again
+    unfit TEXT...    leaves out of the library texts a translator found sexual
     keep BATCH...    applies the reviewer's corrections and keeps the English in the repository
 
 A batch is `NUMBER.txt`. Its translator writes `NUMBER.tsv` and its reviewer, who reads
@@ -22,7 +23,15 @@ from pathlib import Path
 
 import console
 from pipeline import stories
-from pipeline.library import CHATS, FICTION, TRANSLATIONS, read_named, read_scripts
+from pipeline.library import (
+    CHATS,
+    FICTION,
+    LEFT_OUT,
+    TRANSLATIONS,
+    left_out,
+    read_named,
+    read_scripts,
+)
 from pipeline.scripts import Script, one_line, read_translations
 from store.paths import DATA, PACK
 from store.texts import open_texts
@@ -128,13 +137,14 @@ def problems(
 
 def name_faults(japanese: str, english: str, script: Script) -> Iterator[str]:
     names = sorted(script.names, key=len, reverse=True)
-    for name in names:
+    # In fiction English may say "she" for a name; `respelled` sees one that is never written.
+    for name in () if script.fiction else names:
         called = re.findall(f"{AT}{re.escape(name)}|{re.escape(name)}(?:{CALLED})", japanese)
         if english.count(name) < len(called):
             yield f"{name} is not as written"
     for run in JAPANESE.findall(english):
-        # In fiction a place or a person who never speaks keeps its name too, copied from the line.
-        copied = script.fiction and run in japanese
+        # In fiction a place or a person who never speaks keeps its name too, as its text has it.
+        copied = script.fiction and any(run in line.text for line in script.utterances)
         if not copied and not any(run.startswith(name[:SHORT_FORM]) for name in names):
             yield f"{run} is left in Japanese"
 
@@ -230,11 +240,17 @@ def write(path: Path, text: str) -> None:
 
 def names_in(batch: str) -> list[str]:
     text = (WORK / f"{batch}.txt").read_text(encoding="utf-8")
-    return [line.strip("= ") for line in text.splitlines() if line.startswith("=== ")]
+    names = [line.strip("= ") for line in text.splitlines() if line.startswith("=== ")]
+    unfit = left_out()
+    return [name for name in names if name not in unfit]
 
 
 def cut_batches() -> list[str]:
     return sorted(path.stem for path in WORK.glob("*.txt") if path.stem.isdigit())
+
+
+def started(batch: int) -> bool:
+    return (WORK / f"{batch}.tsv").exists()
 
 
 def cut(sources: Sequence[str]) -> None:
@@ -246,8 +262,9 @@ def cut(sources: Sequence[str]) -> None:
     scripts = {s.name: s for s in read_scripts() if s.source.id in sources and s.english is None}
     left = [script for name, script in scripts.items() if name not in done]
     left.sort(key=lambda script: (-easy.get(script.name, 0.0), script.name))
+    # A cut made again for texts that wait goes on from the batches already begun.
     last = max(map(int, cut_batches()), default=0)
-    first = count = (last // CUT_SIZE + 1) * CUT_SIZE + 1
+    first = count = last + 1 if started(last) else (last // CUT_SIZE + 1) * CUT_SIZE + 1
     for count, batch in enumerate(batches(left, BATCH_CHARACTERS), first):
         write(WORK / f"{count}.txt", batch_text(batch))
     print(f"{len(left)} texts in batches {first} to {count}")
@@ -298,6 +315,11 @@ def check(wanted: Sequence[str]) -> None:
         if not found:
             english = {name: {n: e for n, (_, e) in lines.items()} for name, lines in given.items()}
             write(WORK / f"{batch}.beside.txt", beside(scripts, english))
+
+
+def unfit(names: Sequence[str]) -> None:
+    LEFT_OUT.parent.mkdir(parents=True, exist_ok=True)
+    write(LEFT_OUT, "".join(f"{name}\n" for name in sorted(left_out() | set(names))))
 
 
 def kept_in(batch: str) -> Path | None:
@@ -351,6 +373,8 @@ if __name__ == "__main__":
             check(wanted)
         case ["finished", *wanted] if wanted:
             finished(wanted)
+        case ["unfit", *names] if names:
+            unfit(names)
         case ["keep", *wanted] if wanted:
             keep(wanted)
         case _:

@@ -25,8 +25,10 @@ ADULT = "h"
 SEXUAL = re.compile(
     "セックス|乳首|勃起|射精|精液|愛液|膣|陰茎|ペニス|クリトリス|フェラ|オナニー|ち○|ま○こ|おちん|秘部|秘裂|淫|喘"
 )
-SUGGESTIVE = re.compile("おっぱい|挿入|絶頂|処女|童貞|エッチ|裸|パンツ|下着|胸を揉|犯さ|犯し")
-MOST_SUGGESTIVE = 4
+SUGGESTIVE = re.compile(
+    "おっぱい|挿入|絶頂|処女|童貞|エッチ|裸|脱|パンツ|下着|胸を揉|犯さ|犯し|押し倒|欲情|夜這い|シーツ|体を重ね|一つになっ|ひとつにな"
+)
+MOST_SUGGESTIVE = 1
 # A speaker with this many lines in a game is one of its characters, not 店員 or 魔物Ａ.
 CHARACTER_LINES = 100
 FEWEST_LINES = 10

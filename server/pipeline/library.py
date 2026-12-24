@@ -2,6 +2,7 @@
 a text of its own, are read by the build."""
 
 from collections.abc import Iterable, Iterator, Mapping
+from pathlib import Path
 
 from pipeline import chats, manga, novels, stories, workplace
 from pipeline.scripts import Script, clone, read_translations
@@ -19,9 +20,20 @@ SOURCES = (
 TRANSLATIONS = CONTENT / "translations"
 CHATS = TRANSLATIONS / "chats"
 FICTION = TRANSLATIONS / "fiction"
+# Texts whose translators found them sexual, one name to a line.
+LEFT_OUT = CONTENT / "texts" / "left-out.txt"
+
+
+def left_out(path: Path = LEFT_OUT) -> set[str]:
+    return set(path.read_text(encoding="utf-8").split()) if path.exists() else set()
 
 
 def read_scripts() -> Iterator[Script]:
+    unfit = left_out()
+    return (script for script in read_sources() if script.name not in unfit)
+
+
+def read_sources() -> Iterator[Script]:
     yield from chats.read_chats(
         clone(chats.REAL_PERSONA_REPOSITORY), clone(chats.MULTI_PARTY_REPOSITORY)
     )
