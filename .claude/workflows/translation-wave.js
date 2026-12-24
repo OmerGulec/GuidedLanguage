@@ -10,10 +10,18 @@ export const meta = {
 const CONTENT = 'F:\\Projects\\GuidedLanguage\\content\\ja\\translations\\'
 const WORK = 'F:\\Projects\\GuidedLanguage\\data\\translating\\'
 
-const { job, batches } = args
+// The kind of texts in the batches: 'fiction' (stories and scenes) or 'chats'.
+const { job, kind, batches } = args
+const INSTRUCTIONS = { fiction: `${CONTENT}fiction.md`, chats: `${CONTENT}instructions.md` }[kind]
+if (!INSTRUCTIONS) throw new Error(`kind is fiction or chats, not ${kind}`)
+const OF_THIS_KIND = {
+  fiction: `
+These are fiction: names of people and places are right in Japanese; a word such as 姉さん that only says who somebody is should be in English, and 財団 on its own is "the Foundation". If a text is sexual, name it in your reply.`,
+  chats: '',
+}[kind]
 
 function translate(batch) {
-  const prompt = `Instructions: ${CONTENT}fiction.md
+  const prompt = `Instructions: ${INSTRUCTIONS}
 Input: ${WORK}${batch}.txt
 Output: ${WORK}${batch}.tsv`
   return agent(prompt, { agentType: 'chat-translator', effort: 'medium', label: `translate ${batch}`, phase: 'Translate' })
@@ -24,11 +32,10 @@ function review(group) {
   const [first, ...rest] = group
   const beside = rest.map(b => `${b}.beside.txt`).join(' and ')
   const findings = group.map(b => `${b}.findings.tsv`).join(', ')
-  const prompt = `Instructions they followed: ${CONTENT}fiction.md
+  const prompt = `Instructions they followed: ${INSTRUCTIONS}
 How to check: ${CONTENT}check.md
 Check: ${WORK}${first}.beside.txt${rest.length ? `, and ${beside} beside it` : ''}
-Findings, one file for each: ${findings} in the same folder
-These are fiction: names of people and places are right in Japanese; a word such as 姉さん that only says who somebody is should be in English, and 財団 on its own is "the Foundation". If a text is sexual, name it in your reply.`
+Findings, one file for each: ${findings} in the same folder${OF_THIS_KIND}`
   return agent(prompt, { agentType: 'chat-reviewer', effort: 'medium', label: `review ${group.join(' ')}`, phase: 'Review' })
     .then(reply => ({ batches: group, reply }))
 }

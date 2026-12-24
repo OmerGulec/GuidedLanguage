@@ -70,6 +70,11 @@ def test_a_username_is_kept_as_written_and_its_short_form_may_be() -> None:
     assert found(GOOD.replace("I'm cold.", "I'm cold, てばさん.")) == []
 
 
+def test_a_name_its_source_masked_keeps_what_follows_it_as_a_username_does() -> None:
+    assert found(GOOD.replace("I'm cold.", "I'm cold, <CA>さん.")) == []
+    assert len(found(GOOD.replace("I'm cold.", "I'm cold, <CA>さんは."))) == 1
+
+
 def test_japanese_that_is_no_username_is_a_problem() -> None:
     assert len(found(GOOD.replace("I'm cold.", "寒い."))) == 1
 
