@@ -305,7 +305,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 30 | passive-form, passive.direct, ni.agent, passive.suffering, passive.respect | |
 | 31 | causative-form, causative.make, causative.let, causative-passive | 24 Dec |
 | 32 | imperative-form, imperative, na-prohibition, nasai | 24 Dec |
-| 33 | sugiru, yasui, nikui, kata | |
+| 33 | sugiru, yasui, nikui, kata | 24 Dec |
 | 34 | keigo, o-ni-naru, o-suru, o-kudasai | 24 Dec |
 | 35 | ni-tsuite, ni-yoru-to, ni-yotte.means, ni-yotte.varies, ni-totte, toshite | |
 | 36 | made-ni, aida.throughout, aida.within, de.scope | |
