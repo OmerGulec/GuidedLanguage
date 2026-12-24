@@ -14,7 +14,7 @@ Open the chat on `F:\Projects`, on the PC the stick is in.
 
 Exactly one, the first that applies:
 
-1. **2004 to 2023 not all kept:** review them, name any sexual scene, and `keep` 2001 to 2023 ("First thing to do" in `translations.md`). No new translations in this chat.
+1. **2004 to 2023 not all kept** (done on 24 December 2026)**:** review them, name any sexual scene, and `keep` 2001 to 2023. No new translations in this chat.
 2. **A batch from 3022 on that `status` shows as begun and not kept:** finish it from the step it is at, and fill up to 20 batches with the next to translate.
 3. **Otherwise:** the next 20 batches to translate from 3022 on, in number order. They are already sorted, easiest first, stories and scenes together.
 
