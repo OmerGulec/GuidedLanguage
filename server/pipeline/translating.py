@@ -53,8 +53,8 @@ JAPANESE = re.compile(
 # A person is addressed as @name, with either width of the sign, or by name.
 AT = "[@\uff20]"
 CALLED = "さん|ちゃん|くん|君|様|さま"
-# A speaker's name its source masked, which keeps what follows it as a username does.
-MASKED = re.compile(rf"<[A-Z]+>(?:{CALLED})(?![\u3041-\u9fff])")
+# Somebody called by name, a username the source masks (<CA>さん) or does not list among them.
+CALLED_BY_NAME = re.compile(rf"[\w<>]+(?:{CALLED})(?!\w)")
 # A short form of a username keeps its beginning (てばさん for てばさき).
 SHORT_FORM = 2
 # A name in this many lines of a text is in its English at least once, if it was left as written.
@@ -144,7 +144,8 @@ def name_faults(japanese: str, english: str, script: Script) -> Iterator[str]:
         called = re.findall(f"{AT}{re.escape(name)}|{re.escape(name)}(?:{CALLED})", japanese)
         if english.count(name) < len(called):
             yield f"{name} is not as written"
-    for run in JAPANESE.findall(MASKED.sub("", english)):
+    rest = CALLED_BY_NAME.sub(lambda name: "" if name[0] in japanese else name[0], english)
+    for run in JAPANESE.findall(rest):
         # In fiction a place or a person who never speaks keeps its name too, as its text has it.
         copied = script.fiction and any(run in line.text for line in script.utterances)
         if not copied and not any(run.startswith(name[:SHORT_FORM]) for name in names):

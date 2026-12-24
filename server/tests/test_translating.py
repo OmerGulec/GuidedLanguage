@@ -70,9 +70,24 @@ def test_a_username_is_kept_as_written_and_its_short_form_may_be() -> None:
     assert found(GOOD.replace("I'm cold.", "I'm cold, てばさん.")) == []
 
 
-def test_a_name_its_source_masked_keeps_what_follows_it_as_a_username_does() -> None:
-    assert found(GOOD.replace("I'm cold.", "I'm cold, <CA>さん.")) == []
-    assert len(found(GOOD.replace("I'm cold.", "I'm cold, <CA>さんは."))) == 1
+def test_a_username_the_source_does_not_list_is_kept_as_its_line_writes_it() -> None:
+    strangers = Script(
+        "rpc-1",
+        REAL_PERSONA,
+        1,
+        (Utterance("A", "<CA>さんは猫派ですか？"), Utterance("B", "はい、メープルさんは？")),
+        None,
+        "Two strangers.",
+    )
+    good = "## rpc-1\n0\tA\tAre you a cat person, <CA>さん?\n1\tB\tYes, and you, メープルさん?\n"
+
+    def said(english: str) -> list[str]:
+        return problems([strangers], read_english(english))
+
+    assert said(good) == []
+    assert len(said(good.replace("メープルさん", "メイプルさん"))) == 1
+    assert len(said(good.replace("メープルさん", "Mapleさん"))) == 1
+    assert len(said(good.replace("<CA>さん", "<CA>さんは"))) == 1
 
 
 def test_japanese_that_is_no_username_is_a_problem() -> None:
