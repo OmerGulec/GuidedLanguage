@@ -2,7 +2,9 @@
 
 Where things stand, for whoever picks up the work next. Decisions are in `docs/decisions/`; this file is the rest.
 
-**Next: the English of the stories and scenes.** A translation run by agents on the owner's plan, begun on 24 December and to go on in a new chat after each reset of the 5-hour limit: SCP Japan's short stories and the visual novels' scenes, one list, easiest first. Everything needed, the first thing to do and the prompt to use are in `docs/translations.md`.
+**Next: the English of the chats.** A translation run by agents on the owner's plan, begun on 24 December with stories and scenes and turned to the chats on 25 December. Everything needed and the first thing to do are in `docs/translations.md`. The app shows the new English once the pack is built, which the owner asks for.
+
+**25 December 2026.** The owner: "how much text do we have now? are we swimming in it, or still rookie numbers?" Measured with the simulated regular learner on the 2,646 texts that had English (2.8 of 20.9 million characters): they lasted to day 268, with 7% of their words read, because a text was offered once, on the first few lines that could be read, and never again. So a text now comes back once three new lines of it can be read, on a later day (009, 005, `docs/reading.md`; `core.reading.lines_read`, `next_text`; `longest_stretches` takes the lines read before). Simulated as built, on the same texts: see Findings.
 
 **Later, agreed with the owner on 24 December:** a learner's own text, pasted in and analysed on their PC (no English for it); the manga's pictures beside its words, for now shown as words alone; YouTube captions, not for now.
 
@@ -152,6 +154,7 @@ From `server/`:
 
 ## Findings
 
+- **How long the translated texts last** (25 December, the regular learner, seed 3, a year of days read in full, the 2,646 texts with English that morning). Offered once, as before: every day read from texts until day 268, then Tatoeba's sentences; 7% of the words with English read by then. Coming back once three new lines can be read, as built: every day of the year from texts, once they open in the first week; texts that come back are 26% of those shown in the second month, half by the sixth and about 60% from the ninth; a text shows 17 words in the first month, 61 in the sixth and 73 in the eleventh; 1% to 4% of the words shown were read before. More English under the old rule, by replaying the same year: 120 more batches of stories and scenes last to day 294, 240 to day 314, 480 to day 353; 120 of chats, past the year. One learner, who reads all that is asked every day; one who reads less runs out later.
 - **The day's reading in words** (12 December, the regular learner, seed 3, real pack, `Settings` defaults): words met before the day and the amount asked: day 1, 0 and 100 (87 sentences on their own, 32 once none under three words is offered, 13 December); day 2, 8 and 102 (68, then 34); day 7, 48 and 110 (six texts); day 14, 104 and 121; day 30, 232 and 146; day 60, 472 and 194; day 90, 745 and 249; day 120, 1,045 and 309; day 150, 1,345 and 369; day 180, 1,645 and 429. Read is a little more, since the text that crosses the amount is finished: 293 words on day 90, 455 on day 180, in three or four texts. Cards due as a day began: 25 on day 7, 60 on day 30, 81 on day 90, at most 118 in 180 days. The simulated learner always finishes its day exactly, so no step ever moved it.
 - **Chats readable by curriculum** (6 December, `sim.reading`, regular learner, seed 3; a chat counts with a stretch of three sentences; RealPersonaChat and the three-person chats, 14,541 in all, translated or not):
 
