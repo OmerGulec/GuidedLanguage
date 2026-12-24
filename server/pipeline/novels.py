@@ -29,6 +29,11 @@ SUGGESTIVE = re.compile("おっぱい|挿入|絶頂|処女|童貞|エッチ|裸|
 MOST_SUGGESTIVE = 4
 # A speaker with this many lines in a game is one of its characters, not 店員 or 魔物Ａ.
 CHARACTER_LINES = 100
+FEWEST_LINES = 10
+# A game takes scenes from the one before it. A line this long is hardly said twice by chance, and
+# a scene with half of these said before is told already.
+TELLING_CHARACTERS = 8
+REPEATED_SHARE = 0.5
 
 
 @dataclass(frozen=True, slots=True)
@@ -52,7 +57,8 @@ GAMES = {
 
 
 def read_novels(clone: Path, wanted: Container[str] | None = None) -> Iterator[Script]:
-    """The scenes of the games, or those of the wanted names alone."""
+    """The scenes of the games, each told once, or those of the wanted names alone."""
+    told: set[str] = set()
     for folder in sorted(clone.glob("[01][0-9]_*")):
         game = folder.name[:2]
         # A scene is numbered by its place in its game, those left out counted too.
@@ -61,7 +67,12 @@ def read_novels(clone: Path, wanted: Container[str] | None = None) -> Iterator[S
             if wanted is not None and name not in wanted:
                 continue
             utterances = read_scene(path)
-            if utterances and fit(path, utterances):
+            if not fit(path, utterances):
+                continue
+            telling = {u.text for u in utterances if len(u.text) >= TELLING_CHARACTERS}
+            repeated = len(telling & told) >= REPEATED_SHARE * max(1, len(telling))
+            told |= telling
+            if not repeated or wanted is not None:
                 yield Script(
                     name,
                     NOVELS,
@@ -89,9 +100,10 @@ def read_scene(path: Path) -> tuple[Utterance, ...]:
 
 
 def fit(path: Path, utterances: tuple[Utterance, ...]) -> bool:
-    """Whether a scene may be shown: no sexual content, as far as is cheap to tell."""
+    """Whether a scene is long enough to read and may be shown: no sexual content, as far as is
+    cheap to tell."""
     text = "\n".join(utterance.text for utterance in utterances)
-    return not (
+    return len(utterances) >= FEWEST_LINES and not (
         path.stem.removesuffix(SUFFIX).lower().endswith(ADULT)
         or SEXUAL.search(text)
         or len(SUGGESTIVE.findall(text)) > MOST_SUGGESTIVE

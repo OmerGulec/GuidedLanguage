@@ -64,16 +64,32 @@ def test_a_balloon_without_words_takes_its_english_with_it(tmp_path: Path) -> No
 
 def test_scenes_with_sexual_content_stay_out_marked_or_not(tmp_path: Path) -> None:
     game = tmp_path / "09_Sekai"
-    scene(game / "0100_converted.jsonl", (NARRATOR, "朝だ。"), ("ルナ", "はい"))
-    scene(game / "0101h_converted.jsonl", ("ルナ", "はい"))
-    scene(game / "0102H_converted.jsonl", ("ルナ", "はい"))
-    scene(game / "0103_converted.jsonl", ("ルナ", "乳首"))
+    talk = [("ルナ", f"{n}番目の部屋へ行きます") for n in range(10)]
+    scene(game / "0100_converted.jsonl", (NARRATOR, "朝だ。"), *talk)
+    scene(game / "0101h_converted.jsonl", *talk)
+    scene(game / "0102H_converted.jsonl", *talk)
+    scene(game / "0103_converted.jsonl", *talk, ("ルナ", "乳首"))
 
     (script,) = read_novels(tmp_path)
 
     assert script.name == "vn-09-0100"
-    assert script.utterances == (Utterance("", "朝だ。"), Utterance("ルナ", "はい"))
+    assert script.utterances[:2] == (Utterance("", "朝だ。"), Utterance(*talk[0]))
     assert list(read_novels(tmp_path, {"vn-09-0100"})) == [script]
+
+
+def test_a_scene_told_again_in_a_later_game_is_read_once(tmp_path: Path) -> None:
+    talk = [("空", f"{n}番目の部屋へ行きます") for n in range(12)]
+    scene(tmp_path / "01_First" / "A1_converted.jsonl", *talk)
+    scene(
+        tmp_path / "02_Second" / "A1_converted.jsonl", *talk[:10], ("空", "それからどこへ行くの？")
+    )
+    scene(
+        tmp_path / "02_Second" / "A2_converted.jsonl",
+        *[("空", f"{n}人で海を見に行こう") for n in range(10)],
+    )
+
+    assert [s.name for s in read_novels(tmp_path)] == ["vn-01-A1", "vn-02-A2"]
+    assert [s.name for s in read_novels(tmp_path, {"vn-02-A1"})] == ["vn-02-A1"]
 
 
 def test_a_character_is_who_speaks_often_in_a_game(tmp_path: Path) -> None:
