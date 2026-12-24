@@ -1,6 +1,7 @@
 # Writing the lessons
 
-How the grammar lessons get written from 23 December 2026, agreed with the owner that day. Whoever runs a batch starts here; the
+How the grammar lessons were written on 23 and 24 December 2026, agreed with the owner on the 23rd. Every item in `seed-order.txt` has one now, 201 in all; the
+owner has yet to read them. What waits for the owner is at the top of `docs/status.md`. Whoever runs a batch starts here; the
 prompts at the end can be sent as they are. The two models are `content/ja/grammar/wa.topic.md` and `ga.subject.md`.
 
 ## What the owner wants, in their words
@@ -116,10 +117,8 @@ A lesson may point to a later one only if that item will cover the point. Whoeve
 
 | Item | Promised by | What |
 |---|---|---|
-| wake.not | long-modifiers | わけではない, "not necessarily", learnt so far as one piece |
-| nante | nado | なんて with a "not", what friends say where など is stiff: トムの話なんて聞きたくない |
 
-Rows whose lesson is written are taken out.
+Rows whose lesson is written are taken out. The last two went on 24 December, so every promise is kept.
 
 ## Keys to change, for the owner
 
@@ -140,6 +139,9 @@ Lines on the cards that no longer agree with their lesson. Not changed yet.
 - `you-ni-suru`: "make an effort to"; the lesson also teaches setting something up so that it happens, 外から見えないようにした.
 - `nikui`: only "hard to"; the lesson also teaches 割れにくい, doesn't break easily. The key of `yasui` has both sides, "easy to, apt to".
 - `tokoro.about-to`: only "about to"; the lesson also teaches 転ぶところだった, I nearly fell over, which no other item covers.
+- `sae`: only "even"; the lesson also teaches さえ with ば, "as long as" (お金さえあれば), which no other item covers.
+- `wake.not`: only わけではない; the lesson also teaches わけがない, "there's no way", and わけにはいかない, "I can't, because it wouldn't be right", which no other item covers.
+- `to-wa-kagiranai`: its example, 高いものがいいとは限らない, is Bunpro's almost word for word. The lesson opens with 大きい会社がいいとは限らない.
 
 ## The rest of the lessons
 
@@ -250,6 +252,23 @@ Settled in the sixth round:
 - ところ is "about to", "in the middle of" and "have just". "Just" with an "-ing" would be だけ. ばかり is "only just", and goes back as far as it feels short.
 - With やすい and にくい the thing has は or が when you're saying what it's like. を stays for what a person tends to do (物をなくしやすい) and for a place or a time that makes it hard.
 - 読まなすぎる is the safe one, and 読まなさすぎる is heard a lot. 変 is "strange", and 面白い "funny" or "interesting".
+
+Settled in the seventh round:
+
+- について is fine anywhere, and in a meeting or a report it's the usual one. With 好き, 嫌い and 心配だ it's のこと.
+- によると can sound like a report, but friends use it for the forecast, the news or something they're reading out. そうだ is its usual partner. によれば means the same and
+  is mostly written.
+- によって for a cause or a doer is for writing, and で is the one for talking. A tool you hold or operate takes で. "By doing" is ことによって, and ことで when people talk.
+- In front of a noun it's による, or によっての for "depending on". によるの is wrong.
+- Plain "needs", "too" and "can't" usually have には. What something means to somebody has にとって. What people like or want has は.
+- 私としては is "personally" or "if you ask me", and suits a meeting. "As a child" is 子供の時.
+- までに on a day counts the day. On a week, a month or a season it can be heard either way. With た it's "got it done by the time", with ていた how things already were.
+- "Popular with" people is に, and "among" の間で. 友達三人と is four of you, and 友達と三人で three.
+- ていた間 only when the two halves are about different people. 間 with something that's over in a moment "sounds odd", and 間に is what you "normally need".
+- わけだ takes な after a noun, though grammar books give の. In "no wonder" the reason comes first, and どうりで goes with わけだ.
+- In front of わけ, とは限らない and なんて, は usually turns into が. Nouns can drop their だ in front of とは限らない, though と言う keeps it.
+- さえ stands alone on what somebody doesn't know or do, and でさえ goes where でも would. With an amount it's usually も.
+
 Commit each group once its lessons are read and the checks pass, and mark it done in the
 table below in the same commit, so that whoever picks the run up knows where it is. After each round of groups, add its promises to the table above
 and check that every "later" and "you've seen" in the new lessons is true.
@@ -286,8 +305,11 @@ The fourth window, 24 December 01:26 to 02:16, was on the owner's other account,
 window there. The checkers found 60 to 83 points. 41 lessons are left: groups 28 and 30 to 37.
 
 The fifth window, 24 December 03:14 to 03:45, on the same account as the fourth, did groups 28 and 30 to 34, 26 lessons, and took the 5-hour limit from 0% to 84%
-and the week's from 16% to 27%. The checkers found 62 to 75 points. 15 lessons are left: groups 35 to 37. The owner asked this chat to wait for the reset and go on, so it
+and the week's from 16% to 27%. The checkers found 62 to 75 points. 15 lessons were left: groups 35 to 37. The owner had asked this chat to wait for the reset and go on, so it
 set a timer for 08:14.
+
+The sixth window, 24 December from 08:14, in the same chat, did the last three groups, 35 to 37, 15 lessons, for 49 points of the 5-hour limit and 7 of the week's: near 3.3 a lesson.
+The checkers found 72 to 95 points. Then the whole course was checked: every item has a lesson, the "next" and "later" pointers fit the order, and what the last 15 call already met is there.
 
 The groups, items that get mixed up together; the guides' pages for all of them are saved in `data/guides/`. 0 is the form pages and the gaps.
 
@@ -340,6 +362,9 @@ certain sentence for `you.seems`. So the study page of `you.like` can show sente
 Also seen on 24 December, and not looked into: the pack counts ほう after a dictionary form as certain for `kata` (すぐに寝る方がよい), about forty short sentences, and hardly ever finds 仕方. It counts the plain verb
 過ぎる for `sugiru` in places (時は飛ぶように過ぎる), and real places for the ところ lessons (ここは私の寝るところです). It doesn't know the short 待たされる: those sentences count as `passive.direct`, so the study page of
 `causative-passive` only has long ones.
+Seen in the last window: the pack counts 私についてきて (follow me) and 席について (in one's seat) as certain for `ni-tsuite`, 桜が咲こうとしている and 唖然としている for `toshite`, ことによると for `ni-yoru-to`, にとって代わる
+for `ni-totte`, and 何て言った and なんて青い空だろう for `nante`. The lessons warn about most of them. It has no certain sentence at all for `ni-yotte.means`, `ni-yotte.varies`, `aida.throughout` and `wake.reason`.
+
 When two groups that get compared are written side by side, tell each writer which lesson carries the comparison (らしい beside みたい went to `rashii`).
 
 ## Prompt for a writer
