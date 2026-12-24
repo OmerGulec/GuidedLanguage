@@ -1,0 +1,465 @@
+## rpc-1860
+0	Hello.
+1	Hello!
+2	What are you planning to have for lunch today?
+3	Hmm, I haven't actually decided yet. Have you decided?
+4	I'm still thinking about it too. What would be good, I wonder.
+5	Right? Maybe some kind of noodles or something.
+6	I like somen and eat it a lot, but it feels a bit cold for that today.
+7	Somen is delicious, isn't it? Today it'd probably be good in a hot broth.
+8	True. Something like nyumen would be good too, wouldn't it?
+9	It would. Having it in something like udon broth would be nice too.
+10	Ahh, that sounds good. I ended up picturing the kake udon at Marugame Seimen.
+11	I haven't had Marugame Seimen at all lately. Now I'm starting to want some.
+12	Marugame is so good, isn't it! I like their kakiage.
+13	It's simple but tasty, isn't it! I like the kakiage and the chikuwa too.
+14	It's cheap, quick and tasty, so I often eat at Marugame if there's one where I'm out.
+15	Right, I eat there too if there's one around. It's always crowded, though.
+16	I know what you mean. It's popular, isn't it?
+17	Yes, there are lots of them in the city, but sadly there isn't one near my house.
+18	True, there may be more of them in cities. Come to think of it, I feel like I only ever eat there when I'm out somewhere.
+19	That's just it. If you go out, there's always at least one, isn't there?
+20	Almost without fail. And in the evening, somewhere like Saizeriya is good too, isn't it?
+21	Ah, I haven't been to Saizeriya lately either. I've gotten a bit tired of Gusto and Joyfull, too.
+22	I feel like there aren't many Joyfulls around me. I've been to one, but I don't go these days.
+23	There's a Joyfull near me, so I go there whenever something comes up.
+24	You really do end up going often to the places nearby, don't you?
+25	The city has everything, so it was nice being able to go to all sorts of places.
+26	That's true. In the city everything is just a short distance away, so it's convenient, isn't it?
+27	The countryside has its good points too, but I'm starting to want to move back to the city.
+28	It's not just food, there are all kinds of specialty shops too, aren't there?
+29	Yes, and there are so many restaurants that there are lots of tasty places, aren't there?
+## rpc-3930
+0	Hello. Nice to meet you.
+1	Hello! Nice to meet you too.
+2	Have you done any sports or exercise, either recently or in the past?
+3	I've never really done any exercise at all.
+4	Is it that you're not good at sports in general?
+5	It's not that I dislike them, though. I'd like to do strength training, but I can't keep it up.
+6	I see. I get my exercise from a game. It's a title called Ring Fit, for a game console called the Switch.
+7	Oh! That one! How is it? Is it good?
+8	It's pretty fun! In my case, at least. Sadly, my wife and kids dropped out early on.
+9	So you do it by yourself?
+10	That's right. It's a sad state of affairs: I'm the only one at level 400 or so, while the others are still stuck in the 50s.
+11	Oh, I see. It seems like it'd be fun to do as a family!
+12	Do you play games at all, <BV>さん?
+13	I didn't use to play much, but someone showed me how and now I play a little!
+14	Ooh, what kind of games do you play, by the way?
+15	Battle games! The kind where you fight and take down enemies.
+16	Do you play on a PC? Or on a game console?
+17	On a tablet! Or my smartphone.
+18	A tablet! If you don't mind my asking, what's the game called?
+19	It's one called Knives Out!
+20	I hear about that one a lot! I have the impression it's pretty difficult. How is it?
+21	It is difficult! The people who are good at it are amazing.
+22	The good players must play an awful lot. How long do you play games in a day?
+23	Oh, hardly at all! Just a few times a week or so.
+24	I'm about the same. I just play on my days off, really.
+25	People who are really into it are seriously amazing, aren't they?
+26	They are. The other day I talked with someone who plays a game called Splatoon, and they said they've played over 500 hours. I was so surprised when I heard that!
+27	Whoa, that's amazing!!
+28	I could never do that. I think people who can get that absorbed in something are amazing.
+29	They are! Thank you for the chat.
+## rpc-507
+0	Nice to meet you!
+1	Hello! Nice to meet you too.
+2	Have you ever played any sports?
+3	As for sports, apart from table tennis in my junior high school club, I haven't done any.
+4	Table tennis is nice! I can't return the ball at all, you know..
+5	Ours was a really laid-back kind of table tennis, so I'd be too scared to return a serious shot.
+6	The ball is so light that I can't control it.
+7	Did you play any sports?
+8	I've been skiing for a long time!
+9	Skiing! When I was in high school, we had ski lessons in PE.
+10	You had skiing in class! I'm jealous.
+11	Yes, we had to carry our skis to a nearby slope and then have a two-hour ski lesson, so it was tough.
+12	Skiing as a class does sound tough, though.
+13	Do you still go skiing often in winter?
+14	Yes! I go about twice every year!
+15	That's nice. I'd like to go too, but I feel like I can't ski anymore.
+16	I think it'll be scary at first, but you'll get used to it right away!
+17	So can you glide right down steep slopes and things like that?
+18	Yes! I've been skiing since I was little, so I can, more or less.
+19	Ooh, that's amazing! When we were kids, didn't people get grades in skiing too, like level such-and-such?
+20	Do you mean something like the ski proficiency tests? I've never done anything like that.
+21	A friend of mine used to go skiing to get those, up until about high school.
+22	Wow! With me, it's more that my dad loves skiing, so I just tagged along!
+23	That's nice. I also love that atmosphere at the ski slopes.
+24	I know what you mean! And the curry or ramen you eat after skiing is so good too, isn't it?
+25	Yes, exactly! Hot ramen after skiing is the best, isn't it!
+26	Getting into a hot spring to unwind after skiing is the best too, so I can't give it up.
+27	I think that really is the best! That takes me back. Now I want to go again.
+28	Right! I'm hoping to go this year too.
+29	I think I'll try going again too.
+## rpc-7769
+0	Nice to meet you. I look forward to chatting with you!
+1	Likewise. Nice to meet you.
+2	Do you usually do any exercise?
+3	Just going for walks, really.
+4	Oh, walks are nice. What time of day do you go?
+5	It's partly to kill time since I quit my job, so it's mostly in the morning.
+6	I see. In the morning the temperature hasn't fully risen yet, so it must be easy to walk.
+7	That's what I thought, but the heat lately has been beyond all reason, and I end up sweating quite a lot.
+8	Oh, I see. Do you go pretty far on your walks?
+9	I wander around for one to two hours, sometimes in the neighborhood, sometimes on a walking path a little way off.
+10	I see. So you sometimes take long walks, too.
+11	That's right. When I walk along looking at the scenery and the plants and flowers, I'll suddenly realize I've walked 5 or 6 kilometers.
+12	That's good exercise! I mostly take my walks from the evening into the night.
+13	Now that really is the cool time of day. It sounds pleasant.
+14	The heat has died down by then, so it's nice. There are often dogs out for walks, too.
+15	Back when I had a dog, we used to walk together.
+16	Oh, did you! What breed was it?
+17	It was a beagle mix. It died about two years ago, though.
+18	I see. Beagles are cute, aren't they?
+19	It really was cute. And being a bit of a dummy made it even cuter.
+20	That's lovely! I can't have one, so I enjoy looking at all the different dogs on my walks.
+21	Is it because of where you live that you can't have one?
+22	That's right. Pets aren't allowed.
+23	That's a shame. But even just looking at other people's dogs is soothing, isn't it?
+24	It is! When you go to a big park, there are really all kinds of dogs.
+25	They're all dogs, so it's a mystery to me why there's so much variety.
+26	I know what you mean. It's also a mystery how they somehow look like their owners, isn't it?
+27	Yes, exactly! When I see a snooty person walking a snooty dog, I almost burst out laughing.
+28	Ahaha. I pictured it and laughed.
+29	There are all sorts of pleasures in taking a walk, aren't there? Well, see you.
+## rpc-9685
+0	Hello
+1	Hello.
+2	Do you have any favorite actors?
+3	I like Tominaga Ai-san and Rola.
+4	I like Rola too. She's beautiful, isn't she? Though I don't see her much these days.
+5	She's pretty and has a great personality too, so I look up to her. It seems she's living in Los Angeles now.
+6	Oh, is she? She was in Resident Evil too, wasn't she? There are more celebrities living abroad these days, aren't there?
+7	I wonder if it's easier to work abroad? Have you ever been overseas?
+8	I've heard it has to do with taxes and things like that. I've been to South Korea, Taiwan and the US. How about you?
+9	Oh, I see! Did you go there on vacation? I've only been to Singapore, on a school trip.
+10	For training and for vacation. Singapore's nice. Did you have fun?
+11	That's nice! Which country did you like best? It was fun! I saw the Merlion too.
+12	The Merlion is famous, isn't it? For me, Las Vegas in the US left the strongest impression.
+13	It is famous, isn't it? Also, that ship on top of the buildings. Las Vegas is the place with the casinos, right?
+14	Every single hotel has a casino. On top of that, each hotel has shows you can watch for free, and they're a highlight.
+15	That's amazing! How glamorous! Did you play at the casinos?
+16	About 10,000 yen's worth. It's a city that's more fun for seeing all the sights than for the casinos. I recommend it.
+17	I'd like to go someday. I can't speak any English at all, though..
+18	You can manage with the English. Just use gestures. By the way, are there any other countries you'd like to go to?
+19	Hmm, I'm not that interested in foreign countries. I like Japan best. Is there somewhere you want to go next?
+20	Right now I'd like to go to Latin America. Mexico or Argentina, for example.
+21	That sounds fun! Do you travel a lot?
+22	No, not that much. The last time I went was about five years ago. How about you?
+23	My last trip was three years ago too, to Fukuoka.
+24	Fukuoka's nice. I went there when I was a student. I lost my wallet and it turned into a real mess, though.
+25	That must have been awful! Did you find it afterwards?
+26	I searched like crazy and somehow managed to find it. Did you have Hakata ramen?
+27	Did I have ramen? I'm not sure. I do remember eating motsunabe and chicken skin.
+28	They both sound delicious! Next time I go, I definitely want to try them.
+29	Please do! I recommend them.
+## rpc-10315
+0	Hello
+1	Hello!
+2	Do you have any hobbies?
+3	My hobby is gaming. I'm an indoor type, so.
+4	What games?
+5	I play nothing but Splatoon. Other than that, I like traveling too.
+6	Splatoon
+7	Yes, I'm a grown adult and all I do is play games!
+8	I thought it was popular with kids
+9	There are actually loads of adults who play it seriously too!
+10	Ohhh, is that so? That's a surprise
+11	There are pro tournaments and things too, and they're fun to watch.
+12	It's a world I know nothing about
+13	I'm not good at it at all, so I just enjoy watching people who are.
+14	So watching is fun too
+15	Yes! Have you never played games at all?
+16	I don't play them
+17	I see. At our house, both my wife and I are gamers.
+18	Both of you! That's nice
+19	Yes, it's fun having a hobby in common.
+20	Do you play the same games?
+21	Surprisingly, we're often playing separately.
+22	Oh, I see
+23	Yes, it's like we're in the same room, playing different games!
+24	That's funny
+25	But since we both like games, neither of us gets criticized for it, and I'm happy about that
+26	Don't your shoulders get stiff?
+27	They do, and my eyes start to hurt too
+28	That's what scares me
+29	I'll try not to overdo it!
+## rpc-11063
+0	Nice to meet you!
+1	Nice to meet you too!
+2	Do you have any favorite foods?
+3	Ramen!
+4	Nice. I like it too. I'm near Hachioji, and there are a lot of good places.
+5	Oh, really! Tokyo seems like it'd have all sorts of places
+6	That's because they go under right away if they're bad!
+7	The competition's fierce, huh
+8	Around there, a place called Kuraku is pretty good.
+9	What style of ramen is it?
+10	It was originally seafood and soy sauce, but it's changed a lot, and now they serve something a little spicy.
+11	I see! I'd love to go. Do you eat Jiro-style ramen and that sort of thing?
+12	I don't dislike it, but I'm not too fond of places that are fussy about their rules.
+13	I see! I like that weird atmosphere
+14	You're the opposite of me, then. I like the taste, but I think I dislike that "regulars only, everyone else go home" vibe.
+15	We're opposites! I get a little tired of the taste
+16	Hachioji and Tama have quite a few places, like Denden and Jiro.
+17	That's awesome! I think I'd get fat
+18	Let's get fat! I'm on the thin side, so I'm jealous.
+19	Oh, are you! I've been putting on quite a bit of weight!
+20	Oh, then it's a good time to start strength training.
+21	I'm lifting weights like crazy!
+22	Whoa! My apologies, then!
+23	Not at all! I'm a total beginner
+24	At home? Or at a gym?
+25	I've always used my university's gym! I also used Anytime Fitness and such for a while
+26	I see, you're young! I'm already around thirty, so I might not be able to keep up.
+27	Oh, really! I have the impression there's not much difference between your 20s and 30s!
+28	People have been looking younger and younger these days, haven't they?
+29	So young!
+## rpc-12380
+0	Hello there.
+1	Hello!
+2	If you had the time, what would you want to do?
+3	I'd like to go on a long trip. What would you want to do?
+4	I'd like to go somewhere too. Where would you go?
+5	I was planning a trip before COVID, and I was hoping to go to Kyushu.
+6	Kyushu! There's lots of delicious food there, isn't there?
+7	There is, isn't there! I'd like to rent a car and go to Fukuoka, Nagasaki, Miyazaki and Kumamoto.
+8	That's almost a full loop of Kyushu! You'd need time for that.
+9	You would, wouldn't you? There's the food, and I want to go in the hot springs too.
+10	True! Were there any famous hot springs there?
+11	Maybe Beppu Onsen and Kurokawa Onsen? Was Yufuin one too?
+12	Ohh, now that you mention it, Beppu Onsen is famous, isn't it?
+13	It is, isn't it? I've heard that in Kyushu's hot spring areas, hot spring water comes out even in the baths at home.
+14	What! I'm so jealous!
+15	Right! You could soak in hot springs all you like, every day!
+16	Your skin would get so smooth, wouldn't it?
+17	Apparently there are even rental apartments that come with a hot spring.
+18	Wow. I'm jealous. Maybe I should move there.
+19	It'd be nice to try moving there, wouldn't it? Even just for a short time.
+20	True, I'd like to do it even for just a month.
+21	If you had the time, where would you want to go?
+22	For me, to Hokkaido
+23	That's nice. I've only made it as far as Hakodate in Hokkaido, so have you ever been to Asahiyama Zoo?
+24	I've never been to Hokkaido! It seems like they'd have lots of penguins and things.
+25	Right? They have polar bears too, don't they? It's one of the places I really want to go.
+26	What! I've never seen a polar bear.
+27	I'm pretty sure it was Asahiyama Zoo. I want to go to Hokkaido too.
+28	There's lots of delicious food there too, isn't there?
+29	There really is. Hokkaido has so much to offer too, doesn't it?
+## rpc-12931
+0	Hello.
+1	Hello.
+2	Have you had lunch?
+3	Oh! I'm just about to! Have you eaten already?
+4	No, I haven't either. What are you going to have?
+5	Let's see. I have a feeling it's going to be udon.
+6	Udon? The cold kind?
+7	Hot udon. I love it.
+8	Oh, I see. It's summer, so I thought it might be cold.
+9	That's true, isn't it! Sometimes I just get a craving for something hot.
+10	I know what you mean. I don't have any food in the house right now, so I'm wondering what to do.
+11	Oh, what a coincidence! I don't have any either, so it looks like I won't have much to put in it.
+12	I know, right? I have to go shopping.
+13	Me too, really! With COVID going on, are you going shopping less often?
+14	I've never worried about it that much. How about you?
+15	Lately I've stopped worrying about it so much.
+16	Right? I do hesitate to get together in a big group, though.
+17	That's true. I hope we'll be able to get together casually again.
+18	I know what you mean. Do you like going out drinking with people?
+19	Oh, I'd say I quite like it. Do you?
+20	I do. I used to do it a lot.
+21	Oh, did you! Are you a beer person? Or do you drink something else?
+22	I start with beer.
+23	Ooh! Do you!
+24	How about you?
+25	I'm the same! I guess I drink wine, too.
+26	Red or white?
+27	I like red! Do you drink wine?
+28	I do. I prefer red too.
+29	Oh, do you!
+## rpc-1351
+0	Hello
+1	Nice to meet you
+2	What are you planning to have for lunch?
+3	I haven't decided yet, but I'm thinking of ordering something on Uber Eats
+4	Nice. Do you use it often?
+5	I use it a lot on days when I don't want to do anything.
+6	It's convenient, isn't it?
+7	It's a bit pricey, though. What are you planning to have, <AW>さん?
+8	I'm planning to have ramen
+9	What kind of ramen?
+10	Soy sauce
+11	Is soy sauce ramen your favorite?
+12	Spicy miso is my favorite, actually
+13	That's delicious, isn't it?
+14	Yes. What kind of ramen do you like, 芦川さん?
+15	I like salt ramen
+16	Do you have a favorite place?
+17	I make it myself quite a lot
+18	Oh wow, that's amazing!
+19	It's easy! You can make it as long as you have chicken stock powder, Hondashi, salt and sesame oil
+20	Can you really make it that easily?
+21	You just put everything in a ramen bowl in equal parts and pour in hot water
+22	That's super easy!
+23	And it really does taste good. It's even better if you add yuzu kosho
+24	I'll try it sometime. The noodles are store-bought, right?
+25	The noodles are store-bought. If you swapped them for shirataki or something, it'd probably be good for a diet
+26	That does sound good
+27	Do try it if you get the chance!
+28	I will, thank you for the chat.
+29	Thank you!
+## rpc-3567
+0	Hello
+1	Hello.
+2	Have you decided on lunch?
+3	I'm having yesterday's leftover hayashi rice.
+4	Nice, I like hayashi rice.
+5	It's sweet, so it's a hit with the kids too.
+6	I can see why. I'm getting hungry.
+7	Have you decided on lunch today?
+8	I haven't thought of anything yet.
+9	Is it just you and the baby right now?
+10	My husband's here too.
+11	Then you'll have to make something! That's a tough one.
+12	But he's asleep right now, and he says he's going to sleep until 5 p.m.
+13	What!? Was he up all night?
+14	Yesterday he finished work and then drove straight home from Saitama for six hours, so..
+15	So does that mean he was driving right through until dawn? He goes by car, then.
+16	It's because he carries his work tools in the car.
+17	I see! That's a pretty grueling job. Can he take it easy at home for a while?
+18	He's off today, and then he's working again from tomorrow.
+19	And he still spent six hours coming home. I guess home really is best for your husband.
+20	It seems so. He says his own bed at home is the best.
+21	I think I understand how he feels.
+22	Do you ever get homesick?
+23	Ah, I used to. When I lived alone. I don't now, but I do a little after I've been back to visit my parents.
+24	I'm the type who doesn't really get homesick. I don't know what it feels like.
+25	My parents' home is in the countryside and where I live now is a noisy city, so part of it is that I miss the countryside.
+26	I'm so jealous that your parents' home is in the countryside!
+27	The air is so fresh! And it's not so rural that it's inconvenient, as long as you have a car.
+28	Whereabouts in the countryside is it?
+29	It's in the south of Osaka, in Tondabayashi.
+## rpc-4689
+0	Hello, nice to meet you
+1	Hello, nice to meet you too
+2	What are your hobbies?
+3	My hobby is travel, I guess
+4	I see, that's nice. Is it mostly within Japan?
+5	Before COVID it was mostly overseas, but lately it's within Japan
+6	Right? I used to go overseas a lot for work too, but that's gone down quite a bit lately
+7	I can imagine. The restrictions have finally started to ease, though
+8	You can actually go, but even that's pretty tough, though
+9	That's true. Some countries let you in freely, though, don't they?
+10	Asia is still strict, isn't it?
+11	It is. I hope things go back to normal soon
+12	Where did you often go?
+13	I went to all sorts of places. I feel like I've been about 40 times
+14	Oh wow. Did you go to the Maldives?
+15	I did. It's nice, isn't it?
+16	That place was the best. Did you get to go to the desert island that's all sand?
+17	I don't think I went to the sand island. I stayed in a cottage over the water
+18	A condominium, right? The timing for the sand island can be tricky. If you get the chance, do go again
+19	Yes, I hear the islands of the Maldives are going to disappear, so I'm thinking of going again before that
+20	Also, Rubutan is surprisingly good, I'd recommend it
+21	Oh, is it? Do you mostly go to beach resorts?
+22	I like the sea, so it's mostly beaches. I don't go to Hawaii, though
+23	I see. I've only been to Hawaii once myself, but Fiji and Palau were nice too
+24	I've been there! Fiji was fun
+25	It's nice and laid-back, isn't it?
+26	That's exactly it. You can really spend the whole day just lying around
+27	A lot of the people were kind too, which was nice
+28	They were, weren't they? Of all the countries I've been to, the nicest people might actually have been the Swiss
+29	Oh, really? There are all kinds of people in every country, aren't there?
+## rpc-5545
+0	Good evening!
+1	Good evening.
+2	Did you go anywhere this summer?
+3	I went to Kumamoto the other day!
+4	Kumamoto's nice! Did you go to Kumamoto Castle, of course?
+5	I did! The restoration has come a long way!
+6	Ooh! I went to Kumamoto Castle before the disaster, and I was really moved.
+7	And Mount Aso was so majestic, I was moved by it.
+8	Is Mount Aso hard to climb?
+9	No, you can go up to the crater by car!
+10	What! Can you really?
+11	Right now you can't get close because of the recent eruption, but I still enjoyed it!
+12	What's it like around the crater?
+13	There's volcanic gas and stuff, and it really feels like a volcano!
+14	I've never been to a volcano, so I'd like to go. Did you go anywhere else in Kumamoto?
+15	I also saw the sea in Amakusa!
+16	The sea is nice, isn't it? If you say you saw it, I guess you didn't swim or anything.
+17	I didn't have a swimsuit with me, so I only touched the water.
+18	That's a bit of a shame.
+19	But the seafood was delicious, so I was happy!
+20	That's great! The horse sashimi was delicious in Kumamoto, but is it famous for seafood too?
+21	It was nice that it has both the sea and the mountains!
+22	It's great that you can enjoy both. Did you go to any hot springs?
+23	I went to a place called Kurokawa Onsen!
+24	That's a famous one! You really made the most of it, in all sorts of places!
+25	It was only three days and two nights, but it was really fulfilling!
+26	It sounds like a fun trip, I'm jealous!
+27	Do go there when you travel!
+28	I went once and really fell in love with it, so I want to go again!
+29	I super recommend it!
+## rpc-5561
+0	Hello there.
+1	Hello!
+2	Did you have breakfast?
+3	I didn't!
+4	Do you always skip it?
+5	I'm the no-breakfast type.
+6	I see. Do you eat a lot at lunch?
+7	I plan to eat enough to cover breakfast too!
+8	Ahaha. Have you decided what to have?
+9	I'm thinking of maybe buying a cheap, big fried chicken bento from a place nearby
+10	Nice. About how much is it?
+11	You can fill yourself up for 300 yen!
+12	That's awesome.
+13	Did you have breakfast?
+14	I didn't have any today.
+15	Do you always skip it?
+16	Today was just a one-off.
+17	Did you oversleep or something?
+18	No, I just didn't have an appetite.
+19	Some days are like that, aren't they!
+20	They are. Like when I ate too much the night before.
+21	What do you usually have in the morning?
+22	Natto on rice, things like that.
+23	That's healthy!
+24	It's rice with something. Umeboshi, for example.
+25	So you're a rice person!
+26	Rice, by a landslide!
+27	It's getting to be the season when rice tastes good, too, so that's perfect.
+28	True! It's a good time of year, isn't it?
+29	I'm getting hungry!
+## rpc-6654
+0	Hello!
+1	Hello!
+2	Is there a place you've traveled to that left an impression on you?
+3	Let me see! Hmm! There are so many that I can't come up with one right away!
+4	Really! That's wonderful. I have a huge longing for Tohoku. Have you been there?
+5	Oh! I have! Aomori, Lake Towada, Iwate, Akita and so on!
+6	That's amazing!! I once got to see a rare butterfly in Iwate. And I made it to Aomori too, but only Hachinohe!
+7	Oh, really! In what way was it rare?
+8	I think it was a stray butterfly. Butterflies from Okinawa and such sometimes get carried on typhoons all the way to Tohoku, so it was probably that.
+9	To survive a typhoon and make it all the way to Tohoku, it must have such a strong life force!
+10	It's amazing, isn't it? I wonder how it works. For some reason they seem to be spotted often in Iwate.
+11	That makes Iwate a precious place, then!
+12	It does! The nature was completely different from where I grew up too, and I got to see lots of insects, so it was a great place.
+13	Oh, was it! If you don't mind my asking, what got you into butterflies?
+14	Oh, I guess there was no particular reason. They just caught my interest when I was a child. For some reason I'm drawn to the sight of them alive.
+15	Oh, I see! There are just things we're drawn to, aren't there!
+16	There are! Is there anything you've always been drawn to? Is India a recent thing?
+17	Since more than 10 years ago! I've been drawn to it sort of lightly, but all this time!
+18	Wow, that's amazing. Then you've just got to go. I wonder if it'll soon get easier to go, COVID-wise.
+19	Right! COVID is settling down too, isn't it!
+20	It is settling down! The other day, a friend of mine who loves overseas travel was saying, "I finally got to go!"
+21	That must have been a happy feeling! Do you have any trips planned?
+22	Nothing in particular! Only that I might go to a place called Hatsushima at the end of the year!
+23	Oh, I see! I hope you have a lovely trip!
+24	Thank you! Will you go on a trip once your work settles down?
+25	Yes! I've been thinking it'd be nice to go on a hot spring trip or something!
+26	I really hope you get to take your time at a hot spring and ease your tiredness. Which hot spring would you like to go to?
+27	I'd really like to go to hot springs all over Japan. But I feel like the ones in Tohoku would be especially nice!
+28	Oh, I see! Tohoku is magnificent, isn't it?
+29	Both the nature and the food are magnificent and plentiful!
