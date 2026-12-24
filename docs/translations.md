@@ -10,7 +10,8 @@ Later the same day the owner narrowed it. Only texts with English are offered no
 
 - **Stories and scenes, one list, easiest first** (`cut vn scp`, batches 3022 to 4298): SCP Foundation Japan's stories (`scp-...`) and the scenes of the Rosebleu visual novels (`vn-...`), 3,159 texts in 1,277 batches, cut on 24 December from a pack that holds them all. `status` says how far it is.
   - Done by 24 December, 18:00: 58 stories (3001 to 3021), translated, reviewed and kept.
-  - Done by 24 December, 19:30: the first 114 scenes (2001 to 2023), reviewed and kept. **Next:** 3022, the first new batch.
+  - Done by 24 December, 19:30: the first 114 scenes (2001 to 2023), reviewed and kept.
+  - Translated on 24 December and checked by the script: 3022 to 3041. **Next: their review, in a new chat** (`one-wave.md`), then keep them. A first review ran in the chat that translated them, against the owner's wish; its findings were not applied and lie in `data/translating/first-review/`. Don't show them to the new reviewers. 28 texts of these batches are left out: 15 by the translators, and 13 by that review, whose prompt also asked for what is only implied; their English was removed.
 - Sexual scenes and stories are left out, not translated. The owner would not mind them, but these games' characters are mostly at school, some written as children. `pipeline/novels.py` takes out those marked adult or with sexual words; translators and the review still found 27 of the first 141 scenes and 2 of the first 60 stories, and name them; `content/ja/texts/left-out.txt` keeps the list.
 - **Chats:** 14,541, of which 1,488 have English, in `content/ja/translations/chats/001.tsv` to `100.tsv`. The other 13,053 wait in batches 1001 to 1996 (9.6 million characters). 1001 is translated and not reviewed.
 - Talk at work and the manga came with English by human translators (`docs/sources.md`) and need nothing.
@@ -21,7 +22,7 @@ Later the same day the owner narrowed it. Only texts with English are offered no
 Start in a new chat on the `Projects` folder: the agents `chat-translator` and `chat-reviewer` load only when a chat starts, and a long chat pays for its whole length at every step. Their files are in `.claude/agents/` here, with a copy in `Projects/.claude/agents/`, which is the one read. The commands run from `server/`, as `uv run python -m pipeline.translating COMMAND` (on the stick `$env:PYTHONUTF8 = '1'; F:\Tools\uv\uv.exe run --offline python -m pipeline.translating COMMAND`).
 
 1. `status`, and `get_usage` (the session tools).
-2. Give a wave of 20 batches to one general-purpose agent with the prompt below. It starts the translators and reviewers itself, so their reports (45,000 tokens a wave) stay out of this chat; only its own short report comes back.
+2. Give a wave of 20 batches to one general-purpose agent with the prompt below, steps 1 and 2 only: the review is a job for a new chat (`one-wave.md`). It starts the translators itself, so their reports (45,000 tokens a wave) stay out of this chat; only its own short report comes back.
 3. Commit the wave (on the stick with `-c user.name=Claude -c user.email=noreply@anthropic.com`). If its report names a fault that repeats, mend `fiction.md`.
 4. `get_usage` again. A wave takes about 20 points of the 5-hour window: start none that would pass 85%, or 90% of the week, where the run stops for good until the owner says otherwise.
 5. At the end of a window: a new chat after the reset if the owner is there to open one. If they are away and asked for it, a one-shot `CronCreate` a few minutes after the reset; it needs the app open and the PC awake.

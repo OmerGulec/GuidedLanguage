@@ -6,23 +6,23 @@ Open the chat on `F:\Projects`, on the PC the stick is in.
 
 ## Before starting
 
-1. `status` and `get_usage`. A wave takes about 20 points of the 5-hour window and 3 of the week's. Start none if the window is above 65% or the week above 87%: report the figures and end. If usage can't be read, ask for the two figures and don't start without them.
+1. `status` and `get_usage`. A wave, translated and reviewed, takes about 20 points of the 5-hour window and 3 of the week's; the review alone about 8 and 1. Start none if the window is above 65% or the week above 87%: report the figures and end. If usage can't be read, ask for the two figures and don't start without them.
 2. If `data/translating/running.txt` exists, another chat has a job. Start nothing: report what it says and end. A job that broke off leaves the file behind; only the owner decides that it is dead.
 3. Write `data/translating/running.txt`: the job, its batch numbers and the time.
 
 ## The job
 
-Exactly one, the first that applies:
+Exactly one, the first that applies. The owner wants the review done in a chat of its own, never in the one that translated, so a job is either a review or a translation.
 
-1. **2004 to 2023 not all kept** (done on 24 December 2026)**:** review them, name any sexual scene, and `keep` 2001 to 2023. No new translations in this chat.
-2. **A batch from 3022 on that `status` shows as begun and not kept:** finish it from the step it is at, and fill up to 20 batches with the next to translate.
-3. **Otherwise:** the next 20 batches to translate from 3022 on, in number order. They are already sorted, easiest first, stories and scenes together.
+1. **`status` shows batches from 3022 on to review:** review them, up to 20, and keep them: steps 3 and 4 of the prompt in `translations.md`, no new translations. The chat starts the reviewers itself, one for three batches. Use the prompt's own words about sexual texts and widen them no further.
+2. **Otherwise:** the next 20 batches to translate from 3022 on, in number order: steps 1 and 2 of the prompt, then stop. Leave the batches for the next chat to review. They are already sorted, easiest first, stories and scenes together.
 
+A batch `status` shows to check or to keep is finished from that step first.
 The chats (1001 to 1996) wait. Texts in `left-out.txt` stay out. Don't build the pack or run `cut` unless the owner asks in this chat.
 
 ## Ending
 
-1. Commit the kept batches, and `left-out.txt` if it changed. Don't push.
+1. Commit the kept batches after a review, and `left-out.txt` if it changed. Don't push.
 2. Delete `running.txt`.
 3. Report in a few lines: batches kept, batches not kept and why, texts left out, errors found, both usage figures, and the next batch number.
 4. End. No timer, no `CronCreate`, no second wave.
