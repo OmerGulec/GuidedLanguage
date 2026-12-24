@@ -3,7 +3,7 @@
 `uv run python -m pipeline.translating COMMAND`:
 
     cut SOURCE...    cuts the texts of these sources (rpc, mpc, vn, scp) that have no English into
-                     numbered batches, easiest first
+                     numbered batches, easiest first; their batches not begun are cut again
     status           how many batches are at each step, and the next of each
     check BATCH...   checks new English against its batch and lays it beside the Japanese
     finished NAME... lays kept English (001, or a batch's number) beside the Japanese again
@@ -249,12 +249,15 @@ def cut_batches() -> list[str]:
     return sorted(path.stem for path in WORK.glob("*.txt") if path.stem.isdigit())
 
 
-def started(batch: int) -> bool:
+def started(batch: str) -> bool:
     return (WORK / f"{batch}.tsv").exists()
 
 
 def cut(sources: Sequence[str]) -> None:
     WORK.mkdir(parents=True, exist_ok=True)
+    for batch in cut_batches():
+        if not started(batch) and all(name.split("-")[0] in sources for name in names_in(batch)):
+            (WORK / f"{batch}.txt").unlink()
     waiting = {name for batch in cut_batches() for name in names_in(batch)}
     done = waiting | set(read_translations(TRANSLATIONS, KEPT))
     easy = ease(PACK)
@@ -263,11 +266,14 @@ def cut(sources: Sequence[str]) -> None:
     left = [script for name, script in scripts.items() if name not in done]
     left.sort(key=lambda script: (-easy.get(script.name, 0.0), script.name))
     # A cut made again for texts that wait goes on from the batches already begun.
-    last = max(map(int, cut_batches()), default=0)
-    first = count = last + 1 if started(last) else (last // CUT_SIZE + 1) * CUT_SIZE + 1
+    last = max(cut_batches(), key=int, default="0")
+    after = int(last) // CUT_SIZE * CUT_SIZE + CUT_SIZE
+    first = count = int(last) + 1 if started(last) else after + 1
     for count, batch in enumerate(batches(left, BATCH_CHARACTERS), first):
         write(WORK / f"{count}.txt", batch_text(batch))
     print(f"{len(left)} texts in batches {first} to {count}")
+    if unmeasured := sum(script.name not in easy for script in left):
+        print(f"{unmeasured} of them are not in the pack and stand last: build it, then cut again")
 
 
 def status() -> None:

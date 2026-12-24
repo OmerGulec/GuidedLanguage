@@ -1,5 +1,8 @@
+from pathlib import Path
+
 import pytest
 
+from pipeline import translating
 from pipeline.chats import MULTI_PARTY, REAL_PERSONA
 from pipeline.novels import NOVELS
 from pipeline.scripts import Script, Utterance
@@ -126,3 +129,28 @@ def test_batches_keep_their_order_and_a_long_chat_is_never_cut() -> None:
     ]
     names = [[chat.name for chat in batch] for batch in batches(chats, 100)]
     assert names == [["rpc-0", "rpc-1"], ["rpc-2"], ["rpc-3"], ["rpc-4"]]
+
+
+def test_a_cut_made_again_sorts_what_waits_and_leaves_what_is_begun(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def scene(name: str) -> Script:
+        lines = (Utterance("", "あ" * 9_000),)
+        return Script(f"vn-{name}", NOVELS, 1, lines, None, "", fiction=True)
+
+    def ease(pack: Path) -> dict[str, float]:
+        return {"vn-hard": 0.1, "vn-easy": 0.9, "vn-begun": 0.5}
+
+    monkeypatch.setattr(translating, "WORK", tmp_path)
+    monkeypatch.setattr(translating, "TRANSLATIONS", tmp_path / "kept")
+    monkeypatch.setattr(translating, "read_scripts", lambda: map(scene, ("hard", "begun", "easy")))
+    monkeypatch.setattr(translating, "ease", ease)
+    (tmp_path / "1001.txt").write_text("=== rpc-1 ===\n", encoding="utf-8")
+    (tmp_path / "2001.txt").write_text("=== vn-begun ===\n", encoding="utf-8")
+    (tmp_path / "2001.tsv").write_text("", encoding="utf-8")
+    (tmp_path / "2002.txt").write_text("=== vn-hard ===\n", encoding="utf-8")
+
+    translating.cut(["vn"])
+
+    first = {p.stem: p.read_text(encoding="utf-8").split()[1] for p in tmp_path.glob("*.txt")}
+    assert first == {"1001": "rpc-1", "2001": "vn-begun", "2002": "vn-easy", "2003": "vn-hard"}

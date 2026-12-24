@@ -20,8 +20,9 @@ npm run api
 npm run build
 ```
 
-`pipeline.build` downloads JMdict, Tatoeba and two chat corpora into `data\sources\` and writes
-the pack, `data\packs\ja\pack.sqlite` (about 6 minutes on this PC, downloads included; they
+`pipeline.build` downloads JMdict, Tatoeba, the chats, the talk at work, the manga's words and the
+visual novels (`docs\sources.md`) into `data\sources\` and writes
+the pack, `data\packs\ja\pack.sqlite` (about 6 minutes at home, 12 on the trip stick, downloads included; they
 are kept, so a rebuild skips them). `npm run api` writes the API's types for the web app;
 `npm run build` writes the web app to `web\build\`.
 
@@ -57,7 +58,9 @@ If a server is running when the pack is rebuilt, the build leaves the new pack a
   pinned in `server\uv.lock`.
 - **Node 26** (26.15.0 here, `C:\Node`); `web\package.json` refuses any other major version.
   Packages are pinned in `web\package-lock.json`.
-- **Git**, which the pack build uses to fetch the chat corpora.
+- **Git**, which the pack build uses to fetch the chats, the talk at work, the manga and the novels.
+- The SCP stories that have English are in the repository. The rest are only for translating more:
+  `uv run python -m pipeline.stories` fetches them, a page at a time, in about an hour and a half.
 - For the walkthrough, **Playwright's Chromium** at the build `@playwright/test` names
   (`npx playwright install chromium`; here in `C:\Playwright`, with `PLAYWRIGHT_BROWSERS_PATH`
   set to it for the user).
@@ -65,14 +68,14 @@ If a server is running when the pack is rebuilt, the build leaves the new pack a
 - No GPU. Memory, measured on the owner's PC with `capped` (14 December 2026): the server about
   3.5 GB, most of it the pack; the pack build needs up to 6 GB; the tests at 1 GB; the walkthrough
   runs four servers and a browser at once, 15 GB, or fewer with `WALKERS` (`playwright.config.ts`).
-  About 2 GB of disk for the pack and its sources, and half a GB for the packages.
+  About 2.5 GB of disk for the pack and its sources, and half a GB for the packages.
 - The Renshuu import reads its read-only key from the environment variable `read_only_renshuu`;
   type it into your own window, never into a file in this folder.
 - Data, all in `data\` (never in git):
   - `users.sqlite`: accounts and study history. It can't be rebuilt; the PC's nightly backup
     copies it.
   - `renshuu\`: the saved Renshuu history.
-  - `packs\` (about 1.4 GB) and `sources\` (about 185 MB): rebuilt by `pipeline.build`, so
+  - `packs\` (about 1.9 GB) and `sources\` (about 400 MB): rebuilt by `pipeline.build`, so
     the backup skips them.
 - Never send anyone `data\users.sqlite`, `data\renshuu\` or the Renshuu key.
 
