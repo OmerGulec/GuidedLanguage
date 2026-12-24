@@ -2,7 +2,7 @@
 
 Where things stand, for whoever picks up the work next. Decisions are in `docs/decisions/`; this file is the rest.
 
-**Next: the English of the stories.** A translation run over SCP Japan's short stories, easiest first, by agents on the owner's plan: `docs/translations.md`. The visual novels are on hold for the owner's decision, with the reason there.
+**Next: the English of the stories.** A translation run over SCP Japan's short stories, easiest first, by agents on the owner's plan: `docs/translations.md`. The visual novels' scenes go by turns with them, the sexual ones left out.
 
 **24 December 2026, evening.** The owner, on why only chats were being translated: "i thought we had more material." So a text is offered only when every line has English (009); four sources joined the library besides the chats: talk at work and five manga, both with English by human translators, the Rosebleu visual novels and SCP Japan's stories (`docs/sources.md`); what a source gives is now a `Script` (`pipeline/scripts.py`), a module for each source, all read by `pipeline/library.py`. YouTube captions are not for now. A learner's own text, pasted in, is wanted as a later feature. The three-month learner reads talk and chats; stories open around half a year.
 
