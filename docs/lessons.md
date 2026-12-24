@@ -285,6 +285,10 @@ The fourth window, 24 December 01:26 to 02:16, was on the owner's other account,
 26 lessons, took the 5-hour limit from 7% to 84% and the week's from 6% to 16%: near 3 points a lesson and 0.4 of the week's, so about 26 lessons fit in a
 window there. The checkers found 60 to 83 points. 41 lessons are left: groups 28 and 30 to 37.
 
+The fifth window, 24 December 03:14 to 03:45, on the same account as the fourth, did groups 28 and 30 to 34, 26 lessons, and took the 5-hour limit from 0% to 84%
+and the week's from 16% to 27%. The checkers found 62 to 75 points. 15 lessons are left: groups 35 to 37. The owner asked this chat to wait for the reset and go on, so it
+set a timer for 08:14.
+
 The groups, items that get mixed up together; the guides' pages for all of them are saved in `data/guides/`. 0 is the form pages and the gaps.
 
 | Group | Items | Done |

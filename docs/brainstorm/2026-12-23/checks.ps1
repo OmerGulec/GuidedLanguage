@@ -1,4 +1,4 @@
-# Runs the checks of CLAUDE.md side by side with the stick's own tools, the tests in eight parts. Prints the end of each and its exit code.
+# Runs the checks of CLAUDE.md side by side with the stick's own tools, the tests in nine parts. Prints the end of each and its exit code.
 $project = (Resolve-Path "$PSScriptRoot\..\..\..").Path
 $tools = (Resolve-Path "$project\..\..\Tools").Path
 $env:PYTHONUTF8 = '1'
@@ -6,7 +6,9 @@ $env:PATH = "$tools\Node;$tools\uv;$env:PATH"
 
 # The simulator's tests take longest, so they get two parts of their own; -k with and without 'not' keeps every test in one of them.
 $slow, $rest = (Get-ChildItem "$project\server\tests" -Recurse -Filter 'test_*.py').Where({ $_.Name -eq 'test_simulator.py' }, 'Split')
-$parts = @(@(), @(), @(), @(), @(), @(), @($slow.FullName, '-k', 'listening'), @($slow.FullName, '-k', 'not listening'))
+# The reader's tests come next, so they get a part too.
+$reader, $rest = $rest.Where({ $_.Name -eq 'test_reader.py' }, 'Split')
+$parts = @(@(), @(), @(), @(), @(), @(), @($reader.FullName), @($slow.FullName, '-k', 'listening'), @($slow.FullName, '-k', 'not listening'))
 for ($n = 0; $n -lt $rest.Count; $n++) { $parts[$n % 6] += $rest[$n].FullName }
 
 $check = {
