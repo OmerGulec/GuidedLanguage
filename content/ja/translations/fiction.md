@@ -15,6 +15,7 @@ Below are several texts, scenes of visual novels or short stories. Each starts w
 - Narration keeps its person: the main character's own thoughts are "I"; a narrator who tells of the characters by name says "he" and "she". Decide once for a text, from all of it, both who tells it and whether it is told in the past. Told in the past, every line of narration is in the past to the end, also where the Japanese line ends in る, ている or a noun, as it often does: 数人が頷く "Several people nodded", どこか顔色の青い星亜 "星亜 looked somewhat pale", 焦りが伝わってくる "I could tell they were getting anxious".
 - Keep the voice: a rough character sounds rough, a formal one formal, a joke stays a joke. Do not explain anything.
 - Close to the Japanese and natural in English: keep its order of ideas where English allows. Keep hedges, softeners and sentence-final particles as an English speaker would say them (ね: "right?", "isn't it"; よ: emphasis).
+- Set phrases go by their sense: 冗談じゃない is an angry refusal ("No way!", "Like hell"), not "this is no joke"; さすがに says that something goes too far, or is only to be expected, not "even I" or "even for her"; 呆れる is mostly "exasperated", not "appalled".
 - Cries and sounds get English ones (うわっ: "Whoa!", ドン: "Thud").
 - Keep symbols such as ██ and … where they stand for something left out.
 - Add nothing else: no notes, no brackets, no explanations.
