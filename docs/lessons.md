@@ -329,7 +329,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 33 | sugiru, yasui, nikui, kata | 24 Dec |
 | 34 | keigo, o-ni-naru, o-suru, o-kudasai | 24 Dec |
 | 35 | ni-tsuite, ni-yoru-to, ni-yotte.means, ni-yotte.varies, ni-totte, toshite | |
-| 36 | made-ni, aida.throughout, aida.within, de.scope | |
+| 36 | made-ni, aida.throughout, aida.within, de.scope | 24 Dec |
 | 37 | wake.reason, wake.not, to-wa-kagiranai, sae, nante | |
 
 The app shows new lessons only once the pack is built again, which on the stick needs a 185 MB download: ask the owner first.
