@@ -243,7 +243,9 @@ def cut() -> None:
     WORK.mkdir(parents=True, exist_ok=True)
     done = set(corpora.read_translations(corpora.TRANSLATIONS))
     easy = ease(PACK)
-    left = [chat for chat in corpora.read_chats(*repositories()) if chat.name not in done]
+    # RealPersonaChat holds two chats twice.
+    chats = {chat.name: chat for chat in corpora.read_chats(*repositories())}
+    left = [chat for name, chat in chats.items() if name not in done]
     left.sort(key=lambda chat: (-easy.get(chat.name, 0.0), chat.name))
     count = FIRST_BATCH
     for count, batch in enumerate(batches(left, BATCH_CHARACTERS), FIRST_BATCH):

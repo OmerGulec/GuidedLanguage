@@ -344,7 +344,7 @@ The checkers also saw sentences the pack counted as certain for the wrong use, s
 lesson. The rules were corrected for all of them on 24 December, each held by a line in `checks.tsv`: のようだ, 方 after a whole verb,
 過ぎる by itself, real places with ところ, the short 待たされる, ついてくる, 席について, ようとしている, 必要としている, ことによると,
 取って代わる and なんて. The four uses that had no certain sentence have some now (of translated Tatoeba sentences: `wake.reason` 15,
-`ni-yotte.means` about 220, `ni-yotte.varies` 41, `aida.throughout` 88), and `you.seems` went from 1 to 485.
+`ni-yotte.means` about 220, `ni-yotte.varies` 41, `aida.throughout` 86), and `you.seems` went from 1 to 485.
 
 What the rules still can't tell: a place named by its own noun (そのコーヒー店は私が好んでいくところだ), 方 as a polite "person"
 (年配の方が好きです), and 私について読みなさい, read after me.

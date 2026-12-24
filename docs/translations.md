@@ -7,7 +7,7 @@ What the owner asked for (24 December 2026): Opus 5.6 at medium effort translate
 ## What there is
 
 - 14,541 chats: 13,581 between two strangers (RealPersonaChat) and 960 among three people. 1,488 have English, in `content/ja/translations/chats/001.tsv` to `100.tsv`.
-- 13,053 are left: 9.6 million characters, 434,607 lines, cut into batches of about 10,000 characters, numbered from 1001, in `data/translating/`. A chat whose words are among the library's commonest comes first, so wherever a run stops, the chats a learner can read soonest are done.
+- 13,053 are left: 9.6 million characters, 434,607 lines, cut into 996 batches of about 10,000 characters, 1001 to 1996, in `data/translating/`. A chat whose words are among the library's commonest comes first, so wherever a run stops, the chats a learner can read soonest are done.
 - The 110 batches left over from the first run (101 to 210, on the owner's PC) are in these too. Don't use the old ones.
 - `content/ja/translations/instructions.md` is what a translator follows and `check.md` what a reviewer follows.
 

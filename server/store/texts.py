@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Literal
 
 from core.pack import Column, Line, Occurrence, Passage, Role, Source, Text, Word
+from store.pack import open_unfinished
 
 
 @dataclass(frozen=True, slots=True)
@@ -61,7 +62,7 @@ def write_texts(
 ) -> None:
     """Ruby is kept per passage, and per run of Japanese in the pages' text. A text's lines keep
     their own translations, since one sentence may say different things in different texts."""
-    with closing(sqlite3.connect(path)) as db:
+    with closing(open_unfinished(path)) as db:
         db.executemany("INSERT INTO translations VALUES (?, ?)", translations.items())
         db.executemany(
             "INSERT INTO line_translations VALUES (?, ?, ?)",

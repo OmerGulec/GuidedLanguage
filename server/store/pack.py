@@ -73,6 +73,20 @@ CREATE TABLE pages (
 );
 """
 
+# Room for a whole pack, in KiB.
+WRITING_CACHE = 2_000_000
+
+
+def open_unfinished(path: Path) -> sqlite3.Connection:
+    """A pack being written. Passage ids are hashes, so its indexes fill in no order: kept in
+    memory, each page is written once, where a small cache writes it again and again, for an hour
+    on a USB stick. It needs no journal, since a pack that fails is thrown away."""
+    db = sqlite3.connect(path)
+    db.execute(f"PRAGMA cache_size = -{WRITING_CACHE}")
+    db.execute("PRAGMA journal_mode = OFF")
+    db.execute("PRAGMA synchronous = OFF")
+    return db
+
 
 def write_pack(
     path: Path,
@@ -86,7 +100,7 @@ def write_pack(
 ) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.unlink(missing_ok=True)
-    with sqlite3.connect(path) as db:
+    with open_unfinished(path) as db:
         db.executescript(SCHEMA)
         db.executemany("INSERT INTO meta VALUES (?, ?)", meta.items())
         db.executemany(
