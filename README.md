@@ -63,7 +63,7 @@ If a server is running when the pack is rebuilt, the build leaves the new pack a
   set to it for the user).
 - A Japanese serif for the web app: Yu Mincho and BIZ UDMincho come with Windows.
 - No GPU. Memory, measured on the owner's PC with `capped` (14 December 2026): the server about
-  3.5 GB, most of it the pack; the pack build peaks at 4.4 GB; the tests at 1 GB; the walkthrough
+  3.5 GB, most of it the pack; the pack build needs up to 6 GB; the tests at 1 GB; the walkthrough
   runs four servers and a browser at once, 15 GB, or fewer with `WALKERS` (`playwright.config.ts`).
   About 2 GB of disk for the pack and its sources, and half a GB for the packages.
 - The Renshuu import reads its read-only key from the environment variable `read_only_renshuu`;
