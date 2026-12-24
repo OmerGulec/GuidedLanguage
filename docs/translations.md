@@ -8,7 +8,7 @@ Later the same day the owner narrowed it. Only texts with English are offered no
 
 ## What there is
 
-- **Stories and scenes, one list, easiest first** (`cut vn scp`, batches from 3022): SCP Foundation Japan's stories (`scp-...`) and the scenes of the Rosebleu visual novels (`vn-...`), about 1,050 batches. `status` says how far it is.
+- **Stories and scenes, one list, easiest first** (`cut vn scp`, batches 3022 to 4298): SCP Foundation Japan's stories (`scp-...`) and the scenes of the Rosebleu visual novels (`vn-...`), 3,159 texts in 1,277 batches, cut on 24 December from a pack that holds them all. `status` says how far it is.
   - Done by 24 December, 18:00: 58 stories (3001 to 3021), translated, reviewed and kept.
   - **First thing to do:** the first scenes, 2001 to 2023, are translated; 2001 to 2003 are reviewed too. Review 2004 to 2023 (step 4 below), asking the reviewers to name any scene that is sexual, then `keep` 2001 to 2023: 115 scenes.
 - Sexual scenes and stories are left out, not translated. The owner would not mind them, but these games' characters are mostly at school, some written as children. `pipeline/novels.py` takes out those marked adult or with sexual words; translators still found 26 of the first 141 scenes and 2 of the first 60 stories, and name them; `content/ja/texts/left-out.txt` keeps the list.
@@ -85,6 +85,6 @@ In tokens weighted by price (output 5, new input 1, written to the cache 1.25, r
 
 - A general-purpose agent brings about 48,000 tokens of its own before it reads a line. Translating a batch with one came to 138,000 to 170,000, and reviewing one to about 76,000.
 - The two agents made for this carry two tools. Measured on 24 December: a wave of 20 batches of stories, all 21 waiting reviewed, corrected and kept by one agent, took 20 points of a 5-hour window and 3 of the week's.
-- So a batch, reviewed, is 1% of a 5-hour window, four waves fill one, and a full window is about 12% of the week. From 45% of the week on the 24th to the stop at 90% that is about 15 waves, 300 batches: near a third of the list, the easiest third.
+- So a batch, reviewed, is 1% of a 5-hour window, four waves fill one, and a full window is about 12% of the week. From 45% of the week on the 24th to the stop at 90% that is about 15 waves, 300 batches: near a quarter of the list, the easiest quarter.
 - Nearly half of it is the English itself, which no way of cutting the work saves. Bigger batches or more files to an agent save next to nothing and make slips likelier.
 - Quality in that wave: no errors and 47 minor faults in 21 batches (58 stories).
