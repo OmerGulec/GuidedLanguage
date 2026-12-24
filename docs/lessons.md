@@ -116,8 +116,6 @@ A lesson may point to a later one only if that item will cover the point. Whoeve
 
 | Item | Promised by | What |
 |---|---|---|
-| passive-form, passive.direct | potential-form | 食べられる, is eaten, the same form as "can eat" |
-| passive.direct | youni.request | 医者に毎日歩くように言われた, was told by the doctor to walk every day |
 | wake.not | long-modifiers | わけではない, "not necessarily", learnt so far as one piece |
 | nante | nado | なんて with a "not", what friends say where など is stiff: トムの話なんて聞きたくない |
 
@@ -131,7 +129,7 @@ Lines on the cards that no longer agree with their lesson. Not changed yet.
 - `node`: "because (as a fact)" and "as a plain fact"; the lesson says that ので is softer and more polite than から, and that who is listening
   matters more than whether it's a fact.
 - `long-modifiers`: "a final ない or わけではない reverses everything before it"; わけではない only says that it isn't quite so.
-- `masu-stem`, `nai-form`, `potential-form`, `ba-form` and `volitional-form`: "moves to the い (あ, え, お) row"; the lessons say "changes to the
+- `masu-stem`, `nai-form`, `potential-form`, `ba-form`, `volitional-form`, `passive-form`, `causative-form` and `imperative-form`: "moves to the い (あ, え, お) row"; the lessons say "changes to the
   one with an い sound", since a row is か, き, く, け, こ.
 - `koto-ni-naru`: "not by the speaker's choice"; people also say ことになりました about what they chose, to announce it.
 - `tsumori`: "After a dictionary-form verb"; it goes after ない, た, ている and a noun with の as well.
@@ -140,6 +138,8 @@ Lines on the cards that no longer agree with their lesson. Not changed yet.
 - `te-iku.change`: "a change continuing from now on"; the lesson also teaches keeping something up, これからも勉強していく.
 - `youni.request`: only "tells someone to"; the lesson also teaches 遅れないように。 as an order and ますように as a wish, which no other item covers.
 - `you-ni-suru`: "make an effort to"; the lesson also teaches setting something up so that it happens, 外から見えないようにした.
+- `nikui`: only "hard to"; the lesson also teaches 割れにくい, doesn't break easily. The key of `yasui` has both sides, "easy to, apt to".
+- `tokoro.about-to`: only "about to"; the lesson also teaches 転ぶところだった, I nearly fell over, which no other item covers.
 
 ## The rest of the lessons
 
@@ -233,6 +233,23 @@ Settled in the fifth round:
 - でも (or something) is for what's still open, など and とか also for what happened. んじゃない？ is "I think".
 - 切符 is for trains, チケット for films and concerts.
 
+Settled in the sixth round:
+
+- An order is said straight with 早く as "now" or "hurry up" (早く寝なさい, go to bed now), and passed on as "early" (早く寝ろと言われた, told me to go to bed early).
+  行けと言われた and 行くように言われた have the same English, and ように is the softer. A favour is passed on with てくれ: 来てくれと頼んだ, 手伝ってくれと言われた.
+- な on a sign somebody's put on their own gate can sound angry, in a slogan it usually doesn't. ちゃだめ is what most people say to a child or a friend, and な is harsher.
+- なさい is for a child you look after, and for people who are close. てください is for people at work and strangers. A customer or a guest gets お〜ください, and so does your boss when it's
+  something good for them.
+- "Made" is せる, "got X to do it" is てもらう, and "got X to let me" is せてもらう. With ない, せる is usually "don't let". 寝かせる is the one for "let sleep".
+- させられる is "made me", never "let". The short form (待たされる) is the one you'll hear much more often. The person has に, and not から.
+- In a passive sentence with が, nobody says whose the thing is: 財布が盗まれた, the wallet was stolen; 財布を盗まれた, my wallet was stolen. Parts of you have を (足を踏まれた).
+- With the wind or a typhoon, both に and で are said in front of a passive. で is the reason. From what something's made is から when it has turned into something else, で when it hasn't.
+- 助けられた, 褒められた and 招待された are fine when you're happy about it. For 手伝う, 貸す and 送る it's くれる or もらう.
+- 伺う is for going to the person you're respectful to, 参る for anywhere. お〜する needs the other person in it, and 参る, おる, いたす and 申す don't.
+- 部長 is "the head of department", 社長 "the president" and 店長 "the manager".
+- ところ is "about to", "in the middle of" and "have just". "Just" with an "-ing" would be だけ. ばかり is "only just", and goes back as far as it feels short.
+- With やすい and にくい the thing has は or が when you're saying what it's like. を stays for what a person tends to do (物をなくしやすい) and for a place or a time that makes it hard.
+- 読まなすぎる is the safe one, and 読まなさすぎる is heard a lot. 変 is "strange", and 面白い "funny" or "interesting".
 Commit each group once its lessons are read and the checks pass, and mark it done in the
 table below in the same commit, so that whoever picks the run up knows where it is. After each round of groups, add its promises to the table above
 and check that every "later" and "you've seen" in the new lessons is true.
@@ -302,7 +319,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 27 | noni.despite, noni.purpose, tame.purpose, tame.cause, youni.purpose | 24 Dec |
 | 28 | tokoro.about-to, tokoro.in-progress, tokoro.just-done, bakari.only, bakari.just-done | 24 Dec |
 | 29 | youni.request, you-ni-naru, you-ni-suru | 24 Dec |
-| 30 | passive-form, passive.direct, ni.agent, passive.suffering, passive.respect | |
+| 30 | passive-form, passive.direct, ni.agent, passive.suffering, passive.respect | 24 Dec |
 | 31 | causative-form, causative.make, causative.let, causative-passive | 24 Dec |
 | 32 | imperative-form, imperative, na-prohibition, nasai | 24 Dec |
 | 33 | sugiru, yasui, nikui, kata | 24 Dec |
@@ -316,6 +333,9 @@ The app shows new lessons only once the pack is built again, which on the stick 
 Seen by a checker on 24 December, not looked into yet: the pack counts every のようだ as certain for `you.like`, "seems" included (今夜は雨のようだ), and has one
 certain sentence for `you.seems`. So the study page of `you.like` can show sentences that belong to the other lesson.
 
+Also seen on 24 December, and not looked into: the pack counts ほう after a dictionary form as certain for `kata` (すぐに寝る方がよい), about forty short sentences, and hardly ever finds 仕方. It counts the plain verb
+過ぎる for `sugiru` in places (時は飛ぶように過ぎる), and real places for the ところ lessons (ここは私の寝るところです). It doesn't know the short 待たされる: those sentences count as `passive.direct`, so the study page of
+`causative-passive` only has long ones.
 When two groups that get compared are written side by side, tell each writer which lesson carries the comparison (らしい beside みたい went to `rashii`).
 
 ## Prompt for a writer
