@@ -6,7 +6,7 @@ Open the chat on `F:\Projects`, on the PC the stick is in.
 
 ## Before starting
 
-1. `status` and `get_usage`. A wave, translated and reviewed, takes about 20 points of the 5-hour window and 3 of the week's; the review alone about 8 and 1. Start none if the window is above 65% or the week above 87%: report the figures and end. If usage can't be read, ask for the two figures and don't start without them.
+1. `status` and `get_usage`. The limits are 90% of the 5-hour window and 90% of the week: start a job only if its expected cost ends safely under both. Translating 20 batches has taken 15 to 22 points of the window and 2 of the week's, reviewing them about 8 and 1 (the latest figures are in `translations.md`). If it doesn't fit, report the figures and end. If usage can't be read, ask for the two figures and don't start without them.
 2. If `data/translating/running.txt` exists, another chat has a job. Start nothing: report what it says and end. A job that broke off leaves the file behind; only the owner decides that it is dead.
 3. Write `data/translating/running.txt`: the job, its batch numbers and the time.
 
