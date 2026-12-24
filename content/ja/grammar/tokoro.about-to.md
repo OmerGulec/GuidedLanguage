@@ -2,7 +2,7 @@
 kind = "use"
 name = "about to"
 form = "tokoro"
-key = "After a dictionary-form verb, about to: 出るところだ, (I'm) just about to leave."
+key = "After a dictionary-form verb, about to: 出るところだ, (I'm) just about to leave. ところだった can also be nearly: 転ぶところだった, (I) nearly fell over."
 after = ["relative.gap"]
 +++
 

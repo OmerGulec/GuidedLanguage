@@ -56,8 +56,8 @@ The file: leave the header between the `+++` lines as it is. Then the lesson, `#
 - Examples inside the lesson may be ours. They must be natural, short, and made of common words.
 - Notes: only what a curious reader would want. Further reading: the pages used, with their real titles and addresses.
 
-Decision 010 asks for a comparison note beside each lesson; the owner agreed to a checker working from the saved pages instead. 010
-still has to be brought in line, with their yes. The older `.notes.md` files stay and are worth reading before a rewrite.
+The checker works from the saved pages and there is no comparison note (decision 010). The older `.notes.md` files stay and are worth
+reading before a rewrite.
 
 ## The guides
 
@@ -120,28 +120,12 @@ A lesson may point to a later one only if that item will cover the point. Whoeve
 
 Rows whose lesson is written are taken out. The last two went on 24 December, so every promise is kept.
 
-## Keys to change, for the owner
+## Keys
 
-Lines on the cards that no longer agree with their lesson. Not changed yet.
-
-- `o.motion`: 公園を歩く is "walk in the park"; the lesson says "through", and "in" is で.
-- `node`: "because (as a fact)" and "as a plain fact"; the lesson says that ので is softer and more polite than から, and that who is listening
-  matters more than whether it's a fact.
-- `long-modifiers`: "a final ない or わけではない reverses everything before it"; わけではない only says that it isn't quite so.
-- `masu-stem`, `nai-form`, `potential-form`, `ba-form`, `volitional-form`, `passive-form`, `causative-form` and `imperative-form`: "moves to the い (あ, え, お) row"; the lessons say "changes to the
-  one with an い sound", since a row is か, き, く, け, こ.
-- `koto-ni-naru`: "not by the speaker's choice"; people also say ことになりました about what they chose, to announce it.
-- `tsumori`: "After a dictionary-form verb"; it goes after ない, た, ている and a noun with の as well.
-- `ba-ii`: has "should" and "should have"; the lesson also teaches 晴れるといいな, I hope, and 安ければいいのに, I wish, which no other item covers.
-- `te-morau`: its name is "have someone do" and its key "(I) had (him) teach me"; the lesson says "got him to", since "had" was misread.
-- `te-iku.change`: "a change continuing from now on"; the lesson also teaches keeping something up, これからも勉強していく.
-- `youni.request`: only "tells someone to"; the lesson also teaches 遅れないように。 as an order and ますように as a wish, which no other item covers.
-- `you-ni-suru`: "make an effort to"; the lesson also teaches setting something up so that it happens, 外から見えないようにした.
-- `nikui`: only "hard to"; the lesson also teaches 割れにくい, doesn't break easily. The key of `yasui` has both sides, "easy to, apt to".
-- `tokoro.about-to`: only "about to"; the lesson also teaches 転ぶところだった, I nearly fell over, which no other item covers.
-- `sae`: only "even"; the lesson also teaches さえ with ば, "as long as" (お金さえあれば), which no other item covers.
-- `wake.not`: only わけではない; the lesson also teaches わけがない, "there's no way", and わけにはいかない, "I can't, because it wouldn't be right", which no other item covers.
-- `to-wa-kagiranai`: its example, 高いものがいいとは限らない, is Bunpro's almost word for word. The lesson opens with 大きい会社がいいとは限らない.
+The key is the line on a card, and what an answer is graded by. When a lesson teaches more than its key says, or says it differently, the
+key changes with it. The 23 that no longer agreed were changed on 24 December: the verb forms' "moves to the い row" is "changes to the
+one with an い sound", `te-morau` is "get someone to do", and keys such as `sae`, `wake.not`, `ba-ii` and `nikui` name the second thing
+their lesson teaches.
 
 ## The rest of the lessons
 
@@ -354,16 +338,16 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 36 | made-ni, aida.throughout, aida.within, de.scope | 24 Dec |
 | 37 | wake.reason, wake.not, to-wa-kagiranai, sae, nante | 24 Dec |
 
-The app shows new lessons only once the pack is built again, which on the stick needs a 185 MB download: ask the owner first.
+The app shows new lessons only once the pack is built again.
 
-Seen by a checker on 24 December, not looked into yet: the pack counts every のようだ as certain for `you.like`, "seems" included (今夜は雨のようだ), and has one
-certain sentence for `you.seems`. So the study page of `you.like` can show sentences that belong to the other lesson.
+The checkers also saw sentences the pack counted as certain for the wrong use, so that a study page would show them beside another
+lesson. The rules were corrected for all of them on 24 December, each held by a line in `checks.tsv`: のようだ, 方 after a whole verb,
+過ぎる by itself, real places with ところ, the short 待たされる, ついてくる, 席について, ようとしている, 必要としている, ことによると,
+取って代わる and なんて. The four uses that had no certain sentence have some now (of translated Tatoeba sentences: `wake.reason` 15,
+`ni-yotte.means` about 220, `ni-yotte.varies` 41, `aida.throughout` 88), and `you.seems` went from 1 to 485.
 
-Also seen on 24 December, and not looked into: the pack counts ほう after a dictionary form as certain for `kata` (すぐに寝る方がよい), about forty short sentences, and hardly ever finds 仕方. It counts the plain verb
-過ぎる for `sugiru` in places (時は飛ぶように過ぎる), and real places for the ところ lessons (ここは私の寝るところです). It doesn't know the short 待たされる: those sentences count as `passive.direct`, so the study page of
-`causative-passive` only has long ones.
-Seen in the last window: the pack counts 私についてきて (follow me) and 席について (in one's seat) as certain for `ni-tsuite`, 桜が咲こうとしている and 唖然としている for `toshite`, ことによると for `ni-yoru-to`, にとって代わる
-for `ni-totte`, and 何て言った and なんて青い空だろう for `nante`. The lessons warn about most of them. It has no certain sentence at all for `ni-yotte.means`, `ni-yotte.varies`, `aida.throughout` and `wake.reason`.
+What the rules still can't tell: a place named by its own noun (そのコーヒー店は私が好んでいくところだ), 方 as a polite "person"
+(年配の方が好きです), and 私について読みなさい, read after me.
 
 When two groups that get compared are written side by side, tell each writer which lesson carries the comparison (らしい beside みたい went to `rashii`).
 

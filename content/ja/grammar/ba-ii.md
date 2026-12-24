@@ -2,7 +2,7 @@
 kind = "use"
 name = "should, should have"
 written = "ばいい・たらいい・ばよかった"
-key = "ばいい and たらいい, what one should do: どうしたらいい?, what should I do?; ばよかった, should have: 行けばよかった, (I) should have gone."
+key = "ばいい and たらいい, what one should do: どうしたらいい?, what should I do?; ばよかった, should have: 行けばよかった, (I) should have gone. With な it is a hope and with のに a wish: 晴れるといいな, I hope it's sunny; 安ければいいのに, I wish it were cheap."
 parts = ["ba", "tara.if"]
 +++
 

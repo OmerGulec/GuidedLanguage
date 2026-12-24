@@ -2,7 +2,7 @@
 kind = "use"
 name = "it is not that"
 form = "wake"
-key = "わけではない: it is not (necessarily) the case; denies all that comes before it: 嫌いなわけではない, it's not that (I) dislike it."
+key = "わけではない: it is not (necessarily) the case; denies all that comes before it: 嫌いなわけではない, it's not that (I) dislike it. わけがない: there's no way. わけにはいかない: (I) can't, because it wouldn't be right."
 after = ["wake.reason", "nai"]
 +++
 

@@ -2,7 +2,7 @@
 kind = "use"
 name = "intend"
 written = "つもり"
-key = "After a dictionary-form verb, intend to: 行くつもりだ, (I) intend to go."
+key = "After a plain verb, intend to: 行くつもりだ, (I) intend to go; 行かないつもりだ, (I) intend not to go. After た, ている or a noun with の, believe that it is so."
 after = ["relative.gap"]
 +++
 

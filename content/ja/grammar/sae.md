@@ -2,7 +2,7 @@
 kind = "use"
 name = "even"
 written = "さえ"
-key = "Marks the least likely case, so that the rest follows: 子供さえ知っている, even a child knows."
+key = "Marks the least likely case, so that the rest follows: 子供さえ知っている, even a child knows. With ば, as long as: お金さえあれば, as long as (you) have the money."
 after = ["mo.even"]
 +++
 

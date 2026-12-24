@@ -2,7 +2,7 @@
 kind = "use"
 name = "change from now on"
 form = "te-iku"
-key = "A change continuing from now on: 増えていく, will keep increasing."
+key = "A change continuing from now on, or something kept up: 増えていく, will keep increasing; これからも勉強していく, (I'll) keep studying."
 after = ["te-iku.away"]
 +++
 

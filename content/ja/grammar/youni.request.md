@@ -2,7 +2,7 @@
 kind = "use"
 name = "tell to"
 form = "youni"
-key = "Before a verb of saying, tells someone to: 来るように言った, told (him) to come."
+key = "Before a verb of saying, tells someone to: 来るように言った, told (him) to come. At the end it is an order or, after ます, a wish: 遅れないように, don't be late; 雪が降りますように, please let it snow."
 after = ["youni.purpose"]
 +++
 

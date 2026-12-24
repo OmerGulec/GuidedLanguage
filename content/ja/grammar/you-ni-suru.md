@@ -2,7 +2,7 @@
 kind = "use"
 name = "make a point of"
 written = "ようにする"
-key = "Make an effort to: 毎日歩くようにしている, (I) make a point of walking every day."
+key = "Make an effort to: 毎日歩くようにしている, (I) make a point of walking every day; or set something up so that it happens: 見えないようにした, (I) made it so that you can't see."
 after = ["you-ni-naru"]
 +++
 

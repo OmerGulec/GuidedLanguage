@@ -1,8 +1,8 @@
 +++
 kind = "use"
-name = "because (as a fact)"
+name = "because (softer)"
 written = "ので"
-key = "After a clause, gives the reason as a plain fact; softer than から: 雨なので行かない."
+key = "After a clause, gives the reason; softer and more polite than から: 雨なので行かない, (I'm) not going because it's raining."
 after = ["kara.because"]
 +++
 

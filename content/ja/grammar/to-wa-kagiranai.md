@@ -2,7 +2,7 @@
 kind = "use"
 name = "not necessarily"
 written = "とは限らない"
-key = "Not necessarily so: 高いものがいいとは限らない, expensive things are not necessarily good."
+key = "Not necessarily so: 大きい会社がいいとは限らない, big companies aren't necessarily good."
 after = ["to.quote", "wa.contrast", "nai"]
 +++
 
