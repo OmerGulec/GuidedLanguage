@@ -7,10 +7,12 @@ marks tokens that are not grammar items, so that shorter rules leave them alone 
 
 A test is a lemma or its reading (alternatives joined by |; =lemma for the lemma alone) or *
 for any token, then :tags that must each name the token's part of speech, subtype, or a prefix
-of its conjugation or inflection. 可能 names a godan verb's potential form. Written plainly, a
-test is part of the form and its token is not read as a word as well; in brackets it is part
-of the form and still a word (the verb in お待ちになる); in parentheses it is only a condition,
-and other rules may use its token (the verb before こと).
+of its conjugation or inflection (alternatives again joined by |). 可能 names a godan verb's
+potential form. Written plainly, a test is part of the form and its token is not read as a word
+as well; in brackets it is part of the form and still a word (the verb in お待ちになる); in
+parentheses it is only a condition, and other rules may use its token (the verb before こと).
+Conditions before a … need only hold together somewhere earlier in the sentence (ここは …
+ところだ, a place and not a moment).
 
 Rules apply longest first, by the tokens they take, then by their number of tests, then by
 how many values and tags they name, so that 静かな's な finds だ:助動詞:連体形 before
@@ -27,6 +29,8 @@ from langs.ja.analyser import Analyser, Token
 from langs.ja.content import rows
 
 ANY = "*"
+GAP = "…"
+FULL_STOP = "句点"
 POTENTIAL = "可能"
 NONE = "-"
 
@@ -38,7 +42,8 @@ class Test:
     # None matches any token.
     values: frozenset[str] | None
     lemma_only: bool
-    tags: tuple[str, ...]
+    # The alternatives of each tag.
+    tags: tuple[tuple[str, ...], ...]
     role: Role
 
     def matches(self, token: Token) -> bool:
@@ -46,7 +51,7 @@ class Test:
             names = {token.lemma} if self.lemma_only else {token.lemma, token.reading}
             if not self.values & names:
                 return False
-        return all(_tagged(token, tag) for tag in self.tags)
+        return all(any(_tagged(token, name) for name in names) for names in self.tags)
 
 
 def _tagged(token: Token, tag: str) -> bool:
@@ -63,14 +68,21 @@ def _tagged(token: Token, tag: str) -> bool:
 class Rule:
     tests: tuple[Test, ...]
     uses: tuple[str, ...]
+    # Conditions that hold together somewhere earlier in the sentence.
+    earlier: tuple[Test, ...] = ()
 
     @property
     def taken(self) -> int:
         return sum(test.role != "condition" for test in self.tests)
 
     @property
+    def length(self) -> int:
+        return len(self.earlier) + len(self.tests)
+
+    @property
     def named(self) -> int:
-        return sum(len(test.tags) + (test.values is not None) for test in self.tests)
+        tests = (*self.earlier, *self.tests)
+        return sum(len(test.tags) + (test.values is not None) for test in tests)
 
 
 @dataclass(frozen=True, slots=True)
@@ -84,9 +96,14 @@ class Found:
 
 
 def parse_rule(pattern: str, uses: str) -> Rule:
-    rule = Rule(tuple(map(_test, pattern.split())), tuple(uses.split()))
+    earlier, _, run = pattern.rpartition(f" {GAP} ")
+    rule = Rule(
+        tuple(map(_test, run.split())), tuple(uses.split()), tuple(map(_test, earlier.split()))
+    )
     if rule.taken == 0:
         raise ValueError(f"{pattern}: no test is part of the form")
+    if any(test.role != "condition" for test in rule.earlier):
+        raise ValueError(f"{pattern}: only conditions may stand before {GAP}")
     return rule
 
 
@@ -98,7 +115,7 @@ def _test(text: str) -> Test:
         role, text = "condition", text[1:-1]
     value, *tags = text.split(":")
     values = None if value == ANY else frozenset(value.removeprefix("=").split("|"))
-    return Test(values, value.startswith("="), tuple(tags), role)
+    return Test(values, value.startswith("="), tuple(tuple(t.split("|")) for t in tags), role)
 
 
 def read_rules(path: Path) -> list[Rule]:
@@ -131,7 +148,7 @@ class Grammar:
 
         def precedence(match: tuple[int, int]) -> tuple[int, int, int, int, int]:
             rule = self._rules[match[0]]
-            return (-rule.taken, -len(rule.tests), -rule.named, match[0], match[1])
+            return (-rule.taken, -rule.length, -rule.named, match[0], match[1])
 
         taken: set[int] = set()
         found: list[Found] = []
@@ -149,9 +166,25 @@ class Grammar:
 
     @staticmethod
     def _matches(rule: Rule, tokens: Sequence[Token], start: int) -> bool:
-        if start < 0 or start + len(rule.tests) > len(tokens):
+        if not _hold(rule.tests, tokens, start):
             return False
-        return all(test.matches(tokens[start + i]) for i, test in enumerate(rule.tests))
+        if not rule.earlier:
+            return True
+        last = start - len(rule.earlier)
+        return any(
+            _hold(rule.earlier, tokens, i) for i in range(_sentence_start(tokens, start), last + 1)
+        )
+
+
+def _hold(tests: Sequence[Test], tokens: Sequence[Token], start: int) -> bool:
+    if start < 0 or start + len(tests) > len(tokens):
+        return False
+    return all(test.matches(tokens[start + i]) for i, test in enumerate(tests))
+
+
+def _sentence_start(tokens: Sequence[Token], index: int) -> int:
+    ends = (i + 1 for i in range(index - 1, -1, -1) if tokens[i].subtype == FULL_STOP)
+    return next(ends, 0)
 
 
 def check_grammar(analyser: Analyser, grammar: Grammar, path: Path) -> list[str]:

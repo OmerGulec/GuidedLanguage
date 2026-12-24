@@ -59,3 +59,24 @@ def test_a_lemma_alone_tells_apart_words_that_read_the_same(analyser: Analyser) 
 def test_a_rule_must_take_a_token() -> None:
     with pytest.raises(ValueError, match="no test is part of the form"):
         parse_rule("(*:動詞) (こと:名詞)", "koto")
+
+
+def test_conditions_before_a_gap_hold_anywhere_earlier_in_the_sentence(analyser: Analyser) -> None:
+    moment = ("(*:動詞:連体形) ところ:名詞", "tokoro.about-to")
+    place = ("(ここ:代名詞) (は:助詞) … (*:動詞:連体形) ところ:名詞", "")
+    here = found(analyser, "ここは私の寝るところです。", moment, place)
+    earlier_sentence = found(analyser, "ここは広い。寝るところです。", moment, place)
+    assert here["ところ"].uses == ()
+    assert earlier_sentence["ところ"].uses == ("tokoro.about-to",)
+
+
+def test_only_conditions_may_stand_before_a_gap() -> None:
+    with pytest.raises(ValueError, match="only conditions"):
+        parse_rule("まるで:副詞 … よう:形状詞", "you.like")
+
+
+def test_a_tag_may_give_alternatives(analyser: Analyser) -> None:
+    too_much = ("(*:形状詞|接尾辞) すぎる:動詞", "sugiru")
+    assert "すぎる" in found(analyser, "静かすぎる。", too_much)
+    assert "すぎる" in found(analyser, "抽象的すぎる。", too_much)
+    assert found(analyser, "食べすぎる。", too_much) == {}

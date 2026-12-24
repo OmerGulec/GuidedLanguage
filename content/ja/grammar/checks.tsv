@@ -43,7 +43,7 @@
 日本について話す。	について	ni-tsuite
 駅に着いて電話した。	に	ni.time ni.goal ni.place ni.target ni.purpose ni.result ni.agent ni.rate
 天気予報によると雨だ。	によると	ni-yoru-to
-人によって違う。	によって	ni-yotte.means ni-yotte.varies
+人によって違う。	によって	ni-yotte.varies
 私にとって大切だ。	にとって	ni-totte
 田中という人。	と	to.quote toiu.called toiu.content
 高いと思う。	と	to.quote
@@ -90,7 +90,7 @@
 開けたまま。	まま	mama
 買うために働く。	ために	tame.purpose tame.cause
 事故のため。	ため	tame.purpose tame.cause
-降ったようだ。	よう	you.seems you.like
+降ったようだ。	よう	you.seems
 夢のような話。	よう	you.like
 聞こえるように話す。	ように	youni.purpose youni.request you.like
 泳げるようになった。	ようになっ	you-ni-naru
@@ -98,7 +98,7 @@
 どのように作るの？	ように	-
 子供みたい。	みたい	mitai.seems mitai.like
 来るはずだ。	はず	hazu
-寒いわけだ。	わけ	wake.reason wake.not
+寒いわけだ。	わけ	wake.reason
 嫌いなわけではない。	わけでは	wake.not
 行くつもり。	つもり	tsumori
 出るところだ。	ところ	tokoro.about-to
@@ -173,3 +173,59 @@
 年功序列による。	による	ni-yotte.means ni-yotte.varies
 誰もいない。	も	-
 何かを決める。	か	-
+今夜は雨のようだ。	よう	you.seems you.like
+まるで夢を見ているようだ。	よう	you.like
+まるで何も知らないかのように笑った。	よう	-
+何も知らないかのような顔だ。	よう	you.like
+疲れているようです。	よう	you.seems
+すぐに寝る方がよい。	方がよい	hou-ga-ii
+ちょっと離れて見る方が多い。	方	-
+運転の仕方を習う。	仕方	kata
+仕方がない。	仕方	-
+静かすぎる。	すぎる	sugiru
+時は飛ぶように過ぎる。	過ぎる	-
+家の前を通り過ぎた。	過ぎ	-
+ここは私の寝るところです。	ところ	-
+雨だ。今出かけるところです。	ところ	tokoro.about-to
+ここは広い。今出かけるところです。	ところ	tokoro.about-to
+ここは私が生まれたところだ。	ところ	-
+まあまあといったところだ。	ところ	-
+一時間待たされた。	待たされ	causative-passive
+トムに秘密を話された。	れ	potential passive.direct passive.suffering passive.respect
+私についてきて。	ついてき	te-kuru.toward
+彼についていけない。	ついていけ	te-iku.away
+私についてきて。	について	-
+みんな席について。	について	-
+荷札がトランクについている。	ついている	teiru.ongoing teiru.state teiru.habit
+桜が咲こうとしている。	咲こうとし	you-to-suru
+桜が咲こうとしている。	として	-
+開けようとしても、開かない。	ても	temo
+彼に信じさせようとしても無駄だ。	として	-
+助けを必要としている。	として	-
+トムは唖然としている。	として	-
+安いとしても、買わない。	としても	-
+武器としても使える。	として	toshite
+ことによると雨かもしれない。	によると	-
+テレビが映画にとって代わった。	にとって	-
+このケーキを自分のためにとっておこう。	とっておこう	te-oku
+なんて言った？	なんて	tte.quote
+英語でなんて言うの？	なんて	tte.quote
+何て言った？	て	tte.quote
+なんて大きい犬だ。	なんて	-
+彼はなんて頭がいいのだろう。	て	-
+出来ないなんて言わないで。	なんて	nante
+名前なんて言うの？	なんて	-
+ここで会えるなんて、嬉しい。	なんて	nante
+謝るわけがない。	わけがない	wake.not
+来るわけない。	わけない	wake.not
+休むわけにはいかない。	わけにはいか	wake.not
+どういうわけか動かない。	わけ	-
+学校によっては休みだ。	によっては	ni-yotte.varies
+何時に終わるかによる。	による	ni-yotte.varies
+歩くことによって強くなった。	によって	ni-yotte.means
+手紙は彼女によって書かれた。	によって	ni-yotte.means
+紙は中国人によって発明された。	によって	ni-yotte.means
+寝ている間、本を読んだ。	間	aida.throughout
+寝ている間は静かにして。	間	aida.throughout
+長い間、待った。	間	-
+噂は瞬く間に広がった。	間に	-

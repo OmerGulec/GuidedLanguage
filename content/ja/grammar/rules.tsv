@@ -26,7 +26,16 @@
 (何:代名詞) で:格助詞
 (*:副詞) と:格助詞
 と:格助詞 する:動詞 て:接続助詞	toshite
-と:格助詞 する:動詞 て:接続助詞 も:係助詞	toshite
+# 必要としている, need, and 雑然としている, be in a mess, are する in ている.
+(と:格助詞) [する:動詞] て:接続助詞 いる:動詞	teiru.ongoing teiru.state teiru.habit
+# 依然として, still, 主として, mainly, and 時として, sometimes, are words; after a clause it is
+# "saying that" or, with も, "even if".
+(*:副詞) と:格助詞 する:動詞 て:接続助詞
+(*:形状詞:タリ) と:格助詞 する:動詞 て:接続助詞
+(主|時:名詞) と:格助詞 する:動詞 て:接続助詞
+(何:代名詞) と:格助詞 する:動詞 て:接続助詞 も:係助詞
+(*:終止形) と:格助詞 する:動詞 て:接続助詞
+(*:終止形) と:格助詞 する:動詞 て:接続助詞 も:係助詞
 と:格助詞 は:係助詞 かぎる:動詞 ない:助動詞	to-wa-kagiranai
 と:格助詞 は:係助詞 かぎる:動詞 ます:助動詞 ず:助動詞	to-wa-kagiranai
 # 何とか, somehow, is a word.
@@ -66,13 +75,27 @@
 しか:副助詞	shika
 より:格助詞	yori
 の:格助詞 ほう:名詞 が:格助詞	hou-ga
+# UniDic reads 方 after some verbs as かた (寝る方), which only follows a stem (寝方).
+(*:動詞:連体形) かた:接尾辞 が:格助詞 よい:形容詞	hou-ga-ii
 (た|ない:助動詞) ほう:名詞 が:格助詞 よい:形容詞	hou-ga-ii
 (*:動詞) ほう:名詞 が:格助詞 よい:形容詞	hou-ga-ii
 ほど:副助詞	hodo
 くらい:副助詞	kurai
 ずつ:副助詞	zutsu
 さえ:副助詞	sae
-なんて:副助詞	nante
+# なんて makes light of what it follows. With nothing before it to make light of it is 何て: "what",
+# quoting, in front of 言う, and otherwise "what a" (なんて大きい犬).
+なんて:副助詞
+なんて:副助詞 (いう:動詞)	tte.quote
+(*:名詞|代名詞|接尾辞|形状詞|動詞|形容詞|助動詞|助詞|括弧閉) なんて:副助詞	nante
+(*:形状詞|動詞|形容詞|助動詞|助詞|括弧閉) なんて:副助詞 (いう:動詞)	nante
+(は|が|も|を|って:助詞) なんて:副助詞
+(は|が|も|を|って:助詞) なんて:副助詞 (いう:動詞)	tte.quote
+(に|で:格助詞) なんて:副助詞 (いう:動詞)	tte.quote
+# 名前なんて言うの and 文句なんて言わない look the same.
+(*:名詞|代名詞|接尾辞|読点) なんて:副助詞 (いう:動詞)
+(何:代名詞) って:副助詞
+(何:代名詞) って:副助詞 (いう|よぶ|よむ|かく|おもう:動詞)	tte.quote
 ばかり:副助詞	bakari.only bakari.just-done
 た:助動詞 ばかり:副助詞	bakari.just-done
 って:副助詞	tte.quote tte.topic
@@ -122,6 +145,11 @@
 [*:動詞:意志推量形]	volitional.invite
 [*:動詞:意志推量形] と:格助詞 (おもう:動詞)	you-to-omou
 [*:動詞:意志推量形] と:格助詞 する:動詞	you-to-suru
+[*:動詞:意志推量形] と:格助詞 する:動詞 (て:接続助詞)	you-to-suru
+[*:動詞:意志推量形] と:格助詞 する:動詞 (て:接続助詞) (いる:動詞)	you-to-suru
+[せる|させる|れる|られる:助動詞:意志推量形] と:格助詞 する:動詞	you-to-suru
+[せる|させる|れる|られる:助動詞:意志推量形] と:格助詞 する:動詞 (て:接続助詞)	you-to-suru
+[せる|させる|れる|られる:助動詞:意志推量形] と:格助詞 する:動詞 (て:接続助詞) (いる:動詞)	you-to-suru
 たい:助動詞	tai
 たがる:助動詞	tagaru
 れる:助動詞	potential passive.direct passive.suffering passive.respect
@@ -131,12 +159,20 @@
 させる:助動詞	causative.make causative.let
 せる:助動詞 られる:助動詞	causative-passive
 させる:助動詞 られる:助動詞	causative-passive
+# The short form (待たされる) reads as the passive of a verb in す. These verbs are causatives of
+# another verb; 話す, 騙す and 流す are not.
+[=待たす|遣らす|買わす|飲ます|行かす|立たす|聞かす|走らす|働かす|読ます|書かす|作らす|歌わす|付き合わす|支払わす|払わす|喋らす|吸わす|歩かす|言わす|泊まらす|手伝わす|登らす|取らす|入らす|乗らす|描かす|立ち退かす:動詞:未然形] れる:助動詞	causative-passive
 [*:形容詞:連用形-一般] (*:動詞)	adverbial
-(*:連用形) すぎる:動詞	sugiru
+(*:動詞|助動詞:連用形) すぎる:動詞	sugiru
 (*:語幹) すぎる:動詞	sugiru
+(*:形状詞|接尾辞) すぎる:動詞	sugiru
+# 過ぎる by itself goes by or past: 飛ぶように過ぎる, 前を通り過ぎる.
+(だ:助動詞:連用形) すぎる:動詞
+(とおる:動詞:連用形) すぎる:動詞
 やすい:接尾辞	yasui
 にくい:接尾辞	nikui
-かた:接尾辞	kata
+(*:連用形) かた:接尾辞	kata
+(の:格助詞) 仕方:名詞	kata
 (*:動詞:連用形) なさる:動詞:命令形	nasai
 らしい:助動詞	rashii.apparently rashii.typical
 (*:終止形) らしい:助動詞	rashii.apparently
@@ -193,7 +229,17 @@
 (*:連体形) とき:名詞	toki
 (の:格助詞) とき:名詞	toki
 (*:連体形) あいだ:名詞	aida.throughout aida.within
+(*:連体形) あいだ:名詞 (*:補助記号:読点)	aida.throughout
+(*:連体形) あいだ:名詞 (は|も:係助詞)	aida.throughout
+(*:連体形) あいだ:名詞 (ずっと:副詞)	aida.throughout
 (*:連体形) あいだ:名詞 に:格助詞	aida.within
+# 長い間, for a long time, 瞬く間に, in a flash, and 間もなく are phrases of their own.
+(瞬く|またたく:動詞) あいだ:名詞 に:格助詞
+(*:連体形) あいだ:名詞 (も:係助詞) (ない:形容詞)
+(ながい:形容詞:連体形) あいだ:名詞
+(ながい:形容詞:連体形) あいだ:名詞 (*:補助記号:読点)
+(ながい:形容詞:連体形) あいだ:名詞 (は|も:係助詞)
+(ながい:形容詞:連体形) あいだ:名詞 (ずっと:副詞)
 (*:動詞:連体形) まえ:名詞 に:格助詞	mae-ni
 (た:助動詞) あと:名詞 で:格助詞	ato-de
 (た:助動詞) あと:名詞	ato-de
@@ -201,6 +247,12 @@
 つもり:名詞	tsumori
 はず:名詞	hazu
 (*:連体形) わけ:名詞	wake.reason wake.not
+(*:連体形) わけ:名詞 (だ|です:助動詞:終止形)	wake.reason
+(どう:副詞) (いう:動詞) わけ:名詞
+(どう:副詞) (いう:動詞) わけ:名詞 (だ|です:助動詞:終止形)
+(*:連体形) わけ:名詞 ない:形容詞	wake.not
+(*:連体形) わけ:名詞 が:格助詞 ない:形容詞	wake.not
+(*:連体形) わけ:名詞 に:格助詞 は:係助詞 いく:動詞	wake.not
 (*:連体形) わけ:名詞 で:格助詞 は:係助詞	wake.not
 (*:連体形) わけ:名詞 だ:助動詞:連用形-融合	wake.not
 (*:連体形) ため:名詞	tame.purpose tame.cause
@@ -208,13 +260,28 @@
 (*:連体形) ため:名詞 に:格助詞	tame.purpose tame.cause
 (の:格助詞) ため:名詞 に:格助詞	tame.purpose tame.cause
 (た:助動詞:連体形) ところ:名詞 (だ|です)	tokoro.just-done
-(いる:動詞:連体形) ところ:名詞 (だ|です)	tokoro.in-progress
+(いる:動詞:連体形) ところ:名詞 (だ|です)
+(て:接続助詞) (いる:動詞:連体形) ところ:名詞 (だ|です)	tokoro.in-progress
 (てる:助動詞:連体形) ところ:名詞 (だ|です)	tokoro.in-progress
 (*:動詞:連体形) ところ:名詞 (だ|です)	tokoro.about-to
+# A place, and not a moment; and といったところだ, "that's about it".
+(ここ|そこ|あそこ|これ|それ:代名詞) (は|が|こそ:助詞) … (*:連体形) ところ:名詞 (だ|です)
+(*:連体形) ところ:名詞 (だ:助動詞:連用形-融合)
+(ある:動詞:連体形) ところ:名詞 (だ|です)
+(ある:動詞) (た:助動詞) ところ:名詞 (だ|です)
+(いう:動詞:連体形) ところ:名詞 (だ|です)
+(と|って:助詞) (いう:動詞) (た:助動詞) ところ:名詞 (だ|です)
 
 # Seeming and hearsay
 よう:形状詞	you.seems you.like
-(の:格助詞) よう:形状詞	you.like
+# At the end, a clause with よう is how things seem. After の it can be either (雨のようだ, 夢のようだ)
+# unless まるで or かのよう says that it is only like it.
+(*:連体形) よう:形状詞 (だ|です:助動詞:終止形)	you.seems
+(の:格助詞) よう:形状詞 (だ:助動詞:連体形)	you.like
+(か:助詞) (の:格助詞) よう:形状詞	you.like
+(まるで|あたかも|さながら:副詞) … (*) よう:形状詞 (だ|です:助動詞:終止形)	you.like
+(まるで|あたかも|さながら:副詞) … (ない:助動詞) よう:形状詞 (だ|です:助動詞:終止形)	you.seems you.like
+(まるで|あたかも|さながら:副詞) … (*) よう:形状詞 だ:助動詞:連用形-ニ	you.like
 (の:格助詞) よう:形状詞 だ:助動詞:連用形-ニ	you.like
 (*:連体形) よう:形状詞 だ:助動詞:連用形-ニ	youni.purpose youni.request you.like
 (*:連体形) よう:形状詞 だ:助動詞:連用形-ニ なる:動詞	you-ni-naru
@@ -233,7 +300,31 @@
 
 # Phrases after nouns: lemmas alone, since に着いて and に寄って read the same.
 に:格助詞 =つく:動詞 て:接続助詞	ni-tsuite
+# つく by itself: to follow (私についてくる), to be on something, to sit down or lie down.
+(に:格助詞) [=つく:動詞] て:接続助詞 くる:動詞	te-kuru.toward
+(板|身:名詞) (に:格助詞) [=つく:動詞] て:接続助詞 くる:動詞	te-kuru.change
+(に:格助詞) [=つく:動詞] て:接続助詞 いく:動詞	te-iku.away
+(に:格助詞) [=つく:動詞] て:接続助詞 いる:動詞	teiru.ongoing teiru.state teiru.habit
+(に:格助詞) [=つく:動詞] て:接続助詞 しまう:動詞	te-shimau.complete te-shimau.regret
+(席|座席|テーブル|食卓|床|寝床|眠り|位置:名詞) に:格助詞 =つく:動詞 て:接続助詞
 に:格助詞 =因る:動詞 と:接続助詞	ni-yoru-to
+# ことによると, possibly, is a word.
+(こと:名詞) に:格助詞 =因る:動詞 と:接続助詞
 に:格助詞 =因る:動詞 て:接続助詞	ni-yotte.means ni-yotte.varies
+に:格助詞 =因る:動詞 て:接続助詞 (違う|異なる:動詞)	ni-yotte.varies
+(か:助詞) に:格助詞 =因る:動詞 て:接続助詞	ni-yotte.varies
+に:格助詞 =因る:動詞 て:接続助詞 は:係助詞	ni-yotte.varies
+(*:動詞:連体形) (こと:名詞) に:格助詞 =因る:動詞 て:接続助詞	ni-yotte.means
+# In front of a passive it is the one who does it (警察によって返された, 漁師によって発見された).
+に:格助詞 =因る:動詞 て:接続助詞 (*:動詞:未然形) (れる|られる:助動詞)	ni-yotte.means
+に:格助詞 =因る:動詞 て:接続助詞 (*:名詞) (する:動詞) (れる:助動詞)	ni-yotte.means
+に:格助詞 =因る:動詞 て:接続助詞 (左右:名詞) (する:動詞) (れる:助動詞)	ni-yotte.means ni-yotte.varies
 に:格助詞 =因る:動詞	ni-yotte.means ni-yotte.varies
+(か:助詞) に:格助詞 =因る:動詞	ni-yotte.varies
+に:格助詞 =因る:動詞 (ね|よ:終助詞)	ni-yotte.varies
 に:格助詞 =取る:動詞 て:接続助詞	ni-totte
+# 取る by itself: to take the place of, to pick up, to keep.
+に:格助詞 =取る:動詞 て:接続助詞 (かわる:動詞)
+(手|例:名詞) に:格助詞 =取る:動詞 て:接続助詞
+(に:格助詞) [=取る:動詞] て:接続助詞 くださる:動詞	te-kudasai
+(に:格助詞) [=取る:動詞] て:接続助詞 おく:動詞	te-oku
