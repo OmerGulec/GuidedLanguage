@@ -9,14 +9,15 @@ from core.cards import Card
 from core.days import study_day
 from core.events import Event, Introduced, LookedUp, Marked, Read, Reviewed, Skipped
 from core.pack import Column, Pack
-from core.reading import OPEN_TEXTS, next_passages, next_text, words_left
+from core.reading import OPEN_TEXTS, lines_read, next_passages, next_text, words_left
 from core.settings import Settings
 from core.state import derive
-from core.stretches import Stretch
+from core.stretches import Stretch, longest_stretches
 from tests.history import TOKYO, at, event
 from tests.packs import everywhere, pack_of
 
 TOPIC, CONTRAST = "wa.topic", "wa.contrast"
+FIRST_DAY = date(2026, 11, 1)
 
 
 def texts(*sources: int) -> Pack:
@@ -30,13 +31,13 @@ def test_real_texts_take_over_once_enough_are_readable() -> None:
     enough = [*few, Stretch(OPEN_TEXTS - 1, 0, 2, 3)]
     nothing = derive([], TOKYO)
 
-    assert next_text(few, pack, nothing) is None
-    assert next_text(enough, pack, nothing) == few[-1]
+    assert next_text(few, pack, nothing, FIRST_DAY) is None
+    assert next_text(enough, pack, nothing, FIRST_DAY) == few[-1]
 
 
-def test_a_text_read_or_skipped_is_not_offered_again() -> None:
+def test_a_text_read_waits_for_another_day_and_one_skipped_never_comes_back() -> None:
     pack = texts(0, 0, 0, 0)
-    found = [Stretch(0, 0, 9, 9), Stretch(1, 0, 5, 5), Stretch(2, 0, 4, 4), Stretch(3, 0, 3, 3)]
+    found = [Stretch(0, 0, 4, 4), Stretch(1, 0, 9, 9), Stretch(2, 0, 5, 5), Stretch(3, 0, 3, 3)]
     state = derive(
         [
             event(at(1, 9), Read("p", "reading", "t0")),
@@ -46,7 +47,23 @@ def test_a_text_read_or_skipped_is_not_offered_again() -> None:
         TOKYO,
     )
 
-    assert next_text(found, pack, state) == found[3]
+    assert next_text(found, pack, state, FIRST_DAY) == found[3]
+    assert next_text(found, pack, state, FIRST_DAY + timedelta(days=1)) == found[0]
+
+
+def test_a_text_with_too_few_new_lines_does_not_come_back() -> None:
+    lines = [sentence(n, n + 1, n + 2) for n in range(6)]
+    pack = pack_of(*lines, texts=[range(6)])
+    known = np.ones(len(pack.columns))
+    nothing_unknown = np.zeros(len(pack.passages))
+
+    def offered(*read: int) -> Stretch | None:
+        state = derive(texts_read(1, read), TOKYO)
+        stretches = longest_stretches(known, nothing_unknown, pack, lines_read(state))
+        return next_text(stretches, pack, state, FIRST_DAY + timedelta(days=1))
+
+    assert offered(0, 1, 2, 3) is None
+    assert offered(0, 1, 2) == Stretch(0, 3, 5, 3)
 
 
 def test_sources_take_turns_whatever_their_stretches() -> None:
@@ -54,7 +71,16 @@ def test_sources_take_turns_whatever_their_stretches() -> None:
     found = [Stretch(0, 0, 9, 9), Stretch(1, 0, 8, 8), Stretch(2, 0, 3, 3), Stretch(3, 0, 4, 4)]
     state = derive([event(at(1, 9), Read("p", "reading", "t0"))], TOKYO)
 
-    assert next_text(found, pack, state) == found[2]
+    assert next_text(found, pack, state, FIRST_DAY) == found[2]
+
+
+def test_a_text_that_comes_back_takes_its_sources_turn() -> None:
+    pack = texts(0, 1, 1)
+    found = [Stretch(0, 0, 9, 9), Stretch(1, 0, 3, 3), Stretch(2, 0, 4, 4)]
+    twice = [event(at(day, 9), Read("p", "reading", "t0")) for day in (1, 2)]
+    state = derive([*twice, event(at(2, 10), Read("p", "reading", "t1"))], TOKYO)
+
+    assert next_text(found, pack, state, FIRST_DAY + timedelta(days=2)) == found[2]
 
 
 def test_a_text_without_english_is_not_offered() -> None:
@@ -62,7 +88,7 @@ def test_a_text_without_english_is_not_offered() -> None:
     found = [Stretch(0, 0, 9, 9), Stretch(1, 0, 3, 3)]
     state = derive([event(at(1, 9), Read("p", "reading", "elsewhere"))], TOKYO)
 
-    assert next_text(found, pack, state) == found[1]
+    assert next_text(found, pack, state, FIRST_DAY) == found[1]
 
 
 def sentence(*words: int) -> tuple[Column, ...]:
@@ -115,7 +141,6 @@ LINES = pack_of(
 )
 LINES_RANKING = ranking(LINES, TOKYO, everywhere(LINES))
 READING = replace(TOKYO, reading_start=30, reading_per_word=2.0, reading_step=0.5)
-FIRST_DAY = date(2026, 11, 1)
 
 
 def left(history: list[Event], day: int, settings: Settings = READING) -> int:

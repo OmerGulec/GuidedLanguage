@@ -26,7 +26,7 @@ from api.study import Day, planned
 from core.pack import Column
 from core.passages import only_unknown
 from core.plan import Situation
-from core.reading import next_passages, next_text
+from core.reading import lines_read, next_passages, next_text
 from core.state import MOST_WAITING, waiting
 from core.stretches import longest_stretches
 
@@ -52,7 +52,7 @@ class TextOffer(BaseModel):
     kind: Literal["text"] = "text"
     text: TextView
     stretch: StretchView
-    # Asked once the text is read, where they have been written for it.
+    # Asked once the text is first read, where they have been written for it.
     questions: Questions | None = None
 
 
@@ -97,19 +97,21 @@ def routes(
 def _offer(
     day: Day, library: Library, questions: Mapping[str, Questions]
 ) -> TextOffer | SentenceOffer | None:
-    stretches = longest_stretches(day.reading, day.unknown, library.pack)
-    stretch = next_text(stretches, library.pack, day.state)
+    state = day.state
+    stretches = longest_stretches(day.reading, day.unknown, library.pack, lines_read(state))
+    stretch = next_text(stretches, library.pack, state, day.study_day)
     if stretch is not None:
         text = text_view(library, library.pack.texts[stretch.text], day.viewer)
         if text is None:
             raise LookupError(f"text {stretch.text} is in the pack's index but not its texts")
+        read_before = text.id in state.texts_read["reading"]
         return TextOffer(
             text=text,
             stretch=StretchView(first=stretch.first, last=stretch.last),
-            questions=questions.get(text.id),
+            questions=None if read_before else questions.get(text.id),
         )
 
-    read = day.state.read["reading"].keys()
+    read = state.read["reading"].keys()
     found = next_passages(day.unknown, library.pack, read, library.eligible, 1)
     view = None if not found else passage_view(library, found[0], day.viewer, None)
     return None if view is None else SentenceOffer(passage=view)

@@ -28,7 +28,7 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Passage | A short self-contained text, identified by a hash of source and normalised text. |
 | Text | A whole piece of real Japanese as its source has it: a chat, a thread, a scene, an article, kept as ordered sentences; each sentence is a passage. A Tatoeba sentence is a text of one sentence (`docs/reading.md`). |
 | Script | A text as its source gives it to the build: who says each line and what they say, nobody for narration. |
-| Stretch | Consecutive sentences of one text the learner can read now: 95% of the words known, names and numbers left out, at most one unknown word or grammar form per sentence (`docs/reading.md`). |
+| Stretch | Consecutive sentences of one text the learner can read now: 95% of the words known, names and numbers left out, at most one unknown word or grammar form per sentence; lines read before in the text neither break it nor count in its length (`docs/reading.md`). |
 | Register | Whether a text is spoken or written, and casual, polite, formal or casual and polite (`mixed`). |
 | Name | A person, a place or the like in a passage: a proper noun to the analyser that no dictionary word takes in. Shown with its reading and counted as known (013, `docs/reading.md`). |
 | Ruby | A reading printed over the kanji of a word, never over the kana around them. The learner's readings setting chooses which are printed (v1, Library). |

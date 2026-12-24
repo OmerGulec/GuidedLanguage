@@ -17,6 +17,7 @@ from api.library import Library, grammar_view, text_view, word_view
 from api.study import Day, item_of, planned, sequence
 from api.today import today_of
 from core.plan import Situation
+from core.reading import lines_read
 from core.state import due_cards
 from core.stretches import FEWEST_WORDS, KNOWN_SHARE, Stretch, longest_stretches
 from store.accounts import account_by_email
@@ -73,7 +74,7 @@ def show_today(day: Day, library: Library) -> None:
     print("first new: " + ", ".join(names))
 
     pack = library.pack
-    stretches = longest_stretches(day.reading, day.unknown, pack)
+    stretches = longest_stretches(day.reading, day.unknown, pack, lines_read(state))
     source_of: list[str] = [pack.sources[i] for i in pack.text_sources.tolist()]
     every = Counter(source_of[s.text] for s in stretches)
     long = Counter(source_of[s.text] for s in stretches if s.sentences >= LONG_STRETCH)
@@ -88,9 +89,8 @@ def show_text(id: str, day: Day, library: Library) -> None:
     if view is None:
         raise SystemExit(f"no text {id}")
     index = pack.texts.index(id)
-    stretch = next(
-        (s for s in longest_stretches(day.reading, day.unknown, pack) if s.text == index), None
-    )
+    stretches = longest_stretches(day.reading, day.unknown, pack, lines_read(day.state))
+    stretch = next((s for s in stretches if s.text == index), None)
     print(f"{id}, {view.source.name}")
     for number, line in enumerate(view.lines):
         inside = stretch is not None and stretch.first <= number <= stretch.last

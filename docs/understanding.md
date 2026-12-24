@@ -22,7 +22,7 @@ The owner, 20 December:
 
 Opus wrote questions for the next 30 texts the owner's Library would offer, in order; Sonnet checked them against the texts; another agent, given only the setups, questions and options, guessed. After one revision: 33 questions on 27 texts (`content/ja/questions/trial-1.json`), each wrong option a specific misreading tied to the items that cause it. The guesser got 18 of 34 right without the texts, where chance is about 11. The Library shows a text's setup beside it, asks its questions after Done, and keeps each answer as Exercised. The work took about 560,000 tokens of agents (writer 242,000, checkers 167,000 and 90,000, guesser 62,000), most of it agents re-reading files.
 
-The owner pressed Done on the first text (mpc-B11503) without picking an answer, so nothing was recorded, and a text read is never offered again: 26 texts remain. Found while writing the questions, and left until after the trial: きてます linked to 来る for 着る, クリケ cut to 栗, ひく linked to 引く for 弾く, the quoting と read as "and", and contracted ている (みてます, 読んでます) read only as ます.
+The owner pressed Done on the first text (mpc-B11503) without picking an answer, so nothing was recorded, and a text's questions are asked only the first time it is read: 26 texts remain. Found while writing the questions, and left until after the trial: きてます linked to 来る for 着る, クリケ cut to 栗, ひく linked to 引く for 弾く, the quoting と read as "and", and contracted ている (みてます, 読んでます) read only as ます.
 
 What the owner's answers can decide: if the misses fall on items the app counts as known (ている, くれる, も), questions see what coverage cannot, and are worth building; if the score is not well above the guesser's 18 of 34, the questions measure guessing, and their form must change.
 

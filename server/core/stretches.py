@@ -1,5 +1,6 @@
 """Stretches (009): consecutive sentences of one text the learner can read now."""
 
+from collections.abc import Mapping, Set
 from dataclasses import dataclass
 
 import numpy as np
@@ -14,6 +15,7 @@ MOST_UNKNOWNS = 1.5
 # A sentence with fewer words and forms as the page marks them (はい) neither breaks a stretch
 # nor lengthens it, and is not offered on its own.
 FEWEST_WORDS = 3
+NOTHING_READ: Mapping[str, Set[str]] = {}
 
 
 @dataclass(frozen=True, slots=True)
@@ -22,15 +24,20 @@ class Stretch:
     # The text's lines it spans, the last included.
     first: int
     last: int
+    # Those not read before.
     sentences: int
 
 
 def longest_stretches(
-    values: NDArray[np.float64], unknowns: NDArray[np.float64], pack: Pack
+    values: NDArray[np.float64],
+    unknowns: NDArray[np.float64],
+    pack: Pack,
+    read: Mapping[str, Set[str]] = NOTHING_READ,
 ) -> list[Stretch]:
-    """The longest stretch of each text that has one. Names and numbers make no words, and
-    grammar stays out of the share known: it is nearly as many items as words, and most of it is
-    known within two weeks."""
+    """The longest stretch of each text that has one, given the passages read before in each text:
+    like a short sentence, a line read before neither breaks a stretch nor lengthens it. Names and
+    numbers make no words, and grammar stays out of the share known: it is nearly as many items as
+    words, and most of it is known within two weeks."""
     is_word = np.array([c.item not in pack.grammar for c in pack.columns], dtype=np.float64)
     word_appearances = is_word[pack.appearance_columns]
     passages = len(pack.passages)
@@ -53,8 +60,9 @@ def longest_stretches(
         best: Stretch | None = None
         run: list[int] = []
         text_lines = lines[starts[text] : starts[text + 1]]
+        before = {pack.passage_index.get(p) for p in read.get(pack.texts[text], ())}
         for number, passage in [*enumerate(text_lines), (len(text_lines), -1)]:
-            if passage >= 0 and not counted[passage]:
+            if passage >= 0 and (not counted[passage] or passage in before):
                 continue
             if passage >= 0 and readable[passage]:
                 run.append(number)

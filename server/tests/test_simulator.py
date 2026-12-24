@@ -8,6 +8,7 @@ from core.cards import Card
 from core.days import study_day
 from core.events import Read
 from core.pack import Pack
+from core.reading import lines_read
 from core.settings import Settings
 from core.state import derive
 from core.stretches import longest_stretches
@@ -71,7 +72,8 @@ def test_a_text_is_read_as_the_app_records_done_its_stretch_and_nothing_around_i
         began = datetime.combine(day, time(STUDY_HOUR), tzinfo=SETTINGS.zone)
         state = derive([event for event in regular.events if event.at < began], SETTINGS)
         value = values(state, PACK, SETTINGS, began, "reading")
-        stretches = {s.text: s for s in longest_stretches(value, unknowns(value, PACK), PACK)}
+        found = longest_stretches(value, unknowns(value, PACK), PACK, lines_read(state))
+        stretches = {s.text: s for s in found}
         for text, passages in texts.items():
             stretch = stretches[PACK.texts.index(text)]
             start = int(PACK.text_starts[stretch.text])

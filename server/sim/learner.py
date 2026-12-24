@@ -8,13 +8,14 @@ from numpy.typing import NDArray
 
 from core.candidates import Ranking
 from core.cards import Card, Goal
+from core.days import study_day
 from core.events import Event, Introduced, LookedUp, Marked, Modality, Payload, Read, Reviewed
 from core.pack import Pack
 from core.plan import Situation, plan
-from core.reading import next_passages, next_text
+from core.reading import lines_read, next_passages, next_text
 from core.settings import Settings
 from core.state import EMPTY, advance
-from core.stretches import longest_stretches
+from core.stretches import Stretch, longest_stretches
 from core.unknowns import unknowns
 from core.values import values
 
@@ -178,8 +179,11 @@ class Simulation:
         text's stretch, then sentences on their own once no text is offered. Only reading offers
         texts so far."""
         pack = self.pack
-        stretches = longest_stretches(value, unknown, pack) if modality == "reading" else []
-        while words > 0 and (stretch := next_text(stretches, pack, self.state)) is not None:
+        stretches: list[Stretch] = []
+        if modality == "reading":
+            stretches = longest_stretches(value, unknown, pack, lines_read(self.state))
+        today = study_day(at, self.settings)
+        while words > 0 and (stretch := next_text(stretches, pack, self.state, today)) is not None:
             start = int(pack.text_starts[stretch.text])
             lines = pack.text_lines[start + stretch.first : start + stretch.last + 1]
             numbers: list[int] = lines.tolist()

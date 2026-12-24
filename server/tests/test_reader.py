@@ -183,7 +183,40 @@ def test_every_text_links_to_itself_at_its_source_not_to_where_a_line_was_first_
         assert view.source.license == source.license
 
 
-def test_a_text_read_or_skipped_is_never_offered_again(reader: TestClient) -> None:
+def test_a_text_that_comes_back_does_not_ask_its_questions_again(
+    texts_open: Path, tmp_path: Path
+) -> None:
+    offered = offered_text(signed_in(texts_open, tmp_path / "unasked"))
+    question = {
+        "prompt": "Who is tired?",
+        "options": ["A", "B"],
+        "answer": 1,
+        "lines": [offered.stretch.first],
+        "misreadings": {"0": {"items": ["w:1"], "note": "B says it of B."}},
+    }
+    written = [{"text": offered.text.id, "setup": "Two people talk.", "questions": [question]}]
+    folder = tmp_path / "questions"
+    folder.mkdir()
+    (folder / "trial.json").write_text(json.dumps(written), encoding="utf-8")
+    asked = signed_in(texts_open, tmp_path / "asked", folder)
+    assert offered_text(asked).questions is not None
+
+    lines = offered.text.lines
+    stretch = {line.passage for line in lines[offered.stretch.first : offered.stretch.last + 1]}
+    outside = next(line.passage for line in lines if line.passage not in stretch)
+    tell(
+        asked,
+        {"kind": "read", "passage": outside, "modality": "reading", "text": offered.text.id},
+        NOW - timedelta(days=1),
+    )
+    while (back := offered_text(asked)).text.id != offered.text.id:
+        tell(asked, {"kind": "skipped", "text": back.text.id, "reason": "another"})
+
+    assert back.stretch == offered.stretch
+    assert back.questions is None
+
+
+def test_a_text_read_or_skipped_is_not_offered_again_that_day(reader: TestClient) -> None:
     when = (NOW - timedelta(minutes=5)).isoformat()
     offered: list[str] = []
     for turn in range(6):

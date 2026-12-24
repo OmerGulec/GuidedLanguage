@@ -22,26 +22,42 @@ READABLE = 3
 OPEN_TEXTS = 20
 
 
-def next_text(stretches: Iterable[Stretch], pack: Pack, state: State) -> Stretch | None:
-    """The longest stretch among texts that may be offered and are not read or skipped, taking in
-    turn the sources that have one, so that no one source fills the day. None while too few texts
-    are readable for real texts to take over from Tatoeba's sentences."""
+def lines_read(state: State) -> dict[str, set[str]]:
+    """The passages read in each text, whose lines count in no later stretch of it."""
+    lines: dict[str, set[str]] = {}
+    for _, read in state.reads:
+        if read.modality == "reading" and read.text is not None:
+            lines.setdefault(read.text, set()).add(read.passage)
+    return lines
+
+
+def next_text(
+    stretches: Iterable[Stretch], pack: Pack, state: State, today: date
+) -> Stretch | None:
+    """The longest stretch among texts that may be offered and are not skipped, taking in turn the
+    sources that have one, so that no one source fills the day. A text read before is offered again
+    once enough new lines of it are readable, but not on the day it was read, when it would look as
+    if Done had not been taken. None while too few texts are readable for real texts to take over
+    from Tatoeba's sentences."""
     read = state.texts_read["reading"]
-    closed = read.keys() | state.skipped.keys()
-    unread = [
+    offered = [
         s
         for s in stretches
         if s.sentences >= READABLE
         and pack.text_offered[s.text]
-        and pack.texts[s.text] not in closed
+        and pack.texts[s.text] not in state.skipped
+        and read.get(pack.texts[s.text]) != today
     ]
-    if not unread or (len(unread) < OPEN_TEXTS and not read):
+    if not offered or (len(offered) < OPEN_TEXTS and not read):
         return None
 
     index = {text: i for i, text in enumerate(pack.texts)}
-    read_per_source = Counter(int(pack.text_sources[index[text]]) for text in read if text in index)
+    turns = {(day, r.text) for day, r in state.reads if r.modality == "reading"}
+    read_per_source = Counter(
+        int(pack.text_sources[index[text]]) for _, text in turns if text in index
+    )
     best: dict[int, Stretch] = {}
-    for stretch in unread:
+    for stretch in offered:
         source = int(pack.text_sources[stretch.text])
         if source not in best or stretch.sentences > best[source].sentences:
             best[source] = stretch
