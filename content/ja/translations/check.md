@@ -14,4 +14,4 @@ Check the English against the Japanese. Read each whole text before judging any 
 
 Mark each fault `error` when a learner would understand the Japanese wrongly from it, `minor` when they would understand it rightly but the English should be better. Where the English is a fair reading, leave it: no matters of taste.
 
-Output one line per fault, tab-separated: the text's name, the line number, the kind, error or minor, the English as it should be, a reason in a few words. Then a last line: `checked<TAB>` and the number of lines you read. Nothing else: no preamble, no code fences.
+Output one line per fault, tab-separated: the text's name, the line's own number in the text (the first thing on the line, not its place in the file), the kind, error or minor, the English as it should be, a reason in a few words. Then a last line: `checked<TAB>` and the number of lines you read. Nothing else: no preamble, no code fences.
