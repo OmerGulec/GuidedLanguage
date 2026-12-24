@@ -14,9 +14,9 @@ Below are several texts. Each starts with a line `=== name ===`, then a line sta
 - Keep the register: polite strangers sound polite, friends and family casual, net slang as English net slang. Do not explain slang.
 - Close to the Japanese and natural in English: keep its order of ideas where English allows. Keep hedges, softeners and sentence-final particles as an English speaker would say them (ね: "right?", "isn't it"; よ: emphasis). Backchannels and fillers get short English ones (うん: "Yeah", へえ: "Oh, really?").
 - Typos and slips: translate what the writer meant.
-- Usernames, the speakers' names in the speaker column, stay exactly as the Japanese writes them, wherever they appear, with whatever follows them (@にんじん, にんじんさん): never romanised, translated or respelled. Other people's names are romanised, with さん as -san where the text has it (田中さん: Tanaka-san). Keep emoji and placeholders such as `<CA>` as they are; ｗ and 笑 become "lol" or "haha".
+- Usernames, the speakers' names in the speaker column, stay exactly as the Japanese writes them, wherever they appear, with whatever follows them (@にんじん, にんじんさん), and so do short forms of them (てばさん for てばさき): never romanised, translated or respelled. Other people's names are romanised, with さん as -san where the text has it (田中さん: Tanaka-san). Keep emoji and placeholders such as `<CA>` as they are; ｗ and 笑 become "lol" or "haha".
 - Add nothing else: no notes, no brackets, no explanations.
 
 ## Output
 
-For each text, in the order given: a line `## ` followed by the text's name, then one line per input line: its number, a tab, its English. Every line exactly once, in order. Nothing else: no preamble, no notes, no code fences.
+For each text, in the order given: a line `## ` followed by the text's name, then one line per input line: its number, a tab, its speaker exactly as in the input, a tab, its English. The speaker is there to show that no line has slipped. Every line exactly once, in order. Nothing else: no preamble, no notes, no code fences.

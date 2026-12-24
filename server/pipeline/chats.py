@@ -50,6 +50,8 @@ class Chat:
     messages: tuple[Message, ...]
     # RealPersonaChat times each message; the three-person chats are not dated.
     written: date | None
+    # The speakers of a three-person chat who are family, if any are.
+    family: tuple[str, ...] = ()
 
 
 def clone(repository: str) -> Path:
@@ -61,19 +63,39 @@ def clone(repository: str) -> Path:
 
 
 def read_chats(real_persona: Path, multi_party: Path) -> Iterator[Chat]:
-    dialogues = [(REAL_PERSONA, f) for f in sorted(real_persona.glob(REAL_PERSONA_DIALOGUES))]
-    dialogues += [(MULTI_PARTY, f) for f in sorted(multi_party.glob(MULTI_PARTY_DIALOGUES))]
-    for source, path in dialogues:
-        dialogue = json.loads(path.read_text(encoding="utf-8"))
-        id = str(dialogue["dialogue_id"])
-        utterances = dialogue["utterances"]
-        # Translations number messages by their place in the chat.
-        if [u["utterance_id"] for u in utterances] != list(range(len(utterances))):
-            raise ValueError(f"{path}: messages are not numbered in order")
-        messages = tuple(Message(u["interlocutor_id"], u["text"]) for u in utterances)
-        if source == REAL_PERSONA:
-            messages = lettered(messages)
-        yield Chat(f"{source.id}-{id}", source, int(id.lstrip("AB")), messages, begun(utterances))
+    for path in sorted(real_persona.glob(REAL_PERSONA_DIALOGUES)):
+        yield read_chat(REAL_PERSONA, path)
+    for path in sorted(multi_party.glob(MULTI_PARTY_DIALOGUES)):
+        yield read_chat(MULTI_PARTY, path)
+
+
+def read_named(names: Iterable[str], real_persona: Path, multi_party: Path) -> Iterator[Chat]:
+    """The chats of these names alone, without reading the rest of their corpora."""
+    folders = {REAL_PERSONA.id: REAL_PERSONA_DIALOGUES, MULTI_PARTY.id: MULTI_PARTY_DIALOGUES}
+    roots = {
+        REAL_PERSONA.id: (REAL_PERSONA, real_persona),
+        MULTI_PARTY.id: (MULTI_PARTY, multi_party),
+    }
+    for name in names:
+        prefix, id = name.split("-", 1)
+        source, root = roots[prefix]
+        file = f"{id:0>5}.json"
+        yield read_chat(source, next(root.glob(folders[prefix].replace("*.json", file))))
+
+
+def read_chat(source: Source, path: Path) -> Chat:
+    dialogue = json.loads(path.read_text(encoding="utf-8"))
+    id = str(dialogue["dialogue_id"])
+    utterances = dialogue["utterances"]
+    # Translations number messages by their place in the chat.
+    if [u["utterance_id"] for u in utterances] != list(range(len(utterances))):
+        raise ValueError(f"{path}: messages are not numbered in order")
+    messages = tuple(Message(u["interlocutor_id"], u["text"]) for u in utterances)
+    if source == REAL_PERSONA:
+        messages = lettered(messages)
+    family = tuple(dialogue.get("relationship", ()))
+    number = int(id.lstrip("AB"))
+    return Chat(f"{source.id}-{id}", source, number, messages, begun(utterances), family)
 
 
 def begun(utterances: Iterable[Mapping[str, str]]) -> date | None:

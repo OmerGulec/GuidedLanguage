@@ -14,6 +14,7 @@ from pipeline.chats import (
     addressed,
     misaligned,
     read_chats,
+    read_named,
     read_translations,
 )
 
@@ -40,6 +41,7 @@ def test_chats_are_named_as_their_translations_name_them(tmp_path: Path) -> None
     chats = list(read_chats(rpc, mpc))
 
     assert [(c.name, c.number) for c in chats] == [("rpc-13996", 13996), ("mpc-B10701", 10701)]
+    assert list(read_named([c.name for c in reversed(chats)], rpc, mpc)) == chats[::-1]
 
 
 def test_strangers_are_lettered_in_the_order_they_speak_and_nicknames_kept(
