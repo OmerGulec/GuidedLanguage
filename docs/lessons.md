@@ -119,7 +119,6 @@ A lesson may point to a later one only if that item will cover the point. Whoeve
 | passive-form, passive.direct | potential-form | 食べられる, is eaten, the same form as "can eat" |
 | passive.direct | youni.request | 医者に毎日歩くように言われた, was told by the doctor to walk every day |
 | wake.not | long-modifiers | わけではない, "not necessarily", learnt so far as one piece |
-| na-prohibition | na-final | 行くな, don't go |
 | nante | nado | なんて with a "not", what friends say where など is stiff: トムの話なんて聞きたくない |
 
 Rows whose lesson is written are taken out.
@@ -305,7 +304,7 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 29 | youni.request, you-ni-naru, you-ni-suru | 24 Dec |
 | 30 | passive-form, passive.direct, ni.agent, passive.suffering, passive.respect | |
 | 31 | causative-form, causative.make, causative.let, causative-passive | |
-| 32 | imperative-form, imperative, na-prohibition, nasai | |
+| 32 | imperative-form, imperative, na-prohibition, nasai | 24 Dec |
 | 33 | sugiru, yasui, nikui, kata | |
 | 34 | keigo, o-ni-naru, o-suru, o-kudasai | |
 | 35 | ni-tsuite, ni-yoru-to, ni-yotte.means, ni-yotte.varies, ni-totte, toshite | |
