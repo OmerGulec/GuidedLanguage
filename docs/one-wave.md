@@ -15,7 +15,7 @@ Open the chat on `F:\Projects`, on the PC the stick is in.
 Exactly one, the first that applies. The owner wants the review done in a chat of its own, never in the one that translated, so a job is either a review or a translation.
 
 1. **`status` shows batches to review:** review them, up to 20, and keep them: steps 3 and 4 of the prompt in `translations.md`, no new translations. The chat starts the reviewers itself, one for three batches. Use the prompt's own words about sexual texts and widen them no further.
-2. **Otherwise:** the next 20 batches of chats to translate, from 1167 on, in number order: steps 1 and 2 of the prompt, then stop. Leave the batches for the next chat to review. They are already sorted, easiest first.
+2. **Otherwise:** the next 20 batches of chats to translate, from 1245 on, in number order: steps 1 and 2 of the prompt, then stop. Leave the batches for the next chat to review. They are already sorted, easiest first.
 
 A batch `status` shows to check or to keep is finished from that step first.
 Stories and scenes (from 3201) wait until the owner asks for them. Texts in `left-out.txt` stay out. Don't build the pack or run `cut` unless the owner asks in this chat.
