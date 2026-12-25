@@ -351,14 +351,14 @@ library, chats weighing three to one. The headers, the rules and the order are m
 | 41 | sei, okage, wari-ni, to-ieba, to-iu-koto-da | 25 Dec |
 | 42 | sa, ppoi, gachi, darake, ppanashi | 25 Dec |
 | 43 | datte, wa-final, sa-final, zo, kawari-ni | 25 Dec |
-| 44 | ni-taishite, ni-kanshite, ni-oite, bakari-de-naku, to-wa |  |
-| 45 | kiru, kakeru, tabi-ni, ni-chigai-nai, ijou-wa |  |
-| 46 | kagiri, toshitemo, ta-tokoro, kuse-ni, ni-shite-wa |  |
-| 47 | kurai-nara, ni-kurabete, to-iu-yori, ni-tsurete, to-tomo-ni |  |
-| 48 | o-tsuujite, te-hajimete, saichuu, monono, zaru-o-enai, zu-ni-wa |  |
-| 49 | kiri, ni-shitemo, to-itte-mo, to-shitara, kara-to-itte |  |
-| 50 | dokoro-ka, shidai, te-shou-ga-nai, mono-ka, koto-da |  |
-| 51 | muke, tsuide-ni, totan, furi, ippou |  |
+| 44 | ni-taishite, ni-kanshite, ni-oite, bakari-de-naku, to-wa | 25 Dec |
+| 45 | kiru, kakeru, tabi-ni, ni-chigai-nai, ijou-wa | 25 Dec |
+| 46 | kagiri, toshitemo, ta-tokoro, kuse-ni, ni-shite-wa | 25 Dec |
+| 47 | kurai-nara, ni-kurabete, to-iu-yori, ni-tsurete, to-tomo-ni | 25 Dec |
+| 48 | o-tsuujite, te-hajimete, saichuu, monono, zaru-o-enai, zu-ni-wa | 25 Dec |
+| 49 | kiri, ni-shitemo, to-itte-mo, to-shitara, kara-to-itte | 25 Dec |
+| 50 | dokoro-ka, shidai, te-shou-ga-nai, mono-ka, koto-da | 25 Dec |
+| 51 | muke, tsuide-ni, totan, furi, ippou | 25 Dec |
 
 That is the whole of N3, 71 lessons. The headers, rules and order of groups 44 to 51 were made on 25 December, and the guides' pages are saved. Left out because an older
 lesson teaches them: ところだった for nearly (`tokoro.about-to`), 〜ば〜ほど (`hodo`), ますように (`youni.request`), わけにはいかない (`wake.not`), たって (notes of `temo` and
