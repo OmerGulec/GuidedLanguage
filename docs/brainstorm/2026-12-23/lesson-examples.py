@@ -1,10 +1,14 @@
-"""Short translated Tatoeba sentences in which a grammar item is certain, found by their text rather than by loading
-the whole pack as `pipeline.examples` does. Run from server/: lesson-examples.py ITEM LONGEST PATTERN..."""
+"""Short translated Tatoeba sentences in which the rules are certain of a grammar item, found by their text
+rather than by loading the whole pack as `pipeline.examples` does. Run from server/: lesson-examples.py ITEM LONGEST PATTERN..."""
 
 import re
 import sqlite3
 import sys
 from pathlib import Path
+
+from langs.ja.analyser import Analyser
+from langs.ja.grammar import Grammar, read_rules
+from pipeline.grammar import RULES
 
 sys.stdout.reconfigure(encoding="utf-8")
 item, longest, patterns = sys.argv[1], int(sys.argv[2]), sys.argv[3:]
@@ -15,16 +19,14 @@ sentences = pack.execute(
     " WHERE p.source = 'tatoeba' AND length(p.text) <= ? ORDER BY length(p.text)",
     (longest,),
 ).fetchall()
+analyser, grammar = Analyser(), Grammar(read_rules(RULES))
 for pattern in patterns:
     print(f"\n## {item}  {pattern}")
     shown = 0
     for id, position, text, english in sentences:
         if not re.search(pattern, text):
             continue
-        certain = pack.execute(
-            "SELECT max(probability) FROM occurrences WHERE passage = ? AND item = ?", (id, item)
-        ).fetchone()[0]
-        if certain != 1:
+        if all(form.uses != (item,) for form in grammar.find(analyser.tokens(text))):
             continue
         print(f"{position}\t{text}\t{english}")
         shown += 1

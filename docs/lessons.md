@@ -338,6 +338,24 @@ The groups, items that get mixed up together; the guides' pages for all of them 
 | 36 | made-ni, aida.throughout, aida.within, de.scope | 24 Dec |
 | 37 | wake.reason, wake.not, to-wa-kagiranai, sae, nante | 24 Dec |
 
+**N3, from 25 December 2026.** The owner's word, on the finding that the 201 stop at about N4: write the N3 grammar, the most common first, and build the pack after it.
+What the older lessons already teach has no item of its own: よね (`yo`), んじゃない (`janai`), でしょうか (`darou.guess`), けど at the end (`kedo`), ことはない (`koto-ga-aru`), だって for
+news (`souda.hearsay`), さえ〜ば (`sae`), わけがない (`wake.not`). Set phrases (しょうがない, もしかして) are words, in `content/ja/phrases.tsv`. Ordered by how often each is met in the
+library, chats weighing three to one. The headers, the rules and the order are made first, for a group at a time, so that the example script finds sentences.
+
+| Group | Items | Done |
+|---|---|---|
+| 38 | te-request, kke, mon, nanka, koso | 25 Dec |
+| 39 | hajimeru, dasu, tsuzukeru, owaru, au | 25 Dec |
+| 40 | mono-da, shika-nai, toori, uchi-ni, baai | 25 Dec |
+| 41 | sei, okage, wari-ni, to-ieba, to-iu-koto-da | 25 Dec |
+| 42 | sa, ppoi, gachi, darake, ppanashi | 25 Dec |
+| 43 | datte, wa-final, sa-final, zo, kawari-ni | |
+
+Next, in this order: ni-taishite, ni-kanshite, ni-oite, bakari-de-naku, to-wa; kiru, kakeru, tabi-ni, ni-chigai-nai, ijou-wa (with からには); kagiri, toshitemo,
+tokoro-datta, ta-tokoro; kuse-ni, ni-shite-wa, ba-hodo, kurai-nara, you-ni.wish; ni-tsurete, wo-tsuujite, to-tomo-ni, ni-kurabete, to-iu-yori; te-hajimete, monono, saichuu,
+zaru-o-enai, zu-ni-wa. The guides' pages for the first four of these rows are saved.
+
 The app shows new lessons only once the pack is built again.
 
 The checkers also saw sentences the pack counted as certain for the wrong use, so that a study page would show them beside another
