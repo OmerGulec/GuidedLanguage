@@ -351,10 +351,18 @@ library, chats weighing three to one. The headers, the rules and the order are m
 | 41 | sei, okage, wari-ni, to-ieba, to-iu-koto-da | 25 Dec |
 | 42 | sa, ppoi, gachi, darake, ppanashi | 25 Dec |
 | 43 | datte, wa-final, sa-final, zo, kawari-ni | 25 Dec |
+| 44 | ni-taishite, ni-kanshite, ni-oite, bakari-de-naku, to-wa |  |
+| 45 | kiru, kakeru, tabi-ni, ni-chigai-nai, ijou-wa |  |
+| 46 | kagiri, toshitemo, ta-tokoro, kuse-ni, ni-shite-wa |  |
+| 47 | kurai-nara, ni-kurabete, to-iu-yori, ni-tsurete, to-tomo-ni |  |
+| 48 | o-tsuujite, te-hajimete, saichuu, monono, zaru-o-enai, zu-ni-wa |  |
+| 49 | kiri, ni-shitemo, to-itte-mo, to-shitara, kara-to-itte |  |
+| 50 | dokoro-ka, shidai, te-shou-ga-nai, mono-ka, koto-da |  |
+| 51 | muke, tsuide-ni, totan, furi, ippou |  |
 
-Next, in this order: ni-taishite, ni-kanshite, ni-oite, bakari-de-naku, to-wa; kiru, kakeru, tabi-ni, ni-chigai-nai, ijou-wa (with からには); kagiri, toshitemo,
-tokoro-datta, ta-tokoro; kuse-ni, ni-shite-wa, ba-hodo, kurai-nara, you-ni.wish; ni-tsurete, wo-tsuujite, to-tomo-ni, ni-kurabete, to-iu-yori; te-hajimete, monono, saichuu,
-zaru-o-enai, zu-ni-wa. The guides' pages for most of these are saved.
+That is the whole of N3, 71 lessons. The headers, rules and order of groups 44 to 51 were made on 25 December, and the guides' pages are saved. Left out because an older
+lesson teaches them: ところだった for nearly (`tokoro.about-to`), 〜ば〜ほど (`hodo`), ますように (`youni.request`), わけにはいかない (`wake.not`), たって (notes of `temo` and
+`datte`), ごとに (a note of `ni.rate`). An item whose lesson is still only a header has none yet.
 
 The first window, 25 December, on the Pro account, did groups 38 to 43, 30 lessons, from 21% to 84% of the 5-hour limit (the headers, the rules and everything before them in the
 same chat took the first 21) and from 16% to 24% of the week's: near 2.1 points a lesson. A checker finds 75 to 104 points a group, more than before, and nearly all were followed.
