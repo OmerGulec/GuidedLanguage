@@ -5,8 +5,9 @@ import pytest
 from api.prose import blocks
 from api.ruby import Ruby
 from langs.ja.analyser import Analyser, Lexicon, read_readings
-from langs.ja.dictionary import read_jmdict
+from langs.ja.dictionary import Entry, read_jmdict
 from langs.ja.grammar import Grammar, parse_rule, read_rules
+from langs.ja.phrases import phrase_rules
 from langs.ja.ruby import japanese
 from pipeline.build import (
     Library,
@@ -118,7 +119,7 @@ def test_a_nickname_addressed_in_a_chat_is_a_name_not_its_words_and_grammar(
     nickname = (1, 5)
 
     def library() -> Library:
-        return Library(analyser, lexicon, grammar, {}, {}, {})
+        return Library(analyser, lexicon, grammar, {}, {}, {}, {})
 
     def counted(found: Library, pid: str) -> list[tuple[int, int]]:
         return [(o.start, o.end) for o in found.occurrences if o.passage == pid]
@@ -133,3 +134,26 @@ def test_a_nickname_addressed_in_a_chat_is_a_name_not_its_words_and_grammar(
     assert [(n.start, n.end, n.reading) for n in among_friends.names[addressing]] == [
         (1, 5, "くまのみ")
     ]
+
+
+def test_a_set_phrase_is_one_word_however_it_is_inflected(
+    analyser: Analyser, lexicon: Lexicon
+) -> None:
+    feel = Entry(
+        1, ("気がする",), ("きがする",), (("to feel",),), frozenset({"exp"}), False, "action"
+    )
+    rules = [*read_rules(RULES), *phrase_rules({"気がする": 1}, {1: feel}, analyser)]
+    library = Library(analyser, lexicon, Grammar(rules), {}, {}, {}, {"w:1": feel})
+
+    text = "行く気がしない。"
+    pid = library.add("tatoeba", 1, text)
+    found = {text[o.start : o.end]: o for o in library.occurrences}
+    assert found["気がし"].item == "w:1"
+    assert found["気がし"].spelling == "気がする"
+    assert found["ない"].item == "nai"
+    assert {"気", "が"}.isdisjoint(found), f"the parts of the phrase still count in {pid}"
+
+
+def test_a_phrase_must_be_its_entrys(analyser: Analyser) -> None:
+    with pytest.raises(ValueError, match="is not its entry's"):
+        phrase_rules({"気がする": 1}, {}, analyser)

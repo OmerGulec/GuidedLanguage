@@ -59,7 +59,14 @@ def test_a_word_is_found_as_spelled_with_katakana_or_as_written_in_kana(
         "thing",
     )
     dish = Entry(
-        1567400, ("捏ね",), ("つくね",), (("meatball",),), frozenset({"n"}), False, "thing"
+        1567400,
+        ("捏ね",),
+        ("つくね",),
+        (("meatball",),),
+        frozenset({"n"}),
+        False,
+        "thing",
+        kana=True,
     )
     knead = Entry(
         1567410, ("捏ねる",), ("こねる",), (("to knead",),), frozenset({"v1"}), False, "action"
@@ -203,3 +210,29 @@ def test_link_checks_report_words_linked_elsewhere_or_not_at_all(
         "ここにいる。 いる: linked to 居る (いる), expected 要る (いる)",
         "ここにいる。 ねこ: not linked, expected 猫 (ねこ)",
     ]
+
+
+def test_a_stammer_is_not_a_word_that_sounds_like_it(analyser: Analyser) -> None:
+    ancestor = Entry(1, ("祖",), ("そ",), (("ancestor",),), frozenset({"n"}), True, "thing")
+    lexicon = Lexicon([ancestor], READINGS)
+    assert links(analyser, lexicon, "そ、そうか。")["そ"].item.startswith("u:")
+
+
+def test_sou_suru_is_not_read_as_a_rare_verb_that_sounds_like_it(analyser: Analyser) -> None:
+    report = Entry(
+        1, ("奏する",), ("そうする",), (("to report",),), frozenset({"vs-s"}), True, "action"
+    )
+    lexicon = Lexicon([report], READINGS)
+    assert "そうしよう" not in links(analyser, lexicon, "そうしよう。")
+
+
+def test_kana_the_analyser_takes_for_a_rarer_word_links_to_the_one_meant(
+    analyser: Analyser,
+) -> None:
+    def verb(id: int, spelling: str) -> Entry:
+        return Entry(id, (spelling,), ("つく",), (("to",),), frozenset({"v5k"}), True, "action")
+
+    token = next(t for t in analyser.tokens("ニューヨークについた。") if t.surface == "つい")
+    taken, meant = verb(1, token.lemma), verb(2, "付く")
+    lexicon = Lexicon([taken, meant], READINGS, {(token.lemma, token.reading): 2})
+    assert lexicon.entry(token) == meant

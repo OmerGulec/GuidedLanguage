@@ -38,10 +38,11 @@ NUMBER = "数詞"
 PROPER_NOUN = "固有名詞"
 VERB = "動詞"
 LOWER_ICHIDAN = "下一段"
+SURU = "為る"
 # Names and numbers never count as unknown (013), so they produce no occurrence.
 FREE_SUBTYPES = frozenset({PROPER_NOUN, NUMBER})
-# JMdict's expressions are set phrases (その時, よくなる). Whether one is meant as a whole
-# depends on context, so they are left to the model pass (006) and read as their parts here.
+# JMdict's expressions (その時, よくなる) mostly mean what their words say, so they are read as
+# their parts here; the set phrases that don't are listed and found apart (langs/ja/phrases.py).
 SET_PHRASE = "exp"
 
 
@@ -149,6 +150,10 @@ def _filed(form: str) -> str:
     return hiragana(form) if is_kana(form) else form
 
 
+def read_kana_links(path: Path) -> dict[tuple[str, str], int]:
+    return {(lemma, reading): int(entry) for lemma, reading, entry in rows(path)}
+
+
 class _Tagger(Protocol):
     def __call__(self, text: str) -> list[_Node]: ...
 
@@ -222,10 +227,18 @@ def read_readings(path: Path) -> dict[tuple[str, str], str]:
 
 
 class Lexicon:
-    def __init__(self, entries: Iterable[Entry], readings: Mapping[tuple[str, str], str]) -> None:
+    def __init__(
+        self,
+        entries: Iterable[Entry],
+        readings: Mapping[tuple[str, str], str],
+        kana_links: Mapping[tuple[str, str], int] | None = None,
+    ) -> None:
         self._readings = readings
+        self._kana_links = kana_links or {}
+        self._by_id: dict[int, Entry] = {}
         self._by_form: dict[str, list[Entry]] = defaultdict(list)
         for entry in entries:
+            self._by_id[entry.id] = entry
             for form in {*entry.spellings, *map(hiragana, entry.readings)}:
                 self._by_form[form].append(entry)
 
@@ -265,7 +278,11 @@ class Lexicon:
             end += 1
 
         for stop in range(end, start + 1, -1):
-            entry = self._listed(_joined(tokens[start:stop]))
+            joined = _joined(tokens[start:stop])
+            # そうする and こうする are what they say, not 奏する or 寇する.
+            if is_kana(joined.surface) and tokens[stop - 1].lemma == SURU:
+                continue
+            entry = self._listed(joined)
             if entry is not None:
                 return stop, entry
         return None
@@ -287,19 +304,29 @@ class Lexicon:
     def entry(self, token: Token) -> Entry | None:
         # The lemma (居る for いる, 事 for こと) is the analyser's strongest evidence. Matching kana
         # forms first would pick whichever entry shares the reading and has the lowest id.
+        kana = is_kana(token.surface)
+        meant = self._kana_links.get((token.lemma, token.reading)) if kana else None
+        if meant is not None:
+            return self._by_id[meant]
         for reading in self.readings(token):
             for forms in ((token.lemma,), (token.base, token.surface)):
                 found = {e.id: e for f in forms for e in self._by_form.get(_filed(f), ())}
                 heard = [e for e in found.values() if reading in map(hiragana, e.readings)]
+                # Kana that is not how its lemma is read is a word only if the dictionary writes
+                # one so: a stammered そ (そう) is not 祖.
+                if kana and reading != token.reading:
+                    heard = [e for e in heard if e.kana or token.lemma in e.spellings]
                 if heard:
                     return self._best(heard, token)
 
         # Kana the analyser took for another word, as つくね (a dish) for a form of 捏ねる, may
         # still be a word as written.
-        if is_kana(token.surface):
+        if kana:
             written = hiragana(token.surface)
             heard = [
-                e for e in self._by_form.get(written, ()) if written in map(hiragana, e.readings)
+                e
+                for e in self._by_form.get(written, ())
+                if e.kana and written in map(hiragana, e.readings)
             ]
             if heard:
                 return self._best(heard, token)
@@ -308,7 +335,8 @@ class Lexicon:
     def _best(self, entries: list[Entry], token: Token) -> Entry:
         prefixes = WORD_PARTS_OF_SPEECH[token.part_of_speech]
         fitting = [e for e in entries if any(p.startswith(prefixes) for p in e.parts_of_speech)]
-        return min(fitting or entries, key=lambda e: (not e.common, e.id))
+        kana = is_kana(token.surface)
+        return min(fitting or entries, key=lambda e: (not e.common, kana and not e.kana, e.id))
 
     def link(self, token: Token, entry: Entry | None) -> Link:
         phonetic = is_kana(token.surface)

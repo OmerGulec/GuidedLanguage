@@ -19,10 +19,20 @@ from core.pack import (
     passage_id,
 )
 from langs.ja import ruby as analysed
-from langs.ja.analyser import Analyser, Lexicon, Link, Token, names, read_readings, word
+from langs.ja.analyser import (
+    Analyser,
+    Lexicon,
+    Link,
+    Token,
+    names,
+    read_kana_links,
+    read_readings,
+    word,
+)
 from langs.ja.checks import check_links
-from langs.ja.dictionary import Entry, read_jmdict
+from langs.ja.dictionary import Entry, read_jmdict, read_meanings, with_meanings
 from langs.ja.grammar import Found, Grammar, read_rules
+from langs.ja.phrases import phrase_link, phrase_rules, read_phrases
 from langs.ja.register import Politeness, politeness, register
 from pipeline import grammar as grammar_rules
 from pipeline import library as sources
@@ -99,6 +109,8 @@ class Library:
     weights: Mapping[str, float]
     labels: Mapping[Place, str]
     words: dict[str, Word]
+    # The entry of each set phrase, by its item.
+    phrases: Mapping[str, Entry]
     unresolved: set[str] = field(default_factory=set[str])
     passages: dict[str, Passage] = field(default_factory=dict[str, Passage])
     occurrences: list[Occurrence] = field(default_factory=list[Occurrence])
@@ -129,7 +141,17 @@ class Library:
             self.occurrences.append(
                 Occurrence(pid, link.item, link.spelling, link.phonetic, token.start, token.end, 1)
             )
-        self.occurrences += grammar_occurrences(pid, text, forms, self.weights, self.labels)
+        grammar = [form for form in forms if form.uses[0] not in self.phrases]
+        self.occurrences += grammar_occurrences(pid, text, grammar, self.weights, self.labels)
+        for form in forms:
+            if form.uses[0] in self.phrases:
+                parts = [tokens[i] for i in form.tokens]
+                link = phrase_link(parts, self.phrases[form.uses[0]])
+                self.occurrences.append(
+                    Occurrence(
+                        pid, link.item, link.spelling, link.phonetic, form.start, form.end, 1
+                    )
+                )
         self.ruby[pid] = [stored(r) for r in analysed.ruby(tokens, found, self.lexicon)]
         self.names[pid] = sorted(
             [Name(start, end, text[start:end]) for start, end in people]
@@ -141,9 +163,16 @@ class Library:
 
 
 def build() -> None:
-    entries = list(read_jmdict(fetch(JMDICT_URL)))
-    lexicon = Lexicon(entries, read_readings(CONTENT / "readings.tsv"))
+    meanings = read_meanings(CONTENT / "meanings.tsv")
+    entries = with_meanings(read_jmdict(fetch(JMDICT_URL)), meanings)
+    by_id = {entry.id: entry for entry in entries}
+    lexicon = Lexicon(
+        entries,
+        read_readings(CONTENT / "readings.tsv"),
+        read_kana_links(CONTENT / "kana-links.tsv"),
+    )
     analyser = Analyser()
+    phrases = read_phrases(CONTENT / "phrases.tsv")
     lessons = read_lessons(GRAMMAR).values()
     position = {item: n for n, item in enumerate(read_seed_order(GRAMMAR))}
     graph = [
@@ -156,10 +185,13 @@ def build() -> None:
     library = Library(
         analyser,
         lexicon,
-        Grammar(read_rules(grammar_rules.RULES)),
+        Grammar(
+            [*read_rules(grammar_rules.RULES), *phrase_rules(phrases, by_id, analyser)],
+        ),
         read_splits(SPLITS),
         read_agreed(SAMPLES),
         {w.id: w for w in map(word, entries)},
+        {word(by_id[id]).id: by_id[id] for id in phrases.values()},
     )
 
     sentences: dict[int, str] = {}
