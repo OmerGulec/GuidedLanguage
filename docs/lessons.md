@@ -379,6 +379,28 @@ Settled in it:
 - なんか and なんて both turn a thing down, and なんか is harsher. が isn't said with なんか.
 - ぞ, ぜ, さ and わ are for understanding more than for using.
 
+The second window, 25 December 22:40 to midnight, on the same account and in the same way (one writer, one new checker who then corrects, the session reads every lesson), did groups 44
+to 51, 41 lessons, from 2% to about 94% of the 5-hour limit and from 24% to 37% of the week's: near 2.1 points a lesson, with the headers, rules and pages in it. A checker found 62 to 108 points a
+group. **All 71 N3 lessons are written.** Every item in `seed-order.txt`, 272, has one, and the four pointers to a later lesson fit the order.
+
+Settled in it:
+
+- に対して is who or what you're facing, について what it's about, に関して the same but stiff, において a formal で for public events and never for your own day.
+- だけでなく joins two good things or two bad ones. ばかりか adds something that goes further, often something worse.
+- に違いない is a strong feeling that it must be so, はずだ is reasoned out. Neither is for your own plans.
+- 以上は and からには take something as settled, 限り lasts just as long as the first half does, うちは expects a change. ない限り is stronger than なければ.
+- ても is the plain "even if". としても supposes it, and にしても allows for it, and the rest still holds.
+- としたら is "supposing", and とすれば and とすると mean the same. 行くとしたら is about when, where or how, 行ったとしたら about what comes next, and としても goes the same way.
+- くせに blames a person, のに doesn't. にしては is for an exact number or one certain person, わりに for a word like "age" or an adjective.
+- くらいなら: you really don't want the first one. に比べて says how things are, より what you like better.
+- につれて needs a change on both sides. とともに can also be for something that happens once.
+- ずにはいられない is a feeling you can't hold back, ざるを得ない is how things are, ないわけにはいかない is a duty. For a feeling by itself it's てしょうがない.
+- といっても says that it's less than the word sounds, からといって that something doesn't follow from it.
+- ことだ is advice from somebody who knows, more formal than ほうがいい and weaker than べきだ. It isn't for a boss, and nor are もんか and くせに.
+- Claims that no saved page covers were kept where they are right and mildly put; the agents listed them, and "sounds odd" marks most of them.
+
+Not done for N3: the comparison of the whole set with the guides that the first 27 lessons had, by two agents at the end (8 points of a 5-hour limit then). Each lesson was checked against its pages when it was written.
+
 The app shows new lessons only once the pack is built again.
 
 The checkers also saw sentences the pack counted as certain for the wrong use, so that a study page would show them beside another
