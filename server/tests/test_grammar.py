@@ -70,7 +70,23 @@ def test_conditions_before_a_gap_hold_anywhere_earlier_in_the_sentence(analyser:
     assert earlier_sentence["ところ"].uses == ("tokoro.about-to",)
 
 
-def test_only_conditions_may_stand_before_a_gap() -> None:
+def test_conditions_after_a_gap_hold_anywhere_later_in_the_sentence(analyser: Analyser) -> None:
+    either = ("と:接続助詞", "to-conditional.whenever to-conditional.discovery")
+    past = ("と:接続助詞 … (た:助動詞:終止形) (*:句点)", "to-conditional.discovery")
+    then = found(analyser, "開けると、猫がいた。", either, past)
+    next_sentence = found(analyser, "開けると寒い。猫がいた。", either, past)
+    assert then["と"].uses == ("to-conditional.discovery",)
+    assert next_sentence["と"].uses == ("to-conditional.whenever", "to-conditional.discovery")
+
+
+def test_a_form_comes_before_a_word_a_longer_rule_only_marks(analyser: Analyser) -> None:
+    toki = ("(*:連体形) とき:名詞", "toki")
+    described = ("(が:格助詞) (*:形容詞:連体形) [*:普通名詞]", "relative.role")
+    forms = found(analyser, "天気がいい時に行く。", described, toki)
+    assert forms["時"].uses == ("toki",)
+
+
+def test_only_conditions_may_stand_across_a_gap() -> None:
     with pytest.raises(ValueError, match="only conditions"):
         parse_rule("まるで:副詞 … よう:形状詞", "you.like")
 

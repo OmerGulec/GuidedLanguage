@@ -9,14 +9,31 @@
 を:格助詞	o.object o.motion
 に:格助詞	ni.time ni.goal ni.place ni.target ni.purpose ni.result ni.agent ni.rate
 (*:動詞:連用形) に:格助詞 (いく|くる:動詞)	ni.purpose
+(*:数詞) (時|日|月|年|分|時半:名詞) に:格助詞	ni.time
+(*:数詞) (時|日|月|年|分|時半:名詞) に:格助詞 (なる:動詞)	ni.result
+(日曜|月曜|火曜|水曜|木曜|金曜|土曜|日曜日|月曜日|火曜日|水曜日|木曜日|金曜日|土曜日|曜日:名詞) に:格助詞	ni.time
 に:格助詞 (なる:動詞)	ni.result
+# 週に一度, 一日に三回: a span of time and how often in it.
+(週|月|年|日|時間|分|秒|晩|学期:名詞) に:格助詞 (*:数詞) (回|度|時間|分|杯|錠|冊|本|通|件|日:名詞|接尾辞)	ni.rate
 へ:格助詞	e
 # UniDic reads the copula's て form after a noun (学生で、) as the particle.
 で:格助詞	de.place de.means de.cause de.scope da
 と:格助詞	to.and to.with to.quote
 と:格助詞 (おもう|かんがえる:動詞)	to.quote
 と:格助詞 (いう:動詞)	to.quote toiu.called toiu.content
+(*:普通名詞|固有名詞) と:格助詞 (いう:動詞:連体形) (名前|名|人|者|町|村|国|店|本|映画|花|歌|所:名詞)	toiu.called
+(*:終止形) と:格助詞 (いう:動詞:連体形) (事実|噂|考え|意見|話|ニュース|知らせ|理由|事|意味|夢:名詞)	toiu.content
 と:接続助詞	to-conditional.whenever to-conditional.discovery
+(なる:動詞) と:接続助詞 … (*:動詞|形容詞:終止形) (*:句点)	to-conditional.whenever
+(ない:助動詞) と:接続助詞 … (*:動詞|形容詞:終止形) (*:句点)	to-conditional.whenever
+# Looking, opening or arriving, and what was found then, which is in the past. Elsewhere と … た can
+# also be what was said (来ると約束した) or what used to happen.
+(見る|開ける|行く|着く|到着|帰る|帰宅|起きる|入る|這入る|出る|歩く|曲がる|聞く|付く|覗く|覘く|調べる|振り向く|振り返る|終わる|始まる|近付く|近寄る|戻る|進む|触る|触れる|押す|下りる|降りる|上る|登る|話しかける|呼ぶ|尋ねる:動詞:終止形) と:接続助詞 … (た:助動詞:終止形) (*:句点)	to-conditional.discovery
+(見る|開ける|行く|着く|到着|帰る|帰宅|起きる|入る|這入る|出る|歩く|曲がる|聞く|付く|覗く|覘く|調べる|振り向く|振り返る|終わる|始まる|近付く|近寄る|戻る|進む|触る|触れる|押す|下りる|降りる|上る|登る|話しかける|呼ぶ|尋ねる:動詞:終止形) と:接続助詞 … (言う|思う|考える|答える|話す|伝える|信じる|書く|聞く:動詞) (ます:助動詞) (た:助動詞:終止形) (*:句点)	to-conditional.whenever to-conditional.discovery
+(見る|開ける|行く|着く|到着|帰る|帰宅|起きる|入る|這入る|出る|歩く|曲がる|聞く|付く|覗く|覘く|調べる|振り向く|振り返る|終わる|始まる|近付く|近寄る|戻る|進む|触る|触れる|押す|下りる|降りる|上る|登る|話しかける|呼ぶ|尋ねる:動詞:終止形) と:接続助詞 … (言う|思う|考える|答える|話す|伝える|信じる|書く|聞く:動詞) (て:接続助詞) (いる:動詞) (た:助動詞:終止形) (*:句点)	to-conditional.whenever to-conditional.discovery
+(見る|開ける|行く|着く|到着|帰る|帰宅|起きる|入る|這入る|出る|歩く|曲がる|聞く|付く|覗く|覘く|調べる|振り向く|振り返る|終わる|始まる|近付く|近寄る|戻る|進む|触る|触れる|押す|下りる|降りる|上る|登る|話しかける|呼ぶ|尋ねる:動詞:終止形) と:接続助詞 … (言う|思う|考える|答える|話す|伝える|信じる|書く|聞く:動詞) (ます:助動詞) (た:助動詞:終止形) (よ|ね|か:終助詞)	to-conditional.whenever to-conditional.discovery
+(見る|開ける|行く|着く|到着|帰る|帰宅|起きる|入る|這入る|出る|歩く|曲がる|聞く|付く|覗く|覘く|調べる|振り向く|振り返る|終わる|始まる|近付く|近寄る|戻る|進む|触る|触れる|押す|下りる|降りる|上る|登る|話しかける|呼ぶ|尋ねる:動詞:終止形) と:接続助詞 … (言う|思う|考える|答える|話す|伝える|信じる|書く|聞く:動詞) (た:助動詞:終止形) (*:句点)	to-conditional.whenever to-conditional.discovery
+(いつも|よく|毎日|毎朝|毎晩|必ず|時々) … (見る|開ける|行く|着く|到着|帰る|帰宅|起きる|入る|這入る|出る|歩く|曲がる|聞く|付く|覗く|覘く|調べる|振り向く|振り返る|終わる|始まる|近付く|近寄る|戻る|進む|触る|触れる|押す|下りる|降りる|上る|登る|話しかける|呼ぶ|尋ねる:動詞:終止形) と:接続助詞 … (た:助動詞:終止形) (*:句点)	to-conditional.whenever to-conditional.discovery
 と:格助詞 か:副助詞	toka
 # Question words with も or か are words: 誰も, 何か, いつも, どこか.
 (何|誰|いつ|どこ|どれ|どちら:代名詞) も:係助詞
@@ -58,11 +75,30 @@
 (*:連体形) の:準体助詞 です:助動詞	nda
 (*:連体形) の:準体助詞 (よ|ね|か:終助詞)	nda
 (*:連体形) の:準体助詞 に:格助詞	noni.despite noni.purpose
+# For a purpose it follows a verb in its dictionary form, so after anything else it is "although".
+(た|ない:助動詞:連体形) の:準体助詞 に:格助詞	noni.despite
+(*:形容詞:連体形) の:準体助詞 に:格助詞	noni.despite
+(だ:助動詞:連体形) の:準体助詞 に:格助詞	noni.despite
+(*:動詞:連体形) の:準体助詞 に:格助詞 (必要|便利|使う|掛かる|役立つ|十分|丁度:名詞|形状詞|動詞|副詞)	noni.purpose
+(*:動詞:連体形) の:準体助詞 に:格助詞 (*:数詞)	noni.purpose
 も:係助詞	mo.also mo.even
+# でも after a noun is "even" or "or something", or で with も (日本でも, in Japan too).
+(*:名詞|代名詞|接尾辞) で:格助詞 も:係助詞	demo.even demo.example de.place de.means
+(何|誰|いつ|どこ|どれ|どちら|どなた|幾ら|幾つ:代名詞|名詞|副詞) で:格助詞 も:係助詞	demo.even
+(に|から|と:格助詞) で:助動詞|格助詞 も:係助詞	demo.even
+(子供|子ども|馬鹿|猿|大人|素人|初心者|専門家|天才|プロ|雨|冬|夏|今:名詞) で:格助詞 も:係助詞	demo.even
+(茶|コーヒー|紅茶|ビール|酒|映画|散歩|食事|御飯|ケーキ|本:名詞) で:格助詞 も:係助詞	demo.example
+(どんな|どの:連体詞) (*:名詞) で:格助詞 も:係助詞	demo.even
 # UniDic tags an embedded か as either particle; before punctuation it is a question.
 か:終助詞	ka.question ka.embedded
 か:終助詞 (*:補助記号)	ka.question
 か:副助詞	ka.or ka.embedded
+# Between nouns it is "or", unless a question word came first (何の本か名前を忘れた).
+(*:普通名詞) か:副助詞 (*:普通名詞)	ka.or
+(何|誰|いつ|どこ|どれ|どちら|どの|どんな|どう|なぜ|いくら|いくつ) … (*:普通名詞) か:副助詞 (*:普通名詞)	ka.or ka.embedded
+(*:普通名詞) か:副助詞 (何|誰|いつ|どこ|どれ|どちら|どう|なぜ)	ka.or ka.embedded
+(幾ら|幾つ|所為:名詞) か:副助詞
+(幾ら|幾つ|所為:名詞) か:副助詞 (*:普通名詞)
 か:副助詞 どう:副詞 か:副助詞	ka-dou-ka
 か:終助詞 な:終助詞	kana
 かしら:終助詞	kana
@@ -97,6 +133,8 @@
 (何:代名詞) って:副助詞
 (何:代名詞) って:副助詞 (いう|よぶ|よむ|かく|おもう:動詞)	tte.quote
 ばかり:副助詞	bakari.only bakari.just-done
+(て:接続助詞) ばかり:副助詞	bakari.only
+(*:普通名詞) ばかり:副助詞 (を|が|だ|で|に:助詞|助動詞)	bakari.only
 た:助動詞 ばかり:副助詞	bakari.just-done
 って:副助詞	tte.quote tte.topic
 って:副助詞 (いう:動詞)	tte.quote
@@ -118,6 +156,9 @@
 だ:助動詞:仮定形	nara
 だ:助動詞:意志推量形	darou.guess darou.confirm
 です:助動詞:意志推量形	darou.guess darou.confirm
+# Asked of the listener, with nothing else to ask: いいでしょう？ but どこでしょう？
+だ|です:助動詞:意志推量形 (？|?)	darou.confirm
+(何|誰|いつ|どこ|どれ|どちら|どの|どんな|どう|なぜ|いくら|いくつ|どうして|何故|如何|いかが) … だ|です:助動詞:意志推量形 (？|?)	darou.guess
 です:助動詞	desu
 ない:助動詞	nai
 ず:助動詞	nai
@@ -135,6 +176,14 @@
 # Verb endings
 た:助動詞	ta
 た:助動詞:仮定形	tara.if tara.discovery
+た:助動詞:仮定形 … (くださる:動詞:命令形)	tara.if
+た:助動詞:仮定形 … (*:意志推量形)	tara.if
+# What was found is in the past. With もし, or だったら, it is what might have been.
+た:助動詞:仮定形 … (た:助動詞:終止形) (*:句点)	tara.discovery
+(もし|若し|若しも|もしも) … た:助動詞:仮定形	tara.if
+(もし|若し|若しも|もしも) … た:助動詞:仮定形 … (た:助動詞:終止形) (*:句点)	tara.if
+(だ:助動詞) た:助動詞:仮定形	tara.if
+(だ:助動詞) た:助動詞:仮定形 … (た:助動詞:終止形) (*:句点)	tara.if
 た:助動詞:仮定形 どう:副詞	tara-dou
 た:助動詞:仮定形 よい:形容詞	ba-ii
 ば:接続助詞	ba
@@ -154,14 +203,27 @@
 たがる:助動詞	tagaru
 れる:助動詞	potential passive.direct passive.suffering passive.respect
 られる:助動詞	potential passive.direct passive.suffering passive.respect
+# 行く has no passive but the one for being left (夫に行かれた), which ます hardly follows; 亡くなる none at
+# all. Said of a teacher or a guest, a verb of one's own doing is theirs (先生が出席された).
+(行く|帰る:動詞) れる:助動詞 (ます:助動詞)	passive.respect
+(亡くなる:動詞) れる:助動詞	passive.respect
+(先生|社長|部長|課長|教授|博士|様|さん|方|会長|校長|夫人|皆:名詞|接尾辞) (は|が:助詞) … (出席|出産|成人|兼任|担当|参加|到着|出発|結婚|退職|入院|退院:名詞) (する:動詞) れる:助動詞	passive.respect
 [*:可能]	potential
 せる:助動詞	causative.make causative.let
+せる|させる:助動詞 (て:接続助詞) (くださる|もらう|頂く:動詞)	causative.let
 させる:助動詞	causative.make causative.let
 せる:助動詞 られる:助動詞	causative-passive
 させる:助動詞 られる:助動詞	causative-passive
 # The short form (待たされる) reads as the passive of a verb in す. These verbs are causatives of
 # another verb; 話す, 騙す and 流す are not.
 [=待たす|遣らす|買わす|飲ます|行かす|立たす|聞かす|走らす|働かす|読ます|書かす|作らす|歌わす|付き合わす|支払わす|払わす|喋らす|吸わす|歩かす|言わす|泊まらす|手伝わす|登らす|取らす|入らす|乗らす|描かす|立ち退かす:動詞:未然形] れる:助動詞	causative-passive
+# くれ, ください, なさい and the like are requests, and いらっしゃい a welcome.
+[*:動詞:命令形]	imperative
+[*:動詞:命令形] (かた|方:接尾辞|名詞)
+於く|おける:動詞:命令形
+くれる|くださる|なさる|いらっしゃる|おっしゃる|ござる:動詞:命令形
+(に:格助詞) する:動詞:命令形
+(に:格助詞) する:動詞:命令形 (よ|！|!|。:終助詞|句点)	imperative
 [*:形容詞:連用形-一般] (*:動詞)	adverbial
 (*:動詞|助動詞:連用形) すぎる:動詞	sugiru
 (*:語幹) すぎる:動詞	sugiru
@@ -176,22 +238,35 @@
 (*:動詞:連用形) なさる:動詞:命令形	nasai
 らしい:助動詞	rashii.apparently rashii.typical
 (*:終止形) らしい:助動詞	rashii.apparently
+# As an adjective of its own it is what is typical (男らしい人, 君らしくない).
+(*:名詞|代名詞|接尾辞) らしい:接尾辞	rashii.typical
 べし:助動詞	beki
 
 # The て form
 て:接続助詞	te.and te.cause
 て:接続助詞 から:格助詞	te-kara
 て:接続助詞 いる:動詞	teiru.ongoing teiru.state teiru.habit
+(毎日|毎朝|毎晩|毎週|毎年|毎月:名詞) … て:接続助詞 いる:動詞	teiru.habit
 てる:助動詞	teiru.ongoing teiru.state teiru.habit
 て:接続助詞 ある:動詞	te-aru
 て:接続助詞 おく:動詞	te-oku
 とく:助動詞	te-oku
 て:接続助詞 しまう:動詞	te-shimau.complete te-shimau.regret
+# Something to get done: 片付けてしまおう, 全部読んでしまった.
+て:接続助詞 しまう:動詞:意志推量形	te-shimau.complete
+て:接続助詞 しまう:動詞 (て:接続助詞) (から:格助詞)	te-shimau.complete
+て:接続助詞 しまう:動詞 (ます:助動詞:意志推量形)	te-shimau.complete
+て:接続助詞 しまう:動詞 (たい:助動詞)	te-shimau.complete
+(全部|全て|もう|残り) … (食べる|読む|書く|飲む|遣る|終える|片付ける|済ます|済ませる|仕上げる|使う|売る:動詞) て:接続助詞 しまう:動詞	te-shimau.complete
 ちゃう:助動詞	te-shimau.complete te-shimau.regret
 て:接続助詞 みる:動詞	te-miru
 て:接続助詞 いく:動詞	te-iku.away te-iku.change
+(なる|増える|減る|変わる|増す|広がる|深まる|高まる|薄れる|失う|無くなる|亡くなる|忘れる|死ぬ|消える|続ける|生きる|暮らす|成長|発展:動詞) て:接続助詞 いく:動詞	te-iku.change
+(持つ|連れる|歩く|走る|出る|入る|乗る|帰る|寄る|駆ける|運ぶ|着る|履く|被る|飛ぶ|泳ぐ|逃げる|去る|付く|追う:動詞) て:接続助詞 いく:動詞	te-iku.away
 てく:助動詞	te-iku.away te-iku.change
 て:接続助詞 くる:動詞	te-kuru.toward te-kuru.change
+(なる|増える|減る|慣れる|変わる:動詞) て:接続助詞 くる:動詞	te-kuru.change
+(持つ|買う|連れる|帰る|戻る|走る|歩く|付く:動詞) て:接続助詞 くる:動詞	te-kuru.toward
 て:接続助詞 あげる:動詞	te-ageru
 て:接続助詞 やる:動詞	te-ageru
 て:接続助詞 くれる:動詞	te-kureru
@@ -219,8 +294,50 @@
 ない:助動詞:終止形 と:接続助詞 いく:動詞:下一段 ない:助動詞	nakereba-naranai
 ない:助動詞:仮定形-融合	nakereba-naranai
 
+# A clause in front of a noun describes it. Which part of the clause the noun would be shows only
+# from the words: a person with を in the clause is the one who does it, a thing with が is what
+# it is done to, a day or a reason is neither.
+(*:動詞|下一段|上一段|五段|助動詞-タ|助動詞-ナイ|助動詞-レル:連体形) [*:普通名詞]	relative.gap relative.role relative.content
+(を:格助詞) (*:動詞:連体形) [人|者|男|女|子|子供|人間|学生|生徒|友達|人々:普通名詞]	relative.gap
+(を:格助詞) (*:動詞) (*:助動詞:連体形) [人|者|男|女|子|子供|人間|学生|生徒|友達|人々:普通名詞]	relative.gap
+(を:格助詞) (*:動詞) (て:接続助詞) (いる:動詞:連体形) [人|者|男|女|子|子供|人間|学生|生徒|友達|人々:普通名詞]	relative.gap
+(を:格助詞) (*:動詞) (て:接続助詞) (いる:動詞) (た:助動詞:連体形) [人|者|男|女|子|子供|人間|学生|生徒|友達|人々:普通名詞]	relative.gap
+(が:格助詞) (買う|書く|作る|描く|撮る|読む|使う|持つ|選ぶ|呉れる|言う|着る|飲む|食べる|歌う|貸す|借りる|探す:動詞) (た:助動詞:連体形) [本|手紙|写真|車|絵|ケーキ|料理|服|言葉|歌|曲|靴|傘|帽子|時計|カメラ|プレゼント|小説|花|物:普通名詞]	relative.gap
+(が:格助詞) (買う|書く|作る|描く|撮る|読む|使う|持つ|選ぶ|言う|着る|飲む|食べる|歌う|探す:動詞) (て:接続助詞) (いる:動詞:連体形) [本|手紙|写真|車|絵|ケーキ|料理|服|言葉|歌|曲|靴|傘|帽子|時計|カメラ|プレゼント|小説|花|物:普通名詞]	relative.gap
+(に:格助詞) (ある|いる:動詞:連体形) [*:普通名詞]	relative.gap
+(に:格助詞) (ある|いる:動詞:連体形) [必要|予定|約束|時間|理由|可能性|日|権利|資格|余裕|暇|気持ち:普通名詞]	relative.role relative.content
+(が:格助詞) … (を:格助詞) (*:動詞:連体形) [人|者|男|女|子|子供|人間|学生|生徒|友達|人々:普通名詞]	relative.gap relative.role
+(が:格助詞) … (を:格助詞) (*:動詞) (*:助動詞:連体形) [人|者|男|女|子|子供|人間|学生|生徒|友達|人々:普通名詞]	relative.gap relative.role
+(が:格助詞) … (を:格助詞) (*:動詞) (て:接続助詞) (いる:動詞:連体形) [人|者|男|女|子|子供|人間|学生|生徒|友達|人々:普通名詞]	relative.gap relative.role
+(が:格助詞) … (を:格助詞) (*:動詞) (て:接続助詞) (いる:動詞) (た:助動詞:連体形) [人|者|男|女|子|子供|人間|学生|生徒|友達|人々:普通名詞]	relative.gap relative.role
+(*:動詞|下一段|上一段|五段|助動詞-タ|助動詞-ナイ|助動詞-レル:連体形) [日|理由|訳合い|時代|年:普通名詞]	relative.role
+(過ごす|待つ|決める|選ぶ:動詞) (た:助動詞:連体形) [日|時代|年:普通名詞]	relative.gap
+(住む|働く|生まれる|育つ|泊まる:動詞:連体形) [所|場所|町|街|村|国|家|部屋|ホテル|会社|店:普通名詞]	relative.role
+(住む|働く|生まれる|育つ|泊まる:動詞) (た:助動詞:連体形) [場所|町|街|村|国|家|部屋|ホテル|会社|店:普通名詞]	relative.role
+(住む|働く|泊まる:動詞) (て:接続助詞) (いる:動詞:連体形) [場所|町|街|村|国|家|部屋|ホテル|会社|店|アパート:普通名詞]	relative.role
+(住む|働く|泊まる:動詞) (て:接続助詞) (いる:動詞) (た:助動詞:連体形) [場所|町|街|村|国|家|部屋|ホテル|会社|店|アパート:普通名詞]	relative.role
+(髪|背|頭|目|鼻|足|力|人|数|天気|風|雨|値段|体|口|声|性格|庭|窓|人口|寿命|知能|評判|運|仲|色|匂い:名詞) (が:格助詞) (*:形容詞:連体形) [*:普通名詞]	relative.role
+(*:動詞:連体形) [匂い|臭い|音|夢|予定|約束|必要|事故|癖|習慣|機会|可能性|権利|能力|勇気|計画|自信|余裕|暇|恐れ|傾向|決心|義務|危険|許可|準備|才能|資格|努力|価値|チャンス|番:普通名詞]	relative.content
+(人|数:名詞) (が:格助詞) (*:形容詞:連体形) [イメージ|感じ|印象|感覚:普通名詞]	relative.content
+(*:動詞:連体形) [時間:普通名詞] (が:格助詞) (ない:形容詞)	relative.content
+(*:動詞:連体形) [時間:普通名詞] (が:格助詞) (ある:動詞)	relative.content
+(見る|聞こえる|出る|発する:動詞:連体形) [夢|音:普通名詞]	relative.gap
+# A noun that only joins what comes after it, or names what was said, is not described.
+(*:連体形) 前|後|内|上|度|通り|限り|場合|代わり|途端|最中|一方|結果|以上|以外|所為|御陰|際|途中|他|気|中|次|始末|風|分|割|反面|拍子|都度|ほか|うち|事|こと|ところ|点|頃|ほとんど|以来|最初|笑い|笑:普通名詞
+(と|って:助詞) (いう:動詞:連体形) *:普通名詞
+(と|って:助詞) (いう:動詞) (た:助動詞:連体形) *:普通名詞
+(こう|そう|ああ|どう:副詞) (いう:動詞) (た:助動詞:連体形) *:普通名詞
+(*:連体形) もの:普通名詞 (と:格助詞)
+(こう|そう|ああ|どう:副詞) (いう:動詞:連体形) *:普通名詞
+(*:連体形) 物:普通名詞 (だ|です:助動詞)
+
 # Nouns that take a clause
 (*:動詞:連体形) こと:名詞	koto
+(*:動詞:連体形) こと:名詞 が|も:助詞 ある:動詞	koto-ga-aru
+(*:動詞:連体形) こと:名詞 が|も:助詞 ある:動詞:仮定形	koto koto-ga-aru
+(*:動詞:連体形) こと:名詞 が|も:助詞 ある:動詞 (た:助動詞:仮定形)	koto koto-ga-aru
+# Something to say or to do, or something that sometimes happens.
+(言う|話す|為る|遣る|聞く|頼む:動詞:連体形) こと:名詞 が|も:助詞 ある:動詞	koto koto-ga-aru
 (た|ない:助動詞:連体形) こと:名詞	koto
 た:助動詞 こと:名詞 が:格助詞 ある:動詞	ta-koto-ga-aru
 こと:名詞 が:格助詞 できる:動詞	koto-ga-dekiru
@@ -258,6 +375,9 @@
 (*:連体形) ため:名詞	tame.purpose tame.cause
 (の:格助詞) ため:名詞	tame.purpose tame.cause
 (*:連体形) ため:名詞 に:格助詞	tame.purpose tame.cause
+(た:助動詞:連体形) ため:名詞	tame.cause
+(た:助動詞:連体形) ため:名詞 に:格助詞	tame.cause
+(*:動詞:連体形) ため:名詞 に:格助詞 (は:係助詞)	tame.purpose
 (の:格助詞) ため:名詞 に:格助詞	tame.purpose tame.cause
 (た:助動詞:連体形) ところ:名詞 (だ|です)	tokoro.just-done
 (いる:動詞:連体形) ところ:名詞 (だ|です)
@@ -284,9 +404,20 @@
 (まるで|あたかも|さながら:副詞) … (*) よう:形状詞 だ:助動詞:連用形-ニ	you.like
 (の:格助詞) よう:形状詞 だ:助動詞:連用形-ニ	you.like
 (*:連体形) よう:形状詞 だ:助動詞:連用形-ニ	youni.purpose youni.request you.like
+(*:連体形) よう:形状詞 だ:助動詞:連用形-ニ (言う|頼む|伝える|命ずる|命じる|お願い|願い|忠告|指示:動詞|名詞)	youni.request
+(ない:助動詞) よう:形状詞 だ:助動詞:連用形-ニ (*:読点)	youni.purpose
+(*:可能) よう:形状詞 だ:助動詞:連用形-ニ (*:読点)	youni.purpose
 (*:連体形) よう:形状詞 だ:助動詞:連用形-ニ なる:動詞	you-ni-naru
 (*:連体形) よう:形状詞 だ:助動詞:連用形-ニ する:動詞	you-ni-suru
 みたい:形状詞	mitai.seems mitai.like
+# After a clause it is how things seem, but for まるで and in front of a noun or a verb.
+(*:動詞|形容詞|助動詞) みたい:形状詞	mitai.seems
+(*:動詞|形容詞|助動詞) みたい:形状詞 (だ:助動詞:連体形)	mitai.seems mitai.like
+(*:動詞|形容詞|助動詞) みたい:形状詞 (だ:助動詞:連用形-ニ)	mitai.like
+(まるで|あたかも|さながら:副詞) … みたい:形状詞	mitai.like
+(*:名詞|代名詞|接尾辞) みたい:形状詞 (だ:助動詞:連体形)	mitai.like
+(*:名詞|代名詞|接尾辞) みたい:形状詞 (だ:助動詞:連用形-ニ)	mitai.like
+(*:名詞|代名詞|接尾辞) みたい:形状詞 (だ:助動詞:連体形) (*:準体助詞)	mitai.seems mitai.like
 そう:形状詞:助動詞語幹	souda.looks
 そう:名詞:助動詞語幹	souda.hearsay
 

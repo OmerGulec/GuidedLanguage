@@ -12,11 +12,13 @@ potential form. Written plainly, a test is part of the form and its token is not
 as well; in brackets it is part of the form and still a word (the verb in お待ちになる); in
 parentheses it is only a condition, and other rules may use its token (the verb before こと).
 Conditions before a … need only hold together somewhere earlier in the sentence (ここは …
-ところだ, a place and not a moment).
+ところだ, a place and not a moment), and those after a … somewhere later in it (と … た。, where
+what was found is in the past).
 
-Rules apply longest first, by the tokens they take, then by their number of tests, then by
-how many values and tags they name, so that 静かな's な finds だ:助動詞:連体形 before
-だ:助動詞; then in the order written.
+Rules apply longest first, by the tokens they take. A rule that takes a token as its form comes
+before one that only marks a word, so that the とき of 寝るとき is the form and not a noun a
+clause describes. Then rules apply by their number of tests, then by how many values and tags
+they name, so that 静かな's な finds だ:助動詞:連体形 before だ:助動詞; then in the order written.
 """
 
 from collections import defaultdict
@@ -70,18 +72,25 @@ class Rule:
     uses: tuple[str, ...]
     # Conditions that hold together somewhere earlier in the sentence.
     earlier: tuple[Test, ...] = ()
+    # Conditions that hold together somewhere later in it.
+    later: tuple[Test, ...] = ()
 
     @property
     def taken(self) -> int:
         return sum(test.role != "condition" for test in self.tests)
 
     @property
+    def only_marks(self) -> bool:
+        """Whether every token it takes is still read as a word."""
+        return all(test.role != "form" for test in self.tests)
+
+    @property
     def length(self) -> int:
-        return len(self.earlier) + len(self.tests)
+        return len(self.earlier) + len(self.tests) + len(self.later)
 
     @property
     def named(self) -> int:
-        tests = (*self.earlier, *self.tests)
+        tests = (*self.earlier, *self.tests, *self.later)
         return sum(len(test.tags) + (test.values is not None) for test in tests)
 
 
@@ -96,15 +105,16 @@ class Found:
 
 
 def parse_rule(pattern: str, uses: str) -> Rule:
-    earlier, _, run = pattern.rpartition(f" {GAP} ")
-    rule = Rule(
-        tuple(map(_test, run.split())), tuple(uses.split()), tuple(map(_test, earlier.split()))
-    )
-    if rule.taken == 0:
+    runs = [tuple(map(_test, run.split())) for run in pattern.split(f" {GAP} ")]
+    forms = [i for i, run in enumerate(runs) if any(test.role != "condition" for test in run)]
+    if not forms:
         raise ValueError(f"{pattern}: no test is part of the form")
-    if any(test.role != "condition" for test in rule.earlier):
-        raise ValueError(f"{pattern}: only conditions may stand before {GAP}")
-    return rule
+    place = forms[0]
+    if len(forms) > 1 or place > 1 or len(runs) - place > 2:
+        raise ValueError(f"{pattern}: only conditions may stand across {GAP}, one run on each side")
+    earlier = runs[place - 1] if place else ()
+    later = runs[place + 1] if place + 1 < len(runs) else ()
+    return Rule(runs[place], tuple(uses.split()), earlier, later)
 
 
 def _test(text: str) -> Test:
@@ -146,9 +156,9 @@ class Grammar:
                 if self._matches(self._rules[number], tokens, start):
                     matches.add((number, start))
 
-        def precedence(match: tuple[int, int]) -> tuple[int, int, int, int, int]:
+        def precedence(match: tuple[int, int]) -> tuple[int, ...]:
             rule = self._rules[match[0]]
-            return (-rule.taken, -rule.length, -rule.named, match[0], match[1])
+            return (-rule.taken, rule.only_marks, -rule.length, -rule.named, match[0], match[1])
 
         taken: set[int] = set()
         found: list[Found] = []
@@ -168,11 +178,13 @@ class Grammar:
     def _matches(rule: Rule, tokens: Sequence[Token], start: int) -> bool:
         if not _hold(rule.tests, tokens, start):
             return False
-        if not rule.earlier:
+        if not rule.earlier and not rule.later:
             return True
-        last = start - len(rule.earlier)
-        return any(
-            _hold(rule.earlier, tokens, i) for i in range(_sentence_start(tokens, start), last + 1)
+        first, end = _sentence(tokens, start)
+        before = range(first, start - len(rule.earlier) + 1)
+        after = range(start + len(rule.tests), end - len(rule.later) + 1)
+        return (not rule.earlier or any(_hold(rule.earlier, tokens, i) for i in before)) and (
+            not rule.later or any(_hold(rule.later, tokens, i) for i in after)
         )
 
 
@@ -182,9 +194,11 @@ def _hold(tests: Sequence[Test], tokens: Sequence[Token], start: int) -> bool:
     return all(test.matches(tokens[start + i]) for i, test in enumerate(tests))
 
 
-def _sentence_start(tokens: Sequence[Token], index: int) -> int:
-    ends = (i + 1 for i in range(index - 1, -1, -1) if tokens[i].subtype == FULL_STOP)
-    return next(ends, 0)
+def _sentence(tokens: Sequence[Token], index: int) -> tuple[int, int]:
+    """Where the sentence holding a token starts and ends, its full stop included."""
+    stops = [i + 1 for i, token in enumerate(tokens) if token.subtype == FULL_STOP]
+    start = max((i for i in stops if i <= index), default=0)
+    return start, min((i for i in stops if i > index), default=len(tokens))
 
 
 def check_grammar(analyser: Analyser, grammar: Grammar, path: Path) -> list[str]:

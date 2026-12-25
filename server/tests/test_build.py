@@ -6,11 +6,12 @@ from api.prose import blocks
 from api.ruby import Ruby
 from langs.ja.analyser import Analyser, Lexicon, read_readings
 from langs.ja.dictionary import read_jmdict
-from langs.ja.grammar import Grammar, read_rules
+from langs.ja.grammar import Grammar, parse_rule, read_rules
 from langs.ja.ruby import japanese
 from pipeline.build import (
     Library,
     grammar_occurrences,
+    over_words,
     page_japanese,
     translations,
     words_outside,
@@ -52,6 +53,16 @@ def test_words_a_form_is_made_of_are_left_to_it_and_words_it_frames_stay(
     assert words("分かることができる。", analyser, lexicon, grammar) == ["分かる"]
     assert words("分かっている。", analyser, lexicon, grammar) == ["分かっ"]
     assert words("お分かりになる。", analyser, lexicon, grammar) == ["分かり"]
+
+
+def test_a_form_that_marks_part_of_a_word_covers_the_whole_word(
+    analyser: Analyser, lexicon: Lexicon
+) -> None:
+    text = "話す日本語。"
+    tokens = analyser.tokens(text)
+    marks = Grammar([parse_rule("(*:動詞:連体形) [*:名詞]", "relative.gap")])
+    (form,) = [over_words(f, list(lexicon.words(tokens))) for f in marks.find(tokens)]
+    assert text[form.start : form.end] == "日本語"
 
 
 def test_a_form_splits_between_its_uses_by_measured_shares_or_evenly(

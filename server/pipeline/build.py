@@ -2,7 +2,7 @@ import bz2
 import urllib.request
 from collections import Counter
 from collections.abc import Iterable, Iterator, Mapping, Sequence, Set
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -121,7 +121,7 @@ class Library:
             if not any(t.start < end and start < t.end for start, end in people)
         ]
         found = list(self.lexicon.words(tokens))
-        forms = [form for form in self.grammar.find(tokens) if form.uses]
+        forms = [over_words(form, found) for form in self.grammar.find(tokens) if form.uses]
         for token, link in words_outside(forms, tokens, found, self.lexicon):
             if link.item not in self.words:
                 self.words[link.item] = self.lexicon.unresolved(token)
@@ -254,6 +254,17 @@ def passage_translations(
             if english is not None:
                 found.setdefault(line.passage, english)
     return found
+
+
+def over_words(form: Found, words: Iterable[tuple[Token, Entry | None]]) -> Found:
+    """A form that only marks a word, as a clause marks the noun it describes, over the whole of
+    it: 人間関係 and not its 人間, so that a page has one thing to tap there."""
+    if set(form.tokens) != set(form.words):
+        return form
+    for token, _ in words:
+        if token.start <= form.start and form.end <= token.end:
+            return replace(form, start=token.start, end=token.end)
+    return form
 
 
 def words_outside(

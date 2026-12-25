@@ -9,7 +9,7 @@
 静かな部屋で静かに話す。	な	-
 静かな部屋で静かに話す。	に	adverbial
 早く起きる。	早く	adverbial
-約束したのに来なかった。	のに	noni.despite noni.purpose
+約束したのに来なかった。	のに	noni.despite
 来るかな。	かな	kana
 学生じゃない。	じゃない	nai janai
 高くない。	ない	nai
@@ -33,7 +33,7 @@
 そうです。	そう	-
 結婚したらしい。	らしい	rashii.apparently
 本を読んだことがある。	だことがある	ta-koto-ga-aru
-遅れることがある。	こと	koto
+遅れることがある。	ことがある	koto-ga-aru
 何とかしろ。	とか	-
 僕が悪いのではない。	のではない	janai
 泳ぐことができる。	ことができる	koto-ga-dekiru
@@ -45,12 +45,12 @@
 天気予報によると雨だ。	によると	ni-yoru-to
 人によって違う。	によって	ni-yotte.varies
 私にとって大切だ。	にとって	ni-totte
-田中という人。	と	to.quote toiu.called toiu.content
+田中という人。	と	toiu.called
 高いと思う。	と	to.quote
 来るかどうか分からない。	かどうか	ka-dou-ka
 何を買うか決めた。	か	ka.question ka.embedded
 学生ですか。	か	ka.question
-月曜か火曜。	か	ka.or ka.embedded
+月曜か火曜。	か	ka.or
 行こうと思う。	行こうと	you-to-omou
 寝ようとした。	寝ようとし	you-to-suru
 行こう。	行こう	volitional.invite
@@ -80,8 +80,8 @@
 教えてもらった。	てもらっ	te-morau
 来てほしい。	てほしい	te-hoshii
 食べてみる。	てみる	te-miru
-持っていく。	ていく	te-iku.away te-iku.change
-寒くなってきた。	てき	te-kuru.toward te-kuru.change
+持っていく。	ていく	te-iku.away
+寒くなってきた。	てき	te-kuru.change
 窓が開けてある。	てある	te-aru
 待ってください。	てください	te-kudasai
 食べてから行く。	てから	te-kara
@@ -106,7 +106,7 @@
 食べているところだ。	ところ	tokoro.in-progress
 静かなところに住む。	ところ	-
 買ったばかり。	たばかり	bakari.just-done
-遊んでばかりいる。	ばかり	bakari.only bakari.just-done
+遊んでばかりいる。	ばかり	bakari.only
 犬とか猫とか。	とか	toka
 来るかしら。	かしら	kana
 行くべきだ。	べき	beki
@@ -117,7 +117,7 @@
 どうしたらいい。	たらいい	ba-ii
 休んだらどう。	だらどう	tara-dou
 着いたら電話する。	たら	tara.if tara.discovery
-春になると暖かい。	と	to-conditional.whenever to-conditional.discovery
+春になると暖かい。	と	to-conditional.whenever
 行くなら傘を持って。	なら	nara
 行くって言った。	って	tte.quote
 日本語って難しい。	って	tte.quote tte.topic
@@ -229,3 +229,60 @@
 寝ている間は静かにして。	間	aida.throughout
 長い間、待った。	間	-
 噂は瞬く間に広がった。	間に	-
+昨日買った本は面白い。	本	relative.gap relative.role relative.content
+本を読む人が多い。	人	relative.gap
+トムが書いた手紙だ。	手紙	relative.gap
+机の上にある本は私のだ。	本	relative.gap
+彼が育った町に行く。	町	relative.role
+遅れた理由を聞いた。	理由	relative.role
+髪が長い人だ。	人	relative.role
+友達と会う約束がある。	約束	relative.content
+本を読む時間がない。	時間	relative.content
+話すことがある。	ことがある	koto koto-ga-aru
+静かな部屋。	部屋	-
+高い本を買った。	本	-
+トムという人。	人	-
+行くつもりだ。	つもり	tsumori
+雨の前に帰った。	前	-
+週に一度会う。	に	ni.rate
+一日に三回飲む。	に	ni.rate
+何の本か名前を忘れた。	か	ka.or ka.embedded
+いくらか金がある。	か	-
+いいでしょう？	でしょう	darou.confirm
+どこでしょう？	でしょう	darou.guess
+雨でしょう。	でしょう	darou.guess darou.confirm
+窓を開けたら、雪が降っていた。	たら	tara.discovery
+もし雨が降ったら、行かなかった。	たら	tara.if
+ドアを開けると、猫がいた。	と	to-conditional.discovery
+毎朝窓を開けると、鳥が鳴いた。	と	to-conditional.whenever to-conditional.discovery
+雨が降ったみたい。	みたい	mitai.seems
+子供みたいな人だ。	みたい	mitai.like
+まるで夢を見ているみたいだ。	みたい	mitai.like
+男らしい人だ。	らしい	rashii.typical
+君らしくない。	らしく	rashii.typical
+全部食べてしまった。	てしまっ	te-shimau.complete
+片付けてしまおう。	てしまおう	te-shimau.complete
+人が増えていく。	ていく	te-iku.change
+早く行け。	行け	imperative
+電話しろよ。	しろ	imperative
+お帰りなさい。	なさい	nasai
+いずれにしろ同じだ。	しろ	-
+どちらへ行かれますか。	れ	passive.respect
+昨日亡くなられた。	れ	passive.respect
+子供でも分かる。	でも	demo.even
+誰でも分かる。	でも	demo.even
+お茶でも飲む？	でも	demo.example
+日本でも売っている。	でも	demo.even demo.example de.place de.means
+滑りやすくなる。	やすく	yasui
+寝るのに時間がかかる。	のに	noni.despite noni.purpose
+家を建てるのに使う。	のに	noni.purpose
+六時に起きる。	に	ni.time
+六時になる。	に	ni.result
+毎朝走っている。	ている	teiru.habit
+持ってくる。	てくる	te-kuru.toward
+雪が降ったために遅れた。	ために	tame.cause
+忘れないように、書いた。	ように	youni.purpose
+来るように言った。	ように	youni.request
+行かせてください。	せ	causative.let
+彼が来たという事実。	と	toiu.content
+着いたら電話してください。	たら	tara.if
