@@ -90,6 +90,19 @@ def test_a_username_the_source_does_not_list_is_kept_as_its_line_writes_it() -> 
     assert len(said(good.replace("<CA>さん", "<CA>さんは"))) == 1
 
 
+def test_a_san_set_apart_from_its_username_is_kept_only_where_the_line_has_it() -> None:
+    names = frozenset({"くじら", "りんご"})
+    chat = Script(
+        "mpc-B2", MULTI_PARTY, 2, (Utterance("くじら", "@りんご さんは？"),), None, "", names
+    )
+
+    def said(english: str) -> list[str]:
+        return problems([chat], read_english(f"## mpc-B2\n0\tくじら\t{english}\n"))
+
+    assert said("How about you, @りんご さん?") == []
+    assert said("How about you, @りんご, みかん さん?") != []
+
+
 def test_japanese_that_is_no_username_is_a_problem() -> None:
     assert len(found(GOOD.replace("I'm cold.", "寒い."))) == 1
 

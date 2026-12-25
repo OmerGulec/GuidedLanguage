@@ -53,8 +53,9 @@ JAPANESE = re.compile(
 # A person is addressed as @name, with either width of the sign, or by name.
 AT = "[@\uff20]"
 CALLED = "さん|ちゃん|くん|君|様|さま"
-# Somebody called by name, a username the source masks (<CA>さん) or does not list among them.
-CALLED_BY_NAME = re.compile(rf"[\w<>]+(?:{CALLED})(?!\w)")
+# Somebody called by name, a username the source masks (<CA>さん) or does not list among them;
+# after @name, chats often put a space before the さん.
+CALLED_BY_NAME = re.compile(rf"[\w<>]+[ \u3000]?(?:{CALLED})(?!\w)")
 # A short form of a username keeps its beginning (てばさん for てばさき).
 SHORT_FORM = 2
 # A name in this many lines of a text is in its English at least once, if it was left as written.
