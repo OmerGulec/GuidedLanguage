@@ -91,6 +91,9 @@
 	.key.quiet { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 	button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
+	.high { border-top: 2px solid var(--ink); }
+	.drop { border-right: 2px solid var(--ink); }
+
 	.verdict { display: flex; align-items: baseline; gap: var(--space-3); }
 	.verdict .sign { font-size: var(--type-title); line-height: 1; }
 	.result { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); width: 100%; }
@@ -135,6 +138,14 @@
 
 	const r = (kanji, kana) => `<ruby>${kanji}<rt>${kana}</rt></ruby>`;
 
+	/** Where the voice is high, from the number of the last high mora (0: it never drops). */
+	const DROPS = { ひょうじょう: 3, じょうきょう: 0, じょうたい: 0, じょうほう: 0 };
+	function accent(kana) {
+		const moras = kana.match(/.[ゃゅょ]?/g), drop = DROPS[kana];
+		const from = drop === 1 ? 0 : 1, to = drop === 0 ? moras.length : drop;
+		return `${moras.slice(0, from).join('')}<span class="high${drop === 0 ? '' : ' drop'}">${moras.slice(from, to).join('')}</span>${moras.slice(to).join('')}`;
+	}
+
 	const EXPRESSION = {
 		word: '表情', reading: 'ひょうじょう', meaning: 'facial expression', picture: FACES,
 		hook: '<span lang="ja">情</span> (feeling) that has come to the <span lang="ja">表</span> (surface): the look on your face.',
@@ -173,7 +184,7 @@
 			<div class="head">
 				<div class="tight">
 					<span lang="ja" class="word">${item.word}</span>
-					<div class="read"><span lang="ja" class="title">${item.reading}</span>${listen}</div>
+					<div class="read"><span lang="ja" class="title">${accent(item.reading)}</span>${listen}</div>
 				</div>
 				${item.picture ? `<div class="picture">${item.picture}</div>` : ''}
 			</div>
@@ -212,7 +223,7 @@
 						['状<mark>態</mark>', 'じょうたい', 'condition: what shape a thing is in', '<span lang="ja">態度</span>, attitude', `${r('最高', 'さいこう')}の<mark>状態</mark>ですね。`, "It's in peak condition."],
 						['情<mark>報</mark>', 'じょうほう', 'information: what you are told', '<span lang="ja">予報</span>, forecast', `どんな<mark>情報</mark>が${r('欲', 'ほ')}しいの？`, 'What information do you want?'],
 						['<mark>表</mark>情', 'ひょうじょう', 'expression: what your face shows', '<span lang="ja">表</span>, the front', `${r('彼', 'かれ')}は${r('厳', 'きび')}しい<mark>表情</mark>をしている。`, 'He looks stern.']
-					].map(([w, kana, means, seen, japanese, english]) => `<div><span lang="ja" class="own">${w}</span><p><span lang="ja">${kana}</span><br><b>${means}</b><br><span class="small">the kanji in ${seen}</span></p><div class="used"><p lang="ja" class="line">${japanese}</p><p class="small"><i>${english}</i></p></div></div>`).join('')}
+					].map(([w, kana, means, seen, japanese, english]) => `<div><span lang="ja" class="own">${w}</span><p><span lang="ja">${accent(kana)}</span><br><b>${means}</b><br><span class="small">the kanji in ${seen}</span></p><div class="used"><p lang="ja" class="line">${japanese}</p><p class="small"><i>${english}</i></p></div></div>`).join('')}
 				</div></div>`
 		},
 		{
