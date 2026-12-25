@@ -7,6 +7,8 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Item | Something a learner can know. Kinds: kana, word, set phrase, grammar use, formation, system, kanji, kanji reading. A word is one dictionary entry. |
 | Grammar use | One form with one use (006). Includes the sentence structures of 008. |
 | System | A background idea that explains several items, such as verb classes (007); never a step, explained on its members' pages. |
+| Set phrase | Several words that JMdict lists as one and whose meaning the parts don't give, such as 気がする. Listed in `content/ja/phrases.tsv`, found like a grammar form, and taught and counted as a word. |
+| Main meaning | The meaning on a word's card, and what an answer is graded by. JMdict's first sense, unless `content/ja/meanings.tsv` gives another. |
 | Kanji reading | A kanji with one of its readings, offered when a known word uses it. |
 | Facet | One side of an item: spelling, reading, meaning, audio, pitch. Declared per language and item kind. |
 | Spelling kind | The spelling of an occurrence: one specific kanji spelling, or kana. |

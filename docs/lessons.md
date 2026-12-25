@@ -350,11 +350,26 @@ library, chats weighing three to one. The headers, the rules and the order are m
 | 40 | mono-da, shika-nai, toori, uchi-ni, baai | 25 Dec |
 | 41 | sei, okage, wari-ni, to-ieba, to-iu-koto-da | 25 Dec |
 | 42 | sa, ppoi, gachi, darake, ppanashi | 25 Dec |
-| 43 | datte, wa-final, sa-final, zo, kawari-ni | |
+| 43 | datte, wa-final, sa-final, zo, kawari-ni | 25 Dec |
 
 Next, in this order: ni-taishite, ni-kanshite, ni-oite, bakari-de-naku, to-wa; kiru, kakeru, tabi-ni, ni-chigai-nai, ijou-wa (with からには); kagiri, toshitemo,
 tokoro-datta, ta-tokoro; kuse-ni, ni-shite-wa, ba-hodo, kurai-nara, you-ni.wish; ni-tsurete, wo-tsuujite, to-tomo-ni, ni-kurabete, to-iu-yori; te-hajimete, monono, saichuu,
-zaru-o-enai, zu-ni-wa. The guides' pages for the first four of these rows are saved.
+zaru-o-enai, zu-ni-wa. The guides' pages for most of these are saved.
+
+The first window, 25 December, on the Pro account, did groups 38 to 43, 30 lessons, from 21% to 84% of the 5-hour limit (the headers, the rules and everything before them in the
+same chat took the first 21) and from 16% to 24% of the week's: near 2.1 points a lesson. A checker finds 75 to 104 points a group, more than before, and nearly all were followed.
+What they found most often: a sentence too close to a guide's or already used in an older lesson, and pairs that differ in more than the point.
+
+Settled in it:
+
+- ものだ is for what people or things of a kind are like, はずだ for a guess and べきだ for one person and one time. もんだ is how things are, もん your reason.
+- せいで and おかげで can't lead to a request, a suggestion or a decision; から and ので can. わりに needs something you'd have an idea about, and an exact number or one person takes にしては.
+- うちに is for a chance that won't last, 間に only for "during". ないうちに says to be quick, 前に only which comes first.
+- 場合 is for notices, forms and work, たら for friends. "In case it rains" is かもしれないから.
+- 出す is sudden, so it takes no plan and no request (始める does). 続ける only says that it doesn't stop, っぱなし that it's too much or careless, まま is the safe one.
+- っぽい is what somebody's like, やすい how easily it happens, がち how often. らしい is what you'd expect of the noun.
+- なんか and なんて both turn a thing down, and なんか is harsher. が isn't said with なんか.
+- ぞ, ぜ, さ and わ are for understanding more than for using.
 
 The app shows new lessons only once the pack is built again.
 
