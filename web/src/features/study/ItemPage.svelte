@@ -7,6 +7,7 @@
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
 	import Examples from './Examples.svelte';
+	import WordEntry from './WordEntry.svelte';
 	import { pageLabel, RETEACH_NOTE } from './wording';
 
 	let { page }: { page: Extract<Step, { kind: 'page' }> } = $props();
@@ -27,10 +28,11 @@
 	{#if item.form !== null && item.form.body.length > 0}<Prose blocks={item.form.body} />{/if}
 	{#if item.lesson.length > 0}<Prose blocks={item.lesson} />{/if}
 {:else}
-	<Stack gap="tight">
-		<Japanese size="word">{item.spellings[0] ?? item.readings[0]}</Japanese>
-		<Japanese size="title">{item.readings.join('、')}</Japanese>
-		<Text size="lead">{item.meaning.join('; ')}</Text>
-	</Stack>
+	<WordEntry
+		word={item}
+		spelling={item.spellings[0] ?? item.readings[0] ?? ''}
+		passage={null}
+		marks={[]}
+	/>
 {/if}
 <Examples examples={page.examples} />

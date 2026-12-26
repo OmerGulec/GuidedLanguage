@@ -4,6 +4,7 @@ import type { Part, Step } from '../../api/client';
 
 type Card = Extract<Step, { kind: 'card' }>;
 type Page = Extract<Step, { kind: 'page' }>;
+type Asks = Card['picks'][number]['asks'];
 
 export const TITLES: Record<Part, string> = { reviews: 'Reviews', new: 'New' };
 
@@ -14,22 +15,41 @@ export const DONE: Record<Part, string> = {
 
 export const QUESTIONS = {
 	word: 'What does this word mean, and how is it read?',
+	readAndMeaning: 'How is this read, and what does it mean?',
+	meaning: 'What does this word mean?',
+	gap: 'Which word goes in the gap?',
 	marked: 'What does the marked part do here?',
 	sentence: 'What does this sentence say?'
 };
 
+/** What each list of choices offers. */
+export const PICKS: Record<Asks, string> = { reading: 'Read', meaning: 'Means', word: 'The word' };
+
+export const FIRST_IN_YOUR_HEAD = 'Answer in your head first.';
+export const LISTED = 'The choices are in their dictionary form.';
+export const COMES_BACK = 'It comes back before you finish today.';
+
+export function backIn(days: number): string {
+	return days <= 1 ? 'Back tomorrow.' : `Back in about ${days} days.`;
+}
+
 export function question(card: Card): string {
 	switch (card.rung) {
 		case 'recognize':
-			return QUESTIONS.word;
+			if (card.picks.length === 0) return QUESTIONS.word;
+			return card.picks.length === 1 ? QUESTIONS.meaning : QUESTIONS.readAndMeaning;
+		case 'gap':
+			return QUESTIONS.gap;
 		case 'sentence':
 			return card.marked ? QUESTIONS.marked : QUESTIONS.sentence;
 	}
 }
 
+/** When to pass a card the learner marks themselves. */
 export function passWhen(card: Card): string {
 	switch (card.rung) {
 		case 'recognize':
+		case 'gap':
 			return 'Pass if you had both the reading and the main meaning.';
 		case 'sentence':
 			return card.marked

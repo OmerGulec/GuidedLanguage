@@ -12,6 +12,7 @@ import {
 	type Page
 } from '@playwright/test';
 
+import type { Next, Step } from '../src/api/client';
 import { DONE } from '../src/features/study/wording';
 import { address, type Learner } from './learners';
 
@@ -52,6 +53,9 @@ declare const process: { env: Record<string, string | undefined> };
 export type Screen = 'card' | 'answer' | 'page' | 'done';
 
 export class Walk {
+	// The step the phone was sent last, which says what a card offers to pick.
+	private step: Step | undefined;
+
 	private constructor(
 		readonly phone: Page,
 		readonly desktop: Page,
@@ -75,6 +79,11 @@ export class Walk {
 			`screenshots/${learner}`,
 			address(learner)
 		);
+		walk.phone.on('response', async (response) => {
+			if (response.url().includes('/api/study/next')) {
+				walk.step = ((await response.json()) as Next).step;
+			}
+		});
 		for (const page of [walk.phone, walk.desktop]) await signIn(page, address(learner));
 		return walk;
 	}
@@ -96,7 +105,11 @@ export class Walk {
 		}
 
 		await loading(this.desktop, () => this.desktop.goto(this.phone.url()));
-		if ((await this.screen()) === 'answer') await this.desktop.getByRole('button', { name: 'Show' }).click();
+		if ((await this.screen()) === 'answer') {
+			const unknown = this.desktop.getByRole('button', { name: "I don't know" });
+			const shown = this.desktop.getByRole('button', { name: 'Show' });
+			await ((await unknown.count()) > 0 ? unknown : shown).click();
+		}
 		if (again !== undefined) {
 			await again(this.desktop);
 			await this.desktop.waitForTimeout(LOOK);
@@ -134,6 +147,7 @@ export class Walk {
 		const keys = await page.getByRole('button').allInnerTexts();
 		if (keys.some((key) => key.startsWith('Show'))) return 'card';
 		if (keys.some((key) => key.startsWith('Pass'))) return 'answer';
+		if ((await page.getByRole('status').count()) > 0) return 'answer';
 		const text = await page.locator('main').innerText();
 		return Object.values(DONE).some((done) => text.includes(done)) ? 'done' : 'page';
 	}
@@ -152,17 +166,38 @@ export class Walk {
 		await loading(this.phone, () => this.phone.goto(`${this.base}${path}`));
 	}
 
-	/** Presses a key on the phone and waits for what it brings. Show turns a card over in
-	 * place; every other key asks the server for the next screen. */
+	/** Presses a key on the phone and waits for the next screen it asks the server for. */
 	async press(name: string): Promise<void> {
 		await this.phone.waitForTimeout(LOOK);
 		const key = this.phone.getByRole('button', { name }).first();
-		if (name === 'Show') {
-			await key.click();
+		await loading(this.phone, () => key.click());
+	}
+
+	/** Turns a card over in place: shows its answer, or opens its choices and picks each question's
+	 * right one, or its first wrong one. Nothing may be picked before the choices are opened. */
+	async turn(right: boolean): Promise<void> {
+		await this.phone.waitForTimeout(LOOK);
+		const picks = this.step?.kind === 'card' ? this.step.picks : [];
+		await expect(this.phone.locator('main .picker')).toHaveCount(0);
+		await this.phone.getByRole('button', { name: 'Show' }).click();
+		if (picks.length === 0) {
 			await this.phone.getByRole('button', { name: 'Pass' }).waitFor();
 			return;
 		}
-		await loading(this.phone, () => key.click());
+
+		await expect(this.phone.locator('main .picker')).toHaveCount(picks.length);
+		for (const [n, pick] of picks.entries()) {
+			const choice = right ? pick.right : (pick.wrong[0]?.text ?? pick.right);
+			await this.phone.waitForTimeout(LOOK);
+			await this.phone.locator('main .picker').nth(n).getByText(choice, { exact: true }).click();
+		}
+		await expect(this.phone.getByRole('status')).toContainText(right ? 'Right.' : 'You picked');
+	}
+
+	/** Goes on from a card's answer: the learner's own mark, or what the app made of the picks. */
+	async mark(passed: boolean): Promise<void> {
+		const picked = (await this.phone.getByRole('status').count()) > 0;
+		await this.press(picked ? 'Continue' : passed ? 'Pass' : 'Fail');
 	}
 
 	/** The things no screen may show a learner: names from the code, source numbers and the

@@ -60,6 +60,8 @@
 	/* A line of a text, many of which share the page. */
 	--type-line: 1.6rem;
 	--type-word: 7.3rem;
+	/* A kanji beside what it means. */
+	--type-kanji: 2.4rem;
 	/* Readings over kanji, against the text they are printed over. */
 	--type-ruby: 0.5em;
 	--tracking-label: 0.05em;

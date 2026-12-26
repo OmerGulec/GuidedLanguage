@@ -99,6 +99,7 @@
 	@media (max-width: 640px) {
 		button {
 			flex: 1;
+			padding: 0 var(--space-3);
 		}
 	}
 </style>

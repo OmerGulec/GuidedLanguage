@@ -8,9 +8,12 @@
 		aside?: Snippet | undefined;
 		/** The screen's keys: after the content, and on a phone held at the bottom. */
 		actions?: Snippet;
+		/** Said first, with the keys beside it on a wide screen, where long content would otherwise
+		 * push them out of sight. */
+		heading?: Snippet | undefined;
 	}
 
-	let { children, aside, actions }: Props = $props();
+	let { children, aside, actions, heading }: Props = $props();
 
 	// Rendered in one place only, so that its keyboard shortcuts are not bound twice.
 	const PHONE = '(max-width: 640px)';
@@ -53,20 +56,43 @@
 	}
 </script>
 
+{#snippet held()}
+	{#if actions !== undefined || (aside !== undefined && phone)}
+		<div class="actions" class:more bind:this={keys}>
+			{#if aside !== undefined && phone}<aside class="sheet">{@render aside()}</aside>{/if}
+			{@render actions?.()}
+		</div>
+	{/if}
+{/snippet}
+
+{#if heading !== undefined}
+	<div class="heading">
+		<div>{@render heading()}</div>
+		{@render held()}
+	</div>
+{/if}
 <div class="content" class:beside={aside !== undefined && !phone}>
 	<div>{@render children()}</div>
 	{#if aside !== undefined && !phone}<aside>{@render aside()}</aside>{/if}
 </div>
-{#if actions !== undefined || (aside !== undefined && phone)}
-	<div class="actions" class:more bind:this={keys}>
-		{#if aside !== undefined && phone}<aside class="sheet">{@render aside()}</aside>{/if}
-		{@render actions?.()}
-	</div>
-{/if}
+{#if heading === undefined}{@render held()}{/if}
 
 <style>
 	.content {
 		margin-top: var(--space-5);
+	}
+
+	.heading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-4);
+		margin-top: var(--space-5);
+	}
+
+	.heading .actions {
+		flex: none;
+		margin-top: 0;
 	}
 
 	.beside {
@@ -92,6 +118,20 @@
 	@media (max-width: 640px) {
 		.content {
 			flex: 1;
+			margin-top: var(--space-4);
+		}
+
+		/* What is said stays above the content, and the keys go to the bottom as on any screen. */
+		.heading {
+			display: contents;
+		}
+
+		.heading > :first-child {
+			margin-top: var(--space-4);
+		}
+
+		.heading .actions {
+			order: 1;
 			margin-top: var(--space-4);
 		}
 

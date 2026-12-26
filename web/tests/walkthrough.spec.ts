@@ -60,11 +60,11 @@ for (const learner of FIRST_DAYS) {
 			if (!seen.includes('card')) await walk.shot('3-check');
 			seen.push('card');
 			const asksWord = (await walk.lines()).includes(QUESTIONS.word);
-			await walk.press('Show');
+			// The first check is missed once, so its retry shows at the end.
+			await walk.turn(missed);
 			if (asksWord) await walk.expectNoReadingOverTheWord();
 			if (seen.filter((s) => s === 'card').length === 1) await walk.shot('4-check-answer');
-			// The first check is missed once, so its retry shows at the end.
-			await walk.press(missed ? 'Pass' : 'Fail');
+			await walk.mark(missed);
 			missed = true;
 		}
 
@@ -93,10 +93,10 @@ test('reviews: practice only, each card asking its question in words', async ({
 		expect(lines).not.toContain('New grammar');
 		expect(Object.values(QUESTIONS).some((asked) => lines.includes(asked))).toBe(true);
 		if (n === 0) await walk.shot('2-card');
-		await walk.press('Show');
+		await walk.turn(n !== 2);
 		if (lines.includes(QUESTIONS.word)) await walk.expectNoReadingOverTheWord();
 		if (n === 0) await walk.shot('3-card-answer');
-		await walk.press(n === 2 ? 'Fail' : 'Pass');
+		await walk.mark(n !== 2);
 		if (n === 4) await walk.phone.getByRole('button', { name: 'Undo' }).click();
 	}
 

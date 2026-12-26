@@ -10,6 +10,7 @@
 	import { passWhen, question } from './wording';
 
 	interface Props {
+		/** A card the learner marks themselves. */
 		card: Extract<Step, { kind: 'card' }>;
 		shown: boolean;
 	}

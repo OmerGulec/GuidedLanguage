@@ -23,6 +23,8 @@
 		ruby?: Ruby[];
 		/** Where the item being studied stands in the text. */
 		marks?: Span[];
+		/** Whether what is marked is left out, a gap in its place. */
+		blank?: boolean;
 		/** The words of the text, inked and underlined, tapped where `onpick` is given; and the
 		 * one tapped last. */
 		taps?: T[];
@@ -42,6 +44,7 @@
 		text,
 		ruby = [],
 		marks = [],
+		blank = false,
 		taps = [],
 		picked = null,
 		onpick,
@@ -93,7 +96,7 @@
 	const isPicked = (tap: Tap): boolean => picked?.start === tap.start && picked.end === tap.end;
 </script>
 
-{#snippet marked(start: number, end: number)}{#each runs(start, end) as run, n (n)}{#if run.span !== null}<mark><Printed text={run.text} ruby={run.ruby} /></mark>{:else}<Printed text={run.text} ruby={run.ruby} />{/if}{/each}{/snippet}
+{#snippet marked(start: number, end: number)}{#each runs(start, end) as run, n (n)}{#if run.span !== null && blank}<span class="gap" role="img" aria-label="gap"></span>{:else if run.span !== null}<mark><Printed text={run.text} ruby={run.ruby} /></mark>{:else}<Printed text={run.text} ruby={run.ruby} />{/if}{/each}{/snippet}
 
 <p lang="ja" class="{size} {colour}" class:boundaries bind:this={paragraph}>
 	{#each pieces as piece, n (n)}{#if piece.span === null}{@render marked(piece.start, piece.end)}{:else if onpick === undefined}<span
@@ -130,6 +133,12 @@
 	mark {
 		background: none;
 		color: inherit;
+		border-bottom: var(--rule-heavy) solid var(--ink);
+	}
+
+	.gap {
+		display: inline-block;
+		min-width: 2.4em;
 		border-bottom: var(--rule-heavy) solid var(--ink);
 	}
 

@@ -1,0 +1,107 @@
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+
+	import type { Passage as PassageView, Word } from '../../api/client';
+	import Accent from '../../ui/Accent.svelte';
+	import Beside from '../../ui/Beside.svelte';
+	import Bilingual from '../../ui/Bilingual.svelte';
+	import Japanese from '../../ui/Japanese.svelte';
+	import Label from '../../ui/Label.svelte';
+	import Passage from '../../ui/Passage.svelte';
+	import type { Span } from '../../ui/spans';
+	import Stack from '../../ui/Stack.svelte';
+	import Terms from '../../ui/Terms.svelte';
+	import Text from '../../ui/Text.svelte';
+	import { readings } from './marks';
+
+	interface Props {
+		word: Word;
+		spelling: string;
+		passage: PassageView | null;
+		/** Where the word stands in the passage. */
+		marks: Span[];
+		/** More about how the word is met, after its sentence. */
+		children?: Snippet;
+	}
+
+	let { word, spelling, passage, marks, children }: Props = $props();
+
+	const page = $derived(word.page ?? null);
+	const read = $derived(readings(word, spelling));
+	// The accent is of the first reading; a word with others lists them after it.
+	const [first, ...others] = $derived(read === '' ? [] : word.readings);
+</script>
+
+{#snippet entry()}
+	<Stack gap="loose">
+		<Stack gap="tight">
+			<Japanese size="word">{spelling}</Japanese>
+			{#if first !== undefined}
+				<Text>
+					<Accent reading={first} accent={page?.accent ?? null} />
+					{#if others.length > 0}<Japanese size="lead">{others.join('、')}</Japanese>{/if}
+				</Text>
+			{:else if page !== null && page.accent !== null}
+				<Text><Accent reading={spelling} accent={page.accent} /></Text>
+			{/if}
+			<Text size="title">{word.meaning.join('; ')}</Text>
+		</Stack>
+		{#if page !== null}
+			<Stack gap="tight">
+				<Label>To remember it</Label>
+				<Text size="lead"><Bilingual text={page.hook} /></Text>
+			</Stack>
+		{/if}
+		{#if passage !== null}
+			<Stack gap="tight">
+				<Passage size="line" text={passage.text} ruby={passage.ruby} {marks} />
+				{#if passage.translation !== null}<Text italic>{passage.translation}</Text>{/if}
+			</Stack>
+		{/if}
+		{@render children?.()}
+	</Stack>
+{/snippet}
+
+{#if page !== null && (page.kanji.length > 0 || page.mixed.length > 0)}
+	<Beside>
+		{@render entry()}
+		{#snippet beside()}
+			<Stack gap="loose">
+				{#if page.kanji.length > 0}
+					<Stack gap="tight">
+						<Label>Its kanji</Label>
+						<Terms terms={page.kanji} written={(kanji) => kanji.kanji}>
+							{#snippet row(kanji)}
+								<Text bold>{kanji.means}</Text>
+								{#if kanji.seen_in !== null}
+									<Text size="small">
+										as in <Japanese>{kanji.seen_in.word}</Japanese> (<Japanese
+											>{kanji.seen_in.reading}</Japanese
+										>), {kanji.seen_in.means}
+									</Text>
+								{/if}
+							{/snippet}
+						</Terms>
+					</Stack>
+				{/if}
+				{#if page.mixed.length > 0}
+					<Stack gap="normal">
+						<Label>Easily mixed up with</Label>
+						{#each page.mixed as other (other.word)}
+							<Stack gap="tight">
+								<Text>
+									<Japanese size="lead">{other.word}</Japanese>
+									{#if other.reading !== other.word}<Japanese>{other.reading}</Japanese>{/if}
+									{other.means}
+								</Text>
+								<Text size="small"><Bilingual text={other.apart} /></Text>
+							</Stack>
+						{/each}
+					</Stack>
+				{/if}
+			</Stack>
+		{/snippet}
+	</Beside>
+{:else}
+	{@render entry()}
+{/if}
