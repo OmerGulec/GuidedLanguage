@@ -15,7 +15,7 @@
   "wrong_meanings": [
    "to help, to save",
    "to be in trouble",
-   "to help, to assist"
+   "to get tired, to tire"
   ],
   "mixed": [
    {
@@ -33,15 +33,15 @@
    "others": [
     {
      "form": "助けました",
-     "why": "That says you did the helping. Here you got the help, so 助かりました."
+     "why": null
     },
     {
      "form": "困りました",
      "why": null
     },
     {
-     "form": "手伝いました",
-     "why": "That says you helped with the work. Here the help came to you."
+     "form": "疲れました",
+     "why": null
     }
    ]
   }
@@ -212,9 +212,9 @@
    "おもいて"
   ],
   "wrong_meanings": [
-   "dream",
-   "experience",
-   "local specialty or souvenir bought as a gift while traveling"
+   "photograph, photo",
+   "friend, companion",
+   "dream"
   ],
   "mixed": [
    {
@@ -231,21 +231,21 @@
    }
   ],
   "gap": {
-   "passage": "86381968fd8b522c",
-   "start": 11,
-   "end": 14,
+   "passage": "3d333322f598f719",
+   "start": 12,
+   "end": 15,
    "answer": "思い出",
    "others": [
     {
+     "form": "写真",
+     "why": null
+    },
+    {
+     "form": "友達",
+     "why": null
+    },
+    {
      "form": "夢",
-     "why": null
-    },
-    {
-     "form": "経験",
-     "why": null
-    },
-    {
-     "form": "お土産",
      "why": null
     }
    ]
@@ -402,9 +402,9 @@
    "とどく"
   ],
   "wrong_meanings": [
-   "to hear, to listen",
    "to arrive, be delivered",
-   "to be enough"
+   "to be enough",
+   "to sell (well)"
   ],
   "mixed": [],
   "gap": {
@@ -414,15 +414,15 @@
    "answer": "効かなかった",
    "others": [
     {
-     "form": "聞かなかった",
-     "why": "The same sound, but 聞く is to hear or ask. Medicine that works 効く."
-    },
-    {
      "form": "届かなかった",
      "why": null
     },
     {
      "form": "足りなかった",
+     "why": null
+    },
+    {
+     "form": "売れなかった",
      "why": null
     }
    ]
@@ -442,28 +442,28 @@
    "ひく"
   ],
   "wrong_meanings": [
-   "counter for birds",
-   "counter for flat things",
-   "counter for books"
+   "year",
+   "time (三回, three times)",
+   "day, sun"
   ],
   "mixed": [],
   "gap": {
-   "passage": "f66eb582b83f9249",
-   "start": 7,
-   "end": 8,
+   "passage": "de51bb051039cdfb",
+   "start": 12,
+   "end": 13,
    "answer": "匹",
    "others": [
     {
-     "form": "羽",
-     "why": "That counts birds, and rabbits too. Cats are 匹."
+     "form": "年",
+     "why": null
     },
     {
-     "form": "枚",
-     "why": "That counts flat things: paper, plates, shirts."
+     "form": "回",
+     "why": null
     },
     {
-     "form": "冊",
-     "why": "That counts books."
+     "form": "日",
+     "why": null
     }
    ]
   }
@@ -479,14 +479,14 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "to return, to come home",
-   "to go out",
-   "to run away, to flee"
+   "to bring (something)",
+   "to bring someone along"
   ],
   "mixed": [],
   "gap": {
-   "passage": "63ee8a183e1bccf4",
-   "start": 3,
-   "end": 8,
+   "passage": "be35e6df21c2dec6",
+   "start": 2,
+   "end": 7,
    "answer": "やってくる",
    "others": [
     {
@@ -494,11 +494,11 @@
      "why": null
     },
     {
-     "form": "出かける",
+     "form": "持ってくる",
      "why": null
     },
     {
-     "form": "逃げる",
+     "form": "連れてくる",
      "why": null
     }
    ]
@@ -639,14 +639,14 @@
   ],
   "wrong_meanings": [
    "tear, tears",
-   "water",
-   "blood"
+   "blood",
+   "foot, leg"
   ],
   "mixed": [],
   "gap": {
-   "passage": "494c63cc8bcb3271",
-   "start": 7,
-   "end": 8,
+   "passage": "29cb94271a83feeb",
+   "start": 2,
+   "end": 3,
    "answer": "息",
    "others": [
     {
@@ -654,11 +654,11 @@
      "why": null
     },
     {
-     "form": "水",
+     "form": "血",
      "why": null
     },
     {
-     "form": "血",
+     "form": "足",
      "why": null
     }
    ]
@@ -717,27 +717,27 @@
    "ざきほど"
   ],
   "wrong_meanings": [
-   "last week, the week before",
    "yesterday",
-   "this morning"
+   "this morning",
+   "last week, the week before"
   ],
   "mixed": [],
   "gap": {
-   "passage": "ba56bb888e00e625",
-   "start": 2,
-   "end": 4,
+   "passage": "186298e06d6677db",
+   "start": 0,
+   "end": 3,
    "answer": "先ほど",
    "others": [
-    {
-     "form": "先週",
-     "why": null
-    },
     {
      "form": "昨日",
      "why": null
     },
     {
      "form": "今朝",
+     "why": null
+    },
+    {
+     "form": "先週",
      "why": null
     }
    ]
@@ -991,9 +991,9 @@
   ],
   "mixed": [],
   "gap": {
-   "passage": "6d62e41c41cb0e83",
-   "start": 4,
-   "end": 5,
+   "passage": "3d55a1709bc6f981",
+   "start": 2,
+   "end": 3,
    "answer": "神",
    "others": [
     {
@@ -1166,27 +1166,27 @@
    "あたえる"
   ],
   "wrong_meanings": [
-   "to avoid",
-   "to compare, to make a comparison",
-   "to choose, to select"
+   "to forget, to forget about",
+   "to make a mistake",
+   "to change, to alter"
   ],
   "mixed": [],
   "gap": {
-   "passage": "60770a7a8a7d4f00",
-   "start": 6,
-   "end": 9,
+   "passage": "29f7335de201e161",
+   "start": 7,
+   "end": 10,
    "answer": "超える",
    "others": [
     {
-     "form": "避ける",
+     "form": "忘れる",
      "why": null
     },
     {
-     "form": "比べる",
+     "form": "間違える",
      "why": null
     },
     {
-     "form": "選ぶ",
+     "form": "変える",
      "why": null
     }
    ]
@@ -1275,34 +1275,34 @@
   "accent": null,
   "means": "big, very",
   "hook": "好き (すき) is to like; put 大 (だい) in front, 大好き (だいすき), and the liking gets big.",
-  "passage": "619ce51c88f78837",
+  "passage": "4ea7753464d7ff18",
   "wrong_readings": [
    "だあい",
    "でい",
    "だえ"
   ],
   "wrong_meanings": [
-   "small",
    "new",
-   "re-, again"
+   "another, different",
+   "the same, the said"
   ],
   "mixed": [],
   "gap": {
-   "passage": "4ea7753464d7ff18",
-   "start": 7,
-   "end": 8,
+   "passage": "619ce51c88f78837",
+   "start": 6,
+   "end": 7,
    "answer": "大",
    "others": [
-    {
-     "form": "小",
-     "why": null
-    },
     {
      "form": "新",
      "why": null
     },
     {
-     "form": "再",
+     "form": "別",
+     "why": null
+    },
+    {
+     "form": "同",
      "why": null
     }
    ]
@@ -1403,26 +1403,7 @@
    "television, TV"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "732ff158eb851cc1",
-   "start": 0,
-   "end": 3,
-   "answer": "ピアノ",
-   "others": [
-    {
-     "form": "ギター",
-     "why": null
-    },
-    {
-     "form": "バイオリン",
-     "why": null
-    },
-    {
-     "form": "テレビ",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1180470",
@@ -1619,26 +1600,7 @@
    "railway station"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "5a17aa7ca9bc9911",
-   "start": 0,
-   "end": 4,
-   "answer": "コンビニ",
-   "others": [
-    {
-     "form": "スーパー",
-     "why": null
-    },
-    {
-     "form": "デパート",
-     "why": null
-    },
-    {
-     "form": "駅",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1580820",
@@ -1747,27 +1709,27 @@
    "ほう"
   ],
   "wrong_meanings": [
-   "made in, made of",
-   "for the use of",
-   "grown or produced in"
+   "grown or produced in",
+   "railway station",
+   "the way there, outbound leg"
   ],
   "mixed": [],
   "gap": {
-   "passage": "ea2250f75405849f",
-   "start": 6,
-   "end": 7,
+   "passage": "014168d6c3d7160b",
+   "start": 7,
+   "end": 8,
    "answer": "風",
    "others": [
     {
-     "form": "製",
-     "why": "That says the dress was made in France. A French-style one could be sewn anywhere."
-    },
-    {
-     "form": "用",
+     "form": "産",
      "why": null
     },
     {
-     "form": "産",
+     "form": "駅",
+     "why": null
+    },
+    {
+     "form": "行き",
      "why": null
     }
    ]
@@ -1948,26 +1910,7 @@
    "(room) heater, stove"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "67de1db28cb3f510",
-   "start": 0,
-   "end": 4,
-   "answer": "エアコン",
-   "others": [
-    {
-     "form": "テレビ",
-     "why": null
-    },
-    {
-     "form": "電気",
-     "why": null
-    },
-    {
-     "form": "ストーブ",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1451180",
@@ -2024,14 +1967,14 @@
   ],
   "wrong_meanings": [
    "cooking, cookery",
-   "repair, mending",
-   "preparation, arrangements"
+   "preparation, arrangements",
+   "cleaning, sweeping"
   ],
   "mixed": [],
   "gap": {
-   "passage": "68708d24e533a1f7",
-   "start": 15,
-   "end": 17,
+   "passage": "9758a3571a13e64f",
+   "start": 8,
+   "end": 10,
    "answer": "処理",
    "others": [
     {
@@ -2039,11 +1982,11 @@
      "why": null
     },
     {
-     "form": "修理",
+     "form": "準備",
      "why": null
     },
     {
-     "form": "準備",
+     "form": "掃除",
      "why": null
     }
    ]
@@ -2144,26 +2087,7 @@
    "department store"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "e4d76454abc5d6ef",
-   "start": 4,
-   "end": 7,
-   "answer": "ホテル",
-   "others": [
-    {
-     "form": "病院",
-     "why": null
-    },
-    {
-     "form": "レストラン",
-     "why": null
-    },
-    {
-     "form": "デパート",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1546640",
@@ -2291,27 +2215,27 @@
    "ぎじゅうつ"
   ],
   "wrong_meanings": [
-   "art, the arts",
-   "surgery, operation",
-   "plan, project"
+   "effort, exertion",
+   "plan, project",
+   "opinion, view"
   ],
   "mixed": [],
   "gap": {
-   "passage": "2657c8f98007b735",
-   "start": 6,
-   "end": 8,
+   "passage": "5a8b445126990607",
+   "start": 5,
+   "end": 7,
    "answer": "技術",
    "others": [
     {
-     "form": "芸術",
-     "why": null
-    },
-    {
-     "form": "手術",
+     "form": "努力",
      "why": null
     },
     {
      "form": "計画",
+     "why": null
+    },
+    {
+     "form": "意見",
      "why": null
     }
    ]
@@ -2413,7 +2337,7 @@
   "wrong_meanings": [
    "more",
    "very",
-   "a little, a bit"
+   "really, truly"
   ],
   "mixed": [
    {
@@ -2444,7 +2368,7 @@
      "why": null
     },
     {
-     "form": "少し",
+     "form": "本当に",
      "why": null
     }
    ]
@@ -2605,9 +2529,9 @@
    "のぼうる"
   ],
   "wrong_meanings": [
-   "to get off, to go down",
    "to stay at (e.g. hotel)",
-   "to live (of humans)"
+   "to live (of humans)",
+   "to go back, return"
   ],
   "mixed": [
    {
@@ -2630,15 +2554,15 @@
    "answer": "登る",
    "others": [
     {
-     "form": "下りる",
-     "why": null
-    },
-    {
      "form": "泊まる",
      "why": null
     },
     {
      "form": "住む",
+     "why": null
+    },
+    {
+     "form": "戻る",
      "why": null
     }
    ]
@@ -2795,14 +2719,14 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "embarrassing, embarrassed",
-   "enjoyable, fun",
-   "lonely, to miss (somebody)"
+   "lonely, to miss (somebody)",
+   "difficult, hard"
   ],
   "mixed": [],
   "gap": {
-   "passage": "72f6b8a188bbda28",
-   "start": 14,
-   "end": 18,
+   "passage": "cc56b7d1812e01d6",
+   "start": 3,
+   "end": 8,
    "answer": "ありがたい",
    "others": [
     {
@@ -2810,11 +2734,11 @@
      "why": null
     },
     {
-     "form": "楽しい",
+     "form": "寂しい",
      "why": null
     },
     {
-     "form": "寂しい",
+     "form": "難しい",
      "why": null
     }
    ]
@@ -3035,12 +2959,12 @@
   ],
   "wrong_meanings": [
    "answer, reply",
-   "promise, plans to meet",
-   "explanation, exposition"
+   "word, words",
+   "voice"
   ],
   "mixed": [],
   "gap": {
-   "passage": "2671de95d5f0e327",
+   "passage": "d0f52b12aec298a2",
    "start": 2,
    "end": 4,
    "answer": "報告",
@@ -3050,11 +2974,11 @@
      "why": null
     },
     {
-     "form": "約束",
+     "form": "言葉",
      "why": null
     },
     {
-     "form": "説明",
+     "form": "声",
      "why": null
     }
    ]
@@ -3192,27 +3116,27 @@
    "ひろうがる"
   ],
   "wrong_meanings": [
-   "to disappear, to go out (of a light)",
-   "to burn, to get fired up",
-   "to go up, rise"
+   "to begin, to start",
+   "to get better, to get well",
+   "to occur, to happen"
   ],
   "mixed": [],
   "gap": {
-   "passage": "bdf01f56e4c04016",
-   "start": 11,
-   "end": 14,
+   "passage": "3730c02c3991d60a",
+   "start": 12,
+   "end": 15,
    "answer": "広がる",
    "others": [
     {
-     "form": "消える",
+     "form": "始まる",
      "why": null
     },
     {
-     "form": "燃える",
+     "form": "治る",
      "why": null
     },
     {
-     "form": "上がる",
+     "form": "起こる",
      "why": null
     }
    ]
@@ -3232,27 +3156,27 @@
    "たまご"
   ],
   "wrong_meanings": [
-   "sweat, perspiration",
-   "blood",
-   "face, visage"
+   "smiling face, smile",
+   "song, singing",
+   "word, words"
   ],
   "mixed": [],
   "gap": {
-   "passage": "addf7a273640ca9a",
-   "start": 5,
-   "end": 6,
+   "passage": "9d285807d8946871",
+   "start": 2,
+   "end": 3,
    "answer": "涙",
    "others": [
     {
-     "form": "汗",
+     "form": "笑顔",
      "why": null
     },
     {
-     "form": "血",
+     "form": "歌",
      "why": null
     },
     {
-     "form": "顔",
+     "form": "言葉",
      "why": null
     }
    ]
@@ -3272,27 +3196,27 @@
    "あ"
   ],
   "wrong_meanings": [
-   "room",
-   "member",
-   "railway station"
+   "factory, plant",
+   "company, corporation",
+   "classroom, class, lessons"
   ],
   "mixed": [],
   "gap": {
-   "passage": "7113f959551274a8",
-   "start": 7,
-   "end": 8,
+   "passage": "72357427c17593d5",
+   "start": 9,
+   "end": 10,
    "answer": "屋",
    "others": [
     {
-     "form": "室",
+     "form": "工場",
      "why": null
     },
     {
-     "form": "員",
+     "form": "会社",
      "why": null
     },
     {
-     "form": "駅",
+     "form": "教室",
      "why": null
     }
    ]
@@ -3345,35 +3269,35 @@
   "accent": 1,
   "means": "counter for things, mostly small ones",
   "hook": "A hen goes こ, こ, こ, counting her eggs: 一個 (いっこ), 二個 (にこ), 三個 (さんこ).",
-  "passage": "283034c95928d230",
+  "passage": "fef97973f6cfe6da",
   "wrong_readings": [
    "や",
    "ご",
    "あ"
   ],
   "wrong_meanings": [
-   "counter for flat things",
-   "counter for long, thin things",
-   "counter for books"
+   "counter for small animals",
+   "counter for books",
+   "counter for cars and machines"
   ],
   "mixed": [],
   "gap": {
-   "passage": "eb80250dc9fb701e",
-   "start": 10,
-   "end": 11,
+   "passage": "283034c95928d230",
+   "start": 9,
+   "end": 10,
    "answer": "個",
    "others": [
     {
-     "form": "枚",
-     "why": "That counts flat things: paper, plates, shirts."
-    },
-    {
-     "form": "本",
-     "why": "That counts long things: pens, bottles, trees."
+     "form": "匹",
+     "why": "That counts small animals."
     },
     {
      "form": "冊",
      "why": "That counts books."
+    },
+    {
+     "form": "台",
+     "why": "That counts cars and machines."
     }
    ]
   }
@@ -3433,26 +3357,7 @@
    "band (of musicians)"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "1cf2f6385f38c846",
-   "start": 4,
-   "end": 7,
-   "answer": "チーム",
-   "others": [
-    {
-     "form": "クラブ",
-     "why": null
-    },
-    {
-     "form": "クラス",
-     "why": null
-    },
-    {
-     "form": "バンド",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1549140",
@@ -3504,9 +3409,9 @@
   "passage": "eec09ba470ca0a68",
   "wrong_readings": [],
   "wrong_meanings": [
-   "to want to",
-   "to look like, seem about to",
-   "hard to (do)"
+   "so, that way",
+   "tending to",
+   "easy to (do)"
   ],
   "mixed": [],
   "gap": {
@@ -3516,15 +3421,15 @@
    "answer": "すぎ",
    "others": [
     {
-     "form": "たい",
-     "why": null
-    },
-    {
      "form": "そう",
      "why": null
     },
     {
-     "form": "にくい",
+     "form": "がち",
+     "why": null
+    },
+    {
+     "form": "やすい",
      "why": null
     }
    ]
@@ -3584,9 +3489,9 @@
    "かようう"
   ],
   "wrong_meanings": [
-   "to go through, pass",
    "to stay at (e.g. hotel)",
-   "to line up, to stand in a line"
+   "to line up, to stand in a line",
+   "to sit (down), to have a seat"
   ],
   "mixed": [],
   "gap": {
@@ -3596,15 +3501,15 @@
    "answer": "通わなきゃ",
    "others": [
     {
-     "form": "通らなきゃ",
-     "why": "通る is to pass through a place, and takes を. そこに is where you keep going, so 通う."
-    },
-    {
      "form": "泊まらなきゃ",
      "why": null
     },
     {
      "form": "並ばなきゃ",
+     "why": null
+    },
+    {
+     "form": "座らなきゃ",
      "why": null
     }
    ]
@@ -3711,9 +3616,9 @@
    "わがや"
   ],
   "wrong_meanings": [
-   "pride, self-praise",
    "practice, training",
-   "study"
+   "study",
+   "work, job"
   ],
   "mixed": [],
   "gap": {
@@ -3723,15 +3628,15 @@
    "answer": "我慢",
    "others": [
     {
-     "form": "自慢",
-     "why": null
-    },
-    {
      "form": "練習",
      "why": null
     },
     {
      "form": "勉強",
+     "why": null
+    },
+    {
+     "form": "仕事",
      "why": null
     }
    ]

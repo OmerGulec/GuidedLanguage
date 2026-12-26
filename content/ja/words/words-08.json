@@ -100,27 +100,27 @@
    "とどく"
   ],
   "wrong_meanings": [
-   "to boil, simmer",
-   "to cut",
+   "to boil",
+   "to divide",
    "to mix, to stir"
   ],
   "mixed": [],
   "gap": {
-   "passage": "3505f907158b37c5",
-   "start": 8,
-   "end": 10,
-   "answer": "焼き",
+   "passage": "36c2202b456c4f83",
+   "start": 2,
+   "end": 5,
+   "answer": "焼いて",
    "others": [
     {
-     "form": "煮",
+     "form": "ゆでて",
      "why": null
     },
     {
-     "form": "切り",
+     "form": "割って",
      "why": null
     },
     {
-     "form": "混ぜ",
+     "form": "混ぜて",
      "why": null
     }
    ]
@@ -140,27 +140,27 @@
    "ぎゅう"
   ],
   "wrong_meanings": [
-   "quiet",
-   "special",
-   "simple, easy"
+   "sure, certain",
+   "nature, natural",
+   "perfect, complete"
   ],
   "mixed": [],
   "gap": {
-   "passage": "c3f98785f64d2093",
-   "start": 10,
-   "end": 11,
+   "passage": "a97fdddbd63b85ac",
+   "start": 0,
+   "end": 1,
    "answer": "急",
    "others": [
     {
-     "form": "静か",
+     "form": "確か",
      "why": null
     },
     {
-     "form": "特別",
+     "form": "自然",
      "why": null
     },
     {
-     "form": "簡単",
+     "form": "完全",
      "why": null
     }
    ]
@@ -306,8 +306,8 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "I, me",
-   "you",
-   "everyone"
+   "everyone",
+   "teacher, doctor"
   ],
   "mixed": [],
   "gap": {
@@ -321,11 +321,11 @@
      "why": null
     },
     {
-     "form": "お前",
+     "form": "みんな",
      "why": null
     },
     {
-     "form": "みんな",
+     "form": "先生",
      "why": null
     }
    ]
@@ -381,9 +381,9 @@
    "きっして"
   ],
   "wrong_meanings": [
-   "always, without exception",
    "probably, maybe",
-   "still, not yet"
+   "still, not yet",
+   "not very, not much"
   ],
   "mixed": [],
   "gap": {
@@ -393,15 +393,15 @@
    "answer": "決して",
    "others": [
     {
-     "form": "必ず",
-     "why": null
-    },
-    {
      "form": "たぶん",
      "why": null
     },
     {
      "form": "まだ",
+     "why": null
+    },
+    {
+     "form": "あまり",
      "why": null
     }
    ]
@@ -440,9 +440,9 @@
    }
   ],
   "gap": {
-   "passage": "e86a6fdb2ee7ed71",
-   "start": 9,
-   "end": 13,
+   "passage": "a96c065843d59e7b",
+   "start": 0,
+   "end": 4,
    "answer": "気に入り",
    "others": [
     {
@@ -554,9 +554,9 @@
    "おっど"
   ],
   "wrong_meanings": [
-   "wife",
    "father",
-   "older brother, elder brother"
+   "older brother, elder brother",
+   "mother"
   ],
   "mixed": [
    {
@@ -567,21 +567,21 @@
    }
   ],
   "gap": {
-   "passage": "c86147df33246a3f",
-   "start": 4,
-   "end": 5,
+   "passage": "592b632df8c49e21",
+   "start": 3,
+   "end": 4,
    "answer": "夫",
    "others": [
-    {
-     "form": "妻",
-     "why": null
-    },
     {
      "form": "父",
      "why": null
     },
     {
      "form": "兄",
+     "why": null
+    },
+    {
+     "form": "母",
      "why": null
     }
    ]
@@ -599,7 +599,7 @@
   "wrong_meanings": [
    "to give (to somebody else)",
    "to get, receive",
-   "to lend, to loan"
+   "to show"
   ],
   "mixed": [
    {
@@ -623,14 +623,14 @@
    "others": [
     {
      "form": "あげた",
-     "why": "あげる goes to somebody else. This food came to us, so she くれた it."
+     "why": "あげる is giving to somebody else. What is given to me or to us is くれる."
     },
     {
      "form": "もらった",
-     "why": "That makes her the one who got the food. She is the one who gave it."
+     "why": null
     },
     {
-     "form": "貸した",
+     "form": "見せた",
      "why": null
     }
    ]
@@ -691,26 +691,7 @@
    "well then"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "60ca537113507750",
-   "start": 0,
-   "end": 3,
-   "answer": "うわー",
-   "others": [
-    {
-     "form": "ねえ",
-     "why": null
-    },
-    {
-     "form": "ううん",
-     "why": null
-    },
-    {
-     "form": "じゃあ",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1265070",
@@ -853,27 +834,27 @@
    "じぜん"
   ],
   "wrong_meanings": [
-   "weather",
-   "the world, society",
-   "air, mood, atmosphere"
+   "animal, living creature",
+   "history",
+   "music"
   ],
   "mixed": [],
   "gap": {
-   "passage": "914a1540d7076bb6",
-   "start": 0,
-   "end": 2,
+   "passage": "45283d7e4560031d",
+   "start": 7,
+   "end": 9,
    "answer": "自然",
    "others": [
     {
-     "form": "天気",
+     "form": "動物",
      "why": null
     },
     {
-     "form": "世界",
+     "form": "歴史",
      "why": null
     },
     {
-     "form": "空気",
+     "form": "音楽",
      "why": null
     }
    ]
@@ -946,9 +927,9 @@
    "じっげん"
   ],
   "wrong_meanings": [
-   "experience",
    "research, study",
-   "practice, training"
+   "practice, training",
+   "study"
   ],
   "mixed": [],
   "gap": {
@@ -958,15 +939,15 @@
    "answer": "実験",
    "others": [
     {
-     "form": "経験",
-     "why": null
-    },
-    {
      "form": "研究",
      "why": null
     },
     {
      "form": "練習",
+     "why": null
+    },
+    {
+     "form": "勉強",
      "why": null
     }
    ]
@@ -1027,26 +1008,7 @@
    "phone, phone call"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "a89a47cfa324ea05",
-   "start": 0,
-   "end": 3,
-   "answer": "ネット",
-   "others": [
-    {
-     "form": "テレビ",
-     "why": null
-    },
-    {
-     "form": "ラジオ",
-     "why": null
-    },
-    {
-     "form": "電話",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1305440",
@@ -1161,7 +1123,7 @@
   "wrong_meanings": [
    "injury, wound",
    "weather",
-   "well, fine, lively, full of energy"
+   "work, job"
   ],
   "mixed": [],
   "gap": {
@@ -1179,7 +1141,7 @@
      "why": null
     },
     {
-     "form": "元気",
+     "form": "仕事",
      "why": null
     }
    ]
@@ -1200,14 +1162,14 @@
   ],
   "wrong_meanings": [
    "near, close, soon",
-   "many, numerous",
-   "big, wide (of a place)"
+   "big, wide (of a place)",
+   "cold (of weather)"
   ],
   "mixed": [],
   "gap": {
-   "passage": "5b854d88a5274d8f",
-   "start": 7,
-   "end": 9,
+   "passage": "bee162edfcffabdf",
+   "start": 8,
+   "end": 10,
    "answer": "遠い",
    "others": [
     {
@@ -1215,11 +1177,11 @@
      "why": null
     },
     {
-     "form": "多い",
+     "form": "広い",
      "why": null
     },
     {
-     "form": "広い",
+     "form": "寒い",
      "why": null
     }
    ]
@@ -1239,27 +1201,27 @@
    "おたかい"
   ],
   "wrong_meanings": [
-   "oneself, myself",
    "everyone",
-   "someone, somebody"
+   "nobody (with a negative)",
+   "not at all, totally (casual)"
   ],
   "mixed": [],
   "gap": {
-   "passage": "2ebd6f599a1d2500",
-   "start": 0,
-   "end": 3,
+   "passage": "633eb67ae2057ff5",
+   "start": 14,
+   "end": 17,
    "answer": "お互い",
    "others": [
-    {
-     "form": "自分",
-     "why": null
-    },
     {
      "form": "みんな",
      "why": null
     },
     {
-     "form": "誰か",
+     "form": "誰も",
+     "why": null
+    },
+    {
+     "form": "全然",
      "why": null
     }
    ]
@@ -1281,9 +1243,9 @@
   ],
   "mixed": [],
   "gap": {
-   "passage": "f7142bfd48770332",
-   "start": 1,
-   "end": 6,
+   "passage": "6c8530bea6a593ee",
+   "start": 4,
+   "end": 9,
    "answer": "ありがとう",
    "others": [
     {
@@ -1315,27 +1277,27 @@
    "おくれる"
   ],
   "wrong_meanings": [
-   "to run (on legs or wheels)",
+   "to end, to come to an end",
    "to stop",
-   "to fall, to fail (a test)"
+   "to change"
   ],
   "mixed": [],
   "gap": {
-   "passage": "2159235cf4d2db0b",
-   "start": 11,
-   "end": 14,
-   "answer": "流れて",
+   "passage": "f2654b57d114028f",
+   "start": 6,
+   "end": 9,
+   "answer": "流れた",
    "others": [
     {
-     "form": "走って",
-     "why": "走る is running on legs or wheels. What runs in the blood runs like water: 流れる."
-    },
-    {
-     "form": "止まって",
+     "form": "終わった",
      "why": null
     },
     {
-     "form": "落ちて",
+     "form": "止まった",
+     "why": null
+    },
+    {
+     "form": "変わった",
      "why": null
     }
    ]
@@ -1396,26 +1358,7 @@
    "sport, sports"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "3afac93f380d2951",
-   "start": 3,
-   "end": 7,
-   "answer": "ニュース",
-   "others": [
-    {
-     "form": "ドラマ",
-     "why": null
-    },
-    {
-     "form": "アニメ",
-     "why": null
-    },
-    {
-     "form": "スポーツ",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1183450",
@@ -1488,27 +1431,27 @@
    "おうわり"
   ],
   "wrong_meanings": [
-   "beginning",
-   "the rest, continuation",
-   "partway, on the way"
+   "beginning, start",
+   "middle, halfway",
+   "holiday, day off"
   ],
   "mixed": [],
   "gap": {
-   "passage": "cf0fd37f8ea94f54",
-   "start": 8,
-   "end": 11,
+   "passage": "10843dd5801f2acd",
+   "start": 5,
+   "end": 8,
    "answer": "終わり",
    "others": [
     {
-     "form": "始まり",
+     "form": "初め",
      "why": null
     },
     {
-     "form": "続き",
+     "form": "半ば",
      "why": null
     },
     {
-     "form": "途中",
+     "form": "休み",
      "why": null
     }
    ]
@@ -1591,7 +1534,7 @@
   "wrong_meanings": [
    "island",
    "building",
-   "country, home country"
+   "room, chamber"
   ],
   "mixed": [],
   "gap": {
@@ -1609,7 +1552,7 @@
      "why": null
     },
     {
-     "form": "国",
+     "form": "部屋",
      "why": null
     }
    ]
@@ -1630,26 +1573,7 @@
    "airplane, aeroplane"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "985c51ac6e52d4c9",
-   "start": 0,
-   "end": 2,
-   "answer": "バス",
-   "others": [
-    {
-     "form": "電車",
-     "why": null
-    },
-    {
-     "form": "タクシー",
-     "why": null
-    },
-    {
-     "form": "飛行機",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1533550",
@@ -1666,14 +1590,14 @@
   ],
   "wrong_meanings": [
    "worry",
-   "preparation, arrangements",
-   "promise, plans to meet"
+   "danger, peril",
+   "convenient, handy"
   ],
   "mixed": [],
   "gap": {
-   "passage": "425705cd15395d92",
-   "start": 5,
-   "end": 7,
+   "passage": "2e281eb868d06ded",
+   "start": 2,
+   "end": 4,
    "answer": "面倒",
    "others": [
     {
@@ -1681,11 +1605,11 @@
      "why": null
     },
     {
-     "form": "準備",
+     "form": "危険",
      "why": null
     },
     {
-     "form": "約束",
+     "form": "便利",
      "why": null
     }
    ]
@@ -1711,9 +1635,9 @@
   ],
   "mixed": [],
   "gap": {
-   "passage": "00f54ed49440e36a",
-   "start": 0,
-   "end": 2,
+   "passage": "498582d775c8beac",
+   "start": 3,
+   "end": 5,
    "answer": "お昼",
    "others": [
     {
@@ -1828,26 +1752,7 @@
    "chocolate"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "692291fb0b69b278",
-   "start": 0,
-   "end": 3,
-   "answer": "アイス",
-   "others": [
-    {
-     "form": "ケーキ",
-     "why": null
-    },
-    {
-     "form": "パン",
-     "why": null
-    },
-    {
-     "form": "チョコレート",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1013190",
@@ -1859,27 +1764,27 @@
   "passage": "26dabce92953a0d2",
   "wrong_readings": [],
   "wrong_meanings": [
-   "(not) as much as",
-   "until, as far as",
-   "only"
+   "about as",
+   "like, in the way of",
+   "like (casual)"
   ],
   "mixed": [],
   "gap": {
-   "passage": "a8668fd1423a179d",
-   "start": 9,
-   "end": 11,
+   "passage": "82cf15d112280442",
+   "start": 6,
+   "end": 8,
    "answer": "より",
    "others": [
     {
-     "form": "ほど",
-     "why": "In a comparison ほど needs a \"not\" after it: 私のほど大きくない, not as big as mine."
-    },
-    {
-     "form": "まで",
+     "form": "ぐらい",
      "why": null
     },
     {
-     "form": "だけ",
+     "form": "ように",
+     "why": null
+    },
+    {
+     "form": "みたいに",
      "why": null
     }
    ]
@@ -1900,14 +1805,14 @@
   ],
   "wrong_meanings": [
    "reason, grounds",
-   "cause, origin",
-   "result"
+   "result",
+   "method, way"
   ],
   "mixed": [],
   "gap": {
-   "passage": "086ce899b6cc350d",
-   "start": 18,
-   "end": 20,
+   "passage": "6d5da172191c2e51",
+   "start": 3,
+   "end": 5,
    "answer": "対象",
    "others": [
     {
@@ -1915,11 +1820,11 @@
      "why": null
     },
     {
-     "form": "原因",
+     "form": "結果",
      "why": null
     },
     {
-     "form": "結果",
+     "form": "方法",
      "why": null
     }
    ]
@@ -1977,7 +1882,7 @@
   "wrong_meanings": [
    "can give (to somebody else)",
    "can buy",
-   "can pay"
+   "to change, to alter"
   ],
   "mixed": [],
   "gap": {
@@ -1988,14 +1893,14 @@
    "others": [
     {
      "form": "あげられない",
-     "why": "あげる gives to somebody else. Here I'm the one who would get the minutes."
+     "why": null
     },
     {
      "form": "買えない",
      "why": null
     },
     {
-     "form": "払えない",
+     "form": "変えられない",
      "why": null
     }
    ]
@@ -2382,27 +2287,27 @@
    "まえ"
   ],
   "wrong_meanings": [
-   "counter for long things (pens, bottles)",
-   "counter for books",
-   "counter for small animals"
+   "time (三回, three times)",
+   "person, people",
+   "box, case"
   ],
   "mixed": [],
   "gap": {
-   "passage": "ecf9d64da554c792",
-   "start": 3,
-   "end": 4,
+   "passage": "3b9cf58b3aae5816",
+   "start": 5,
+   "end": 6,
    "answer": "枚",
    "others": [
     {
-     "form": "本",
-     "why": "本 counts long things: pens, bottles, umbrellas. A sheet of paper is flat."
+     "form": "回",
+     "why": null
     },
     {
-     "form": "冊",
-     "why": "冊 counts books and notebooks. Loose sheets are 枚."
+     "form": "人",
+     "why": null
     },
     {
-     "form": "匹",
+     "form": "箱",
      "why": null
     }
    ]
@@ -2542,27 +2447,27 @@
    "おねいします"
   ],
   "wrong_meanings": [
-   "thank you",
-   "I'm sorry",
-   "congratulations"
+   "thank you, I receive (this meal)",
+   "good night",
+   "farewell, adieu"
   ],
   "mixed": [],
   "gap": {
-   "passage": "6bff56243904f459",
-   "start": 5,
-   "end": 11,
+   "passage": "9b6400c259e8d056",
+   "start": 4,
+   "end": 10,
    "answer": "お願いします",
    "others": [
     {
-     "form": "ありがとうございます",
+     "form": "いただきます",
      "why": null
     },
     {
-     "form": "ごめんなさい",
+     "form": "おやすみなさい",
      "why": null
     },
     {
-     "form": "おめでとうございます",
+     "form": "さようなら",
      "why": null
     }
    ]
@@ -2726,9 +2631,9 @@
   "passage": "b608781cac13e21e",
   "wrong_readings": [],
   "wrong_meanings": [
-   "surely not, no way",
+   "almost, nearly",
    "probably, maybe",
-   "almost, nearly"
+   "always, usually"
   ],
   "mixed": [],
   "gap": {
@@ -2738,7 +2643,7 @@
    "answer": "まさに",
    "others": [
     {
-     "form": "まさか",
+     "form": "ほぼ",
      "why": null
     },
     {
@@ -2746,7 +2651,7 @@
      "why": null
     },
     {
-     "form": "ほぼ",
+     "form": "いつも",
      "why": null
     }
    ]
@@ -2875,26 +2780,7 @@
    "medicine"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "e0d220ac5c711039",
-   "start": 0,
-   "end": 3,
-   "answer": "タバコ",
-   "others": [
-    {
-     "form": "お酒",
-     "why": null
-    },
-    {
-     "form": "コーヒー",
-     "why": null
-    },
-    {
-     "form": "薬",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1242170",
@@ -2997,9 +2883,9 @@
    "どどく"
   ],
   "wrong_meanings": [
-   "to go home",
    "to send",
-   "to fall"
+   "to carry, to transport",
+   "to open"
   ],
   "mixed": [
    {
@@ -3010,21 +2896,21 @@
    }
   ],
   "gap": {
-   "passage": "ad8ced15a1d7e8c1",
-   "start": 10,
-   "end": 12,
-   "answer": "届く",
+   "passage": "d8d0edc7a627739c",
+   "start": 12,
+   "end": 16,
+   "answer": "届きます",
    "others": [
     {
-     "form": "帰る",
+     "form": "送ります",
      "why": null
     },
     {
-     "form": "送る",
+     "form": "運びます",
      "why": null
     },
     {
-     "form": "落ちる",
+     "form": "開けます",
      "why": null
     }
    ]
@@ -3044,27 +2930,27 @@
    "ふもん"
   ],
   "wrong_meanings": [
-   "company, corporation",
-   "meeting, conference",
-   "room, chamber"
+   "opinion, view",
+   "room, chamber",
+   "meeting, conference"
   ],
   "mixed": [],
   "gap": {
-   "passage": "c3cf5daeb78bad88",
-   "start": 4,
-   "end": 6,
+   "passage": "c3106d6427bba4d0",
+   "start": 7,
+   "end": 9,
    "answer": "部門",
    "others": [
     {
-     "form": "会社",
-     "why": null
-    },
-    {
-     "form": "会議",
+     "form": "意見",
      "why": null
     },
     {
      "form": "部屋",
+     "why": null
+    },
+    {
+     "form": "会議",
      "why": null
     }
    ]
@@ -3131,9 +3017,9 @@
    "まりょぐ"
   ],
   "wrong_meanings": [
-   "effort, exertion",
-   "violence, mayhem",
-   "physical strength"
+   "impressiveness",
+   "meaning, significance",
+   "echo, reverberation"
   ],
   "mixed": [],
   "gap": {
@@ -3143,15 +3029,15 @@
    "answer": "魔力",
    "others": [
     {
-     "form": "努力",
+     "form": "迫力",
      "why": null
     },
     {
-     "form": "暴力",
+     "form": "意味",
      "why": null
     },
     {
-     "form": "体力",
+     "form": "響き",
      "why": null
     }
    ]
@@ -3219,26 +3105,26 @@
   ],
   "wrong_meanings": [
    "kind, gentle",
-   "enjoyable, fun",
-   "right, correct"
+   "busy, occupied",
+   "interesting, funny"
   ],
   "mixed": [],
   "gap": {
-   "passage": "aa03bf5b44bdc61f",
-   "start": 7,
-   "end": 10,
-   "answer": "厳しく",
+   "passage": "6cbb40e4264a8a04",
+   "start": 5,
+   "end": 8,
+   "answer": "厳しい",
    "others": [
     {
-     "form": "優しく",
+     "form": "優しい",
      "why": null
     },
     {
-     "form": "楽しく",
+     "form": "忙しい",
      "why": null
     },
     {
-     "form": "正しく",
+     "form": "面白い",
      "why": null
     }
    ]
@@ -3258,9 +3144,9 @@
    "しゆう"
   ],
   "wrong_meanings": [
-   "free of charge",
    "famous, well-known",
-   "well, healthy"
+   "well, healthy",
+   "happy, happiness"
   ],
   "mixed": [],
   "gap": {
@@ -3270,15 +3156,15 @@
    "answer": "自由",
    "others": [
     {
-     "form": "無料",
-     "why": "無料 is free as in \"costs nothing\". A ticket can be 無料, a person can't."
-    },
-    {
      "form": "有名",
      "why": null
     },
     {
      "form": "元気",
+     "why": null
+    },
+    {
+     "form": "幸せ",
      "why": null
     }
    ]
@@ -3355,27 +3241,27 @@
    "しんよう"
   ],
   "wrong_meanings": [
-   "reason, grounds",
-   "preparation, arrangements",
-   "introduction, presentation"
+   "reservation, appointment",
+   "cleaning, sweeping",
+   "inspection, study by observation"
   ],
   "mixed": [],
   "gap": {
-   "passage": "3e529fadbbca3fef",
-   "start": 6,
-   "end": 8,
+   "passage": "6c51a3abd141bcdd",
+   "start": 8,
+   "end": 10,
    "answer": "利用",
    "others": [
     {
-     "form": "理由",
+     "form": "予約",
      "why": null
     },
     {
-     "form": "準備",
+     "form": "掃除",
      "why": null
     },
     {
-     "form": "紹介",
+     "form": "見学",
      "why": null
     }
    ]
@@ -3603,26 +3489,7 @@
    "hello (on the phone)"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "4160c091a9945fab",
-   "start": 0,
-   "end": 2,
-   "answer": "ふふ",
-   "others": [
-    {
-     "form": "ええと",
-     "why": null
-    },
-    {
-     "form": "やれやれ",
-     "why": null
-    },
-    {
-     "form": "もしもし",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1009020",
@@ -3634,27 +3501,27 @@
   "passage": "fc53028145b1d317",
   "wrong_readings": [],
   "wrong_meanings": [
-   "why",
-   "of course, certainly",
-   "finally, at last"
+   "actually",
+   "as I thought, after all",
+   "but, however"
   ],
   "mixed": [],
   "gap": {
-   "passage": "0eba5bf59621e2e8",
-   "start": 3,
-   "end": 7,
+   "passage": "b7e16ac63e97cc38",
+   "start": 0,
+   "end": 4,
    "answer": "どうやら",
    "others": [
     {
-     "form": "どうして",
+     "form": "実は",
      "why": null
     },
     {
-     "form": "もちろん",
+     "form": "やっぱり",
      "why": null
     },
     {
-     "form": "やっと",
+     "form": "でも",
      "why": null
     }
    ]
@@ -3716,13 +3583,13 @@
   "wrong_meanings": [
    "in front; before",
    "back, behind",
-   "above, on top"
+   "back, reverse side"
   ],
   "mixed": [],
   "gap": {
-   "passage": "8719be7ce6dee25e",
-   "start": 7,
-   "end": 8,
+   "passage": "cccc2b59ec0a3f0c",
+   "start": 2,
+   "end": 3,
    "answer": "横",
    "others": [
     {
@@ -3734,7 +3601,7 @@
      "why": null
     },
     {
-     "form": "上",
+     "form": "裏",
      "why": null
     }
    ]
@@ -3754,19 +3621,19 @@
    "そく"
   ],
   "wrong_meanings": [
-   "language; word",
+   "king, ruler",
    "style; ceremony",
-   "city"
+   "period, epoch"
   ],
   "mixed": [],
   "gap": {
-   "passage": "3ba09d6ff942280f",
-   "start": 9,
-   "end": 10,
+   "passage": "436493a830d80cb6",
+   "start": 3,
+   "end": 4,
    "answer": "族",
    "others": [
     {
-     "form": "語",
+     "form": "王",
      "why": null
     },
     {
@@ -3774,7 +3641,7 @@
      "why": null
     },
     {
-     "form": "市",
+     "form": "時代",
      "why": null
     }
    ]
@@ -3795,25 +3662,6 @@
    "test, exam"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "8900506054325e52",
-   "start": 5,
-   "end": 8,
-   "answer": "レベル",
-   "others": [
-    {
-     "form": "ラベル",
-     "why": null
-    },
-    {
-     "form": "ルール",
-     "why": null
-    },
-    {
-     "form": "テスト",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  }
 ]

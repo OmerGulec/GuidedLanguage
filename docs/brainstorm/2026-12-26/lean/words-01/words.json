@@ -145,6 +145,62 @@
      "english": "Have you ever been to Asia?",
      "start": 9,
      "end": 11
+    },
+    {
+     "passage": "14106dfd86947853",
+     "text": "ローマに行ったことある？",
+     "english": "Have you ever been to Rome?",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "8db89aee5e3398fe",
+     "text": "それはそうと、ヨーロッパには行ったことある？",
+     "english": "By the way, have you ever been to Europe?",
+     "start": 19,
+     "end": 21
+    },
+    {
+     "passage": "c212ca6e735a8d3a",
+     "text": "UFO見たことある？",
+     "english": "Have you ever seen a UFO?",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "a34300b8fb1c0e7e",
+     "text": "私は彼に言いたいことがある。",
+     "english": "I have something that I want to say to him.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "06a757f25261bdf1",
+     "text": "食べたことあるの？",
+     "english": "Have you ever eaten that?",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "1097b355240fe6a6",
+     "text": "私にできることはありませんか。",
+     "english": "Is there anything I can do for you?",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "f007d0ccb72a20c1",
+     "text": "やったことあるの？",
+     "english": "Have you ever done it?",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "8e48fd0e2225f648",
+     "text": "今あるものでやるしかないですよ。",
+     "english": "You will just have to do with what you've got.",
+     "start": 1,
+     "end": 3
     }
    ]
   },
@@ -209,6 +265,62 @@
      "english": "I've also become fond of you.",
      "start": 6,
      "end": 8
+    },
+    {
+     "passage": "a027479862321f0a",
+     "text": "日本はどうなるだろう？",
+     "english": "What will become of Japan?",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "d453e19f97f4a911",
+     "text": "彼がどうなったか知らない。",
+     "english": "I don't know what has become of him.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "aefa2b6defb7de60",
+     "text": "彼はその後どうなったのですか。",
+     "english": "What has become of him?",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "a0974005e4c4e5d7",
+     "text": "メアリーはチャールズがとても好きになった。",
+     "english": "Mary has become very fond of Charles.",
+     "start": 17,
+     "end": 19
+    },
+    {
+     "passage": "ad2a1c9d286a4454",
+     "text": "いい話になるといいね。",
+     "english": "If it turns into a good story, that would be good.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "082d615a408264fa",
+     "text": "由美は先生になるでしょう。",
+     "english": "Yumi will become a teacher.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "c9e4627d70d6f300",
+     "text": "その子はニュートンのような人になりたがっている。",
+     "english": "The boy wants to become a Newton.",
+     "start": 15,
+     "end": 17
+    },
+    {
+     "passage": "182d6b1db358929d",
+     "text": "友達になってくれない？",
+     "english": "Do you want to become friends?",
+     "start": 3,
+     "end": 5
     }
    ]
   },
@@ -332,6 +444,62 @@
      "passage": "63667e6d728ac9a1",
      "text": "それは、そうでしょう。",
      "english": "That's pretty normal.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "1902333ad65fdaba",
+     "text": "そう思いますか。",
+     "english": "So that's what you think.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "f384d15bedfd654e",
+     "text": "そうですか、良かったです！",
+     "english": "Alright, that's good to hear!",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "8f0240a70fa3fa92",
+     "text": "昔はそうだったよ。",
+     "english": "That's how things used to be.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "7ba5033c950f887a",
+     "text": "そう、あれが僕の家だよ。",
+     "english": "Yes, that's my house.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "ba090fd6d9bace32",
+     "text": "「これって、お前の？」「そうよ。それは、私のよ」",
+     "english": "\"Is this yours?\" \"Yes, that's mine.\"",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "b335df656a21fc66",
+     "text": "実は、私もそう思った。",
+     "english": "Actually, that's what I thought.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "8c5e61dddccfdccb",
+     "text": "そう言えばそうだ。",
+     "english": "Now that you say it, I think you're right.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "0bcc74ba3f78a2e1",
+     "text": "それならそうと、どうして教えてくれなかったの？",
+     "english": "If that's the case, why didn't you tell me these things?",
      "start": 4,
      "end": 6
     }
@@ -631,6 +799,62 @@
      "english": "That sounds good to me.",
      "start": 3,
      "end": 5
+    },
+    {
+     "passage": "fde9c2c6bfd95c0c",
+     "text": "行っていいって。",
+     "english": "They said it was ok to go.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "08d9926659a09c73",
+     "text": "そう思っていいと思います。",
+     "english": "I think thinking like that is fine.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "317bfcf48706f1e8",
+     "text": "いいことをしたね。",
+     "english": "You have done a good deed.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "02d4ffd28f25d436",
+     "text": "食べないでいいよ。",
+     "english": "It's OK not to eat it.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "81428cc9e97bdb6e",
+     "text": "やりたくないんなら、それはそれでいいよ。",
+     "english": "If you don't want to do it, that's OK.",
+     "start": 16,
+     "end": 18
+    },
+    {
+     "passage": "a314409c94e7b1ac",
+     "text": "彼女は人がいい。",
+     "english": "She is good-natured.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "0210c89de9bd5950",
+     "text": "彼はいい人です。",
+     "english": "He's a good person.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "5a31aa7837f7d52e",
+     "text": "私、いい人じゃないから。",
+     "english": "I'm not a good person.",
+     "start": 2,
+     "end": 4
     }
    ]
   },
@@ -726,6 +950,62 @@
      "english": "Do you like Japan?",
      "start": 3,
      "end": 5
+    },
+    {
+     "passage": "73173fe84ea721d0",
+     "text": "好きにしてください。",
+     "english": "Do as you like.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "95244cde4c702edc",
+     "text": "日本が好きなのかな？",
+     "english": "Does he like Japan?",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "911a4256c91a7813",
+     "text": "私は中国が好きです。",
+     "english": "I like China.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "fb733dc4cff7270a",
+     "text": "好きにはなれなかった。",
+     "english": "I didn't like it.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "d8ace82336bc3a2b",
+     "text": "「好きです」とトニーは言った。",
+     "english": "Tony said, \"I like it.\"",
+     "start": 1,
+     "end": 3
+    },
+    {
+     "passage": "d32f395adfb32483",
+     "text": "トムなんか好きでもない。",
+     "english": "I don't even like Tom.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "8096afffb8d8dfab",
+     "text": "それが好きなんでしょう？",
+     "english": "You like it, don't you?",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "2bbe2a7a3ed44bcb",
+     "text": "彼は好きだった。",
+     "english": "He liked it.",
+     "start": 2,
+     "end": 4
     }
    ]
   },
@@ -921,6 +1201,62 @@
      "english": "Is Tom there?",
      "start": 6,
      "end": 8
+    },
+    {
+     "passage": "a580af87686d116a",
+     "text": "ここに子供がいます。",
+     "english": "There are children here.",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "passage": "753c60bedf293561",
+     "text": "まだそこにいるの？",
+     "english": "Are you still there?",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "93b426e7e0fae680",
+     "text": "私もそこにいました。",
+     "english": "I was there, too.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "6d341af13746ee89",
+     "text": "トムはもうそこにいる？",
+     "english": "Is Tom there yet?",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "6e1759a19bbafab2",
+     "text": "３時間はそこにいたよ。",
+     "english": "We were there for three hours.",
+     "start": 7,
+     "end": 8
+    },
+    {
+     "passage": "6fde8914dd08875b",
+     "text": "彼女がそこにいたのは確かだ。",
+     "english": "That she was there is certain.",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "passage": "ec5a6241cffa312d",
+     "text": "彼がそこにいるかもしれない。",
+     "english": "He may be there.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "f91fdeb6911a03e8",
+     "text": "そこにいなかったから知らないよ。",
+     "english": "I don't know because I wasn't there.",
+     "start": 3,
+     "end": 4
     }
    ]
   },
@@ -1547,6 +1883,62 @@
      "english": "Somehow I just can't work up any desire to study.",
      "start": 0,
      "end": 3
+    },
+    {
+     "passage": "08dbba7681f69888",
+     "text": "何か最近、食べる気が起きないのですよ。",
+     "english": "Somehow I just haven't felt like eating lately.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "d4485f7eedb1080b",
+     "text": "ええ、すごい！何かつながっていますねえ",
+     "english": "Whoa, amazing! You must be connected somehow",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "ffdb992b22820fab",
+     "text": "とりあえずは何かあってもなんとか対応できそうです。",
+     "english": "For now, I think I could manage somehow if anything happened.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "a0cf76654def208f",
+     "text": "お盆ですが何か帰省のないお盆は夏休み感が薄いです。",
+     "english": "It is, but somehow an Obon without a trip back home doesn't feel much like summer vacation.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "c25b96b72f8d453d",
+     "text": "ジュースは本物とは何か違いますよね。",
+     "english": "The juice is somehow different from the real thing, isn't it.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "8e8d8d24505a91c0",
+     "text": "何かコツを掴んだんでしょうか？",
+     "english": "Did you get the knack of it somehow?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "bf99d51ae93d3d23",
+     "text": "わ、私も！ 何かお手伝いします！！",
+     "english": "M-Me too! I'll help somehow!!",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "98a9c9dd12de0114",
+     "text": "何かだんだん散らかってしまって",
+     "english": "Somehow things gradually get messy",
+     "start": 0,
+     "end": 2
     }
    ]
   },
@@ -1611,6 +2003,62 @@
      "english": "Maybe Mary isn't like that.",
      "start": 7,
      "end": 10
+    },
+    {
+     "passage": "15c6cdbb118dca16",
+     "text": "私はそんな言い方しないけどね。",
+     "english": "I wouldn't say it like that.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "812997b4c496c5d1",
+     "text": "そんなのでいいと思ってるの？",
+     "english": "You want to leave it like that?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "da82683a5f8daaf3",
+     "text": "そんなの見たことない。",
+     "english": "I haven't seen anything like that.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "e9aacc36ec1346ab",
+     "text": "彼のことそんなに好きじゃないの。",
+     "english": "I don't really like him.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "e57c94fab93235b0",
+     "text": "トムはそんなことはしないだろう。",
+     "english": "Tom wouldn't do a thing like that.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "e12802b11f1d8715",
+     "text": "そんなもんだと思っていたよ。",
+     "english": "I thought it was something like that.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "787eed8bf246c035",
+     "text": "そんな人だとは思わなかった。",
+     "english": "I didn't think he was that kind of person.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "d72a169340be1c38",
+     "text": "そんなことないですよ。何でも食べますから。",
+     "english": "Not hardly. He eats like a goat.",
+     "start": 0,
+     "end": 3
     }
    ]
   },
@@ -1639,6 +2087,62 @@
      "passage": "441818362deaea23",
      "text": "そうですね。欲しいものは特にないです。",
      "english": "That's right, I don't really have anything I particularly want.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "18c80154854a8bac",
+     "text": "そうですね、テレビを見たりしますね。",
+     "english": "Well, I watch television.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "a8a5ccc119d3578c",
+     "text": "そうですね、うん。わかんないけど。",
+     "english": "That's it, isn't it. Yeah. I don't really get it though.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "9d8c4441189a62b0",
+     "text": "そうですね、正直に言うと全然気に入りません。",
+     "english": "Well, to be frank, I don't like it at all.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "851717cdd0b1bea5",
+     "text": "そうですね、パンを焼いたりします。",
+     "english": "Well, I bake bread.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "d6c9df6849c00eb6",
+     "text": "そうですね。毎日練習する事が必要ですよ。",
+     "english": "Yes, you need to practice every day.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "117d626c6b4ac8fa",
+     "text": "そうですね、部屋を掃除したりします。",
+     "english": "Well, I clean the rooms.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "bfd62ab4627d5849",
+     "text": "そうですね、私としては、あまり好みません。",
+     "english": "Well, personally, I don't really care for it.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "3472278375bab292",
+     "text": "そうですね。バスでおよそ２時間ぐらいかかります。",
+     "english": "Let me see. It takes about two hours by bus.",
      "start": 0,
      "end": 5
     }
@@ -1840,6 +2344,62 @@
      "english": "He had already gone.",
      "start": 2,
      "end": 4
+    },
+    {
+     "passage": "142bce8c7cc34899",
+     "text": "もう行かねばなりません。",
+     "english": "I have to leave now.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "576e46ccdae52460",
+     "text": "彼はもう行ってしまったのかしら。",
+     "english": "Has he gone already?",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "b7871350c243395f",
+     "text": "もう行っていいですよ。",
+     "english": "You can go now, sir.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "08e8d6bbfff3600b",
+     "text": "もう行った方がいいと思うんですけど。",
+     "english": "It seems to me that we should go now.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "91d530fecc59f366",
+     "text": "もう食べました。",
+     "english": "I already ate.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "c56d2488aa8142c3",
+     "text": "もうボストンにいるの？",
+     "english": "Are you already in Boston?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "0dabc552059b0f86",
+     "text": "トムならそれ、もうできるよ。",
+     "english": "Tom can already do that.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "c01fa7186735acd6",
+     "text": "もう分かってたよ。",
+     "english": "I already knew this.",
+     "start": 0,
+     "end": 2
     }
    ]
   },
@@ -1868,6 +2428,62 @@
      "passage": "73f479ec4d98b86f",
      "text": "はい、好きです。",
      "english": "Yes, I love this.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "87b75c6e5d665fbe",
+     "text": "はい。できます。",
+     "english": "Yes, I can.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "7d564b48db46ee5f",
+     "text": "はい、分かりました。",
+     "english": "Yes, I've understood.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "4eaeb460a943d4a2",
+     "text": "はい、何ですか。",
+     "english": "Yes, what is it?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "e24830a2ce0361ab",
+     "text": "「本当？」「はい、本当です」",
+     "english": "\"Really?\" \"Yes, really.\"",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "54ecd7b7543df561",
+     "text": "はい、そうです。あなたは中野さんですか。",
+     "english": "Yes, I am. Are you Mr Nakano?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "005b4f622b9374dd",
+     "text": "はい知っています。",
+     "english": "Yes, I know.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "3169030faf08d751",
+     "text": "はい、彼女は家にいます。",
+     "english": "Yes, she's at home.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "9c372083c6131f5c",
+     "text": "はい。トニーが持っていましたよ。",
+     "english": "Yes. Tony had it.",
      "start": 0,
      "end": 2
     }
@@ -2097,6 +2713,62 @@
      "english": "Tom looks happy today.",
      "start": 0,
      "end": 2
+    },
+    {
+     "passage": "84baf64d63643dad",
+     "text": "今日はバレンタインだよ。",
+     "english": "Today is Valentine's Day.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "10d4451697752d18",
+     "text": "私は今日することが無い。",
+     "english": "I have nothing to do today.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "a4d3ef02e8c227fa",
+     "text": "今日は行かないほうがよい。",
+     "english": "You'd better not go today.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "4e6fee2d330861f4",
+     "text": "それは今日しなくてもいいよ。",
+     "english": "You don't have to do that today.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "090682816cc76264",
+     "text": "今日のことはなかったことにしよう。",
+     "english": "Let's forget about what happened today.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "4e677661d5857a7d",
+     "text": "今日は食べたいだけ食べていいよ。",
+     "english": "Today you can eat as much as you want.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "4fd54855321747a2",
+     "text": "今日はこのくらいにしておこう。",
+     "english": "That's enough for today.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "38459be955bafa4f",
+     "text": "私は今日東京にいます。",
+     "english": "I am in Tokyo today.",
+     "start": 2,
+     "end": 4
     }
    ]
   },

@@ -46,8 +46,8 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "to be, there is (of people and animals)",
-   "to become, to turn into",
-   "to do"
+   "to understand",
+   "to change"
   ],
   "mixed": [
    {
@@ -58,21 +58,21 @@
    }
   ],
   "gap": {
-   "passage": "14b497f3d255afa3",
+   "passage": "1097b355240fe6a6",
    "start": 8,
    "end": 10,
-   "answer": "ある",
+   "answer": "あり",
    "others": [
     {
-     "form": "いる",
-     "why": "行ったこと, having gone, is a thing and not somebody alive, so it's ある."
-    },
-    {
-     "form": "なる",
+     "form": "い",
      "why": null
     },
     {
-     "form": "する",
+     "form": "わかり",
+     "why": null
+    },
+    {
+     "form": "変わり",
      "why": null
     }
    ]
@@ -128,27 +128,27 @@
   "passage": "0d36a2d33579561f",
   "wrong_readings": [],
   "wrong_meanings": [
-   "to do",
-   "can be seen, to look, seem",
-   "to be, there is"
+   "to meet, to see (somebody)",
+   "to hear, to listen",
+   "to ask (a favour)"
   ],
   "mixed": [],
   "gap": {
-   "passage": "9eb13fd51da7006c",
-   "start": 5,
-   "end": 11,
-   "answer": "なっちゃった",
+   "passage": "082d615a408264fa",
+   "start": 6,
+   "end": 8,
+   "answer": "なる",
    "others": [
     {
-     "form": "しちゃった",
-     "why": "忘れっぽくする would be making somebody forgetful. You turned forgetful yourself, so it's なる."
-    },
-    {
-     "form": "見えちゃった",
+     "form": "会う",
      "why": null
     },
     {
-     "form": "いちゃった",
+     "form": "聞く",
+     "why": null
+    },
+    {
+     "form": "頼む",
      "why": null
     }
    ]
@@ -224,27 +224,27 @@
   "passage": "b02f9d550621b17c",
   "wrong_readings": [],
   "wrong_meanings": [
-   "like this, this way",
-   "how",
-   "already, now, any more"
+   "well, fine, lively, full of energy",
+   "quiet",
+   "liked, to like"
   ],
   "mixed": [],
   "gap": {
-   "passage": "b82b4925fdd80f90",
-   "start": 0,
-   "end": 2,
+   "passage": "8f0240a70fa3fa92",
+   "start": 2,
+   "end": 4,
    "answer": "そう",
    "others": [
     {
-     "form": "こう",
-     "why": "こう is 'like this', for something you're showing. Agreeing with what somebody said is そう."
-    },
-    {
-     "form": "どう",
+     "form": "元気",
      "why": null
     },
     {
-     "form": "もう",
+     "form": "静か",
+     "why": null
+    },
+    {
+     "form": "好き",
      "why": null
     }
    ]
@@ -261,8 +261,8 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "this, this one",
-   "which (of three or more)",
-   "there, that place"
+   "letter, note",
+   "phone, phone call"
   ],
   "mixed": [],
   "gap": {
@@ -273,14 +273,14 @@
    "others": [
     {
      "form": "これ",
-     "why": "これ would be 'this', something by me. The English says 'that'."
-    },
-    {
-     "form": "どれ",
      "why": null
     },
     {
-     "form": "そこ",
+     "form": "手紙",
+     "why": null
+    },
+    {
+     "form": "電話",
      "why": null
     }
    ]
@@ -293,34 +293,15 @@
   "accent": 0,
   "means": "that, the",
   "hook": "その needs its noun: その本 (そのほん), that book by you. それ stands alone.",
-  "passage": "a6d90c6522850ea4",
+  "passage": "20cec3972303e204",
   "wrong_readings": [],
   "wrong_meanings": [
    "this",
-   "which",
-   "what kind of"
+   "this sort of, this kind of",
+   "new, novel"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "45206bf3cd3da40a",
-   "start": 0,
-   "end": 2,
-   "answer": "その",
-   "others": [
-    {
-     "form": "この",
-     "why": "この would be this way of talking, my own or one I'm showing you. Yours is その."
-    },
-    {
-     "form": "どの",
-     "why": null
-    },
-    {
-     "form": "どんな",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1483070",
@@ -460,14 +441,14 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "bad, sorry, my fault",
-   "new, novel",
-   "high, tall, expensive"
+   "young, youthful",
+   "strong, good at"
   ],
   "mixed": [],
   "gap": {
-   "passage": "e727829fe90f5b00",
-   "start": 3,
-   "end": 5,
+   "passage": "0210c89de9bd5950",
+   "start": 2,
+   "end": 4,
    "answer": "いい",
    "others": [
     {
@@ -475,11 +456,11 @@
      "why": null
     },
     {
-     "form": "新しい",
+     "form": "若い",
      "why": null
     },
     {
-     "form": "高い",
+     "form": "強い",
      "why": null
     }
    ]
@@ -543,8 +524,8 @@
   ],
   "wrong_meanings": [
    "to dislike, hate",
-   "good at, skilful",
-   "famous, well-known"
+   "worry, concern",
+   "necessary, needed"
   ],
   "mixed": [],
   "gap": {
@@ -558,11 +539,11 @@
      "why": null
     },
     {
-     "form": "上手",
+     "form": "心配",
      "why": null
     },
     {
-     "form": "有名",
+     "form": "必要",
      "why": null
     }
    ]
@@ -580,7 +561,7 @@
   "wrong_meanings": [
    "that, the",
    "that (over there)",
-   "which"
+   "white"
   ],
   "mixed": [],
   "gap": {
@@ -598,7 +579,7 @@
      "why": null
     },
     {
-     "form": "どの",
+     "form": "白い",
      "why": null
     }
    ]
@@ -614,9 +595,9 @@
   "passage": "bcf8d02cde72d3eb",
   "wrong_readings": [],
   "wrong_meanings": [
-   "thing (you do, say or know)",
    "place, location",
-   "time"
+   "movie, film",
+   "dream"
   ],
   "mixed": [
    {
@@ -627,21 +608,21 @@
    }
   ],
   "gap": {
-   "passage": "7e35b295a5600d71",
+   "passage": "969b752b2aea1467",
    "start": 3,
    "end": 5,
    "answer": "もの",
    "others": [
     {
-     "form": "こと",
-     "why": "What you eat is something you can pick up, so it's もの."
-    },
-    {
      "form": "場所",
      "why": null
     },
     {
-     "form": "時間",
+     "form": "映画",
+     "why": null
+    },
+    {
+     "form": "夢",
      "why": null
     }
    ]
@@ -659,7 +640,7 @@
   "wrong_meanings": [
    "to be, there is (of things)",
    "to go",
-   "to become, to turn into"
+   "to sit (down), to have a seat"
   ],
   "mixed": [
    {
@@ -677,14 +658,14 @@
    "others": [
     {
      "form": "ある",
-     "why": "ある is for things. Tom is a person, so it's いる."
+     "why": null
     },
     {
      "form": "行く",
      "why": null
     },
     {
-     "form": "なる",
+     "form": "座る",
      "why": null
     }
    ]
@@ -856,31 +837,31 @@
   "accent": null,
   "means": "polite prefix",
   "hook": "茶 (ちゃ) is tea. お茶 (おちゃ) is tea said nicely: お only adds the manners.",
-  "passage": "f33ab15e815bc1d4",
+  "passage": "e8777991b951301f",
   "wrong_readings": [],
   "wrong_meanings": [
-   "un-, non-",
-   "each, every",
-   "new, neo-"
+   "big, very",
+   "the most, best",
+   "really, truly"
   ],
   "mixed": [],
   "gap": {
-   "passage": "af6a979115d5743e",
-   "start": 4,
-   "end": 5,
+   "passage": "f33ab15e815bc1d4",
+   "start": 2,
+   "end": 3,
    "answer": "お",
    "others": [
     {
-     "form": "不",
-     "why": null
+     "form": "大",
+     "why": "That asks what you love. お adds no meaning, only politeness."
     },
     {
-     "form": "毎",
-     "why": null
+     "form": "一番",
+     "why": "That asks what you like best. お adds no meaning, only politeness."
     },
     {
-     "form": "新",
-     "why": null
+     "form": "本当に",
+     "why": "That asks what you really like. お adds no meaning, only politeness."
     }
    ]
   }
@@ -1271,27 +1252,27 @@
    "ないか"
   ],
   "wrong_meanings": [
-   "someone, somebody",
-   "some day, once, some time ago",
-   "nothing, not anything"
+   "a little, a bit",
+   "not at all, totally (casual)",
+   "always, usually"
   ],
   "mixed": [],
   "gap": {
-   "passage": "60adc58fa8251932",
-   "start": 0,
-   "end": 2,
+   "passage": "c25b96b72f8d453d",
+   "start": 9,
+   "end": 11,
    "answer": "何か",
    "others": [
     {
-     "form": "誰か",
+     "form": "少し",
      "why": null
     },
     {
-     "form": "いつか",
+     "form": "全然",
      "why": null
     },
     {
-     "form": "何も",
+     "form": "いつも",
      "why": null
     }
    ]
@@ -1348,8 +1329,8 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "this sort of, this kind of",
-   "what kind of",
-   "same, identical"
+   "same, identical",
+   "strange, odd"
   ],
   "mixed": [],
   "gap": {
@@ -1360,14 +1341,14 @@
    "others": [
     {
      "form": "こんな",
-     "why": "こんな is 'like this', a way I'm showing you. The way you just talked is そんな."
-    },
-    {
-     "form": "どんな",
      "why": null
     },
     {
      "form": "同じ",
+     "why": null
+    },
+    {
+     "form": "変な",
      "why": null
     }
    ]
@@ -1384,14 +1365,14 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "no",
-   "I'm sorry, excuse me",
-   "thank you, thanks"
+   "I see, that's right!",
+   "no way, surely not"
   ],
   "mixed": [],
   "gap": {
-   "passage": "8f6591ecfede5094",
-   "start": 10,
-   "end": 15,
+   "passage": "d6c9df6849c00eb6",
+   "start": 0,
+   "end": 5,
    "answer": "そうですね",
    "others": [
     {
@@ -1399,11 +1380,11 @@
      "why": null
     },
     {
-     "form": "すみません",
+     "form": "なるほど",
      "why": null
     },
     {
-     "form": "ありがとう",
+     "form": "まさか",
      "why": null
     }
    ]
@@ -1421,11 +1402,11 @@
   "wrong_meanings": [
    "that, it",
    "that, that thing",
-   "which (of three or more)"
+   "there, that place"
   ],
   "mixed": [],
   "gap": {
-   "passage": "96574e9c8eb24625",
+   "passage": "c53e4913a6a56ee4",
    "start": 0,
    "end": 2,
    "answer": "これ",
@@ -1439,7 +1420,7 @@
      "why": null
     },
     {
-     "form": "どれ",
+     "form": "そこ",
      "why": null
     }
    ]
@@ -1504,7 +1485,7 @@
   "wrong_meanings": [
    "still; not yet",
    "again, also",
-   "immediately, at once"
+   "all the time, much, far"
   ],
   "mixed": [
    {
@@ -1515,21 +1496,21 @@
    }
   ],
   "gap": {
-   "passage": "1b4ca94e155c6f90",
-   "start": 3,
-   "end": 5,
+   "passage": "c56d2488aa8142c3",
+   "start": 0,
+   "end": 2,
    "answer": "もう",
    "others": [
     {
      "form": "まだ",
-     "why": "まだ is 'still' or 'not yet'. Tom has gone, so it's もう."
+     "why": null
     },
     {
      "form": "また",
      "why": null
     },
     {
-     "form": "すぐ",
+     "form": "ずっと",
      "why": null
     }
    ]
@@ -1546,12 +1527,12 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "no",
-   "come on, well now",
-   "hey"
+   "but, however",
+   "probably, maybe"
   ],
   "mixed": [],
   "gap": {
-   "passage": "08d676095ea163ed",
+   "passage": "3169030faf08d751",
    "start": 0,
    "end": 2,
    "answer": "はい",
@@ -1561,11 +1542,11 @@
      "why": null
     },
     {
-     "form": "さあ",
+     "form": "でも",
      "why": null
     },
     {
-     "form": "ねえ",
+     "form": "たぶん",
      "why": null
     }
    ]
@@ -1781,8 +1762,8 @@
   ],
   "wrong_meanings": [
    "tomorrow",
-   "yesterday",
-   "every day, daily"
+   "every day, daily",
+   "this week"
   ],
   "mixed": [],
   "gap": {
@@ -1796,11 +1777,11 @@
      "why": null
     },
     {
-     "form": "昨日",
+     "form": "毎日",
      "why": null
     },
     {
-     "form": "毎日",
+     "form": "今週",
      "why": null
     }
    ]

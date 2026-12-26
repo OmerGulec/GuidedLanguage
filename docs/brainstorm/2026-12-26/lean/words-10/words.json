@@ -65,6 +65,62 @@
      "english": "Your medicine is ready.",
      "start": 1,
      "end": 2
+    },
+    {
+     "passage": "ffa051ae08540e2a",
+     "text": "その薬はきいた。",
+     "english": "The medicine took effect.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "7466581031d5519e",
+     "text": "この薬はあなたのためになる。",
+     "english": "This medicine will do you good.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "1b7a5a408bc82f03",
+     "text": "彼は薬を飲んだ。",
+     "english": "He took medicine.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "dc31af9ac92fa696",
+     "text": "お薬、飲んでね。",
+     "english": "Take your medicine.",
+     "start": 1,
+     "end": 2
+    },
+    {
+     "passage": "20bbd6035a700344",
+     "text": "薬はもう飲んだの？",
+     "english": "Have you taken your medicine yet?",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "9015c13f9d907d41",
+     "text": "その薬を飲んでおいた方がいいよ。",
+     "english": "It is advisable for you to take the medicine.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "8f4177b2211554e3",
+     "text": "この薬を飲まないといけませんか。",
+     "english": "Do I have to take this medicine?",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "c219e783db868120",
+     "text": "できれば薬は飲みたくないのですが・・・。",
+     "english": "I'd rather not take any medicine if I can avoid it.",
+     "start": 4,
+     "end": 5
     }
    ]
   },
@@ -97,6 +153,62 @@
      "passage": "2856a92542d581a4",
      "text": "常に誰かに見られている気がします。",
      "english": "I feel like I'm always being watched.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "7849c42ac90ca549",
+     "text": "そのタイプの人は、常に成功するでしょう。",
+     "english": "A man of that cut will always succeed.",
+     "start": 9,
+     "end": 10
+    },
+    {
+     "passage": "947a2af32cbe0714",
+     "text": "彼女は常に彼女の夫を馬鹿にしている。",
+     "english": "She always makes a fool of her husband.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "b77f6d7864021434",
+     "text": "彼は常に約束を守る男だ。",
+     "english": "He always keeps his word.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "4103dd3a7b87daf6",
+     "text": "人は常に約束を守らなければならない。",
+     "english": "One must always keep one's promise.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "2f87152e3d2af123",
+     "text": "我々は常に自分の行動に気をつけなければならない。",
+     "english": "We should always be careful of what we do.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "a84915c2f088abe2",
+     "text": "私は常に学び続けています。",
+     "english": "I'm always learning something.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "b1ec072bfdbefdc9",
+     "text": "美しいことが良いことと常に同じとは限らない。",
+     "english": "The beautiful is not always the same as the good.",
+     "start": 11,
+     "end": 12
+    },
+    {
+     "passage": "ec862ffceb89bd83",
+     "text": "常に正しい事をせよ。",
+     "english": "Always do what is right.",
      "start": 0,
      "end": 1
     }
@@ -133,6 +245,62 @@
      "english": "My feelings underwent a change.",
      "start": 6,
      "end": 8
+    },
+    {
+     "passage": "ebe7d270568ed094",
+     "text": "彼はその変化に気がつかなかったが、私は気がついた。",
+     "english": "He didn't notice the change, but I did.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "26c318204005a2d3",
+     "text": "すべての言語は話されている限りは変化する。",
+     "english": "Every language continues to change as long as it is spoken.",
+     "start": 16,
+     "end": 18
+    },
+    {
+     "passage": "516ff70a6744e6ff",
+     "text": "彼女は彼に対する感情の変化を隠した。",
+     "english": "She concealed the change in her feelings toward him.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "cafc8d17b058a1cb",
+     "text": "彼の態度にはこれという変化は見られない。",
+     "english": "He's shown no appreciable change of attitude.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "c0724d755c9bffbf",
+     "text": "それ以来、日本には非常に多くの変化が起こった。",
+     "english": "Since then, a great deal of change has occurred in Japan.",
+     "start": 15,
+     "end": 17
+    },
+    {
+     "passage": "ed1c0b91ab288b17",
+     "text": "人々は変化を恐れる。",
+     "english": "People are afraid of change.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "0581ec02eacfeb78",
+     "text": "すぐに気候の変化に慣れます。",
+     "english": "You will soon get used to the change of climate.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "00b85b881869eef1",
+     "text": "最近社会に多くの変化があった。",
+     "english": "Society has seen a lot of change recently.",
+     "start": 8,
+     "end": 10
     }
    ]
   },
@@ -167,6 +335,48 @@
      "english": "He put up his hand to catch the ball.",
      "start": 6,
      "end": 10
+    },
+    {
+     "passage": "0a37a99c69103960",
+     "text": "包丁は上から刃を掴むように握って",
+     "english": "grip the knife from above just like holding the blade,",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "a69565b925ccf5cb",
+     "text": "牡牛を捕まえるには角をつかめ。",
+     "english": "To catch the bull, grab its horns.",
+     "start": 11,
+     "end": 14
+    },
+    {
+     "passage": "15a4aa2cedc07ff7",
+     "text": "結局のところ、彼の真意がつかめないでいる。",
+     "english": "In the end, I can't grasp his true motive.",
+     "start": 12,
+     "end": 15
+    },
+    {
+     "passage": "87599f719683f9de",
+     "text": "何かつかんだのか？",
+     "english": "Did you get a grasp of something?",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "5948acf070ac1d93",
+     "text": "それは面白そう。でもうまく麺をつかめるか心配です",
+     "english": "That sounds fun. But I'm worried about whether I could catch the noodles properly.",
+     "start": 15,
+     "end": 19
+    },
+    {
+     "passage": "a4749604063b1831",
+     "text": "顧客心理をぎゅっとつかんでますよね！",
+     "english": "They've really got a firm grip on customer psychology, haven't they!",
+     "start": 9,
+     "end": 12
     }
    ]
   },
@@ -403,6 +613,62 @@
      "english": "Tom is a good cook.",
      "start": 6,
      "end": 8
+    },
+    {
+     "passage": "0b9e1fdc6504db59",
+     "text": "彼女は料理が上手ではない。",
+     "english": "She isn't a good cook.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "cc74f1c1b71639eb",
+     "text": "トムもメアリーも料理がとても上手というわけではない。",
+     "english": "Both Tom and Mary aren't very good at cooking.",
+     "start": 14,
+     "end": 16
+    },
+    {
+     "passage": "91e9b87234b25ebb",
+     "text": "健二は英語を上手に話す。",
+     "english": "Kenji is a good speaker of English.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "844f9880308b8161",
+     "text": "英語で勉強するのが上手ですね。",
+     "english": "You're very good at your studies in English.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "13f184fd55c3de32",
+     "text": "お金は上手に使わなければならない。",
+     "english": "You must make good use of money.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "3f0df9a554237382",
+     "text": "彼はコーヒーを入れるのが上手だって知ってる？",
+     "english": "Do you know he is good at making coffee?",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "1486265f6663b480",
+     "text": "僕の母は料理が上手です。",
+     "english": "My mother is good at cooking.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "6bb67ad9231b3c95",
+     "text": "私の母は料理がとても上手です。",
+     "english": "My mother is a very good cook.",
+     "start": 10,
+     "end": 12
     }
    ]
   },
@@ -502,6 +768,62 @@
      "english": "There was something weird about the incident.",
      "start": 6,
      "end": 10
+    },
+    {
+     "passage": "33b3283a5e88ec04",
+     "text": "私がつくらないと、なんとなくですが",
+     "english": "As long as I'm not the one making it, somehow.",
+     "start": 9,
+     "end": 14
+    },
+    {
+     "passage": "458cecd475e0d1c0",
+     "text": "なんとなくね、みんなまたかーってなってますよね。",
+     "english": "Somehow everyone's like, \"Oh, again?\", aren't they?",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "a7dc9dc53106712b",
+     "text": "なんとなくやっぱりな、と思ってしまった。",
+     "english": "Somehow I found myself thinking, \"I knew it.\"",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "c8adc8da5b863eaf",
+     "text": "なんとなく、そんな気がするのだ。",
+     "english": "Somehow, I just had that feeling.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "ded951f14c422cbe",
+     "text": "作るのがなんとなく大変な気がして。",
+     "english": "They just seem like a lot of work to make, somehow.",
+     "start": 4,
+     "end": 9
+    },
+    {
+     "passage": "f827c772fffd7114",
+     "text": "いやまあ、ただなんとなく、なんだけどね",
+     "english": "Well, no, it was just sort of a feeling.",
+     "start": 7,
+     "end": 12
+    },
+    {
+     "passage": "974731004fd2dc86",
+     "text": "分からないけど、なんとなくそう感じる。",
+     "english": "I don't know, but somehow that's the feeling I get.",
+     "start": 8,
+     "end": 13
+    },
+    {
+     "passage": "1c7cf5cb6815fbdf",
+     "text": "なんとなくそれが一番覚えやすかったんですよね",
+     "english": "Somehow that was the easiest one to remember",
+     "start": 0,
+     "end": 5
     }
    ]
   },
@@ -640,6 +962,62 @@
      "english": "Forever we will change, forever we will learn.",
      "start": 19,
      "end": 21
+    },
+    {
+     "passage": "c88aa8d71a168604",
+     "text": "まだ学ぶことがたくさんあるんだよ。",
+     "english": "There's still a lot to learn.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "3e9dcde162a3ec74",
+     "text": "彼は誰からも何でも学ぼうとする。",
+     "english": "He is ready to learn anything from anybody.",
+     "start": 9,
+     "end": 12
+    },
+    {
+     "passage": "89c01b101ae6d39f",
+     "text": "毎日少しずつ学びなさい。",
+     "english": "Learn little by little every day.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "25ecb372c1d860d1",
+     "text": "人は教える事によって学ぶ。",
+     "english": "We learn by teaching.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "0692666a7e5fe10f",
+     "text": "毎日新しい何かを学ぶものだ。",
+     "english": "You learn something new every day.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "0b73242e0d553dd6",
+     "text": "彼女は新しいことを学びたがっている。",
+     "english": "She is curious to learn new things.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "bbd09317f3400ccb",
+     "text": "毎日、何かしら新しいことを学ぼうとしてるんだよ。",
+     "english": "I try to learn something new every day.",
+     "start": 13,
+     "end": 16
+    },
+    {
+     "passage": "947dd54f18187be8",
+     "text": "私は学びたいので、学校へ行く。",
+     "english": "I go to school because I want to learn.",
+     "start": 2,
+     "end": 4
     }
    ]
   },
@@ -743,6 +1121,20 @@
      "english": "War is destruction of human life.",
      "start": 9,
      "end": 11
+    },
+    {
+     "passage": "0ea68b916bc92248",
+     "text": "台風は破壊の跡を残して行った。",
+     "english": "The typhoon left behind a trail of destruction.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "f4864ec7b88a81cf",
+     "text": "熱帯雨林の破壊は環境に影響を及ぼす。",
+     "english": "The destruction of the rainforests affects our environment.",
+     "start": 5,
+     "end": 7
     }
    ]
   },
@@ -909,6 +1301,62 @@
      "english": "Can you speak more clearly?",
      "start": 3,
      "end": 7
+    },
+    {
+     "passage": "c60f4ed49120b9c1",
+     "text": "はっきり言ってぼくは彼がきらいだ。",
+     "english": "To put it clearly, I don't like him.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "30f58f302da0e78c",
+     "text": "大きな声ではっきりと言いなさい。",
+     "english": "Say it clearly in a loud voice.",
+     "start": 5,
+     "end": 9
+    },
+    {
+     "passage": "76c86f58e65f20ae",
+     "text": "ゆっくりはっきりと話しなさい。",
+     "english": "Speak slowly and clearly.",
+     "start": 4,
+     "end": 8
+    },
+    {
+     "passage": "7a93f78146dd55a4",
+     "text": "今日は山がはっきり見える。",
+     "english": "Today I can see the mountain clearly.",
+     "start": 5,
+     "end": 9
+    },
+    {
+     "passage": "5e41106314b04a96",
+     "text": "彼は彼女のいう意味をはっきり理解した。",
+     "english": "He grasped her meaning clearly.",
+     "start": 10,
+     "end": 14
+    },
+    {
+     "passage": "c5d51e6b9eba2e2e",
+     "text": "皆が聞こえるようにはっきりと話しなさい。",
+     "english": "Speak clearly so that everyone may hear you.",
+     "start": 9,
+     "end": 13
+    },
+    {
+     "passage": "6d0f23bb5c0eefc1",
+     "text": "自分の考えをはっきり言いなさい。",
+     "english": "Express your idea clearly.",
+     "start": 6,
+     "end": 10
+    },
+    {
+     "passage": "9be86adf21aad78e",
+     "text": "この地域では星がはっきり見える。",
+     "english": "Stars can be seen clearly in this area.",
+     "start": 8,
+     "end": 12
     }
    ]
   },
@@ -1006,6 +1454,62 @@
      "passage": "d6b32f69cfd7603d",
      "text": "根掘り葉掘り聞いてごめん。",
      "english": "Sorry for bombarding you with so many questions.",
+     "start": 9,
+     "end": 12
+    },
+    {
+     "passage": "8c9fec85c0b0abcb",
+     "text": "本当にゴメンよ。",
+     "english": "I'm very sorry.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "bc1c4da57bcb2eba",
+     "text": "ごめん、何か言った？",
+     "english": "I'm sorry, did you say something?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "8f6eb1b9d4b04ef4",
+     "text": "ごめん。そんなつもりじゃなかったの。",
+     "english": "I'm sorry. I didn't mean to.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "05145aa2177d4f6e",
+     "text": "ごめん、知らなかったんだ。",
+     "english": "Sorry, I didn't know.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "b33514cf8707e262",
+     "text": "ごめん、タイポが多くて。",
+     "english": "Sorry for all the typos.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "37c2ea5d0884e250",
+     "text": "ごめん。時間がないんだ。",
+     "english": "Sorry. I don't have time.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "74074fe44237ae91",
+     "text": "ごめん。行かなくっちゃ。仕事があるの。",
+     "english": "Sorry, I must go. I’ve got work to do.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "ec03d503cd922c8b",
+     "text": "君の言うとおりだ。ごめん。",
+     "english": "You're right, I'm sorry.",
      "start": 9,
      "end": 12
     }
@@ -1178,6 +1682,62 @@
      "english": "Tom has a short temper.",
      "start": 5,
      "end": 7
+    },
+    {
+     "passage": "d7c162ced0b60b2e",
+     "text": "あの犬はしっぽが短い。",
+     "english": "That dog has a short tail.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "c0fb14dd21bc450b",
+     "text": "一日はとても短いです。",
+     "english": "A single day is very short.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "aa7ced2ac14bef96",
+     "text": "マーガレットは短くメグと呼ばれている。",
+     "english": "Margaret is called Meg for short.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "7ec67e78eaa604cd",
+     "text": "短い間に、いろんなことがありました。",
+     "english": "A lot happened in a short time.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "2739f0a01a1ff8af",
+     "text": "私は気が短いし、口も軽い男だ。",
+     "english": "I'm short-tempered, and a loose-tongued man.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "3095cba0bbe89032",
+     "text": "人生なんて短い。",
+     "english": "How short life is!",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "89e4c4017e2d9cee",
+     "text": "人生は短く、時がたつのは速い。",
+     "english": "Life is short and time is swift.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "9e6010d109850f38",
+     "text": "ジムというのはジェームスを短くしたものだ。",
+     "english": "Jim is short for James.",
+     "start": 13,
+     "end": 15
     }
    ]
   },
@@ -1375,6 +1935,62 @@
      "english": "My father got married in his twenties.",
      "start": 6,
      "end": 7
+    },
+    {
+     "passage": "c8b1a200b91a23ab",
+     "text": "彼女はまだ２０代に違いない。",
+     "english": "She must still be in her twenties.",
+     "start": 7,
+     "end": 8
+    },
+    {
+     "passage": "ea2063d1e133f65e",
+     "text": "ビール代はいくら？",
+     "english": "How much does a beer cost?",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "b75e35cdfb8f94e1",
+     "text": "私の姉は２０代だ。",
+     "english": "My sister is in her twenties.",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "passage": "424cb6edadbe25e3",
+     "text": "飛行機代はいくらだった？",
+     "english": "How much did the flight cost?",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "fd6f692885a3f80d",
+     "text": "当時、彼女が２０代であったはずがない。",
+     "english": "She can't have been in her twenties at that time.",
+     "start": 8,
+     "end": 9
+    },
+    {
+     "passage": "060a7cb71673cc42",
+     "text": "彼は３０代の初めだ。",
+     "english": "He is in his early thirties.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "952c178c5a3bb891",
+     "text": "私の父親は２０代で結婚した。",
+     "english": "My father got married in his twenties.",
+     "start": 7,
+     "end": 8
+    },
+    {
+     "passage": "ddb6ace76d331045",
+     "text": "トムは三十代後半に見えた。",
+     "english": "Tom looked like he was somewhere in his late thirties.",
+     "start": 5,
+     "end": 6
     }
    ]
   },
@@ -1405,6 +2021,62 @@
      "english": "I heard that story once.",
      "start": 2,
      "end": 5
+    },
+    {
+     "passage": "b215067b7bbd456e",
+     "text": "かつて大阪に住んでいた。",
+     "english": "Once I lived in Osaka.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "76dca6abc71a2f81",
+     "text": "私は彼にかつて会ったことを覚えている。",
+     "english": "I remember seeing him once.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "b9fb92742a555e83",
+     "text": "わたしもかつては若かった。",
+     "english": "I was young once.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "3eb2895d13c6ba34",
+     "text": "彼女はかつて本当に美しかったに違いない。",
+     "english": "She must have once been a real beauty.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "d42a96ef5fbb79c5",
+     "text": "彼はかつてテムズ川を船で上ったことがある。",
+     "english": "He once sailed up the Thames.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "c6e1d189ec3ef49b",
+     "text": "他人が信じられなかったときもかつてはあった。",
+     "english": "There was once a time when I could not trust others.",
+     "start": 14,
+     "end": 17
+    },
+    {
+     "passage": "ff0841ec3fe18b26",
+     "text": "かつて彼はそこで父親に会った。",
+     "english": "Once he saw his father there.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "9bad91d36694b6d0",
+     "text": "かつて私はレストランで働いていた。",
+     "english": "I once worked in a restaurant.",
+     "start": 0,
+     "end": 3
     }
    ]
   },
@@ -1503,6 +2175,62 @@
      "english": "Tom doesn't know how the computer works.",
      "start": 3,
      "end": 7
+    },
+    {
+     "passage": "98e600c0cfe63e1d",
+     "text": "パソコン買ったんだ。",
+     "english": "I bought a computer.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "566ddec6c77c1263",
+     "text": "パソコンの使い方を知っていますか。",
+     "english": "Do you know how to use a personal computer?",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "333fffa700adac6c",
+     "text": "パソコンは使える？",
+     "english": "Do you know how to use a computer?",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "133a29433175d1bb",
+     "text": "俺のパソコン使いたかったら、使っていいよ。",
+     "english": "You may use my computer if you want to.",
+     "start": 2,
+     "end": 6
+    },
+    {
+     "passage": "2b6784a52c5685fa",
+     "text": "家にパソコンがありません。",
+     "english": "I don't have a computer at home.",
+     "start": 2,
+     "end": 6
+    },
+    {
+     "passage": "9c75df7b6412ecd4",
+     "text": "パソコンは持ってます。",
+     "english": "I have a computer.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "d71f1bbf1914096e",
+     "text": "私は家にパソコンを持っていない。",
+     "english": "I don't have a computer at home.",
+     "start": 4,
+     "end": 8
+    },
+    {
+     "passage": "eb412a66bb03e24b",
+     "text": "パソコンがないと仕事にならないよ。",
+     "english": "I can't do my work without my computer.",
+     "start": 0,
+     "end": 4
     }
    ]
   },
@@ -1632,6 +2360,62 @@
      "english": "Are not you ashamed of yourself?",
      "start": 0,
      "end": 5
+    },
+    {
+     "passage": "23eca0323eba08b4",
+     "text": "恥ずかしいと思いなさい。",
+     "english": "You should be ashamed of yourself.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "6ee8731780156b94",
+     "text": "そのことで私は恥ずかしいことになってしまいました。",
+     "english": "I became embarrassed about the matter.",
+     "start": 7,
+     "end": 12
+    },
+    {
+     "passage": "1e2e8233338ddd08",
+     "text": "私は恥ずかしくてそれができない。",
+     "english": "I am too ashamed to do it.",
+     "start": 2,
+     "end": 7
+    },
+    {
+     "passage": "46998ec581618173",
+     "text": "お恥ずかしいことですがそれは本当です。",
+     "english": "I'm ashamed to say that it's true.",
+     "start": 1,
+     "end": 6
+    },
+    {
+     "passage": "c9d7d267a8627d0f",
+     "text": "自分が恥ずかしいよ。",
+     "english": "I am ashamed of myself.",
+     "start": 3,
+     "end": 8
+    },
+    {
+     "passage": "699ca0e268a716d1",
+     "text": "自分を恥ずかしいと思うことはないよ。",
+     "english": "Don't be ashamed of yourself.",
+     "start": 3,
+     "end": 8
+    },
+    {
+     "passage": "5485dcff77bc0abd",
+     "text": "ああ恥ずかしい！",
+     "english": "How embarrassing!",
+     "start": 2,
+     "end": 7
+    },
+    {
+     "passage": "f0ca0ff0fcfdbdc4",
+     "text": "少し恥ずかしかったです。",
+     "english": "I was a bit embarrassed.",
+     "start": 2,
+     "end": 8
     }
    ]
   },
@@ -1662,6 +2446,62 @@
      "english": "I'm still young.",
      "start": 2,
      "end": 6
+    },
+    {
+     "passage": "2950f77f1b7116c8",
+     "text": "私たちはまだまだ若いのよ。",
+     "english": "We're still young.",
+     "start": 4,
+     "end": 8
+    },
+    {
+     "passage": "f084e15b06aff043",
+     "text": "フランス語は少しなら話せるけど、まだまだだよ。",
+     "english": "I can speak a little French, but I'm still not very good at it.",
+     "start": 16,
+     "end": 20
+    },
+    {
+     "passage": "803f19d8f591fd06",
+     "text": "ジョンは80歳だが、まだまだ元気だ。",
+     "english": "John is eighty years old but still fit.",
+     "start": 10,
+     "end": 14
+    },
+    {
+     "passage": "1ca89346f06f4599",
+     "text": "あんまり考えすぎないでね。人生まだまだ長いんだし。",
+     "english": "Don’t worry about it too much. You’ve still got such a long life ahead of you.",
+     "start": 15,
+     "end": 19
+    },
+    {
+     "passage": "5fdc5678be80250a",
+     "text": "女についてはまだまだね。",
+     "english": "You still have a lot to learn about women.",
+     "start": 6,
+     "end": 10
+    },
+    {
+     "passage": "38e91a80c9c1447f",
+     "text": "昼は過ごしやすくなってきたけど、夜はまだまだ寒いね。",
+     "english": "It has become pleasant in the daytime, but the nights are still cold.",
+     "start": 18,
+     "end": 22
+    },
+    {
+     "passage": "f98e937d24e1cf43",
+     "text": "まだまだたっぷりと遊ぶ時間はあるぜ。",
+     "english": "I still have a lot of time for fun.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "07cca4191d2584ae",
+     "text": "年取ったからといって、まだまだ丸くはなりたくないね！",
+     "english": "I don't want to use aging as an excuse to go soft in the middle.",
+     "start": 11,
+     "end": 15
     }
    ]
   },
@@ -1828,6 +2668,62 @@
      "english": "If you keep on like this, you'll probably live to reach 120!",
      "start": 0,
      "end": 4
+    },
+    {
+     "passage": "a8bd8f5c313645d0",
+     "text": "別にこのままでよくない？",
+     "english": "Isn't it OK like this?",
+     "start": 2,
+     "end": 6
+    },
+    {
+     "passage": "16dcfe739042c299",
+     "text": "別にこのままでいいと思うよ。",
+     "english": "I think it's fine like this.",
+     "start": 2,
+     "end": 6
+    },
+    {
+     "passage": "2c987aa4aaad2f31",
+     "text": "このまま食べたら体がパンクしますよ。",
+     "english": "If you keep eating like this your body will burst open.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "c03dec93748edd68",
+     "text": "このまま朝までオマエを抱き寄せて過ごそうか。",
+     "english": "Shall I stay like this until morning embracing you?",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "5ad5d679f9fad547",
+     "text": "ずっとこのままががいい",
+     "english": "I wish it would stay like this forever.",
+     "start": 3,
+     "end": 7
+    },
+    {
+     "passage": "80f00fe45acbb3cd",
+     "text": "このまま終わってほしいですね。",
+     "english": "I hope it just ends like this.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "77fc355c19157248",
+     "text": "はい。このまま終わってくれると色々と良いですね。",
+     "english": "Yes. It would be good in all sorts of ways if it ended like this.",
+     "start": 3,
+     "end": 7
+    },
+    {
+     "passage": "3dbaad76eafca703",
+     "text": "そうですね、このまま涼しかったらいいんですよね。",
+     "english": "It has. It'd be nice if it stayed cool like this.",
+     "start": 6,
+     "end": 10
     }
    ]
   },
@@ -2025,6 +2921,13 @@
      "english": "Lack of sleep began to tell on me.",
      "start": 5,
      "end": 7
+    },
+    {
+     "passage": "ad0a0a8b47579ea9",
+     "text": "薄れていく彼女の意識に、遠くから声が響いてくる。",
+     "english": "Into her fading consciousness, the voice echoed from far away.",
+     "start": 18,
+     "end": 20
     }
    ]
   },
@@ -2327,6 +3230,62 @@
      "passage": "9255d4a0f8377ec5",
      "text": "これらはあなたの物ですか。",
      "english": "Are these yours?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "57c96ef4a100f788",
+     "text": "これらは私の本です。",
+     "english": "These are my books.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "136b60868a3907c4",
+     "text": "これらは私達の本です。",
+     "english": "These are our books.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "d1a75ec4c7af5f49",
+     "text": "これらの本は彼が使っています。",
+     "english": "These books are used by him.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "06ab2750bc6802d4",
+     "text": "これらの本は健二のものですか。",
+     "english": "Are these books Kenji's?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "616a3216efc9eacd",
+     "text": "これらは、なんと良い本なのだろう。",
+     "english": "What good books these are.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "4832c0d28bd6e597",
+     "text": "これらは何が違うでしょう？",
+     "english": "What's the difference between these?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "228efa0e5e0562a7",
+     "text": "彼らはこれらのことばを読むことができますか。",
+     "english": "Are they able to read these words?",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "6612ac6b091abd4c",
+     "text": "これらの車は日本で作られています。",
+     "english": "These cars are made in Japan.",
      "start": 0,
      "end": 3
     }

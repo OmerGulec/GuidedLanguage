@@ -134,14 +134,22 @@
    }
   ],
   "gap": {
-   "passage": "b204569dafb5ed68",
-   "start": 3,
-   "end": 7,
+   "passage": "706a9997e7ab3dff",
+   "start": 0,
+   "end": 4,
    "answer": "ようやく",
    "others": [
     {
      "form": "しばらく",
-     "why": "しばらく is how long something goes on. Getting home happens in one moment."
+     "why": null
+    },
+    {
+     "form": "突然",
+     "why": null
+    },
+    {
+     "form": "また",
+     "why": null
     }
    ]
   }
@@ -224,14 +232,22 @@
    }
   ],
   "gap": {
-   "passage": "ba46b1b5fa3c139d",
+   "passage": "74d6a29f517e52f2",
    "start": 0,
    "end": 4,
    "answer": "とにかく",
    "others": [
     {
-     "form": "どうせ",
-     "why": "どうせ is for what comes out the same whatever you do. Here somebody decides to act."
+     "form": "もちろん",
+     "why": null
+    },
+    {
+     "form": "たぶん",
+     "why": null
+    },
+    {
+     "form": "だから",
+     "why": null
     }
    ]
   }
@@ -310,14 +326,22 @@
    }
   ],
   "gap": {
-   "passage": "7a6c778852e80e63",
-   "start": 6,
-   "end": 9,
+   "passage": "25c13443cd122202",
+   "start": 2,
+   "end": 5,
    "answer": "さらに",
    "others": [
     {
-     "form": "もっと",
-     "why": "もっと would be more of the same. Here French is a new thing on top of English."
+     "form": "突然",
+     "why": null
+    },
+    {
+     "form": "すぐに",
+     "why": null
+    },
+    {
+     "form": "初めて",
+     "why": null
     }
    ]
   }
@@ -410,14 +434,22 @@
    }
   ],
   "gap": {
-   "passage": "75650bacc65099f8",
-   "start": 6,
-   "end": 8,
+   "passage": "613d52d5ae4697b0",
+   "start": 8,
+   "end": 10,
    "answer": "関係",
    "others": [
     {
      "form": "関心",
-     "why": "関心 takes に: それに関心がない, he isn't interested in it. The と here wants a link between two."
+     "why": null
+    },
+    {
+     "form": "責任",
+     "why": null
+    },
+    {
+     "form": "興味",
+     "why": null
     }
    ]
   }
@@ -461,14 +493,22 @@
    }
   ],
   "gap": {
-   "passage": "b8a7c9ec10ab89cd",
+   "passage": "3ad9c88919fc3a14",
    "start": 2,
    "end": 4,
    "answer": "瞬間",
    "others": [
     {
-     "form": "一瞬",
-     "why": "一瞬 is how long something lasts. For the moment you do something, it's 見た瞬間."
+     "form": "季節",
+     "why": null
+    },
+    {
+     "form": "週末",
+     "why": null
+    },
+    {
+     "form": "旅行",
+     "why": null
     }
    ]
   }
@@ -506,14 +546,22 @@
    }
   ],
   "gap": {
-   "passage": "46dae026ba125103",
-   "start": 0,
-   "end": 2,
+   "passage": "765fcacecee24a31",
+   "start": 2,
+   "end": 4,
    "answer": "状況",
    "others": [
     {
      "form": "情報",
-     "why": "That asks what you know about the information. The English says the situation."
+     "why": null
+    },
+    {
+     "form": "計画",
+     "why": null
+    },
+    {
+     "form": "意見",
+     "why": null
     }
    ]
   }
@@ -606,14 +654,22 @@
    }
   ],
   "gap": {
-   "passage": "e2e7f2b3bb7a3304",
-   "start": 0,
-   "end": 2,
+   "passage": "5d9f1ff5fa8a1951",
+   "start": 2,
+   "end": 4,
    "answer": "教室",
    "others": [
     {
      "form": "教会",
-     "why": "That says: get out of the church."
+     "why": null
+    },
+    {
+     "form": "病院",
+     "why": null
+    },
+    {
+     "form": "図書館",
+     "why": null
     }
    ]
   }
@@ -700,14 +756,22 @@
    }
   ],
   "gap": {
-   "passage": "a996a8bd9ef606fa",
-   "start": 6,
-   "end": 9,
+   "passage": "f50866abc4224c39",
+   "start": 3,
+   "end": 6,
    "answer": "連れて",
    "others": [
     {
      "form": "持って",
-     "why": "持ってきて is for things you carry. Tom has legs."
+     "why": null
+    },
+    {
+     "form": "起こして",
+     "why": null
+    },
+    {
+     "form": "探して",
+     "why": null
     }
    ]
   }
@@ -768,7 +832,7 @@
   "accent": 0,
   "means": "impressive, just as you'd expect",
   "hook": "Sasuke lands the impossible jump. Of course he does, he's Sasuke: sasuga, Sasuke!",
-  "passage": "ce5cd5ba4617cde4",
+  "passage": "c88ed74094faaa01",
   "wrong_readings": [],
   "wrong_meanings": [
    "surely not!",
@@ -796,18 +860,22 @@
    }
   ],
   "gap": {
-   "passage": "7ee66b653e6b2018",
+   "passage": "ce5cd5ba4617cde4",
    "start": 0,
    "end": 3,
    "answer": "さすが",
    "others": [
     {
-     "form": "まさか",
-     "why": "まさか is for what you can't believe. Here it is just what you'd expect of Ikeda."
+     "form": "残念",
+     "why": null
     },
     {
-     "form": "もちろん",
-     "why": "もちろん池田さん only answers a question: Ikeda, of course. Here Ikeda is being praised."
+     "form": "変",
+     "why": null
+    },
+    {
+     "form": "意外",
+     "why": null
     }
    ]
   }
@@ -819,7 +887,7 @@
   "accent": 0,
   "means": "condition, state",
   "hook": "Joe's tie: soup on it, a burn in it, a bite out of it. Joe-tie is in terrible condition.",
-  "passage": "5a37bf6de68d9621",
+  "passage": "aa6ea8c780db6c85",
   "wrong_readings": [
    "じょたい",
    "じょうだい",
@@ -839,14 +907,22 @@
    }
   ],
   "gap": {
-   "passage": "aa6ea8c780db6c85",
-   "start": 9,
-   "end": 11,
+   "passage": "d2b33e52c4eb349f",
+   "start": 2,
+   "end": 4,
    "answer": "状態",
    "others": [
     {
-     "form": "状況",
-     "why": "状況 is what is going on around you. The shape a house is in is its 状態."
+     "form": "成績",
+     "why": null
+    },
+    {
+     "form": "態度",
+     "why": null
+    },
+    {
+     "form": "発音",
+     "why": null
     }
    ]
   }
@@ -1237,14 +1313,22 @@
    }
   ],
   "gap": {
-   "passage": "62605d7928896b38",
-   "start": 0,
-   "end": 4,
+   "passage": "1f34b85571e5bc7d",
+   "start": 2,
+   "end": 6,
    "answer": "そもそも",
    "others": [
     {
-     "form": "そろそろ",
-     "why": "そろそろ is it's about time. The English says in the first place."
+     "form": "まだ",
+     "why": null
+    },
+    {
+     "form": "もう",
+     "why": null
+    },
+    {
+     "form": "今",
+     "why": null
     }
    ]
   }
@@ -1333,18 +1417,22 @@
    }
   ],
   "gap": {
-   "passage": "8791c4ae06ae4f10",
+   "passage": "72d26144e701e716",
    "start": 0,
    "end": 3,
    "answer": "それに",
    "others": [
     {
-     "form": "それで",
-     "why": "それで would make it a result. To boot adds one more good thing."
+     "form": "でも",
+     "why": null
     },
     {
-     "form": "それでも",
-     "why": "それでも is but still. Nothing here goes against what came before."
+     "form": "だから",
+     "why": null
+    },
+    {
+     "form": "もちろん",
+     "why": null
     }
    ]
   }
@@ -1388,8 +1476,16 @@
    "answer": "特に",
    "others": [
     {
-     "form": "別に",
-     "why": "別に goes with ない: not especially. Here the book really is hard."
+     "form": "少し",
+     "why": null
+    },
+    {
+     "form": "まだ",
+     "why": null
+    },
+    {
+     "form": "たぶん",
+     "why": null
     }
    ]
   }
@@ -1586,14 +1682,22 @@
    }
   ],
   "gap": {
-   "passage": "fdd709fa8e248aa0",
-   "start": 2,
-   "end": 4,
+   "passage": "2be93fcbf0a23129",
+   "start": 5,
+   "end": 7,
    "answer": "絶対",
    "others": [
     {
-     "form": "必ず",
-     "why": "必ず is for what happens without fail. It doesn't go with a ない like this one."
+     "form": "まだ",
+     "why": null
+    },
+    {
+     "form": "もう",
+     "why": null
+    },
+    {
+     "form": "あまり",
+     "why": null
     }
    ]
   }
@@ -1896,14 +2000,22 @@
    }
   ],
   "gap": {
-   "passage": "ce454f01ef3df954",
-   "start": 12,
-   "end": 14,
+   "passage": "8fb12b7584528af3",
+   "start": 0,
+   "end": 2,
    "answer": "一応",
    "others": [
     {
-     "form": "念のため",
-     "why": "念のため is only just in case. You can't be able to cook just in case."
+     "form": "やっと",
+     "why": null
+    },
+    {
+     "form": "全部",
+     "why": null
+    },
+    {
+     "form": "さっき",
+     "why": null
     }
    ]
   }
@@ -2139,8 +2251,16 @@
    "answer": "真面目",
    "others": [
     {
-     "form": "深刻",
-     "why": "深刻 is for a serious problem or illness, not for what a person is like."
+     "form": "親切",
+     "why": null
+    },
+    {
+     "form": "元気",
+     "why": null
+    },
+    {
+     "form": "静か",
+     "why": null
     }
    ]
   }
@@ -2178,14 +2298,22 @@
    }
   ],
   "gap": {
-   "passage": "39cccdf61df52c64",
-   "start": 10,
-   "end": 12,
+   "passage": "1d9d4889cdf55ffa",
+   "start": 0,
+   "end": 2,
    "answer": "様子",
    "others": [
     {
-     "form": "調子",
-     "why": "調子 is how well somebody is doing. Here it is what her face showed: no sign that she knew."
+     "form": "写真",
+     "why": null
+    },
+    {
+     "form": "映画",
+     "why": null
+    },
+    {
+     "form": "地図",
+     "why": null
     }
    ]
   }
@@ -2219,14 +2347,22 @@
    }
   ],
   "gap": {
-   "passage": "5d46705e59fa65a7",
+   "passage": "ab435fea4b557eef",
    "start": 0,
    "end": 5,
    "answer": "とりあえず",
    "others": [
     {
      "form": "とにかく",
-     "why": "That says: anyway, never mind the rest. The English says for the time being."
+     "why": null
+    },
+    {
+     "form": "ずっと",
+     "why": null
+    },
+    {
+     "form": "また",
+     "why": null
     }
    ]
   }

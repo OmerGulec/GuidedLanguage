@@ -1,0 +1,26 @@
+{
+ "kanji": {},
+ "words": [
+  {
+   "id": "w:1155120",
+   "word": "以上",
+   "asked": 13,
+   "wrong": [
+    "ぐらい",
+    "近く",
+    "半"
+   ],
+   "forms": [
+    "ぐらい",
+    "近く",
+    "半"
+   ],
+   "why": {},
+   "answer": "以上",
+   "wrong_means": {
+    "ぐらい": "about, around",
+    "近く": "close to, nearly"
+   }
+  }
+ ]
+}

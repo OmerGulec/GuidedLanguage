@@ -455,6 +455,62 @@
      "english": "Tom said he'd like to keep working here.",
      "start": 3,
      "end": 5
+    },
+    {
+     "passage": "9432b93d10478345",
+     "text": "ここにはないか。",
+     "english": "It's not here.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "beadaf5bf06567a0",
+     "text": "ここが好きなの。",
+     "english": "I like it here.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "0f8b06273b343bb7",
+     "text": "ここで食べます。",
+     "english": "For here, please.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "2b65a99d98247b0b",
+     "text": "ここにいようよ。",
+     "english": "Let's stay here.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "daddb9d17255fb72",
+     "text": "彼がここにいさえすればなあ。",
+     "english": "I'm disappointed that he's not here.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "1183a9531c78773c",
+     "text": "私はここにいない方がいいってこと？",
+     "english": "Are you saying I shouldn't be here?",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "2eb33327baa2def2",
+     "text": "好きなだけここにいていいんですよ。",
+     "english": "You may stay here as long as you like.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "802d047439979b9c",
+     "text": "ここ、分からんのだけど。",
+     "english": "I don't understand this part here, however.",
+     "start": 0,
+     "end": 2
     }
    ]
   },
@@ -485,6 +541,62 @@
      "english": "Can I do that later?",
      "start": 0,
      "end": 1
+    },
+    {
+     "passage": "cc5c6edd1fc65a64",
+     "text": "彼はあとから来るよ。",
+     "english": "He will join us later.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "3b2f09e21f0c03d8",
+     "text": "あとで君の家にいくよ。",
+     "english": "I'll come to your house later.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "ed09767a553bdc5d",
+     "text": "みんな一緒に私のあとについて読みなさい。",
+     "english": "Read after me all together.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "a138fc55bb3d8820",
+     "text": "またあとでお会いしましょう。",
+     "english": "I'll see you later.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "97a560fad0967a1a",
+     "text": "あとは明日お話しします。",
+     "english": "I will tell you the rest tomorrow.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "13428bb7ad2b3c51",
+     "text": "私達は彼のあとから部屋にはいった。",
+     "english": "We entered the room after him.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "00b71131b003cb19",
+     "text": "この問題はあとでしよう。",
+     "english": "We will discuss this problem later.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "0eccb8055b82ddfb",
+     "text": "あとで教えて下さい。",
+     "english": "Please explain it to me later.",
+     "start": 0,
+     "end": 2
     }
    ]
   },
@@ -513,6 +625,62 @@
      "passage": "a2095f704b84158c",
      "text": "ああ、それはいいね。",
      "english": "Oh, that's good.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "074d81c56a521638",
+     "text": "ああ、分かってるさ。",
+     "english": "Oh, I do understand!",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "bbc6439a8c301db5",
+     "text": "ああ、よかったです。",
+     "english": "Oh, that was good.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "07f8a3576fc42ad2",
+     "text": "「彼のことはよく知っていますよ」「ああそうですか」",
+     "english": "\"I know him well.\" \"Oh, do you?\"",
+     "start": 17,
+     "end": 19
+    },
+    {
+     "passage": "372f282465292f8c",
+     "text": "ああ、僕も行けたらなあ。",
+     "english": "How I wish I could go, too!",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "a0eb71fa1239fd23",
+     "text": "ああ、なるほど！",
+     "english": "Ah, gotcha!",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "517e0ebd7c510f55",
+     "text": "ああ、君にして欲しい。",
+     "english": "Yeah, I want you to do it.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "61d45128e8c4a6d8",
+     "text": "ああ、怖かった。",
+     "english": "Oh, what a scare!",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "5c5e056d9fae5154",
+     "text": "ああそう、僕も彼に会いたいね。",
+     "english": "Oh? I want to see him, too.",
      "start": 0,
      "end": 2
     }
@@ -678,6 +846,62 @@
      "english": "There are some things that you should never try doing.",
      "start": 13,
      "end": 14
+    },
+    {
+     "passage": "19cb8e1f46df6051",
+     "text": "一度に二つのことをするな。",
+     "english": "Don't try to do two things at a time.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "5dcb560ab2d2bf51",
+     "text": "同時に二つの事はできない。",
+     "english": "You can't do two things at once.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "f1b2077086f378ff",
+     "text": "同時に二つのことができないんだ。",
+     "english": "I can't do two things at a time.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "0941bfa6763e5aa5",
+     "text": "２つのことを同時にすることができる人はいない。",
+     "english": "Nobody can do two things at once.",
+     "start": 1,
+     "end": 2
+    },
+    {
+     "passage": "dee966d417d97804",
+     "text": "環境を守るためにできることはいくつもある。",
+     "english": "There are a number of things we can do to protect our environment.",
+     "start": 16,
+     "end": 17
+    },
+    {
+     "passage": "a3f6fa142f5be4d2",
+     "text": "その二つの事の間には微妙な違いがある。",
+     "english": "There are subtle differences between the two things.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "f4ee9ebaf87fbc49",
+     "text": "海外旅行は私の楽しみの一つなんです。",
+     "english": "Traveling abroad is one of my favorite things.",
+     "start": 12,
+     "end": 13
+    },
+    {
+     "passage": "f1ef7c4ae60fc0e4",
+     "text": "強盗は遺留品の一つから足がついた。",
+     "english": "The burglar was traced by one of the things he had left on the scene.",
+     "start": 8,
+     "end": 9
     }
    ]
   },
@@ -736,6 +960,62 @@
      "passage": "8e62a6f115bcadde",
      "text": "彼はそこに行かされた。",
      "english": "He was made to go there.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "807ce8a40f9605e7",
+     "text": "そこに行きたい。",
+     "english": "I want to go there.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "f690da4d17c8c7e3",
+     "text": "私はそこへ行きたいから行ったわけではないのです。",
+     "english": "I didn't go there because I wanted to.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "8b215369efd20b7d",
+     "text": "彼はそこへ行ったことがあると言った。",
+     "english": "He said he's been there before.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "f8595ba104631e8a",
+     "text": "そこでトムを見た。",
+     "english": "I saw Tom in there.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "d8066e09c26970c6",
+     "text": "トムはそこにいる？",
+     "english": "Is Tom there?",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "08fbaf1db5dee829",
+     "text": "そこへの行き方が分からないんです。",
+     "english": "I don't know how to get there.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "6d37c739fb986ac9",
+     "text": "そこにいたわけじゃないから、分かんないよ。",
+     "english": "I don't know because I wasn't there.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "a4facbeff305ebe7",
+     "text": "私をそこにやって下さい。",
+     "english": "Send me there.",
      "start": 2,
      "end": 4
     }
@@ -974,6 +1254,62 @@
      "english": "No sooner had she caught sight of me than she started running in my direction.",
      "start": 15,
      "end": 16
+    },
+    {
+     "passage": "756d5c2ee59a86e3",
+     "text": "彼女は、２人のうちで若い方です。",
+     "english": "She is the younger of the two.",
+     "start": 12,
+     "end": 13
+    },
+    {
+     "passage": "f30a5896900458c2",
+     "text": "ジョンは駅の方へと歩いている。",
+     "english": "John is walking in the direction of the station.",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "passage": "0d15d832e7e097a7",
+     "text": "メアリーはその二人のうちで美しい方です。",
+     "english": "Mary is the prettier of the two.",
+     "start": 16,
+     "end": 17
+    },
+    {
+     "passage": "d20c32b98bfdbee0",
+     "text": "彼女は彼の方に視線を向けた。",
+     "english": "She cast an eye in his direction.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "d11e5bf48af52588",
+     "text": "窓の方へ目を向けたがなにも見えなかった。",
+     "english": "I looked in the direction of the window, but didn't see anything.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "f20bc4f8556322d8",
+     "text": "私の方から2点質問がございます。",
+     "english": "I’d like to ask two questions.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "38365d34746bc450",
+     "text": "彼は、２人のうちで、より背の高い方です。",
+     "english": "He is the taller of the two boys.",
+     "start": 16,
+     "end": 17
+    },
+    {
+     "passage": "0792eadf5733dc2e",
+     "text": "二人の男のうち、背の高い方が先に出ていった。",
+     "english": "The taller of the two men went out first.",
+     "start": 12,
+     "end": 13
     }
    ]
   },
@@ -1337,6 +1673,62 @@
      "english": "You said you didn't drink.",
      "start": 0,
      "end": 2
+    },
+    {
+     "passage": "c5da8851e15b1b7e",
+     "text": "飲みに行かない？",
+     "english": "Do you want to go out and get something to drink?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "8d73b575844eb611",
+     "text": "それは飲まないでください。",
+     "english": "Don't drink that.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "90d8c171904e745c",
+     "text": "トムは飲むのが好きだ。",
+     "english": "Tom likes to drink.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "452466eb12ad49e7",
+     "text": "飲むものがなかったんだ。",
+     "english": "There was nothing for me to drink.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "7bda705beb8ac3da",
+     "text": "彼女に飲ませないで。",
+     "english": "Don't let her drink.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "ead9458ba555766f",
+     "text": "何を飲みますか。",
+     "english": "What will you have to drink?",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "42c38af9b8198225",
+     "text": "何か飲みますか。",
+     "english": "Would you like something to drink?",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "40d40ce1176c5600",
+     "text": "何か飲むものある？",
+     "english": "Is there anything to drink?",
+     "start": 2,
+     "end": 4
     }
    ]
   },
@@ -1440,6 +1832,62 @@
      "english": "Let's have some fun.",
      "start": 0,
      "end": 3
+    },
+    {
+     "passage": "2b42ee9e994c7e8e",
+     "text": "それやるの楽しかった？",
+     "english": "Was that fun to do?",
+     "start": 5,
+     "end": 9
+    },
+    {
+     "passage": "703eb5e75b052e18",
+     "text": "本当に楽しかった。",
+     "english": "It was really fun.",
+     "start": 3,
+     "end": 7
+    },
+    {
+     "passage": "22ffdda9dc819998",
+     "text": "凄く楽しいです。",
+     "english": "It's a lot of fun.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "85c82e099e918521",
+     "text": "何か楽しいことない？",
+     "english": "Isn't there something you find fun?",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "10cb4578a816637e",
+     "text": "最近何か楽しいことあった？",
+     "english": "Has something fun happened lately?",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "8a83db441bc43194",
+     "text": "今日は楽しそうですね。",
+     "english": "You look happy today.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "773b1e67b0d8e48d",
+     "text": "楽しければ、僕も行く。",
+     "english": "I'll go if it's fun.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "060f844c03c10957",
+     "text": "家にいるのは楽しくない。",
+     "english": "Staying home isn't fun.",
+     "start": 6,
+     "end": 9
     }
    ]
   },
@@ -1574,6 +2022,62 @@
      "english": "Then, a lone snowflake floated down from the night sky.",
      "start": 0,
      "end": 3
+    },
+    {
+     "passage": "b851f3efade354b9",
+     "text": "夫人は、椅子から立上った。そして、扉の方を見た。",
+     "english": "The wife stood up from her chair. She then looked at the door.",
+     "start": 13,
+     "end": 16
+    },
+    {
+     "passage": "74ef9c661005fe8f",
+     "text": "そして、電車はキーッという音を立てて止まった。",
+     "english": "Then, the train screeched to a halt.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "b4444f7cae9ce1b6",
+     "text": "そしてシエルは話し始めた。",
+     "english": "And then シエル began to talk.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "351a299f55f1f59f",
+     "text": "そして彼は見た。",
+     "english": "And then he saw it.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "96eef2ec2708786d",
+     "text": "そして、僕は見た。",
+     "english": "And then I saw it.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "61b15b4aaa37bfd4",
+     "text": "そうですよね。そして使わないという",
+     "english": "They do. And then you never use them",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "passage": "5d1b7281c9f82ae2",
+     "text": "そして、今一番会いたくて、一番会うのが恐い人の声。",
+     "english": "And then, the voice of the person she most wants to see right now, and is most scared to see.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "bb1f73df732c45ce",
+     "text": "そして、次に出て来た私の声は。",
+     "english": "And then, the voice that came out of me next was...",
+     "start": 0,
+     "end": 3
     }
    ]
   },
@@ -1604,6 +2108,62 @@
      "english": "You people are insane.",
      "start": 3,
      "end": 4
+    },
+    {
+     "passage": "e1f066e19c85a705",
+     "text": "あの人たちは友達です。",
+     "english": "Those people are my friends.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "c1ac1942689569df",
+     "text": "あの人たちは僕を知らない。",
+     "english": "Those people don't know me.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "fc19c84e08ca575f",
+     "text": "あの人たちだって、人間なのよ。",
+     "english": "They're people too.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "1f09c2b4a0418e48",
+     "text": "あの人たちが、私を殺そうとしたの。",
+     "english": "Those people tried to kill me.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "378c45e4e2e96dca",
+     "text": "あの人たち皆、トムのこと待ってるの？",
+     "english": "Are all those people waiting for Tom?",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "28c4b8b1a973715c",
+     "text": "あの人たちはフランス語で話してるんだ。",
+     "english": "Those people are speaking French.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "146664359ee88f69",
+     "text": "あの人たちには困ったものだと思っている。",
+     "english": "I feel uncomfortable with those people.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "89568bf8d24dad42",
+     "text": "私は、あの人たちみたいにはなりたくない。",
+     "english": "I don't want to become like those people.",
+     "start": 6,
+     "end": 8
     }
    ]
   },
@@ -1698,6 +2258,62 @@
      "english": "It is always the case with him.",
      "start": 2,
      "end": 5
+    },
+    {
+     "passage": "f380a7e4c025af1a",
+     "text": "いつもジョンとポールが分からなくなっちゃうのよ。",
+     "english": "I'm always confusing John with Paul.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "106a139f55920cef",
+     "text": "彼女はいつもそうなんだ。",
+     "english": "It is always the case with her.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "e16b40bacad7b2eb",
+     "text": "やりたいことがいつもできるとは限らないよ。",
+     "english": "You can't always do what you want.",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "passage": "1d02f85cb1ce59ba",
+     "text": "彼はいつも本当のことをいいます。",
+     "english": "He always tells the truth.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "fefde0c9c2a33d94",
+     "text": "彼女はわたしのすることをいつも知りたがる。",
+     "english": "She is always curious about what I am doing.",
+     "start": 12,
+     "end": 15
+    },
+    {
+     "passage": "49a9ae2ab2901444",
+     "text": "彼はいつも時間通りに来る。",
+     "english": "He is always punctual.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "4a9f934db0b63c52",
+     "text": "トムはいつも家にいます。",
+     "english": "Tom is always at home.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "8a97094bcd6d759e",
+     "text": "彼はいつも私たちに何か言いたそうにしています。",
+     "english": "He's always trying to say something to us.",
+     "start": 2,
+     "end": 5
     }
    ]
   },
@@ -1760,6 +2376,62 @@
      "passage": "b1a6e5e2f8c1b79e",
      "text": "みんなそう思うだろう。",
      "english": "Everyone thinks so.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "a7f842d99a88bc52",
+     "text": "みんなマックが好きだ。",
+     "english": "Everyone loves Mac.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "188119805c8cf192",
+     "text": "みんなもそうなのかな、と思うことくらいしかできない。",
+     "english": "I can only wonder if this is the same for everyone else.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "0f3b5c41f3638971",
+     "text": "みんな、聞いてたかな？",
+     "english": "Was everyone listening?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "e1d9ffd5d2b86cc9",
+     "text": "みんな、よくできたね！",
+     "english": "Good job, everyone!",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "fc27a60ad50649bb",
+     "text": "みんな知ってるよ。",
+     "english": "Everyone knows.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "f31ea899a3ae3712",
+     "text": "みんな、私がトムの彼女だって知ってるよ。",
+     "english": "Everyone knows I'm Tom's girlfriend.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "f195cb23ce1bdb22",
+     "text": "今日は、みんな楽しそうだったよ。",
+     "english": "It looked like everyone was having fun today.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "c0c70403b55ecc0e",
+     "text": "みんなここにいるよね？",
+     "english": "Everyone is here, right?",
      "start": 0,
      "end": 3
     }
@@ -1830,6 +2502,62 @@
      "english": "I don't know the day when he will come.",
      "start": 6,
      "end": 7
+    },
+    {
+     "passage": "f03e094245ea158d",
+     "text": "彼がその日、家にいたことは確かである。",
+     "english": "It is certain that he didn't go out that day.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "12fedeb249b67302",
+     "text": "大変な日だった。",
+     "english": "It was a hard day.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "4ef465be73f7b7ba",
+     "text": "あの日って、飲んでたの？",
+     "english": "Were you drinking that day?",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "98b56a55010d2f73",
+     "text": "今日はどんな日でしたか。",
+     "english": "How was your day?",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "passage": "94d82ec760bcc973",
+     "text": "なんといい日なのでしょう。",
+     "english": "What a nice day it is!",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "9803d87125b4d332",
+     "text": "早くその日が来ないかなあ。",
+     "english": "I can't wait for that day to come.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "6862d0ae9d947545",
+     "text": "夏の日のことだった。",
+     "english": "It was a summer day.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "bc2a21be10876280",
+     "text": "とても暑い日だった。",
+     "english": "It was a very hot day.",
+     "start": 5,
+     "end": 6
     }
    ]
   },
@@ -1895,6 +2623,62 @@
      "english": "I'd like to go on a date wearing my school uniform while I'm still in high school.",
      "start": 4,
      "end": 6
+    },
+    {
+     "passage": "fe15e3e9cd844723",
+     "text": "休暇中、近所の人がうちの猫の世話をしてくれた。",
+     "english": "While we were on holiday, a neighbor took care of our cat.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "cb28a72e1b85002a",
+     "text": "うちの従業員はほとんどが若い人たちだ。",
+     "english": "Most of our employees are young.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "0b98754b5b90671c",
+     "text": "何もされていないうちから文句をいうな。",
+     "english": "Don't cry before you're hurt.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "5e14862ff32a12ee",
+     "text": "彼女はまだ若い研究生のうちに大発見をした。",
+     "english": "She made a great discovery while yet a young student.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "ecd8e8c38b4ac930",
+     "text": "彼女はうちの部署に来た久々の大型新人です。",
+     "english": "This is the first time in a while that someone we had such high hopes for came to our department.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "7467ce284b269814",
+     "text": "ちょっと冷まして、熱いうちは食べないように。",
+     "english": "Let your food cool off a bit; don't eat it while it's hot.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "e0db92a16cf3e947",
+     "text": "この円高のうちに、海外旅行をしたいものです。",
+     "english": "I would like to travel in foreign countries while the yen is strong.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "45608835ddc59fb2",
+     "text": "５０人の応募者のうち２０人が不合格となった。",
+     "english": "There were 20 failures among 50 applicants.",
+     "start": 8,
+     "end": 10
     }
    ]
   },
@@ -1964,6 +2748,62 @@
      "english": "Take it.",
      "start": 2,
      "end": 4
+    },
+    {
+     "passage": "fcf5ac2b5a6434fb",
+     "text": "本を取ってそれを読みなさい。",
+     "english": "Take a book and read it.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "5efc7247ea09c484",
+     "text": "3つ取っていい？",
+     "english": "Can I take three?",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "f31786beb4e7d064",
+     "text": "君はどちらを取りますか。",
+     "english": "Which one do you take?",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "2f6ab997879255a7",
+     "text": "どちらの本でも取りなさい。",
+     "english": "You can take either book.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "a222dcf50e60e96f",
+     "text": "どちらでも好きな方を取りなさい。",
+     "english": "Take whichever you like.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "7803fe6675dd7e53",
+     "text": "私の言葉を悪く取らないでください。",
+     "english": "Don't take my words ill.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "648faaf92a41f944",
+     "text": "欲しいだけ取りなさい。",
+     "english": "Take as much as you want to.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "e916d7fc40740b59",
+     "text": "どちらでもほしいものを取りなさい。",
+     "english": "Take whichever you want.",
+     "start": 11,
+     "end": 13
     }
    ]
   },
@@ -2032,6 +2872,62 @@
      "english": "Read after me.",
      "start": 5,
      "end": 7
+    },
+    {
+     "passage": "a077bfcee450e51d",
+     "text": "私は読むことができます。",
+     "english": "I can read.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "cf49c8a6edfa06a4",
+     "text": "彼は読めません。",
+     "english": "He can't read it.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "d5a3d2bfd9fc3954",
+     "text": "彼はそれを読みもしなかった。",
+     "english": "He didn't even read it.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "4d00a22b14775143",
+     "text": "食べながら読んではいけません。",
+     "english": "You must not read while eating.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "b33d5ff6b3a83ad9",
+     "text": "トムは読むこともできないんだ。",
+     "english": "Tom can't even read.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "0ec837dcbcb310b0",
+     "text": "物を読めるだけの明るさだ。",
+     "english": "There is enough light to read by.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "4a59c55d2237b67c",
+     "text": "好きな物を何でも読みなさい。",
+     "english": "Read whatever you like.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "e52e259cb74d82d8",
+     "text": "太宰ってなんか読んだことないんだわ。",
+     "english": "I've never read Dasai.",
+     "start": 7,
+     "end": 9
     }
    ]
   },
@@ -2066,6 +2962,62 @@
      "english": "It was something she did not want to put into words.",
      "start": 6,
      "end": 8
+    },
+    {
+     "passage": "13e00204eac23561",
+     "text": "私は彼女の言葉から彼女は彼が好きなのだと思った。",
+     "english": "I gathered from her words that she liked him.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "967cf30bf394b6c9",
+     "text": "その言葉はよく知らない。",
+     "english": "The word is unfamiliar to me.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "13f198ebc8584941",
+     "text": "言葉が出てこないの。",
+     "english": "My words aren't coming out.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "8fe0de509e08c8ff",
+     "text": "僕の知る限り、そんな言葉はないよ。",
+     "english": "As far as I know, there is no such word.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "c57ffc1d15504ade",
+     "text": "今から、この言葉を使わない。",
+     "english": "From now on, I will not use that word.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "7ddacd63cd9ca4b8",
+     "text": "私は彼の前に出たら言葉が出なくなった。",
+     "english": "Words failed me in his presence.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "88ba59280d286482",
+     "text": "ブラジルではどんな言葉を使うのだろう？",
+     "english": "I wonder what language they speak in Brazil.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "f9865f436095a5ff",
+     "text": "言葉って、面白いね。",
+     "english": "Words are interesting.",
+     "start": 0,
+     "end": 2
     }
    ]
   },
@@ -2200,6 +3152,62 @@
      "english": "You're mistaken. That's not what I said.",
      "start": 0,
      "end": 2
+    },
+    {
+     "passage": "1b201c22f1c2db9a",
+     "text": "これは私が思っていたのと違うな。",
+     "english": "This is different from what I expected.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "1693427a172cd56b",
+     "text": "私達は違った考え方を持っている。",
+     "english": "We have different ways of thinking.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "ae05ef9afa058cf0",
+     "text": "年によって違います。",
+     "english": "Each year is different.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "c79defe2ca9d7cad",
+     "text": "日本は今や、２０年前の日本とは大変違っている。",
+     "english": "Japan is now very different from what it was twenty years ago.",
+     "start": 17,
+     "end": 19
+    },
+    {
+     "passage": "e72ee1d5d8965d6a",
+     "text": "君のやり方は僕のと違う。",
+     "english": "Your method is different from mine.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "3aed598a3ce95297",
+     "text": "君は言ってることとやってることが違う。",
+     "english": "What you say and what you do are different.",
+     "start": 16,
+     "end": 18
+    },
+    {
+     "passage": "457975286c0aaa02",
+     "text": "話が違うじゃないか。",
+     "english": "That's not what you said before.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "6d572f7be93d1193",
+     "text": "彼は昔の彼とは違うのよ。",
+     "english": "He is different from what he used to be.",
+     "start": 7,
+     "end": 9
     }
    ]
   },
@@ -2333,6 +3341,62 @@
      "english": "Where is Britney Spears?",
      "start": 12,
      "end": 14
+    },
+    {
+     "passage": "007e6282f3ca8aa3",
+     "text": "どこであったの？",
+     "english": "Where did it happen?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "b6d65a641976dbc1",
+     "text": "どこ行ってたの？",
+     "english": "Where have you been?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "f5c828907d6d0886",
+     "text": "どこで彼を見たの？",
+     "english": "Where did you see him?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "29b8e27c4d32cbf1",
+     "text": "どこで食べたい？",
+     "english": "Where do you want to eat?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "01a1c33caad5d717",
+     "text": "どこにいますか？",
+     "english": "Where are you?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "a7e18203dd749537",
+     "text": "私がどこにいるかわかる？",
+     "english": "Do you know where I am?",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "04495b0f28c14892",
+     "text": "彼はどこへ行ったらいいか分からなかった。",
+     "english": "He did not know where to go.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "ea441e294f5754d3",
+     "text": "彼は今どこにいるのかしら。",
+     "english": "I wonder where he is now.",
+     "start": 3,
+     "end": 5
     }
    ]
   },
@@ -2363,6 +3427,62 @@
      "english": "Ah, I understand.",
      "start": 0,
      "end": 2
+    },
+    {
+     "passage": "38b556be9d2e060f",
+     "text": "あっ。なるほど。",
+     "english": "Ah. I see.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "b7dfb0cf41280ed9",
+     "text": "あ、ここ来たことある！",
+     "english": "Ah, I have been here before!",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "3c7104a60603a217",
+     "text": "あっ、彼等が来る。",
+     "english": "Oh, here they come!",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "f73ef6b7c33fd674",
+     "text": "あっ！あれ見て！",
+     "english": "Oh, look at that.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "80c41d14b3ff8a29",
+     "text": "あ、もうこんな時間。行かなきゃ。",
+     "english": "Oh, it's already this late. I have to go.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "804548c052ceb1a9",
+     "text": "あっ！教えてくれ。",
+     "english": "Oh! Show me how.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "3cc820a2a9960066",
+     "text": "あっ、いけない！忘れるところだった！",
+     "english": "Oh, no! I almost forgot!",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "935c0f7a634d204d",
+     "text": "「あの本持ってきた？」「あっ、忘れた！」",
+     "english": "\"Have you brought that book?\" \"Oh, I've forgotten it!\"",
+     "start": 12,
+     "end": 14
     }
    ]
   },
@@ -2462,6 +3582,62 @@
      "english": "I hate Tom for many reasons.",
      "start": 0,
      "end": 2
+    },
+    {
+     "passage": "ef644382436447ee",
+     "text": "その店では色々な物を売っている。",
+     "english": "The shop sells a variety of goods.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "6bbfc2339fcce67a",
+     "text": "彼女は色々な種類の花を育てている。",
+     "english": "She grows many kinds of flowers.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "8a2a9bf33ab218cc",
+     "text": "色々と助けて下さって、とても感謝しています。",
+     "english": "We are very grateful to you for all the help you have given us.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "72f5e501c1caa7b0",
+     "text": "庭には、色々な花が咲いています。",
+     "english": "There are many different types of flowers in the garden.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "ac8f2e93d19e168e",
+     "text": "子供は好奇心が強いので色々と質問するものだ。",
+     "english": "Children are very curious and ask many questions.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "b94952b3b8c23605",
+     "text": "彼は色々な種類の人と接触する。",
+     "english": "He comes into contact with all kinds of people.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "088b878b55764ff2",
+     "text": "その港には色々な種類の船がある。",
+     "english": "The port is filled with vessels of all kinds.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "cc027e9d81404d67",
+     "text": "外国に住むと、色々変な習慣を目にすることがあります。",
+     "english": "While living abroad, you tend to see a variety of strange customs.",
+     "start": 7,
+     "end": 9
     }
    ]
   },
@@ -2531,6 +3707,62 @@
      "english": "I take it that we are to come early.",
      "start": 4,
      "end": 6
+    },
+    {
+     "passage": "842c6ce588552a19",
+     "text": "私たちは早く来なければならないと思う。",
+     "english": "I take it that we are to come early.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "5842634c4d58d4bd",
+     "text": "トムはなんて仕事が早いのでしょう。",
+     "english": "How fast Tom works!",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "88535f9cf598c72d",
+     "text": "早く寝るんだろ？",
+     "english": "You're going to bed early, right?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "d929e72909e070dd",
+     "text": "そんなに早く来る必要はなかった。",
+     "english": "You did not need to come so early.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "79b5a1c9ec4e1f99",
+     "text": "明日早いんだからもう寝たら？",
+     "english": "Tomorrow is early for you; shouldn't you sleep?",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "ba4e2b4d21e1737b",
+     "text": "明日は早く行かなきゃいけないんだ。",
+     "english": "I must leave early tomorrow.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "150f420155656997",
+     "text": "寝るのはかなり早い時間だよ。",
+     "english": "I go to bed very early.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "75320c1340a29a50",
+     "text": "朝は早いですよ。",
+     "english": "I'm an early riser.",
+     "start": 2,
+     "end": 4
     }
    ]
   },
@@ -2729,6 +3961,62 @@
      "english": "It doesn't look expensive.",
      "start": 5,
      "end": 7
+    },
+    {
+     "passage": "0ebac6409092c8bb",
+     "text": "彼が部屋に入るのが見えた。",
+     "english": "He was seen to enter the room.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "7c2a24aa24fcbd0b",
+     "text": "これは普通じゃないように見える。",
+     "english": "This doesn't seem normal to me.",
+     "start": 12,
+     "end": 15
+    },
+    {
+     "passage": "324cd19e2075c885",
+     "text": "ここならもっとよく見えるよ。",
+     "english": "You can get a better look over here.",
+     "start": 9,
+     "end": 12
+    },
+    {
+     "passage": "d354a2f92f7facae",
+     "text": "君が書くｏはａに見えるね。",
+     "english": "Your o's look like a's.",
+     "start": 8,
+     "end": 11
+    },
+    {
+     "passage": "af55682bee66fbd7",
+     "text": "顔は見えないけど、いてくれるだけで本当に嬉しい。",
+     "english": "I don't know what you look like, but I love that you're there.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "529e2a7fcec22c4c",
+     "text": "英語で話すと、子供っぽく見える気がする。",
+     "english": "I feel like I look childish when I speak in English.",
+     "start": 12,
+     "end": 15
+    },
+    {
+     "passage": "33de6b4c1d091f42",
+     "text": "ほとんど何も見えないんだ。",
+     "english": "I can hardly see anything.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "b7f6316b5735278c",
+     "text": "全部同じに見えるけど。",
+     "english": "They all look the same.",
+     "start": 5,
+     "end": 8
     }
    ]
   },
@@ -2763,6 +4051,62 @@
      "english": "As many as a thousand people were there.",
      "start": 1,
      "end": 2
+    },
+    {
+     "passage": "24e5c54ff1b0c04e",
+     "text": "何百人もの人がそこにいた。",
+     "english": "There were hundreds of people there.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "b48cf4e660fa6d96",
+     "text": "彼を入れて６人います。",
+     "english": "There are six people including him.",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "passage": "195b570754bbeb24",
+     "text": "彼は一度に７人の話を聞くことができました。",
+     "english": "He could listen to seven people at once.",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "passage": "1decc5319752096d",
+     "text": "この部屋には何人いるの？",
+     "english": "How many people are in this room?",
+     "start": 7,
+     "end": 8
+    },
+    {
+     "passage": "392ddf072be9e2d4",
+     "text": "私の前に３人の人がまっていた。",
+     "english": "There were three people waiting before me.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "015a8fc5fe5e42bc",
+     "text": "何人が旅行に行きますか。",
+     "english": "How many people are going for the trip?",
+     "start": 1,
+     "end": 2
+    },
+    {
+     "passage": "f23d8107b48e8a9d",
+     "text": "この車は５人乗れる。",
+     "english": "This car accommodates five people.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "7a0e6ce48764a60e",
+     "text": "私の車は大きいので５人乗れる。",
+     "english": "My car is large enough to carry five people.",
+     "start": 10,
+     "end": 11
     }
    ]
   },
@@ -2976,6 +4320,62 @@
      "english": "Come here.",
      "start": 0,
      "end": 3
+    },
+    {
+     "passage": "e8f0a8e433d4c7ab",
+     "text": "こっちへ来なさい！",
+     "english": "Come here.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "ec70561958ada59b",
+     "text": "こっちに持ってきて。",
+     "english": "Bring it here.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "9164fa2121481f5f",
+     "text": "こっちに入って！",
+     "english": "Get in here!",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "23b1f1adfc87c219",
+     "text": "こっちに来て一緒にやろう。",
+     "english": "Come over here and join us.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "403a6d190d421120",
+     "text": "こちらにおかけください。",
+     "english": "Please have a seat here.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "6f9f11e3d8555e5b",
+     "text": "今度こっちに来るときは絶対知らせてくださいね。",
+     "english": "You must let me know when you come here next time.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "4693543a76ac851b",
+     "text": "こちらに英語を話せる人はいますか？",
+     "english": "Is there anyone here who can speak English?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "22e9cf324883c87d",
+     "text": "こちらは初めてですか。",
+     "english": "Is this your first visit here?",
+     "start": 0,
+     "end": 3
     }
    ]
   },
@@ -3144,6 +4544,62 @@
      "english": "He came at about four o'clock.",
      "start": 4,
      "end": 5
+    },
+    {
+     "passage": "614e00ab9e1d1e25",
+     "text": "こどもの頃って、どこででも寝れてたよ。",
+     "english": "As a kid, I could sleep anywhere.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "0cf2bf51210fc023",
+     "text": "７時頃になります。",
+     "english": "That'll be around 7:00.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "c122895e0228778d",
+     "text": "僕は６時頃に来たんだ。",
+     "english": "I came at about six.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "c8e0d70cc22023c1",
+     "text": "子供の頃、あの家に住んでたんだ。",
+     "english": "I lived in that house as a child.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "7e365cb7758ff6a1",
+     "text": "私は子供の頃からここに住んでいる。",
+     "english": "I have lived here since I was a boy.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "1c88e8a3f0042df0",
+     "text": "子どもの頃、友達っていた？",
+     "english": "When you were a child, did you have any friends?",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "00f5a6ee130b8547",
+     "text": "彼と私は子供の頃からの友達よ。",
+     "english": "He and I have been friends since childhood.",
+     "start": 7,
+     "end": 8
+    },
+    {
+     "passage": "ecb54feb2ac69158",
+     "text": "あの頃はもっと早く寝てたよ。",
+     "english": "In those days, I went to bed earlier.",
+     "start": 2,
+     "end": 3
     }
    ]
   },
@@ -3368,6 +4824,62 @@
      "english": "He said, \"It's nine o'clock.\"",
      "start": 4,
      "end": 5
+    },
+    {
+     "passage": "fa3739e356604d0e",
+     "text": "９時には行けません。",
+     "english": "I'm afraid I can't make a nine o'clock appointment.",
+     "start": 1,
+     "end": 2
+    },
+    {
+     "passage": "04e307aac678ea39",
+     "text": "もう1時になるよ。",
+     "english": "It's now almost one o'clock.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "e65bfc1f764baaa9",
+     "text": "六時はどうですか。",
+     "english": "How about six o'clock?",
+     "start": 1,
+     "end": 2
+    },
+    {
+     "passage": "986d9716f62e59c6",
+     "text": "七時に家を出ます。",
+     "english": "I leave home at seven o'clock.",
+     "start": 1,
+     "end": 2
+    },
+    {
+     "passage": "89df6092a3120adb",
+     "text": "今まだ十時です。",
+     "english": "It's still ten o'clock.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "c7aecb285f025fbd",
+     "text": "６時前には来ないで。",
+     "english": "Don't come before six o'clock.",
+     "start": 1,
+     "end": 2
+    },
+    {
+     "passage": "802ddb8dae1a9ff6",
+     "text": "私は三時までここにいます。",
+     "english": "I will stay here till three o'clock.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "e89c2feb197fce7d",
+     "text": "彼は六時にはここへくるはずです。",
+     "english": "He is to come here at six o'clock.",
+     "start": 3,
+     "end": 4
     }
    ]
   },
@@ -3433,6 +4945,62 @@
      "english": "I have half a mind to see that myself.",
      "start": 15,
      "end": 19
+    },
+    {
+     "passage": "10879da5180e98ea",
+     "text": "彼女は今日来るような気がする。",
+     "english": "I have an idea she will come today.",
+     "start": 10,
+     "end": 14
+    },
+    {
+     "passage": "5b87a06e22fab3a7",
+     "text": "前より良くなった気がする。",
+     "english": "I feel better than before.",
+     "start": 8,
+     "end": 12
+    },
+    {
+     "passage": "31943e8b8ec3ddc5",
+     "text": "ここ来たことある気がする。",
+     "english": "I feel like I've been here before.",
+     "start": 8,
+     "end": 12
+    },
+    {
+     "passage": "42335b4ccb4a17bf",
+     "text": "その話聞いたことある気がする。",
+     "english": "I think I have heard that story before.",
+     "start": 10,
+     "end": 14
+    },
+    {
+     "passage": "3a8a6649215e564b",
+     "text": "今はあまり話したい気がしない。",
+     "english": "I don't feel much like talking right now.",
+     "start": 9,
+     "end": 12
+    },
+    {
+     "passage": "3d510f5b3ce111d4",
+     "text": "彼をどう思っているか話してみたい気がする。",
+     "english": "I feel like telling him what I think of him.",
+     "start": 16,
+     "end": 20
+    },
+    {
+     "passage": "9f99fe148f095efd",
+     "text": "私は車を買う気がしない。",
+     "english": "I don't feel like buying a car.",
+     "start": 6,
+     "end": 9
+    },
+    {
+     "passage": "a4b86c7226ad966f",
+     "text": "君には会ったことがある気がする。",
+     "english": "I have the impression that I already know you.",
+     "start": 11,
+     "end": 15
     }
    ]
   },
@@ -3969,6 +5537,62 @@
      "english": "I've known that a long time.",
      "start": 5,
      "end": 8
+    },
+    {
+     "passage": "a8145d95b68375ac",
+     "text": "今日はずっと家にいるよ。",
+     "english": "I'll be home all day today.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "a34538e440b83a88",
+     "text": "あの家はこれよりもずっと良い。",
+     "english": "That house is much better than this.",
+     "start": 9,
+     "end": 12
+    },
+    {
+     "passage": "e4b3789afcbba212",
+     "text": "ずっと彼のこと考えてるの。",
+     "english": "I think about him all the time.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "8be11127a69de728",
+     "text": "君は、私ができないことをずっと知ってた。",
+     "english": "You knew all along that I can't do it.",
+     "start": 12,
+     "end": 15
+    },
+    {
+     "passage": "69e9074361caca33",
+     "text": "ずっと一緒にいようね。",
+     "english": "We'll be together all the time.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "74e5d32138ed2ad0",
+     "text": "彼女はずっと寝ていました。",
+     "english": "She lay in bed all the time.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "91a38059a0670a8e",
+     "text": "こちらのほうがずっといい。",
+     "english": "This is better by far.",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "passage": "62b3a39c5a53b78b",
+     "text": "この話はあれよりずっとおもしろい。",
+     "english": "This story is by far more interesting than that one.",
+     "start": 8,
+     "end": 11
     }
    ]
   },
@@ -4033,6 +5657,62 @@
      "english": "In those days, I went to bed earlier.",
      "start": 0,
      "end": 2
+    },
+    {
+     "passage": "a679375846ee40ef",
+     "text": "あの本はどうしましたか。",
+     "english": "What did you do with those books?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "c5fe82a2d3f0d042",
+     "text": "あの家は大きいです。",
+     "english": "Those houses are big.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "48836a51bbf2fdaa",
+     "text": "あの犬たちは大きい。",
+     "english": "Those dogs are big.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "99054eb021d6d7ed",
+     "text": "あの女の子のうちでどの子が好きですか。",
+     "english": "Which of those girls do you like?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "68534be0be69a9f8",
+     "text": "あの３人は彼の娘ですよ。",
+     "english": "Those three are his daughters.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "b5c06fdab8f3d5eb",
+     "text": "あの学生たちはよく勉強するね？",
+     "english": "Those students work hard, don't they?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "d283901cdfc56a1b",
+     "text": "あの女性たちは、気が強い。",
+     "english": "Those women are strong.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "9448791bfa8fc741",
+     "text": "あの生徒たちのことを考えると、頭が痛いよ。",
+     "english": "When I think about those students, it gives me a headache.",
+     "start": 0,
+     "end": 2
     }
    ]
   },
@@ -4061,6 +5741,62 @@
      "passage": "ee1e9882ece668fd",
      "text": "こんな人、好きじゃない。",
      "english": "I don't like this guy.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "fe14f1d8ab8d0768",
+     "text": "こんなことを今までにお聞きになったことがありますか。",
+     "english": "Have you ever heard of such a thing?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "40f3dec6fe12e048",
+     "text": "こんなの買うんじゃなかった。",
+     "english": "I shouldn't have bought such a thing.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "c923e8860a39bb29",
+     "text": "こんなものを買わなくてよかった。",
+     "english": "I am glad I did not buy such a thing.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "a2f484df29167cc2",
+     "text": "私たちがこんなことになるとは思ってもみませんでした。",
+     "english": "I never thought we'd end up like this.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "eb59a860c3e586eb",
+     "text": "こんなに楽しいことは数年無かった。",
+     "english": "I haven't had such a good time in years.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "5ba12a150b0d6a22",
+     "text": "いつもこんな感じ？",
+     "english": "Is it always like this?",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "0d416074a041e0e9",
+     "text": "こんなにおもしろい話は読んだことがない。",
+     "english": "Never have I read such an interesting story.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "63d200ffaebd1571",
+     "text": "こんな本を読んで何になるのか。",
+     "english": "What is the good of reading such books?",
      "start": 0,
      "end": 3
     }
@@ -4196,6 +5932,62 @@
      "english": "Tom isn't doing anything.",
      "start": 3,
      "end": 5
+    },
+    {
+     "passage": "7a5e8548eaa6d10a",
+     "text": "トムは何もしなかった。",
+     "english": "Tom did nothing.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "6a51d97284824cb0",
+     "text": "私は何も言えなかった。",
+     "english": "I couldn't say anything.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "4a99ea5d3bea6f3b",
+     "text": "何もなかったよ。",
+     "english": "Nothing happened.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "7c22831b67b7adc3",
+     "text": "トムは何もすることがないという。",
+     "english": "Tom says he has nothing to do.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "77c166c50c14c01f",
+     "text": "何も言わず、行って下さい。",
+     "english": "Go without saying anything.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "9be0f9f21aee0074",
+     "text": "トムはそれについてはメアリーに何も言わなかったんだ。",
+     "english": "Tom didn't say anything to Mary about that.",
+     "start": 15,
+     "end": 17
+    },
+    {
+     "passage": "3bd547d19ff7af2b",
+     "text": "彼に何も言わなかったの？",
+     "english": "You didn't tell him anything?",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "dac93ec0822b4ac6",
+     "text": "私は何も見ません。",
+     "english": "I don't see anything.",
+     "start": 2,
+     "end": 4
     }
    ]
   },

@@ -1,0 +1,27 @@
+{
+ "kanji": {},
+ "words": [
+  {
+   "id": "w:1013190",
+   "word": "より",
+   "asked": 4,
+   "wrong": [
+    "ぐらい",
+    "ように",
+    "みたいに"
+   ],
+   "forms": [
+    "ぐらい",
+    "ように",
+    "みたいに"
+   ],
+   "why": {},
+   "answer": "より",
+   "wrong_means": {
+    "ぐらい": "about as",
+    "ように": "like, in the way of",
+    "みたいに": "like (casual)"
+   }
+  }
+ ]
+}
