@@ -144,7 +144,13 @@ What changed in `material.py`: a word's sentences differ from one another (two t
 - Seven words were left out, for what the library files under them: お家 (read おうち, filed under おいえ), 鬼 (鬼滅), 島 read とう (淡路島), かん (なんでもかんでも) and テン (１０年); あの and さ, among others, were cut twice, which the script no longer does.
 - What it took: one agent of 151,000 tokens for the slippery words; for each 200 words or so a writer (270,000 to 290,000), a checker (200,000) and two judges (150,000 to 160,000 each); one agent to mend and three to ask again, 550,000. About 116,000 of each is its start, read from the cache when agents follow each other within five minutes.
 
-The 922 gap questions of the first 993 words have not been through this. 30 of them have an answer in katakana, and in 17 two wrong words can be sounded out; the rest only a judge can tell.
+**The first 993 words** (the same night, with the owner's yes). Their 922 gap questions were written before there were judges. All went through both; 880 are left, 310 of them changed, each answered blind as meant and passed by both as it stands.
+- 338 were sent back (37%), 291 of them by both judges. The faults, some questions having two: a wrong word that falls out by itself 254, an odd sentence or English 53, a loanword 29, given away 24, a set phrase 14. Of 317 put again after mending, 20 came back.
+- 42 have no question now: 29 loanwords; あっ, ああ, お (a cry), うわ, ふふ, 寿司, 台風 and 円, which the English line gives away; and その, うち, 過ぎる, 的 and まだまだ, for which nothing was fair.
+- 16 questions of the first trial offered one wrong word only, so a guess was right half the time; all have two or three now. That trial is a batch like the others, `lean/trial-1`, but for the wrong meanings it had chosen apart (`wrong_meanings`); `trial/` stays as the record.
+- 80 of the finished ones, drawn at random, were read here, 20 from each group of batches, and none was plainly weak.
+- Seen on these pages and left: some 290 have a wrong reading that belongs to an unrelated word and gives itself away (夏: ころ), counted by a script; and 描く is taught as えがく while most of its sentences read it かく.
+- What it took, each agent's start of 114,000 tokens counted in: eight judges 1,480,000, three menders 750,000, and six to answer and judge again, twice, 950,000.
 
 ## Where the rest could come from
 
@@ -156,6 +162,6 @@ The 922 gap questions of the first 993 words have not been through this. 30 of t
 
 ## Next
 
-In `docs/status.md`. For the words themselves: the judges over the 922 gap questions of the first 993 words; a gap question for the 71 without one; wrong readings that don't give themselves away for the first 1,000.
+In `docs/status.md`. For the words themselves: a gap question for the 71 the first run left without one; wrong readings that don't give themselves away for the first 1,000.
 
 Still open: sound; pictures; asking again the pairs a learner mixes up.
