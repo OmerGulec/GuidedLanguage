@@ -1,10 +1,11 @@
 """What a script can do for the word pages, so that Claude writes only what needs a person.
 
 From `server/`, with this file's path:
-`... material.py list` writes common.md, the 1,000 commonest words, for the sorting;
+`... material.py list` writes common.md, the 2,000 commonest words, for the sorting;
 `... material.py cut BATCH NUMBER` reads the sorting (slippery.tsv) and writes words.md and words.json
-in the folder BATCH: the next words of the 1,000 without a page, with sentences and wrong readings
-chosen by rule. Batches may be cut ahead: a word or a kanji in one is left out of the next."""
+in the folder BATCH: the next words of the 2,000 without a page, with sentences and wrong readings
+chosen by rule. Batches may be cut ahead: a word or a kanji in one is left out of the next.
+`... material.py stale` names the pages whose sentences no longer hold their word in this pack."""
 
 import collections
 import json
@@ -19,15 +20,26 @@ from typing import Any
 HERE = Path(__file__).parent
 DATA = HERE.parents[3] / "data"
 CONTENT = HERE.parents[3] / "content" / "ja"
-PACK = DATA / "packs" / "test" / "pack.sqlite"
+PACK = DATA / "packs" / "ja" / "pack.sqlite"
 KEPT = DATA / "dev" / "lean-library.pickle"
-LISTED = 1000
+LISTED = 2000
 # Words that wrong answers and kanji examples may come from.
 COMMON = 6000
 # Sentences to choose from: where the script's own choice should do, and where it may not.
 FEW, CHOICES = 3, 8
-# Common only through how the library is cut (すべき) or what the stories repeat.
-NOT_TAUGHT = {"す", "ソ", "オブジェクト"}
+READINGS = 3
+# Where a sentence stands by itself, taken before a line out of a chat or a story.
+SENTENCES = "tatoeba"
+# Texts that repeat their own words, 魔王 or 静音, a name: a word met nearly only there is left for
+# later, however often.
+STORIES = {"vn", "scp", "manga"}
+NEARLY_ONLY = 0.9
+# A stammered そ and what is taught as grammar.
+NOT_TAUGHT = {"ソ", "が", "て"}
+# Marks of a line that needs what was said around it, or that names somebody in a chat.
+OUT_OF_PLACE = re.compile(r"[@＠（）()「」『』…♪☆★～〜＜＞<>]|笑")
+# Two sentences are alike when they share this much of their other words.
+ALIKE = 0.5
 LONG_MEANING = 24
 KANJI = re.compile(r"[一-鿿]")
 STOP = set(
@@ -57,6 +69,16 @@ def shortened(gloss: str) -> str:
     return bare if len(bare) <= LONG_MEANING else bare.split(",")[0]
 
 
+@dataclass(frozen=True)
+class Place:
+    """Where a passage has a word, and in which of its spellings."""
+
+    passage: str
+    start: int
+    end: int
+    spelling: str
+
+
 @dataclass
 class Word:
     id: str
@@ -65,7 +87,9 @@ class Word:
     glosses: list[str]
     role: str
     rank: int
-    sentences: list[tuple[str, int, int]] = field(default_factory=list)
+    # The share of its places that are in stories.
+    told: float = 0
+    sentences: list[Place] = field(default_factory=list)
 
     @property
     def meaning(self) -> set[str]:
@@ -85,24 +109,29 @@ class Word:
 class Library:
     def __init__(self) -> None:
         pack = sqlite3.connect(f"file:{PACK.as_posix()}?mode=ro", uri=True)
-        self.texts = {
-            passage: (text, english)
-            for passage, text, english in pack.execute(
-                "select p.id, p.text, t.text from passages p join translations t on t.passage = p.id"
-                " where p.source = 'tatoeba' and length(p.text) between 7 and 26"
-            )
-        }
+        self.texts: dict[str, tuple[str, str]] = {}
+        self.sources: dict[str, str] = {}
+        for passage, source, text, english in pack.execute(
+            "select p.id, p.source, p.text, t.text from passages p"
+            " join translations t on t.passage = p.id where length(p.text) between 7 and 26"
+        ):
+            if source == SENTENCES or not OUT_OF_PLACE.search(text):
+                self.texts[passage] = (text, english)
+                self.sources[passage] = source
         counts: dict[str, collections.Counter[str]] = collections.defaultdict(collections.Counter)
         self.holds: dict[str, set[str]] = collections.defaultdict(set)
-        places: dict[str, list[tuple[str, int, int]]] = collections.defaultdict(list)
-        for item, spelling, passage, start, end in pack.execute(
-            "select item, spelling, passage, start, end from occurrences"
+        places: dict[str, list[Place]] = collections.defaultdict(list)
+        told: collections.Counter[str] = collections.Counter()
+        for item, spelling, passage, start, end, source in pack.execute(
+            "select o.item, o.spelling, o.passage, o.start, o.end, p.source"
+            " from occurrences o join passages p on p.id = o.passage"
         ):
             if item.startswith("w:"):
                 counts[item][spelling] += 1
+                told[item] += source in STORIES
                 if passage in self.texts:
                     self.holds[passage].add(item)
-                    places[item].append((passage, start, end))
+                    places[item].append(Place(passage, start, end, spelling))
         entries = {
             row[0]: (json.loads(row[1]), json.loads(row[2]), json.loads(row[3]), row[4])
             for row in pack.execute("select id, spellings, readings, glosses, role from words")
@@ -116,7 +145,13 @@ class Library:
             spellings, readings, glosses, role = entries[item]
             known = [s for s, _ in counts[item].most_common() if s in {*spellings, *readings}]
             spelling = known[0] if known else (spellings or readings)[0]
-            self.words[item] = Word(item, spelling, readings, glosses, role, rank, places[item])
+            # A word written in kana is shown as the dictionary first has it: いいえ, not いえ.
+            if spelling not in spellings:
+                spelling = readings[0]
+            share = told[item] / counts[item].total()
+            self.words[item] = Word(
+                item, spelling, readings, glosses, role, rank, share, places[item]
+            )
         self.common = list(self.words.values())
 
     def difficulty(self, passage: str, word: Word) -> tuple[int, int]:
@@ -126,24 +161,44 @@ class Library:
         )
         return hardest, len(self.texts[passage][0])
 
-    def by_rule(self, word: Word) -> list[tuple[str, int, int]]:
-        """Its sentences that hold it once and say its meaning in English, the easiest first."""
-        times = collections.Counter(passage for passage, _, _ in word.sentences)
+    def by_rule(self, word: Word) -> list[Place]:
+        """Its sentences that hold it once and say its meaning in English, the best first."""
+        times = collections.Counter(place.passage for place in word.sentences)
         telling = [
             place
             for place in word.sentences
-            if times[place[0]] == 1
-            and len(self.texts[place[0]][0]) >= 8
-            and word.meaning & set(re.findall(r"[a-z']+", self.texts[place[0]][1].lower()))
+            if times[place.passage] == 1
+            and len(self.texts[place.passage][0]) >= 8
+            and word.meaning & set(re.findall(r"[a-z']+", self.texts[place.passage][1].lower()))
         ]
-        in_kanji = bool(KANJI.search(word.spelling))
+        return self.varied(word, sorted(telling, key=lambda place: self.order(word, place)))
 
-        def order(place: tuple[str, int, int]) -> tuple[bool, tuple[int, int]]:
-            passage, start, end = place
-            other_spelling = in_kanji and not KANJI.search(self.texts[passage][0][start:end])
-            return other_spelling, self.difficulty(passage, word)
+    def order(self, word: Word, place: Place) -> tuple[bool, bool, tuple[int, int]]:
+        """In the spelling the word is taught in first, then a sentence that stands by itself, then
+        the easiest."""
+        return (
+            place.spelling != word.spelling,
+            self.sources[place.passage] != SENTENCES,
+            self.difficulty(place.passage, word),
+        )
 
-        return sorted(telling, key=order)
+    def varied(self, word: Word, places: list[Place]) -> list[Place]:
+        """The places in their order, but for those that say much what an earlier one says."""
+        kept: list[Place] = []
+        said: list[set[str]] = []
+        for place in places:
+            others = self.holds[place.passage] - {word.id}
+            if len(kept) == CHOICES:
+                break
+            if all(not _alike(others, earlier) for earlier in said):
+                kept.append(place)
+                said.append(others)
+        return kept
+
+
+def _alike(some: set[str], others: set[str]) -> bool:
+    either = some | others
+    return not either or len(some & others) / len(either) >= ALIKE
 
 
 def altered(stem: str) -> list[str]:
@@ -187,15 +242,20 @@ def wrong_readings(word: Word, near: list[Word], right_too: set[str]) -> list[st
     right = word.readings[0]
     stem = right.removesuffix(word.tail) if word.tail else right
     slips = [slip + right[len(stem) :] for slip in altered(stem)]
-    # One is what a word like it is read, the rest are slips; more of the first where slips run out.
-    like = [o.readings[0] for o in near if KANJI.search(o.spelling) and o.tail == word.tail]
+    # One is what a word with a kanji of its own is read, the rest are slips; more of the first
+    # where slips run out. Any other word's reading would give itself away (毎年: じゆう).
+    kanji = set(KANJI.findall(word.spelling))
+    like = [
+        o.readings[0]
+        for o in near
+        if kanji & set(KANJI.findall(o.spelling)) and o.tail == word.tail
+    ]
     like = [reading for reading in like if abs(len(reading) - len(right)) <= 1]
     chosen = []
     for reading in (*like[:1], *slips, *like[1:]):
         if reading not in {*right_too, *chosen}:
             chosen.append(reading)
-    # With one or none, the kana in the word already give its reading away: no question.
-    return chosen[:3] if len(chosen) > 1 else []
+    return chosen[:READINGS]
 
 
 def write_list(library: Library) -> None:
@@ -238,18 +298,43 @@ def batches(name: str) -> list[Any]:
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob(f"*/{name}"))]
 
 
+def refiled(library: Library) -> set[str]:
+    """Words left out of a batch, since the library had another word's sentences under them, that
+    have lost most of those sentences now, or are taught in another spelling or meaning."""
+    found = set()
+    for path in HERE.glob("*/corrections.json"):
+        corrections = json.loads(path.read_text(encoding="utf-8"))["words"]
+        left_out = {word["word"] for word in corrections if "left_out" in word}
+        for word in json.loads((path.parent / "words.json").read_text(encoding="utf-8"))["words"]:
+            if word["word"] not in left_out:
+                continue
+            now = library.words.get(word["id"])
+            if now is None:
+                continue
+            had = {sentence["passage"] for sentence in word["sentences"]}
+            still = had & {place.passage for place in now.sentences}
+            as_before = (now.spelling, now.means) == (word["word"], word["means"])
+            if 2 * len(still) < len(had) or not as_before:
+                found.add(word["id"])
+    return found
+
+
 def cut(library: Library, folder: Path, number: int) -> None:
     slippery = {}
     for line in (HERE / "slippery.tsv").read_text(encoding="utf-8").splitlines():
-        rank, _, twins = line.split("\t")
-        slippery[int(rank) - 1] = twins
+        _, spelling, twins = line.split("\t")
+        slippery[spelling] = twins
     earlier = batches("words.json")
     pages = [json.loads(p.read_text(encoding="utf-8")) for p in (CONTENT / "words").glob("*.json")]
-    taken = {word["id"] for batch in (*pages, *(b["words"] for b in earlier)) for word in batch}
+    cut_before = {word["id"] for batch in earlier for word in batch["words"]}
+    taken = {page["id"] for batch in pages for page in batch} | cut_before - refiled(library)
     left = [
         word
         for word in library.common[:LISTED]
-        if word.id not in taken and word.spelling not in NOT_TAUGHT and word.sentences
+        if word.id not in taken
+        and word.sentences
+        and word.told < NEARLY_ONLY
+        and word.spelling not in NOT_TAUGHT
     ]
     carded = {*json.loads((CONTENT / "kanji.json").read_text(encoding="utf-8"))}
     carded |= {kanji for batch in earlier for kanji in batch["kanji"]}
@@ -260,20 +345,18 @@ def cut(library: Library, folder: Path, number: int) -> None:
         real = {reading for o in (word, *writings) for reading in o.readings}
         readings = wrong_readings(word, relatives(word, library.common[:3000]), real)
         ruled = library.by_rule(word)
-        easiest = sorted(word.sentences, key=lambda p: library.difficulty(p[0], word))
-        plain = word.rank not in slippery and len(ruled) > 1
-        places = (
-            ruled[:FEW] if plain else [*ruled, *(p for p in easiest if p not in ruled)][:CHOICES]
-        )
+        plain = word.spelling not in slippery and len(ruled) > 1
+        rest = sorted(word.sentences, key=lambda place: library.order(word, place))
+        places = ruled[:FEW] if plain else library.varied(word, [*ruled, *rest])
         sentences = [
             {
-                "passage": p,
-                "text": library.texts[p][0],
-                "english": library.texts[p][1],
-                "start": s,
-                "end": e,
+                "passage": place.passage,
+                "text": library.texts[place.passage][0],
+                "english": library.texts[place.passage][1],
+                "start": place.start,
+                "end": place.end,
             }
-            for p, s, e in places
+            for place in places
         ]
         words.append(
             {
@@ -286,9 +369,12 @@ def cut(library: Library, folder: Path, number: int) -> None:
             }
         )
 
-        marks = [f"SLIPPERY, with {slippery[word.rank]}."] if word.rank in slippery else []
+        twins = slippery.get(word.spelling)
+        marks = [f"SLIPPERY, with {twins}."] if twins else []
         marks += ["CHOOSE."] if not plain and not marks else []
-        marks += ["READINGS."] if KANJI.search(word.spelling) and not readings else []
+        in_kanji = KANJI.search(word.spelling)
+        if in_kanji and len(readings) < READINGS:
+            marks.append(f"READINGS, so far {'、'.join(readings) or 'none'}.")
         read = "" if word.spelling == word.readings[0] else f" ({word.readings[0]})"
         page.append(f"## {word.spelling}{read}: {'; '.join(word.glosses[:4])}")
         page += [" ".join(marks)] if marks else []
@@ -331,6 +417,24 @@ def cut(library: Library, folder: Path, number: int) -> None:
     )
 
 
+def stale(library: Library) -> None:
+    """Pages whose sentence, shown or asked, is filed under another word in this pack."""
+    for path in sorted((CONTENT / "words").glob("*.json")):
+        for page in json.loads(path.read_text(encoding="utf-8")):
+            word = library.words.get(page["id"])
+            if word is None:
+                print(f"{path.stem} {page['word']}: not among the {COMMON} commonest")
+                continue
+            holding = {place.passage for place in word.sentences}
+            if page["word"] != word.spelling:
+                print(f"{path.stem} {page['word']}: now mostly {word.spelling}")
+            asked = [("asked", page["gap"]["passage"])] if page["gap"] else []
+            for use, passage in [("shown", page["passage"]), *asked]:
+                if passage not in holding:
+                    text = library.texts.get(passage, ("not in the pack", ""))[0]
+                    print(f"{path.stem} {page['word']}: {use} {passage} {text}")
+
+
 def write(path: Path, text: str) -> None:
     path.write_text(text.rstrip("\n") + "\n", encoding="utf-8", newline="\n")
 
@@ -351,8 +455,10 @@ def main() -> None:
             write_list(library())
         case ["cut", batch, number] if number.isdigit():
             cut(library(), HERE / batch, int(number))
+        case ["stale"]:
+            stale(library())
         case _:
-            sys.exit("usage: material.py list | cut BATCH NUMBER")
+            sys.exit("usage: material.py list | cut BATCH NUMBER | stale")
 
 
 if __name__ == "__main__":

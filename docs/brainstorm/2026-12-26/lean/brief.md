@@ -59,6 +59,8 @@ two apart in use, true every time, in plain words. They go first in `wrong`, unl
 
 **wrong_means.** The meanings of wrong words come from a dictionary; `review.md`, which the check writes, shows them. Where one is not the meaning you had in mind, give it, by the word: `{"あの": "that (over there)"}`.
 
-**wrong_readings.** Only for a word marked READINGS: three slips a learner would make in its reading, none of them a real reading of it.
+**wrong_readings.** Only for a word marked READINGS, where the script found too few; keep those it names if they are good. Three readings a learner could take for the right one, none of them a
+real reading of it: a slip (きょうり for きょり), another reading of one of its kanji (にほんにん for 日本人), the reading of the word it is mixed up with (つよい for 弱い). Never the reading of a word that has
+nothing to do with it, which gives itself away.
 
 Everything about Japanese must be true. UTF-8 JSON. Then run the check named in your task, and correct what it names.
