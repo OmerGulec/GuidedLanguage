@@ -1,0 +1,2991 @@
+[
+ {
+  "id": "w:1205900",
+  "word": "確認",
+  "means": "checking, making sure",
+  "hook": "Car locked? Cooker off? Nintendo packed? Ka-ku-nin: the check you do before leaving home.",
+  "kanji": [
+   {
+    "kanji": "確",
+    "means": "sure",
+    "word": "確か",
+    "reading": "たしか",
+    "word_means": "sure"
+   },
+   {
+    "kanji": "認",
+    "means": "recognise",
+    "word": "認める",
+    "reading": "みとめる",
+    "word_means": "to admit, recognise"
+   }
+  ],
+  "sentence": "c508d8f9a127b111",
+  "wrong_readings": [
+   "がくにん",
+   "かくじん",
+   "たしにん"
+  ],
+  "wrong_meanings": [
+   "conviction, firm belief",
+   "being settled, fixed",
+   "permission"
+  ],
+  "mixed": [
+   {
+    "word": "確信",
+    "reading": "かくしん",
+    "means": "conviction",
+    "why": "same 確, and only one sound in the middle differs",
+    "apart": "確認 is checking so that you can be sure, 確信 is being sure already, inside."
+   },
+   {
+    "word": "確定",
+    "reading": "かくてい",
+    "means": "being settled, fixed",
+    "why": "same 確 and the same start",
+    "apart": "確認 is checking, by looking or by asking; 確定 is when a date or a result is fixed and won't change."
+   }
+  ],
+  "gap": {
+   "sentence": "a9fc283687b9bbf7",
+   "answer": "確認",
+   "options": [
+    {
+     "word": "確信",
+     "form": "確信",
+     "not": "That says: I'm not convinced yet. The English says checked."
+    },
+    {
+     "word": "確定",
+     "form": "確定",
+     "not": "That says: it isn't settled yet. Here somebody still has to look."
+    }
+   ]
+  },
+  "picture": "a pen ticking the boxes of a checklist, one by one"
+ },
+ {
+  "id": "w:1003430",
+  "word": "きっと",
+  "means": "surely, I'm sure",
+  "hook": "Students in Japan get KitKats before exams: キットカット sounds like きっと勝つ, you'll surely win.",
+  "kanji": [],
+  "sentence": "11f32bb89a4b90ea",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "finally, at last",
+   "the whole time",
+   "more"
+  ],
+  "mixed": [
+   {
+    "word": "やっと",
+    "reading": "やっと",
+    "means": "finally, at last",
+    "why": "one of the small っと words that all sound alike",
+    "apart": "やっと is for what has come after a long wait, きっと is your guess about what you don't know for sure."
+   },
+   {
+    "word": "ずっと",
+    "reading": "ずっと",
+    "means": "all the time, the whole way",
+    "why": "one of the small っと words that all sound alike",
+    "apart": "ずっと says how long or how much, きっと says how sure you are."
+   },
+   {
+    "word": "必ず",
+    "reading": "かならず",
+    "means": "without fail",
+    "why": "both come out as surely in English",
+    "apart": "必ず can be for what happens every single time, きっと is only what you believe."
+   }
+  ],
+  "gap": {
+   "sentence": "c8b9d37c7f5d30fc",
+   "answer": "きっと",
+   "options": [
+    {
+     "word": "やっと",
+     "form": "やっと",
+     "not": "That says she will finally come, after a long wait. The English says: I'm sure."
+    },
+    {
+     "word": "ずっと",
+     "form": "ずっと",
+     "not": "ずっと is the whole time. Coming is over in a moment."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1394600",
+  "word": "ようやく",
+  "means": "finally, at last",
+  "hook": "The slow yak reaches the top after three days. Everybody cheers: Yooo, yak! Finally!",
+  "kanji": [],
+  "sentence": "83b41055ba025d52",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "for a while",
+   "reservation",
+   "soon"
+  ],
+  "mixed": [
+   {
+    "word": "やっと",
+    "reading": "やっと",
+    "means": "finally, at last",
+    "why": "the same meaning, and both start with a や or よ sound",
+    "apart": "Nearly the same: やっと is the everyday spoken one, ようやく is calmer and at home in writing too."
+   },
+   {
+    "word": "しばらく",
+    "reading": "しばらく",
+    "means": "for a while",
+    "why": "both are long kana words in く about time going by",
+    "apart": "しばらく is the time that goes by, ようやく is the moment the waiting ends."
+   },
+   {
+    "word": "予約",
+    "reading": "よやく",
+    "means": "reservation",
+    "why": "the same sounds but for one long vowel",
+    "apart": "よやく with a short よ is a booking, ようやく with a long よう is finally."
+   }
+  ],
+  "gap": {
+   "sentence": "b204569dafb5ed68",
+   "answer": "ようやく",
+   "options": [
+    {
+     "word": "しばらく",
+     "form": "しばらく",
+     "not": "しばらく is how long something goes on. Getting home happens in one moment."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1356370",
+  "word": "情報",
+  "means": "information",
+  "hook": "Joe has forty years of newspapers at home. Need any information? Go through Joe's hoard: jō-hō.",
+  "kanji": [
+   {
+    "kanji": "情",
+    "means": "feeling; how things are",
+    "word": "感情",
+    "reading": "かんじょう",
+    "word_means": "emotion"
+   },
+   {
+    "kanji": "報",
+    "means": "news, report",
+    "word": "天気予報",
+    "reading": "てんきよほう",
+    "word_means": "weather forecast"
+   }
+  ],
+  "sentence": "33315877afa9cbf6",
+  "wrong_readings": [
+   "じょほう",
+   "じょうほ",
+   "しょうほう"
+  ],
+  "wrong_meanings": [
+   "facial expression",
+   "situation",
+   "emotion"
+  ],
+  "mixed": [
+   {
+    "word": "表情",
+    "reading": "ひょうじょう",
+    "means": "facial expression",
+    "why": "same 情, and nearly the same sounds the other way round",
+    "apart": "表情 is what you see on a face, 情報 is what you are told, read or find out."
+   },
+   {
+    "word": "状況",
+    "reading": "じょうきょう",
+    "means": "situation",
+    "why": "the same じょう at the start and a long おう at the end",
+    "apart": "状況 is how things stand, 情報 is what you know about them."
+   }
+  ],
+  "gap": {
+   "sentence": "8ea0a7f2b690b704",
+   "answer": "情報",
+   "options": [
+    {
+     "word": "表情",
+     "form": "表情",
+     "not": "That asks which look on a face you want. The English says information."
+    },
+    {
+     "word": "状況",
+     "form": "状況",
+     "not": "That asks what situation you want. The English says information."
+    }
+   ]
+  },
+  "picture": "the round sign with a small i, hanging over a counter"
+ },
+ {
+  "id": "w:1443990",
+  "word": "とにかく",
+  "means": "anyway, in any case",
+  "hook": "The oven is broken and the recipe is lost. Never mind, Tony, cook! Just cook anyway: toni-kaku.",
+  "kanji": [],
+  "sentence": "01fcdeb8d9465731",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "for now",
+   "finally",
+   "for a while"
+  ],
+  "mixed": [
+   {
+    "word": "どうせ",
+    "reading": "どうせ",
+    "means": "anyway (it won't change a thing)",
+    "why": "both are anyway in English",
+    "apart": "どうせ says the outcome is fixed whatever you do, とにかく puts the rest aside and gets on with it."
+   },
+   {
+    "word": "とりあえず",
+    "reading": "とりあえず",
+    "means": "for now",
+    "why": "both are kana words in と that get things moving",
+    "apart": "とりあえず does this now and leaves the rest for later, とにかく says the rest doesn't matter."
+   }
+  ],
+  "gap": {
+   "sentence": "ba46b1b5fa3c139d",
+   "answer": "とにかく",
+   "options": [
+    {
+     "word": "どうせ",
+     "form": "どうせ",
+     "not": "どうせ is for what comes out the same whatever you do. Here somebody decides to act."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1304420",
+  "word": "しばらく",
+  "means": "for a while",
+  "hook": "A shiba is asleep on your lap, very 楽 (raku, comfy). You'll be sitting there for a while: shiba-raku.",
+  "kanji": [],
+  "sentence": "186d67677a84cf04",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "finally, at last",
+   "soon",
+   "sometimes"
+  ],
+  "mixed": [
+   {
+    "word": "久しぶり",
+    "reading": "ひさしぶり",
+    "means": "the first time in ages",
+    "why": "both are about a long time, and both can greet an old friend",
+    "apart": "しばらく is the stretch of time itself, 久しぶり is when the thing happens again after it."
+   },
+   {
+    "word": "ようやく",
+    "reading": "ようやく",
+    "means": "finally, at last",
+    "why": "both are long kana words in く about time going by",
+    "apart": "しばらく is the time that goes by, ようやく is the moment the waiting ends."
+   }
+  ],
+  "gap": {
+   "sentence": "51be6857d6cec6b1",
+   "answer": "しばらく",
+   "options": [
+    {
+     "word": "久しぶり",
+     "form": "久しぶりに",
+     "not": "久しぶりに is for when you do talk again after a long time. Here they still haven't."
+    },
+    {
+     "word": "ようやく",
+     "form": "ようやく",
+     "not": "ようやく is for what has happened at last. Here nothing has happened."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1279310",
+  "word": "さらに",
+  "means": "even more; on top of that",
+  "hook": "At the sushi belt one 皿 (さら, plate) is never enough. Plate number 二 (に)! Sara-ni: even more.",
+  "kanji": [],
+  "sentence": "99cffbf2de62ba57",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "suddenly",
+   "instead",
+   "at last"
+  ],
+  "mixed": [
+   {
+    "word": "もっと",
+    "reading": "もっと",
+    "means": "more",
+    "why": "both are more in English",
+    "apart": "さらに can also add a new thing to the list, もっと only gives more of the same."
+   },
+   {
+    "word": "それに",
+    "reading": "それに",
+    "means": "besides",
+    "why": "both add something, and both end in に",
+    "apart": "さらに can make one word stronger (さらに悪い, even worse), それに can't, it only adds one more thing."
+   }
+  ],
+  "gap": {
+   "sentence": "7a6c778852e80e63",
+   "answer": "さらに",
+   "options": [
+    {
+     "word": "もっと",
+     "form": "もっと",
+     "not": "もっと would be more of the same. Here French is a new thing on top of English."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1489700",
+  "word": "表情",
+  "means": "facial expression",
+  "hook": "感情 (kanjō) is the feeling inside. Once it shows on the 表 (front), it's 表情 (hyōjō): the look on your face.",
+  "kanji": [
+   {
+    "kanji": "表",
+    "means": "surface, front",
+    "word": "表",
+    "reading": "おもて",
+    "word_means": "the front, the outside"
+   },
+   {
+    "kanji": "情",
+    "means": "feeling",
+    "word": "感情",
+    "reading": "かんじょう",
+    "word_means": "emotion"
+   }
+  ],
+  "sentence": "e5e8d5cdb751312a",
+  "wrong_readings": [
+   "ひょじょう",
+   "ひょうじょ",
+   "ひょうせい"
+  ],
+  "wrong_meanings": [
+   "emotion",
+   "information",
+   "a way of saying something"
+  ],
+  "mixed": [
+   {
+    "word": "感情",
+    "reading": "かんじょう",
+    "means": "emotion",
+    "why": "same 情 and the same ending",
+    "apart": "感情 is what you feel, 表情 is what others can see of it on your face."
+   },
+   {
+    "word": "表現",
+    "reading": "ひょうげん",
+    "means": "expression (in words, art)",
+    "why": "same 表, and both are expression in English",
+    "apart": "表現 is putting something into words, music or art, 表情 is only the look on a face."
+   },
+   {
+    "word": "情報",
+    "reading": "じょうほう",
+    "means": "information",
+    "why": "same 情, and nearly the same sounds the other way round",
+    "apart": "表情 is what you see on a face, 情報 is what you are told, read or find out."
+   }
+  ],
+  "gap": {
+   "sentence": "172386ce658f2014",
+   "answer": "表情",
+   "options": [
+    {
+     "word": "感情",
+     "form": "感情",
+     "not": "A dog has emotions too, but the English says facial expressions."
+    },
+    {
+     "word": "表現",
+     "form": "表現",
+     "not": "表現 is expression in words or art. The English says facial."
+    }
+   ]
+  },
+  "picture": "three faces: happy, angry, sad"
+ },
+ {
+  "id": "w:1215810",
+  "word": "関係",
+  "means": "relation, connection",
+  "hook": "Genghis Khan and Kay from accounts, holding hands. Khan, Kay: what is your relationship? Kan-kei.",
+  "kanji": [
+   {
+    "kanji": "関",
+    "means": "gate; to have to do with",
+    "word": "玄関",
+    "reading": "げんかん",
+    "word_means": "entrance hall"
+   },
+   {
+    "kanji": "係",
+    "means": "tie; person in charge",
+    "word": "係",
+    "reading": "かかり",
+    "word_means": "person in charge"
+   }
+  ],
+  "sentence": "2b6a30fd8deb1ecc",
+  "wrong_readings": [
+   "かんげい",
+   "かんけ",
+   "せきけい"
+  ],
+  "wrong_meanings": [
+   "interest",
+   "welcome",
+   "completion"
+  ],
+  "mixed": [
+   {
+    "word": "関心",
+    "reading": "かんしん",
+    "means": "interest",
+    "why": "same 関, and 関心がない looks a lot like 関係がない",
+    "apart": "関係 is a link between two sides, 関心 is somebody's interest in something."
+   },
+   {
+    "word": "歓迎",
+    "reading": "かんげい",
+    "means": "welcome",
+    "why": "one sound apart: け or げ",
+    "apart": "かんけい with け is a connection, かんげい with げ is what you give a guest."
+   }
+  ],
+  "gap": {
+   "sentence": "75650bacc65099f8",
+   "answer": "関係",
+   "options": [
+    {
+     "word": "関心",
+     "form": "関心",
+     "not": "関心 takes に: それに関心がない, he isn't interested in it. The と here wants a link between two."
+    }
+   ]
+  },
+  "picture": "small faces joined by lines, a heart on one line, a lightning bolt on another"
+ },
+ {
+  "id": "w:1341210",
+  "word": "瞬間",
+  "means": "moment, instant",
+  "hook": "Shun! The ninja is gone, in one blink of the 目 (eye) inside 瞬. That was the 瞬間, the moment.",
+  "kanji": [
+   {
+    "kanji": "瞬",
+    "means": "blink",
+    "word": "一瞬",
+    "reading": "いっしゅん",
+    "word_means": "an instant"
+   },
+   {
+    "kanji": "間",
+    "means": "time or space between",
+    "word": "時間",
+    "reading": "じかん",
+    "word_means": "time"
+   }
+  ],
+  "sentence": "6ac77b5db20abcee",
+  "wrong_readings": [
+   "しゅうかん",
+   "じゅんかん",
+   "しゅんあいだ"
+  ],
+  "wrong_meanings": [
+   "week",
+   "habit",
+   "gap, interval"
+  ],
+  "mixed": [
+   {
+    "word": "一瞬",
+    "reading": "いっしゅん",
+    "means": "an instant",
+    "why": "same 瞬, and both are a moment",
+    "apart": "一瞬 says how short it was, 瞬間 is the point when something happens: 見た瞬間, the moment I saw it."
+   },
+   {
+    "word": "週間",
+    "reading": "しゅうかん",
+    "means": "week",
+    "why": "same 間, and しゅん or しゅう is easy to mishear",
+    "apart": "週間 is seven days (一週間, one week), 瞬間 is over at once."
+   },
+   {
+    "word": "習慣",
+    "reading": "しゅうかん",
+    "means": "habit",
+    "why": "しゅん or しゅう is easy to mishear",
+    "apart": "習慣 is what you do again and again, 瞬間 is one single moment."
+   }
+  ],
+  "gap": {
+   "sentence": "b8a7c9ec10ab89cd",
+   "answer": "瞬間",
+   "options": [
+    {
+     "word": "一瞬",
+     "form": "一瞬",
+     "not": "一瞬 is how long something lasts. For the moment you do something, it's 見た瞬間."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1356700",
+  "word": "状況",
+  "means": "situation",
+  "hook": "Joe is in Kyoto with no money, no phone and no trousers. Joe-Kyō: quite a situation.",
+  "kanji": [
+   {
+    "kanji": "状",
+    "means": "state",
+    "word": "状態",
+    "reading": "じょうたい",
+    "word_means": "condition, state"
+   },
+   {
+    "kanji": "況",
+    "means": "how things are going",
+    "word": "実況",
+    "reading": "じっきょう",
+    "word_means": "live commentary"
+   }
+  ],
+  "sentence": "90f6d6cc36a6140f",
+  "wrong_readings": [
+   "じょうきょ",
+   "じょきょう",
+   "しょうきょう"
+  ],
+  "wrong_meanings": [
+   "information",
+   "attitude",
+   "reason"
+  ],
+  "mixed": [
+   {
+    "word": "状態",
+    "reading": "じょうたい",
+    "means": "condition, state",
+    "why": "same 状, and close in meaning",
+    "apart": "状態 is the shape one thing or person is in, 状況 is everything going on around them."
+   },
+   {
+    "word": "情報",
+    "reading": "じょうほう",
+    "means": "information",
+    "why": "the same じょう at the start and a long おう at the end",
+    "apart": "状況 is how things stand, 情報 is what you know about them."
+   }
+  ],
+  "gap": {
+   "sentence": "46dae026ba125103",
+   "answer": "状況",
+   "options": [
+    {
+     "word": "情報",
+     "form": "情報",
+     "not": "That asks what you know about the information. The English says the situation."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1470080",
+  "word": "納得",
+  "means": "accepting that it makes sense",
+  "hook": "They explain why anybody would eat 納豆 (nattō). You taste it, you nod: 納得 (nattoku). Fine, that makes sense.",
+  "kanji": [
+   {
+    "kanji": "納",
+    "means": "take in, put away",
+    "word": "納豆",
+    "reading": "なっとう",
+    "word_means": "natto, fermented soybeans"
+   },
+   {
+    "kanji": "得",
+    "means": "get, gain",
+    "word": "得意",
+    "reading": "とくい",
+    "word_means": "good at"
+   }
+  ],
+  "sentence": "8ed50eb3df607d19",
+  "wrong_readings": [
+   "なっとう",
+   "なとく",
+   "のうとく"
+  ],
+  "wrong_meanings": [
+   "persuading somebody",
+   "being good at something",
+   "fermented soybeans"
+  ],
+  "mixed": [
+   {
+    "word": "説得",
+    "reading": "せっとく",
+    "means": "persuasion",
+    "why": "same 得, same ending in sound, and both are about being convinced",
+    "apart": "説得 is what you do to somebody else, 納得 is what happens in their own head if it works."
+   },
+   {
+    "word": "理解",
+    "reading": "りかい",
+    "means": "understanding",
+    "why": "both are getting it",
+    "apart": "With 理解 you follow what is meant, with 納得 you are also happy to accept it."
+   }
+  ],
+  "gap": {
+   "sentence": "187dd1f4b69a7e66",
+   "answer": "納得",
+   "options": [
+    {
+     "word": "説得",
+     "form": "説得",
+     "not": "That says: I'm not persuading anybody. Here the speaker is the one who isn't convinced."
+    },
+    {
+     "word": "理解",
+     "form": "理解",
+     "not": "That says: I don't understand at all. This speaker may understand very well and still not accept it."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1237150",
+  "word": "教室",
+  "means": "classroom",
+  "hook": "Kyo won't stop talking. Kyo, shh! says the teacher, this is a classroom. Kyō-shitsu.",
+  "kanji": [
+   {
+    "kanji": "教",
+    "means": "teach",
+    "word": "教える",
+    "reading": "おしえる",
+    "word_means": "to teach"
+   },
+   {
+    "kanji": "室",
+    "means": "room",
+    "word": "寝室",
+    "reading": "しんしつ",
+    "word_means": "bedroom"
+   }
+  ],
+  "sentence": "db42932dd1a2f356",
+  "wrong_readings": [
+   "きょしつ",
+   "きょうじつ",
+   "きょうしき"
+  ],
+  "wrong_meanings": [
+   "church",
+   "teacher",
+   "textbook"
+  ],
+  "mixed": [
+   {
+    "word": "教会",
+    "reading": "きょうかい",
+    "means": "church",
+    "why": "same 教 and the same start, and both are places",
+    "apart": "教室 is where people are taught, 教会 is where people go to pray."
+   },
+   {
+    "word": "授業",
+    "reading": "じゅぎょう",
+    "means": "lesson",
+    "why": "both are class in English",
+    "apart": "授業 is the lesson itself, 教室 is the room, or a course outside school: 料理教室, cooking classes."
+   },
+   {
+    "word": "教師",
+    "reading": "きょうし",
+    "means": "teacher",
+    "why": "same 教, and きょうし is きょうしつ without the つ",
+    "apart": "教師 is the person who teaches, 教室 is the room."
+   }
+  ],
+  "gap": {
+   "sentence": "e2e7f2b3bb7a3304",
+   "answer": "教室",
+   "options": [
+    {
+     "word": "教会",
+     "form": "教会",
+     "not": "That says: get out of the church."
+    }
+   ]
+  },
+  "picture": "rows of desks facing a blackboard"
+ },
+ {
+  "id": "w:1293990",
+  "word": "最初",
+  "means": "the beginning; first",
+  "hook": "Psy goes on first, but his show is cut short: not a show, a sho. Sai-sho, the beginning.",
+  "kanji": [
+   {
+    "kanji": "最",
+    "means": "most",
+    "word": "最高",
+    "reading": "さいこう",
+    "word_means": "the best"
+   },
+   {
+    "kanji": "初",
+    "means": "first",
+    "word": "初めて",
+    "reading": "はじめて",
+    "word_means": "for the first time"
+   }
+  ],
+  "sentence": "b99f7a2dd977f8cd",
+  "wrong_readings": [
+   "さいしょう",
+   "さいはつ",
+   "さいじょ"
+  ],
+  "wrong_meanings": [
+   "the end",
+   "recently",
+   "the best"
+  ],
+  "mixed": [
+   {
+    "word": "最後",
+    "reading": "さいご",
+    "means": "last, the end",
+    "why": "same 最 at the front, so the eye slides over the rest",
+    "apart": "最初 is the start, 最後 is the other end: 初 is first, 後 is after."
+   },
+   {
+    "word": "初めて",
+    "reading": "はじめて",
+    "means": "for the first time",
+    "why": "same 初, and both have first in English",
+    "apart": "初めて is the first time you ever do something, 最初 is the first part of something, or first in line."
+   },
+   {
+    "word": "最近",
+    "reading": "さいきん",
+    "means": "recently",
+    "why": "same 最 at the front, and both say when",
+    "apart": "最初 is the start of something, 最近 is the days just before now."
+   }
+  ],
+  "gap": {
+   "sentence": "86ac1b7e2707ca9f",
+   "answer": "最初",
+   "options": [
+    {
+     "word": "最近",
+     "form": "最近",
+     "not": "That says recently. The English says at first."
+    },
+    {
+     "word": "最後",
+     "form": "最後",
+     "not": "That says at the end. The English says at first."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1559290",
+  "word": "連れる",
+  "means": "to take (somebody) along",
+  "hook": "連 is a 車 (car) on the road, with room for two. Hop in, I'm taking you along: two-reru, tsureru.",
+  "kanji": [
+   {
+    "kanji": "連",
+    "means": "link, go along with",
+    "word": "連絡",
+    "reading": "れんらく",
+    "word_means": "getting in touch"
+   }
+  ],
+  "sentence": "f5962631e60fcad1",
+  "wrong_readings": [
+   "れんれる",
+   "つられる",
+   "づれる"
+  ],
+  "wrong_meanings": [
+   "to get in touch with",
+   "to carry (a thing)",
+   "to leave behind"
+  ],
+  "mixed": [
+   {
+    "word": "持つ",
+    "reading": "もつ",
+    "means": "to have, hold",
+    "why": "連れてくる and 持ってくる are both to bring",
+    "apart": "People and animals you 連れてくる, things you 持ってくる."
+   }
+  ],
+  "gap": {
+   "sentence": "a996a8bd9ef606fa",
+   "answer": "連れて",
+   "options": [
+    {
+     "word": "持つ",
+     "form": "持って",
+     "not": "持ってきて is for things you carry. Tom has legs."
+    }
+   ]
+  },
+  "picture": "a grown-up leading a small child by the hand through a school gate"
+ },
+ {
+  "id": "w:1220570",
+  "word": "期待",
+  "means": "expectation, hope",
+  "hook": "You said it: 来たい (kitai, I want to come)! So I'm at the window, waiting (待つ), full of 期待 (kitai).",
+  "kanji": [
+   {
+    "kanji": "期",
+    "means": "a set time",
+    "word": "学期",
+    "reading": "がっき",
+    "word_means": "school term"
+   },
+   {
+    "kanji": "待",
+    "means": "wait",
+    "word": "待つ",
+    "reading": "まつ",
+    "word_means": "to wait"
+   }
+  ],
+  "sentence": "33d4f5628c87b45c",
+  "wrong_readings": [
+   "きだい",
+   "きまち",
+   "きいたい"
+  ],
+  "wrong_meanings": [
+   "invitation",
+   "a period of time",
+   "waiting"
+  ],
+  "mixed": [
+   {
+    "word": "希望",
+    "reading": "きぼう",
+    "means": "hope, wish",
+    "why": "both start with き and both are hope in English",
+    "apart": "希望 is what you would like, 期待 is what you count on somebody or something to bring."
+   },
+   {
+    "word": "招待",
+    "reading": "しょうたい",
+    "means": "invitation",
+    "why": "same 待 and the same たい at the end",
+    "apart": "招待 is asking somebody to come, 期待 is hoping for something from them."
+   }
+  ],
+  "gap": {
+   "sentence": "413dfb33b05f994c",
+   "answer": "期待",
+   "options": [
+    {
+     "word": "希望",
+     "form": "希望",
+     "not": "希望 is wishing. What you expect of a person is 人に期待する."
+    },
+    {
+     "word": "招待",
+     "form": "招待",
+     "not": "招待 is inviting. The English says expect."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1552390",
+  "word": "さすが",
+  "means": "impressive, just as you'd expect",
+  "hook": "Sasuke lands the impossible jump. Of course he does, he's Sasuke: sasuga, Sasuke!",
+  "kanji": [],
+  "sentence": "ce5cd5ba4617cde4",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "surely not!",
+   "at least",
+   "suddenly"
+  ],
+  "mixed": [
+   {
+    "word": "やっぱり",
+    "reading": "やっぱり",
+    "means": "as I thought",
+    "why": "both say it went as expected",
+    "apart": "Said to somebody who did well, さすが is praise, やっぱり only says you guessed right."
+   },
+   {
+    "word": "まさか",
+    "reading": "まさか",
+    "means": "no way, surely not",
+    "why": "both have a さ and a か or が, and both can be cried out on their own",
+    "apart": "まさか is for what you never expected, さすが is for what fits what you know of them."
+   },
+   {
+    "word": "もちろん",
+    "reading": "もちろん",
+    "means": "of course",
+    "why": "both can be of course in English",
+    "apart": "もちろん says there is no question about it; さすが, said of a person, admires them."
+   }
+  ],
+  "gap": {
+   "sentence": "7ee66b653e6b2018",
+   "answer": "さすが",
+   "options": [
+    {
+     "word": "まさか",
+     "form": "まさか",
+     "not": "まさか is for what you can't believe. Here it is just what you'd expect of Ikeda."
+    },
+    {
+     "word": "もちろん",
+     "form": "もちろん",
+     "not": "もちろん池田さん only answers a question: Ikeda, of course. Here Ikeda is being praised."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1356730",
+  "word": "状態",
+  "means": "condition, state",
+  "hook": "Joe's tie: soup on it, a burn in it, a bite out of it. Joe-tie is in terrible condition.",
+  "kanji": [
+   {
+    "kanji": "状",
+    "means": "state",
+    "word": "状況",
+    "reading": "じょうきょう",
+    "word_means": "situation"
+   },
+   {
+    "kanji": "態",
+    "means": "the way something is",
+    "word": "態度",
+    "reading": "たいど",
+    "word_means": "attitude"
+   }
+  ],
+  "sentence": "5a37bf6de68d9621",
+  "wrong_readings": [
+   "じょたい",
+   "じょうだい",
+   "しょうたい"
+  ],
+  "wrong_meanings": [
+   "attitude",
+   "invitation",
+   "information"
+  ],
+  "mixed": [
+   {
+    "word": "状況",
+    "reading": "じょうきょう",
+    "means": "situation",
+    "why": "same 状, and close in meaning",
+    "apart": "状態 is the shape one thing or person is in, 状況 is everything going on around them."
+   }
+  ],
+  "gap": {
+   "sentence": "aa6ea8c780db6c85",
+   "answer": "状態",
+   "options": [
+    {
+     "word": "状況",
+     "form": "状況",
+     "not": "状況 is what is going on around you. The shape a house is in is its 状態."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1229350",
+  "word": "求める",
+  "means": "to ask for, want",
+  "hook": "More to me! More to me! He asks for more cake, more money, more love: mo-to-me-ru.",
+  "kanji": [
+   {
+    "kanji": "求",
+    "means": "ask for, seek",
+    "word": "要求",
+    "reading": "ようきゅう",
+    "word_means": "demand"
+   }
+  ],
+  "sentence": "fbe09afd78455c97",
+  "wrong_readings": [
+   "まとめる",
+   "きゅうめる",
+   "もどめる"
+  ],
+  "wrong_meanings": [
+   "to admit",
+   "to put together",
+   "to stop"
+  ],
+  "mixed": [
+   {
+    "word": "認める",
+    "reading": "みとめる",
+    "means": "to admit",
+    "why": "one vowel apart: もとめる, みとめる",
+    "apart": "認める is saying yes, that's so, 求める is wanting what you haven't got."
+   },
+   {
+    "word": "まとめる",
+    "reading": "まとめる",
+    "means": "to put together",
+    "why": "one vowel apart: もとめる, まとめる",
+    "apart": "まとめる puts together what is already there, 求める is after something that isn't."
+   },
+   {
+    "word": "頼む",
+    "reading": "たのむ",
+    "means": "to ask (a favour)",
+    "why": "both are to ask for",
+    "apart": "頼む asks a person, for a favour or a beer; 求める is after the thing itself: money, help, an answer."
+   }
+  ],
+  "gap": {
+   "sentence": "a60ad2ee5f40b961",
+   "answer": "求めて",
+   "options": [
+    {
+     "word": "認める",
+     "form": "認めて",
+     "not": "That asks what he admits. The English asks what he is after."
+    },
+    {
+     "word": "まとめる",
+     "form": "まとめて",
+     "not": "That asks what he is putting together. The English asks what he is after."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1345605",
+  "word": "そろそろ",
+  "means": "soon, it's about time",
+  "hook": "The party's over and everybody has left. You're solo. Solo. It's about time to go: soro-soro.",
+  "kanji": [],
+  "sentence": "e0c6236efd6708db",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "in the first place",
+   "one by one",
+   "just now"
+  ],
+  "mixed": [
+   {
+    "word": "もうすぐ",
+    "reading": "もうすぐ",
+    "means": "soon",
+    "why": "both are soon in English",
+    "apart": "もうすぐ only says it isn't long now, そろそろ says it's about time, for you to do it or for it to happen."
+   },
+   {
+    "word": "そもそも",
+    "reading": "そもそも",
+    "means": "in the first place",
+    "why": "both are a そ sound said twice",
+    "apart": "そろそろ looks ahead to what is due now, そもそも looks back to how it all began."
+   }
+  ],
+  "gap": {
+   "sentence": "14cee5e8c3d70248",
+   "answer": "そろそろ",
+   "options": [
+    {
+     "word": "もうすぐ",
+     "form": "もうすぐ",
+     "not": "もうすぐ tells when something will happen. It doesn't go with telling somebody to do it."
+    },
+    {
+     "word": "そもそも",
+     "form": "そもそも",
+     "not": "That is in the first place. The English says it's time."
+    }
+   ]
+  },
+  "picture": "a guest looking at their watch, one hand already on their coat"
+ },
+ {
+  "id": "w:1548370",
+  "word": "頼む",
+  "means": "to ask (a favour); to order",
+  "hook": "You want to 飲む (nomu, drink)? First you have to ta-nomu: ask the barman, place your order.",
+  "kanji": [
+   {
+    "kanji": "頼",
+    "means": "ask, rely on",
+    "word": "頼る",
+    "reading": "たよる",
+    "word_means": "to rely on"
+   }
+  ],
+  "sentence": "d373a4125d1d4629",
+  "wrong_readings": [
+   "たのしむ",
+   "たよむ",
+   "らいむ"
+  ],
+  "wrong_meanings": [
+   "to enjoy",
+   "to help",
+   "to invite"
+  ],
+  "mixed": [
+   {
+    "word": "聞く",
+    "reading": "きく",
+    "means": "to ask (a question); to hear",
+    "why": "both are to ask in English",
+    "apart": "聞く wants an answer, 頼む wants somebody to do something."
+   },
+   {
+    "word": "楽しむ",
+    "reading": "たのしむ",
+    "means": "to enjoy",
+    "why": "one し apart: たのむ, たのしむ",
+    "apart": "たのしむ with し is having fun, たのむ without it is asking."
+   },
+   {
+    "word": "頼る",
+    "reading": "たよる",
+    "means": "to rely on",
+    "why": "the same kanji, only the ending differs",
+    "apart": "頼る is leaning on somebody, 頼む is asking them for one thing."
+   }
+  ],
+  "gap": {
+   "sentence": "797984b67f9b02f2",
+   "answer": "頼みたい",
+   "options": [
+    {
+     "word": "聞く",
+     "form": "聞きたい",
+     "not": "That says: I have a question. The English asks for a favour."
+    },
+    {
+     "word": "楽しむ",
+     "form": "楽しみたい",
+     "not": "That says: there's something I want to enjoy."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1386460",
+  "word": "説明",
+  "means": "explanation",
+  "hook": "May has never seen tennis. They're not rounds, they're sets, May! You explain it all again: setsu-mei.",
+  "kanji": [
+   {
+    "kanji": "説",
+    "means": "tell, explain",
+    "word": "小説",
+    "reading": "しょうせつ",
+    "word_means": "novel"
+   },
+   {
+    "kanji": "明",
+    "means": "bright, clear",
+    "word": "明るい",
+    "reading": "あかるい",
+    "word_means": "bright"
+   }
+  ],
+  "sentence": "ab15f3a6b631c936",
+  "wrong_readings": [
+   "せつめ",
+   "せつみょう",
+   "ぜつめい"
+  ],
+  "wrong_meanings": [
+   "invention",
+   "proof",
+   "novel"
+  ],
+  "mixed": [
+   {
+    "word": "証明",
+    "reading": "しょうめい",
+    "means": "proof",
+    "why": "same 明 and the same ending, and both are done with words",
+    "apart": "証明 shows that it is true, 説明 helps somebody understand it."
+   },
+   {
+    "word": "発明",
+    "reading": "はつめい",
+    "means": "invention",
+    "why": "same 明, and はつめい is one sound away from せつめい",
+    "apart": "発明 is making something new, 説明 is telling somebody how it works."
+   }
+  ],
+  "gap": {
+   "sentence": "8d7cc8535a2361f4",
+   "answer": "説明",
+   "options": [
+    {
+     "word": "証明",
+     "form": "証明",
+     "not": "That says: I can prove that. The English says explain."
+    },
+    {
+     "word": "発明",
+     "form": "発明",
+     "not": "That says: I can invent that. The English says explain."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1254730",
+  "word": "結局",
+  "means": "in the end, after all",
+  "hook": "Pigeon, drone, courier: all failed. In the end you walk to the 郵便局 (yūbinkyoku, post office). 結局 (kekkyoku)!",
+  "kanji": [
+   {
+    "kanji": "結",
+    "means": "tie, bring to an end",
+    "word": "結婚",
+    "reading": "けっこん",
+    "word_means": "marriage"
+   },
+   {
+    "kanji": "局",
+    "means": "office; a game of go",
+    "word": "郵便局",
+    "reading": "ゆうびんきょく",
+    "word_means": "post office"
+   }
+  ],
+  "sentence": "e98f898ece16bfcb",
+  "wrong_readings": [
+   "けっこく",
+   "けっきょう",
+   "げっきょく"
+  ],
+  "wrong_meanings": [
+   "quite, pretty",
+   "marriage",
+   "right away"
+  ],
+  "mixed": [
+   {
+    "word": "結構",
+    "reading": "けっこう",
+    "means": "quite, pretty",
+    "why": "same 結 and the same けっ at the start",
+    "apart": "結構 is quite (結構高い) or no thanks (結構です), 結局 says how it turned out."
+   },
+   {
+    "word": "やっと",
+    "reading": "やっと",
+    "means": "finally, at last",
+    "why": "both can be finally in English",
+    "apart": "やっと is for what you waited for and got, 結局 is how it turned out, good or bad."
+   },
+   {
+    "word": "結果",
+    "reading": "けっか",
+    "means": "result",
+    "why": "same 結 and the same けっ, and both are about how it ended",
+    "apart": "結果 is the result itself (試験の結果), 結局 is in the end, said about the whole story."
+   }
+  ],
+  "gap": {
+   "sentence": "85956cf172f38e26",
+   "answer": "結局",
+   "options": [
+    {
+     "word": "やっと",
+     "form": "やっと",
+     "not": "やっと is for what does happen at last. She never came."
+    },
+    {
+     "word": "結構",
+     "form": "結構",
+     "not": "結構 is quite, a fair amount. It says nothing about how it ended."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1282100",
+  "word": "行動",
+  "means": "action, behaviour",
+  "hook": "Talk, talk, talk. The coach has had enough. 行 (go)! 動 (move)! The coach wants action: kō-dō.",
+  "kanji": [
+   {
+    "kanji": "行",
+    "means": "go; do",
+    "word": "行く",
+    "reading": "いく",
+    "word_means": "to go"
+   },
+   {
+    "kanji": "動",
+    "means": "move",
+    "word": "動く",
+    "reading": "うごく",
+    "word_means": "to move"
+   }
+  ],
+  "sentence": "8e6aa5e23279c98c",
+  "wrong_readings": [
+   "こうど",
+   "こどう",
+   "ぎょうどう"
+  ],
+  "wrong_meanings": [
+   "physical exercise",
+   "a trip",
+   "a video"
+  ],
+  "mixed": [
+   {
+    "word": "運動",
+    "reading": "うんどう",
+    "means": "exercise",
+    "why": "same 動 and the same どう at the end",
+    "apart": "運動 is moving your body, for sport or health; 行動 is what you do, how you act."
+   },
+   {
+    "word": "活動",
+    "reading": "かつどう",
+    "means": "activity",
+    "why": "same 動 and the same どう, and action and activity are close",
+    "apart": "活動 is activity that goes on for a time, a club's or a volcano's; 行動 is what somebody does, how they act."
+   }
+  ],
+  "gap": {
+   "sentence": "b9c72cde7814877c",
+   "answer": "行動",
+   "options": [
+    {
+     "word": "活動",
+     "form": "活動",
+     "not": "活動 is ongoing work, like a club's, and doesn't go with を取る. How somebody acts is 行動を取る."
+    },
+    {
+     "word": "運動",
+     "form": "運動",
+     "not": "運動 is exercise, and you do it with する. The English asks how he behaved."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1368370",
+  "word": "人生",
+  "means": "(one's) life",
+  "hook": "Gin? Say, did I ever tell you my life story? The old man at the bar, every night. Jin-sei.",
+  "kanji": [
+   {
+    "kanji": "人",
+    "means": "person",
+    "word": "人",
+    "reading": "ひと",
+    "word_means": "person"
+   },
+   {
+    "kanji": "生",
+    "means": "live, be born",
+    "word": "学生",
+    "reading": "がくせい",
+    "word_means": "student"
+   }
+  ],
+  "sentence": "285d5c7f24e8eb20",
+  "wrong_readings": [
+   "にんせい",
+   "じんしょう",
+   "じんせ"
+  ],
+  "wrong_meanings": [
+   "daily life",
+   "teacher",
+   "population"
+  ],
+  "mixed": [
+   {
+    "word": "生活",
+    "reading": "せいかつ",
+    "means": "daily life",
+    "why": "same 生, and both are life in English",
+    "apart": "生活 is how you live from day to day: work, food, rent. 人生 is the whole road from birth to death."
+   },
+   {
+    "word": "命",
+    "reading": "いのち",
+    "means": "life (what you lose when you die)",
+    "why": "both are life in English",
+    "apart": "命 is what a doctor saves, 人生 is the years you spend and what you do with them."
+   }
+  ],
+  "gap": {
+   "sentence": "27161ff1af62e8d0",
+   "answer": "人生",
+   "options": [
+    {
+     "word": "生活",
+     "form": "生活",
+     "not": "生活 is day-to-day living. That's life, with a shrug, is about how life goes for people."
+    },
+    {
+     "word": "命",
+     "form": "命",
+     "not": "命 is being alive, what you lose when you die. That's life is about how life goes."
+    }
+   ]
+  },
+  "picture": "a row of figures: a baby, a child, a grown-up, an old person with a stick"
+ },
+ {
+  "id": "w:1006950",
+  "word": "そもそも",
+  "means": "in the first place",
+  "hook": "Some mo', some mo'! begs the dog. Well, who gave him cake in the first place?",
+  "kanji": [],
+  "sentence": "5a4af3fb9f978685",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "it's about time",
+   "for now",
+   "at last"
+  ],
+  "mixed": [
+   {
+    "word": "そろそろ",
+    "reading": "そろそろ",
+    "means": "soon, it's about time",
+    "why": "both are a そ sound said twice",
+    "apart": "そろそろ looks ahead to what is due now, そもそも looks back to how it all began."
+   },
+   {
+    "word": "まず",
+    "reading": "まず",
+    "means": "first, to start with",
+    "why": "both are to begin with in English",
+    "apart": "まず is the first step and others follow, そもそも goes back to before the first step."
+   }
+  ],
+  "gap": {
+   "sentence": "62605d7928896b38",
+   "answer": "そもそも",
+   "options": [
+    {
+     "word": "そろそろ",
+     "form": "そろそろ",
+     "not": "そろそろ is it's about time. The English says in the first place."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1293780",
+  "word": "最近",
+  "means": "recently, lately",
+  "hook": "Psy's kin, all forty of them, moved in near you recently. You haven't slept since. Sai-kin.",
+  "kanji": [
+   {
+    "kanji": "最",
+    "means": "most",
+    "word": "最高",
+    "reading": "さいこう",
+    "word_means": "the best"
+   },
+   {
+    "kanji": "近",
+    "means": "near",
+    "word": "近い",
+    "reading": "ちかい",
+    "word_means": "near, close"
+   }
+  ],
+  "sentence": "f20d5a3044bcb0f0",
+  "wrong_readings": [
+   "さいちか",
+   "ざいきん",
+   "さいこん"
+  ],
+  "wrong_meanings": [
+   "at first",
+   "at the end",
+   "nearby"
+  ],
+  "mixed": [
+   {
+    "word": "最初",
+    "reading": "さいしょ",
+    "means": "first, the beginning",
+    "why": "same 最 at the front, and both say when",
+    "apart": "最初 is the start of something, 最近 is the days just before now."
+   },
+   {
+    "word": "最後",
+    "reading": "さいご",
+    "means": "last, the end",
+    "why": "same 最 at the front, and both say when",
+    "apart": "最後 is the end of something, 最近 is the days just before now: 近 is near."
+   }
+  ],
+  "gap": {
+   "sentence": "0c88440d517765b5",
+   "answer": "最近",
+   "options": [
+    {
+     "word": "最初",
+     "form": "最初",
+     "not": "That asks about the beginning. The English says lately."
+    },
+    {
+     "word": "最後",
+     "form": "最後",
+     "not": "That asks about the end. The English says lately."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1007040",
+  "word": "それに",
+  "means": "besides, and on top of that",
+  "hook": "I can't come: it's raining, I'm tired, and besides, I have a sore knee. Sore-ni.",
+  "kanji": [],
+  "sentence": "faaf536009013193",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "so, that's why",
+   "but still",
+   "until then"
+  ],
+  "mixed": [
+   {
+    "word": "それで",
+    "reading": "それで",
+    "means": "so, and then",
+    "why": "only the last sound differs",
+    "apart": "それに adds one more thing, それで says what came of it."
+   },
+   {
+    "word": "それでも",
+    "reading": "それでも",
+    "means": "but still",
+    "why": "both start a sentence with それ",
+    "apart": "それに goes on in the same direction, それでも turns against what was just said."
+   },
+   {
+    "word": "さらに",
+    "reading": "さらに",
+    "means": "even more; further",
+    "why": "both add something, and both end in に",
+    "apart": "さらに can make one word stronger (さらに悪い, even worse), それに can't, it only adds one more thing."
+   }
+  ],
+  "gap": {
+   "sentence": "8791c4ae06ae4f10",
+   "answer": "それに",
+   "options": [
+    {
+     "word": "それで",
+     "form": "それで",
+     "not": "それで would make it a result. To boot adds one more good thing."
+    },
+    {
+     "word": "それでも",
+     "form": "それでも",
+     "not": "それでも is but still. Nothing here goes against what came before."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1454670",
+  "word": "特に",
+  "means": "especially, in particular",
+  "hook": "He waved to everybody, but for her, especially for her, he took a knee: toku-ni.",
+  "kanji": [
+   {
+    "kanji": "特",
+    "means": "special",
+    "word": "特別",
+    "reading": "とくべつ",
+    "word_means": "special"
+   }
+  ],
+  "sentence": "6c993fa3d33f6818",
+  "wrong_readings": [
+   "とっくに",
+   "どくに",
+   "とうに"
+  ],
+  "wrong_meanings": [
+   "separately",
+   "long ago",
+   "usually"
+  ],
+  "mixed": [
+   {
+    "word": "別に",
+    "reading": "べつに",
+    "means": "not really, not especially",
+    "why": "both answer nothing in particular: 特にない, 別に",
+    "apart": "特に can point to what stands out, 別に in this sense needs a ない, said or left out: not really."
+   },
+   {
+    "word": "特別",
+    "reading": "とくべつ",
+    "means": "special",
+    "why": "same 特 and the same start",
+    "apart": "特別 says a thing is special (特別な日), 特に picks one out of many: this one above all."
+   }
+  ],
+  "gap": {
+   "sentence": "fa67f29eaf240fd5",
+   "answer": "特に",
+   "options": [
+    {
+     "word": "別に",
+     "form": "別に",
+     "not": "別に goes with ない: not especially. Here the book really is hard."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1501350",
+  "word": "複雑",
+  "means": "complicated",
+  "hook": "Dracula tries to put on a kimono. This 服 (fuku, clothes)... zat's complicated! Fuku-zatsu.",
+  "kanji": [
+   {
+    "kanji": "複",
+    "means": "double, more than one",
+    "word": "複数",
+    "reading": "ふくすう",
+    "word_means": "plural, several"
+   },
+   {
+    "kanji": "雑",
+    "means": "mixed, jumbled",
+    "word": "雑誌",
+    "reading": "ざっし",
+    "word_means": "magazine"
+   }
+  ],
+  "sentence": "693c78785773be8b",
+  "wrong_readings": [
+   "ふくさつ",
+   "ふくぞう",
+   "ふくすう"
+  ],
+  "wrong_meanings": [
+   "crowded",
+   "plural, several",
+   "careless"
+  ],
+  "mixed": [
+   {
+    "word": "混雑",
+    "reading": "こんざつ",
+    "means": "congestion, crowding",
+    "why": "same 雑 and the same ending",
+    "apart": "混雑 is too many people or cars in one place, 複雑 is too many parts to follow."
+   },
+   {
+    "word": "複数",
+    "reading": "ふくすう",
+    "means": "plural, several",
+    "why": "same 複 and the same start",
+    "apart": "複数 only says more than one, 複雑 says hard to untangle."
+   }
+  ],
+  "gap": {
+   "sentence": "0de505527bd322e6",
+   "answer": "複雑",
+   "options": [
+    {
+     "word": "混雑",
+     "form": "混雑",
+     "not": "混雑 is a crowded train or road, and it goes with する, not な."
+    },
+    {
+     "word": "複数",
+     "form": "複数",
+     "not": "複数 is more than one, and it takes の: 複数の機械, several machines."
+    }
+   ]
+  },
+  "picture": "two ways from A to B: one a straight line, one a huge tangle, and the tangle is circled"
+ },
+ {
+  "id": "w:1550140",
+  "word": "理由",
+  "means": "reason",
+  "hook": "An e-mail from your ex. Subject: Re: You. Inside, nineteen reasons why it's over. Ri-yū.",
+  "kanji": [
+   {
+    "kanji": "理",
+    "means": "reason, logic",
+    "word": "無理",
+    "reading": "むり",
+    "word_means": "impossible"
+   },
+   {
+    "kanji": "由",
+    "means": "cause",
+    "word": "自由",
+    "reading": "じゆう",
+    "word_means": "freedom"
+   }
+  ],
+  "sentence": "5b6d510d4810c842",
+  "wrong_readings": [
+   "りゅう",
+   "りよう",
+   "りゆ"
+  ],
+  "wrong_meanings": [
+   "freedom",
+   "use",
+   "understanding"
+  ],
+  "mixed": [
+   {
+    "word": "自由",
+    "reading": "じゆう",
+    "means": "free, freedom",
+    "why": "same 由, and one sound apart",
+    "apart": "自由 is doing as you like, 理由 is why you do it."
+   },
+   {
+    "word": "利用",
+    "reading": "りよう",
+    "means": "use",
+    "why": "ゆう or よう: りゆう and りよう are easy to swap",
+    "apart": "りよう is using something, りゆう is the reason."
+   },
+   {
+    "word": "原因",
+    "reading": "げんいん",
+    "means": "cause",
+    "why": "both answer why",
+    "apart": "原因 is what made a thing happen (a fire, an illness), 理由 is why somebody does or thinks something."
+   }
+  ],
+  "gap": {
+   "sentence": "f27d5d2570894e83",
+   "answer": "理由",
+   "options": [
+    {
+     "word": "自由",
+     "form": "自由",
+     "not": "That wishes for the freedom not to go. The English says a reason."
+    },
+    {
+     "word": "原因",
+     "form": "原因",
+     "not": "原因 is what makes a thing happen, like the cause of a fire. What you can give for staying home is a 理由."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1212330",
+  "word": "感覚",
+  "means": "sense, feeling (in the body)",
+  "hook": "Barefoot, you kick a can. There's a cactus in it. Can, cac... ow! Plenty of feeling in that foot: kan-kaku.",
+  "kanji": [
+   {
+    "kanji": "感",
+    "means": "feel",
+    "word": "感じ",
+    "reading": "かんじ",
+    "word_means": "feeling"
+   },
+   {
+    "kanji": "覚",
+    "means": "sense; remember; wake",
+    "word": "覚える",
+    "reading": "おぼえる",
+    "word_means": "to remember, memorise"
+   }
+  ],
+  "sentence": "bda29148d71d1f2d",
+  "wrong_readings": [
+   "かんがく",
+   "かんきゃく",
+   "がんかく"
+  ],
+  "wrong_meanings": [
+   "emotion",
+   "gap, interval",
+   "memory"
+  ],
+  "mixed": [
+   {
+    "word": "感情",
+    "reading": "かんじょう",
+    "means": "emotion",
+    "why": "same 感 and the same start, and both are feeling in English",
+    "apart": "感情 is joy, anger, sadness; 感覚 is what your senses tell you: cold, touch, smell, balance."
+   },
+   {
+    "word": "間隔",
+    "reading": "かんかく",
+    "means": "gap, interval",
+    "why": "exactly the same sounds",
+    "apart": "間隔 is the space between two things, with the 間 of 時間; 感覚 has the 感 of 感じ, feeling."
+   }
+  ],
+  "gap": {
+   "sentence": "786087565a86804e",
+   "answer": "感覚",
+   "options": [
+    {
+     "word": "感情",
+     "form": "感情",
+     "not": "感情 is joy or anger. Legs don't have those."
+    },
+    {
+     "word": "間隔",
+     "form": "間隔",
+     "not": "Same sound, but that is the space between them. The English says: I can't feel them."
+    }
+   ]
+  },
+  "picture": "an eye, an ear, a nose, a tongue and a hand, in a row"
+ },
+ {
+  "id": "w:1386840",
+  "word": "絶対",
+  "means": "definitely; never (with ない)",
+  "hook": "A very French doorman: Ze tie, absolutely! You never, never get in without ze tie. Zettai.",
+  "kanji": [
+   {
+    "kanji": "絶",
+    "means": "cut off",
+    "word": "絶望",
+    "reading": "ぜつぼう",
+    "word_means": "despair"
+   },
+   {
+    "kanji": "対",
+    "means": "against, facing",
+    "word": "反対",
+    "reading": "はんたい",
+    "word_means": "opposite, against"
+   }
+  ],
+  "sentence": "0d69b18c2279a10f",
+  "wrong_readings": [
+   "ぜたい",
+   "ぜっだい",
+   "ぜっつい"
+  ],
+  "wrong_meanings": [
+   "the opposite",
+   "probably",
+   "what on earth"
+  ],
+  "mixed": [
+   {
+    "word": "必ず",
+    "reading": "かならず",
+    "means": "without fail",
+    "why": "both are for sure in English",
+    "apart": "必ず is only for what does happen. For never, with ない, say 絶対."
+   },
+   {
+    "word": "全然",
+    "reading": "ぜんぜん",
+    "means": "not at all",
+    "why": "both start with ぜ and both go with ない",
+    "apart": "全然しない is not doing it at all, 絶対しない is swearing you never will."
+   },
+   {
+    "word": "きっと",
+    "reading": "きっと",
+    "means": "surely, I'm sure",
+    "why": "both say you are sure",
+    "apart": "きっと is your guess, 絶対 leaves no room for doubt."
+   }
+  ],
+  "gap": {
+   "sentence": "fdd709fa8e248aa0",
+   "answer": "絶対",
+   "options": [
+    {
+     "word": "必ず",
+     "form": "必ず",
+     "not": "必ず is for what happens without fail. It doesn't go with a ない like this one."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1610430",
+  "word": "つまり",
+  "means": "in other words, that is",
+  "hook": "First he tells it to the professors. Then he tells it to Mary, in other words, in one line: tsu-mari.",
+  "kanji": [],
+  "sentence": "2d28c9434b94037f",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "intention",
+   "for example",
+   "however"
+  ],
+  "mixed": [
+   {
+    "word": "つもり",
+    "reading": "つもり",
+    "means": "intention",
+    "why": "one vowel apart: つまり, つもり",
+    "apart": "つまり says the same thing again in other words, つもり is what somebody means to do: 行くつもり, I mean to go."
+   },
+   {
+    "word": "たとえば",
+    "reading": "たとえば",
+    "means": "for example",
+    "why": "both explain what was just said",
+    "apart": "たとえば gives one case out of many, つまり says the same thing again, clearer."
+   },
+   {
+    "word": "だから",
+    "reading": "だから",
+    "means": "so, that's why",
+    "why": "both can be so in English",
+    "apart": "だから gives what follows from it, つまり gives what it means."
+   }
+  ],
+  "gap": {
+   "sentence": "476db88acec15308",
+   "answer": "つまり",
+   "options": [
+    {
+     "word": "つもり",
+     "form": "つもり",
+     "not": "つもり is an intention. Nobody means to do anything here, the same day is said again as a date."
+    },
+    {
+     "word": "たとえば",
+     "form": "たとえば",
+     "not": "A week ago and the tenth are the same day, not an example of it."
+    },
+    {
+     "word": "だから",
+     "form": "だから",
+     "not": "The date doesn't follow from anything. It is the same day said another way."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1512130",
+  "word": "返す",
+  "means": "to give back, return",
+  "hook": "帰る (kaeru): you go home. 返す (kaesu): the book goes home, back to its owner.",
+  "kanji": [
+   {
+    "kanji": "返",
+    "means": "return, give back",
+    "word": "返事",
+    "reading": "へんじ",
+    "word_means": "reply"
+   }
+  ],
+  "sentence": "01028b03e37fe1c5",
+  "wrong_readings": [
+   "かす",
+   "へんす",
+   "もどす"
+  ],
+  "wrong_meanings": [
+   "to lend",
+   "to go home",
+   "to change"
+  ],
+  "mixed": [
+   {
+    "word": "貸す",
+    "reading": "かす",
+    "means": "to lend",
+    "why": "かす and かえす sound alike, and lending and giving back go together",
+    "apart": "The owner 貸す first, the other one 返す afterwards."
+   },
+   {
+    "word": "帰る",
+    "reading": "かえる",
+    "means": "to go home",
+    "why": "the same かえ, and both are return in English",
+    "apart": "A person 帰る, a thing is what you 返す."
+   },
+   {
+    "word": "戻す",
+    "reading": "もどす",
+    "means": "to put back",
+    "why": "both send a thing back",
+    "apart": "戻す puts it back where it was, 返す gives it back to whose it is."
+   }
+  ],
+  "gap": {
+   "sentence": "0b8ceb265c8b302e",
+   "answer": "返して",
+   "options": [
+    {
+     "word": "貸す",
+     "form": "貸して",
+     "not": "That asks to borrow a book. The English says give me back."
+    },
+    {
+     "word": "帰る",
+     "form": "帰って",
+     "not": "帰る is a person going home. A book you hand over takes 返す."
+    }
+   ]
+  },
+  "picture": "a book goes from Ann to Ben with a thin arrow, and back to Ann with a thick one"
+ },
+ {
+  "id": "w:1008950",
+  "word": "どうせ",
+  "means": "anyway (it won't change a thing)",
+  "hook": "Take your dose, says the doctor. Why bother, says the patient, I'll die anyway. Dō-se.",
+  "kanji": [],
+  "sentence": "b9ba16db4acab8f4",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "why",
+   "please, go ahead",
+   "at the same time"
+  ],
+  "mixed": [
+   {
+    "word": "とにかく",
+    "reading": "とにかく",
+    "means": "anyway, in any case",
+    "why": "both are anyway in English",
+    "apart": "どうせ says the outcome is fixed whatever you do, とにかく puts the rest aside and gets on with it."
+   },
+   {
+    "word": "どうして",
+    "reading": "どうして",
+    "means": "why",
+    "why": "どうせ looks like どうして with a piece missing",
+    "apart": "どうして asks why, どうせ asks nothing: it has made up its mind."
+   }
+  ],
+  "gap": {
+   "sentence": "8d7a333e68c6fd01",
+   "answer": "どうせ",
+   "options": [
+    {
+     "word": "とにかく",
+     "form": "とにかく",
+     "not": "とにかく pushes on: never mind, do it. Here it will come to nothing whatever is done."
+    },
+    {
+     "word": "どうして",
+     "form": "どうして",
+     "not": "That wonders why. The English wonders nothing: it won't be watched."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1549910",
+  "word": "理解",
+  "means": "understanding",
+  "hook": "Rick is crying about his ex again. You pat his arm: Rick, I... understand. Ri-kai.",
+  "kanji": [
+   {
+    "kanji": "理",
+    "means": "reason, logic",
+    "word": "理由",
+    "reading": "りゆう",
+    "word_means": "reason"
+   },
+   {
+    "kanji": "解",
+    "means": "untie, solve",
+    "word": "正解",
+    "reading": "せいかい",
+    "word_means": "correct answer"
+   }
+  ],
+  "sentence": "e2930754e7f0e9da",
+  "wrong_readings": [
+   "りがい",
+   "りげ",
+   "りょうかい"
+  ],
+  "wrong_meanings": [
+   "misunderstanding",
+   "reason",
+   "correct answer"
+  ],
+  "mixed": [
+   {
+    "word": "了解",
+    "reading": "りょうかい",
+    "means": "got it, understood",
+    "why": "same 解, nearly the same sound, and both are understood",
+    "apart": "了解 is what you answer to a message or an order: got it. 理解 is really grasping something."
+   },
+   {
+    "word": "誤解",
+    "reading": "ごかい",
+    "means": "misunderstanding",
+    "why": "same 解 and the same かい at the end",
+    "apart": "誤解 is getting it wrong, 理解 is getting it."
+   },
+   {
+    "word": "納得",
+    "reading": "なっとく",
+    "means": "accepting that it makes sense",
+    "why": "both are getting it",
+    "apart": "With 理解 you follow what is meant, with 納得 you are also happy to accept it."
+   }
+  ],
+  "gap": {
+   "sentence": "7397612b84850e87",
+   "answer": "理解",
+   "options": [
+    {
+     "word": "納得",
+     "form": "納得",
+     "not": "That objects to the way it's done. The English says it isn't understood."
+    },
+    {
+     "word": "誤解",
+     "form": "誤解",
+     "not": "That says it can't be misunderstood, the opposite."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1289590",
+  "word": "困る",
+  "means": "to be in trouble, not know what to do",
+  "hook": "My comma key is stuck,,,,,, the essay is due tonight,,,,,, I'm in trouble,,,,,, comma-ru.",
+  "kanji": [
+   {
+    "kanji": "困",
+    "means": "in trouble, stuck",
+    "word": "困難",
+    "reading": "こんなん",
+    "word_means": "difficulty"
+   }
+  ],
+  "sentence": "716b4ba9cf442abb",
+  "wrong_readings": [
+   "とまる",
+   "こんる",
+   "ごまる"
+  ],
+  "wrong_meanings": [
+   "to be decided",
+   "to stop",
+   "to get angry"
+  ],
+  "mixed": [
+   {
+    "word": "迷う",
+    "reading": "まよう",
+    "means": "to be lost, unable to decide",
+    "why": "both are not knowing what to do",
+    "apart": "迷う is not knowing which way to pick, 困る is having a problem on your hands."
+   },
+   {
+    "word": "止まる",
+    "reading": "とまる",
+    "means": "to stop",
+    "why": "one sound apart: こまる, とまる",
+    "apart": "とまる is a bus at the stop, こまる is you when it doesn't come."
+   },
+   {
+    "word": "決まる",
+    "reading": "きまる",
+    "means": "to be decided",
+    "why": "one vowel apart: こまる, きまる",
+    "apart": "きまる is when it's settled, こまる is when you have no idea what to do."
+   }
+  ],
+  "gap": {
+   "sentence": "3b76f64f5e53006e",
+   "answer": "困って",
+   "options": [
+    {
+     "word": "迷う",
+     "form": "迷って",
+     "not": "That says he is lost or can't decide. The English says he is in trouble."
+    },
+    {
+     "word": "止まる",
+     "form": "止まって",
+     "not": "That says he has stopped and is standing still."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1161170",
+  "word": "一応",
+  "means": "just in case; more or less",
+  "hook": "Itchy? Oh... it's probably nothing. Put some cream on it, just in case. Itchy-oh: ichi-ō.",
+  "kanji": [
+   {
+    "kanji": "一",
+    "means": "one",
+    "word": "一番",
+    "reading": "いちばん",
+    "word_means": "number one, the most"
+   },
+   {
+    "kanji": "応",
+    "means": "respond",
+    "word": "応援",
+    "reading": "おうえん",
+    "word_means": "cheering on, support"
+   }
+  ],
+  "sentence": "3f00a315f4e9a382",
+  "wrong_readings": [
+   "いちょう",
+   "いちのう",
+   "ひとおう"
+  ],
+  "wrong_meanings": [
+   "once more",
+   "all at once",
+   "what on earth"
+  ],
+  "mixed": [
+   {
+    "word": "念のため",
+    "reading": "ねんのため",
+    "means": "just in case",
+    "why": "both are just in case in English",
+    "apart": "念のため is only for being safe, 一応 can also say that something is only so-so: 一応できる, I can, sort of."
+   },
+   {
+    "word": "とりあえず",
+    "reading": "とりあえず",
+    "means": "for now",
+    "why": "both make light of what you do",
+    "apart": "とりあえず does this first and leaves the rest for later, 一応 does it though it may not be needed, or not be great."
+   }
+  ],
+  "gap": {
+   "sentence": "ce454f01ef3df954",
+   "answer": "一応",
+   "options": [
+    {
+     "word": "念のため",
+     "form": "念のため",
+     "not": "念のため is only just in case. You can't be able to cook just in case."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1207610",
+  "word": "かける",
+  "means": "to put on, hang; to make (a call); to spend (time)",
+  "hook": "Furikake goes on your rice, a coat on its hook, glasses on your nose, you on a chair: all かける.",
+  "kanji": [],
+  "sentence": "c4655d6ad5d08b1c",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "to hide",
+   "to give back",
+   "to change"
+  ],
+  "mixed": [
+   {
+    "word": "かかる",
+    "reading": "かかる",
+    "means": "to take (time, money); to hang",
+    "why": "a pair that differs by one sound",
+    "apart": "かける is what you do, with を (時間をかける); かかる is what it takes or how it hangs, with が (時間がかかる)."
+   },
+   {
+    "word": "つける",
+    "reading": "つける",
+    "means": "to put on, attach; to turn on",
+    "why": "both are to put on in English",
+    "apart": "A call you かける (電話をかける), a light you つける (電気をつける)."
+   }
+  ],
+  "gap": {
+   "sentence": "c94e593f9ef9ff87",
+   "answer": "かけて",
+   "options": [
+    {
+     "word": "かかる",
+     "form": "かかって",
+     "not": "Time かかる by itself, with が. After を, somebody spends it: かける."
+    },
+    {
+     "word": "つける",
+     "form": "つけて",
+     "not": "つける is for lights and labels. Time you かける."
+    }
+   ]
+  },
+  "picture": "a hand hanging a coat on a hook"
+ },
+ {
+  "id": "w:1241880",
+  "word": "緊張",
+  "means": "being nervous, tension",
+  "hook": "It sounds like 金 (kin, gold) 蝶 (chō, butterfly): gold butterflies in your stomach before the speech. Nervous!",
+  "kanji": [
+   {
+    "kanji": "緊",
+    "means": "tight, tense",
+    "word": "緊急",
+    "reading": "きんきゅう",
+    "word_means": "emergency"
+   },
+   {
+    "kanji": "張",
+    "means": "stretch, pull tight",
+    "word": "頑張る",
+    "reading": "がんばる",
+    "word_means": "to do your best"
+   }
+  ],
+  "sentence": "f106e374075a6027",
+  "wrong_readings": [
+   "きんちょ",
+   "しんちょう",
+   "けんちょう"
+  ],
+  "wrong_meanings": [
+   "emergency",
+   "being careful",
+   "doing your best"
+  ],
+  "mixed": [
+   {
+    "word": "緊急",
+    "reading": "きんきゅう",
+    "means": "emergency",
+    "why": "same 緊 and the same きん at the start",
+    "apart": "緊急 is when something can't wait, 緊張 is what you feel in your stomach."
+   },
+   {
+    "word": "心配",
+    "reading": "しんぱい",
+    "means": "worry",
+    "why": "worried and nervous feel close",
+    "apart": "心配 is worrying that something may go wrong, 緊張 is being all tense, like before going on stage."
+   }
+  ],
+  "gap": {
+   "sentence": "55b7f35d784ebeec",
+   "answer": "緊張",
+   "options": [
+    {
+     "word": "心配",
+     "form": "心配",
+     "not": "That says: I've been worrying up to now. The English is about nerves setting in."
+    },
+    {
+     "word": "緊急",
+     "form": "緊急",
+     "not": "緊急 is an emergency, and you can't する it."
+    }
+   ]
+  },
+  "picture": "a speaker at a microphone, knees knocking, sweat flying"
+ },
+ {
+  "id": "w:1312260",
+  "word": "試す",
+  "means": "to try out, test",
+  "hook": "Is it だめ (dame, no good)? Drop the dots and find out: ためす, try it.",
+  "kanji": [
+   {
+    "kanji": "試",
+    "means": "test, try",
+    "word": "試験",
+    "reading": "しけん",
+    "word_means": "exam"
+   }
+  ],
+  "sentence": "b2ab0eaabf1af06a",
+  "wrong_readings": [
+   "しす",
+   "だめす",
+   "しめす"
+  ],
+  "wrong_meanings": [
+   "to save up",
+   "to try hard",
+   "to show"
+  ],
+  "mixed": [
+   {
+    "word": "頑張る",
+    "reading": "がんばる",
+    "means": "to do your best",
+    "why": "both are to try in English",
+    "apart": "頑張る is trying hard, 試す is trying something out to see what it's like."
+   },
+   {
+    "word": "貯める",
+    "reading": "ためる",
+    "means": "to save up",
+    "why": "the same ため at the start",
+    "apart": "ためる is putting money aside, ためす is giving something a go."
+   }
+  ],
+  "gap": {
+   "sentence": "068881bb4e0a7ea0",
+   "answer": "試して",
+   "options": [
+    {
+     "word": "頑張る",
+     "form": "頑張って",
+     "not": "頑張る is trying hard. Something tasty takes no effort, only a bite."
+    },
+    {
+     "word": "貯める",
+     "form": "貯めて",
+     "not": "貯める is saving up, like money."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1411160",
+  "word": "貸す",
+  "means": "to lend",
+  "hook": "I hand you cash: 貸す (kasu), I lend. You carry it off: 借りる (kariru), you borrow.",
+  "kanji": [
+   {
+    "kanji": "貸",
+    "means": "lend",
+    "word": "賃貸",
+    "reading": "ちんたい",
+    "word_means": "renting out (a flat)"
+   }
+  ],
+  "sentence": "239428ccb192e494",
+  "wrong_readings": [
+   "かえす",
+   "かりす",
+   "たいす"
+  ],
+  "wrong_meanings": [
+   "to borrow",
+   "to give back",
+   "to pay"
+  ],
+  "mixed": [
+   {
+    "word": "借りる",
+    "reading": "かりる",
+    "means": "to borrow",
+    "why": "two ends of one loan, and both start with か",
+    "apart": "The one who gives it out 貸す, the one who gets it 借りる."
+   },
+   {
+    "word": "返す",
+    "reading": "かえす",
+    "means": "to give back",
+    "why": "かす and かえす sound alike, and lending and giving back go together",
+    "apart": "The owner 貸す first, the other one 返す afterwards."
+   }
+  ],
+  "gap": {
+   "sentence": "9daaaf43f8852f4e",
+   "answer": "貸して",
+   "options": [
+    {
+     "word": "借りる",
+     "form": "借りて",
+     "not": "That asks you to borrow a book. The one you ask has the book, so they 貸す."
+    },
+    {
+     "word": "返す",
+     "form": "返して",
+     "not": "That asks for a book back. The English says lend."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1364360",
+  "word": "真面目",
+  "means": "serious, earnest",
+  "hook": "You know まじで？ (seriously?!). Now put on a straight face and say まじめ: serious.",
+  "kanji": [
+   {
+    "kanji": "真",
+    "means": "true",
+    "word": "写真",
+    "reading": "しゃしん",
+    "word_means": "photograph"
+   },
+   {
+    "kanji": "面",
+    "means": "face, surface",
+    "word": "面白い",
+    "reading": "おもしろい",
+    "word_means": "interesting, funny"
+   },
+   {
+    "kanji": "目",
+    "means": "eye",
+    "word": "目",
+    "reading": "め",
+    "word_means": "eye"
+   }
+  ],
+  "sentence": "167de76cf088cd7c",
+  "wrong_readings": [
+   "まじめん",
+   "しんめんめ",
+   "まめんもく"
+  ],
+  "wrong_meanings": [
+   "interesting",
+   "strict",
+   "straight ahead"
+  ],
+  "mixed": [
+   {
+    "word": "深刻",
+    "reading": "しんこく",
+    "means": "serious (of a problem)",
+    "why": "both are serious in English",
+    "apart": "An illness or a problem is 深刻, a person who works and doesn't fool around is 真面目."
+   },
+   {
+    "word": "真剣",
+    "reading": "しんけん",
+    "means": "serious, in earnest",
+    "why": "same 真, and both are serious in English",
+    "apart": "真剣 is giving your whole mind to something, 真面目 is also what somebody is like every day."
+   }
+  ],
+  "gap": {
+   "sentence": "0174f4d44ebbd870",
+   "answer": "真面目",
+   "options": [
+    {
+     "word": "深刻",
+     "form": "深刻",
+     "not": "深刻 is for a serious problem or illness, not for what a person is like."
+    }
+   ]
+  },
+  "picture": "one pupil sitting up straight and taking notes while the others sleep and throw paper"
+ },
+ {
+  "id": "w:1545820",
+  "word": "様子",
+  "means": "how things are, how somebody looks",
+  "hook": "Yo, Sue! How are things over there? You're looking a bit green. Yō-su.",
+  "kanji": [
+   {
+    "kanji": "様",
+    "means": "way, look; Mr, Ms (very polite)",
+    "word": "神様",
+    "reading": "かみさま",
+    "word_means": "God"
+   },
+   {
+    "kanji": "子",
+    "means": "child; also just an ending",
+    "word": "子供",
+    "reading": "こども",
+    "word_means": "child"
+   }
+  ],
+  "sentence": "150f0876c0a940fe",
+  "wrong_readings": [
+   "ようし",
+   "よす",
+   "さまこ"
+  ],
+  "wrong_meanings": [
+   "an errand",
+   "a habit",
+   "a plan"
+  ],
+  "mixed": [
+   {
+    "word": "調子",
+    "reading": "ちょうし",
+    "means": "condition, how it's going",
+    "why": "same 子, and both are how things are",
+    "apart": "調子 is good or bad, how well you or a machine is running; 様子 is what can be seen from outside."
+   },
+   {
+    "word": "用事",
+    "reading": "ようじ",
+    "means": "errand, something to do",
+    "why": "ようす and ようじ start the same",
+    "apart": "用事 is a thing you have to go and do, 様子 is a thing you look at."
+   }
+  ],
+  "gap": {
+   "sentence": "39cccdf61df52c64",
+   "answer": "様子",
+   "options": [
+    {
+     "word": "調子",
+     "form": "調子",
+     "not": "調子 is how well somebody is doing. Here it is what her face showed: no sign that she knew."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1598980",
+  "word": "とりあえず",
+  "means": "for now, first of all",
+  "hook": "You've just sat down in the izakaya: とりあえずビール! Beer for now, the とり (tori, chicken) can wait.",
+  "kanji": [],
+  "sentence": "b0c5c09abd72e74c",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "in the end",
+   "just in case",
+   "without fail"
+  ],
+  "mixed": [
+   {
+    "word": "とにかく",
+    "reading": "とにかく",
+    "means": "anyway, in any case",
+    "why": "both are kana words in と that get things moving",
+    "apart": "とりあえず does this now and leaves the rest for later, とにかく says the rest doesn't matter."
+   },
+   {
+    "word": "一応",
+    "reading": "いちおう",
+    "means": "just in case; more or less",
+    "why": "both make light of what you do",
+    "apart": "とりあえず does this first and leaves the rest for later, 一応 does it though it may not be needed, or not be great."
+   }
+  ],
+  "gap": {
+   "sentence": "5d46705e59fa65a7",
+   "answer": "とりあえず",
+   "options": [
+    {
+     "word": "とにかく",
+     "form": "とにかく",
+     "not": "That says: anyway, never mind the rest. The English says for the time being."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1579720",
+  "word": "寂しい",
+  "means": "lonely",
+  "hook": "Wasabi has lost its わ. Now it's only さび, all by itself, with watery eyes: さびしい, lonely.",
+  "kanji": [
+   {
+    "kanji": "寂",
+    "means": "lonely, still",
+    "word": "静寂",
+    "reading": "せいじゃく",
+    "word_means": "silence"
+   }
+  ],
+  "sentence": "29d3565deedcad1b",
+  "wrong_readings": [
+   "かなしい",
+   "さびい",
+   "じゃくしい"
+  ],
+  "wrong_meanings": [
+   "strict",
+   "busy",
+   "painful"
+  ],
+  "mixed": [
+   {
+    "word": "悲しい",
+    "reading": "かなしい",
+    "means": "sad",
+    "why": "both are unhappy, and both end in しい",
+    "apart": "悲しい is when something sad has happened, 寂しい is when somebody or something isn't there."
+   },
+   {
+    "word": "厳しい",
+    "reading": "きびしい",
+    "means": "strict, harsh",
+    "why": "one kana apart: さびしい, きびしい",
+    "apart": "きびしい is a hard teacher, さびしい is an empty house."
+   }
+  ],
+  "gap": {
+   "sentence": "4bf52ccd30fcb80f",
+   "answer": "寂しそう",
+   "options": [
+    {
+     "word": "悲しい",
+     "form": "悲しそう",
+     "not": "That says she looked sad. The English says lonely."
+    },
+    {
+     "word": "厳しい",
+     "form": "厳しそう",
+     "not": "That says she looked strict."
+    }
+   ]
+  },
+  "picture": "a small figure alone at a table for two, the other chair empty"
+ },
+ {
+  "id": "w:1007000",
+  "word": "それで",
+  "means": "so; and then",
+  "hook": "I carried a piano upstairs yesterday, so today is a sore day. Sore-de.",
+  "kanji": [],
+  "sentence": "cef07a4f3170e8a8",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "besides",
+   "but still",
+   "until then"
+  ],
+  "mixed": [
+   {
+    "word": "それに",
+    "reading": "それに",
+    "means": "besides",
+    "why": "only the last sound differs",
+    "apart": "それに adds one more thing, それで says what came of it."
+   },
+   {
+    "word": "それでも",
+    "reading": "それでも",
+    "means": "but still",
+    "why": "それで with one も more",
+    "apart": "それで goes along with what was said, それでも goes against it."
+   },
+   {
+    "word": "だから",
+    "reading": "だから",
+    "means": "so, that's why",
+    "why": "both are so in English",
+    "apart": "だから can lead to let's or please (だから行こう), それで only tells or asks what came next."
+   }
+  ],
+  "gap": {
+   "sentence": "04539b8837fcdbd1",
+   "answer": "それで",
+   "options": [
+    {
+     "word": "それに",
+     "form": "それに",
+     "not": "それに would only add one more fact: besides. The English says then."
+    },
+    {
+     "word": "それでも",
+     "form": "それでも",
+     "not": "That says he left all the same, against something. The English says then."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1382980",
+  "word": "つもり",
+  "means": "intention, what you mean to do",
+  "hook": "I'll start running tomorrow. I really intend to! Tomorrow, tomorrow, always tomorrow: tsumori.",
+  "kanji": [],
+  "sentence": "1d864eb48c55752c",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "in other words",
+   "a habit",
+   "a mistake"
+  ],
+  "mixed": [
+   {
+    "word": "つまり",
+    "reading": "つまり",
+    "means": "in other words, that is",
+    "why": "one vowel apart: つもり, つまり",
+    "apart": "つもり is what somebody means to do: 行くつもり, I mean to go. つまり says the same thing again in other words."
+   },
+   {
+    "word": "予定",
+    "reading": "よてい",
+    "means": "plan, schedule",
+    "why": "both are a plan in English",
+    "apart": "予定 is in the diary, つもり is in your head."
+   }
+  ],
+  "gap": {
+   "sentence": "14db6d3ba65735ba",
+   "answer": "つもり",
+   "options": [
+    {
+     "word": "予定",
+     "form": "予定",
+     "not": "That says it wasn't on the schedule. The English says: I didn't mean that."
+    },
+    {
+     "word": "つまり",
+     "form": "つまり",
+     "not": "つまり is in other words. It can't come after そういう."
+    }
+   ]
+  },
+  "picture": null
+ },
+ {
+  "id": "w:1172660",
+  "word": "運ぶ",
+  "means": "to carry, move",
+  "hook": "A 箱 (はこ, box) floats up the stairs. Who's carrying it? Boo! A ghost. Hako-bu.",
+  "kanji": [
+   {
+    "kanji": "運",
+    "means": "carry; luck",
+    "word": "運転",
+    "reading": "うんてん",
+    "word_means": "driving"
+   }
+  ],
+  "sentence": "1dc6f38f01673af9",
+  "wrong_readings": [
+   "えらぶ",
+   "うんぶ",
+   "はごぶ"
+  ],
+  "wrong_meanings": [
+   "to choose",
+   "to drive",
+   "to hold"
+  ],
+  "mixed": [
+   {
+    "word": "選ぶ",
+    "reading": "えらぶ",
+    "means": "to choose",
+    "why": "運 and 選 look alike at a glance, and both verbs end in ぶ",
+    "apart": "選ぶ is picking one out, 運ぶ is getting it from here to there."
+   },
+   {
+    "word": "持つ",
+    "reading": "もつ",
+    "means": "to have, hold",
+    "why": "both can be to carry in English",
+    "apart": "持つ is having it in your hand, 運ぶ is moving it to another place."
+   }
+  ],
+  "gap": {
+   "sentence": "7d2acf661fa437aa",
+   "answer": "運ぶ",
+   "options": [
+    {
+     "word": "持つ",
+     "form": "持つ",
+     "not": "持つ is only holding it. To get it upstairs you 運ぶ it."
+    },
+    {
+     "word": "選ぶ",
+     "form": "選ぶ",
+     "not": "That asks for help choosing. The English says carry."
+    }
+   ]
+  },
+  "picture": "two people carrying a sofa up a flight of stairs"
+ }
+]

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>50 words (trial)</title>
+<style>/*STYLE*/
+	.drawing div { align-items: center; }
+	.drawing select { padding: 0.2em; border: 1px solid var(--ink-grey); background: var(--paper); color: var(--ink); font: inherit; }
+	.apart { padding-bottom: var(--space-2); }
+</style>
+
+<nav class="drawing" aria-label="The trial, not the app"><div id="strip"></div></nav>
+<main class="page" id="page"></main>
+
+<script>
+	const WORDS = /*WORDS*/;
+
+	const shuffled = (list) => list.map((v) => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
+	const isJapanese = (text) => /[ぁ-ヺ一-鿿]/.test(text);
+	/** Japanese inside an English line, set in the Japanese face. */
+	const mixedText = (text) => text.replace(/[ぁ-ヺー一-鿿々]+/g, (run) => `<span lang="ja">${run}</span>`);
+
+	/** The reading with a line where the voice is high; `drop` is the last high mora, 0 when it never drops. */
+	function accent({ reading, drop }) {
+		if (drop === null) return reading;
+		const moras = reading.match(/.[ゃゅょぁぃぅぇぉ]?/g);
+		const from = drop === 1 ? 0 : 1, to = drop === 0 ? moras.length : drop;
+		return `${moras.slice(0, from).join('')}<span class="high${drop === 0 ? '' : ' drop'}">${moras.slice(from, to).join('')}</span>${moras.slice(to).join('')}`;
+	}
+
+	function questionsOf(word) {
+		const means = { label: 'Means', right: word.means, options: shuffled([word.means, ...word.wrongMeanings]) };
+		const read = { label: 'Read', right: word.reading, options: shuffled([word.reading, ...word.wrongReadings]) };
+		const list = [{
+			ask: `<p>${word.wrongReadings.length ? 'How is this read, and what does it mean?' : 'What does this mean?'}</p><span lang="ja" class="word">${word.word}</span>`,
+			questions: word.wrongReadings.length ? [read, means] : [means],
+			sentence: word.sentence, why: {}
+		}];
+		if (word.gap) {
+			const { sentence, whole, english, answer, options } = word.gap;
+			list.push({
+				ask: `<p>Which word goes in the gap?</p><div class="tight"><p lang="ja" class="sentence">${sentence}</p><p class="lead"><i>${english}</i></p></div>`,
+				questions: [{ label: 'The word', right: answer, options: shuffled([answer, ...options.map((o) => o.form)]) }],
+				sentence: [whole, english], why: Object.fromEntries(options.map((o) => [o.form, o.not]))
+			});
+		}
+		return list;
+	}
+
+	const page = document.getElementById('page');
+	const strip = document.getElementById('strip');
+	const flagged = new Set();
+	// Five words asked, then the gap questions of those five, so that none follows its own answer.
+	const ROUND = 5;
+	const QUEUE = [];
+	for (let first = 0; first < WORDS.length; first += ROUND) {
+		const round = WORDS.slice(first, first + ROUND).map((w, n) => [first + n, questionsOf(w)]);
+		for (const step of [0, 1]) for (const [word, cards] of round) if (cards[step]) QUEUE.push({ word, step, cards });
+	}
+	let place, at, step, asked, stage, picks, guessed;
+
+	function open(next) {
+		place = next;
+		({ word: at, step, cards: asked } = QUEUE[place]);
+		stage = 'recall'; picks = []; guessed = false;
+		draw(); scrollTo(0, 0);
+	}
+	function pick(option) {
+		picks.push(option);
+		if (picks.length === asked[step].questions.length) { stage = 'answer'; scrollTo(0, 0); }
+		draw();
+	}
+
+	const keys = (list) => `<div class="actions">${list.map(([label, key, quiet]) => `<button class="key${quiet ? ' quiet' : ''}" type="button" data-key="${key}">${label}<kbd>${key}</kbd></button>`).join('')}</div>`;
+
+	function verdict(card) {
+		if (guessed) return '<div class="verdict missed"><span class="sign">×</span><p>A guess counts as a miss.</p></div>';
+		const wrong = card.questions.flatMap((q, n) => (picks[n] === q.right ? [] : [picks[n]])).filter((w) => w !== undefined);
+		if (picks.length === card.questions.length && wrong.length === 0) return '<div class="verdict"><span class="sign">○</span><p>Right.</p></div>';
+		const why = wrong.map((w) => card.why[w]).filter(Boolean).map(mixedText).join(' ');
+		return `<div class="verdict missed"><span class="sign">×</span><p>${wrong.length ? `You picked ${wrong.map((w) => `<s lang="${isJapanese(w) ? 'ja' : 'en'}">${w}</s>`).join(' and ')}. ` : ''}${why}</p></div>`;
+	}
+
+	function answer(word, card) {
+		const kanji = word.kanji.length ? `<div class="tight"><span class="label">Its kanji</span><div class="kanji">${word.kanji.map((k) => `<span lang="ja">${k.kanji}</span><p><b>${k.means}</b><br><span class="small">as in <span lang="ja">${k.word}</span> (<span lang="ja">${k.reading}</span>), ${k.word_means}</span></p>`).join('')}</div></div>` : '';
+		const mixed = word.mixed.length ? `<div class="tight"><span class="label">Easily mixed up with</span>${word.mixed.map((m) => `<div class="apart"><p><span lang="ja" class="lead">${m.word}</span> &ensp;<span lang="ja" class="small">${m.reading === m.word ? '' : m.reading}</span> ${m.means}</p><p class="small">${mixedText(m.apart)}</p></div>`).join('')}</div>` : '';
+		const right = !guessed && picks.length === card.questions.length && card.questions.every((q, n) => picks[n] === q.right);
+		return `<div class="stack"><div class="result">${verdict(card)}${keys(right ? [['I guessed', 'g', true], ['Continue', 'Enter']] : [['Continue', 'Enter']])}</div><div class="beside">
+			<div class="stack">
+				<div class="tight"><span lang="ja" class="word">${word.word}</span><span lang="ja" class="title">${accent(word)}</span></div>
+				<p class="title">${word.means}</p>
+				${word.hook ? `<div class="tight"><span class="label">To remember it</span><p class="lead">${mixedText(word.hook)}</p></div>` : ''}
+				<div class="tight"><p lang="ja" class="line">${card.sentence[0]}</p><p><i>${card.sentence[1]}</i></p></div>
+				${word.picture ? `<p class="small grey">A picture would go here: ${word.picture}.</p>` : ''}
+			</div>
+			<div class="stack">${kanji}${mixed}</div></div></div>`;
+	}
+
+	function draw() {
+		const word = WORDS[at], card = asked[step];
+		let body, actions = null;
+		if (stage === 'answer') body = answer(word, card);
+		else {
+			const lists = stage === 'recall' ? '<p class="grey">Answer in your head first.</p>' : `<div class="questions${card.questions.length === 1 ? ' one' : ''}">${card.questions.map((q, n) => `<div><span class="label">${q.label}</span><div class="choices">${q.options.map((o, i) => `<button type="button" data-option="${o}" class="${picks[n] === o ? 'picked' : ''}" ${n === picks.length ? '' : 'disabled'}><kbd>${i + 1}</kbd><span${isJapanese(o) ? ' lang="ja"' : ''}>${o}</span></button>`).join('')}</div></div>`).join('')}</div>`;
+			body = `<div class="stack">${card.ask}${lists}</div>`;
+			actions = stage === 'recall' ? [['Show choices', 'Enter'], ["I don't know", 'd', true]] : [["I don't know", 'd', true]];
+		}
+		page.innerHTML = `<header><h1>Reviews</h1><span class="label">missed ${word.missed} of ${word.asked}</span></header><div class="progress"><div style="width:${(100 * place) / QUEUE.length}%"></div></div><div class="content">${body}</div>${actions ? keys(actions) : ''}`;
+		strip.innerHTML = `<span class="grey">Trial, not the app</span><select aria-label="Word">${WORDS.map((w, n) => `<option value="${n}" ${n === at ? 'selected' : ''}>${n + 1} ${w.word}</option>`).join('')}</select><button type="button" data-key="x">${flagged.has(word.word) ? 'Unflag' : 'Flag'} this word (x)</button>${flagged.size ? `<span>Flagged: <span lang="ja">${[...flagged].join('、')}</span></span>` : ''}`;
+	}
+
+	function press(key) {
+		if (key === 'x') { const { word } = WORDS[at]; if (!flagged.delete(word)) flagged.add(word); draw(); }
+		else if (key === 'Enter' && stage === 'answer') open((place + 1) % QUEUE.length);
+		else if (key === 'Enter' && stage === 'recall') { stage = 'choose'; draw(); }
+		else if (key === 'd' && stage !== 'answer') { stage = 'answer'; draw(); scrollTo(0, 0); }
+		else if (key === 'g' && stage === 'answer') { guessed = true; draw(); }
+		else if (stage === 'choose' && /^[1-4]$/.test(key)) { const option = asked[step].questions[picks.length].options[key - 1]; if (option) pick(option); }
+	}
+
+	document.addEventListener('keydown', (event) => {
+		if (event.target.closest?.('select') || event.ctrlKey || event.metaKey || event.altKey) return;
+		if (event.key === 'Enter') event.preventDefault();
+		if (!event.repeat) press(event.key);
+	});
+	document.addEventListener('change', (event) => { if (event.target.matches('select')) { event.target.blur(); open(QUEUE.findIndex((card) => card.word === Number(event.target.value))); } });
+	document.addEventListener('click', (event) => {
+		const button = event.target.closest('button');
+		if (button?.dataset.key) press(button.dataset.key);
+		else if (button?.dataset.option) pick(button.dataset.option);
+	});
+
+	open(0);
+</script>
+</html>
