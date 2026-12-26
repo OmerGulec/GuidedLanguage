@@ -9,6 +9,10 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | System | A background idea that explains several items, such as verb classes (007); never a step, explained on its members' pages. |
 | Set phrase | Several words that JMdict lists as one and whose meaning the parts don't give, such as 気がする. Listed in `content/ja/phrases.tsv`, found like a grammar form, and taught and counted as a word. |
 | Main meaning | The meaning on a word's card, and what an answer is graded by. JMdict's first sense, unless `content/ja/meanings.tsv` gives another. |
+| Word page | What is written ahead of time for one word: its main meaning, a hook, its kanji, the words it is mixed up with, and what its questions offer. In `content/ja/words/` (`docs/words.md`). |
+| Hook | The line on a word page to remember the word by. |
+| Gap question | A real sentence with a word left out and its English; the learner picks the word. Asked by a word's `gap` card. |
+| Pick | A question answered by choosing one of a few choices, shown only when asked for. |
 | Kanji reading | A kanji with one of its readings, offered when a known word uses it. |
 | Facet | One side of an item: spelling, reading, meaning, audio, pitch. Declared per language and item kind. |
 | Spelling kind | The spelling of an occurrence: one specific kanji spelling, or kana. |

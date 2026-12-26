@@ -1,6 +1,6 @@
 # Learning words
 
-Status: draft, 26 December 2026. The owner likes the drawing; nothing here is in the app yet, and no decision has been changed for it.
+Status: built, 26 December 2026, for the 99 words that have a page (**As built**, below). Decisions 004 and 013 say otherwise in places; what to change in them is listed there and waits for the owner.
 
 ## Why
 
@@ -37,9 +37,47 @@ From their Renshuu answers, 27,529 reviews (in `data/users.sqlite`; without Kana
   the time, against 21% for an unrelated one. So: lead with the kanji already known from another word, and warn of a mix-up only for a real pair.
 - Learning relatives within three weeks of each other made no difference.
 
+Then, the same day, what a right answer one way is worth for the other, from the same reviews replayed through the scheduler. A card is overdue when its own answers put its recall chance under 80%:
+
+| Overdue, and asked from | the other side had kept it at 90% | it had not |
+|---|---|---|
+| its meaning | 88% right (890 reviews) | 68% (1,232) |
+| its kanji | 64% right (870) | 61% (2,796) |
+
+So being asked from the kanji keeps the meaning side alive, and being asked from the meaning does nothing for the kanji side. One memory for both ways, fed by every answer, predicts the meaning side a little better than its own answers do (log loss 0.368 against 0.382) and the kanji side much worse (0.568 against 0.497).
+
+## As built
+
+What a learner meets, for a word with a page:
+1. **New word:** the page of the drawing, without the picture and the sound. A word without a page keeps what the dictionary gives.
+2. **From its spelling** (the card `recognize`): the reading and the meaning, both picked, both right for a pass; a word in kana is asked its meaning alone. The choices open on Show choices.
+3. **From its meaning** (the card `gap`, new): the word is picked for a gap in a real sentence. It is first asked three days or more after the last answer, once the spelling card has graduated, in Reviews.
+4. **After an answer** the whole page, with why a word picked wrongly does not fit where that was written, and when the card comes back. "I guessed" and "I don't know" are misses. What was picked is kept with the answer, so the pairs a learner mixes up can be asked again; nothing uses it yet. The sentence is a fresh one, as for every card, or the gap's own.
+
+An answer from the spelling counts for the gap card too, right or wrong, and not the other way round. While the spelling card is due, the gap card waits. A gap card starts from the memory the spelling card has.
+
+Reviews a day in the sixth month, simulated on one text in ten with every word asked both ways (two learners at 10 new items a day, one at 7; the learner forgets as the table above says):
+
+| New items a day | One way | Two ways, each on its own | As built |
+|---|---|---|---|
+| 10 | 108 | 168 | 131 |
+| 7 | 75 | 118 | 93 |
+
+`uv run python -m sim.report` has a learner asked both ways.
+
+Where it is: the pages in `content/ja/words/` and a card a kanji in `content/ja/kanji.json`, read when the server starts (`api/word_pages.py`), so a page can be changed without building the pack; `docs/brainstorm/2026-12-26/to_app.py` made them from the trials. す is left out, since it should not be taught. Three verbs the rule had found no wrong readings for (過ごす, 聞こえる, 見つめる) were given some by hand.
+
+On the owner's account (26 December, read only): Today asks 205 reviews, 17 of them words with a page and 5 of those gap questions. 18 of the 99 are there in a kanji spelling nobody writes (屹度 for きっと, 更に for さらに), since the Renshuu import gives a word shown in kana the dictionary's first kanji; the page is not written for those, so the owner still marks them. The import is what to fix.
+
+Not built: "Missed a lot" as drawn (a word missed eight times shows its page again, with its look-alikes, as before), pictures, sound, a hook in the reader's entry.
+
+**What it changes in the decisions,** for the owner to approve:
+- 004: the ladder of a word gains `gap`, second, in every goal: from its meaning, the word picked for a gap in a sentence (typed `cloze` stays Complete's). Grading: a word with a page is answered by picking and marked by the app; "I guessed" is a miss.
+- 013, Memory: a card's memory comes from picked answers too; an answer to `recognize` also counts for the word's `gap` card, which starts from its memory. Cards: a rung that unlocked waits the set spacing as the item's other cards do, and `gap` waits while `recognize` is due. Passages: a gap card shows its question's sentence.
+
 ## Making the content ahead of time
 
-No model runs in the app, so hooks, mix-ups and trick questions are written once and checked. Two trials, both playable, both waiting for the owner to say which hooks stick:
+No model runs in the app, so hooks, mix-ups and trick questions are written once and checked. Two trials, both playable. The owner on their hooks, after playing them (26 December): "they are alright". So a hook is one line on the page, and nothing else is built on hooks:
 
 | | 50 most missed words | 50 ordinary words, lean |
 |---|---|---|
@@ -56,6 +94,7 @@ The lean way is the one for a large run. Its steps, from `server/`, each `uv run
 3. An agent writes `written.json` from `brief.md` and `words.md`.
 4. `build.py` joins them, names faults, and writes `questions.md`, `review.md` and the page.
 5. A new agent answers `questions.md` blind, then checks `review.md`. It can't be dropped: 6 of the 10 faults were "wrong" meanings the rule took that were right. Corrections go into `written.json`.
+6. `to_app.py`, one folder up, turns them into the pages the app reads; for a run it must take the run's folder.
 
 1,000 words are about 70 points of a 5-hour limit in agents, reckoned from what the lessons cost, and less as kanji cards are reused (the 1,000 use about 650 different kanji).
 
@@ -69,12 +108,8 @@ The lean way is the one for a large run. Its steps, from `server/`, each `uv run
 
 ## Next
 
-The order, proposed to the owner, who said ok:
-1. The owner plays both trials and says which hooks stick, best a day apart.
-2. Build it into the app, with the 100 words there are, so that a change to the page doesn't mean writing 1,000 words again.
-3. Then the lean run for the 1,000 commonest words.
+1. The owner looks at the screens and says what to change, and whether 004 and 013 change as listed above.
+2. The app's pack, built once (`docs/status.md`).
+3. The lean run for the 1,000 commonest words.
 
-What building it touches, to be put to the owner in plain words first: 004 (meaning to Japanese is a typed cloze for the Complete goal only; answers are marked by the learner; Grading) and
-013 (what a right answer one way does for the other card). Simulate the reviews a day with two cards a word before settling how many new words a day.
-
-Still open: whether hooks are for every word or only for those that get missed; sound; pictures.
+Still open: sound; pictures; asking again the pairs a learner mixes up.
