@@ -3,9 +3,10 @@ from pathlib import Path
 import pytest
 
 from core.pack import passage_id
-from langs.ja.analyser import Analyser, Lexicon, Link, Token, names, read_readings, word
+from langs.ja.analyser import Analyser, Lexicon, Link, names, read_readings, word
 from langs.ja.checks import check_links
 from langs.ja.dictionary import Entry, read_jmdict
+from langs.ja.tokens import Token
 
 ENTRIES = list(read_jmdict(Path(__file__).parent / "fixtures" / "jmdict.xml"))
 READINGS = read_readings(Path(__file__).parents[2] / "content" / "ja" / "readings.tsv")
@@ -236,3 +237,96 @@ def test_kana_the_analyser_takes_for_a_rarer_word_links_to_the_one_meant(
     taken, meant = verb(1, token.lemma), verb(2, "付く")
     lexicon = Lexicon([taken, meant], READINGS, {(token.lemma, token.reading): 2})
     assert lexicon.entry(token) == meant
+
+
+def heard(analyser: Analyser, text: str, surface: str) -> tuple[str, str]:
+    """How a word of a text is read, and what kind of word it is."""
+    token = next(t for t in analyser.tokens(text) if t.surface == surface)
+    return token.written_reading, token.part_of_speech
+
+
+@pytest.mark.parametrize(
+    ("text", "surface", "reading"),
+    [
+        ("今日君に会えてよかった。", "君", "きみ"),
+        ("田中君が来た。", "君", "くん"),
+        ("明日は他に予定がある。", "他", "ほか"),
+        ("あと1日しかない。", "日", "にち"),
+        ("三日かかった。", "日", "か"),
+        ("十二日に会う。", "日", "にち"),
+        ("十四日に会う。", "日", "か"),
+        ("あの時は楽しかった。", "時", "とき"),
+        ("６時に起きた。", "時", "じ"),
+        ("ドアが開いた。", "開い", "あく"),
+        ("店は９時に開きます。", "開き", "あく"),
+        ("ドアを開いた。", "開い", "ひらく"),
+        ("差が開いた。", "開い", "ひらく"),
+        ("店が開かれた。", "開か", "ひらく"),
+    ],
+)
+def test_the_words_around_a_word_settle_how_it_is_read(
+    analyser: Analyser, text: str, surface: str, reading: str
+) -> None:
+    assert heard(analyser, text, surface)[0] == reading
+
+
+@pytest.mark.parametrize(
+    ("text", "surface", "part_of_speech"),
+    [
+        ("あの本は面白い。", "あの", "連体詞"),
+        ("あの、すみません。", "あの", "感動詞"),
+        ("あのすみません。", "あの", "感動詞"),
+        ("俺さ、昨日ね。", "さ", "助詞"),
+        ("寒さに負けた。", "さ", "接尾辞"),
+    ],
+)
+def test_the_words_around_a_word_settle_which_it_is(
+    analyser: Analyser, text: str, surface: str, part_of_speech: str
+) -> None:
+    assert heard(analyser, text, surface)[1] == part_of_speech
+
+
+def test_this_evening_is_the_greeting_only_by_itself(analyser: Analyser) -> None:
+    def surfaces(text: str) -> list[str]:
+        return [text[t.start : t.end] for t in analyser.tokens(text)]
+
+    assert surfaces("今晩は仕事だ。")[:2] == ["今晩", "は"]
+    assert surfaces("今晩は！")[0] == "今晩は"
+
+
+def test_an_old_verb_is_the_one_people_say_unless_it_is_written_so(analyser: Analyser) -> None:
+    def verb(text: str) -> tuple[str, str]:
+        token = next(t for t in analyser.tokens(text) if t.part_of_speech == "動詞")
+        return token.lemma, token.written_reading
+
+    assert verb("何も感じなかった。") == verb("寒さを感じる。") == ("感じる", "かんじる")
+    assert verb("寒さを感ずる。") == ("感ずる", "かんずる")
+
+
+def test_a_word_in_kanji_is_the_one_listed_under_them(analyser: Analyser) -> None:
+    def verb(id: int, reading: str, *spellings: str) -> Entry:
+        return Entry(id, spellings, (reading,), (("to",),), frozenset({"v5r"}), True, "action")
+
+    take, photograph = verb(1, "とる", "取る", "盗る"), verb(2, "とる", "撮る")
+    lexicon = Lexicon([take, photograph], READINGS)
+
+    found = links(analyser, lexicon, "写真を撮った。金を盗った。")
+    assert found["撮っ"].item == word(photograph).id
+    assert found["盗っ"].item == word(take).id
+
+
+def test_a_groan_is_not_a_word_that_sounds_like_it(analyser: Analyser) -> None:
+    rabbit = Entry(
+        1, ("兎",), ("うさぎ", "う"), (("rabbit",),), frozenset({"n"}), True, "thing", kana=True
+    )
+    lexicon = Lexicon([rabbit], READINGS)
+    assert links(analyser, lexicon, "う、うん。")["う"].item.startswith("u:")
+    assert links(analyser, lexicon, "うさぎの耳。")["うさぎ"].item == word(rabbit).id
+
+
+def test_a_word_linked_by_hand_goes_by_its_kanji_or_by_its_lemma(analyser: Analyser) -> None:
+    laugh = Entry(1, ("笑い", "笑"), ("わらい",), (("laugh",),), frozenset({"n"}), True, "thing")
+    lol = Entry(2, ("笑",), ("わら", "わらい"), (("LOL",),), frozenset({"exp"}), False, "other")
+    lexicon = Lexicon([laugh, lol], READINGS, {("笑", "わらい"): 2})
+    assert links(analyser, lexicon, "そうなんだ笑")["笑"].item == word(lol).id
+    assert links(analyser, lexicon, "笑いが止まらない。")["笑い"].item == word(laugh).id

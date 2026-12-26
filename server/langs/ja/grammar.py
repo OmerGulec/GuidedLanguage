@@ -27,8 +27,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
-from langs.ja.analyser import Analyser, Token
+from langs.ja.analyser import Analyser
 from langs.ja.content import rows
+from langs.ja.tokens import Token
 
 ANY = "*"
 GAP = "…"

@@ -7,7 +7,7 @@ from api.ruby import Ruby
 from langs.ja.analyser import Analyser, Lexicon, read_readings
 from langs.ja.dictionary import Entry, read_jmdict
 from langs.ja.grammar import Grammar, parse_rule, read_rules
-from langs.ja.phrases import phrase_rules
+from langs.ja.phrases import Phrase, phrase_rules
 from langs.ja.ruby import japanese
 from pipeline.build import (
     Library,
@@ -142,7 +142,7 @@ def test_a_set_phrase_is_one_word_however_it_is_inflected(
     feel = Entry(
         1, ("気がする",), ("きがする",), (("to feel",),), frozenset({"exp"}), False, "action"
     )
-    rules = [*read_rules(RULES), *phrase_rules({"気がする": 1}, {1: feel}, analyser)]
+    rules = [*read_rules(RULES), *phrase_rules([Phrase("気がする", 1)], {1: feel}, analyser)]
     library = Library(analyser, lexicon, Grammar(rules), {}, {}, {}, {"w:1": feel})
 
     text = "行く気がしない。"
@@ -154,6 +154,31 @@ def test_a_set_phrase_is_one_word_however_it_is_inflected(
     assert {"気", "が"}.isdisjoint(found), f"the parts of the phrase still count in {pid}"
 
 
+def test_a_phrase_that_needs_a_mark_after_it_is_its_parts_without_one(
+    analyser: Analyser, lexicon: Lexicon
+) -> None:
+    besides = Entry(
+        1, ("其れに",), ("それに",), (("besides",),), frozenset({"conj"}), True, "other", kana=True
+    )
+    phrase = Phrase("それに", 1, frozenset("、…"))
+    library = Library(
+        analyser,
+        lexicon,
+        Grammar([*read_rules(RULES), *phrase_rules([phrase], {1: besides}, analyser)]),
+        {},
+        {},
+        {},
+        {"w:1": besides},
+    )
+
+    def items(text: str) -> set[str]:
+        pid = library.add("tatoeba", 1, text)
+        return {o.item for o in library.occurrences if o.passage == pid and o.start == 0}
+
+    assert items("それに、もう遅い。") == {"w:1"}
+    assert "w:1" not in items("それに触るな。")
+
+
 def test_a_phrase_must_be_its_entrys(analyser: Analyser) -> None:
     with pytest.raises(ValueError, match="is not its entry's"):
-        phrase_rules({"気がする": 1}, {}, analyser)
+        phrase_rules([Phrase("気がする", 1)], {}, analyser)

@@ -23,9 +23,8 @@ from langs.ja.analyser import (
     Analyser,
     Lexicon,
     Link,
-    Token,
     names,
-    read_kana_links,
+    read_links,
     read_readings,
     word,
 )
@@ -34,6 +33,7 @@ from langs.ja.dictionary import Entry, read_jmdict, read_meanings, with_meanings
 from langs.ja.grammar import Found, Grammar, read_rules
 from langs.ja.phrases import phrase_link, phrase_rules, read_phrases
 from langs.ja.register import Politeness, politeness, register
+from langs.ja.tokens import Token
 from pipeline import grammar as grammar_rules
 from pipeline import library as sources
 from pipeline.labels import SAMPLES, Place, read_agreed
@@ -169,7 +169,7 @@ def build() -> None:
     lexicon = Lexicon(
         entries,
         read_readings(CONTENT / "readings.tsv"),
-        read_kana_links(CONTENT / "kana-links.tsv"),
+        read_links(CONTENT / "links.tsv"),
     )
     analyser = Analyser()
     phrases = read_phrases(CONTENT / "phrases.tsv")
@@ -191,7 +191,7 @@ def build() -> None:
         read_splits(SPLITS),
         read_agreed(SAMPLES),
         {w.id: w for w in map(word, entries)},
-        {word(by_id[id]).id: by_id[id] for id in phrases.values()},
+        {word(by_id[p.entry]).id: by_id[p.entry] for p in phrases},
     )
 
     sentences: dict[int, str] = {}

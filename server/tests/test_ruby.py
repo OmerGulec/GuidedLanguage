@@ -2,9 +2,10 @@ from pathlib import Path
 
 import pytest
 
-from langs.ja.analyser import Analyser, Lexicon, Token, read_readings
+from langs.ja.analyser import Analyser, Lexicon, read_readings
 from langs.ja.dictionary import read_jmdict
 from langs.ja.ruby import Ruby, japanese, ruby
+from langs.ja.tokens import Token
 
 ENTRIES = list(read_jmdict(Path(__file__).parent / "fixtures" / "jmdict.xml"))
 READINGS = read_readings(Path(__file__).parents[2] / "content" / "ja" / "readings.tsv")

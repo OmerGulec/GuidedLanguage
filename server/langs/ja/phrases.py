@@ -8,27 +8,45 @@ that where a phrase and a form want the same token, the longer has it (006).
 """
 
 from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass
 from pathlib import Path
 
-from langs.ja.analyser import Analyser, Link, Token, is_kana, word
+from langs.ja.analyser import Analyser, Link, is_kana, word
 from langs.ja.content import rows
 from langs.ja.dictionary import Entry
 from langs.ja.grammar import Rule, Test
+from langs.ja.tokens import Token
 
 UNINFLECTED = "*"
 
 
-def read_phrases(path: Path) -> dict[str, int]:
-    """Each phrase as the dictionary writes it, with its JMdict entry."""
-    return {phrase: int(entry) for entry, phrase in rows(path)}
+@dataclass(frozen=True, slots=True)
+class Phrase:
+    # As the dictionary writes it, and its JMdict entry.
+    text: str
+    entry: int
+    # The marks one of which must follow it, where the same words also mean what they say:
+    # それに、 is "besides", and それに触る touches that.
+    followed_by: frozenset[str] = frozenset()
+
+
+def read_phrases(path: Path) -> list[Phrase]:
+    return [
+        Phrase(phrase, int(entry), frozenset("".join(marks)))
+        for entry, phrase, *marks in rows(path)
+    ]
 
 
 def phrase_rules(
-    phrases: Mapping[str, int], entries: Mapping[int, Entry], analyser: Analyser
+    phrases: Iterable[Phrase], entries: Mapping[int, Entry], analyser: Analyser
 ) -> list[Rule]:
     return [
-        phrase_rule(analyser.tokens(phrase), _entry(phrase, entries.get(id)))
-        for phrase, id in phrases.items()
+        phrase_rule(
+            analyser.tokens(phrase.text),
+            _entry(phrase.text, entries.get(phrase.entry)),
+            phrase.followed_by,
+        )
+        for phrase in phrases
     ]
 
 
@@ -38,9 +56,13 @@ def _entry(phrase: str, entry: Entry | None) -> Entry:
     return entry
 
 
-def phrase_rule(tokens: Sequence[Token], entry: Entry) -> Rule:
+def phrase_rule(
+    tokens: Sequence[Token], entry: Entry, followed_by: frozenset[str] = frozenset()
+) -> Rule:
     last = len(tokens) - 1
-    tests = (_test(token, inflects=i == last) for i, token in enumerate(tokens))
+    tests = [_test(token, inflects=i == last) for i, token in enumerate(tokens)]
+    if followed_by:
+        tests.append(Test(followed_by, True, (), "condition"))
     return Rule(tuple(tests), (word(entry).id,))
 
 

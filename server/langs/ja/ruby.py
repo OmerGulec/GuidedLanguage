@@ -5,8 +5,9 @@ import re
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 
-from langs.ja.analyser import Lexicon, Link, Token, hiragana
+from langs.ja.analyser import Lexicon, Link, hiragana
 from langs.ja.dictionary import Entry
+from langs.ja.tokens import Token
 
 # ヶ and ヵ stand for 箇 (一ヶ月), so they are read as kanji are.
 KANJI = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff々〆ヵヶ]+")

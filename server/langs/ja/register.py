@@ -4,7 +4,7 @@ from collections.abc import Iterable, Sequence
 from typing import Literal
 
 from core.pack import Register
-from langs.ja.analyser import Token
+from langs.ja.tokens import Token
 
 type Politeness = Literal["polite", "plain"]
 
