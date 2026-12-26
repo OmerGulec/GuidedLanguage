@@ -46,7 +46,7 @@
 			{/if}
 			<Text size="title">{word.meaning.join('; ')}</Text>
 		</Stack>
-		{#if page !== null}
+		{#if page !== null && page.hook !== null}
 			<Stack gap="tight">
 				<Label>To remember it</Label>
 				<Text size="lead"><Bilingual text={page.hook} /></Text>

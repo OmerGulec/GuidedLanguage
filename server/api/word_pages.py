@@ -48,8 +48,6 @@ class Gap(BaseModel):
     start: int
     end: int
     answer: str
-    # The choices are as the dictionary lists them, where the sentence has another form.
-    listed: bool
     others: list[OtherWord]
 
 
@@ -61,7 +59,8 @@ class WordPage(BaseModel):
     # The last mora said high, 0 where the voice never drops; none where the accent is not known.
     accent: int | None
     means: str
-    hook: str
+    # None for a word so plain that a line to remember it by would only be in the way.
+    hook: str | None
     # The sentence the word is met in, whose English shows its meaning.
     passage: str
     wrong_readings: list[str]

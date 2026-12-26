@@ -74,14 +74,6 @@ class Mark(BaseModel):
     end: int
 
 
-class GapView(BaseModel):
-    """Where the word is left out of the card's passage."""
-
-    at: Mark
-    # The choices are as the dictionary lists them, where the sentence has another form.
-    listed: bool
-
-
 class CardStep(BaseModel):
     kind: Literal["card"] = "card"
     card: str
@@ -95,7 +87,8 @@ class CardStep(BaseModel):
     marked: bool
     # What the learner picks, all of it right for a pass; none where they mark themselves (004).
     picks: list[Pick]
-    gap: GapView | None
+    # Where the word is left out of the passage.
+    gap: Mark | None
     # Days until the card comes back if it is passed now.
     back_in: int
 
@@ -288,9 +281,7 @@ def _card_step(id: str, day: Day, library: Library) -> CardStep:
         passage=None if chosen is None else passage_view(library, chosen, day.viewer, item),
         marked=grammar and (held is None or not held.graduated),
         picks=[] if page is None else picks(card, page),
-        gap=None
-        if gap is None
-        else GapView(at=Mark(start=gap.start, end=gap.end), listed=gap.listed),
+        gap=None if gap is None else Mark(start=gap.start, end=gap.end),
         back_in=_back_in(id, day),
     )
 

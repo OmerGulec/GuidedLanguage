@@ -26,7 +26,6 @@ export const QUESTIONS = {
 export const PICKS: Record<Asks, string> = { reading: 'Read', meaning: 'Means', word: 'The word' };
 
 export const FIRST_IN_YOUR_HEAD = 'Answer in your head first.';
-export const LISTED = 'The choices are in their dictionary form.';
 export const COMES_BACK = 'It comes back before you finish today.';
 
 export function backIn(days: number): string {

@@ -148,7 +148,7 @@
 					spelling={step.spelling ?? ''}
 					passage={step.passage}
 					marks={step.gap !== null
-						? [step.gap.at]
+						? [step.gap]
 						: step.passage === null
 							? []
 							: marks(step.passage, step.item.id)}

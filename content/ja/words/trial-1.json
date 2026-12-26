@@ -36,7 +36,6 @@
    "start": 2,
    "end": 4,
    "answer": "確認",
-   "listed": false,
    "others": [
     {
      "form": "確信",
@@ -88,7 +87,6 @@
    "start": 3,
    "end": 6,
    "answer": "きっと",
-   "listed": false,
    "others": [
     {
      "form": "やっと",
@@ -140,7 +138,6 @@
    "start": 3,
    "end": 7,
    "answer": "ようやく",
-   "listed": false,
    "others": [
     {
      "form": "しばらく",
@@ -186,7 +183,6 @@
    "start": 3,
    "end": 5,
    "answer": "情報",
-   "listed": false,
    "others": [
     {
      "form": "表情",
@@ -232,7 +228,6 @@
    "start": 0,
    "end": 4,
    "answer": "とにかく",
-   "listed": false,
    "others": [
     {
      "form": "どうせ",
@@ -274,7 +269,6 @@
    "start": 0,
    "end": 4,
    "answer": "しばらく",
-   "listed": false,
    "others": [
     {
      "form": "久しぶりに",
@@ -320,7 +314,6 @@
    "start": 6,
    "end": 9,
    "answer": "さらに",
-   "listed": false,
    "others": [
     {
      "form": "もっと",
@@ -372,7 +365,6 @@
    "start": 8,
    "end": 10,
    "answer": "表情",
-   "listed": false,
    "others": [
     {
      "form": "感情",
@@ -422,7 +414,6 @@
    "start": 6,
    "end": 8,
    "answer": "関係",
-   "listed": false,
    "others": [
     {
      "form": "関心",
@@ -474,7 +465,6 @@
    "start": 2,
    "end": 4,
    "answer": "瞬間",
-   "listed": false,
    "others": [
     {
      "form": "一瞬",
@@ -520,7 +510,6 @@
    "start": 0,
    "end": 2,
    "answer": "状況",
-   "listed": false,
    "others": [
     {
      "form": "情報",
@@ -566,7 +555,6 @@
    "start": 4,
    "end": 6,
    "answer": "納得",
-   "listed": false,
    "others": [
     {
      "form": "説得",
@@ -622,7 +610,6 @@
    "start": 0,
    "end": 2,
    "answer": "教室",
-   "listed": false,
    "others": [
     {
      "form": "教会",
@@ -674,7 +661,6 @@
    "start": 0,
    "end": 2,
    "answer": "最初",
-   "listed": false,
    "others": [
     {
      "form": "最近",
@@ -718,7 +704,6 @@
    "start": 6,
    "end": 9,
    "answer": "連れて",
-   "listed": false,
    "others": [
     {
      "form": "持って",
@@ -764,7 +749,6 @@
    "start": 7,
    "end": 9,
    "answer": "期待",
-   "listed": false,
    "others": [
     {
      "form": "希望",
@@ -816,7 +800,6 @@
    "start": 0,
    "end": 3,
    "answer": "さすが",
-   "listed": false,
    "others": [
     {
      "form": "まさか",
@@ -860,7 +843,6 @@
    "start": 9,
    "end": 11,
    "answer": "状態",
-   "listed": false,
    "others": [
     {
      "form": "状況",
@@ -912,7 +894,6 @@
    "start": 4,
    "end": 7,
    "answer": "求めて",
-   "listed": false,
    "others": [
     {
      "form": "認めて",
@@ -958,7 +939,6 @@
    "start": 0,
    "end": 4,
    "answer": "そろそろ",
-   "listed": false,
    "others": [
     {
      "form": "もうすぐ",
@@ -1014,7 +994,6 @@
    "start": 0,
    "end": 4,
    "answer": "頼みたい",
-   "listed": false,
    "others": [
     {
      "form": "聞きたい",
@@ -1064,7 +1043,6 @@
    "start": 2,
    "end": 4,
    "answer": "説明",
-   "listed": false,
    "others": [
     {
      "form": "証明",
@@ -1120,7 +1098,6 @@
    "start": 3,
    "end": 5,
    "answer": "結局",
-   "listed": false,
    "others": [
     {
      "form": "やっと",
@@ -1170,7 +1147,6 @@
    "start": 5,
    "end": 7,
    "answer": "行動",
-   "listed": false,
    "others": [
     {
      "form": "活動",
@@ -1220,7 +1196,6 @@
    "start": 3,
    "end": 5,
    "answer": "人生",
-   "listed": false,
    "others": [
     {
      "form": "生活",
@@ -1266,7 +1241,6 @@
    "start": 0,
    "end": 4,
    "answer": "そもそも",
-   "listed": false,
    "others": [
     {
      "form": "そろそろ",
@@ -1312,7 +1286,6 @@
    "start": 0,
    "end": 2,
    "answer": "最近",
-   "listed": false,
    "others": [
     {
      "form": "最初",
@@ -1364,7 +1337,6 @@
    "start": 0,
    "end": 3,
    "answer": "それに",
-   "listed": false,
    "others": [
     {
      "form": "それで",
@@ -1414,7 +1386,6 @@
    "start": 4,
    "end": 6,
    "answer": "特に",
-   "listed": false,
    "others": [
     {
      "form": "別に",
@@ -1460,7 +1431,6 @@
    "start": 6,
    "end": 8,
    "answer": "複雑",
-   "listed": false,
    "others": [
     {
      "form": "混雑",
@@ -1516,7 +1486,6 @@
    "start": 8,
    "end": 10,
    "answer": "理由",
-   "listed": false,
    "others": [
     {
      "form": "自由",
@@ -1566,7 +1535,6 @@
    "start": 2,
    "end": 4,
    "answer": "感覚",
-   "listed": false,
    "others": [
     {
      "form": "感情",
@@ -1622,7 +1590,6 @@
    "start": 2,
    "end": 4,
    "answer": "絶対",
-   "listed": false,
    "others": [
     {
      "form": "必ず",
@@ -1670,7 +1637,6 @@
    "start": 7,
    "end": 10,
    "answer": "つまり",
-   "listed": false,
    "others": [
     {
      "form": "つもり",
@@ -1730,7 +1696,6 @@
    "start": 2,
    "end": 5,
    "answer": "返して",
-   "listed": false,
    "others": [
     {
      "form": "貸して",
@@ -1776,7 +1741,6 @@
    "start": 6,
    "end": 9,
    "answer": "どうせ",
-   "listed": false,
    "others": [
     {
      "form": "とにかく",
@@ -1832,7 +1796,6 @@
    "start": 4,
    "end": 6,
    "answer": "理解",
-   "listed": false,
    "others": [
     {
      "form": "納得",
@@ -1888,7 +1851,6 @@
    "start": 2,
    "end": 5,
    "answer": "困って",
-   "listed": false,
    "others": [
     {
      "form": "迷って",
@@ -1938,7 +1900,6 @@
    "start": 12,
    "end": 14,
    "answer": "一応",
-   "listed": false,
    "others": [
     {
      "form": "念のため",
@@ -1980,7 +1941,6 @@
    "start": 8,
    "end": 11,
    "answer": "かけて",
-   "listed": false,
    "others": [
     {
      "form": "かかって",
@@ -2030,7 +1990,6 @@
    "start": 3,
    "end": 5,
    "answer": "緊張",
-   "listed": false,
    "others": [
     {
      "form": "心配",
@@ -2080,7 +2039,6 @@
    "start": 6,
    "end": 9,
    "answer": "試して",
-   "listed": false,
    "others": [
     {
      "form": "頑張って",
@@ -2130,7 +2088,6 @@
    "start": 2,
    "end": 5,
    "answer": "貸して",
-   "listed": false,
    "others": [
     {
      "form": "借りて",
@@ -2180,7 +2137,6 @@
    "start": 3,
    "end": 6,
    "answer": "真面目",
-   "listed": false,
    "others": [
     {
      "form": "深刻",
@@ -2226,7 +2182,6 @@
    "start": 10,
    "end": 12,
    "answer": "様子",
-   "listed": false,
    "others": [
     {
      "form": "調子",
@@ -2268,7 +2223,6 @@
    "start": 0,
    "end": 5,
    "answer": "とりあえず",
-   "listed": false,
    "others": [
     {
      "form": "とにかく",
@@ -2314,7 +2268,6 @@
    "start": 3,
    "end": 7,
    "answer": "寂しそう",
-   "listed": false,
    "others": [
     {
      "form": "悲しそう",
@@ -2366,7 +2319,6 @@
    "start": 0,
    "end": 3,
    "answer": "それで",
-   "listed": false,
    "others": [
     {
      "form": "それに",
@@ -2412,7 +2364,6 @@
    "start": 4,
    "end": 7,
    "answer": "つもり",
-   "listed": false,
    "others": [
     {
      "form": "予定",
@@ -2462,7 +2413,6 @@
    "start": 4,
    "end": 6,
    "answer": "運ぶ",
-   "listed": false,
    "others": [
     {
      "form": "持つ",

@@ -39,7 +39,7 @@ def written(**changes: object) -> Mapping[str, object]:
 
 def test_no_choice_may_be_offered_twice_or_be_right_where_it_is_wrong() -> None:
     WordPage.model_validate(written())
-    gap = {"passage": "p1", "start": 0, "end": 2, "answer": "確認", "listed": False}
+    gap = {"passage": "p1", "start": 0, "end": 2, "answer": "確認"}
     faults: list[Mapping[str, object]] = [
         {"wrong_readings": ["かくにん"]},
         {"wrong_meanings": ["permission", "permission"]},
@@ -105,7 +105,6 @@ def pages(users: Path) -> WordPages:
         start=span.start,
         end=span.end,
         answer=word.passage.text[span.start : span.end],
-        listed=False,
         others=[OtherWord(form="猫", why="A cat does not fit."), OtherWord(form="犬", why=None)],
     )
     kanji = {
@@ -218,7 +217,7 @@ def test_the_gap_question_shows_its_own_sentence_and_says_why_a_wrong_word_is_wr
     # Its answer shows the word as it is written, not only as it is read.
     assert step.spelling == page.word != page.reading
     assert step.gap is not None
-    at = step.gap.at
+    at = step.gap
     assert step.passage.text[at.start : at.end] == page.gap.answer
     # No reading over the gap, which would give the word away, though every kanji has its own.
     assert step.passage.ruby

@@ -62,7 +62,7 @@ class WordPageView(BaseModel):
 
     # The last mora said high, 0 where the voice never drops; none where the accent is not known.
     accent: int | None
-    hook: str
+    hook: str | None
     kanji: list[KanjiView]
     mixed: list[MixedUp]
 

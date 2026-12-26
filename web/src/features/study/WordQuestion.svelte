@@ -7,7 +7,7 @@
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
 	import type { Asked } from './picking';
-	import { FIRST_IN_YOUR_HEAD, LISTED, PICKS, question } from './wording';
+	import { FIRST_IN_YOUR_HEAD, PICKS, question } from './wording';
 
 	interface Props {
 		card: Extract<Step, { kind: 'card' }>;
@@ -22,13 +22,10 @@
 	let { card, asked, picked, open, onpick }: Props = $props();
 </script>
 
-<Stack gap="tight">
-	<Text>{question(card)}</Text>
-	{#if card.gap?.listed}<Text size="small">{LISTED}</Text>{/if}
-</Stack>
+<Text>{question(card)}</Text>
 {#if card.gap !== null && card.passage !== null}
 	<Stack gap="tight">
-		<Passage text={card.passage.text} ruby={card.passage.ruby} marks={[card.gap.at]} blank />
+		<Passage text={card.passage.text} ruby={card.passage.ruby} marks={[card.gap]} blank />
 		{#if card.passage.translation !== null}
 			<Text italic size="lead">{card.passage.translation}</Text>
 		{/if}
