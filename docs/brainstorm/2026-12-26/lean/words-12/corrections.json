@@ -1,0 +1,91 @@
+{
+ "kanji": {},
+ "words": [
+  {
+   "word": "さっぱり",
+   "fault": "the gap asks for 'not at all', which the meaning given leaves out",
+   "means": "refreshed, light (of taste); not at all"
+  },
+  {
+   "word": "あり",
+   "fault": "every sentence has あり as 'there is', and the meaning gives only the casual 'OK'",
+   "means": "there is; OK, acceptable (casual)"
+  },
+  {
+   "word": "めんどくさい",
+   "fault": "the sentence shown insults women",
+   "shown": 3
+  },
+  {
+   "word": "一生懸命",
+   "fault": "いっしょけんめい is a real word, 一所懸命, with the same meaning",
+   "wrong_readings": [
+    "いしょうけんめい",
+    "いっじょうけんめい",
+    "いっしょうけめい"
+   ]
+  },
+  {
+   "word": "暮らす",
+   "fault": "暮らす takes に too (田舎に暮らす), so the particles don't tell them apart every time",
+   "mixed": [
+    {
+     "word": "住む",
+     "reading": "すむ",
+     "means": "to live, reside",
+     "apart": "住む says where your home is; 暮らす says how, or with whom, you spend your days."
+    }
+   ]
+  },
+  {
+   "word": "年間",
+   "fault": "nobody says 一分間ずっといます of a stay in Tokyo",
+   "wrong": [
+    "週間",
+    "時間",
+    "か月"
+   ],
+   "forms": [
+    "週間",
+    "時間",
+    "か月"
+   ],
+   "wrong_means": {
+    "か月": "(period of) a month"
+   }
+  },
+  {
+   "word": "できるだけ",
+   "fault": "必ず早くね is not said",
+   "wrong": [
+    "もう少し",
+    "もっと"
+   ],
+   "forms": [
+    "もう少し",
+    "もっと"
+   ]
+  },
+  {
+   "word": "ははあ",
+   "fault": "やれやれ is a sigh; 'oh!, ah!' could pass for 'aha!'",
+   "wrong_means": {
+    "やれやれ": "phew; good grief"
+   }
+  },
+  {
+   "word": "ハハハ",
+   "fault": "やれやれ is a sigh, not 'oh!, ah!'",
+   "wrong_means": {
+    "やれやれ": "phew; good grief"
+   }
+  },
+  {
+   "word": "おはよう",
+   "fault": "おやすみ is the greeting here, not a day off",
+   "wrong_means": {
+    "おやすみ": "good night"
+   }
+  }
+ ]
+}

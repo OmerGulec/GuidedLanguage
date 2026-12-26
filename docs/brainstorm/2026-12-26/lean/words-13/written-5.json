@@ -1,0 +1,34 @@
+{
+"kanji": {
+"渡": {"means": "cross, hand over", "word": "渡る", "reading": "わたる", "word_means": "to cross"},
+"叩": {"means": "hit, knock", "word": "叩く", "reading": "たたく", "word_means": "to hit"},
+"呂": {"means": "bath (in 風呂)", "word": "お風呂", "reading": "おふろ", "word_means": "bath"},
+"文": {"means": "writing, sentence", "word": "文化", "reading": "ぶんか", "word_means": "culture"},
+"踊": {"means": "dance", "word": "踊る", "reading": "おどる", "word_means": "to dance"},
+"訪": {"means": "visit", "word": "訪れる", "reading": "おとずれる", "word_means": "to visit"},
+"寮": {"means": "dormitory", "word": "寮", "reading": "りょう", "word_means": "dormitory"}
+},
+"words": [
+{"word": "まくる", "hook": "Sleeves up to the elbows, then into the dishes: 袖をまくる (そでをまくる).", "shown": 3, "asked": 2, "wrong": ["切る", "洗う", "引っ張る"], "answer": "まくって", "forms": ["切って", "洗って", "引っ張って"]},
+{"word": "オンライン", "hook": null, "shown": 2, "asked": null, "wrong": ["電話", "手紙", "番組"]},
+{"word": "渡る", "hook": "渡 has water, 氵, on the left: 渡る (わたる), getting across to the other side.", "shown": 8, "asked": 3, "mixed": [{"word": "渡す", "reading": "わたす", "means": "to hand over", "apart": "You 渡る a road or a bridge; you 渡す a thing to someone."}], "wrong": ["渡す", "歩く", "走る"], "why": {"渡す": "That is handing the street over to someone. Getting to the other side is 渡る."}, "wrong_readings": ["わだる", "わたうる", "とる"]},
+{"word": "叩く", "hook": "た-た-く, た-た-く: it sounds like knuckles on a door.", "shown": 1, "asked": 4, "wrong": ["笑う", "騙す", "押す"], "wrong_readings": ["ただく", "だたく", "こうく"]},
+{"word": "お風呂", "hook": "Wash first, then in up to the chin, towel on your head: お風呂 (おふろ).", "shown": 2, "asked": 3, "wrong": ["台所", "窓", "電話"]},
+{"word": "注文", "hook": "Everyone calls すみません, the waiter comes running, and the 注文 (ちゅうもん) begins.", "shown": 4, "asked": 2, "wrong": ["確認", "洗濯", "練習"]},
+{"word": "踊る", "hook": "踊 has 足, foot, on the left: 踊る (おどる), and it's all in the feet.", "shown": 1, "asked": 3, "wrong": ["歌う", "泳ぐ", "走る"], "wrong_readings": ["おとる", "おどうる", "ようる"]},
+{"word": "訪れる", "hook": "音 (おと) is a sound: a sound at the door, and somebody おとずれる.", "shown": 5, "asked": 2, "mixed": [{"word": "訪ねる", "reading": "たずねる", "means": "to visit", "apart": "訪れる is mostly for places and a little bookish; 訪ねる is often for going to see a person."}], "wrong": ["離れる", "知る", "守る"], "answer": "訪れ", "forms": ["離れ", "知り", "守り"]},
+{"word": "態度", "hook": "態 has 心, the heart, at the bottom: 態度 (たいど) is your heart, showing on the outside.", "shown": 4, "asked": 2, "wrong": ["考え", "服", "声"]},
+{"word": "昼間", "hook": "昼 (ひる), noon, and 間 (a stretch of time): the stretch around noon, while it's light.", "shown": 5, "asked": 2, "wrong": ["夜", "朝", "週末"]},
+{"word": "この間", "hook": "間 (あいだ) is the gap between then and now, and it's a small one: just the other day.", "shown": 3, "asked": 2, "wrong": ["昨日", "先週", "今朝"]},
+{"word": "ね", "hook": "Nice weather, ね? A little nudge at the end of a sentence; stretched to ねえ at the front, it's 'hey'.", "means": "right?, isn't it?; hey (ねえ)", "shown": 5, "asked": 3, "wrong": ["でも", "じゃあ", "えっ"], "answer": "ねえ", "forms": ["でも", "じゃあ", "えっ"]},
+{"word": "ぶり", "hook": "久しぶり (ひさしぶり), long time no see! 二年ぶり (にねんぶり) says how long it was: two years.", "shown": 5, "asked": 4, "wrong": ["前", "後", "ごと"], "wrong_means": {"前": "ago, before", "後": "later, after"}},
+{"word": "当たり前", "hook": "The sun rises, cats ignore you: 当たり前 (あたりまえ), what else did you expect?", "shown": 1, "asked": 5, "wrong": ["初めて", "意外", "残念"]},
+{"word": "冷える", "hook": "Beer in the fridge, feet out of the blanket: both 冷える (ひえる).", "shown": 7, "asked": 1, "mixed": [{"word": "冷やす", "reading": "ひやす", "means": "to chill (something)", "apart": "You 冷やす the beer in the fridge; the beer 冷える."}], "wrong": ["冷やす", "混む", "揺れる"], "answer": "冷え", "forms": ["冷やし", "混み", "揺れ"], "why": {"冷やし": "冷やす needs someone chilling something. The place gets cold by itself."}, "wrong_readings": ["びえる", "れいえる", "ひいえる"]},
+{"word": "寮", "hook": "宀 on top is a roof: one roof, forty students, one rice cooker. 寮 (りょう).", "shown": 1, "asked": 4, "wrong": ["学校", "会社", "図書館"], "wrong_readings": ["りょ", "りゅう", "りよう"], "means": "dormitory"},
+{"word": "すっきり", "hook": "Nose finally clear, desk finally empty, secret finally told: すっきり!", "shown": 1, "asked": 6, "mixed": [{"word": "すっかり", "reading": "すっかり", "means": "completely", "apart": "すっかり is completely, as in すっかり忘れた; すっきり is that clear, light feeling."}, {"word": "さっぱり", "reading": "さっぱり", "means": "fresh, light", "apart": "さっぱり is fresh after a shower, or a light taste; すっきり is when something that weighed on you is gone."}], "wrong": ["すっかり", "ちゃんと", "一人で"]},
+{"word": "なす", "hook": "Shiny, purple, and grilled with 味噌 (みそ) it's gone in a minute: なす.", "shown": 4, "asked": 5, "wrong": ["人参", "玉ねぎ", "きゅうり"], "wrong_means": {"人参": "carrot", "玉ねぎ": "onion"}},
+{"word": "メール", "hook": null, "shown": 2, "asked": null, "wrong": ["手紙", "電話", "写真"]},
+{"word": "話しかける", "hook": "話す (はなす), to talk, and かける, to throw at: you toss the first word at someone.", "shown": 4, "asked": 5, "wrong": ["会う", "負ける", "頼む"], "wrong_readings": ["ばなしかける", "わしかける", "はのしかける"]},
+{"word": "シャツ", "hook": null, "shown": 2, "asked": null, "wrong": ["靴", "帽子", "ズボン"], "means": "shirt"}
+]
+}

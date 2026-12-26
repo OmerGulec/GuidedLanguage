@@ -1,0 +1,104 @@
+{
+ "kanji": {},
+ "words": [
+  {
+   "word": "鬼",
+   "left_out": "every sentence has 鬼滅, read きめつ"
+  },
+  {
+   "word": "かん",
+   "left_out": "no sentence has the word: かんでも, かんだ and かんりしゃ are filed under it"
+  },
+  {
+   "word": "昼食",
+   "fault": "弁当 could stand for lunch too",
+   "wrong": [
+    "朝食",
+    "夕食",
+    "おやつ"
+   ],
+   "wrong_means": {
+    "おやつ": "snack between meals"
+   }
+  },
+  {
+   "word": "文",
+   "fault": "the hook says that culture is built out of sentences",
+   "hook": "The 文 of 文学 (ぶんがく), literature: sentence after sentence after sentence."
+  },
+  {
+   "word": "振り返る",
+   "fault": "the gap is about looking back on the past, the meaning given only about the head",
+   "means": "to look back (over your shoulder, or on the past)"
+  },
+  {
+   "word": "わざわざ",
+   "fault": "'specially' doesn't say what the word means",
+   "means": "going to the trouble of (doing something)"
+  },
+  {
+   "word": "それなり",
+   "fault": "'a value all its own' says unique, and the meaning given fits neither sentence",
+   "means": "in its own way; reasonably",
+   "asked": 4
+  },
+  {
+   "word": "抜ける",
+   "fault": "the sentence shown is about going through, the meaning given and the gap are not",
+   "means": "to come out, be missing",
+   "shown": 1
+  },
+  {
+   "word": "痩せる",
+   "fault": "痩せれる is a slip many object to, for 痩せられる",
+   "shown": 3
+  },
+  {
+   "word": "育つ",
+   "fault": "the hook tells 立つ as the word's origin",
+   "hook": "It ends like 立つ (たつ), stand up, only softer: the baby stands up, and look how it has grown. そだつ."
+  },
+  {
+   "word": "組む",
+   "fault": "both sentences are about arms and legs, the meaning given is not",
+   "means": "to cross, fold (arms, legs); to team up"
+  },
+  {
+   "word": "細かい",
+   "fault": "the hook leads to ごまかい, one of the wrong readings",
+   "hook": "こまぎれ, at the butcher's, is meat cut into tiny bits: こまかい."
+  },
+  {
+   "word": "老人",
+   "fault": "nobody is called お年寄り to their face; it is the politer word",
+   "hook": "老 (ろう), old, + 人 (じん), person. The politer word is お年寄り (おとしより)."
+  },
+  {
+   "word": "階",
+   "fault": "がい is a real reading in 三階, the very sentence asked",
+   "wrong_readings": [
+    "けい",
+    "だん",
+    "かいだん"
+   ]
+  },
+  {
+   "word": "焦る",
+   "fault": "'to be in a hurry' is 急ぐ, which the page itself tells apart",
+   "means": "to be impatient, get flustered"
+  },
+  {
+   "word": "あの",
+   "left_out": "it is in an earlier batch"
+  },
+  {
+   "word": "さ",
+   "left_out": "it is in an earlier batch"
+  },
+  {
+   "word": "島",
+   "left_out": "its sentences read じま, but for one",
+   "id": "w:2085760"
+  }
+ ]
+}

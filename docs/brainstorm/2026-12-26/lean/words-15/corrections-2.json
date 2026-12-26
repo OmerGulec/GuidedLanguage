@@ -1,0 +1,10 @@
+{"words": [
+{"word": "以来", "asked": 11, "answer": "以来", "wrong": ["以前", "以外", "まで"], "forms": ["以前", "以外", "まで"]},
+{"word": "きゃっ", "asked": 4, "answer": "きゃー", "wrong": ["まあ", "へえ", "ほら"], "forms": ["まあ", "へえ", "ほら"]},
+{"word": "とんでもない", "asked": 4, "answer": "とんでもない", "wrong": ["初めて", "無理", "難しい"], "forms": ["初めて", "無理", "難しい"]},
+{"word": "ほっと", "asked": 1, "answer": "ほっと", "wrong": ["びっくり", "がっかり", "どきどき"], "forms": ["びっくり", "がっかり", "どきどき"], "shown": 3},
+{"word": "等", "asked": 4, "answer": "等", "wrong": ["点", "級"], "forms": ["点", "級"], "means": "prize, place (一等, first prize); etc.", "wrong_means": {"級": "level, grade (of a test)"}},
+{"word": "それら", "asked": 9, "answer": "それら", "wrong": ["これら", "それぞれ", "それまで"], "forms": ["これら", "それぞれ", "それまで"]},
+{"word": "溢れる", "asked": 9, "answer": "あふれた", "wrong": ["倒れる", "壊れる", "割れる"], "forms": ["たおれた", "こわれた", "われた"]},
+{"word": "この後", "asked": 3, "answer": "この後", "wrong": ["この前", "この間", "今朝"], "forms": ["この前", "この間", "今朝"], "shown": 1}
+]}

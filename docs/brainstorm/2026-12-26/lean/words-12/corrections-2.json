@@ -1,0 +1,18 @@
+{"words": [
+{"word": "くださる", "asked": 10, "answer": "ください", "wrong": ["もらう", "作る", "探す"], "forms": ["もらって", "作って", "探して"]},
+{"word": "好み", "asked": 1, "wrong": ["味方", "自慢", "友達"], "wrong_means": {"味方": "ally, someone on one's side", "自慢": "pride, something to boast of"}},
+{"word": "どうぞ", "asked": 2, "wrong": ["もう一度", "今度", "一人で"]},
+{"word": "えらい", "asked": 12, "wrong": ["珍しい", "残念", "心配"]},
+{"word": "熱い", "asked": 12},
+{"word": "なさる", "asked": null},
+{"word": "さっぱり", "asked": 5},
+{"word": "側", "asked": 6, "wrong": ["国", "学校", "会社"]},
+{"word": "ほう", "asked": null},
+{"word": "出身", "shown": 3, "asked": 2, "wrong": ["住民", "学生", "医者"]},
+{"word": "狙う", "asked": 12, "answer": "ねらいなさい", "wrong": ["守る", "見る", "捕まえる"], "forms": ["守りなさい", "見なさい", "捕まえなさい"]},
+{"word": "流す", "asked": 6, "answer": "流して", "wrong": ["笑う", "教える", "覚える"], "forms": ["笑って", "教えて", "覚えて"]},
+{"word": "筋トレ", "asked": null},
+{"word": "んん", "asked": null},
+{"word": "餃子", "asked": 1, "wrong": ["卵", "豆腐", "野菜"]},
+{"word": "浮かぶ", "asked": 1, "answer": "浮かんだ", "wrong": ["残る", "届く", "響く"], "forms": ["残った", "届いた", "響いた"]}
+]}

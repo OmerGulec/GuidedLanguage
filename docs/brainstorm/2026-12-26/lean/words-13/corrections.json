@@ -1,0 +1,80 @@
+{
+ "kanji": {},
+ "words": [
+  {
+   "word": "たいてい",
+   "fault": "いつも could stand there for 'usually' too",
+   "wrong": [
+    "たまに",
+    "毎日",
+    "時々"
+   ]
+  },
+  {
+   "word": "お家",
+   "fault": "every sentence has おうち; おいえ is another word",
+   "left_out": "The sentences all have お家 read おうち, house, home; the analyser took it for おいえ, a noble family."
+  },
+  {
+   "word": "微妙",
+   "fault": "the gap asks for 'subtle', which the page's meaning leaves out",
+   "means": "subtle; iffy, not great (casual)"
+  },
+  {
+   "word": "ため",
+   "fault": "the sentence shown means 'because of', which the page's meaning leaves out",
+   "means": "for, for the good of; because of"
+  },
+  {
+   "word": "よる",
+   "fault": "the sentence shown means 'due to', not 'depend on'",
+   "shown": 3
+  },
+  {
+   "word": "それは",
+   "fault": "the sentence shown has そりゃあ as 'really', not 'that is'",
+   "means": "that; really (そりゃあ, for emphasis)"
+  },
+  {
+   "word": "伸ばす",
+   "fault": "both sentences mean 'stretch', which the page's meaning leaves out",
+   "means": "to stretch out; to make longer, grow (hair)"
+  },
+  {
+   "word": "風邪",
+   "fault": "influenza is インフルエンザ, not 風邪",
+   "means": "(common) cold"
+  },
+  {
+   "word": "焼肉",
+   "fault": "'yakiniku' only repeats the reading",
+   "means": "meat grilled at the table"
+  },
+  {
+   "word": "布団",
+   "fault": "'futon' only repeats the reading",
+   "means": "Japanese bedding, laid on the floor"
+  },
+  {
+   "word": "食欲",
+   "fault": "the sentence shown is nearly the one asked",
+   "shown": 4
+  },
+  {
+   "word": "かき氷",
+   "fault": "the hook tells かく, to scratch, as the origin; it is usually traced to 欠く, to chip",
+   "hook": "A mountain of shaved 氷 (こおり), ice, with strawberry syrup on top: かき氷 (かきごおり), and the こ turns into ご."
+  },
+  {
+   "word": "早起き",
+   "fault": "早寝 is a noun like the others",
+   "wrong_means": {
+    "早寝": "going to bed early"
+   }
+  },
+  {
+   "word": "あの",
+   "left_out": "it is in an earlier batch"
+  }
+ ]
+}

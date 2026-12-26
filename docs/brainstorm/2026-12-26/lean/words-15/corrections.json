@@ -1,0 +1,109 @@
+{
+ "kanji": {},
+ "words": [
+  {
+   "word": "際",
+   "fault": "選ぶためには could be accepted for 'in choosing'",
+   "wrong": [
+    "前",
+    "日"
+   ]
+  },
+  {
+   "word": "売れる",
+   "fault": "shown and asked were nearly the same sentence (よく売れる, sells well)",
+   "shown": 1
+  },
+  {
+   "word": "信用",
+   "fault": "shown and asked were nearly the same sentence (信用できない)",
+   "shown": 1
+  },
+  {
+   "word": "流れ",
+   "fault": "shown and asked were nearly the same sentence (the current is rapid)",
+   "shown": 5
+  },
+  {
+   "word": "検討",
+   "fault": "shown and asked have the same English, the gap is a set business phrase, and no other sentence is listed",
+   "asked": null
+  },
+  {
+   "word": "とんでもない",
+   "fault": "both sentences mean 'not at all', which the meaning didn't give",
+   "means": "outrageous; not at all!"
+  },
+  {
+   "word": "真似",
+   "fault": "手伝い in the gap is the helping, not a helper",
+   "wrong_means": {
+    "手伝い": "help, helping"
+   }
+  },
+  {
+   "word": "せみ",
+   "fault": "a せみ is not the grasshopper that locust says",
+   "means": "cicada"
+  },
+  {
+   "word": "遊び",
+   "fault": "the gap's English says game, which the meaning didn't give",
+   "means": "play, playing; a game"
+  },
+  {
+   "word": "テン",
+   "left_out": "its sentences have １０年, read じゅうねん"
+  },
+  {
+   "word": "実感",
+   "fault": "the English of the gap isn't what the Japanese says (悪いなー, 'not working so well')",
+   "asked": 3,
+   "answer": "実感",
+   "wrong": [
+    "感謝",
+    "心配",
+    "期待"
+   ],
+   "forms": [
+    "感謝",
+    "心配",
+    "期待"
+   ]
+  },
+  {
+   "word": "好き嫌い",
+   "fault": "すきぎらい is also said, so it can't be a wrong reading",
+   "wrong_readings": [
+    "すぎきらい",
+    "すききれい",
+    "ずききらい"
+   ]
+  },
+  {
+   "word": "興味深い",
+   "fault": "きょうみふかい is also a real reading",
+   "wrong_readings": [
+    "きょみぶかい",
+    "きょうみぶうかい",
+    "こうみぶかい"
+   ]
+  },
+  {
+   "word": "あの",
+   "left_out": "it is in an earlier batch"
+  },
+  {
+   "word": "さ",
+   "left_out": "it is in an earlier batch"
+  },
+  {
+   "word": "返る",
+   "left_out": "it is in an earlier batch"
+  },
+  {
+   "word": "うさぎ",
+   "left_out": "it is in an earlier batch"
+  }
+ ]
+}
