@@ -102,6 +102,24 @@ Making a batch, from `server/`, each `uv run python` with the script's path in `
 
 13 words are left out, because the library files another word's sentences under them (`left_out` in each batch's `corrections.json`). To fix before the pack is built: `status.md`, Next.
 
+## Past the first 1,000
+
+The app's path aims at the 5,000 commonest words (001), and N2 is put at about 6,000. So 4,000 to 5,000 pages are still to write. Measured on 26 December over the list `material.py` works from:
+
+| Words, by how common | With two clear sentences | With one | Kanji without a card |
+|---|---|---|---|
+| 1 to 1,000 | 955 | 10 | 0 |
+| 1,001 to 2,000 | 878 | 46 | 365 |
+| 2,001 to 3,000 | 775 | 86 | 271 |
+| 3,001 to 4,000 | 719 | 102 | 200 |
+| 4,001 to 5,000 | 644 | 134 | 147 |
+| 5,001 to 6,000 | 563 | 150 | 130 |
+
+- **What it costs:** the first run took about 60 points of a 5-hour limit for 1,000 words and 9 of the week's. So the next 4,000 are about two and a half such windows and well over a third of a week; the words up to 6,000, a little over three and nearly half.
+- **How soon it is needed:** a new learner has met about 1,000 words after four months. The owner's account already holds 772 of the 993, so it has 221 left to meet, about four weeks at eight words a day; and 650 of the words it holds have no page yet. So a thousand at a time is enough, 1,001 to 2,000 first: 406 of the owner's words are there.
+- **Before cutting more:** the words the library files wrongly are fixed and the pack is built (`status.md`, Next), and `material.py` points at that pack and its kept library is made anew (`data/dev/lean-library.pickle`).
+- **What the scripts need:** `LISTED` raised and the slippery words of the next thousand named, as `slippery.tsv` has for the first; sentences that differ from one another, not only the easiest (this is what 71 words lack a gap question for); and, since the rarer a word the fewer Tatoeba has, sentences from the chats and stories that have English too, not Tatoeba alone.
+
 ## Where the rest could come from
 
 - **Pitch accent:** already in UniDic, which the analyser uses (`aType`): 85% of the 6,000 commonest words have it. A verb read alone in kana can take another verb's (かける).
@@ -112,8 +130,6 @@ Making a batch, from `server/`, each `uv run python` with the script's path in `
 
 ## Next
 
-1. The owner looks at the screens and says what to change, and whether 004 and 013 change as listed above.
-2. The app's pack, built once (`docs/status.md`).
-3. More varied sentences for the 71 words without a gap question.
+In `docs/status.md`. For the words themselves: the owner's yes on 004 and 013; the words left out, once the library files them rightly; a gap question for the 71 without one; then 1,001 to 2,000.
 
 Still open: sound; pictures; asking again the pairs a learner mixes up.
