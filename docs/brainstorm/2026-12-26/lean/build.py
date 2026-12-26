@@ -1,8 +1,11 @@
-"""Joins what the script chose (words.json) with what was written (written.json): names the faults a
-script can find, writes questions.md, the gap questions without answers, with key.json, and lean.html
-to play.
+"""Checks what was written for a batch of words (written.json) against what the script chose for it
+(words.json), and makes the app's pages from it.
 
-`uv run python .../lean/build.py` from `server/`."""
+From `server/`, with this file's path: `... build.py BATCH` names the faults a script can find and
+writes what the checker reads: questions.md, the gap questions without their answers (key.json), and
+review.md, all else a learner would see. What the checker corrected (corrections.json) is taken in,
+and its blind answers (blind.json) are held against the key. `... build.py BATCH keep` writes the pages
+into `content/ja/`, if nothing is wrong."""
 
 import json
 import random
@@ -13,184 +16,264 @@ from pathlib import Path
 from typing import Any
 
 import fugashi
+import material
 
 HERE = Path(__file__).parent
-FIRST_TRIAL = HERE.parent / "trial"
-PACK = HERE.parents[3] / "data" / "packs" / "test" / "pack.sqlite"
-KANJI = re.compile(r"[一-鿿]")
+sys.path.insert(0, str(HERE.parent))
+from to_app import CONTENT, analysed_accent, keep_kanji, mixed_up, write  # noqa: E402
+
+KANJI = material.KANJI
 LONGEST_HOOK = 26
-BLANK = '<span class="gap">&nbsp;</span>'
-
-sys.path.insert(0, str(FIRST_TRIAL))
-from page import printed, write_page  # noqa: E402
+FEWEST_WRONG, MOST_WRONG = 2, 3
 
 
-def katakana(kana: str) -> str:
-    return "".join(chr(ord(c) + 96) if "ぁ" <= c <= "ゖ" else c for c in kana)
+class Dictionary:
+    """The words a wrong choice may be, by spelling, the commonest first."""
+
+    def __init__(self) -> None:
+        self.by_spelling: dict[str, material.Word] = {}
+        self.readings: dict[str, set[str]] = {}
+        self.writings: dict[str, set[str]] = {}
+        common = material.library().common
+        for word in common:
+            self.by_spelling.setdefault(word.spelling, word)
+        for word in common:
+            for reading in word.readings:
+                self.by_spelling.setdefault(reading, word)
+        pack = sqlite3.connect(f"file:{material.PACK.as_posix()}?mode=ro", uri=True)
+        for id, *fields, role, listed_common in pack.execute(
+            "select id, spellings, readings, glosses, role, common from words"
+        ):
+            spellings, readings, glosses = map(json.loads, fields)
+            self.writings[id] = {*spellings, *readings}
+            for spelling in self.writings[id]:
+                self.readings.setdefault(spelling, set()).update(readings)
+                if listed_common and glosses and spelling not in self.by_spelling:
+                    word = material.Word(id, spelling, readings, glosses, role, material.COMMON)
+                    self.by_spelling[spelling] = word
 
 
-def bare(marked: str) -> str:
-    """A sentence without its readings and tags; the word stands in brackets."""
-    marked = re.sub(r"<rt>.*?</rt>", "", marked).replace("<mark>", "[").replace("</mark>", "]")
-    return re.sub(r"<[^>]+>", "", marked)
+def corrected(folder: Path) -> dict[str, Any]:
+    written = json.loads((folder / "written.json").read_text(encoding="utf-8"))
+    path = folder / "corrections.json"
+    if path.exists():
+        corrections = json.loads(path.read_text(encoding="utf-8"))
+        written["kanji"] |= corrections.get("kanji", {})
+        by_word = {word["word"]: word for word in written["words"]}
+        for correction in corrections["words"]:
+            changes = {k: v for k, v in correction.items() if k != "fault"}
+            by_word[correction["word"]].update(changes)
+    return written
 
 
-def review(shown: list[dict[str, Any]], cards: dict[str, dict[str, str]]) -> str:
-    """All a learner would see, in few words, for whoever checks it."""
-    used = dict.fromkeys(k["kanji"] for item in shown for k in item["kanji"])
+def gap(
+    word: dict[str, Any], mine: dict[str, Any], own: set[str], faults: list[str]
+) -> dict[str, Any] | None:
+    """The gap question: its sentence, what is taken out of it, and the words to choose from."""
+    sentences = word["sentences"]
+    asked = mine.get("asked", 2 if len(sentences) > 1 else None)
+    if asked is None:
+        return None
+    if asked == mine.get("shown", 1):
+        faults.append("the same sentence is shown and asked")
+    sentence = sentences[asked - 1]
+    text, start, end = sentence["text"], sentence["start"], sentence["end"]
+    answer = mine.get("answer")
+    if answer is None:
+        answer = word["word"]
+        if text[start:end] not in own:
+            faults.append(f"it stands as {text[start:end]} in the gap: give answer and forms")
+    else:
+        found = [m.start() for m in re.finditer(re.escape(answer), text)]
+        covering = [at for at in found if at <= start and end <= at + len(answer)]
+        if not covering:
+            faults.append(f"its answer {answer} does not take in {text[start:end]} in {text}")
+            return None
+        start, end = covering[0], covering[0] + len(answer)
+        if answer not in own and "forms" not in mine:
+            faults.append("an answer with endings needs forms")
+
+    forms = mine.get("forms", mine["wrong"])
+    if len(forms) != len(mine["wrong"]):
+        faults.append("forms and wrong differ in number")
+    if len({answer, *forms}) != len(forms) + 1:
+        faults.append("a choice is offered twice in the gap")
+    why = mine.get("why", {})
+    if stray := why.keys() - {*forms}:
+        faults.append(f"why speaks of a form not offered: {'、'.join(stray)}")
+    return {
+        "passage": sentence["passage"],
+        "start": start,
+        "end": end,
+        "answer": answer,
+        "others": [{"form": form, "why": why.get(form)} for form in forms],
+    }
+
+
+def page(
+    word: dict[str, Any], mine: dict[str, Any], dictionary: Dictionary, tagger: fugashi.Tagger
+) -> tuple[dict[str, Any], list[str]]:
+    """The word's page, and what is wrong with it."""
+    faults: list[str] = []
+    name, means, mixed = word["word"], mine.get("means", word["means"]), mine.get("mixed", [])
+    if mine["hook"] and len(re.findall(r"[A-Za-z']+", mine["hook"])) > LONGEST_HOOK:
+        faults.append("its hook is long")
+    for other in mixed:
+        if other["reading"] not in dictionary.readings.get(other["word"], set()):
+            faults.append(f"{other['word']} is not listed as read {other['reading']}")
+
+    if not FEWEST_WRONG <= len(mine["wrong"]) <= MOST_WRONG:
+        faults.append(f"{len(mine['wrong'])} wrong words")
+    told_apart = {m["word"]: m["means"] for m in mixed}
+    wrong_meanings = []
+    for other in mine["wrong"]:
+        found = dictionary.by_spelling.get(other)
+        if other in told_apart:
+            wrong_meanings.append(told_apart[other])
+        elif found is None:
+            faults.append(f"{other} is not a common word as written: take another")
+        elif found.id == word["id"]:
+            faults.append(f"{other} is the word itself")
+        else:
+            wrong_meanings.append(found.means)
+    if len({means, *wrong_meanings}) != len(wrong_meanings) + 1:
+        faults.append(f"two choices mean the same: {means} / {' / '.join(wrong_meanings)}")
+
+    wrong_readings = mine.get("wrong_readings", word["wrong_readings"])
+    if name != word["reading"] and not wrong_readings:
+        faults.append("it needs wrong_readings")
+    if real := {*wrong_readings} & dictionary.readings.get(name, set()):
+        faults.append(f"a wrong reading is a real one: {'、'.join(real)}")
+
+    made = {
+        "id": word["id"],
+        "word": name,
+        "reading": word["reading"],
+        "accent": analysed_accent(tagger, name, word["reading"]),
+        "means": means,
+        "hook": mine["hook"],
+        "passage": word["sentences"][mine.get("shown", 1) - 1]["passage"],
+        "wrong_readings": wrong_readings,
+        "wrong_meanings": wrong_meanings,
+        "mixed": [mixed_up(m) for m in mixed],
+        "gap": gap(word, mine, dictionary.writings[word["id"]], faults),
+    }
+    return made, faults
+
+
+def review(words: list[Any], written: dict[str, Any], pages: list[Any]) -> str:
+    """All a learner would see but the gap questions, in few words, for whoever checks it."""
     lines = ["# Kanji cards", ""]
-    for kanji in used:
-        card = cards[kanji]
-        lines.append(f"{kanji} {card['means']}: {card['word']} {card['reading']}, {card['word_means']}")
+    for kanji, card in written["kanji"].items():
+        example = f"{card['word']} {card['reading']}, {card['word_means']}"
+        lines.append(f"{kanji} {card['means']}: {example}")
     lines += ["", "# Words", ""]
-    for item in shown:
-        lines.append(f"## {item['word']} ({item['reading']}): {item['means']}")
-        lines.append(f"hook: {item['hook']}")
-        lines.append(f"sentence: {bare(item['sentence'][0])} | {item['sentence'][1]}")
-        lines.append(f"wrong: {'、'.join(item['wrongReadings'])} | {'; '.join(item['wrongMeanings'])}")
+    for word, mine, made in zip(words, written["words"], pages, strict=True):
+        shown = word["sentences"][mine.get("shown", 1) - 1]
+        text, start, end = shown["text"], shown["start"], shown["end"]
+        marked = f"{text[:start]}[{text[start:end]}]{text[end:]}"
+        wrong = zip(mine["wrong"], made["wrong_meanings"], strict=False)
+        lines.append(f"## {made['word']} ({made['reading']}): {made['means']}")
+        lines += [f"hook: {made['hook']}"] if made["hook"] else []
+        lines.append(f"sentence: {marked} | {shown['english']}")
+        if made["wrong_readings"]:
+            lines.append(f"wrong readings: {'、'.join(made['wrong_readings'])}")
+        lines.append("wrong: " + "; ".join(f"{other} = {meaning}" for other, meaning in wrong))
         lines += [
-            f"mixed: {m['word']} ({m['reading']}) {m['means']}: {m['apart']}" for m in item["mixed"]
+            f"mixed: {m['word']} ({m['reading']}) {m['means']}: {m['apart']}" for m in made["mixed"]
         ]
-        if item["mixed"] and item["gap"]:
-            lines += [f"gap, not {o['form']}: {o['not']}" for o in item["gap"]["options"]]
+        lines += [f"not {form}: {why}" for form, why in mine.get("why", {}).items()]
         lines.append("")
     return "\n".join(lines)
 
 
-def main() -> None:
-    words = json.loads((HERE / "words.json").read_text(encoding="utf-8"))
-    written = json.loads((HERE / "written.json").read_text(encoding="utf-8"))
-    pack = sqlite3.connect(f"file:{PACK.as_posix()}?mode=ro", uri=True)
-    listed: dict[str, set[str]] = {}
-    for spellings, readings in pack.execute("select spellings, readings from words"):
-        for spelling in (*json.loads(spellings), *json.loads(readings)):
-            listed.setdefault(spelling, set()).update(json.loads(readings))
-    cards = {
-        part["kanji"]: {k: part[k] for k in ("means", "word", "reading", "word_means")}
-        for entry in json.loads((FIRST_TRIAL / "entries.json").read_text(encoding="utf-8"))
-        for part in entry["kanji"]
-    } | written["kanji"]
+def write_questions(folder: Path, words: list[Any], pages: list[Any]) -> int:
+    """The gap questions in no order, and their answers apart."""
+    chance = random.Random(folder.name)
+    questions = []
+    for word, made in zip(words, pages, strict=True):
+        asked = made["gap"]
+        if asked is None:
+            continue
+        sentence = next(s for s in word["sentences"] if s["passage"] == asked["passage"])
+        text = sentence["text"]
+        forms = [asked["answer"], *(o["form"] for o in asked["others"])]
+        chance.shuffle(forms)
+        blank = f"{text[: asked['start']]}＿＿{text[asked['end'] :]}"
+        questions.append(
+            (f"{blank} | {sentence['english']} | {' / '.join(forms)}", asked["answer"])
+        )
+    chance.shuffle(questions)
+    lines = [f"{n}. {question}" for n, (question, _) in enumerate(questions, 1)]
+    key = {str(n): answer for n, (_, answer) in enumerate(questions, 1)}
+    material.write(folder / "questions.md", "\n".join(lines))
+    material.write(folder / "key.json", json.dumps(key, ensure_ascii=False))
+    return len(questions)
 
-    faults: list[str] = []
-    if [w["word"] for w in written["words"]] != [w["word"] for w in words]:
+
+def keep(folder: Path, written: dict[str, Any], pages: list[Any]) -> None:
+    cards = json.loads((CONTENT / "kanji.json").read_text(encoding="utf-8"))
+    for kanji, card in written["kanji"].items():
+        keep_kanji(cards, kanji, card)
+    write(CONTENT / "words" / f"{folder.name}.json", pages)
+    write(CONTENT / "kanji.json", cards)
+    print(f"{folder.name}: kept {len(pages)} pages; {len(cards)} kanji in all")
+
+
+def main(folder: Path, keeping: bool) -> None:
+    chosen = json.loads((folder / "words.json").read_text(encoding="utf-8"))
+    written = corrected(folder)
+    names = [word["word"] for word in chosen["words"]]
+    if [word["word"] for word in written["words"]] != names:
         sys.exit("written.json does not have the words of words.json, in their order")
 
-    def known(name: str, spelling: str, reading: str) -> None:
-        if reading not in listed.get(spelling, set()):
-            faults.append(f"{name}: {spelling} is not listed as read {reading}")
-
+    dictionary, tagger = Dictionary(), fugashi.Tagger()
+    cards = {*json.loads((CONTENT / "kanji.json").read_text(encoding="utf-8"))}
+    cards |= {kanji for batch in material.batches("words.json") for kanji in batch["kanji"]}
+    faults = [
+        f"{kanji}: it has no card" for kanji in chosen["kanji"] if kanji not in written["kanji"]
+    ]
     for kanji, card in written["kanji"].items():
         if kanji not in card["word"]:
             faults.append(f"{kanji}: its word {card['word']} does not hold it")
-        known(kanji, card["word"], card["reading"])
+        if card["reading"] not in dictionary.readings.get(card["word"], set()):
+            faults.append(f"{kanji}: {card['word']} is not listed as read {card['reading']}")
+    pages = []
+    for word, mine in zip(chosen["words"], written["words"], strict=True):
+        made, found = page(word, mine, dictionary, tagger)
+        found += [
+            f"no card for {kanji}" for kanji in KANJI.findall(word["word"]) if kanji not in cards
+        ]
+        faults += [f"{word['word']}: {fault}" for fault in found]
+        pages.append(made)
 
-    tagger = fugashi.Tagger()
-
-    def drop(word: dict[str, object]) -> int | None:
-        """The accent, where the analyser reads the word alone as we do. A verb in kana may be
-        another verb."""
-        tokens = tagger(str(word["word"]))
-        if len(tokens) != 1 or (tokens[0].feature.pos1 == "動詞" and not KANJI.search(str(word["word"]))):
-            return None
-        found = tokens[0].feature
-        same = found.kana == katakana(str(word["readings"][0]))  # type: ignore[index]
-        return int(found.aType.split(",")[0]) if same and found.aType not in (None, "*", "") else None
-
-    def rubies(passage: str) -> list[tuple[int, int, str]]:
-        return pack.execute("select start, end, kana from ruby where passage = ?", (passage,)).fetchall()
-
-    chance = random.Random(27)
-    shown, questions = [], []
-    for word, mine in zip(words, written["words"], strict=True):
-        name, sentences = word["word"], word["sentences"]
-        slippery, plain = word["kind"] == "slippery", word["kind"] == "plain"
-        missing = [k for k in KANJI.findall(name) if k not in cards]
-        if missing:
-            faults.append(f"{name}: no card for {'、'.join(missing)}")
-        if mine["hook"] and len(re.findall(r"[A-Za-z']+", mine["hook"])) > LONGEST_HOOK:
-            faults.append(f"{name}: its hook is long")
-        for other in mine.get("mixed", []):
-            known(name, other["word"], other["reading"])
-
-        passage = word["sentence"] if plain else mine.get("sentence")
-        if plain and mine.get("sentence") == "bad":
-            passage = word["spare"]
-        if passage not in sentences:
-            faults.append(f"{name}: its sentence is not listed")
-            continue
-        text, english, start, end = sentences[passage]
-        item = {
-            "word": name,
-            "means": mine.get("means", word["means"]),
-            "hook": mine["hook"],
-            "kanji": [{"kanji": k, **cards[k]} for k in KANJI.findall(name) if k in cards],
-            "mixed": mine.get("mixed", []),
-            "picture": None,
-            "reading": word["readings"][0],
-            "drop": drop(word),
-            "wrongReadings": word["wrong_readings"],
-            "wrongMeanings": mine.get("wrong_meanings", word["wrong_meanings"]),
-            "sentence": [
-                printed(text, rubies(passage), start, end, f"<mark>{text[start:end]}</mark>"),
-                english,
-            ],
-            "gap": None,
-        }
-
-        if slippery and mine.get("gap"):
-            gap = mine["gap"]
-            text, english, *_ = sentences.get(gap["sentence"], ("", ""))
-            if text.count(gap["answer"]) != 1:
-                faults.append(f"{name}: {gap['answer']} is not once in its gap sentence")
-                continue
-            if any(o["word"] not in {m["word"] for m in mine["mixed"]} for o in gap["options"]):
-                faults.append(f"{name}: a gap option is not among its mixed-up words")
-            start = text.index(gap["answer"])
-            end, answer, options = start + len(gap["answer"]), gap["answer"], gap["options"]
-            passage = gap["sentence"]
-        elif not slippery and (word["asked"] or mine.get("asked")) != passage:
-            passage = word["asked"] or mine["asked"]
-            text, english, start, end = sentences[passage]
-            answer, options = name, [{"form": o, "not": ""} for o in word["options"]]
-        else:
-            # No fair question, or only the sentence just shown, which would give the answer away.
-            shown.append(item)
-            continue
-        marked = f"<mark>{text[start:end]}</mark>"
-        item["gap"] = {
-            "sentence": printed(text, rubies(passage), start, end, BLANK),
-            "whole": printed(text, rubies(passage), start, end, marked),
-            "english": english,
-            "answer": answer,
-            "options": options,
-        }
-        forms = [answer, *(o["form"] for o in options)]
-        if len({*forms}) != len(forms):
-            faults.append(f"{name}: the same option twice")
-        chance.shuffle(forms)
-        questions.append((f"{text[:start]}＿＿{text[end:]}\n{english}\n{' / '.join(forms)}", answer))
-        shown.append(item)
-
-    chance.shuffle(questions)
-    (HERE / "questions.md").write_text(
-        "\n".join(f"{n}. {question}\n" for n, (question, _) in enumerate(questions, 1)),
-        encoding="utf-8",
-        newline="\n",
-    )
-    (HERE / "key.json").write_text(
-        json.dumps({n: answer for n, (_, answer) in enumerate(questions, 1)}, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
-    write_page(shown, HERE / "lean.html")
-    (HERE / "review.md").write_text(review(shown, cards), encoding="utf-8", newline="\n")
-    print(f"{len(shown)} words, {len(questions)} gap questions, {len(faults)} faults")
-    print("\n".join(faults))
-    bad = [w["word"] for w in written["words"] if w.get("sentence") == "bad"]
-    print("hooks", sum(bool(w["hook"]) for w in written["words"]), "| sentences called bad:", bad)
-    print("no accent:", [w["word"] for w in shown if w["drop"] is None])
+    if keeping:
+        if faults:
+            sys.exit("\n".join(["not kept:", *faults]))
+        keep(folder, written, pages)
+        return
+    material.write(folder / "review.md", review(chosen["words"], written, pages))
+    blind = folder / "blind.json"
+    if blind.exists():
+        # The questions stay as they were answered.
+        key = json.loads((folder / "key.json").read_text(encoding="utf-8"))
+        answers = json.loads(blind.read_text(encoding="utf-8"))
+        missed = {n: answers.get(n) for n, right in key.items() if answers.get(n) != [right]}
+        print(f"blind: {len(key) - len(missed)} of {len(key)} as meant")
+        for n, answer in missed.items():
+            print(f"  {n}: meant {key[n]}, answered {answer}")
+    else:
+        print(write_questions(folder, chosen["words"], pages), "gap questions")
+    hooks = sum(bool(made["hook"]) for made in pages)
+    print("\n".join([f"{len(pages)} words, {hooks} hooks, {len(faults)} faults", *faults]))
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    main()
+    match sys.argv[1:]:
+        case [batch]:
+            main(HERE / batch, keeping=False)
+        case [batch, "keep"]:
+            main(HERE / batch, keeping=True)
+        case _:
+            sys.exit("usage: build.py BATCH [keep]")

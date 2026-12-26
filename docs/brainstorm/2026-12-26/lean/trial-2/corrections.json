@@ -1,0 +1,24 @@
+{
+  "kanji": {},
+  "words": [
+    {
+      "word": "苦手",
+      "fault": "下手's meaning, 'bad at, unskilful', is also a fair translation of 苦手 (数学が苦手, bad at maths), so the meaning question has two right choices",
+      "wrong": ["得意", "上手", "好き"],
+      "why": {}
+    },
+    {
+      "word": "よろしくお願いします",
+      "fault": "はじめまして's meaning, 'nice to meet you (the first time)', is also a fair translation: this word's own meaning and its shown sentence both say 'nice to meet you'",
+      "wrong": ["ありがとうございます", "おめでとうございます", "ごめんなさい"],
+      "why": {
+        "ありがとうございます": "That says thank you. Here you're asking for another good year."
+      }
+    },
+    {
+      "word": "どれくらい",
+      "fault": "いくつ's meaning, 'how many', is also a fair translation of どれくらい (人はどれくらい来た？, how many people came?)",
+      "wrong": ["どれ", "いつ", "どうやって"]
+    }
+  ]
+}

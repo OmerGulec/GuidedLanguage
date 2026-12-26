@@ -87,16 +87,14 @@ No model runs in the app, so hooks, mix-ups and trick questions are written once
 | Faults found by the checker | 34 | 10 |
 | Trick questions answered blind | 50 of 50, no second answer accepted | 46 of 46, the same |
 
-The lean way is the one for a large run. Its steps, from `server/`, each `uv run python` with the script's path:
-1. `material.py list` writes the 1,000 commonest words. An agent named the slippery ones, 205: `slippery.tsv`, done for all 1,000.
-2. `material.py words` takes the words and chooses, by rule, sentences, wrong readings, wrong meanings and the options of the gap question. For a run it must take the next words in place of an even sample,
-   and leave out words done.
-3. An agent writes `written.json` from `brief.md` and `words.md`.
-4. `build.py` joins them, names faults, and writes `questions.md`, `review.md` and the page.
-5. A new agent answers `questions.md` blind, then checks `review.md`. It can't be dropped: 6 of the 10 faults were "wrong" meanings the rule took that were right. Corrections go into `written.json`.
-6. `to_app.py`, one folder up, turns them into the pages the app reads; for a run it must take the run's folder.
+The owner then read some of them in a table (26 December) and we saw what the lean way had got wrong: for a word not marked slippery the script chose the wrong answers, by shared kanji and rank, so 冬 stood beside 紅, 分 and お店, and about 15 of the 38 such gap questions could be answered without knowing the word. The owner: "Yes, fix them first". So a person's judgement chooses them now, for every word: three wrong words, close in meaning (冬: 夏, 秋, 春), which make the wrong meanings of the first question and the wrong words of the gap. Words with endings stand in the gap with them (飛んで beside 歩いて), so the app no longer says that the choices are in their dictionary form. A word too plain to need a line to remember it by may have none.
 
-1,000 words are about 70 points of a 5-hour limit in agents, reckoned from what the lessons cost, and less as kanji cards are reused (the 1,000 use about 650 different kanji).
+Making a batch, from `server/`, each `uv run python` with the script's path in `docs/brainstorm/2026-12-26/lean/`; each batch is a folder there and a file in `content/ja/words/`:
+1. Done once: `material.py list` wrote the 1,000 commonest words, and an agent named the slippery ones, 205: `slippery.tsv`.
+2. `material.py cut BATCH NUMBER` takes the next words without a page, with sentences and wrong readings chosen by rule. Batches can be cut ahead and written side by side.
+3. An agent writes `written.json` from `brief.md` and the batch's `words.md`, and runs `build.py BATCH`, which names the faults a script can find.
+4. A new agent follows `check.md`: it answers the gap questions blind, naming every choice it could accept, then checks the rest and writes `corrections.json`. It can't be dropped.
+5. `build.py BATCH` again takes the corrections in and compares the blind answers with the key; what is left is read here. `build.py BATCH keep` writes the pages the app reads, and refuses while there is a fault.
 
 ## Where the rest could come from
 

@@ -1,9 +1,10 @@
-"""The lean trial: a script does what a script can, so that Claude writes only what needs a person.
+"""What a script can do for the word pages, so that Claude writes only what needs a person.
 
 From `server/`, with this file's path:
 `... material.py list` writes common.md, the 1,000 commonest words, for the sorting;
-`... material.py words` reads the sorting (slippery.tsv) and writes words.md and words.json: 50 of
-them taken evenly, with sentences, wrong answers and gap questions chosen by rule."""
+`... material.py cut BATCH NUMBER` reads the sorting (slippery.tsv) and writes words.md and words.json
+in the folder BATCH: the next words of the 1,000 without a page, with sentences and wrong readings
+chosen by rule. Batches may be cut ahead: a word or a kanji in one is left out of the next."""
 
 import collections
 import json
@@ -13,18 +14,20 @@ import sqlite3
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 HERE = Path(__file__).parent
-FIRST_TRIAL = HERE.parent / "trial"
 DATA = HERE.parents[3] / "data"
+CONTENT = HERE.parents[3] / "content" / "ja"
 PACK = DATA / "packs" / "test" / "pack.sqlite"
 KEPT = DATA / "dev" / "lean-library.pickle"
 LISTED = 1000
 # Words that wrong answers and kanji examples may come from.
 COMMON = 6000
-# As many slippery words among the 50 as among the 1,000: one in five.
-PLAIN_SAMPLE, SLIPPERY_SAMPLE = 40, 10
-CHOICES = 8
+# Sentences to choose from: where the script's own choice should do, and where it may not.
+FEW, CHOICES = 3, 8
+# Common only through how the library is cut (すべき) or what the stories repeat.
+NOT_TAUGHT = {"す", "ソ", "オブジェクト"}
 LONG_MEANING = 24
 KANJI = re.compile(r"[一-鿿]")
 STOP = set(
@@ -33,7 +36,13 @@ STOP = set(
 )
 
 O_AND_U = "おこそとのほもよろごぞどぼぽょうくすつぬふむゆるぐずづぶぷゅ"
-VOICED = dict(zip("かきくけこさしすせそたちつてとはひふへほ", "がぎぐげござじずぜぞだぢづでどばびぶべぼ", strict=True))
+VOICED = dict(
+    zip(
+        "かきくけこさしすせそたちつてとはひふへほ",
+        "がぎぐげござじずぜぞだぢづでどばびぶべぼ",
+        strict=True,
+    )
+)
 PLAIN = {voiced: plain for plain, voiced in VOICED.items()}
 
 
@@ -41,7 +50,10 @@ def shortened(gloss: str) -> str:
     """A long meaning without its remarks in brackets, up to its first comma."""
     if len(gloss) <= LONG_MEANING:
         return gloss
-    bare = re.sub(r" ?\([^)]*\)", "", gloss).strip(" ,") or gloss
+    bare = gloss
+    while (outer := re.sub(r" ?\([^()]*\)", "", bare)) != bare:
+        bare = outer
+    bare = bare.strip(" ,") or gloss
     return bare if len(bare) <= LONG_MEANING else bare.split(",")[0]
 
 
@@ -109,7 +121,9 @@ class Library:
 
     def difficulty(self, passage: str, word: Word) -> tuple[int, int]:
         others = self.holds[passage] - {word.id}
-        hardest = max((self.words[o].rank if o in self.words else COMMON for o in others), default=0)
+        hardest = max(
+            (self.words[o].rank if o in self.words else COMMON for o in others), default=0
+        )
         return hardest, len(self.texts[passage][0])
 
     def by_rule(self, word: Word) -> list[tuple[str, int, int]]:
@@ -209,93 +223,116 @@ def write_list(library: Library) -> None:
             + (f" [{'; '.join(signs)}]" if signs else "")
         )
     (HERE / "common.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
-    print(len(lines), "words,", sum("[" in line for line in lines), "with a sign,", sum(map(len, lines)), "characters")
+    print(
+        len(lines),
+        "words,",
+        sum("[" in line for line in lines),
+        "with a sign,",
+        sum(map(len, lines)),
+        "characters",
+    )
 
 
-def write_words(library: Library) -> None:
+def batches(name: str) -> list[Any]:
+    """That file of every batch cut so far."""
+    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob(f"*/{name}"))]
+
+
+def cut(library: Library, folder: Path, number: int) -> None:
     slippery = {}
     for line in (HERE / "slippery.tsv").read_text(encoding="utf-8").splitlines():
-        number, _, twins = line.split("\t")
-        slippery[int(number) - 1] = twins
-    tried = {w["id"] for w in json.loads((FIRST_TRIAL / "words.json").read_text(encoding="utf-8"))}
-    left = [w for w in library.common[:LISTED] if w.id not in tried and w.sentences]
+        rank, _, twins = line.split("\t")
+        slippery[int(rank) - 1] = twins
+    earlier = batches("words.json")
+    pages = [json.loads(p.read_text(encoding="utf-8")) for p in (CONTENT / "words").glob("*.json")]
+    taken = {word["id"] for batch in (*pages, *(b["words"] for b in earlier)) for word in batch}
+    left = [
+        word
+        for word in library.common[:LISTED]
+        if word.id not in taken and word.spelling not in NOT_TAUGHT and word.sentences
+    ]
+    carded = {*json.loads((CONTENT / "kanji.json").read_text(encoding="utf-8"))}
+    carded |= {kanji for batch in earlier for kanji in batch["kanji"]}
 
-    def evenly(words: list[Word], number: int) -> list[Word]:
-        step = len(words) // number
-        return words[step // 2 :: step][:number]
-
-    plain = evenly([w for w in left if w.rank not in slippery], PLAIN_SAMPLE)
-    hard = evenly([w for w in left if w.rank in slippery], SLIPPERY_SAMPLE)
-    sample = sorted([*plain, *hard], key=lambda w: w.rank)
-
-    cards = {
-        part["kanji"]: part
-        for entry in json.loads((FIRST_TRIAL / "entries.json").read_text(encoding="utf-8"))
-        for part in entry["kanji"]
-    }
-    result, page, new_kanji = [], [], []
-    for word in sample:
-        near = relatives(word, library.common[:3000])
-        ruled = library.by_rule(word)
-        twins = slippery.get(word.rank)
-        new_kanji += [k for k in KANJI.findall(word.spelling) if k not in {*cards, *new_kanji}]
-        kind = "slippery" if twins is not None else "plain" if ruled else "no clear sentence"
-        meanings = {o.means.split(", ")[0]: o.means for o in reversed(near[:40])}
-        others = [m for m in reversed(meanings.values()) if m != word.means]
+    words, page = [], []
+    for word in left[:number]:
         writings = [o for o in library.common if o.spelling == word.spelling]
-        item = {
-            "id": word.id,
-            "word": word.spelling,
-            "readings": word.readings,
-            "glosses": word.glosses,
-            "means": word.means,
-            "kind": kind,
-            "wrong_readings": wrong_readings(
-                word, near, {r for o in [word, *writings] for r in o.readings}
-            ),
-            "wrong_meanings": others[:3],
-            "options": list(dict.fromkeys(o.spelling for o in near))[:3],
-        }
-        reading = "" if word.spelling == word.readings[0] else f" ({word.readings[0]})"
-        head = f"## {word.spelling}{reading}: {'; '.join(word.glosses[:4])}\n"
-        if kind == "plain":
-            shown, asked = ruled[0], ruled[1] if len(ruled) > 1 else ruled[0]
-            item["sentence"] = shown[0]
-            item["asked"] = asked[0]
-            item["spare"] = ruled[2][0] if len(ruled) > 2 else asked[0]
-            places = [shown, asked, *ruled[2:3]]
-            page.append(f"{head}Shown: {' | '.join(library.texts[shown[0]])}\n")
-        else:
-            easiest = sorted(word.sentences, key=lambda p: library.difficulty(p[0], word))
-            places = [*ruled[:CHOICES], *(p for p in easiest if p not in ruled)][:CHOICES]
-            item["sentence"] = item["asked"] = None
-            mark = f"SLIPPERY, with {twins}." if kind == "slippery" else "CHOOSE A SENTENCE."
-            page.append(
-                f"{head}{mark}\n"
-                + "".join(f"- {p[0]} {' | '.join(library.texts[p[0]])}\n" for p in places)
-            )
-        item["sentences"] = {p[0]: [*library.texts[p[0]], p[1], p[2]] for p in places}
-        result.append(item)
+        real = {reading for o in (word, *writings) for reading in o.readings}
+        readings = wrong_readings(word, relatives(word, library.common[:3000]), real)
+        ruled = library.by_rule(word)
+        easiest = sorted(word.sentences, key=lambda p: library.difficulty(p[0], word))
+        plain = word.rank not in slippery and len(ruled) > 1
+        places = (
+            ruled[:FEW] if plain else [*ruled, *(p for p in easiest if p not in ruled)][:CHOICES]
+        )
+        sentences = [
+            {
+                "passage": p,
+                "text": library.texts[p][0],
+                "english": library.texts[p][1],
+                "start": s,
+                "end": e,
+            }
+            for p, s, e in places
+        ]
+        words.append(
+            {
+                "id": word.id,
+                "word": word.spelling,
+                "reading": word.readings[0],
+                "means": word.means,
+                "wrong_readings": readings,
+                "sentences": sentences,
+            }
+        )
+
+        marks = [f"SLIPPERY, with {slippery[word.rank]}."] if word.rank in slippery else []
+        marks += ["CHOOSE."] if not plain and not marks else []
+        marks += ["READINGS."] if KANJI.search(word.spelling) and not readings else []
+        read = "" if word.spelling == word.readings[0] else f" ({word.readings[0]})"
+        page.append(f"## {word.spelling}{read}: {'; '.join(word.glosses[:4])}")
+        page += [" ".join(marks)] if marks else []
+        for n, s in enumerate(sentences, 1):
+            text, start, end = s["text"], s["start"], s["end"]
+            page.append(f"{n} {text[:start]}[{text[start:end]}]{text[end:]} | {s['english']}")
+        page.append("")
 
     kanji = [
-        f"{k}: {'; '.join(f'{o.spelling} ({o.readings[0]}, {o.glosses[0]})' for o in library.common if k in o.spelling and o not in sample)[:260]}"
-        for k in new_kanji
+        k
+        for k in dict.fromkeys(KANJI.findall("".join(w["word"] for w in words)))
+        if k not in carded
     ]
-    (HERE / "words.json").write_text(
-        json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n"
+    shown_in = [
+        f"{k}: "
+        + "; ".join(
+            f"{o.spelling} ({o.readings[0]}, {o.glosses[0]})"
+            for o in library.common
+            if k in o.spelling
+        )[:260]
+        for k in kanji
+    ]
+    folder.mkdir()
+    write(
+        folder / "words.json",
+        json.dumps({"kanji": kanji, "words": words}, ensure_ascii=False, indent=1),
     )
-    (HERE / "words.md").write_text(
-        "# Kanji without a card yet, and common words they are in\n\n"
-        + "\n".join(kanji)
-        + "\n\n# Words\n\n"
-        + "\n".join(page),
-        encoding="utf-8",
-        newline="\n",
+    heads = [
+        "# Kanji without a card yet, and common words they are in",
+        "",
+        *shown_in,
+        "",
+        "# Words",
+        "",
+    ]
+    write(folder / "words.md", "\n".join([*heads, *page]))
+    hard = sum("SLIPPERY" in line for line in page)
+    print(
+        f"{folder.name}: {len(words)} words, {hard} slippery, {len(kanji)} new kanji; {len(left) - len(words)} left"
     )
-    print(len(result), "words,", len(new_kanji), "new kanji cards;", end=" ")
-    print(collections.Counter(w["kind"] for w in result))
-    for w in result:
-        print(w["word"], w["means"], w["wrong_readings"], w["wrong_meanings"], sep=" | ")
+
+
+def write(path: Path, text: str) -> None:
+    path.write_text(text.rstrip("\n") + "\n", encoding="utf-8", newline="\n")
 
 
 def library() -> Library:
@@ -307,12 +344,19 @@ def library() -> Library:
     return read
 
 
-if __name__ == "__main__":
+def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     match sys.argv[1:]:
         case ["list"]:
             write_list(library())
-        case ["words"]:
-            write_words(library())
+        case ["cut", batch, number] if number.isdigit():
+            cut(library(), HERE / batch, int(number))
         case _:
-            sys.exit("usage: material.py list|words")
+            sys.exit("usage: material.py list | cut BATCH NUMBER")
+
+
+if __name__ == "__main__":
+    # Run as the module others import, so that the library is kept under a name they can read.
+    import material
+
+    material.main()

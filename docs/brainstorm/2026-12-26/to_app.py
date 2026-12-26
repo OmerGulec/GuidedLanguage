@@ -1,12 +1,11 @@
-"""Turns the two trials into the word pages the app reads: `content/ja/words/trial-1.json` and
-`trial-2.json`, with a card for each of their kanji in `content/ja/kanji.json`. What only the
-trials need stays here: how often the owner missed a word, notes for pictures.
+"""Turns the first trial into word pages the app reads, `content/ja/words/trial-1.json`, with a card
+for each of its kanji in `content/ja/kanji.json`. What only the trial needs stays here: how often the
+owner missed a word, notes for pictures. The pages of the batches are made by `lean/build.py`.
 
 `uv run python .../2026-12-26/to_app.py` from `server/`."""
 
 import json
 import re
-import sqlite3
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
@@ -15,19 +14,10 @@ import fugashi
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[2]
-PACK = ROOT / "data" / "packs" / "test" / "pack.sqlite"
 CONTENT = ROOT / "content" / "ja"
 KANJI = re.compile(r"[一-鿿]")
-# す is common only through how the library is cut (すべき), and is not to be taught.
-NOT_TAUGHT = {"す"}
 # Read alone in kana, かける is taken for another verb, so its accent here would be a guess.
 ACCENT_UNKNOWN = {"かける"}
-# The rule that picks wrong readings found none for these, and a word in kanji is asked its reading.
-WRONG_READINGS = {
-    "過ごす": ["かごす", "すぎす", "すこす"],
-    "聞こえる": ["ききえる", "きごえる", "きこれる"],
-    "見つめる": ["みつける", "みとめる", "みづめる"],
-}
 
 
 def katakana(kana: str) -> str:
@@ -46,16 +36,12 @@ def analysed_accent(tagger: fugashi.Tagger, word: str, reading: str) -> int | No
     return int(found.aType.split(",")[0])
 
 
-def gap(
-    passage: str, text: str, start: int, end: int, answer: str, others: Iterable[tuple[str, str]]
-) -> dict[str, Any]:
+def gap(passage: str, start: int, answer: str, others: Iterable[tuple[str, str]]) -> dict[str, Any]:
     return {
         "passage": passage,
         "start": start,
-        "end": end,
+        "end": start + len(answer),
         "answer": answer,
-        # A choice in dictionary form does not read on into the words after the gap.
-        "listed": text[start:end] != answer and text[start] == answer[0],
         "others": [{"form": form, "why": why or None} for form, why in others],
     }
 
@@ -71,16 +57,9 @@ def first_trial(kanji: dict[str, Any]) -> list[dict[str, Any]]:
         written = entry["gap"]
         question = None
         if written is not None:
-            text = word["sentences"][written["sentence"]][0]
-            start = text.index(written["answer"])
-            question = gap(
-                written["sentence"],
-                text,
-                start,
-                start + len(written["answer"]),
-                written["answer"],
-                [(o["form"], o["not"]) for o in written["options"]],
-            )
+            start = word["sentences"][written["sentence"]][0].index(written["answer"])
+            others = [(o["form"], o["not"]) for o in written["options"]]
+            question = gap(written["sentence"], start, written["answer"], others)
         pages.append(
             {
                 "id": word["id"],
@@ -93,54 +72,6 @@ def first_trial(kanji: dict[str, Any]) -> list[dict[str, Any]]:
                 "wrong_readings": entry["wrong_readings"],
                 "wrong_meanings": entry["wrong_meanings"],
                 "mixed": [mixed_up(m) for m in entry["mixed"]],
-                "gap": question,
-            }
-        )
-    return pages
-
-
-def second_trial(kanji: dict[str, Any]) -> list[dict[str, Any]]:
-    words = json.loads((HERE / "lean" / "words.json").read_text(encoding="utf-8"))
-    written = json.loads((HERE / "lean" / "written.json").read_text(encoding="utf-8"))
-    for character, card in written["kanji"].items():
-        keep_kanji(kanji, character, card)
-
-    tagger = fugashi.Tagger()
-    pages: list[dict[str, Any]] = []
-    for word, mine in zip(words, written["words"], strict=True):
-        name, sentences = word["word"], word["sentences"]
-        if name in NOT_TAUGHT:
-            continue
-        plain = word["kind"] == "plain"
-        shown = word["sentence"] if plain else mine["sentence"]
-        if plain and mine.get("sentence") == "bad":
-            shown = word["spare"]
-
-        question = None
-        if not plain and mine.get("gap"):
-            asked = mine["gap"]
-            text = sentences[asked["sentence"]][0]
-            start = text.index(asked["answer"])
-            others = [(o["form"], o["not"]) for o in asked["options"]]
-            end = start + len(asked["answer"])
-            question = gap(asked["sentence"], text, start, end, asked["answer"], others)
-        elif plain and word["asked"] != shown:
-            text, _, start, end = sentences[word["asked"]]
-            others = [(form, "") for form in word["options"]]
-            question = gap(word["asked"], text, start, end, name, others)
-
-        pages.append(
-            {
-                "id": word["id"],
-                "word": name,
-                "reading": word["readings"][0],
-                "accent": analysed_accent(tagger, name, word["readings"][0]),
-                "means": mine.get("means", word["means"]),
-                "hook": mine["hook"],
-                "passage": shown,
-                "wrong_readings": word["wrong_readings"] or WRONG_READINGS.get(name, []),
-                "wrong_meanings": mine.get("wrong_meanings", word["wrong_meanings"]),
-                "mixed": [mixed_up(m) for m in mine.get("mixed", [])],
                 "gap": question,
             }
         )
@@ -166,22 +97,11 @@ def write(path: Path, content: object) -> None:
 
 
 def main() -> None:
-    kanji: dict[str, Any] = {}
-    batches = {"trial-1": first_trial(kanji), "trial-2": second_trial(kanji)}
-
-    pack = sqlite3.connect(f"file:{PACK.as_posix()}?mode=ro", uri=True)
-    for name, pages in batches.items():
-        for page in pages:
-            for passage in (page["passage"], *([page["gap"]["passage"]] if page["gap"] else [])):
-                if not pack.execute("select 1 from passages where id = ?", (passage,)).fetchone():
-                    raise SystemExit(f"{page['word']}: {passage} is not in the pack")
-            missing = [k for k in KANJI.findall(page["word"]) if k not in kanji]
-            if missing:
-                raise SystemExit(f"{page['word']}: no card for {missing}")
-        write(CONTENT / "words" / f"{name}.json", pages)
-        print(name, len(pages), "words,", sum(p["gap"] is not None for p in pages), "with a gap")
+    kanji = json.loads((CONTENT / "kanji.json").read_text(encoding="utf-8"))
+    pages = first_trial(kanji)
+    write(CONTENT / "words" / "trial-1.json", pages)
     write(CONTENT / "kanji.json", kanji)
-    print(len(kanji), "kanji")
+    print(len(pages), "words,", sum(p["gap"] is not None for p in pages), "with a gap")
 
 
 if __name__ == "__main__":

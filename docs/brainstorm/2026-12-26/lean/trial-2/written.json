@@ -263,12 +263,24 @@
   {
    "word": "見る",
    "hook": "What do you do with a mirror? みる. You look.",
-   "sentence": "bad"
+   "shown": 3,
+   "wrong": [
+    "聞く",
+    "読む",
+    "書く"
+   ],
+   "answer": "見て",
+   "forms": [
+    "聞いて",
+    "読んで",
+    "書いて"
+   ]
   },
   {
    "word": "あなた",
    "hook": "Long ago it meant 'over that way'. A polite wave in your direction: あなた, you.",
-   "sentence": "320b48cf40c00d8b",
+   "shown": 2,
+   "asked": null,
    "mixed": [
     {
      "word": "君",
@@ -277,32 +289,47 @@
      "apart": "君 is for friends and people younger than you. あなた is more neutral, but a teacher or a boss gets neither: use their name or title."
     }
    ],
-   "gap": null
+   "wrong": [
+    "私",
+    "彼",
+    "彼女"
+   ]
   },
   {
    "word": "すごい",
    "hook": "Sue, go! Eeee! She's off the high board. すごい! Amazing.",
-   "sentence": "bad"
+   "shown": 3,
+   "wrong": [
+    "ひどい",
+    "怖い",
+    "つまらない"
+   ]
   },
   {
    "word": "あまり",
    "hook": "余る (あまる) is to be left over. So あまり is too much, and with ない after it, not much.",
-   "sentence": "bad",
-   "wrong_meanings": [
-    "after, later",
-    "here, this place",
-    "there, that place"
+   "shown": 3,
+   "wrong": [
+    "もっと",
+    "全部",
+    "すぐ"
    ]
   },
   {
    "word": "どんな",
    "hook": "The ど of どこ (where) and どれ (which) is asking again: どんな, what kind of?",
-   "sentence": "bad"
+   "shown": 3,
+   "wrong": [
+    "そんな",
+    "あんな",
+    "こんな"
+   ]
   },
   {
    "word": "男",
    "hook": "力 (strength) under a 田 (rice field): someone hard at work out there. 男 (おとこ), a man.",
-   "sentence": "d2f1fd24bb37e3e0",
+   "shown": 2,
+   "asked": null,
    "mixed": [
     {
      "word": "男の人",
@@ -317,25 +344,41 @@
      "apart": "男性 is the polite, formal word, for news, forms and shops. 男 is the plain one."
     }
    ],
-   "gap": null
+   "wrong": [
+    "女",
+    "子供",
+    "大人"
+   ]
   },
   {
    "word": "世界",
-   "hook": "異世界 (いせかい) is the other world that anime heroes wake up in. Take off the 異: 世界, the world."
+   "hook": "異世界 (いせかい) is the other world that anime heroes wake up in. Take off the 異: 世界, the world.",
+   "wrong": [
+    "宇宙",
+    "視界",
+    "国"
+   ]
   },
   {
    "word": "入れる",
    "hook": "入口 (いりぐち) is where you go in. Same 入, same い: 入れる (いれる), to let in, to put in.",
-   "wrong_meanings": [
-    "to go in, come in",
-    "to like, be happy with",
-    "to take out, to put out"
+   "wrong": [
+    "出す",
+    "開ける",
+    "閉める"
+   ],
+   "answer": "入れて",
+   "forms": [
+    "出して",
+    "開けて",
+    "閉めて"
    ]
   },
   {
    "word": "人間",
    "hook": "人 (person) and 間 (between): nobody is human all alone. 人間 (にんげん), a human being.",
-   "sentence": "963e8de90b0901d9",
+   "shown": 1,
+   "asked": null,
    "mixed": [
     {
      "word": "人",
@@ -344,24 +387,50 @@
      "apart": "人 is a person, somebody: あの人, いい人. 人間 is what we all are: human, not an animal or a robot."
     }
    ],
-   "gap": null
+   "wrong": [
+    "動物",
+    "人気",
+    "時間"
+   ]
   },
   {
    "word": "場所",
-   "hook": "場 (ば) is a place and 所 (しょ) is a place. Put them in one place: 場所."
+   "hook": "場 (ば) is a place and 所 (しょ) is a place. Put them in one place: 場所.",
+   "wrong": [
+    "時間",
+    "近所",
+    "場合"
+   ]
   },
   {
    "word": "猫",
-   "hook": "Pick her up by the neck, oh so gently: ねこ, a cat."
+   "hook": "Pick her up by the neck, oh so gently: ねこ, a cat.",
+   "wrong": [
+    "犬",
+    "鳥",
+    "魚"
+   ]
   },
   {
    "word": "頑張る",
-   "hook": "がんばれ! That's the crowd, shouting at the last runner. 頑張る: to keep at it, to do your best."
+   "hook": "がんばれ! That's the crowd, shouting at the last runner. 頑張る: to keep at it, to do your best.",
+   "wrong": [
+    "休む",
+    "急ぐ",
+    "遊ぶ"
+   ],
+   "answer": "頑張って",
+   "forms": [
+    "休んで",
+    "急いで",
+    "遊んで"
+   ]
   },
   {
    "word": "苦手",
    "hook": "苦い (にがい) is bitter, 手 (て) is a hand. Whatever you're bad at leaves a bitter taste in your hands: にがて.",
-   "sentence": "77f9fdbd965e6025",
+   "shown": 4,
+   "asked": 2,
    "mixed": [
     {
      "word": "下手",
@@ -376,43 +445,62 @@
      "apart": "嫌い is plain dislike. 苦手 is softer: it's not for me, I can't deal with it."
     }
    ],
-   "gap": {
-    "sentence": "2079b37640bb1b53",
-    "answer": "苦手",
-    "options": [
-     {
-      "word": "下手",
-      "form": "下手",
-      "not": "下手 is for something you do, like singing or cooking. Heights aren't a skill."
-     }
-    ]
-   },
-   "wrong_meanings": [
-    "doing as one likes",
-    "good at, skilful",
-    "easy, simple"
-   ]
+   "wrong": [
+    "下手",
+    "得意",
+    "上手"
+   ],
+   "why": {
+    "下手": "下手 is for something you do, like singing or cooking. Heights aren't a skill."
+   }
   },
   {
    "word": "勉強",
-   "hook": "Ben, きょう (today)! No more putting it off: べんきょう, study."
+   "hook": "Ben, きょう (today)! No more putting it off: べんきょう, study.",
+   "wrong": [
+    "仕事",
+    "練習",
+    "運動"
+   ]
   },
   {
    "word": "近く",
-   "hook": "Chica! Coo! The pigeon on your table has come very near. ちかく, near."
+   "hook": "Chica! Coo! The pigeon on your table has come very near. ちかく, near.",
+   "wrong": [
+    "遠く",
+    "外",
+    "中"
+   ]
   },
   {
    "word": "コロナ",
-   "hook": "Corona, and in Japan the name stuck: コロナ is what people call COVID."
+   "hook": "Corona, and in Japan the name stuck: コロナ is what people call COVID.",
+   "wrong": [
+    "風邪",
+    "地震",
+    "台風"
+   ]
   },
   {
    "word": "過ごす",
-   "hook": "過ぎる (すぎる): time goes past. 過ごす (すごす): you're the one passing it. You spend it."
+   "hook": "過ぎる (すぎる): time goes past. 過ごす (すごす): you're the one passing it. You spend it.",
+   "wrong": [
+    "働く",
+    "待つ",
+    "眠る"
+   ],
+   "answer": "過ごして",
+   "forms": [
+    "働いて",
+    "待って",
+    "眠って"
+   ]
   },
   {
    "word": "聞こえる",
    "hook": "There's a こえ (声, voice) inside き・こえ・る. You can hear it.",
-   "sentence": "88205a9f82287a6c",
+   "shown": 3,
+   "asked": 4,
    "mixed": [
     {
      "word": "聞く",
@@ -427,43 +515,62 @@
      "apart": "聞ける: you have the chance to listen, say to a concert online. 聞こえる: the sound gets to your ears."
     }
    ],
-   "gap": {
-    "sentence": "1fdd1655827a62cd",
-    "answer": "聞こえます",
-    "options": [
-     {
-      "word": "聞く",
-      "form": "聞きます",
-      "not": "With が that says something is listening. Here the something is the sound, and it reaches you: 聞こえます."
-     }
-    ]
-   },
-   "wrong_meanings": [
-    "to listen, to ask",
-    "to run",
-    "to be hooked on"
-   ]
+   "wrong": [
+    "聞く",
+    "見える",
+    "話す"
+   ],
+   "answer": "聞こえます",
+   "forms": [
+    "聞きます",
+    "見えます",
+    "話します"
+   ],
+   "why": {
+    "聞きます": "With が that says something is listening. Here the something is the sound, and it reaches you: 聞こえます."
+   }
   },
   {
    "word": "間",
-   "hook": "I'd a peek between the two doors of the gate (門), and there was the sun (日): あいだ, between."
+   "hook": "I'd a peek between the two doors of the gate (門), and there was the sun (日): あいだ, between.",
+   "wrong": [
+    "隣",
+    "外",
+    "前"
+   ]
   },
   {
    "word": "これから",
-   "hook": "これ is this, から is from. From this point on: これから."
+   "hook": "これ is this, から is from. From this point on: これから.",
+   "wrong": [
+    "それから",
+    "今まで",
+    "さっき"
+   ]
   },
   {
    "word": "冬",
-   "hook": "\"Who, you?\" I can't tell under the hat and the scarf. ふゆ, winter."
+   "hook": "\"Who, you?\" I can't tell under the hat and the scarf. ふゆ, winter.",
+   "wrong": [
+    "夏",
+    "秋",
+    "春"
+   ]
   },
   {
    "word": "漫画",
-   "hook": "You already say it: manga. The 画 is the one in 映画 (えいが, movie). Both are made of pictures."
+   "hook": "You already say it: manga. The 画 is the one in 映画 (えいが, movie). Both are made of pictures.",
+   "wrong": [
+    "映画",
+    "小説",
+    "雑誌"
+   ]
   },
   {
    "word": "少ない",
    "hook": "It ends with the sound of a 'not', and that's about right: すくない, not many, not much.",
-   "sentence": "155aa9635bccade0",
+   "shown": 7,
+   "asked": 1,
    "mixed": [
     {
      "word": "少し",
@@ -478,43 +585,69 @@
      "apart": "小さい is how big something is. 少ない is how many there are, or how much."
     }
    ],
-   "gap": {
-    "sentence": "87df9c2477a0dead",
-    "answer": "少ない",
-    "options": [
-     {
-      "word": "小さい",
-      "form": "小さい",
-      "not": "That makes the people themselves small. It's their number that is: 少ない."
-     },
-     {
-      "word": "少し",
-      "form": "少し",
-      "not": "少し is a few, so there are some. 'Few people' means hardly any: 少ない."
-     }
-    ]
+   "wrong": [
+    "少し",
+    "小さい",
+    "多い"
+   ],
+   "why": {
+    "小さい": "That makes the people themselves small. It's their number that is: 少ない.",
+    "少し": "少し is a few, so there are some. 'Few people' means hardly any: 少ない."
    }
   },
   {
    "word": "パン",
-   "hook": "Spanish pan, French pain, Portuguese pão. Japan got its パン from the Portuguese: bread."
+   "hook": "Spanish pan, French pain, Portuguese pão. Japan got its パン from the Portuguese: bread.",
+   "wrong": [
+    "ご飯",
+    "肉",
+    "卵"
+   ]
   },
   {
    "word": "引く",
-   "hook": "Shop doors in Japan say 押 for push and 引 for pull. 引く (ひく), to pull."
+   "hook": "Shop doors in Japan say 押 for push and 引 for pull. 引く (ひく), to pull.",
+   "wrong": [
+    "押す",
+    "回す",
+    "叩く"
+   ],
+   "answer": "引けば",
+   "forms": [
+    "押せば",
+    "回せば",
+    "叩けば"
+   ]
   },
   {
    "word": "泣く",
-   "hook": "Water (氵) running down beside someone who just stands (立) there: 泣く (なく), to cry."
+   "hook": "Water (氵) running down beside someone who just stands (立) there: 泣く (なく), to cry.",
+   "wrong": [
+    "笑う",
+    "怒る",
+    "逃げる"
+   ],
+   "answer": "泣いて",
+   "forms": [
+    "笑って",
+    "怒って",
+    "逃げて"
+   ]
   },
   {
    "word": "大人",
-   "hook": "大 (big) and 人 (person): a big person. 大人 (おとな), an adult."
+   "hook": "大 (big) and 人 (person): a big person. 大人 (おとな), an adult.",
+   "wrong": [
+    "子供",
+    "大学生",
+    "先生"
+   ]
   },
   {
    "word": "女",
    "hook": "Say Anna (アンナ), but start with お: おんな, a woman.",
-   "sentence": "ad47bf2c9c117c41",
+   "shown": 7,
+   "asked": null,
    "mixed": [
     {
      "word": "女の人",
@@ -529,28 +662,59 @@
      "apart": "女性 is the polite, formal word, for news, forms and shops. 女 is the plain one."
     }
    ],
-   "gap": null
+   "wrong": [
+    "男",
+    "子供",
+    "大人"
+   ]
   },
   {
    "word": "送る",
-   "hook": "The 辶 in 送 is about roads and going. A parcel or a friend, you send them on their way: 送る (おくる)."
+   "hook": "The 辶 in 送 is about roads and going. A parcel or a friend, you send them on their way: 送る (おくる).",
+   "wrong": [
+    "帰る",
+    "待つ",
+    "呼ぶ"
+   ],
+   "answer": "送って",
+   "forms": [
+    "帰って",
+    "待って",
+    "呼んで"
+   ]
   },
   {
    "word": "扉",
-   "hook": "戸 (と) is a door, and 扉 (とびら) has it twice: on top of the kanji, and first in the sound."
+   "hook": "戸 (と) is a door, and 扉 (とびら) has it twice: on top of the kanji, and first in the sound.",
+   "wrong": [
+    "窓",
+    "壁",
+    "箱"
+   ]
   },
   {
    "word": "そうそう",
-   "hook": "そう is 'right'. そうそう is 'right, right, that's it!'"
+   "hook": "そう is 'right'. そうそう is 'right, right, that's it!'",
+   "wrong": [
+    "まさか",
+    "もちろん",
+    "そろそろ"
+   ]
   },
   {
    "word": "ヶ月",
-   "hook": "That small ヶ looks like ケ but is read か: 三ヶ月 (さんかげつ), three months."
+   "hook": "That small ヶ looks like ケ but is read か: 三ヶ月 (さんかげつ), three months.",
+   "wrong": [
+    "週間",
+    "時間",
+    "年"
+   ]
   },
   {
    "word": "むしろ",
    "hook": "Mushy roe? I'd rather have the plain rice. むしろ, rather.",
-   "sentence": "b54cde8d765aa710",
+   "shown": 8,
+   "asked": 3,
    "mixed": [
     {
      "word": "代わりに",
@@ -559,55 +723,96 @@
      "apart": "代わりに swaps one thing for another: tea in place of coffee. むしろ weighs two things and leans to one: rather this."
     }
    ],
-   "gap": {
-    "sentence": "22949285861997e3",
-    "answer": "むしろ",
-    "options": [
-     {
-      "word": "代わりに",
-      "form": "代わりに",
-      "not": "よりは is already weighing the two, and むしろ leans to one. 代わりに would go straight after 行く: 行く代わりに."
-     }
-    ]
+   "wrong": [
+    "代わりに",
+    "きっと",
+    "たまに"
+   ],
+   "why": {
+    "代わりに": "よりは is already weighing the two, and むしろ leans to one. 代わりに would go straight after 行く: 行く代わりに."
    }
   },
   {
    "word": "正直",
-   "hook": "正 is right, 直 is straight. Someone who gives it to you straight: 正直 (しょうじき), honest."
+   "hook": "正 is right, 直 is straight. Someone who gives it to you straight: 正直 (しょうじき), honest.",
+   "wrong": [
+    "親切",
+    "元気",
+    "正確"
+   ]
   },
   {
    "word": "飛ぶ",
-   "hook": "Something touches your toe. Boo! You jump, you nearly fly: とぶ."
+   "hook": "Something touches your toe. Boo! You jump, you nearly fly: とぶ.",
+   "wrong": [
+    "泳ぐ",
+    "歩く",
+    "走る"
+   ],
+   "answer": "飛んで",
+   "forms": [
+    "泳いで",
+    "歩いて",
+    "走って"
+   ]
   },
   {
    "word": "いらっしゃる",
    "hook": "いらっしゃいませ! is how shops greet you when you come in. いらっしゃる: to come, go or be, with respect.",
-   "wrong_meanings": [
-    "to say (polite)",
-    "to give (me or us)",
-    "can receive, could you"
+   "wrong": [
+    "召し上がる",
+    "おっしゃる",
+    "くださる"
+   ],
+   "answer": "いらしたら",
+   "forms": [
+    "召し上がったら",
+    "おっしゃったら",
+    "くださったら"
    ]
   },
   {
    "word": "季節",
-   "hook": "四季 (しき) is the four seasons. Take one 季 of the four: 季節 (きせつ), a season."
+   "hook": "四季 (しき) is the four seasons. Take one 季 of the four: 季節 (きせつ), a season.",
+   "wrong": [
+    "天気",
+    "月",
+    "休み"
+   ]
   },
   {
    "word": "夏休み",
-   "hook": "夏 (なつ) is summer, 休み (やすみ) is time off. なつやすみ: no school till autumn."
+   "hook": "夏 (なつ) is summer, 休み (やすみ) is time off. なつやすみ: no school till autumn.",
+   "wrong": [
+    "冬休み",
+    "週末",
+    "春休み"
+   ]
   },
   {
    "word": "男性",
-   "hook": "男性 (だんせい) and 女性 (じょせい), the polite pair you meet on forms: man and woman."
+   "hook": "男性 (だんせい) and 女性 (じょせい), the polite pair you meet on forms: man and woman.",
+   "wrong": [
+    "女性",
+    "男の子",
+    "老人"
+   ]
   },
   {
    "word": "非常",
-   "hook": "非 is not, 常 is the usual. Not the usual at all: 非常口 (ひじょうぐち) is the emergency exit."
+   "hook": "非 is not, 常 is the usual. Not the usual at all: 非常口 (ひじょうぐち) is the emergency exit.",
+   "wrong": [
+    "日常",
+    "通常",
+    "特別"
+   ]
   },
   {
    "word": "よろしくお願いします",
    "hook": "お願いします is please, and よろしく is 'be good to me'. Said before anything has happened: I'm in your hands.",
-   "sentence": "2c9c40049a1e5641",
+   "means": "please, I'm in your hands; nice to meet you",
+   "shown": 6,
+   "asked": 3,
    "mixed": [
     {
      "word": "ありがとうございます",
@@ -622,42 +827,38 @@
      "apart": "はじめまして opens a first meeting, and is said only then. よろしくお願いします comes at the end of introducing yourself, and can be said again any day."
     }
    ],
-   "gap": {
-    "sentence": "0f8499c0bb0aa8d4",
-    "answer": "よろしくお願いします",
-    "options": [
-     {
-      "word": "ありがとうございます",
-      "form": "ありがとうございます",
-      "not": "That says thank you. Here you're asking for another good year."
-     },
-     {
-      "word": "はじめまして",
-      "form": "はじめまして",
-      "not": "That's for a first meeting, and you two already had last year."
-     }
-    ]
-   },
-   "means": "please, I'm in your hands; nice to meet you"
+   "wrong": [
+    "ありがとうございます",
+    "はじめまして"
+   ],
+   "why": {
+    "ありがとうございます": "That says thank you. Here you're asking for another good year.",
+    "はじめまして": "That's for a first meeting, and you two already had last year."
+   }
   },
   {
    "word": "どれくらい",
-   "hook": "どれ is which, くらい is about. About which mark on the ruler? どれくらい, how long, how much."
+   "hook": "どれ is which, くらい is about. About which mark on the ruler? どれくらい, how long, how much.",
+   "wrong": [
+    "いくつ",
+    "いつ",
+    "どうやって"
+   ]
   },
   {
    "word": "何度も",
-   "hook": "何度 (なんど) is 'how many times?' Add も and you've lost count: 何度も, many times."
-  },
-  {
-   "word": "す",
-   "hook": "す is the old form of する, to do. It lives on in すべき, should do.",
-   "sentence": "bf8f3a3d88633f58",
-   "asked": "52abe43411c6a3e4"
+   "hook": "何度 (なんど) is 'how many times?' Add も and you've lost count: 何度も, many times.",
+   "wrong": [
+    "一度も",
+    "一度",
+    "たまに"
+   ]
   },
   {
    "word": "懐かしい",
    "hook": "なつ (夏, summer) is hiding in なつかしい. One song from an old summer, and you're back there.",
-   "sentence": "8938eb7183b17a67",
+   "shown": 5,
+   "asked": 3,
    "mixed": [
     {
      "word": "寂しい",
@@ -672,48 +873,67 @@
      "apart": "恋しい: it's not here and you want it. 懐かしい: something takes you back to it, and that feels good."
     }
    ],
-   "gap": {
-    "sentence": "59f0a3869906ce23",
-    "answer": "懐かしい",
-    "options": [
-     {
-      "word": "寂しい",
-      "form": "寂しい",
-      "not": "That says the song is a lonely one. Bringing back memories is 懐かしい."
-     },
-     {
-      "word": "恋しい",
-      "form": "恋しい",
-      "not": "That says you miss the song. You're hearing it, and it takes you back: 懐かしい."
-     }
-    ]
+   "wrong": [
+    "寂しい",
+    "恋しい",
+    "珍しい"
+   ],
+   "why": {
+    "寂しい": "That says the song is a lonely one. Bringing back memories is 懐かしい.",
+    "恋しい": "That says you miss the song. You're hearing it, and it takes you back: 懐かしい."
    }
   },
   {
    "word": "スポーツ",
-   "hook": "Sports, in Japanese sounds: スポーツ. Even a single sport keeps the ツ."
+   "hook": "Sports, in Japanese sounds: スポーツ. Even a single sport keeps the ツ.",
+   "wrong": [
+    "音楽",
+    "料理",
+    "旅行"
+   ]
   },
   {
    "word": "見つめる",
-   "hook": "見る is to look, 詰める (つめる) is to pack in. All your looking packed into one spot: 見つめる, to stare."
+   "hook": "見る is to look, 詰める (つめる) is to pack in. All your looking packed into one spot: 見つめる, to stare.",
+   "wrong": [
+    "見つける",
+    "見せる",
+    "見かける"
+   ],
+   "answer": "見つめないで",
+   "forms": [
+    "見つけないで",
+    "見せないで",
+    "見かけないで"
+   ]
   },
   {
    "word": "元々",
-   "hook": "元 (もと) is how it was at first. Say it twice and go all the way back: もともと, originally."
+   "hook": "元 (もと) is how it was at first. Say it twice and go all the way back: もともと, originally.",
+   "wrong": [
+    "最近",
+    "時々",
+    "今でも"
+   ]
   },
   {
    "word": "自ら",
    "hook": "水から (みずから), out of the water. Nobody pulled him out, he did it himself: 自ら (みずから), oneself.",
-   "wrong_meanings": [
-    "freedom, free",
-    "bicycle, bike",
-    "nature, natural"
+   "wrong": [
+    "一緒に",
+    "別に",
+    "急に"
    ]
   },
   {
    "word": "食う",
    "hook": "食う (くう) is 食べる with its elbows on the table: to eat, said roughly.",
-   "sentence": "bad"
+   "shown": 3,
+   "wrong": [
+    "飲む",
+    "寝る",
+    "遊ぶ"
+   ]
   }
  ]
 }

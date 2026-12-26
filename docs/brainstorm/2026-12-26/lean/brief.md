@@ -1,7 +1,10 @@
-# The lean way: what is left to write
+# What to write for a batch of words
 
-GuidedLanguage teaches Japanese to English readers who know kana. A script has already chosen each word's sentences and wrong
-answers. Read `words.md` and write `written.json` with what needs a person:
+GuidedLanguage teaches Japanese to English readers who know kana. Each word gets a page, then is asked two ways: the word alone, for its reading and its
+meaning; and a real sentence with a gap and its English, for the word. The learner answers in their head, then picks. No model runs in the app, so what you
+write is what every learner sees.
+
+A script has chosen real sentences for each word in `words.md`. Read it, and write `written.json` beside it, with every word, in order:
 
 ```json
 {
@@ -9,35 +12,50 @@ answers. Read `words.md` and write `written.json` with what needs a person:
     "情": {"means": "feeling", "word": "感情", "reading": "かんじょう", "word_means": "emotion"}
   },
   "words": [
-    {"word": "運ぶ", "hook": "A 箱 (はこ, box) floats up the stairs. Who's carrying it? Boo! A ghost. Hako-bu."},
-    {"word": "山", "hook": null, "sentence": "bad"},
+    {"word": "冬", "hook": "...", "wrong": ["夏", "秋", "春"]},
+    {"word": "飛ぶ", "hook": "...", "wrong": ["歩く", "泳ぐ", "走る"], "answer": "飛んで", "forms": ["歩いて", "泳いで", "走って"]},
     {
       "word": "貸す",
       "hook": "I hand you cash: 貸す (kasu), I lend. You carry it off: 借りる (kariru), you borrow.",
-      "sentence": "<id>",
+      "shown": 4,
+      "asked": 1,
       "mixed": [{"word": "借りる", "reading": "かりる", "means": "to borrow", "apart": "The one who gives it out 貸す, the one who gets it 借りる."}],
-      "gap": {"sentence": "<id>", "answer": "貸して", "options": [{"word": "借りる", "form": "借りて", "not": "That asks you to borrow a book. The one you ask has the book, so they 貸す."}]}
+      "wrong": ["借りる", "返す", "売る"],
+      "answer": "貸して",
+      "forms": ["借りて", "返して", "売って"],
+      "why": {"借りて": "That asks you to borrow a book. The one you ask has the book, so they 貸す."}
     }
   ]
 }
 ```
 
 **kanji.** One card for each kanji listed at the top of `words.md`, shown with every word that has it, so it must be true of all of them: what the kanji
-means in a word or two, and the most familiar word it is in. That word's own reading and meaning.
+means in a word or two, and the most familiar word it is in, with that word's own reading and meaning.
 
-**words.** All 50, in order. Most need only a hook.
+**wrong.** Three words, as a dictionary lists them. They are the wrong choices in both questions: their meanings beside this word's meaning, and the words themselves in the
+gap. A learner who doesn't know the word must not be able to rule them out, so they are close: the same kind of thing (winter: summer, autumn, spring; bread: rice, meat,
+egg; to fly: to walk, to swim, to run), the opposite, or a word it is really taken for by look or sound (世界: 視界). The same part of speech, and words a learner meets
+early. Yet with that sentence and that English, only this word may be right, and no wrong word's meaning may be a fair translation of this one: if a Japanese reader could
+accept it in the gap, take another. Two are enough where no third is fair.
+
+**shown and asked.** The numbers of the sentences used: `shown` on the word's page, `asked` with the gap. They are 1 and 2 unless you say otherwise. Choose others where one is odd, or its
+English doesn't show the word, and always for a word marked SLIPPERY or CHOOSE. `shown` best shows what the word means by itself. `asked` is null where no listed sentence is fair. Never the same for both.
+
+**answer and forms.** What stands in the sentence in brackets is taken out. Where that is not the word as listed, give `answer`, the word with its endings exactly as it stands in the sentence,
+as far as a wrong word would change (飛んで, not 飛ん), and `forms`, the wrong words in the same form, in the order of `wrong`. If only the spelling differs (凄い for すごい), neither is needed.
 
 **hook.** One line, at most about 20 words, that makes the word stick: a sound, what its kanji add up to, a word surely known with the same kanji, a scene. Silly is
 fine, and often better. It must lead to the meaning, and better still to the reading; watch long and short vowels and voiced sounds, so that it doesn't teach a wrong reading.
-Kana, kanji and rōmaji in a hook must be right Japanese. Never tell a made-up origin as if it were true. Take the first good idea and go on; where none comes, or the word is so basic
+Kana, kanji and rōmaji in a hook must be right Japanese. Never tell a made-up origin as if it were true. Where nothing good comes, or the word is so basic
 that a line would only get in the way, write null. Talk like a person: no "think of", no "imagine".
 
-**sentence.** Only for a word marked SLIPPERY or CHOOSE A SENTENCE: the id of the listed sentence that best shows what it means by itself. For the others the script has chosen; add `"sentence": "bad"`
-only if the one shown misleads about the word or is odd.
+**mixed.** Only for a word marked SLIPPERY: the words it is really mixed up with, one or two, three at most; those named beside the mark are a guess. `apart`: one line that tells the
+two apart in use, true every time, in plain words. They go first in `wrong`, unless they would be right in the gap too.
 
-**mixed and gap.** Only for a word marked SLIPPERY. `mixed`: the words it is really mixed up with, one or two, three at most; those named beside the mark are a guess. `apart`: one line that tells the
-two apart in use, true every time, in plain words. `gap`: one of the listed sentences, shown with the word taken out and its English below; `answer` is the word exactly as it
-stands there, and the options are words from `mixed` in the form that would stand there. A learner who half knows them should hesitate, but only the answer may be right with that English. `not` says in one
-line why it is wrong here. If no listed sentence is fair, null.
+**why.** Only where the English doesn't make it plain why a wrong word is wrong here: one line, by its form.
 
-Everything about Japanese must be true. UTF-8 JSON.
+**means.** Only where the meaning given would mislead: a better one, as short.
+
+**wrong_readings.** Only for a word marked READINGS: three slips a learner would make in its reading, none of them a real reading of it.
+
+Everything about Japanese must be true. UTF-8 JSON. Then run the check named in your task, and correct what it names.
