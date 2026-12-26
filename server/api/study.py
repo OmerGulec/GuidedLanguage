@@ -86,7 +86,8 @@ class CardStep(BaseModel):
     kind: Literal["card"] = "card"
     card: str
     rung: ReaderRung
-    # What the card shows of a word: its spelling, or its reading for a word learned in kana.
+    # What the card shows of a word: its spelling, or its reading for a word learned in kana. A
+    # gap card shows it once answered.
     spelling: str | None
     item: WordView | GrammarView
     passage: PassageView | None
@@ -282,7 +283,7 @@ def _card_step(id: str, day: Day, library: Library) -> CardStep:
     return CardStep(
         card=id,
         rung=_reader_rung(card),
-        spelling=None if isinstance(view, GrammarView) else _spelling(card, view),
+        spelling=None if isinstance(view, GrammarView) else _spelling(card, view, page),
         item=view,
         passage=None if chosen is None else passage_view(library, chosen, day.viewer, item),
         marked=grammar and (held is None or not held.graduated),
@@ -413,7 +414,10 @@ def _reader_rung(card: Card) -> ReaderRung:
             raise AssertionError(f"{rung} is not a rung of the Reader goal")
 
 
-def _spelling(card: Card, word: WordView) -> str:
+def _spelling(card: Card, word: WordView, page: WordPage | None = None) -> str:
+    """A gap card names no spelling, since it asks for the word: its page has it."""
+    if card.rung == GAP and page is not None:
+        return page.word
     return card.spelling or word.readings[0]
 
 

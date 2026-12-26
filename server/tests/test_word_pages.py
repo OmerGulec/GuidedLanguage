@@ -215,6 +215,8 @@ def test_the_gap_question_shows_its_own_sentence_and_says_why_a_wrong_word_is_wr
     step = next(step for step in reviews if step.rung == "gap")
 
     assert step.passage is not None and step.passage.id == page.gap.passage
+    # Its answer shows the word as it is written, not only as it is read.
+    assert step.spelling == page.word != page.reading
     assert step.gap is not None
     at = step.gap.at
     assert step.passage.text[at.start : at.end] == page.gap.answer
