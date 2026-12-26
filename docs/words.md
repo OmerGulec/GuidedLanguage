@@ -1,6 +1,6 @@
 # Learning words
 
-Status: built, 26 December 2026, for the 99 words that have a page (**As built**, below). Decisions 004 and 013 say otherwise in places; what to change in them is listed there and waits for the owner.
+Status: built, 26 December 2026; 993 words have a page, 983 of the 1,000 commonest among them (**As built** and **The run**, below). Decisions 004 and 013 say otherwise in places; what to change in them is listed there and waits for the owner.
 
 ## Why
 
@@ -65,9 +65,9 @@ Reviews a day in the sixth month, simulated on one text in ten with every word a
 
 `uv run python -m sim.report` has a learner asked both ways.
 
-Where it is: the pages in `content/ja/words/` and a card a kanji in `content/ja/kanji.json`, read when the server starts (`api/word_pages.py`), so a page can be changed without building the pack; `docs/brainstorm/2026-12-26/to_app.py` made them from the trials. す is left out, since it should not be taught. Three verbs the rule had found no wrong readings for (過ごす, 聞こえる, 見つめる) were given some by hand.
+Where it is: the pages in `content/ja/words/` and a card a kanji in `content/ja/kanji.json`, read when the server starts (`api/word_pages.py`), so a page can be changed without building the pack; how they are made is under **Making the content ahead of time**. す, ソ and オブジェクト are left out, since they should not be taught.
 
-On the owner's account (26 December, read only): Today asks 205 reviews, 17 of them words with a page and 5 of those gap questions. 18 of the 99 are there in a kanji spelling nobody writes (屹度 for きっと, 更に for さらに), since the Renshuu import gives a word shown in kana the dictionary's first kanji; the page is not written for those, so the owner still marks them. The import is what to fix.
+On the owner's account (26 December, read only, when 99 words had a page): Today asks 205 reviews, 17 of them words with a page and 5 of those gap questions. 18 of the 99 are there in a kanji spelling nobody writes (屹度 for きっと, 更に for さらに), since the Renshuu import gives a word shown in kana the dictionary's first kanji; the page is not written for those, so the owner still marks them. The import is what to fix.
 
 Not built: "Missed a lot" as drawn (a word missed eight times shows its page again, with its look-alikes, as before), pictures, sound, a hook in the reader's entry.
 
@@ -96,6 +96,12 @@ Making a batch, from `server/`, each `uv run python` with the script's path in `
 4. A new agent follows `check.md`: it answers the gap questions blind, naming every choice it could accept, then checks the rest and writes `corrections.json`. It can't be dropped.
 5. `build.py BATCH` again takes the corrections in and compares the blind answers with the key; what is left is read here. `build.py BATCH keep` writes the pages the app reads, and refuses while there is a fault.
 
+**The run** (26 December 2026). Ten batches, 907 words; with the trials 993 words have a page, and 586 kanji a card. Of 868 gap questions 864 were answered blind as meant; three could take a second word (そう beside こう) and were given other words or another sentence, and one had no such word in its sentence and is left out. The checkers wrote about 140 corrections: a wrong meaning that was right too, a line that tells two words apart but isn't always true, a hook that taught a long vowel for a short one. A writer took about 150,000 tokens for 100 words and a checker as many. All of it, with the rework before it, took 59 points of a 5-hour limit and 9 of the week's.
+
+71 words have no gap question, nearly always because the easiest sentences listed for them are the same sentence over again (温泉, 公園, 静か): `by_rule` in `material.py` should list sentences that differ. 14 have no hook, being too plain to need one.
+
+13 words are left out, because the library files another word's sentences under them (`left_out` in each batch's `corrections.json`). To fix before the pack is built: `status.md`, Next.
+
 ## Where the rest could come from
 
 - **Pitch accent:** already in UniDic, which the analyser uses (`aType`): 85% of the 6,000 commonest words have it. A verb read alone in kana can take another verb's (かける).
@@ -108,6 +114,6 @@ Making a batch, from `server/`, each `uv run python` with the script's path in `
 
 1. The owner looks at the screens and says what to change, and whether 004 and 013 change as listed above.
 2. The app's pack, built once (`docs/status.md`).
-3. The lean run for the 1,000 commonest words.
+3. More varied sentences for the 71 words without a gap question.
 
 Still open: sound; pictures; asking again the pairs a learner mixes up.
