@@ -14,7 +14,8 @@ gap with that English, not only the best one. Write `blind.json`: `{"1": ["冬"]
 - a sentence whose English misleads about the word.
 
 Then read `written.json`, and write `corrections.json`: for each fault, and for each question where you accepted more than one choice or none, the word with only the fields that change, in
-the format of `brief.md`, and the fault in a few words. A list or an object is replaced whole. Taking other wrong words means `wrong`, and `forms` where it has them.
+the format of `brief.md`, and the fault in a few words. A list or an object is replaced whole. Taking other wrong words means `wrong`, and `forms` where it has them. Where a wrong word is good but the meaning given for it is not,
+keep it and give the meaning in `wrong_means`.
 
 ```json
 {"kanji": {}, "words": [{"word": "世界", "fault": "社会 could stand there too", "wrong": ["宇宙", "視界", "国"]}]}

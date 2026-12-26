@@ -1,0 +1,883 @@
+{
+ "kanji": {
+  "私": {
+   "means": "I, me",
+   "word": "私",
+   "reading": "わたし",
+   "word_means": "I; me"
+  },
+  "彼": {
+   "means": "he, that person",
+   "word": "彼",
+   "reading": "かれ",
+   "word_means": "he; him"
+  },
+  "思": {
+   "means": "think, feel",
+   "word": "思う",
+   "reading": "おもう",
+   "word_means": "to think; to feel"
+  },
+  "好": {
+   "means": "like, pleasing",
+   "word": "好き",
+   "reading": "すき",
+   "word_means": "liked; to like"
+  },
+  "今": {
+   "means": "now, this",
+   "word": "今",
+   "reading": "いま",
+   "word_means": "now"
+  },
+  "俺": {
+   "means": "I (a man's rough word)",
+   "word": "俺",
+   "reading": "おれ",
+   "word_means": "I; me"
+  },
+  "良": {
+   "means": "good",
+   "word": "良い",
+   "reading": "よい",
+   "word_means": "good"
+  },
+  "分": {
+   "means": "part, divide",
+   "word": "半分",
+   "reading": "はんぶん",
+   "word_means": "half"
+  },
+  "本": {
+   "means": "real, main; book",
+   "word": "本",
+   "reading": "ほん",
+   "word_means": "book"
+  },
+  "当": {
+   "means": "hit, be right",
+   "word": "当たる",
+   "reading": "あたる",
+   "word_means": "to hit"
+  },
+  "知": {
+   "means": "know",
+   "word": "知る",
+   "reading": "しる",
+   "word_means": "to find out, get to know"
+  },
+  "出": {
+   "means": "go out, put out",
+   "word": "出す",
+   "reading": "だす",
+   "word_means": "to take out"
+  },
+  "日": {
+   "means": "day, sun",
+   "word": "毎日",
+   "reading": "まいにち",
+   "word_means": "every day"
+  },
+  "中": {
+   "means": "inside, middle",
+   "word": "中",
+   "reading": "なか",
+   "word_means": "inside"
+  },
+  "僕": {
+   "means": "I (a man's or boy's word)",
+   "word": "僕",
+   "reading": "ぼく",
+   "word_means": "I; me"
+  },
+  "時": {
+   "means": "time, hour",
+   "word": "時間",
+   "reading": "じかん",
+   "word_means": "time"
+  }
+ },
+ "words": [
+  {
+   "word": "する",
+   "hook": null,
+   "shown": 1,
+   "asked": 8,
+   "wrong": [
+    "なる",
+    "言う",
+    "作る"
+   ],
+   "answer": "した",
+   "forms": [
+    "なった",
+    "言った",
+    "作った"
+   ]
+  },
+  {
+   "word": "ある",
+   "hook": null,
+   "shown": 1,
+   "asked": 4,
+   "mixed": [
+    {
+     "word": "いる",
+     "reading": "いる",
+     "means": "to be, there is (of people and animals)",
+     "apart": "Things and plants ある, people and animals いる: 木がある, there's a tree; 猫がいる, there's a cat."
+    }
+   ],
+   "wrong": [
+    "いる",
+    "なる",
+    "する"
+   ],
+   "why": {
+    "いる": "行ったこと, having gone, is a thing and not somebody alive, so it's ある."
+   }
+  },
+  {
+   "word": "私",
+   "hook": null,
+   "shown": 2,
+   "asked": 1,
+   "wrong": [
+    "彼",
+    "彼女",
+    "あなた"
+   ]
+  },
+  {
+   "word": "なる",
+   "hook": "春になる (はるになる): it turns into spring. Haru, naru: they rhyme.",
+   "wrong": [
+    "する",
+    "見える",
+    "いる"
+   ],
+   "answer": "なっちゃった",
+   "forms": [
+    "しちゃった",
+    "見えちゃった",
+    "いちゃった"
+   ],
+   "why": {
+    "しちゃった": "忘れっぽくする would be making somebody forgetful. You turned forgetful yourself, so it's なる."
+   }
+  },
+  {
+   "word": "いう",
+   "hook": "Written いう, but said yū, close to 'you': what did you say?",
+   "shown": 1,
+   "asked": 8,
+   "mixed": [
+    {
+     "word": "話す",
+     "reading": "はなす",
+     "means": "to speak, to talk",
+     "apart": "言う goes with the words that come out: 「はい」と言う, to say yes. 話す is talking: 友達と話す, to talk with a friend."
+    }
+   ],
+   "wrong": [
+    "話す",
+    "聞く",
+    "書く"
+   ],
+   "answer": "言える",
+   "forms": [
+    "話せる",
+    "聞ける",
+    "書ける"
+   ],
+   "why": {
+    "話せる": "話す is talking with somebody. Putting it in those words, そう, is 言う."
+   }
+  },
+  {
+   "word": "ない",
+   "hook": "Nothing left of the pie: ない rhymes with it.",
+   "shown": 2,
+   "asked": 3,
+   "wrong": [
+    "ある",
+    "少ない",
+    "多い"
+   ]
+  },
+  {
+   "word": "そう",
+   "hook": "そう sounds much like 'so', and means it: 'Is that so?'",
+   "wrong": [
+    "こう",
+    "どう",
+    "もう"
+   ],
+   "why": {
+    "こう": "こう is 'like this', for something you're showing. Agreeing with what somebody said is そう."
+   }
+  },
+  {
+   "word": "それ",
+   "hook": "それ is the one by you. これ is by me, あれ away from us both.",
+   "shown": 2,
+   "asked": 7,
+   "wrong": [
+    "これ",
+    "どれ",
+    "そこ"
+   ],
+   "why": {
+    "これ": "これ would be 'this', something by me. The English says 'that'."
+   }
+  },
+  {
+   "word": "その",
+   "hook": "その needs its noun: その本 (そのほん), that book by you. それ stands alone.",
+   "shown": 1,
+   "asked": 6,
+   "wrong": [
+    "この",
+    "どの",
+    "どんな"
+   ],
+   "why": {
+    "この": "この would be this way of talking, my own or one I'm showing you. Yours is その."
+   }
+  },
+  {
+   "word": "彼",
+   "hook": "Take the woman, 女, out of 彼女 (かのじょ), she, and he is left: 彼 (かれ).",
+   "wrong": [
+    "彼女",
+    "私",
+    "あなた"
+   ]
+  },
+  {
+   "word": "思う",
+   "hook": "A field 田 over a heart 心: whatever grows there, you 思う (おもう).",
+   "shown": 1,
+   "asked": 2,
+   "mixed": [
+    {
+     "word": "考える",
+     "reading": "かんがえる",
+     "means": "to think about, to consider",
+     "apart": "思う is the opinion or feeling you have. 考える is working it out in your head: 答えを考える, to work out an answer."
+    }
+   ],
+   "wrong": [
+    "言う",
+    "知る",
+    "聞く"
+   ]
+  },
+  {
+   "word": "行く",
+   "hook": null,
+   "wrong": [
+    "来る",
+    "歩く",
+    "走る"
+   ],
+   "answer": "行きたい",
+   "forms": [
+    "来たい",
+    "歩きたい",
+    "走りたい"
+   ]
+  },
+  {
+   "word": "いい",
+   "hook": "A long, happy 'eee!' with a thumb up: いい, good.",
+   "shown": 2,
+   "asked": 3,
+   "wrong": [
+    "悪い",
+    "新しい",
+    "高い"
+   ]
+  },
+  {
+   "word": "こと",
+   "hook": "It's in 仕事 (しごと), work: a thing you do, こと.",
+   "shown": 2,
+   "asked": 6,
+   "mixed": [
+    {
+     "word": "もの",
+     "reading": "もの",
+     "means": "thing (you can touch)",
+     "apart": "If you could pick it up, it's もの. If you do it, say it or know it, it's こと."
+    }
+   ],
+   "wrong": [
+    "もの",
+    "場所",
+    "理由"
+   ],
+   "why": {
+    "もの": "What you want to say isn't something you could pick up, so it's こと."
+   }
+  },
+  {
+   "word": "好き",
+   "hook": "Said almost like 'ski': I like to ski. 好き (すき).",
+   "shown": 1,
+   "asked": 3,
+   "wrong": [
+    "嫌い",
+    "上手",
+    "有名"
+   ],
+   "wrong_readings": [
+    "すぎ",
+    "しき",
+    "つき"
+   ]
+  },
+  {
+   "word": "この",
+   "hook": "この needs its noun: この本 (このほん), this book by me. これ stands alone.",
+   "shown": 6,
+   "asked": 8,
+   "wrong": [
+    "その",
+    "あの",
+    "どの"
+   ]
+  },
+  {
+   "word": "もの",
+   "means": "thing (you can touch, see or eat)",
+   "hook": "Food is 食べ物 (たべもの), a thing to eat. A drink is 飲み物 (のみもの). もの is the thing.",
+   "shown": 6,
+   "asked": 7,
+   "mixed": [
+    {
+     "word": "こと",
+     "reading": "こと",
+     "means": "thing (you do, say or know)",
+     "apart": "If you could pick it up, it's もの. If you do it, say it or know it, it's こと."
+    }
+   ],
+   "wrong": [
+    "こと",
+    "場所",
+    "時間"
+   ],
+   "why": {
+    "こと": "What you eat is something you can pick up, so it's もの."
+   }
+  },
+  {
+   "word": "いる",
+   "hook": null,
+   "shown": 3,
+   "asked": 8,
+   "mixed": [
+    {
+     "word": "ある",
+     "reading": "ある",
+     "means": "to be, there is (of things)",
+     "apart": "People and animals いる, things and plants ある: 猫がいる, there's a cat; 木がある, there's a tree."
+    }
+   ],
+   "wrong": [
+    "ある",
+    "行く",
+    "なる"
+   ],
+   "why": {
+    "ある": "ある is for things. Tom is a person, so it's いる."
+   }
+  },
+  {
+   "word": "できる",
+   "hook": "出来る: 出 (go out) and 来 (come). It comes out right, so you can do it: できる.",
+   "shown": 2,
+   "asked": 1,
+   "wrong": [
+    "わかる",
+    "する",
+    "なる"
+   ],
+   "why": {
+    "する": "トムならする would be 'Tom would do it'. The English says he can."
+   }
+  },
+  {
+   "word": "食べる",
+   "hook": "Sit down at the table and 食べる (たべる), eat.",
+   "shown": 1,
+   "asked": 3,
+   "wrong": [
+    "飲む",
+    "作る",
+    "買う"
+   ],
+   "answer": "食べて",
+   "forms": [
+    "飲んで",
+    "作って",
+    "買って"
+   ]
+  },
+  {
+   "word": "わかる",
+   "hook": "分かる has 分, to divide: you can tell this from that, so you understand. わかる.",
+   "shown": 6,
+   "asked": 1,
+   "mixed": [
+    {
+     "word": "知る",
+     "reading": "しる",
+     "means": "to find out, get to know",
+     "apart": "知っている is having the fact, わかる is seeing what it means: 名前を知っている, to know a name; 意味がわかる, to understand a meaning."
+    }
+   ],
+   "wrong": [
+    "知る",
+    "聞く",
+    "覚える"
+   ],
+   "answer": "わかりました",
+   "forms": [
+    "知りました",
+    "聞きました",
+    "覚えました"
+   ],
+   "why": {
+    "知りました": "知る is finding out a fact. Following what somebody tells you is わかる."
+   }
+  },
+  {
+   "word": "彼女",
+   "hook": "彼 (かれ), he, with a woman, 女, added: 彼女 (かのじょ), she. It's also 'girlfriend'.",
+   "wrong": [
+    "彼",
+    "私",
+    "あなた"
+   ]
+  },
+  {
+   "word": "お",
+   "hook": "茶 (ちゃ) is tea. お茶 (おちゃ) is tea said nicely: お only adds the manners.",
+   "shown": 5,
+   "asked": 1,
+   "wrong": [
+    "不",
+    "毎",
+    "新"
+   ]
+  },
+  {
+   "word": "何",
+   "hook": "What the anime hero shouts when his plan falls apart: 何 (なに)?! What?!",
+   "shown": 1,
+   "asked": 3,
+   "wrong": [
+    "誰",
+    "どこ",
+    "いつ"
+   ]
+  },
+  {
+   "word": "人",
+   "hook": "Two legs out for a walk: 人 (ひと), a person.",
+   "wrong": [
+    "友達",
+    "子供",
+    "先生"
+   ]
+  },
+  {
+   "word": "今",
+   "hook": null,
+   "wrong": [
+    "今日",
+    "明日",
+    "今夜"
+   ]
+  },
+  {
+   "word": "俺",
+   "hook": "Olé! The bullfighter thumps his own chest: 俺 (おれ), me!",
+   "shown": 7,
+   "asked": 3,
+   "mixed": [
+    {
+     "word": "僕",
+     "reading": "ぼく",
+     "means": "I; me (softer)",
+     "apart": "Both are mostly men's words. 俺 is rough, for friends and family; 僕 is softer."
+    },
+    {
+     "word": "私",
+     "reading": "わたし",
+     "means": "I; me (anybody, polite)",
+     "apart": "私 is for anybody, and polite. 俺 is mostly for men among friends, and too rough for a teacher or a boss."
+    }
+   ],
+   "wrong": [
+    "お前",
+    "彼",
+    "あいつ"
+   ]
+  },
+  {
+   "word": "やる",
+   "hook": "Yah! you shout, and just do it: やる.",
+   "wrong": [
+    "やめる",
+    "もらう",
+    "待つ"
+   ],
+   "answer": "やって",
+   "forms": [
+    "やめて",
+    "もらって",
+    "待って"
+   ]
+  },
+  {
+   "word": "良い",
+   "hook": "いい in its good suit: 良い (よい), a bit more formal. よかった, was good, comes from it.",
+   "wrong": [
+    "悪い",
+    "弱い",
+    "早い"
+   ],
+   "answer": "良かった",
+   "forms": [
+    "悪かった",
+    "弱かった",
+    "早かった"
+   ]
+  },
+  {
+   "word": "さん",
+   "hook": "お父さん (おとうさん), father, and お母さん (おかあさん), mother, end in it. After a name, さん is Mr or Ms.",
+   "wrong": [
+    "くん",
+    "ちゃん",
+    "たち"
+   ],
+   "why": {
+    "くん": "くん is mostly for boys and younger men, and this is Mrs. Hughes.",
+    "ちゃん": "ちゃん is for children and people you're close to. Somebody you call Mrs. is さん."
+   }
+  },
+  {
+   "word": "聞く",
+   "hook": "An ear 耳 at the gate 門: somebody is listening. 聞く (きく).",
+   "shown": 4,
+   "asked": 3,
+   "mixed": [
+    {
+     "word": "聞こえる",
+     "reading": "きこえる",
+     "means": "to be heard, can be heard",
+     "apart": "聞く is what you do: listen, or ask. 聞こえる is what a sound does: it reaches your ears."
+    }
+   ],
+   "wrong": [
+    "聞こえる",
+    "話す",
+    "教える"
+   ],
+   "answer": "聞きなさい",
+   "forms": [
+    "聞こえなさい",
+    "話しなさい",
+    "教えなさい"
+   ],
+   "why": {
+    "聞こえなさい": "聞こえる is a sound reaching your ears, and nobody can tell you to do that. Asking is 聞く."
+   }
+  },
+  {
+   "word": "自分",
+   "hook": "自転車 (じてんしゃ), a bicycle, runs on your own legs. 自分 (じぶん) is your own self.",
+   "wrong": [
+    "みんな",
+    "二人",
+    "家族"
+   ]
+  },
+  {
+   "word": "何か",
+   "hook": "何 (なに), what, and か, the question mark: some 'what' or other. 何か (なにか), something.",
+   "wrong": [
+    "誰か",
+    "いつか",
+    "何も"
+   ],
+   "wrong_readings": [
+    "なにが",
+    "なんが",
+    "ないか"
+   ]
+  },
+  {
+   "word": "本当",
+   "hook": "本当？ (ほんとう?) is what people say all day for 'Really?' It's the word for true.",
+   "wrong": [
+    "嘘",
+    "冗談",
+    "夢"
+   ]
+  },
+  {
+   "word": "そんな",
+   "hook": "そんな is like that, こんな like this, and どんな asks what kind.",
+   "wrong": [
+    "こんな",
+    "どんな",
+    "同じ"
+   ],
+   "why": {
+    "こんな": "こんな is 'like this', a way I'm showing you. The way you just talked is そんな."
+   }
+  },
+  {
+   "word": "そうですね",
+   "hook": "そう, so, and ですね, isn't it: 'That's so, isn't it.' Said slowly, it buys you time to answer.",
+   "wrong": [
+    "いいえ",
+    "すみません",
+    "ありがとう"
+   ]
+  },
+  {
+   "word": "これ",
+   "hook": "こ is close to me: これ, this one, この, this, ここ, here.",
+   "shown": 1,
+   "asked": 5,
+   "wrong": [
+    "それ",
+    "あれ",
+    "どれ"
+   ]
+  },
+  {
+   "word": "知る",
+   "hook": "An arrow 矢 and a mouth 口: the answer shoots straight out, because you know. 知る (しる).",
+   "shown": 1,
+   "asked": 8,
+   "mixed": [
+    {
+     "word": "わかる",
+     "reading": "わかる",
+     "means": "to understand",
+     "apart": "知っている is having the fact, わかる is seeing what it means: 名前を知っている, to know a name; 意味がわかる, to understand a meaning."
+    }
+   ],
+   "wrong": [
+    "わかる",
+    "教える",
+    "覚える"
+   ],
+   "answer": "知りたい",
+   "forms": [
+    "わかりたい",
+    "教えたい",
+    "覚えたい"
+   ],
+   "why": {
+    "わかりたい": "わかる is seeing what something means. Here you don't have the fact yet, so it's 知る."
+   }
+  },
+  {
+   "word": "もう",
+   "hook": "Cows in Japan say mō, not moo: 'Milk me already!' もう, already.",
+   "shown": 1,
+   "asked": 6,
+   "mixed": [
+    {
+     "word": "まだ",
+     "reading": "まだ",
+     "means": "still; not yet",
+     "apart": "もう says things have changed: もう食べた, I've already eaten. まだ says they haven't: まだ食べていない, I haven't eaten yet."
+    }
+   ],
+   "wrong": [
+    "まだ",
+    "また",
+    "すぐ"
+   ],
+   "why": {
+    "まだ": "まだ is 'still' or 'not yet'. Tom has gone, so it's もう."
+   }
+  },
+  {
+   "word": "はい",
+   "hook": "It sounds like 'hi', and you call it out when your name is read: はい, yes!",
+   "shown": 2,
+   "asked": 1,
+   "wrong": [
+    "いいえ",
+    "さあ",
+    "ねえ"
+   ]
+  },
+  {
+   "word": "確か",
+   "hook": "There's a stone, 石, on the left of 確. Set in stone, so it's certain: 確か (たしか).",
+   "shown": 5,
+   "asked": 2,
+   "mixed": [
+    {
+     "word": "確かに",
+     "reading": "たしかに",
+     "means": "certainly, it's true that",
+     "apart": "確かだ is 'it's certain'. 確かに is 'certainly', and goes with what happens: 確かに見た, I certainly saw it."
+    }
+   ],
+   "wrong": [
+    "確かに",
+    "無理",
+    "大切"
+   ],
+   "why": {
+    "確かに": "確かに is 'certainly' and needs something to go with. Before です it's 確か."
+   }
+  },
+  {
+   "word": "ところ",
+   "hook": "台所 (だいどころ), the kitchen, ends in it: ところ, a place.",
+   "wrong": [
+    "駅",
+    "店",
+    "道"
+   ]
+  },
+  {
+   "word": "どう",
+   "hook": "ど asks: どこ, where, どれ, which, どう, how.",
+   "wrong": [
+    "どこ",
+    "いつ",
+    "誰"
+   ]
+  },
+  {
+   "word": "出る",
+   "hook": "出口 (でぐち), the exit, is the mouth 口 you go out by. 出る (でる) is to go out.",
+   "shown": 2,
+   "asked": 3,
+   "wrong": [
+    "入る",
+    "帰る",
+    "歩く"
+   ],
+   "answer": "出て",
+   "forms": [
+    "入って",
+    "帰って",
+    "歩いて"
+   ]
+  },
+  {
+   "word": "よく",
+   "hook": "It comes from 良い (よい), good: よく is well, and also often.",
+   "wrong": [
+    "時々",
+    "たまに",
+    "いつも"
+   ]
+  },
+  {
+   "word": "今日",
+   "hook": "Today we're off to 京都 (Kyōto): 今日 (きょう), today.",
+   "wrong": [
+    "明日",
+    "昨日",
+    "毎日"
+   ]
+  },
+  {
+   "word": "中",
+   "hook": "A line right through the inside of a box: 中 (なか), inside.",
+   "shown": 2,
+   "asked": 1,
+   "wrong": [
+    "外",
+    "上",
+    "前"
+   ]
+  },
+  {
+   "word": "僕",
+   "hook": "The boy looks up from his book: 僕 (ぼく)? Me?",
+   "shown": 5,
+   "asked": 1,
+   "mixed": [
+    {
+     "word": "俺",
+     "reading": "おれ",
+     "means": "I; me (rough)",
+     "apart": "Both are mostly men's words. 僕 is softer; 俺 is rough, for friends and family."
+    },
+    {
+     "word": "私",
+     "reading": "わたし",
+     "means": "I; me (anybody, polite)",
+     "apart": "私 is for anybody, and the polite choice at work. 僕 is mostly for men and boys, and more casual."
+    }
+   ],
+   "wrong": [
+    "君",
+    "彼",
+    "彼女"
+   ]
+  },
+  {
+   "word": "時間",
+   "hook": "時 is the hour, 間 the space between: from one hour to the next, 時間 (じかん), time.",
+   "shown": 2,
+   "asked": 3,
+   "mixed": [
+    {
+     "word": "時",
+     "reading": "とき",
+     "means": "when, the time when",
+     "apart": "時間 is time you have, spend or run out of. 時 is when something happens: 子供の時, when I was a child."
+    }
+   ],
+   "wrong": [
+    "時",
+    "時計",
+    "お金"
+   ],
+   "why": {
+    "時": "時 is when something happens. Time you have or don't have is 時間."
+   }
+  },
+  {
+   "word": "感じ",
+   "hook": "It sounds just like 漢字 (かんじ). What feeling do they give you? 感じ (かんじ), a feeling.",
+   "shown": 5,
+   "asked": 3,
+   "mixed": [
+    {
+     "word": "気持ち",
+     "reading": "きもち",
+     "means": "feeling, mood",
+     "apart": "感じ is the impression something gives you. 気持ち is how you feel inside, in your heart or your body."
+    }
+   ],
+   "wrong": [
+    "音",
+    "匂い",
+    "味"
+   ],
+   "wrong_readings": [
+    "かんし",
+    "がんじ",
+    "かんち"
+   ]
+  }
+ ]
+}

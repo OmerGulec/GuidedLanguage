@@ -124,12 +124,12 @@ def page(
 
     if not FEWEST_WRONG <= len(mine["wrong"]) <= MOST_WRONG:
         faults.append(f"{len(mine['wrong'])} wrong words")
-    told_apart = {m["word"]: m["means"] for m in mixed}
+    stated = {m["word"]: m["means"] for m in mixed} | mine.get("wrong_means", {})
     wrong_meanings = []
     for other in mine["wrong"]:
         found = dictionary.by_spelling.get(other)
-        if other in told_apart:
-            wrong_meanings.append(told_apart[other])
+        if other in stated:
+            wrong_meanings.append(stated[other])
         elif found is None:
             faults.append(f"{other} is not a common word as written: take another")
         elif found.id == word["id"]:

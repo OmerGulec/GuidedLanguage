@@ -1,0 +1,63 @@
+{
+ "kanji": {},
+ "words": [
+  {
+   "word": "この",
+   "fault": "あの is given as 'say, well', which is the filler あのう; before a noun, as in this gap, it is 'that over there'",
+   "wrong_means": {
+    "あの": "that (over there)"
+   }
+  },
+  {
+   "word": "人",
+   "fault": "びと is a real reading of 人, in 恋人 and 旅人",
+   "wrong_readings": [
+    "にんき",
+    "ひど",
+    "ひとり"
+   ]
+  },
+  {
+   "word": "さん",
+   "fault": "くん is given as 'Mr', which is a fair translation of さん",
+   "wrong_means": {
+    "くん": "after a boy's name",
+    "ちゃん": "after a child's name",
+    "たち": "more than one (person)"
+   }
+  },
+  {
+   "word": "聞く",
+   "fault": "the gap is 'Ask Tom', but the meaning given is only 'to hear, to listen'",
+   "means": "to hear, to listen, to ask"
+  },
+  {
+   "word": "何か",
+   "fault": "in the page's sentence 'Somehow' is なんだか, and 何か is the 'anything', which the meaning leaves out",
+   "means": "something, anything, somehow"
+  },
+  {
+   "word": "はい",
+   "fault": "ねえ is given as 'right?, isn't it?', which is its use at the end of a sentence; opening one, as in this gap, it is 'hey', and 'right' comes close to はい",
+   "wrong_means": {
+    "ねえ": "hey",
+    "さあ": "come on, well now"
+   }
+  },
+  {
+   "word": "ない",
+   "fault": "the gap's sentence is nearly the page's",
+   "asked": null
+  },
+  {
+   "word": "ある",
+   "fault": "its meaning is いる's too",
+   "means": "to be, there is (of things)"
+  },
+  {
+   "word": "いる",
+   "fault": "its meaning is ある's too",
+   "means": "to be, there is (of people and animals)"
+  }
+ ]
+}

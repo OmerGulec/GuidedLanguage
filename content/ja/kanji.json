@@ -1008,5 +1008,165 @@
     "means": "to eat"
    }
   ]
+ },
+ "私": {
+  "means": "I, me",
+  "seen_in": [
+   {
+    "word": "私",
+    "reading": "わたし",
+    "means": "I; me"
+   }
+  ]
+ },
+ "彼": {
+  "means": "he, that person",
+  "seen_in": [
+   {
+    "word": "彼",
+    "reading": "かれ",
+    "means": "he; him"
+   }
+  ]
+ },
+ "思": {
+  "means": "think, feel",
+  "seen_in": [
+   {
+    "word": "思う",
+    "reading": "おもう",
+    "means": "to think; to feel"
+   }
+  ]
+ },
+ "好": {
+  "means": "like, pleasing",
+  "seen_in": [
+   {
+    "word": "好き",
+    "reading": "すき",
+    "means": "liked; to like"
+   }
+  ]
+ },
+ "今": {
+  "means": "now, this",
+  "seen_in": [
+   {
+    "word": "今",
+    "reading": "いま",
+    "means": "now"
+   }
+  ]
+ },
+ "俺": {
+  "means": "I (a man's rough word)",
+  "seen_in": [
+   {
+    "word": "俺",
+    "reading": "おれ",
+    "means": "I; me"
+   }
+  ]
+ },
+ "良": {
+  "means": "good",
+  "seen_in": [
+   {
+    "word": "良い",
+    "reading": "よい",
+    "means": "good"
+   }
+  ]
+ },
+ "分": {
+  "means": "part, divide",
+  "seen_in": [
+   {
+    "word": "半分",
+    "reading": "はんぶん",
+    "means": "half"
+   }
+  ]
+ },
+ "本": {
+  "means": "real, main; book",
+  "seen_in": [
+   {
+    "word": "本",
+    "reading": "ほん",
+    "means": "book"
+   }
+  ]
+ },
+ "当": {
+  "means": "hit, be right",
+  "seen_in": [
+   {
+    "word": "当たる",
+    "reading": "あたる",
+    "means": "to hit"
+   }
+  ]
+ },
+ "知": {
+  "means": "know",
+  "seen_in": [
+   {
+    "word": "知る",
+    "reading": "しる",
+    "means": "to find out, get to know"
+   }
+  ]
+ },
+ "出": {
+  "means": "go out, put out",
+  "seen_in": [
+   {
+    "word": "出す",
+    "reading": "だす",
+    "means": "to take out"
+   }
+  ]
+ },
+ "日": {
+  "means": "day, sun",
+  "seen_in": [
+   {
+    "word": "毎日",
+    "reading": "まいにち",
+    "means": "every day"
+   }
+  ]
+ },
+ "中": {
+  "means": "inside, middle",
+  "seen_in": [
+   {
+    "word": "中",
+    "reading": "なか",
+    "means": "inside"
+   }
+  ]
+ },
+ "僕": {
+  "means": "I (a man's or boy's word)",
+  "seen_in": [
+   {
+    "word": "僕",
+    "reading": "ぼく",
+    "means": "I; me"
+   }
+  ]
+ },
+ "時": {
+  "means": "time, hour",
+  "seen_in": [
+   {
+    "word": "時間",
+    "reading": "じかん",
+    "means": "time"
+   }
+  ]
  }
 }

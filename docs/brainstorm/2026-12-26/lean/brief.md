@@ -16,7 +16,7 @@ A script has chosen real sentences for each word in `words.md`. Read it, and wri
     {"word": "飛ぶ", "hook": "...", "wrong": ["歩く", "泳ぐ", "走る"], "answer": "飛んで", "forms": ["歩いて", "泳いで", "走って"]},
     {
       "word": "貸す",
-      "hook": "I hand you cash: 貸す (kasu), I lend. You carry it off: 借りる (kariru), you borrow.",
+      "hook": "I hand you cash: 貸す (かす), I lend. You carry it off: 借りる (かりる), you borrow.",
       "shown": 4,
       "asked": 1,
       "mixed": [{"word": "借りる", "reading": "かりる", "means": "to borrow", "apart": "The one who gives it out 貸す, the one who gets it 借りる."}],
@@ -39,14 +39,15 @@ early. Yet with that sentence and that English, only this word may be right, and
 accept it in the gap, take another. Two are enough where no third is fair.
 
 **shown and asked.** The numbers of the sentences used: `shown` on the word's page, `asked` with the gap. They are 1 and 2 unless you say otherwise. Choose others where one is odd, or its
-English doesn't show the word, and always for a word marked SLIPPERY or CHOOSE. `shown` best shows what the word means by itself. `asked` is null where no listed sentence is fair. Never the same for both.
+English doesn't show the word, and always for a word marked SLIPPERY or CHOOSE. `shown` best shows what the word means by itself. `asked` is null where no listed sentence is fair. Never the same for both, nor nearly
+the same, and the gap asks for the meaning the page gives, not another one of the word.
 
 **answer and forms.** What stands in the sentence in brackets is taken out. Where that is not the word as listed, give `answer`, the word with its endings exactly as it stands in the sentence,
 as far as a wrong word would change (飛んで, not 飛ん), and `forms`, the wrong words in the same form, in the order of `wrong`. If only the spelling differs (凄い for すごい), neither is needed.
 
 **hook.** One line, at most about 20 words, that makes the word stick: a sound, what its kanji add up to, a word surely known with the same kanji, a scene. Silly is
 fine, and often better. It must lead to the meaning, and better still to the reading; watch long and short vowels and voiced sounds, so that it doesn't teach a wrong reading.
-Kana, kanji and rōmaji in a hook must be right Japanese. Never tell a made-up origin as if it were true. Where nothing good comes, or the word is so basic
+The reader knows kana: a word's reading goes after it in kana, 冬 (ふゆ), a word in kana needs none, and rōmaji stands only where the sound is the joke (shiba-raku). All of it must be right Japanese. Never tell a made-up origin as if it were true. Where nothing good comes, or the word is so basic
 that a line would only get in the way, write null. Talk like a person: no "think of", no "imagine".
 
 **mixed.** Only for a word marked SLIPPERY: the words it is really mixed up with, one or two, three at most; those named beside the mark are a guess. `apart`: one line that tells the
@@ -55,6 +56,8 @@ two apart in use, true every time, in plain words. They go first in `wrong`, unl
 **why.** Only where the English doesn't make it plain why a wrong word is wrong here: one line, by its form.
 
 **means.** Only where the meaning given would mislead: a better one, as short.
+
+**wrong_means.** The meanings of wrong words come from a dictionary; `review.md`, which the check writes, shows them. Where one is not the meaning you had in mind, give it, by the word: `{"あの": "that (over there)"}`.
 
 **wrong_readings.** Only for a word marked READINGS: three slips a learner would make in its reading, none of them a real reading of it.
 

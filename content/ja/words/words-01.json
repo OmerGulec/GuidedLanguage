@@ -1,0 +1,1996 @@
+[
+ {
+  "id": "w:1157170",
+  "word": "する",
+  "reading": "する",
+  "accent": null,
+  "means": "to do",
+  "hook": null,
+  "passage": "892363879466e78e",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "to become, to turn into",
+   "to say, to call",
+   "to make, to cook"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "d7215cb2f20c5ec2",
+   "start": 5,
+   "end": 7,
+   "answer": "した",
+   "others": [
+    {
+     "form": "なった",
+     "why": null
+    },
+    {
+     "form": "言った",
+     "why": null
+    },
+    {
+     "form": "作った",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1296400",
+  "word": "ある",
+  "reading": "ある",
+  "accent": null,
+  "means": "to be, there is (of things)",
+  "hook": null,
+  "passage": "a4aa7632e99730e3",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "to be, there is (of people and animals)",
+   "to become, to turn into",
+   "to do"
+  ],
+  "mixed": [
+   {
+    "word": "いる",
+    "reading": "いる",
+    "means": "to be, there is (of people and animals)",
+    "apart": "Things and plants ある, people and animals いる: 木がある, there's a tree; 猫がいる, there's a cat."
+   }
+  ],
+  "gap": {
+   "passage": "14b497f3d255afa3",
+   "start": 8,
+   "end": 10,
+   "answer": "ある",
+   "others": [
+    {
+     "form": "いる",
+     "why": "行ったこと, having gone, is a thing and not somebody alive, so it's ある."
+    },
+    {
+     "form": "なる",
+     "why": null
+    },
+    {
+     "form": "する",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1311110",
+  "word": "私",
+  "reading": "わたし",
+  "accent": null,
+  "means": "I, me",
+  "hook": null,
+  "passage": "be89b4791b42c5c8",
+  "wrong_readings": [
+   "かれ",
+   "わだし",
+   "わたじ"
+  ],
+  "wrong_meanings": [
+   "he, him",
+   "she, her",
+   "you"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "b2d3898087df4a20",
+   "start": 0,
+   "end": 1,
+   "answer": "私",
+   "others": [
+    {
+     "form": "彼",
+     "why": null
+    },
+    {
+     "form": "彼女",
+     "why": null
+    },
+    {
+     "form": "あなた",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1375610",
+  "word": "なる",
+  "reading": "なる",
+  "accent": null,
+  "means": "to become, to turn into",
+  "hook": "春になる (はるになる): it turns into spring. Haru, naru: they rhyme.",
+  "passage": "0d36a2d33579561f",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "to do",
+   "can be seen, to look, seem",
+   "to be, there is"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "9eb13fd51da7006c",
+   "start": 5,
+   "end": 11,
+   "answer": "なっちゃった",
+   "others": [
+    {
+     "form": "しちゃった",
+     "why": "忘れっぽくする would be making somebody forgetful. You turned forgetful yourself, so it's なる."
+    },
+    {
+     "form": "見えちゃった",
+     "why": null
+    },
+    {
+     "form": "いちゃった",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1587040",
+  "word": "いう",
+  "reading": "いう",
+  "accent": null,
+  "means": "to say, to call",
+  "hook": "Written いう, but said yū, close to 'you': what did you say?",
+  "passage": "d48b2613e2e82720",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "to speak, to talk",
+   "to hear, to listen",
+   "to write"
+  ],
+  "mixed": [
+   {
+    "word": "話す",
+    "reading": "はなす",
+    "means": "to speak, to talk",
+    "apart": "言う goes with the words that come out: 「はい」と言う, to say yes. 話す is talking: 友達と話す, to talk with a friend."
+   }
+  ],
+  "gap": {
+   "passage": "2ca31642e3a6f070",
+   "start": 4,
+   "end": 7,
+   "answer": "言える",
+   "others": [
+    {
+     "form": "話せる",
+     "why": "話す is talking with somebody. Putting it in those words, そう, is 言う."
+    },
+    {
+     "form": "聞ける",
+     "why": null
+    },
+    {
+     "form": "書ける",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1529520",
+  "word": "ない",
+  "reading": "ない",
+  "accent": 1,
+  "means": "there isn't, not to have",
+  "hook": "Nothing left of the pie: ない rhymes with it.",
+  "passage": "ffee2e83678c1705",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "to be, there is",
+   "few, little",
+   "many, numerous"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:2137720",
+  "word": "そう",
+  "reading": "そう",
+  "accent": 1,
+  "means": "so, that way",
+  "hook": "そう sounds much like 'so', and means it: 'Is that so?'",
+  "passage": "b02f9d550621b17c",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "like this, this way",
+   "how",
+   "already, now, any more"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "b82b4925fdd80f90",
+   "start": 0,
+   "end": 2,
+   "answer": "そう",
+   "others": [
+    {
+     "form": "こう",
+     "why": "こう is 'like this', for something you're showing. Agreeing with what somebody said is そう."
+    },
+    {
+     "form": "どう",
+     "why": null
+    },
+    {
+     "form": "もう",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1006970",
+  "word": "それ",
+  "reading": "それ",
+  "accent": 0,
+  "means": "that, it",
+  "hook": "それ is the one by you. これ is by me, あれ away from us both.",
+  "passage": "6b8fe3458f6f65ac",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "this, this one",
+   "which (of three or more)",
+   "there, that place"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "83d192ba107d1e78",
+   "start": 0,
+   "end": 2,
+   "answer": "それ",
+   "others": [
+    {
+     "form": "これ",
+     "why": "これ would be 'this', something by me. The English says 'that'."
+    },
+    {
+     "form": "どれ",
+     "why": null
+    },
+    {
+     "form": "そこ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1006830",
+  "word": "その",
+  "reading": "その",
+  "accent": 0,
+  "means": "that, the",
+  "hook": "その needs its noun: その本 (そのほん), that book by you. それ stands alone.",
+  "passage": "a6d90c6522850ea4",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "this",
+   "which",
+   "what kind of"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "45206bf3cd3da40a",
+   "start": 0,
+   "end": 2,
+   "answer": "その",
+   "others": [
+    {
+     "form": "この",
+     "why": "この would be this way of talking, my own or one I'm showing you. Yours is その."
+    },
+    {
+     "form": "どの",
+     "why": null
+    },
+    {
+     "form": "どんな",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1483070",
+  "word": "彼",
+  "reading": "かれ",
+  "accent": 1,
+  "means": "he, him",
+  "hook": "Take the woman, 女, out of 彼女 (かのじょ), she, and he is left: 彼 (かれ).",
+  "passage": "be27da4ae61ed2f9",
+  "wrong_readings": [
+   "かれし",
+   "がれ",
+   "わたし"
+  ],
+  "wrong_meanings": [
+   "she, her",
+   "I, me",
+   "you"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "1c3917fa53ebf5f7",
+   "start": 0,
+   "end": 1,
+   "answer": "彼",
+   "others": [
+    {
+     "form": "彼女",
+     "why": null
+    },
+    {
+     "form": "私",
+     "why": null
+    },
+    {
+     "form": "あなた",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1589350",
+  "word": "思う",
+  "reading": "おもう",
+  "accent": 2,
+  "means": "to think, to feel",
+  "hook": "A field 田 over a heart 心: whatever grows there, you 思う (おもう).",
+  "passage": "20c9dbef74241023",
+  "wrong_readings": [
+   "かう",
+   "おもうう",
+   "つかう"
+  ],
+  "wrong_meanings": [
+   "to say, to call",
+   "to find out, get to know",
+   "to hear, to listen"
+  ],
+  "mixed": [
+   {
+    "word": "考える",
+    "reading": "かんがえる",
+    "means": "to think about, to consider",
+    "apart": "思う is the opinion or feeling you have. 考える is working it out in your head: 答えを考える, to work out an answer."
+   }
+  ],
+  "gap": {
+   "passage": "4e5c01b856296ed9",
+   "start": 6,
+   "end": 8,
+   "answer": "思う",
+   "others": [
+    {
+     "form": "言う",
+     "why": null
+    },
+    {
+     "form": "知る",
+     "why": null
+    },
+    {
+     "form": "聞く",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1578850",
+  "word": "行く",
+  "reading": "いく",
+  "accent": 0,
+  "means": "to go",
+  "hook": null,
+  "passage": "21e6f7bd2262d858",
+  "wrong_readings": [
+   "きく",
+   "おく",
+   "かく"
+  ],
+  "wrong_meanings": [
+   "to come",
+   "to walk",
+   "to run"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "78fcedff0d71d7b7",
+   "start": 0,
+   "end": 4,
+   "answer": "行きたい",
+   "others": [
+    {
+     "form": "来たい",
+     "why": null
+    },
+    {
+     "form": "歩きたい",
+     "why": null
+    },
+    {
+     "form": "走りたい",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2820690",
+  "word": "いい",
+  "reading": "いい",
+  "accent": 1,
+  "means": "good, fine, OK",
+  "hook": "A long, happy 'eee!' with a thumb up: いい, good.",
+  "passage": "0ce70e7a064f0b20",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "bad, sorry, my fault",
+   "new, novel",
+   "high, tall, expensive"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "e727829fe90f5b00",
+   "start": 3,
+   "end": 5,
+   "answer": "いい",
+   "others": [
+    {
+     "form": "悪い",
+     "why": null
+    },
+    {
+     "form": "新しい",
+     "why": null
+    },
+    {
+     "form": "高い",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1313580",
+  "word": "こと",
+  "reading": "こと",
+  "accent": 2,
+  "means": "thing, matter",
+  "hook": "It's in 仕事 (しごと), work: a thing you do, こと.",
+  "passage": "84668a83b2fa89c6",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "thing (you can touch)",
+   "place, location",
+   "reason, grounds"
+  ],
+  "mixed": [
+   {
+    "word": "もの",
+    "reading": "もの",
+    "means": "thing (you can touch)",
+    "apart": "If you could pick it up, it's もの. If you do it, say it or know it, it's こと."
+   }
+  ],
+  "gap": {
+   "passage": "2d26a0ac0a2ccce9",
+   "start": 4,
+   "end": 6,
+   "answer": "こと",
+   "others": [
+    {
+     "form": "もの",
+     "why": "What you want to say isn't something you could pick up, so it's こと."
+    },
+    {
+     "form": "場所",
+     "why": null
+    },
+    {
+     "form": "理由",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1277450",
+  "word": "好き",
+  "reading": "すき",
+  "accent": 2,
+  "means": "liked, to like",
+  "hook": "Said almost like 'ski': I like to ski. 好き (すき).",
+  "passage": "dee845a39fb1326d",
+  "wrong_readings": [
+   "すぎ",
+   "しき",
+   "つき"
+  ],
+  "wrong_meanings": [
+   "to dislike, hate",
+   "good at, skilful",
+   "famous, well-known"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "71162b695c38e643",
+   "start": 3,
+   "end": 5,
+   "answer": "好き",
+   "others": [
+    {
+     "form": "嫌い",
+     "why": null
+    },
+    {
+     "form": "上手",
+     "why": null
+    },
+    {
+     "form": "有名",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1582920",
+  "word": "この",
+  "reading": "この",
+  "accent": 0,
+  "means": "this",
+  "hook": "この needs its noun: この本 (このほん), this book by me. これ stands alone.",
+  "passage": "39819d2ac1753121",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "that, the",
+   "that (over there)",
+   "which"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "138cb9fc164913cb",
+   "start": 0,
+   "end": 2,
+   "answer": "この",
+   "others": [
+    {
+     "form": "その",
+     "why": null
+    },
+    {
+     "form": "あの",
+     "why": null
+    },
+    {
+     "form": "どの",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1502390",
+  "word": "もの",
+  "reading": "もの",
+  "accent": 2,
+  "means": "thing (you can touch, see or eat)",
+  "hook": "Food is 食べ物 (たべもの), a thing to eat. A drink is 飲み物 (のみもの). もの is the thing.",
+  "passage": "bcf8d02cde72d3eb",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "thing (you do, say or know)",
+   "place, location",
+   "time"
+  ],
+  "mixed": [
+   {
+    "word": "こと",
+    "reading": "こと",
+    "means": "thing (you do, say or know)",
+    "apart": "If you could pick it up, it's もの. If you do it, say it or know it, it's こと."
+   }
+  ],
+  "gap": {
+   "passage": "7e35b295a5600d71",
+   "start": 3,
+   "end": 5,
+   "answer": "もの",
+   "others": [
+    {
+     "form": "こと",
+     "why": "What you eat is something you can pick up, so it's もの."
+    },
+    {
+     "form": "場所",
+     "why": null
+    },
+    {
+     "form": "時間",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1577980",
+  "word": "いる",
+  "reading": "いる",
+  "accent": null,
+  "means": "to be, there is (of people and animals)",
+  "hook": null,
+  "passage": "14642a323dceba8b",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "to be, there is (of things)",
+   "to go",
+   "to become, to turn into"
+  ],
+  "mixed": [
+   {
+    "word": "ある",
+    "reading": "ある",
+    "means": "to be, there is (of things)",
+    "apart": "People and animals いる, things and plants ある: 猫がいる, there's a cat; 木がある, there's a tree."
+   }
+  ],
+  "gap": {
+   "passage": "d8066e09c26970c6",
+   "start": 6,
+   "end": 8,
+   "answer": "いる",
+   "others": [
+    {
+     "form": "ある",
+     "why": "ある is for things. Tom is a person, so it's いる."
+    },
+    {
+     "form": "行く",
+     "why": null
+    },
+    {
+     "form": "なる",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1340450",
+  "word": "できる",
+  "reading": "できる",
+  "accent": null,
+  "means": "can do, to be possible",
+  "hook": "出来る: 出 (go out) and 来 (come). It comes out right, so you can do it: できる.",
+  "passage": "5bc7022fcf190fd9",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "to understand",
+   "to do",
+   "to become, to turn into"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "14b5dfeb3748c049",
+   "start": 4,
+   "end": 7,
+   "answer": "できる",
+   "others": [
+    {
+     "form": "わかる",
+     "why": null
+    },
+    {
+     "form": "する",
+     "why": "トムならする would be 'Tom would do it'. The English says he can."
+    },
+    {
+     "form": "なる",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1358280",
+  "word": "食べる",
+  "reading": "たべる",
+  "accent": 2,
+  "means": "to eat",
+  "hook": "Sit down at the table and 食べる (たべる), eat.",
+  "passage": "6c7da8cfa3e1fe19",
+  "wrong_readings": [
+   "しらべる",
+   "だべる",
+   "くらべる"
+  ],
+  "wrong_meanings": [
+   "to drink, to take (medicine)",
+   "to make, to cook",
+   "to buy, to purchase"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "1bd7407adbbd9302",
+   "start": 0,
+   "end": 3,
+   "answer": "食べて",
+   "others": [
+    {
+     "form": "飲んで",
+     "why": null
+    },
+    {
+     "form": "作って",
+     "why": null
+    },
+    {
+     "form": "買って",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1606560",
+  "word": "わかる",
+  "reading": "わかる",
+  "accent": null,
+  "means": "to understand",
+  "hook": "分かる has 分, to divide: you can tell this from that, so you understand. わかる.",
+  "passage": "9fbe450201a99bff",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "to find out, get to know",
+   "to hear, to listen",
+   "to remember, memorize"
+  ],
+  "mixed": [
+   {
+    "word": "知る",
+    "reading": "しる",
+    "means": "to find out, get to know",
+    "apart": "知っている is having the fact, わかる is seeing what it means: 名前を知っている, to know a name; 意味がわかる, to understand a meaning."
+   }
+  ],
+  "gap": {
+   "passage": "0aaec08fabc9b62b",
+   "start": 0,
+   "end": 6,
+   "answer": "わかりました",
+   "others": [
+    {
+     "form": "知りました",
+     "why": "知る is finding out a fact. Following what somebody tells you is わかる."
+    },
+    {
+     "form": "聞きました",
+     "why": null
+    },
+    {
+     "form": "覚えました",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1483150",
+  "word": "彼女",
+  "reading": "かのじょ",
+  "accent": 1,
+  "means": "she, her",
+  "hook": "彼 (かれ), he, with a woman, 女, added: 彼女 (かのじょ), she. It's also 'girlfriend'.",
+  "passage": "58fb84a6ada722d7",
+  "wrong_readings": [
+   "じょせい",
+   "かのうじょ",
+   "かのしょ"
+  ],
+  "wrong_meanings": [
+   "he, him",
+   "I, me",
+   "you"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "9613e8d6a8f6a198",
+   "start": 0,
+   "end": 2,
+   "answer": "彼女",
+   "others": [
+    {
+     "form": "彼",
+     "why": null
+    },
+    {
+     "form": "私",
+     "why": null
+    },
+    {
+     "form": "あなた",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2826528",
+  "word": "お",
+  "reading": "お",
+  "accent": null,
+  "means": "polite prefix",
+  "hook": "茶 (ちゃ) is tea. お茶 (おちゃ) is tea said nicely: お only adds the manners.",
+  "passage": "f33ab15e815bc1d4",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "un-, non-",
+   "each, every",
+   "new, neo-"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "af6a979115d5743e",
+   "start": 4,
+   "end": 5,
+   "answer": "お",
+   "others": [
+    {
+     "form": "不",
+     "why": null
+    },
+    {
+     "form": "毎",
+     "why": null
+    },
+    {
+     "form": "新",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1577100",
+  "word": "何",
+  "reading": "なに",
+  "accent": null,
+  "means": "what",
+  "hook": "What the anime hero shouts when his plan falls apart: 何 (なに)?! What?!",
+  "passage": "2dd9d79ea3728cbb",
+  "wrong_readings": [
+   "ひと",
+   "いま",
+   "おれ"
+  ],
+  "wrong_meanings": [
+   "who",
+   "where",
+   "when"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "c20f57b0f554c19a",
+   "start": 6,
+   "end": 7,
+   "answer": "何",
+   "others": [
+    {
+     "form": "誰",
+     "why": null
+    },
+    {
+     "form": "どこ",
+     "why": null
+    },
+    {
+     "form": "いつ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1580640",
+  "word": "人",
+  "reading": "ひと",
+  "accent": 0,
+  "means": "person, people",
+  "hook": "Two legs out for a walk: 人 (ひと), a person.",
+  "passage": "8d8b92ecb7e19f86",
+  "wrong_readings": [
+   "にんき",
+   "ひど",
+   "ひとり"
+  ],
+  "wrong_meanings": [
+   "friend, companion",
+   "child, children",
+   "teacher, doctor"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "b33ce03f83f5638e",
+   "start": 9,
+   "end": 10,
+   "answer": "人",
+   "others": [
+    {
+     "form": "友達",
+     "why": null
+    },
+    {
+     "form": "子供",
+     "why": null
+    },
+    {
+     "form": "先生",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1288850",
+  "word": "今",
+  "reading": "いま",
+  "accent": 1,
+  "means": "now, the present time",
+  "hook": null,
+  "passage": "f6e8340ad0259189",
+  "wrong_readings": [
+   "きょう",
+   "ことし",
+   "けさ"
+  ],
+  "wrong_meanings": [
+   "today, this day",
+   "tomorrow",
+   "this evening, tonight"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "b864367408518a39",
+   "start": 0,
+   "end": 1,
+   "answer": "今",
+   "others": [
+    {
+     "form": "今日",
+     "why": null
+    },
+    {
+     "form": "明日",
+     "why": null
+    },
+    {
+     "form": "今夜",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1576870",
+  "word": "俺",
+  "reading": "おれ",
+  "accent": 0,
+  "means": "I, me",
+  "hook": "Olé! The bullfighter thumps his own chest: 俺 (おれ), me!",
+  "passage": "2ae8a1bd2946877a",
+  "wrong_readings": [
+   "いま",
+   "ひと",
+   "なに"
+  ],
+  "wrong_meanings": [
+   "you",
+   "he, him",
+   "he, she"
+  ],
+  "mixed": [
+   {
+    "word": "僕",
+    "reading": "ぼく",
+    "means": "I; me (softer)",
+    "apart": "Both are mostly men's words. 俺 is rough, for friends and family; 僕 is softer."
+   },
+   {
+    "word": "私",
+    "reading": "わたし",
+    "means": "I; me (anybody, polite)",
+    "apart": "私 is for anybody, and polite. 俺 is mostly for men among friends, and too rough for a teacher or a boss."
+   }
+  ],
+  "gap": {
+   "passage": "c555929f95d5b24c",
+   "start": 0,
+   "end": 1,
+   "answer": "俺",
+   "others": [
+    {
+     "form": "お前",
+     "why": null
+    },
+    {
+     "form": "彼",
+     "why": null
+    },
+    {
+     "form": "あいつ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1012980",
+  "word": "やる",
+  "reading": "やる",
+  "accent": null,
+  "means": "to do, to give",
+  "hook": "Yah! you shout, and just do it: やる.",
+  "passage": "4306fe4854905a49",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "to stop, quit, to give up on",
+   "to get, receive",
+   "to wait"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "ce049a59db27a374",
+   "start": 0,
+   "end": 3,
+   "answer": "やって",
+   "others": [
+    {
+     "form": "やめて",
+     "why": null
+    },
+    {
+     "form": "もらって",
+     "why": null
+    },
+    {
+     "form": "待って",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1605820",
+  "word": "良い",
+  "reading": "よい",
+  "accent": 1,
+  "means": "good, fine, OK",
+  "hook": "いい in its good suit: 良い (よい), a bit more formal. よかった, was good, comes from it.",
+  "passage": "aa48b8c917833b72",
+  "wrong_readings": [
+   "おおい",
+   "はやい",
+   "たかい"
+  ],
+  "wrong_meanings": [
+   "bad, sorry, my fault",
+   "weak, bad at",
+   "early, fast"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "f384d15bedfd654e",
+   "start": 6,
+   "end": 10,
+   "answer": "良かった",
+   "others": [
+    {
+     "form": "悪かった",
+     "why": null
+    },
+    {
+     "form": "弱かった",
+     "why": null
+    },
+    {
+     "form": "早かった",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1005340",
+  "word": "さん",
+  "reading": "さん",
+  "accent": null,
+  "means": "Mr, Mrs",
+  "hook": "お父さん (おとうさん), father, and お母さん (おかあさん), mother, end in it. After a name, さん is Mr or Ms.",
+  "passage": "0d11274ea7570252",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "after a boy's name",
+   "after a child's name",
+   "more than one (person)"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "ae6cc7cf70d03c0e",
+   "start": 4,
+   "end": 6,
+   "answer": "さん",
+   "others": [
+    {
+     "form": "くん",
+     "why": "くん is mostly for boys and younger men, and this is Mrs. Hughes."
+    },
+    {
+     "form": "ちゃん",
+     "why": "ちゃん is for children and people you're close to. Somebody you call Mrs. is さん."
+    },
+    {
+     "form": "たち",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1591110",
+  "word": "聞く",
+  "reading": "きく",
+  "accent": 0,
+  "means": "to hear, to listen, to ask",
+  "hook": "An ear 耳 at the gate 門: somebody is listening. 聞く (きく).",
+  "passage": "f0d7701aa348a849",
+  "wrong_readings": [
+   "いく",
+   "ぎく",
+   "おく"
+  ],
+  "wrong_meanings": [
+   "to be heard, can be heard",
+   "to talk, to speak",
+   "to teach, to tell"
+  ],
+  "mixed": [
+   {
+    "word": "聞こえる",
+    "reading": "きこえる",
+    "means": "to be heard, can be heard",
+    "apart": "聞く is what you do: listen, or ask. 聞こえる is what a sound does: it reaches your ears."
+   }
+  ],
+  "gap": {
+   "passage": "611e2fdb6b5bd006",
+   "start": 3,
+   "end": 8,
+   "answer": "聞きなさい",
+   "others": [
+    {
+     "form": "聞こえなさい",
+     "why": "聞こえる is a sound reaching your ears, and nobody can tell you to do that. Asking is 聞く."
+    },
+    {
+     "form": "話しなさい",
+     "why": null
+    },
+    {
+     "form": "教えなさい",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1318610",
+  "word": "自分",
+  "reading": "じぶん",
+  "accent": 0,
+  "means": "oneself, myself",
+  "hook": "自転車 (じてんしゃ), a bicycle, runs on your own legs. 自分 (じぶん) is your own self.",
+  "passage": "a3eeb421ea788a87",
+  "wrong_readings": [
+   "きぶん",
+   "じぶうん",
+   "じふん"
+  ],
+  "wrong_meanings": [
+   "everyone",
+   "two persons, two people",
+   "family"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "124178ba09a5d82c",
+   "start": 0,
+   "end": 2,
+   "answer": "自分",
+   "others": [
+    {
+     "form": "みんな",
+     "why": null
+    },
+    {
+     "form": "二人",
+     "why": null
+    },
+    {
+     "form": "家族",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1188270",
+  "word": "何か",
+  "reading": "なにか",
+  "accent": null,
+  "means": "something, anything, somehow",
+  "hook": "何 (なに), what, and か, the question mark: some 'what' or other. 何か (なにか), something.",
+  "passage": "a0da0f0e52dfb56f",
+  "wrong_readings": [
+   "なにが",
+   "なんが",
+   "ないか"
+  ],
+  "wrong_meanings": [
+   "someone, somebody",
+   "some day, once, some time ago",
+   "nothing, not anything"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "60adc58fa8251932",
+   "start": 0,
+   "end": 2,
+   "answer": "何か",
+   "others": [
+    {
+     "form": "誰か",
+     "why": null
+    },
+    {
+     "form": "いつか",
+     "why": null
+    },
+    {
+     "form": "何も",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1523060",
+  "word": "本当",
+  "reading": "ほんとう",
+  "accent": 0,
+  "means": "true, real, the truth",
+  "hook": "本当？ (ほんとう?) is what people say all day for 'Really?' It's the word for true.",
+  "passage": "213f4845f8aede60",
+  "wrong_readings": [
+   "とうぜん",
+   "ほんどう",
+   "ぼんとう"
+  ],
+  "wrong_meanings": [
+   "lie, fib",
+   "joke, jest",
+   "dream"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "1d1ce3ea8a7dd140",
+   "start": 0,
+   "end": 2,
+   "answer": "本当",
+   "others": [
+    {
+     "form": "嘘",
+     "why": null
+    },
+    {
+     "form": "冗談",
+     "why": null
+    },
+    {
+     "form": "夢",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1007130",
+  "word": "そんな",
+  "reading": "そんな",
+  "accent": 0,
+  "means": "that kind of, like that",
+  "hook": "そんな is like that, こんな like this, and どんな asks what kind.",
+  "passage": "9eac1598f70be20b",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "this sort of, this kind of",
+   "what kind of",
+   "same, identical"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "4add06eea6b8eac9",
+   "start": 0,
+   "end": 3,
+   "answer": "そんな",
+   "others": [
+    {
+     "form": "こんな",
+     "why": "こんな is 'like this', a way I'm showing you. The way you just talked is そんな."
+    },
+    {
+     "form": "どんな",
+     "why": null
+    },
+    {
+     "form": "同じ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2008670",
+  "word": "そうですね",
+  "reading": "そうですね",
+  "accent": null,
+  "means": "yes, that's right",
+  "hook": "そう, so, and ですね, isn't it: 'That's so, isn't it.' Said slowly, it buys you time to answer.",
+  "passage": "f98010bec3475e56",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "no",
+   "I'm sorry, excuse me",
+   "thank you, thanks"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "8f6591ecfede5094",
+   "start": 10,
+   "end": 15,
+   "answer": "そうですね",
+   "others": [
+    {
+     "form": "いいえ",
+     "why": null
+    },
+    {
+     "form": "すみません",
+     "why": null
+    },
+    {
+     "form": "ありがとう",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1628530",
+  "word": "これ",
+  "reading": "これ",
+  "accent": 0,
+  "means": "this, this one",
+  "hook": "こ is close to me: これ, this one, この, this, ここ, here.",
+  "passage": "9a1a0083ab19b732",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "that, it",
+   "that, that thing",
+   "which (of three or more)"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "96574e9c8eb24625",
+   "start": 0,
+   "end": 2,
+   "answer": "これ",
+   "others": [
+    {
+     "form": "それ",
+     "why": null
+    },
+    {
+     "form": "あれ",
+     "why": null
+    },
+    {
+     "form": "どれ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1420470",
+  "word": "知る",
+  "reading": "しる",
+  "accent": 0,
+  "means": "to find out, get to know",
+  "hook": "An arrow 矢 and a mouth 口: the answer shoots straight out, because you know. 知る (しる).",
+  "passage": "2491deff61a62176",
+  "wrong_readings": [
+   "でる",
+   "じる",
+   "くる"
+  ],
+  "wrong_meanings": [
+   "to understand",
+   "to teach, to tell",
+   "to remember, memorize"
+  ],
+  "mixed": [
+   {
+    "word": "わかる",
+    "reading": "わかる",
+    "means": "to understand",
+    "apart": "知っている is having the fact, わかる is seeing what it means: 名前を知っている, to know a name; 意味がわかる, to understand a meaning."
+   }
+  ],
+  "gap": {
+   "passage": "0212d8651a6f19f5",
+   "start": 0,
+   "end": 4,
+   "answer": "知りたい",
+   "others": [
+    {
+     "form": "わかりたい",
+     "why": "わかる is seeing what something means. Here you don't have the fact yet, so it's 知る."
+    },
+    {
+     "form": "教えたい",
+     "why": null
+    },
+    {
+     "form": "覚えたい",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1012480",
+  "word": "もう",
+  "reading": "もう",
+  "accent": 0,
+  "means": "already, now, any more",
+  "hook": "Cows in Japan say mō, not moo: 'Milk me already!' もう, already.",
+  "passage": "aaaa6bb0697079be",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "still; not yet",
+   "again, also",
+   "immediately, at once"
+  ],
+  "mixed": [
+   {
+    "word": "まだ",
+    "reading": "まだ",
+    "means": "still; not yet",
+    "apart": "もう says things have changed: もう食べた, I've already eaten. まだ says they haven't: まだ食べていない, I haven't eaten yet."
+   }
+  ],
+  "gap": {
+   "passage": "1b4ca94e155c6f90",
+   "start": 3,
+   "end": 5,
+   "answer": "もう",
+   "others": [
+    {
+     "form": "まだ",
+     "why": "まだ is 'still' or 'not yet'. Tom has gone, so it's もう."
+    },
+    {
+     "form": "また",
+     "why": null
+    },
+    {
+     "form": "すぐ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1010080",
+  "word": "はい",
+  "reading": "はい",
+  "accent": 1,
+  "means": "yes, that is correct",
+  "hook": "It sounds like 'hi', and you call it out when your name is read: はい, yes!",
+  "passage": "ce58242631204cb8",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "no",
+   "come on, well now",
+   "hey"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "08d676095ea163ed",
+   "start": 0,
+   "end": 2,
+   "answer": "はい",
+   "others": [
+    {
+     "form": "いいえ",
+     "why": null
+    },
+    {
+     "form": "さあ",
+     "why": null
+    },
+    {
+     "form": "ねえ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1596930",
+  "word": "確か",
+  "reading": "たしか",
+  "accent": 1,
+  "means": "sure, certain",
+  "hook": "There's a stone, 石, on the left of 確. Set in stone, so it's certain: 確か (たしか).",
+  "passage": "254850f462073527",
+  "wrong_readings": [
+   "しずか",
+   "たじか",
+   "だしか"
+  ],
+  "wrong_meanings": [
+   "certainly, it's true that",
+   "impossible, unreasonable",
+   "important, significant"
+  ],
+  "mixed": [
+   {
+    "word": "確かに",
+    "reading": "たしかに",
+    "means": "certainly, it's true that",
+    "apart": "確かだ is 'it's certain'. 確かに is 'certainly', and goes with what happens: 確かに見た, I certainly saw it."
+   }
+  ],
+  "gap": {
+   "passage": "0d94ad84ffe06191",
+   "start": 4,
+   "end": 6,
+   "answer": "確か",
+   "others": [
+    {
+     "form": "確かに",
+     "why": "確かに is 'certainly' and needs something to go with. Before です it's 確か."
+    },
+    {
+     "form": "無理",
+     "why": null
+    },
+    {
+     "form": "大切",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1343100",
+  "word": "ところ",
+  "reading": "ところ",
+  "accent": 3,
+  "means": "place, point, part",
+  "hook": "台所 (だいどころ), the kitchen, ends in it: ところ, a place.",
+  "passage": "eb3d5ad497870c22",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "railway station",
+   "store, shop",
+   "road, street, way"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "44f359790ea0953a",
+   "start": 8,
+   "end": 11,
+   "answer": "ところ",
+   "others": [
+    {
+     "form": "駅",
+     "why": null
+    },
+    {
+     "form": "店",
+     "why": null
+    },
+    {
+     "form": "道",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1008910",
+  "word": "どう",
+  "reading": "どう",
+  "accent": 1,
+  "means": "how",
+  "hook": "ど asks: どこ, where, どれ, which, どう, how.",
+  "passage": "9c513b451413cf43",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "where",
+   "when",
+   "who"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "4e1d882f114df5bc",
+   "start": 4,
+   "end": 6,
+   "answer": "どう",
+   "others": [
+    {
+     "form": "どこ",
+     "why": null
+    },
+    {
+     "form": "いつ",
+     "why": null
+    },
+    {
+     "form": "誰",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1338240",
+  "word": "出る",
+  "reading": "でる",
+  "accent": 1,
+  "means": "to go out, leave",
+  "hook": "出口 (でぐち), the exit, is the mouth 口 you go out by. 出る (でる) is to go out.",
+  "passage": "dfaaf8b0ac2e496a",
+  "wrong_readings": [
+   "しる",
+   "てる",
+   "つくる"
+  ],
+  "wrong_meanings": [
+   "to go in, come in",
+   "to return, to come home",
+   "to walk"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "0b32c2192b78a4c7",
+   "start": 4,
+   "end": 6,
+   "answer": "出て",
+   "others": [
+    {
+     "form": "入って",
+     "why": null
+    },
+    {
+     "form": "帰って",
+     "why": null
+    },
+    {
+     "form": "歩いて",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1605870",
+  "word": "よく",
+  "reading": "よく",
+  "accent": 1,
+  "means": "often, well",
+  "hook": "It comes from 良い (よい), good: よく is well, and also often.",
+  "passage": "90ebea0e9f0927b4",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "sometimes, occasionally",
+   "occasionally, once in a while",
+   "always, usually"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "30802d3f69775e59",
+   "start": 3,
+   "end": 5,
+   "answer": "よく",
+   "others": [
+    {
+     "form": "時々",
+     "why": null
+    },
+    {
+     "form": "たまに",
+     "why": null
+    },
+    {
+     "form": "いつも",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1579110",
+  "word": "今日",
+  "reading": "きょう",
+  "accent": 1,
+  "means": "today, this day",
+  "hook": "Today we're off to 京都 (Kyōto): 今日 (きょう), today.",
+  "passage": "e7f7dbb85e3b3ed3",
+  "wrong_readings": [
+   "きのう",
+   "きょ",
+   "ぎょう"
+  ],
+  "wrong_meanings": [
+   "tomorrow",
+   "yesterday",
+   "every day, daily"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "e432c6fd01a34f89",
+   "start": 0,
+   "end": 2,
+   "answer": "今日",
+   "others": [
+    {
+     "form": "明日",
+     "why": null
+    },
+    {
+     "form": "昨日",
+     "why": null
+    },
+    {
+     "form": "毎日",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1423310",
+  "word": "中",
+  "reading": "なか",
+  "accent": 1,
+  "means": "inside, among",
+  "hook": "A line right through the inside of a box: 中 (なか), inside.",
+  "passage": "1f78a72b458bdf2c",
+  "wrong_readings": [
+   "せなか",
+   "なが",
+   "なかみ"
+  ],
+  "wrong_meanings": [
+   "outside, exterior",
+   "on, on top, above, up",
+   "in front, before, ago"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "144b94f73e47d40f",
+   "start": 2,
+   "end": 3,
+   "answer": "中",
+   "others": [
+    {
+     "form": "外",
+     "why": null
+    },
+    {
+     "form": "上",
+     "why": null
+    },
+    {
+     "form": "前",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1521400",
+  "word": "僕",
+  "reading": "ぼく",
+  "accent": 1,
+  "means": "I, me",
+  "hook": "The boy looks up from his book: 僕 (ぼく)? Me?",
+  "passage": "715224bd93ff54f7",
+  "wrong_readings": [
+   "なか",
+   "ぼぐ",
+   "ほく"
+  ],
+  "wrong_meanings": [
+   "you",
+   "he, him",
+   "she, her"
+  ],
+  "mixed": [
+   {
+    "word": "俺",
+    "reading": "おれ",
+    "means": "I; me (rough)",
+    "apart": "Both are mostly men's words. 僕 is softer; 俺 is rough, for friends and family."
+   },
+   {
+    "word": "私",
+    "reading": "わたし",
+    "means": "I; me (anybody, polite)",
+    "apart": "私 is for anybody, and the polite choice at work. 僕 is mostly for men and boys, and more casual."
+   }
+  ],
+  "gap": {
+   "passage": "f64c1b3b85c794a5",
+   "start": 0,
+   "end": 1,
+   "answer": "僕",
+   "others": [
+    {
+     "form": "君",
+     "why": null
+    },
+    {
+     "form": "彼",
+     "why": null
+    },
+    {
+     "form": "彼女",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1315920",
+  "word": "時間",
+  "reading": "じかん",
+  "accent": 0,
+  "means": "time",
+  "hook": "時 is the hour, 間 the space between: from one hour to the next, 時間 (じかん), time.",
+  "passage": "335908e174dd1787",
+  "wrong_readings": [
+   "にんげん",
+   "じがん",
+   "しかん"
+  ],
+  "wrong_meanings": [
+   "when, the time when",
+   "clock, watch",
+   "money"
+  ],
+  "mixed": [
+   {
+    "word": "時",
+    "reading": "とき",
+    "means": "when, the time when",
+    "apart": "時間 is time you have, spend or run out of. 時 is when something happens: 子供の時, when I was a child."
+   }
+  ],
+  "gap": {
+   "passage": "69c0709c04263026",
+   "start": 0,
+   "end": 2,
+   "answer": "時間",
+   "others": [
+    {
+     "form": "時",
+     "why": "時 is when something happens. Time you have or don't have is 時間."
+    },
+    {
+     "form": "時計",
+     "why": null
+    },
+    {
+     "form": "お金",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1212250",
+  "word": "感じ",
+  "reading": "かんじ",
+  "accent": 0,
+  "means": "feeling, sense",
+  "hook": "It sounds just like 漢字 (かんじ). What feeling do they give you? 感じ (かんじ), a feeling.",
+  "passage": "ad540d485f8ab6ff",
+  "wrong_readings": [
+   "かんし",
+   "がんじ",
+   "かんち"
+  ],
+  "wrong_meanings": [
+   "sound, noise",
+   "smell, scent",
+   "flavor, flavour"
+  ],
+  "mixed": [
+   {
+    "word": "気持ち",
+    "reading": "きもち",
+    "means": "feeling, mood",
+    "apart": "感じ is the impression something gives you. 気持ち is how you feel inside, in your heart or your body."
+   }
+  ],
+  "gap": {
+   "passage": "aa303647b907c1ec",
+   "start": 15,
+   "end": 17,
+   "answer": "感じ",
+   "others": [
+    {
+     "form": "音",
+     "why": null
+    },
+    {
+     "form": "匂い",
+     "why": null
+    },
+    {
+     "form": "味",
+     "why": null
+    }
+   ]
+  }
+ }
+]
