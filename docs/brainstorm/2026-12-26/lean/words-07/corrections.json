@@ -1,0 +1,85 @@
+{
+  "kanji": {},
+  "words": [
+    {
+      "word": "逃げる",
+      "fault": "the gap is the page's sentence again (Tom was trying to escape, I tried to escape), and so is the third one listed",
+      "asked": null
+    },
+    {
+      "word": "静か",
+      "fault": "the gap is the page's sentence again (静かにして下さい, 静かにしなさい), and so is the third one listed",
+      "asked": null
+    },
+    {
+      "word": "わけ",
+      "fault": "そういうわけで does not mean \"so that's how it is\" (that is そういうわけだ) but \"that's why\"",
+      "mixed": [
+        {"word": "理由", "reading": "りゆう", "means": "reason", "apart": "理由 is the reason itself, and a bit formal. わけ is how it all hangs together: そういうわけで, that's why."},
+        {"word": "はず", "reading": "はず", "means": "should be, is expected to", "apart": "はず is what you expect: 来るはず, he should come. わけ is why it is so."}
+      ]
+    },
+    {
+      "word": "少年",
+      "fault": "the gap is nearly the page's sentence (アメリカの少年です, イギリスの少年ではありません), and so is the other one listed",
+      "asked": null
+    },
+    {
+      "word": "スマホ",
+      "fault": "the gap is nearly the page's sentence (スマホ持ってないの, スマホは持ってる？), and so is the third one listed",
+      "asked": null
+    },
+    {
+      "word": "ばか",
+      "fault": "the gap is nearly the page's sentence (I'm not stupid, Tom isn't stupid), and so is the third one listed",
+      "asked": null
+    },
+    {
+      "word": "生徒",
+      "fault": "the gap is nearly the page's sentence (トムは生徒です, ジョンはいい生徒です), and so is the other one listed",
+      "asked": null
+    },
+    {
+      "word": "姉",
+      "fault": "お姉さん is not always the word for someone else's sister: the gap itself has 彼は姉が３人います. The gap is also close to the page's sentence (having or not having an older sister)",
+      "shown": 2,
+      "asked": 7,
+      "mixed": [{"word": "お姉さん", "reading": "おねえさん", "means": "older sister (polite)", "apart": "Telling others about your own sister, you say 姉. お姉さん is for calling her, and for speaking politely of someone else's."}]
+    },
+    {
+      "word": "気がつく",
+      "fault": "the gap is nearly the page's sentence (noticing someone go out, 出て行くのに気がつく), and so is the third one listed",
+      "asked": null
+    },
+    {
+      "word": "残す",
+      "fault": "\"to leave\" alone reads as to go away",
+      "means": "to leave behind, to leave for later"
+    },
+    {
+      "word": "打つ",
+      "fault": "\"send\" alone is not what 打つ means: it is only typing a message and sending it off",
+      "means": "to hit; to type"
+    },
+    {
+      "word": "散歩",
+      "fault": "the gap is nearly the page's sentence (散歩しませんか, 散歩しましょう), and so is the third one listed",
+      "asked": null
+    },
+    {
+      "word": "で",
+      "fault": "the particle has lessons of its own: only the で that opens a sentence is taught here",
+      "means": "so, and (opening a sentence)"
+    },
+    {
+      "word": "つい",
+      "fault": "wrong use of つい in the hook: it goes with what you do, not with a packet being empty",
+      "hook": "Just one more biscuit, and つい you've eaten the whole packet. It was full just now, ついさっき."
+    },
+    {
+      "word": "必ず",
+      "fault": "the gap asks for \"without fail\", for one single time, and the page gives only \"always, without exception\"",
+      "means": "without fail, always"
+    }
+  ]
+}

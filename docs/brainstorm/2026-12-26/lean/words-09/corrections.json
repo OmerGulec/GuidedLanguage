@@ -1,0 +1,47 @@
+{
+  "kanji": {},
+  "words": [
+    {
+      "word": "こんばんは",
+      "left_out": "every sentence has 今晩は, 'this evening' with the particle は; none has the greeting"
+    },
+    {
+      "word": "空く",
+      "left_out": "the sentences are about doors, windows, boxes and shops coming open, which is 開く; 空く is to become empty, vacant or free, and no sentence has that"
+    },
+    {
+      "word": "だいぶ",
+      "fault": "だいぶ isn't always a change from before (だいぶ被害があった, だいぶ前)",
+      "mixed": [{"word": "とても", "reading": "とても", "means": "very", "apart": "とても is a plain 'very': とても大きい. だいぶ is 'quite a lot', most often of how far a thing has changed: だいぶ良くなった."}]
+    },
+    {
+      "word": "悩む",
+      "fault": "the line gives choices to 迷う alone, but 悩む is said of a hard choice too (どちらを買うか悩む)",
+      "mixed": [{"word": "迷う", "reading": "まよう", "means": "to lose your way; to be torn between choices", "apart": "迷う is being lost, on the road or between choices. 悩む is being troubled: by a headache, a worry, or a choice that weighs on you."}]
+    },
+    {
+      "word": "弾く",
+      "fault": "'to play' alone reads as playing a game (遊ぶ); and the gap is nearly the page's sentence, 私はショパンを弾く, as is the third one listed",
+      "means": "to play (piano, guitar)",
+      "asked": null
+    },
+    {
+      "word": "血",
+      "fault": "the gap's English is the page's but for the subject, 'can't stand the sight of blood', and so is the third one's",
+      "asked": null
+    },
+    {
+      "word": "重要",
+      "fault": "大切 isn't only what you hold dear and look after: 大切な会議 and 約束を守ることが大切だ are ordinary",
+      "mixed": [
+        {"word": "大切", "reading": "たいせつ", "means": "important, dear", "apart": "大切 is important because you care about it, like family or a promise; 重要 is important because much hangs on it, like a clue or a decision."},
+        {"word": "大事", "reading": "だいじ", "means": "important, precious", "apart": "大事 is the everyday word, for feelings and facts alike; 重要 is cooler, at home in news and work."}
+      ]
+    },
+    {
+      "word": "風",
+      "fault": "ふ, given as a wrong reading, is a real reading of 風 (お風呂, 風情)",
+      "wrong_readings": ["ぶう", "ふん", "ほう"]
+    }
+  ]
+}

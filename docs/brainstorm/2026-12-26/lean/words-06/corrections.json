@@ -1,0 +1,19 @@
+{
+  "kanji": {},
+  "words": [
+    {"word": "会社", "fault": "がいしゃ is a real reading of 会社, in 株式会社 (かぶしきがいしゃ)", "wrong_readings": ["しゃかい", "かいじゃ", "きかい"]},
+    {"word": "以前", "fault": "the gap is nearly the page's sentence (been to a place before), and so are all three listed", "asked": null},
+    {"word": "当然", "fault": "the page's sentence and the gap have the same frame, …のは当然", "shown": 5},
+    {"word": "いえいえ", "fault": "the page's sentence holds いやいや, not this word; only sentence 1 has いえいえ, so it goes on the page and no gap is left", "shown": 1, "asked": null},
+    {"word": "生まれる", "fault": "the gap is the page's sentence with another place, and so are all three listed", "asked": null},
+    {"word": "事件", "fault": "'event' misleads: a festival or a party is not a 事件", "means": "incident, affair, case"},
+    {"word": "作品", "fault": "the English of the page's sentence, 'attributed to Picasso', doesn't show the word", "shown": 1},
+    {"word": "一体", "fault": "'on earth' alone reads as a place; the hook leads to いたい, which is one of the wrong readings", "means": "(what, who, why) on earth", "hook": "Stub your toe and it's 痛い (いたい); hop on it, っ, and it's 一体 (いったい): what on earth was that?"},
+    {"word": "準備", "fault": "the gap is nearly the page's sentence (準備ができる, to be ready), and so are all three listed", "asked": null},
+    {"word": "手紙", "fault": "書き続ける is not 'has been writing'; sentence 2 has the same words with English that fits", "shown": 2},
+    {"word": "駅", "fault": "the gap is nearly the page's sentence (went to the station), and so are all three listed", "asked": null},
+    {"word": "種類", "fault": "ある種類 is 'a certain kind', not 'that kind'", "shown": 2},
+    {"word": "始まる", "fault": "the page's sentence and the gap both ask when something starts", "shown": 2},
+    {"word": "お酒", "fault": "the page's sentence says 'sake', which the hook has just said is too narrow", "shown": 2, "asked": 1}
+  ]
+}

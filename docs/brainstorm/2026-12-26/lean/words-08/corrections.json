@@ -1,0 +1,87 @@
+{
+  "kanji": {},
+  "words": [
+    {
+      "word": "う",
+      "left_out": "the sentences have うさぎ (兎, うさぎ, ウサギ), not う; the page would teach う as the word for rabbit"
+    },
+    {
+      "word": "おかしい",
+      "fault": "変 does not always need な or だ (変です, 変に), and either will not always do for strange",
+      "mixed": [
+        {"word": "面白い", "reading": "おもしろい", "means": "interesting, fun", "apart": "面白い: you enjoy it and want more. おかしい: something is off, so you frown, or laugh."},
+        {"word": "変", "reading": "へん", "means": "strange", "apart": "Both say something is strange, but only おかしい can also mean it makes you laugh. Before a noun 変 takes な: 変な人."}
+      ]
+    },
+    {
+      "word": "古い",
+      "fault": "古い is not only for things: 古い友達 is an old friend",
+      "mixed": [
+        {"word": "年上", "reading": "としうえ", "means": "older (of a person)", "apart": "Books, cars and houses are 古い, but 古い never gives a person's age. Somebody older than you is 年上."}
+      ]
+    },
+    {
+      "word": "より",
+      "fault": "ほど needs a \"not\" only in a comparison (死ぬほど has none)",
+      "why": {"ほど": "In a comparison ほど needs a \"not\" after it: 私のほど大きくない, not as big as mine."}
+    },
+    {
+      "word": "時々",
+      "fault": "\"time and time\" says often in English, which is the wrong choice よく",
+      "hook": "時 is time, and 々 repeats it: a time here, a time there, 時々 (ときどき), sometimes."
+    },
+    {
+      "word": "面倒",
+      "fault": "めんど is really said (めんどくさい)",
+      "wrong_readings": ["まじめ", "めんとう", "めいどう"]
+    },
+    {
+      "word": "思い",
+      "fault": "sentences 1 and 2 have the verb 思う (思いもしない), not the noun; only 3 has the noun, so it goes on the page and none is left to ask",
+      "shown": 3,
+      "asked": null
+    },
+    {
+      "word": "どうしても",
+      "fault": "\"after all\" in sentence 3 misleads about どうしても; 1 and 2 are the same sentence but for the country, so none is left to ask",
+      "shown": 1,
+      "asked": null
+    },
+    {
+      "word": "利用",
+      "fault": "sentence 2 has wrong Japanese: 好きのように for 好きなように",
+      "shown": 1
+    },
+    {
+      "word": "公園",
+      "fault": "the gap is nearly the page's sentence (公園に行く, 公園に行きなさい), and sentence 1 is not fit to use",
+      "asked": null
+    },
+    {
+      "word": "後ろ",
+      "fault": "the gap is nearly the page's sentence (I'm behind you, I'm behind him), and so is the third",
+      "asked": null
+    },
+    {
+      "word": "久しぶり",
+      "fault": "the gap is nearly the page's sentence (お久しぶりです), and so is the third; ひさぶり is an old variant of the word, so not safe as a wrong reading",
+      "asked": null,
+      "wrong_readings": ["ひさしふり", "きゅうしぶり", "ひざしぶり"]
+    },
+    {
+      "word": "仕方ない",
+      "fault": "the gap is the page's sentence in the past; sentence 3 means \"there's no point\", not the page's meaning",
+      "asked": null
+    },
+    {
+      "word": "違い",
+      "fault": "the gap is nearly the page's sentence (違いがわからない, 違いが分かりますか), and the English of sentence 3 misleads",
+      "asked": null
+    },
+    {
+      "word": "休み",
+      "fault": "the gap is nearly the page's sentence (今日は休みです, 今日は休みじゃなかったの), and so is the second",
+      "asked": null
+    }
+  ]
+}

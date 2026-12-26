@@ -1,0 +1,831 @@
+{
+  "kanji": {
+    "遅": {"means": "slow, late", "word": "遅刻", "reading": "ちこく", "word_means": "being late"},
+    "逃": {"means": "to escape", "word": "逃げる", "reading": "にげる", "word_means": "to run away"},
+    "静": {"means": "quiet, still", "word": "静か", "reading": "しずか", "word_means": "quiet"},
+    "可": {"means": "possible, allowed", "word": "可能", "reading": "かのう", "word_means": "possible"},
+    "能": {"means": "ability", "word": "能力", "reading": "のうりょく", "word_means": "ability"},
+    "成": {"means": "to become, to turn out", "word": "成長", "reading": "せいちょう", "word_means": "growth"},
+    "功": {"means": "achievement", "word": "成功", "reading": "せいこう", "word_means": "success"},
+    "不": {"means": "not, un-", "word": "不安", "reading": "ふあん", "word_means": "anxiety, unease"},
+    "議": {"means": "discussion", "word": "会議", "reading": "かいぎ", "word_means": "meeting"},
+    "形": {"means": "shape, form", "word": "人形", "reading": "にんぎょう", "word_means": "doll"},
+    "詳": {"means": "detailed", "word": "詳細", "reading": "しょうさい", "word_means": "details"},
+    "想": {"means": "thought, idea", "word": "予想", "reading": "よそう", "word_means": "expectation"},
+    "像": {"means": "image, figure", "word": "画像", "reading": "がぞう", "word_means": "image, picture"},
+    "敗": {"means": "defeat", "word": "失敗", "reading": "しっぱい", "word_means": "failure"},
+    "花": {"means": "flower", "word": "花火", "reading": "はなび", "word_means": "fireworks"},
+    "突": {"means": "to thrust; sudden", "word": "突然", "reading": "とつぜん", "word_means": "suddenly"},
+    "機": {"means": "machine; chance", "word": "飛行機", "reading": "ひこうき", "word_means": "airplane"},
+    "念": {"means": "thought, feeling", "word": "記念", "reading": "きねん", "word_means": "commemoration"},
+    "録": {"means": "to record", "word": "録音", "reading": "ろくおん", "word_means": "sound recording"},
+    "親": {"means": "parent; close", "word": "両親", "reading": "りょうしん", "word_means": "parents"},
+    "身": {"means": "body, self", "word": "出身", "reading": "しゅっしん", "word_means": "where one comes from"},
+    "徒": {"means": "pupil; on foot", "word": "生徒", "reading": "せいと", "word_means": "pupil"},
+    "限": {"means": "limit", "word": "限界", "reading": "げんかい", "word_means": "limit"},
+    "魚": {"means": "fish", "word": "金魚", "reading": "きんぎょ", "word_means": "goldfish"},
+    "別": {"means": "separate, different", "word": "特別", "reading": "とくべつ", "word_means": "special"},
+    "絵": {"means": "picture", "word": "絵本", "reading": "えほん", "word_means": "picture book"},
+    "姉": {"means": "older sister", "word": "お姉さん", "reading": "おねえさん", "word_means": "older sister"},
+    "週": {"means": "week", "word": "週末", "reading": "しゅうまつ", "word_means": "weekend"},
+    "許": {"means": "to allow, to forgive", "word": "許可", "reading": "きょか", "word_means": "permission"},
+    "識": {"means": "to know, to be aware", "word": "知識", "reading": "ちしき", "word_means": "knowledge"},
+    "研": {"means": "to polish, to study deeply", "word": "研究", "reading": "けんきゅう", "word_means": "research"},
+    "究": {"means": "to get to the bottom of", "word": "研究", "reading": "けんきゅう", "word_means": "research"},
+    "健": {"means": "healthy, sturdy", "word": "健康", "reading": "けんこう", "word_means": "health"},
+    "康": {"means": "healthy, at ease", "word": "健康", "reading": "けんこう", "word_means": "health"},
+    "打": {"means": "to hit", "word": "打つ", "reading": "うつ", "word_means": "to hit"},
+    "発": {"means": "to start, to send out", "word": "出発", "reading": "しゅっぱつ", "word_means": "departure"},
+    "伝": {"means": "to pass on", "word": "伝説", "reading": "でんせつ", "word_means": "legend"},
+    "腕": {"means": "arm", "word": "腕時計", "reading": "うでどけい", "word_means": "wristwatch"},
+    "怒": {"means": "angry", "word": "怒る", "reading": "おこる", "word_means": "to get angry"},
+    "野": {"means": "field; wild", "word": "野球", "reading": "やきゅう", "word_means": "baseball"},
+    "菜": {"means": "greens; side dish", "word": "野菜", "reading": "やさい", "word_means": "vegetable"},
+    "戦": {"means": "war, fight", "word": "戦争", "reading": "せんそう", "word_means": "war"},
+    "散": {"means": "to scatter", "word": "散歩", "reading": "さんぽ", "word_means": "a walk"},
+    "園": {"means": "garden, grounds", "word": "公園", "reading": "こうえん", "word_means": "park"},
+    "喜": {"means": "joy, to be glad", "word": "喜ぶ", "reading": "よろこぶ", "word_means": "to be glad"},
+    "減": {"means": "to go down, less", "word": "減る", "reading": "へる", "word_means": "to decrease"},
+    "川": {"means": "river", "word": "川", "reading": "かわ", "word_means": "river"},
+    "冷": {"means": "cold, cool", "word": "冷蔵庫", "reading": "れいぞうこ", "word_means": "refrigerator"},
+    "台": {"means": "stand, platform (only a sound in 台風)", "word": "台所", "reading": "だいどころ", "word_means": "kitchen"},
+    "故": {"means": "mishap, cause; former", "word": "事故", "reading": "じこ", "word_means": "accident"},
+    "攻": {"means": "to attack, to go at", "word": "攻撃", "reading": "こうげき", "word_means": "attack"},
+    "撃": {"means": "to strike", "word": "攻撃", "reading": "こうげき", "word_means": "attack"},
+    "深": {"means": "deep", "word": "深夜", "reading": "しんや", "word_means": "late at night"},
+    "歌": {"means": "song, to sing", "word": "歌手", "reading": "かしゅ", "word_means": "singer"},
+    "授": {"means": "to hand down, to teach", "word": "教授", "reading": "きょうじゅ", "word_means": "professor"},
+    "業": {"means": "work; studies", "word": "卒業", "reading": "そつぎょう", "word_means": "graduation"},
+    "天": {"means": "sky, heaven", "word": "天気", "reading": "てんき", "word_means": "weather"},
+    "耳": {"means": "ear", "word": "耳", "reading": "みみ", "word_means": "ear"},
+    "助": {"means": "to help", "word": "助ける", "reading": "たすける", "word_means": "to help, to save"},
+    "描": {"means": "to draw", "word": "描く", "reading": "えがく", "word_means": "to draw"},
+    "途": {"means": "way, route", "word": "途中", "reading": "とちゅう", "word_means": "on the way"},
+    "捨": {"means": "to throw away", "word": "捨てる", "reading": "すてる", "word_means": "to throw away"}
+  },
+  "words": [
+    {
+      "word": "当たる",
+      "hook": "An アタック (attack) that lands 当たる (あたる): it hits. So does a good guess, or a lottery ticket.",
+      "shown": 2,
+      "asked": 3,
+      "means": "to hit; to be right (of a guess)", "wrong": ["外れる", "間違う", "負ける"],
+      "answer": "当たって",
+      "forms": ["外れて", "間違って", "負けて"],
+      "wrong_means": {"外れる": "to miss, be wide of the mark"},
+      "wrong_readings": ["あだる", "あてる", "とうたる"]
+    },
+    {
+      "word": "遅い",
+      "hook": "Oh, so slow: 遅い (おそい). And whoever is slow is late.",
+      "shown": 5,
+      "asked": 3,
+      "mixed": [{"word": "遅れる", "reading": "おくれる", "means": "to be late (for a set time)", "apart": "遅い describes: slow, or late. 遅れる is a verb: to miss the set time, 電車に遅れる."}],
+      "wrong": ["早い", "遠い", "忙しい"],
+      "answer": "遅く",
+      "forms": ["早く", "遠く", "忙しく"]
+    },
+    {
+      "word": "逃げる",
+      "hook": "Knees up and run: 逃げる (にげる), to get away.",
+      "shown": 2,
+      "asked": 3,
+      "wrong": ["隠れる", "追いかける", "戻る"],
+      "answer": "逃げよう",
+      "forms": ["隠れよう", "追いかけよう", "戻ろう"]
+    },
+    {
+      "word": "静か",
+      "hook": "静岡 (しずおか), Shizuoka, is written \"quiet hill\". 静か (しずか) is quiet.",
+      "shown": 3,
+      "asked": 2,
+      "wrong": ["にぎやか", "きれい", "元気"]
+    },
+    {
+      "word": "可能性",
+      "hook": "可能 (かのう) is possible, and 性 (せい) works like -ity: possibil-ity.",
+      "wrong": ["必要", "理由", "予定"]
+    },
+    {
+      "word": "電車",
+      "hook": "The でん of 電話 (でんわ), phone, is electricity. Give it wheels, 車 (しゃ): an electric train.",
+      "shown": 3,
+      "asked": 1,
+      "wrong": ["バス", "飛行機", "船"]
+    },
+    {
+      "word": "わけ",
+      "hook": "分ける (わける) is to sort things apart. Once they're sorted, you see the わけ, the reason.",
+      "shown": 5,
+      "asked": 8,
+      "mixed": [
+        {"word": "理由", "reading": "りゆう", "means": "reason", "apart": "理由 is the reason itself, and a bit formal. わけ is how it all hangs together: そういうわけで, so that's how it is."},
+        {"word": "はず", "reading": "はず", "means": "should be, is expected to", "apart": "はず is what you expect: 来るはず, he should come. わけ is why it is so."}
+      ],
+      "wrong": ["はず", "方法", "結果"]
+    },
+    {
+      "word": "成功",
+      "hook": "成 (せい) is to turn out, 功 (こう) a great deed: it came off! A success.",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["失敗", "成長", "卒業"]
+    },
+    {
+      "word": "不思議",
+      "hook": "Bulbasaur's Japanese name is フシギダネ. Say it aloud: 不思議だね (ふしぎだね), strange, isn't it?",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["残念", "当然", "簡単"],
+      "why": {"当然": "当然 is \"only natural\", so 当然ではない says the opposite: it was not to be expected."}
+    },
+    {
+      "word": "形",
+      "hook": "A doll, 人形 (にんぎょう), is a thing in the 形 (かたち), the shape, of a person.",
+      "shown": 2,
+      "asked": 3,
+      "wrong": ["大きさ", "重さ", "音"]
+    },
+    {
+      "word": "詳しい",
+      "hook": "Keep adding, 加える (くわえる), one fact after another, and it gets 詳しい (くわしい): detailed.",
+      "shown": 2,
+      "asked": 3,
+      "wrong": ["正しい", "厳しい", "難しい"]
+    },
+    {
+      "word": "少年",
+      "hook": "少 few, 年 years: a boy. The manga magazine 少年ジャンプ (しょうねんジャンプ) is made for him.",
+      "shown": 1,
+      "asked": 3,
+      "wrong": ["少女", "大人", "赤ちゃん"]
+    },
+    {
+      "word": "日",
+      "hook": "The first sound of 日曜日 (にちようび), Sunday. After a number it counts days: 十五日 (じゅうごにち).",
+      "shown": 1,
+      "asked": 2,
+      "wrong": ["年", "月", "時"],
+      "wrong_means": {"年": "year", "月": "month", "時": "hour, o'clock"}
+    },
+    {
+      "word": "わあ",
+      "hook": "Wow and わあ start with the same open mouth.",
+      "wrong": ["ねえ", "さあ", "うん"],
+      "answer": "わぁ",
+      "forms": ["ねぇ", "さぁ", "うん"],
+      "wrong_means": {"ねえ": "hey; right?", "さあ": "well now, come on"}
+    },
+    {
+      "word": "ラーメン",
+      "hook": null,
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["うどん", "カレー", "寿司"]
+    },
+    {
+      "word": "想像",
+      "hook": "An image, 像 (ぞう), that you think up, 想 (そう): 想像 (そうぞう), imagination.",
+      "shown": 3,
+      "asked": 1,
+      "wrong": ["説明", "理解", "経験"]
+    },
+    {
+      "word": "失敗",
+      "hook": "It leaves a sour taste. すっぱい is sour, 失敗 (しっぱい) is a failure.",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["成功", "心配", "約束"]
+    },
+    {
+      "word": "花",
+      "hook": "花見 (はなみ) is going out to see the cherry trees in 花 (はな), in flower.",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["木", "草", "鳥"]
+    },
+    {
+      "word": "突然",
+      "hook": "突く (つく) is to poke. A poke in the back, out of nowhere: 突然 (とつぜん), suddenly!",
+      "wrong": ["全然", "当然", "時々"]
+    },
+    {
+      "word": "スマホ",
+      "hook": "スマートフォン, smartphone, cut down to its スマ and a ホ.",
+      "wrong": ["パソコン", "カメラ", "時計"]
+    },
+    {
+      "word": "機会",
+      "hook": "The moment (機) you meet (会): take it! 機会 (きかい), a chance. A machine, 機械 (きかい), sounds the same.",
+      "shown": 2,
+      "asked": 5,
+      "mixed": [{"word": "可能性", "reading": "かのうせい", "means": "possibility, likelihood", "apart": "機会 is a chance you get and can take. 可能性 is how likely something is."}],
+      "wrong": ["可能性", "機械", "約束"],
+      "why": {"可能性": "可能性がない says it can't happen at all. Here only the right moment hasn't come yet."}
+    },
+    {
+      "word": "ばか",
+      "hook": "In kanji it's 馬鹿 (ばか): horse, deer. Can't tell which is which? ばか!",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["天才", "まじめ", "親切"]
+    },
+    {
+      "word": "残念",
+      "hook": "残 is left over, 念 a feeling: the feeling you're left with when it's called off. 残念 (ざんねん), a shame.",
+      "shown": 1,
+      "asked": null,
+      "wrong": ["簡単", "大切", "安全"]
+    },
+    {
+      "word": "パーティー",
+      "hook": null,
+      "wrong": ["会議", "試合", "旅行"]
+    },
+    {
+      "word": "記録",
+      "hook": "日記 (にっき), a diary, has the same 記 (き): write it down and keep it, a 記録 (きろく).",
+      "shown": 2,
+      "asked": 3,
+      "wrong": ["原因", "写真", "場所"]
+    },
+    {
+      "word": "親",
+      "hook": "親子丼 (おやこどん) is chicken and egg on rice: 親 (おや) is the parent, 子 (こ) the child.",
+      "shown": 3,
+      "asked": 1,
+      "wrong": ["子供", "先生", "友達"]
+    },
+    {
+      "word": "お話",
+      "hook": "話す (はなす) is to talk, and what you tell is an お話 (おはなし): a talk, a story.",
+      "shown": 3,
+      "asked": 1,
+      "wrong": ["歌", "音楽", "意見"]
+    },
+    {
+      "word": "自身",
+      "hook": "Your own (自) body (身), nobody else's: 自身 (じしん), your very self.",
+      "shown": 2,
+      "asked": 6,
+      "mixed": [{"word": "自分", "reading": "じぶん", "means": "oneself, myself", "apart": "自分 stands alone: 自分でする. 自身 nearly always leans on the word before it: 彼自身, he himself."}],
+      "wrong": ["自信", "全員", "他人"],
+      "wrong_means": {"全員": "everyone, all members"}
+    },
+    {
+      "word": "生徒",
+      "hook": "先生 (せんせい) and 生徒 (せいと) share a 生 (せい): one teaches, the other learns.",
+      "shown": 1,
+      "asked": 3,
+      "wrong": ["先生", "医者", "選手"]
+    },
+    {
+      "word": "人気",
+      "hook": "人 is people, 気 feelings. Where people's feelings go, there's 人気 (にんき): popularity.",
+      "shown": 3,
+      "asked": 1,
+      "wrong": ["元気", "本気", "病気"],
+      "wrong_means": {"本気": "seriousness, being in earnest"}
+    },
+    {
+      "word": "限り",
+      "hook": "Locked, and you've no 鍵 (かぎ), no key: this is as far as you go, the 限り (かぎり).",
+      "shown": 3,
+      "asked": 1,
+      "wrong": ["代わり", "つもり", "場合"]
+    },
+    {
+      "word": "実家",
+      "hook": "However far you move, your real (実) house (家) is your parents': 実家 (じっか).",
+      "shown": 1,
+      "asked": 3,
+      "wrong": ["近所", "会社", "学校"]
+    },
+    {
+      "word": "魚",
+      "hook": "さかな was once any food to go with 酒 (さけ), sake. Mostly that was fish, and the name stuck.",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["肉", "卵", "野菜"]
+    },
+    {
+      "word": "別",
+      "hook": "Splitting the bill, you say 別々で (べつべつで), separately: a different one for each of you.",
+      "shown": 1,
+      "asked": 8,
+      "mixed": [{"word": "他", "reading": "ほか", "means": "other, else", "apart": "他 is whatever else there is. 別 is one that's not the same as this. Often either will do."}],
+      "wrong": ["特別", "最初", "最後"]
+    },
+    {
+      "word": "まさか",
+      "hook": "The world turns upside down, 真っ逆さま (まっさかさま), and all you can say is まさか! No way!",
+      "shown": 3,
+      "asked": 1,
+      "wrong": ["きっと", "もちろん", "たぶん"]
+    },
+    {
+      "word": "食事",
+      "hook": "食 is eating, 事 a thing you do: what you do at noon and again at seven. 食事 (しょくじ), a meal.",
+      "shown": 2,
+      "asked": 3,
+      "wrong": ["散歩", "買い物", "勉強"]
+    },
+    {
+      "word": "絵",
+      "hook": "え? That's all you can say in front of a modern 絵 (え), a picture.",
+      "shown": 2,
+      "asked": 3,
+      "wrong": ["地図", "字", "本"]
+    },
+    {
+      "word": "姉",
+      "hook": "兄 (あに), older brother, and 姉 (あね), older sister, came before you, and あ comes first in the kana.",
+      "shown": 1,
+      "asked": 6,
+      "mixed": [{"word": "お姉さん", "reading": "おねえさん", "means": "older sister (polite)", "apart": "Telling others about your own sister, you say 姉. お姉さん is for calling her, and for someone else's."}],
+      "wrong": ["妹", "兄", "弟"]
+    },
+    {
+      "word": "ん",
+      "hook": "Mouth shut, a hum through the nose: ん. Rising, it's huh? Falling, it's uh-huh.",
+      "shown": 4,
+      "asked": null,
+      "means": "huh?; uh-huh, yeah",
+      "wrong": ["ううん", "ねえ", "さあ"],
+      "wrong_means": {"ううん": "no, uh-uh", "ねえ": "hey; right?", "さあ": "well now, come on"}
+    },
+    {
+      "word": "週間",
+      "hook": "週 (しゅう) is week, 間 (かん) a stretch of time: 一週間 (いっしゅうかん) is one week long.",
+      "wrong": ["時間", "年間", "分"],
+      "wrong_means": {"時間": "hour; time", "年間": "year (long)", "分": "minute"}
+    },
+    {
+      "word": "ビール",
+      "hook": "Stretch the ビー or you'll be ordering a building: ビール is beer, ビル a building.",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["ワイン", "コーヒー", "ジュース"]
+    },
+    {
+      "word": "許す",
+      "hook": "緩い (ゆるい) is loose. Loosen up a little and 許す (ゆるす): forgive, or allow.",
+      "shown": 1,
+      "asked": 3,
+      "wrong": ["信じる", "助ける", "叱る"],
+      "answer": "許して",
+      "forms": ["信じて", "助けて", "叱って"]
+    },
+    {
+      "word": "身",
+      "hook": "The み of 刺身 (さしみ), sashimi, is the flesh of the fish. Your own 身 (み) is you.",
+      "shown": 6,
+      "asked": 5,
+      "means": "oneself, one's person; body",
+      "wrong": ["心", "顔", "家"],
+      "why": {"家": "That would be something at his house. What happens to a person happens to their 身."}
+    },
+    {
+      "word": "しかも",
+      "hook": "Rabbits ate your garden. しかも, what's more, 鹿も (しかも): the deer, too!",
+      "shown": 3,
+      "asked": 1,
+      "wrong": ["だから", "例えば", "つまり"]
+    },
+    {
+      "word": "意識",
+      "hook": "意 (い) is the mind, 識 (しき) is knowing: a mind that knows what's going on is awake, conscious.",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["記憶", "知識", "自信"]
+    },
+    {
+      "word": "研究",
+      "hook": "研 is to grind, 究 to get to the bottom: you grind away till you know. 研究 (けんきゅう), research.",
+      "shown": 2,
+      "asked": 3,
+      "wrong": ["仕事", "練習", "旅行"]
+    },
+    {
+      "word": "現在",
+      "hook": "現 is to show, 在 to be there: what's here before your eyes, 現在 (げんざい), the present.",
+      "shown": 3,
+      "asked": 1,
+      "wrong": ["過去", "将来", "昔"]
+    },
+    {
+      "word": "気がつく",
+      "hook": "Your 気 (き), your attention, sticks to something, つく: you notice it.",
+      "shown": 2,
+      "asked": 3,
+      "wrong": ["気に入る", "驚く", "慣れる"],
+      "answer": "気がつかなかった",
+      "forms": ["気に入らなかった", "驚かなかった", "慣れなかった"],
+      "wrong_readings": ["きがづく", "けがつく", "ぎがつく"]
+    },
+    {
+      "word": "残す",
+      "hook": "Too full? You 残す (のこす) some of it, and the 残り (のこり), the rest, is tomorrow's lunch.",
+      "shown": 3,
+      "asked": 2,
+      "wrong": ["連れる", "呼ぶ", "運ぶ"],
+      "answer": "残して",
+      "forms": ["連れて", "呼んで", "運んで"]
+    },
+    {
+      "word": "健康",
+      "hook": "Ken, 行こう (いこう), let's go! Ken runs every morning, for his 健康 (けんこう), his health.",
+      "shown": 1,
+      "asked": 3,
+      "wrong": ["幸せ", "平和", "安全"]
+    },
+    {
+      "word": "買い物",
+      "hook": "買う (かう), to buy, and 物 (もの), things: buying things, 買い物 (かいもの).",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["掃除", "洗濯", "料理"]
+    },
+    {
+      "word": "打つ",
+      "hook": "うっ! says whoever gets hit: 打つ (うつ), to hit. Keys get hit too, so it's also to type.",
+      "wrong": ["投げる", "教える", "直す"]
+    },
+    {
+      "word": "発生",
+      "hook": "発 is out, 生 is born: trouble is born and out it comes. 発生 (はっせい), an outbreak.",
+      "shown": 3,
+      "asked": 2,
+      "wrong": ["発見", "解決", "出発"]
+    },
+    {
+      "word": "伝える",
+      "hook": "Ivy, 蔦 (つた), creeps from house to house. So does the news you 伝える (つたえる), pass on.",
+      "shown": 3,
+      "asked": 1,
+      "wrong": ["答える", "覚える", "数える"],
+      "answer": "伝えられない",
+      "forms": ["答えられない", "覚えられない", "数えられない"]
+    },
+    {
+      "word": "死",
+      "hook": "四 (し), four, sounds just like 死 (し), death. Some Japanese hospitals have no room 4.",
+      "shown": 1,
+      "asked": 3,
+      "wrong": ["命", "病気", "夢"]
+    },
+    {
+      "word": "腕",
+      "hook": "腕立て (うでたて) are push-ups: twenty, and your 腕 (うで), your arms, give up.",
+      "shown": 3,
+      "asked": 1,
+      "wrong": ["足", "首", "肩"]
+    },
+    {
+      "word": "いつか",
+      "hook": "いつ is when, and か makes it some-: some-when, some day.",
+      "shown": 1,
+      "asked": 3,
+      "wrong": ["いつも", "今", "すぐ"]
+    },
+    {
+      "word": "怒る",
+      "hook": "起こる (おこる) is to happen. Something did, and now Mum will 怒る (おこる), get angry.",
+      "shown": 1,
+      "asked": 3,
+      "wrong": ["泣く", "笑う", "喜ぶ"],
+      "answer": "怒り",
+      "forms": ["泣き", "笑い", "喜び"]
+    },
+    {
+      "word": "変",
+      "hook": "A hen in a hat is 変 (へん): strange.",
+      "wrong": ["大変", "大切", "簡単"]
+    },
+    {
+      "word": "ござる",
+      "hook": "おはようございます, ありがとうございます: that ending is ござる, which is ある in its best suit.",
+      "shown": 5,
+      "asked": 6,
+      "wrong": ["おっしゃる", "なさる", "くださる"],
+      "answer": "ございます",
+      "forms": ["おっしゃいます", "なさいます", "くださいます"]
+    },
+    {
+      "word": "関わる",
+      "hook": "The 関 of 関係 (かんけい), connection: once you 関わる (かかわる), you're connected, you're in it.",
+      "shown": 1,
+      "asked": 3,
+      "wrong": ["変わる", "話す", "別れる"],
+      "answer": "関わりたくない",
+      "forms": ["変わりたくない", "話したくない", "別れたくない"]
+    },
+    {
+      "word": "野菜",
+      "hook": "野菜 (やさい) is やさしい, kind, to your body. Eat your vegetables.",
+      "wrong": ["果物", "魚", "肉"]
+    },
+    {
+      "word": "戦う",
+      "hook": "叩く (たたく) is to hit. Two people doing it to each other 戦う (たたかう): they fight.",
+      "means": "to fight; to make war",
+      "wrong": ["働く", "逃げる", "待つ"]
+    },
+    {
+      "word": "同時",
+      "hook": "同じ (おなじ), same, and 時 (とき), time: 同時 (どうじ), the same time.",
+      "wrong": ["最初", "最後", "簡単"]
+    },
+    {
+      "word": "散歩",
+      "hook": "散 is to scatter, 歩 a step: you scatter your steps about, going nowhere much. 散歩 (さんぽ), a stroll.",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["買い物", "食事", "旅行"]
+    },
+    {
+      "word": "回る",
+      "hook": "The local policeman is an お巡りさん (おまわりさん): he 回る (まわる), goes round and round.",
+      "shown": 1,
+      "asked": 3,
+      "wrong": ["止まる", "曲がる", "上る"]
+    },
+    {
+      "word": "学園",
+      "hook": "学 is learning, and 園 a garden, as in 公園 (こうえん), park. A garden of learning: 学園 (がくえん), a school.",
+      "shown": 1,
+      "asked": null,
+      "wrong": ["公園", "動物園", "図書館"]
+    },
+    {
+      "word": "喜ぶ",
+      "hook": "At New Year people eat 昆布 (こぶ), kelp, because 喜ぶ (よろこぶ), to be glad, ends in it.",
+      "shown": 3,
+      "asked": 1,
+      "wrong": ["怒る", "急ぐ", "泣く"],
+      "answer": "喜んで",
+      "forms": ["怒って", "急いで", "泣いて"]
+    },
+    {
+      "word": "スーパー",
+      "hook": "Nothing super about it: スーパー is a supermarket with the market cut off.",
+      "shown": 2,
+      "asked": null,
+      "wrong": ["デパート", "コンビニ", "レストラン"]
+    },
+    {
+      "word": "月",
+      "hook": "Monday is moon day in Japanese too: 月曜日 (げつようび). On its own, the moon is 月 (つき).",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["星", "太陽", "海"]
+    },
+    {
+      "word": "減る",
+      "hook": "Hungry? お腹が減った (おなかがへった): what was in your stomach has gone down. 減る (へる), to go down.",
+      "shown": 1,
+      "asked": 2,
+      "wrong": ["増える", "変わる", "戻る"],
+      "answer": "減って",
+      "forms": ["増えて", "変わって", "戻って"]
+    },
+    {
+      "word": "川",
+      "hook": "Three lines of water running downhill: 川 (かわ), a river.",
+      "shown": 3,
+      "asked": 2,
+      "wrong": ["海", "山", "森"]
+    },
+    {
+      "word": "で",
+      "hook": "それで, so, said in a hurry: で? So?",
+      "shown": 1,
+      "asked": 3,
+      "means": "so, and (opening a sentence); at, in, by, with (after a word)",
+      "wrong": ["でも", "または", "例えば"],
+      "why": {"でも": "でも is but. Nothing is being objected to here: you only ask what comes next."}
+    },
+    {
+      "word": "冷たい",
+      "hook": "So cold that your 爪 (つめ), your fingernails, are 痛い (いたい), sore: 冷たい (つめたい).",
+      "shown": 3,
+      "asked": 7,
+      "mixed": [{"word": "寒い", "reading": "さむい", "means": "cold (of weather)", "apart": "寒い is cold weather, or you shivering in it. 冷たい is a thing that's cold when you touch it, or a cold heart."}],
+      "wrong": ["寒い", "温かい", "甘い"],
+      "why": {"寒い": "寒い is for the weather and for how you feel in it. A drink is cold to the touch: 冷たい."},
+      "wrong_means": {"寒い": "cold (of weather)", "甘い": "sweet"},
+      "wrong_readings": ["れいたい", "ひえたい", "つめだい"]
+    },
+    {
+      "word": "一瞬",
+      "hook": "一 is one, 瞬 a blink: over in one blink, 一瞬 (いっしゅん).",
+      "shown": 8,
+      "asked": 2,
+      "mixed": [{"word": "瞬間", "reading": "しゅんかん", "means": "moment, instant", "apart": "一瞬 is how short it was. 瞬間 is the moment something happens: 見た瞬間, the moment I saw it."}],
+      "wrong": ["一生", "一日", "一晩"],
+      "wrong_means": {"一日": "one day"}
+    },
+    {
+      "word": "台風",
+      "hook": "Typhoon, nearly as it sounds: 台風 (たいふう), with 風, wind, at the end.",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["地震", "火事", "雷"]
+    },
+    {
+      "word": "別に",
+      "hook": "What's wrong? 別に (べつに). Any teenager's answer: nothing, not really.",
+      "shown": 4,
+      "asked": 2,
+      "mixed": [{"word": "特に", "reading": "とくに", "means": "especially", "apart": "特に can pick something out: 特に好き, I like it especially. 別に in this sense always goes with a \"not\", said or left out."}],
+      "means": "not really, not especially",
+      "wrong": ["本当に", "一緒に", "急に"], "wrong_means": {"急に": "suddenly"},
+      "why": {"本当に": "いや、本当に says \"no, honestly\". 別に is the shrug: nothing much."}
+    },
+    {
+      "word": "事故",
+      "hook": "自己 (じこ), the self, sounds the same. But after a 事故 (じこ), an accident, nobody blames themselves.",
+      "shown": 2,
+      "asked": 4,
+      "means": "accident",
+      "mixed": [{"word": "事件", "reading": "じけん", "means": "incident, (police) case", "apart": "A 事故 is something nobody meant, like a crash. A 事件 is a case, often a crime, that gets looked into."}],
+      "wrong": ["事件", "火事", "病気"],
+      "why": {"事件": "事件 is an incident or a case, often a crime. An accident is a 事故."},
+      "wrong_means": {"事件": "incident, (police) case"}
+    },
+    {
+      "word": "攻撃",
+      "hook": "The battle menu in a game: 攻撃 (こうげき), attack, or 逃げる (にげる), run away.",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["招待", "誤解", "発見"]
+    },
+    {
+      "word": "深い",
+      "hook": "ふかふか is soft and fluffy, like snow you sink into: 深い (ふかい), deep.",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["高い", "長い", "広い"],
+      "answer": "深く",
+      "forms": ["高く", "長く", "広く"]
+    },
+    {
+      "word": "合わせる",
+      "hook": "Before いただきます you put your palms together: 手を合わせる (てをあわせる).",
+      "shown": 1,
+      "asked": 3,
+      "means": "to put together; to match, adjust to",
+      "wrong": ["比べる", "伝える", "答える"],
+      "answer": "合わせます",
+      "forms": ["比べます", "伝えます", "答えます"],
+      "wrong_readings": ["あいわせる", "ごうわせる", "あうせる"]
+    },
+    {
+      "word": "事実",
+      "hook": "A thing (事) that is real (実): 事実 (じじつ), a fact.",
+      "wrong": ["理由", "名前", "結果"]
+    },
+    {
+      "word": "歌う",
+      "hook": "歌 (うた) is a song, and 歌う (うたう) is what you do with it at カラオケ.",
+      "wrong": ["踊る", "笑う", "話す"],
+      "answer": "歌って",
+      "forms": ["踊って", "笑って", "話して"]
+    },
+    {
+      "word": "授業",
+      "hook": "授 (じゅ) is to hand down, 業 (ぎょう) the studies: the teacher hands them to you in 授業 (じゅぎょう), class.",
+      "shown": 3,
+      "asked": 1,
+      "wrong": ["宿題", "試験", "仕事"]
+    },
+    {
+      "word": "大体",
+      "hook": "大 is big, 体 body: you have the bulk of it, the details can wait. 大体 (だいたい), roughly.",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["全く", "必ず", "たぶん"]
+    },
+    {
+      "word": "考え",
+      "hook": "考える (かんがえる) is to think. Drop the る and you hold the thought itself: 考え (かんがえ).",
+      "wrong": ["質問", "名前", "経験"]
+    },
+    {
+      "word": "天気",
+      "hook": "天 is the sky, 気 a mood: what mood is the sky in today? 天気 (てんき), the weather.",
+      "shown": 3,
+      "asked": 1,
+      "wrong": ["季節", "景色", "電気"]
+    },
+    {
+      "word": "耳",
+      "hook": "A み on the left, a み on the right: 耳 (みみ), your ears.",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["目", "口", "手"]
+    },
+    {
+      "word": "あたし",
+      "hook": "わたし with its first sound worn down, said mostly by women: あたし, I.",
+      "shown": 3,
+      "asked": 2,
+      "wrong": ["彼", "彼女", "みんな"]
+    },
+    {
+      "word": "もう少し",
+      "hook": "もう sounds a lot like \"more\", and 少し (すこし) is a little: a little more.",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["もう一度", "もうすぐ", "もう"]
+    },
+    {
+      "word": "空気",
+      "hook": "English reads the room, Japanese reads the air: 空気を読む (くうきをよむ).",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["風", "水", "電気"]
+    },
+    {
+      "word": "着く",
+      "hook": "付く (つく) is to touch, to stick. Your feet touch the platform, and you 着く (つく): you've arrived.",
+      "shown": 3,
+      "asked": 1,
+      "wrong": ["出る", "始まる", "起きる"]
+    },
+    {
+      "word": "助ける",
+      "hook": "助けて! (たすけて!) shouts someone in the water. To jump in after them is to 助ける (たすける).",
+      "shown": 1,
+      "asked": 5,
+      "mixed": [{"word": "手伝う", "reading": "てつだう", "means": "to help (with a job)", "apart": "手伝う is lending a hand with a job. 助ける is getting someone out of trouble: 助けて!, help!"}],
+      "wrong": ["呼ぶ", "待つ", "誘う"]
+    },
+    {
+      "word": "描く",
+      "hook": "It starts with 絵 (え), a picture: 描く (えがく), to draw one.",
+      "shown": 2,
+      "asked": 5,
+      "mixed": [{"word": "書く", "reading": "かく", "means": "to write", "apart": "書く is for words, 描く for pictures. Watch out: 描く can be read かく too."}],
+      "wrong": ["見る", "買う", "集める"]
+    },
+    {
+      "word": "やばい",
+      "hook": "Yeah, bye! It's やばい here: bad, dangerous, get out.",
+      "shown": 2,
+      "asked": 1,
+      "wrong": ["忙しい", "楽しい", "難しい"],
+      "answer": "ヤバそう",
+      "forms": ["忙しそう", "楽しそう", "難しそう"]
+    },
+    {
+      "word": "つい",
+      "hook": "Just one more biscuit, and つい the packet is empty. It was full just now, ついさっき.",
+      "shown": 1,
+      "asked": 5,
+      "means": "just (now, recently); without meaning to",
+      "mixed": [
+        {"word": "思わず", "reading": "おもわず", "means": "without thinking", "apart": "思わず is a reflex, before you can think, like a scream. つい is giving in, though you knew better."},
+        {"word": "うっかり", "reading": "うっかり", "means": "carelessly", "apart": "うっかり is a slip: you forgot, or weren't looking. つい is giving in, though you knew better."}
+      ],
+      "wrong": ["もっと", "やっと", "きっと"],
+      "why": {"きっと": "That only guesses: Tom must have been here. つい brings さっき closer: just a moment ago."}
+    },
+    {
+      "word": "必ず",
+      "hook": "You learned your かな. The kanji will come too, 必ず (かならず): without fail.",
+      "shown": 6,
+      "asked": 4,
+      "mixed": [
+        {"word": "きっと", "reading": "きっと", "means": "surely", "apart": "きっと is how sure you feel: surely he'll come. 必ず allows no exception: a promise, an order, a rule."},
+        {"word": "いつも", "reading": "いつも", "means": "always, usually", "apart": "いつも is how things go all the time. 必ず is without fail, even for a single time: 明日必ず."}
+      ],
+      "wrong": ["たぶん", "時々", "ゆっくり"],
+      "wrong_readings": ["ひつず", "かならす", "かなず"]
+    },
+    {
+      "word": "試験",
+      "hook": "試 (し) is to try out, 験 (けん) to see what comes of it. This time it's you: 試験 (しけん), an exam.",
+      "shown": 2,
+      "asked": 3,
+      "wrong": ["試合", "授業", "旅行"]
+    },
+    {
+      "word": "途中",
+      "hook": "途 (と) is the way, 中 (ちゅう) the middle: halfway there, 途中 (とちゅう), on the way.",
+      "shown": 3,
+      "asked": 5,
+      "wrong": ["近く", "最後", "隣"],
+      "wrong_means": {"近く": "nearby"}
+    },
+    {
+      "word": "捨てる",
+      "hook": "Gone stale? 捨てる (すてる), throw it away.",
+      "shown": 3,
+      "asked": 1,
+      "wrong": ["拾う", "洗う", "直す"],
+      "answer": "捨てた",
+      "forms": ["拾った", "洗った", "直した"]
+    }
+  ]
+}

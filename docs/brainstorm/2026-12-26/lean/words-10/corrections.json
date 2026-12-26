@@ -1,0 +1,34 @@
+{
+  "kanji": {},
+  "words": [
+    {
+      "word": "髪",
+      "fault": "ひげ is a beard as much as a moustache; the meaning given was one word in two spellings",
+      "wrong_means": {"ひげ": "beard, moustache"}
+    },
+    {
+      "word": "恥ずかしい",
+      "fault": "the gap asks for 'ashamed', which the page's meaning doesn't give",
+      "means": "embarrassing, embarrassed, ashamed"
+    },
+    {
+      "word": "当時",
+      "fault": "the gap is the page's sentence with another person and country (当時彼はアメリカにいた, 当時、私はカナダにいた), and the third listed one is the same again",
+      "asked": null
+    },
+    {
+      "word": "代",
+      "fault": "たい is a real reading of 代, as in 交代 (こうたい)",
+      "wrong_readings": ["じだい", "こだい", "だん"]
+    },
+    {
+      "word": "差す",
+      "fault": "the page's sentence is about the sun shining in, but the meaning gives only the umbrella",
+      "means": "to put up (an umbrella); to shine in"
+    },
+    {
+      "word": "さ",
+      "left_out": "the page teaches -ness (高さ), but every listed sentence has the particle さ (もちろんさ, お前さ, 俺さ)"
+    }
+  ]
+}
