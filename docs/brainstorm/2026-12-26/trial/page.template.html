@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>50 words (trial)</title>
+<title>Words to try (trial)</title>
 <style>/*STYLE*/
 	.drawing div { align-items: center; }
 	.drawing select { padding: 0.2em; border: 1px solid var(--ink-grey); background: var(--paper); color: var(--ink); font: inherit; }
@@ -105,7 +105,7 @@
 			body = `<div class="stack">${card.ask}${lists}</div>`;
 			actions = stage === 'recall' ? [['Show choices', 'Enter'], ["I don't know", 'd', true]] : [["I don't know", 'd', true]];
 		}
-		page.innerHTML = `<header><h1>Reviews</h1><span class="label">missed ${word.missed} of ${word.asked}</span></header><div class="progress"><div style="width:${(100 * place) / QUEUE.length}%"></div></div><div class="content">${body}</div>${actions ? keys(actions) : ''}`;
+		page.innerHTML = `<header><h1>Reviews</h1><span class="label">${word.asked ? `missed ${word.missed} of ${word.asked}` : `${QUEUE.length - place} left`}</span></header><div class="progress"><div style="width:${(100 * place) / QUEUE.length}%"></div></div><div class="content">${body}</div>${actions ? keys(actions) : ''}`;
 		strip.innerHTML = `<span class="grey">Trial, not the app</span><select aria-label="Word">${WORDS.map((w, n) => `<option value="${n}" ${n === at ? 'selected' : ''}>${n + 1} ${w.word}</option>`).join('')}</select><button type="button" data-key="x">${flagged.has(word.word) ? 'Unflag' : 'Flag'} this word (x)</button>${flagged.size ? `<span>Flagged: <span lang="ja">${[...flagged].join('、')}</span></span>` : ''}`;
 	}
 

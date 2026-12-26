@@ -30,6 +30,20 @@ def printed(text: str, ruby: list[tuple[int, int, str]], start: int, end: int, m
     return run(0, start) + marked + run(end, len(text))
 
 
+def write_page(shown: list[dict[str, object]], path: Path) -> None:
+    drawing = (HERE.parent / "word-round.html").read_text(encoding="utf-8")
+    style = re.search(r"<style>.*?</style>", drawing, re.DOTALL)
+    if style is None:
+        raise ValueError("word-round.html has lost its style")
+    page = (
+        (HERE / "page.template.html")
+        .read_text(encoding="utf-8")
+        .replace("/*STYLE*/", style[0].removeprefix("<style>").removesuffix("</style>"))
+        .replace("/*WORDS*/", json.dumps(shown, ensure_ascii=False).replace("</", "<\\/"))
+    )
+    path.write_text(page, encoding="utf-8", newline="\n")
+
+
 def main() -> None:
     words = json.loads((HERE / "words.json").read_text(encoding="utf-8"))
     entries = json.loads((HERE / "entries.json").read_text(encoding="utf-8"))
@@ -82,17 +96,7 @@ def main() -> None:
             }
         shown.append(item)
 
-    drawing = (HERE.parent / "word-round.html").read_text(encoding="utf-8")
-    style = re.search(r"<style>.*?</style>", drawing, re.DOTALL)
-    if style is None:
-        raise ValueError("word-round.html has lost its style")
-    page = (
-        (HERE / "page.template.html")
-        .read_text(encoding="utf-8")
-        .replace("/*STYLE*/", style[0].removeprefix("<style>").removesuffix("</style>"))
-        .replace("/*WORDS*/", json.dumps(shown, ensure_ascii=False).replace("</", "<\\/"))
-    )
-    (HERE / "trial.html").write_text(page, encoding="utf-8", newline="\n")
+    write_page(shown, HERE / "trial.html")
     print(len(shown), "words,", sum(w["gap"] is not None for w in shown), "with a gap question")
 
 

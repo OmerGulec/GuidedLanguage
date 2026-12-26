@@ -1,0 +1,719 @@
+{
+ "kanji": {
+  "見": {
+   "means": "to see, to look",
+   "word": "見る",
+   "reading": "みる",
+   "word_means": "to see"
+  },
+  "男": {
+   "means": "man, male",
+   "word": "男の子",
+   "reading": "おとこのこ",
+   "word_means": "boy"
+  },
+  "世": {
+   "means": "world, generation",
+   "word": "世界",
+   "reading": "せかい",
+   "word_means": "the world"
+  },
+  "界": {
+   "means": "world, limits",
+   "word": "世界",
+   "reading": "せかい",
+   "word_means": "the world"
+  },
+  "入": {
+   "means": "to go in, to put in",
+   "word": "入る",
+   "reading": "はいる",
+   "word_means": "to go in"
+  },
+  "場": {
+   "means": "place",
+   "word": "場所",
+   "reading": "ばしょ",
+   "word_means": "place"
+  },
+  "所": {
+   "means": "place",
+   "word": "台所",
+   "reading": "だいどころ",
+   "word_means": "kitchen"
+  },
+  "猫": {
+   "means": "cat",
+   "word": "猫",
+   "reading": "ねこ",
+   "word_means": "cat"
+  },
+  "頑": {
+   "means": "stubborn",
+   "word": "頑張る",
+   "reading": "がんばる",
+   "word_means": "to do your best"
+  },
+  "苦": {
+   "means": "bitter, suffering",
+   "word": "苦い",
+   "reading": "にがい",
+   "word_means": "bitter"
+  },
+  "手": {
+   "means": "hand",
+   "word": "手",
+   "reading": "て",
+   "word_means": "hand"
+  },
+  "勉": {
+   "means": "effort",
+   "word": "勉強",
+   "reading": "べんきょう",
+   "word_means": "study"
+  },
+  "強": {
+   "means": "strong, force",
+   "word": "強い",
+   "reading": "つよい",
+   "word_means": "strong"
+  },
+  "過": {
+   "means": "to go past, too far",
+   "word": "過ぎる",
+   "reading": "すぎる",
+   "word_means": "to go past"
+  },
+  "聞": {
+   "means": "to hear, to ask",
+   "word": "聞く",
+   "reading": "きく",
+   "word_means": "to hear, to ask"
+  },
+  "冬": {
+   "means": "winter",
+   "word": "冬",
+   "reading": "ふゆ",
+   "word_means": "winter"
+  },
+  "漫": {
+   "means": "free, rambling",
+   "word": "漫画",
+   "reading": "まんが",
+   "word_means": "manga, comic"
+  },
+  "画": {
+   "means": "picture, plan",
+   "word": "映画",
+   "reading": "えいが",
+   "word_means": "movie"
+  },
+  "少": {
+   "means": "few, a little; young",
+   "word": "少し",
+   "reading": "すこし",
+   "word_means": "a little"
+  },
+  "引": {
+   "means": "to pull",
+   "word": "引く",
+   "reading": "ひく",
+   "word_means": "to pull"
+  },
+  "泣": {
+   "means": "to cry",
+   "word": "泣く",
+   "reading": "なく",
+   "word_means": "to cry"
+  },
+  "大": {
+   "means": "big",
+   "word": "大きい",
+   "reading": "おおきい",
+   "word_means": "big"
+  },
+  "女": {
+   "means": "woman, female",
+   "word": "女の子",
+   "reading": "おんなのこ",
+   "word_means": "girl"
+  },
+  "送": {
+   "means": "to send, to see off",
+   "word": "送る",
+   "reading": "おくる",
+   "word_means": "to send"
+  },
+  "扉": {
+   "means": "door",
+   "word": "扉",
+   "reading": "とびら",
+   "word_means": "door"
+  },
+  "月": {
+   "means": "moon, month",
+   "word": "月",
+   "reading": "つき",
+   "word_means": "moon"
+  },
+  "正": {
+   "means": "right, correct",
+   "word": "正しい",
+   "reading": "ただしい",
+   "word_means": "right, correct"
+  },
+  "直": {
+   "means": "straight, direct; to put right",
+   "word": "直す",
+   "reading": "なおす",
+   "word_means": "to fix"
+  },
+  "飛": {
+   "means": "to fly, to jump",
+   "word": "飛行機",
+   "reading": "ひこうき",
+   "word_means": "airplane"
+  },
+  "季": {
+   "means": "season",
+   "word": "季節",
+   "reading": "きせつ",
+   "word_means": "season"
+  },
+  "節": {
+   "means": "season, joint; to hold back",
+   "word": "季節",
+   "reading": "きせつ",
+   "word_means": "season"
+  },
+  "夏": {
+   "means": "summer",
+   "word": "夏",
+   "reading": "なつ",
+   "word_means": "summer"
+  },
+  "休": {
+   "means": "rest, time off",
+   "word": "休み",
+   "reading": "やすみ",
+   "word_means": "day off, holiday"
+  },
+  "性": {
+   "means": "nature; sex (male or female)",
+   "word": "女性",
+   "reading": "じょせい",
+   "word_means": "woman"
+  },
+  "非": {
+   "means": "not, wrong",
+   "word": "非常口",
+   "reading": "ひじょうぐち",
+   "word_means": "emergency exit"
+  },
+  "常": {
+   "means": "usual, always",
+   "word": "日常",
+   "reading": "にちじょう",
+   "word_means": "everyday life"
+  },
+  "願": {
+   "means": "to wish, to ask for",
+   "word": "お願いします",
+   "reading": "おねがいします",
+   "word_means": "please"
+  },
+  "何": {
+   "means": "what",
+   "word": "何",
+   "reading": "なに",
+   "word_means": "what"
+  },
+  "度": {
+   "means": "time (once, twice); degree",
+   "word": "一度",
+   "reading": "いちど",
+   "word_means": "once"
+  },
+  "懐": {
+   "means": "to hold dear; bosom",
+   "word": "懐かしい",
+   "reading": "なつかしい",
+   "word_means": "that takes me back"
+  },
+  "元": {
+   "means": "origin, base",
+   "word": "元気",
+   "reading": "げんき",
+   "word_means": "well, lively"
+  },
+  "自": {
+   "means": "oneself",
+   "word": "自分",
+   "reading": "じぶん",
+   "word_means": "oneself"
+  },
+  "食": {
+   "means": "to eat, food",
+   "word": "食べる",
+   "reading": "たべる",
+   "word_means": "to eat"
+  }
+ },
+ "words": [
+  {
+   "word": "見る",
+   "hook": "What do you do with a mirror? みる. You look.",
+   "sentence": "bad"
+  },
+  {
+   "word": "あなた",
+   "hook": "Long ago it meant 'over that way'. A polite wave in your direction: あなた, you.",
+   "sentence": "320b48cf40c00d8b",
+   "mixed": [
+    {
+     "word": "君",
+     "reading": "きみ",
+     "means": "you (familiar)",
+     "apart": "君 is for friends and people younger than you. あなた is more neutral, but a teacher or a boss gets neither: use their name or title."
+    }
+   ],
+   "gap": null
+  },
+  {
+   "word": "すごい",
+   "hook": "Sue, go! Eeee! She's off the high board. すごい! Amazing.",
+   "sentence": "bad"
+  },
+  {
+   "word": "あまり",
+   "hook": "余る (あまる) is to be left over. So あまり is too much, and with ない after it, not much.",
+   "sentence": "bad",
+   "wrong_meanings": [
+    "after, later",
+    "here, this place",
+    "there, that place"
+   ]
+  },
+  {
+   "word": "どんな",
+   "hook": "The ど of どこ (where) and どれ (which) is asking again: どんな, what kind of?",
+   "sentence": "bad"
+  },
+  {
+   "word": "男",
+   "hook": "力 (strength) under a 田 (rice field): someone hard at work out there. 男 (おとこ), a man.",
+   "sentence": "d2f1fd24bb37e3e0",
+   "mixed": [
+    {
+     "word": "男の人",
+     "reading": "おとこのひと",
+     "means": "man",
+     "apart": "A man you see or meet is a 男の人. Call him just 男 and it sounds rough. 男 is fine for being male, not female."
+    },
+    {
+     "word": "男性",
+     "reading": "だんせい",
+     "means": "man (polite)",
+     "apart": "男性 is the polite, formal word, for news, forms and shops. 男 is the plain one."
+    }
+   ],
+   "gap": null
+  },
+  {
+   "word": "世界",
+   "hook": "異世界 (いせかい) is the other world that anime heroes wake up in. Take off the 異: 世界, the world."
+  },
+  {
+   "word": "入れる",
+   "hook": "入口 (いりぐち) is where you go in. Same 入, same い: 入れる (いれる), to let in, to put in.",
+   "wrong_meanings": [
+    "to go in, come in",
+    "to like, be happy with",
+    "to take out, to put out"
+   ]
+  },
+  {
+   "word": "人間",
+   "hook": "人 (person) and 間 (between): nobody is human all alone. 人間 (にんげん), a human being.",
+   "sentence": "963e8de90b0901d9",
+   "mixed": [
+    {
+     "word": "人",
+     "reading": "ひと",
+     "means": "person",
+     "apart": "人 is a person, somebody: あの人, いい人. 人間 is what we all are: human, not an animal or a robot."
+    }
+   ],
+   "gap": null
+  },
+  {
+   "word": "場所",
+   "hook": "場 (ば) is a place and 所 (しょ) is a place. Put them in one place: 場所."
+  },
+  {
+   "word": "猫",
+   "hook": "Pick her up by the neck, oh so gently: ねこ, a cat."
+  },
+  {
+   "word": "頑張る",
+   "hook": "がんばれ! That's the crowd, shouting at the last runner. 頑張る: to keep at it, to do your best."
+  },
+  {
+   "word": "苦手",
+   "hook": "苦い (にがい) is bitter, 手 (て) is a hand. Whatever you're bad at leaves a bitter taste in your hands: にがて.",
+   "sentence": "77f9fdbd965e6025",
+   "mixed": [
+    {
+     "word": "下手",
+     "reading": "へた",
+     "means": "bad at, unskilful",
+     "apart": "下手 only says it's done badly. 苦手 says how it is for you: it's hard, and you'd rather not."
+    },
+    {
+     "word": "嫌い",
+     "reading": "きらい",
+     "means": "to dislike, to hate",
+     "apart": "嫌い is plain dislike. 苦手 is softer: it's not for me, I can't deal with it."
+    }
+   ],
+   "gap": {
+    "sentence": "2079b37640bb1b53",
+    "answer": "苦手",
+    "options": [
+     {
+      "word": "下手",
+      "form": "下手",
+      "not": "下手 is for something you do, like singing or cooking. Heights aren't a skill."
+     }
+    ]
+   },
+   "wrong_meanings": [
+    "doing as one likes",
+    "good at, skilful",
+    "easy, simple"
+   ]
+  },
+  {
+   "word": "勉強",
+   "hook": "Ben, きょう (today)! No more putting it off: べんきょう, study."
+  },
+  {
+   "word": "近く",
+   "hook": "Chica! Coo! The pigeon on your table has come very near. ちかく, near."
+  },
+  {
+   "word": "コロナ",
+   "hook": "Corona, and in Japan the name stuck: コロナ is what people call COVID."
+  },
+  {
+   "word": "過ごす",
+   "hook": "過ぎる (すぎる): time goes past. 過ごす (すごす): you're the one passing it. You spend it."
+  },
+  {
+   "word": "聞こえる",
+   "hook": "There's a こえ (声, voice) inside き・こえ・る. You can hear it.",
+   "sentence": "88205a9f82287a6c",
+   "mixed": [
+    {
+     "word": "聞く",
+     "reading": "きく",
+     "means": "to listen, to ask",
+     "apart": "聞く is something you do: you listen, or you ask. 聞こえる happens by itself: the sound reaches you."
+    },
+    {
+     "word": "聞ける",
+     "reading": "きける",
+     "means": "to be able to listen, to be able to ask",
+     "apart": "聞ける: you have the chance to listen, say to a concert online. 聞こえる: the sound gets to your ears."
+    }
+   ],
+   "gap": {
+    "sentence": "1fdd1655827a62cd",
+    "answer": "聞こえます",
+    "options": [
+     {
+      "word": "聞く",
+      "form": "聞きます",
+      "not": "With が that says something is listening. Here the something is the sound, and it reaches you: 聞こえます."
+     }
+    ]
+   },
+   "wrong_meanings": [
+    "to listen, to ask",
+    "to run",
+    "to be hooked on"
+   ]
+  },
+  {
+   "word": "間",
+   "hook": "I'd a peek between the two doors of the gate (門), and there was the sun (日): あいだ, between."
+  },
+  {
+   "word": "これから",
+   "hook": "これ is this, から is from. From this point on: これから."
+  },
+  {
+   "word": "冬",
+   "hook": "\"Who, you?\" I can't tell under the hat and the scarf. ふゆ, winter."
+  },
+  {
+   "word": "漫画",
+   "hook": "You already say it: manga. The 画 is the one in 映画 (えいが, movie). Both are made of pictures."
+  },
+  {
+   "word": "少ない",
+   "hook": "It ends with the sound of a 'not', and that's about right: すくない, not many, not much.",
+   "sentence": "155aa9635bccade0",
+   "mixed": [
+    {
+     "word": "少し",
+     "reading": "すこし",
+     "means": "a little, a few",
+     "apart": "少し: there is some, a little. 少ない: there isn't much."
+    },
+    {
+     "word": "小さい",
+     "reading": "ちいさい",
+     "means": "small",
+     "apart": "小さい is how big something is. 少ない is how many there are, or how much."
+    }
+   ],
+   "gap": {
+    "sentence": "87df9c2477a0dead",
+    "answer": "少ない",
+    "options": [
+     {
+      "word": "小さい",
+      "form": "小さい",
+      "not": "That makes the people themselves small. It's their number that is: 少ない."
+     },
+     {
+      "word": "少し",
+      "form": "少し",
+      "not": "少し is a few, so there are some. 'Few people' means hardly any: 少ない."
+     }
+    ]
+   }
+  },
+  {
+   "word": "パン",
+   "hook": "Spanish pan, French pain, Portuguese pão. Japan got its パン from the Portuguese: bread."
+  },
+  {
+   "word": "引く",
+   "hook": "Shop doors in Japan say 押 for push and 引 for pull. 引く (ひく), to pull."
+  },
+  {
+   "word": "泣く",
+   "hook": "Water (氵) running down beside someone who just stands (立) there: 泣く (なく), to cry."
+  },
+  {
+   "word": "大人",
+   "hook": "大 (big) and 人 (person): a big person. 大人 (おとな), an adult."
+  },
+  {
+   "word": "女",
+   "hook": "Say Anna (アンナ), but start with お: おんな, a woman.",
+   "sentence": "ad47bf2c9c117c41",
+   "mixed": [
+    {
+     "word": "女の人",
+     "reading": "おんなのひと",
+     "means": "woman",
+     "apart": "A woman you see or meet is a 女の人. Call her just 女 and it sounds rough, even rude. 女 is fine for being female, not male."
+    },
+    {
+     "word": "女性",
+     "reading": "じょせい",
+     "means": "woman (polite)",
+     "apart": "女性 is the polite, formal word, for news, forms and shops. 女 is the plain one."
+    }
+   ],
+   "gap": null
+  },
+  {
+   "word": "送る",
+   "hook": "The 辶 in 送 is about roads and going. A parcel or a friend, you send them on their way: 送る (おくる)."
+  },
+  {
+   "word": "扉",
+   "hook": "戸 (と) is a door, and 扉 (とびら) has it twice: on top of the kanji, and first in the sound."
+  },
+  {
+   "word": "そうそう",
+   "hook": "そう is 'right'. そうそう is 'right, right, that's it!'"
+  },
+  {
+   "word": "ヶ月",
+   "hook": "That small ヶ looks like ケ but is read か: 三ヶ月 (さんかげつ), three months."
+  },
+  {
+   "word": "むしろ",
+   "hook": "Mushy roe? I'd rather have the plain rice. むしろ, rather.",
+   "sentence": "b54cde8d765aa710",
+   "mixed": [
+    {
+     "word": "代わりに",
+     "reading": "かわりに",
+     "means": "instead, in place of",
+     "apart": "代わりに swaps one thing for another: tea in place of coffee. むしろ weighs two things and leans to one: rather this."
+    }
+   ],
+   "gap": {
+    "sentence": "22949285861997e3",
+    "answer": "むしろ",
+    "options": [
+     {
+      "word": "代わりに",
+      "form": "代わりに",
+      "not": "よりは is already weighing the two, and むしろ leans to one. 代わりに would go straight after 行く: 行く代わりに."
+     }
+    ]
+   }
+  },
+  {
+   "word": "正直",
+   "hook": "正 is right, 直 is straight. Someone who gives it to you straight: 正直 (しょうじき), honest."
+  },
+  {
+   "word": "飛ぶ",
+   "hook": "Something touches your toe. Boo! You jump, you nearly fly: とぶ."
+  },
+  {
+   "word": "いらっしゃる",
+   "hook": "いらっしゃいませ! is how shops greet you when you come in. いらっしゃる: to come, go or be, with respect.",
+   "wrong_meanings": [
+    "to say (polite)",
+    "to give (me or us)",
+    "can receive, could you"
+   ]
+  },
+  {
+   "word": "季節",
+   "hook": "四季 (しき) is the four seasons. Take one 季 of the four: 季節 (きせつ), a season."
+  },
+  {
+   "word": "夏休み",
+   "hook": "夏 (なつ) is summer, 休み (やすみ) is time off. なつやすみ: no school till autumn."
+  },
+  {
+   "word": "男性",
+   "hook": "男性 (だんせい) and 女性 (じょせい), the polite pair you meet on forms: man and woman."
+  },
+  {
+   "word": "非常",
+   "hook": "非 is not, 常 is the usual. Not the usual at all: 非常口 (ひじょうぐち) is the emergency exit."
+  },
+  {
+   "word": "よろしくお願いします",
+   "hook": "お願いします is please, and よろしく is 'be good to me'. Said before anything has happened: I'm in your hands.",
+   "sentence": "2c9c40049a1e5641",
+   "mixed": [
+    {
+     "word": "ありがとうございます",
+     "reading": "ありがとうございます",
+     "means": "thank you",
+     "apart": "ありがとうございます thanks someone for what they do for you. よろしくお願いします asks for it, before it's done."
+    },
+    {
+     "word": "はじめまして",
+     "reading": "はじめまして",
+     "means": "nice to meet you (the first time)",
+     "apart": "はじめまして opens a first meeting, and is said only then. よろしくお願いします comes at the end of introducing yourself, and can be said again any day."
+    }
+   ],
+   "gap": {
+    "sentence": "0f8499c0bb0aa8d4",
+    "answer": "よろしくお願いします",
+    "options": [
+     {
+      "word": "ありがとうございます",
+      "form": "ありがとうございます",
+      "not": "That says thank you. Here you're asking for another good year."
+     },
+     {
+      "word": "はじめまして",
+      "form": "はじめまして",
+      "not": "That's for a first meeting, and you two already had last year."
+     }
+    ]
+   },
+   "means": "please, I'm in your hands; nice to meet you"
+  },
+  {
+   "word": "どれくらい",
+   "hook": "どれ is which, くらい is about. About which mark on the ruler? どれくらい, how long, how much."
+  },
+  {
+   "word": "何度も",
+   "hook": "何度 (なんど) is 'how many times?' Add も and you've lost count: 何度も, many times."
+  },
+  {
+   "word": "す",
+   "hook": "す is the old form of する, to do. It lives on in すべき, should do.",
+   "sentence": "bf8f3a3d88633f58",
+   "asked": "52abe43411c6a3e4"
+  },
+  {
+   "word": "懐かしい",
+   "hook": "なつ (夏, summer) is hiding in なつかしい. One song from an old summer, and you're back there.",
+   "sentence": "8938eb7183b17a67",
+   "mixed": [
+    {
+     "word": "寂しい",
+     "reading": "さびしい",
+     "means": "lonely",
+     "apart": "寂しい is lonely: someone or something is missing. 懐かしい is warm: something brings the past back."
+    },
+    {
+     "word": "恋しい",
+     "reading": "こいしい",
+     "means": "to miss, to long for",
+     "apart": "恋しい: it's not here and you want it. 懐かしい: something takes you back to it, and that feels good."
+    }
+   ],
+   "gap": {
+    "sentence": "59f0a3869906ce23",
+    "answer": "懐かしい",
+    "options": [
+     {
+      "word": "寂しい",
+      "form": "寂しい",
+      "not": "That says the song is a lonely one. Bringing back memories is 懐かしい."
+     },
+     {
+      "word": "恋しい",
+      "form": "恋しい",
+      "not": "That says you miss the song. You're hearing it, and it takes you back: 懐かしい."
+     }
+    ]
+   }
+  },
+  {
+   "word": "スポーツ",
+   "hook": "Sports, in Japanese sounds: スポーツ. Even a single sport keeps the ツ."
+  },
+  {
+   "word": "見つめる",
+   "hook": "見る is to look, 詰める (つめる) is to pack in. All your looking packed into one spot: 見つめる, to stare."
+  },
+  {
+   "word": "元々",
+   "hook": "元 (もと) is how it was at first. Say it twice and go all the way back: もともと, originally."
+  },
+  {
+   "word": "自ら",
+   "hook": "水から (みずから), out of the water. Nobody pulled him out, he did it himself: 自ら (みずから), oneself.",
+   "wrong_meanings": [
+    "freedom, free",
+    "bicycle, bike",
+    "nature, natural"
+   ]
+  },
+  {
+   "word": "食う",
+   "hook": "食う (くう) is 食べる with its elbows on the table: to eat, said roughly.",
+   "sentence": "bad"
+  }
+ ]
+}
