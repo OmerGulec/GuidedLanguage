@@ -1,6 +1,6 @@
 # Learning words
 
-Status: built, 26 December 2026; 993 words have a page, 983 of the 1,000 commonest among them (**As built** and **The run**, below). Decisions 004 and 013 say otherwise in places; what to change in them is listed there and waits for the owner.
+Status: built, 26 December 2026; 993 words have a page, 983 of the 1,000 commonest among them (**As built** and **The run**, below). Decisions 004 and 013 say the same since the owner's yes that day.
 
 ## Why
 
@@ -71,7 +71,7 @@ On the owner's account (26 December, read only, when 99 words had a page): Today
 
 Not built: "Missed a lot" as drawn (a word missed eight times shows its page again, with its look-alikes, as before), pictures, sound, a hook in the reader's entry.
 
-**What it changes in the decisions,** for the owner to approve:
+**What it changed in the decisions** (approved by the owner on 26 December):
 - 004: the ladder of a word gains `gap`, second, in every goal: from its meaning, the word picked for a gap in a sentence (typed `cloze` stays Complete's). Grading: a word with a page is answered by picking and marked by the app; "I guessed" is a miss.
 - 013, Memory: a card's memory comes from picked answers too; an answer to `recognize` also counts for the word's `gap` card, which starts from its memory. Cards: a rung that unlocked waits the set spacing as the item's other cards do, and `gap` waits while `recognize` is due. Passages: a gap card shows its question's sentence.
 
@@ -130,6 +130,6 @@ The app's path aims at the 5,000 commonest words (001), and N2 is put at about 6
 
 ## Next
 
-In `docs/status.md`. For the words themselves: the owner's yes on 004 and 013; the words left out, once the library files them rightly; a gap question for the 71 without one; then 1,001 to 2,000.
+In `docs/status.md`. For the words themselves: the words left out, once the library files them rightly; a gap question for the 71 without one; then 1,001 to 2,000.
 
 Still open: sound; pictures; asking again the pairs a learner mixes up.

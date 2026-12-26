@@ -21,7 +21,7 @@ Where things stand, for whoever picks up the work next. Decisions are in `docs/d
 4. **The next words,** 1,001 on, towards the 5,000 of 001 (N2 is about 6,000): `docs/words.md`, Past the first 1,000, says what it takes. After the pack, so that the same faults are not written again.
 5. **Translation of the stories,** from batch 3201, when the owner asks for it.
 
-**Waiting for the owner:** a yes to changing decisions 004 and 013 for what was built (the changes are listed in `docs/words.md`, As built), and what to change once they have used the word page. **At home:** the walkthrough, which was taught the new questions but not run, since Playwright's Chromium is not on the stick; and pushing. The two trials in `docs/brainstorm/2026-12-26/` hold the owner's own miss counts, and the repository is public: say so before anything is pushed.
+**Waiting for the owner:** what to change once they have used the word page. Decisions 004 and 013 say what was built, with their yes of 26 December, but for one thing 013 (Passages) does not say yet: a sentence that is the word alone is shown only where no other holds the word (`core/passages.py`). **At home:** the walkthrough, which was taught the new questions but not run, since Playwright's Chromium is not on the stick; and pushing. The two trials in `docs/brainstorm/2026-12-26/` hold the owner's own miss counts, and the repository is public: say so before anything is pushed.
 
 **How the owner wants it:** content to judge comes as a short numbered table in the chat, good and bad mixed, not as a task in the app. Limits for long runs: the 5-hour window never reaches 100% (stop at about 95%), stop at 90% of the week, commit on the stick, push nothing for now.
 

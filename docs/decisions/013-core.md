@@ -29,20 +29,21 @@ One versioned input: scheduler (FSRS via py-fsrs) parameters and version, retent
 
 ## Memory
 
-- A card's memory comes only from self-graded and typed reviews, with one exception: Marked known gives an item's first rung a starting memory as if learned long ago, if it has no reviews, and that card counts as graduated. Starting memories are spread evenly over the set period in a seeded order. Later rungs start fresh.
+- A card's memory comes only from its own reviews, self-graded, picked or typed, with two exceptions. Marked known gives an item's first rung a starting memory as if learned long ago, if it has no reviews, and that card counts as graduated; starting memories are spread evenly over the set period in a seeded order. And a word's `gap` card, below. Other later rungs start fresh.
+- A word's `gap` card starts from the memory of its spelling, the best where it has several, and every answer to `recognize`, right or wrong, counts for it too. Not the other way round: in the owner's Renshuu history, being asked from the spelling kept the meaning side alive (88% right when overdue, 68% without it), and being asked from the meaning did nothing for the spelling (64% and 61%; `docs/words.md`; 26 December 2026, by the owner).
 - A marked item's first card comes up for review from that starting memory. A mark nobody has checked (by hand, from a course table) keeps its memory but falls due within the doubtful period instead; marks from a passed placement check or an import fall due when their memory says (014).
 - A failed first review of a marked item withdraws the mark: its memory restarts from that review and the item is re-taught, as a suspended one is. Marked items that build on it fall due the next study day (014).
 - Marked unknown undoes an earlier mark; reviews are kept, and an item never introduced returns to the candidates.
 - LookedUp makes due the next study day the first rung of the item the entry shows, and nothing else. A look-up of a form with several taught uses shows them and brings none due; a look-up of an item not yet introduced changes nothing, so a learner never shies away from looking up.
 - Missed counts as a failed review of the item's first rung, so the item is re-taught: the learner has said they did not know it, which a look-up does not say.
-- A failed exercise makes its clue items' first rungs due the next study day. Multiple choice, reading and passed exercises change nothing.
+- A failed exercise makes its clue items' first rungs due the next study day. An exercise answered by picking, reading and a passed exercise change nothing.
 - I know this, on a word not met yet, is Marked known by hand, checked within the doubtful period (014).
 - After the set number of lapses since it was last re-taught, a card is suspended. Re-teaching resumes it with its memory kept and makes it due.
 - A typed answer that matches another known item records a collision (004).
 
 ## Cards
 
-Cards are derived, not created: items introduced or marked known × current goals × ladders (004). The first rung in the learner's goals is available when the item is introduced; each later one unlocks when the previous one in the goals graduates, then waits among the candidates (009). After any review of an item, its other cards wait the set spacing; a due set by a lookup overrides it. A system is never offered and counts as known: its members' pages explain it. A formation has no card until its card can show a known verb in the form: candidates offer it by its item id, its page teaches it, and it counts as known once introduced (28 November 2026, by the owner).
+Cards are derived, not created: items introduced or marked known × current goals × ladders (004). The first rung in the learner's goals is available when the item is introduced; each later one unlocks when the previous one in the goals graduates, then waits among the candidates (009). After any review of an item, its other cards wait the set spacing, one that just unlocked too; a due set by a lookup overrides it. A word's `gap` card also waits while its spelling is due or to be taught again, since that answer counts for both. A system is never offered and counts as known: its members' pages explain it. A formation has no card until its card can show a known verb in the form: candidates offer it by its item id, its page teaches it, and it counts as known once introduced (28 November 2026, by the owner).
 
 ## Value and unknowns
 
@@ -74,7 +75,7 @@ A card shows a passage, chosen when the plan is made from its values and unknown
 4. Fewest items.
 5. Library order.
 
-A word's first meeting is chosen the same way, so it is the only unknown where the library allows. When nothing qualifies, the card shows no passage. A grammar use that no eligible passage settles has no sentence card to show: it is not a candidate (009), and its cards wait, as cards the situation rules out do. Formations have no occurrences; how their cards find verbs in the library is still to be decided.
+A word's first meeting is chosen the same way, so it is the only unknown where the library allows. When nothing qualifies, the card shows no passage. A `gap` card shows its question's own sentence, and there is none for a word without one (26 December 2026, by the owner). A grammar use that no eligible passage settles has no sentence card to show: it is not a candidate (009), and its cards wait, as cards the situation rules out do. Formations have no occurrences; how their cards find verbs in the library is still to be decided.
 
 ## Plan
 
