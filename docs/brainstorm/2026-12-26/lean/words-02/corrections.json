@@ -1,0 +1,136 @@
+{
+ "kanji": {},
+ "words": [
+  {
+   "word": "多い",
+   "fault": "たくさん doesn't only go in front of a verb: たくさんの友達",
+   "mixed": [
+    {
+     "word": "たくさん",
+     "reading": "たくさん",
+     "means": "a lot, many",
+     "apart": "多い describes, at the end: 友達が多い. たくさん goes in front of a verb, or of a noun with の: 友達がたくさんいる, たくさんの友達."
+    },
+    {
+     "word": "多く",
+     "reading": "おおく",
+     "means": "many, a lot",
+     "apart": "Many people is 多くの人, never 多い人. 多い comes after what it counts: 人が多い."
+    }
+   ]
+  },
+  {
+   "word": "ああ",
+   "fault": "ねえ at the front of a sentence, as in the gap, is \"hey\"; \"right?, isn't it?\" is the one at the end",
+   "wrong_means": {
+    "ねえ": "hey (calling somebody)"
+   }
+  },
+  {
+   "word": "そういう",
+   "fault": "\"such\" is given for こういう and for そういう itself, so two choices are right",
+   "wrong_means": {
+    "こういう": "like this, this sort of"
+   }
+  },
+  {
+   "word": "取る",
+   "fault": "取る isn't always done with the hand: 休みを取る, 免許を取る",
+   "mixed": [
+    {
+     "word": "撮る",
+     "reading": "とる",
+     "means": "to take (a photo), film",
+     "apart": "The same sound, but 撮る is only for photos and films: 写真を撮る. Taking a thing is 取る."
+    },
+    {
+     "word": "もらう",
+     "reading": "もらう",
+     "means": "to receive, be given",
+     "apart": "もらう needs somebody who gives it to you. 取る you do yourself."
+    }
+   ]
+  },
+  {
+   "word": "言葉",
+   "fault": "the gap's English says \"language\", which the page doesn't give",
+   "means": "word, words, language"
+  },
+  {
+   "word": "ただ",
+   "fault": "the hook leads to \"free\", a meaning the page doesn't give",
+   "hook": "Nothing's wrong, you say, ただねむいだけ, I'm just sleepy. ただ: just that, and no more."
+  },
+  {
+   "word": "違う",
+   "fault": "違う isn't only not being the same: it is also being wrong, as the page's own hook says",
+   "mixed": [
+    {
+     "word": "間違える",
+     "reading": "まちがえる",
+     "means": "to make a mistake",
+     "apart": "間違える is a slip somebody makes: 道を間違える, take the wrong road. 違う is how a thing is, not the same or not right: 答えが違う."
+    },
+    {
+     "word": "別",
+     "reading": "べつ",
+     "means": "separate, another",
+     "apart": "別の店 is another shop, a separate one. 違う says two things don't match: 色が違う."
+    }
+   ]
+  },
+  {
+   "word": "笑",
+   "left_out": "no sentence holds it: 笑かされた is the verb 笑かす, and 笑い死ぬ is the verb 笑う joined to 死ぬ, not the noun; laughter is written 笑い, and 笑 alone is \"lol\""
+  },
+  {
+   "word": "あっ",
+   "fault": "ねえ at the front of a sentence, as in the gap, is \"hey\"; \"right?, isn't it?\" is the one at the end",
+   "wrong_means": {
+    "ねえ": "hey (calling somebody)"
+   }
+  },
+  {
+   "word": "すぐ",
+   "fault": "the gap is nearly the page's sentence (すぐにしなさい, すぐにしてもらいたいです, both \"do it at once\"), and so is the only other one listed",
+   "asked": null
+  },
+  {
+   "word": "あの",
+   "left_out": "only the first あの in the list, the filler \"say; um\": all its sentences have あの, \"that\", which has its own page and stays",
+   "id": "w:1000430"
+  },
+  {
+   "word": "つく",
+   "fault": "both sentences are \"come along with\", which the page's meaning doesn't give; \"to attach\" for つける is too near \"be attached\"",
+   "means": "to stick, be attached, come along with",
+   "wrong_means": {
+    "つける": "to put (something) on, to turn on"
+   }
+  },
+  {
+   "word": "頃",
+   "fault": "both sentences are 子供の頃, \"when I was a child\", which the page's meaning doesn't give; and childhood is no point in time",
+   "means": "around (a time), the time when",
+   "mixed": [
+    {
+     "word": "くらい",
+     "reading": "くらい",
+     "means": "about, approximately",
+     "apart": "頃 goes with a time, never an amount: 三時頃, 子供の頃. An amount takes くらい: 三時間くらい, about three hours."
+    }
+   ]
+  },
+  {
+   "word": "時",
+   "fault": "\"time\", given for 時間, is what 時 itself means when read とき; after a number 時間 is hours",
+   "wrong_means": {
+    "時間": "hours (a length of time)"
+   }
+  },
+  {
+   "word": "感ずる",
+   "left_out": "all its sentences have 感じる, the everyday verb, not 感ずる"
+  }
+ ]
+}

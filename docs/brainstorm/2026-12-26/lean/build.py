@@ -5,7 +5,7 @@ From `server/`, with this file's path: `... build.py BATCH` names the faults a s
 writes what the checker reads: questions.md, the gap questions without their answers (key.json), and
 review.md, all else a learner would see. What the checker corrected (corrections.json) is taken in,
 and its blind answers (blind.json) are held against the key. `... build.py BATCH keep` writes the pages
-into `content/ja/`, if nothing is wrong."""
+into `content/ja/`, if nothing is wrong, but for a word whose correction says why it is `left_out`."""
 
 import json
 import random
@@ -53,16 +53,24 @@ class Dictionary:
                     self.by_spelling[spelling] = word
 
 
-def corrected(folder: Path) -> dict[str, Any]:
+def corrected(folder: Path, chosen: list[Any]) -> dict[str, Any]:
+    """What was written, each word with its id, and what the checker corrected in it. A
+    correction gives the id where two words of the batch are written alike."""
     written = json.loads((folder / "written.json").read_text(encoding="utf-8"))
+    if [word["word"] for word in written["words"]] != [word["word"] for word in chosen]:
+        sys.exit("written.json does not have the words of words.json, in their order")
+    for mine, word in zip(written["words"], chosen, strict=True):
+        mine["id"] = word["id"]
     path = folder / "corrections.json"
     if path.exists():
         corrections = json.loads(path.read_text(encoding="utf-8"))
         written["kanji"] |= corrections.get("kanji", {})
-        by_word = {word["word"]: word for word in written["words"]}
         for correction in corrections["words"]:
-            changes = {k: v for k, v in correction.items() if k != "fault"}
-            by_word[correction["word"]].update(changes)
+            key = "id" if "id" in correction else "word"
+            named = [w for w in written["words"] if w[key] == correction[key]]
+            if len(named) != 1:
+                sys.exit(f"{len(named)} words are {correction[key]}: a correction needs its id")
+            named[0].update({k: v for k, v in correction.items() if k != "fault"})
     return written
 
 
@@ -116,6 +124,8 @@ def page(
     """The word's page, and what is wrong with it."""
     faults: list[str] = []
     name, means, mixed = word["word"], mine.get("means", word["means"]), mine.get("mixed", [])
+    # A word in kana is read as it is written, whichever reading the dictionary puts first.
+    reading = word["reading"] if KANJI.search(name) else name
     if mine["hook"] and len(re.findall(r"[A-Za-z']+", mine["hook"])) > LONGEST_HOOK:
         faults.append("its hook is long")
     for other in mixed:
@@ -136,11 +146,12 @@ def page(
             faults.append(f"{other} is the word itself")
         else:
             wrong_meanings.append(found.means)
+    faults += [f"a meaning is cut short: {m}" for m in (means, *wrong_meanings) if m.count("(") != m.count(")")]
     if len({means, *wrong_meanings}) != len(wrong_meanings) + 1:
         faults.append(f"two choices mean the same: {means} / {' / '.join(wrong_meanings)}")
 
     wrong_readings = mine.get("wrong_readings", word["wrong_readings"])
-    if name != word["reading"] and not wrong_readings:
+    if name != reading and not wrong_readings:
         faults.append("it needs wrong_readings")
     if real := {*wrong_readings} & dictionary.readings.get(name, set()):
         faults.append(f"a wrong reading is a real one: {'、'.join(real)}")
@@ -148,8 +159,8 @@ def page(
     made = {
         "id": word["id"],
         "word": name,
-        "reading": word["reading"],
-        "accent": analysed_accent(tagger, name, word["reading"]),
+        "reading": reading,
+        "accent": analysed_accent(tagger, name, reading),
         "means": means,
         "hook": mine["hook"],
         "passage": word["sentences"][mine.get("shown", 1) - 1]["passage"],
@@ -212,20 +223,21 @@ def write_questions(folder: Path, words: list[Any], pages: list[Any]) -> int:
 
 
 def keep(folder: Path, written: dict[str, Any], pages: list[Any]) -> None:
+    left_out = [word for word in written["words"] if "left_out" in word]
+    pages = [made for made in pages if made["id"] not in {word["id"] for word in left_out}]
     cards = json.loads((CONTENT / "kanji.json").read_text(encoding="utf-8"))
     for kanji, card in written["kanji"].items():
         keep_kanji(cards, kanji, card)
     write(CONTENT / "words" / f"{folder.name}.json", pages)
     write(CONTENT / "kanji.json", cards)
     print(f"{folder.name}: kept {len(pages)} pages; {len(cards)} kanji in all")
+    for word in left_out:
+        print(f"  left out {word['word']}: {word['left_out']}")
 
 
 def main(folder: Path, keeping: bool) -> None:
     chosen = json.loads((folder / "words.json").read_text(encoding="utf-8"))
-    written = corrected(folder)
-    names = [word["word"] for word in chosen["words"]]
-    if [word["word"] for word in written["words"]] != names:
-        sys.exit("written.json does not have the words of words.json, in their order")
+    written = corrected(folder, chosen["words"])
 
     dictionary, tagger = Dictionary(), fugashi.Tagger()
     cards = {*json.loads((CONTENT / "kanji.json").read_text(encoding="utf-8"))}
@@ -244,7 +256,8 @@ def main(folder: Path, keeping: bool) -> None:
         found += [
             f"no card for {kanji}" for kanji in KANJI.findall(word["word"]) if kanji not in cards
         ]
-        faults += [f"{word['word']}: {fault}" for fault in found]
+        if "left_out" not in mine:
+            faults += [f"{word['word']}: {fault}" for fault in found]
         pages.append(made)
 
     if keeping:

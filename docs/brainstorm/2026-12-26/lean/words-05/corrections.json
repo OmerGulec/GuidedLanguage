@@ -1,0 +1,74 @@
+{
+  "kanji": {
+    "程": {"means": "extent, degree; course", "word": "程度", "reading": "ていど", "word_means": "degree"},
+    "済": {"means": "finish, settle; relieve", "word": "済む", "reading": "すむ", "word_means": "to be finished"}
+  },
+  "words": [
+    {
+      "word": "見つける",
+      "fault": "探さなくちゃ could stand there too: 'I have to find it' is said of the looking as well; 'was able to find' is not",
+      "shown": 8,
+      "asked": 6,
+      "answer": "見つける",
+      "forms": ["見つかる", "探す", "見せる"],
+      "why": {
+        "見つかる": "見つかる is what the lost one does: she gets found. With メアリーを, Tom does the finding.",
+        "探す": "探す is only the looking. The moment you have her is 見つける."
+      }
+    },
+    {
+      "word": "音楽",
+      "fault": "the gap is nearly the page's sentence (音楽が好き), and so are all those listed",
+      "asked": null
+    },
+    {
+      "word": "どうして",
+      "fault": "the gap is nearly the page's sentence (どうしてですか, どうしてでしょう), and so are all those listed",
+      "asked": null
+    },
+    {
+      "word": "海外",
+      "fault": "the gap is nearly the page's sentence (海外へ行きます, 海外に行きたかった), and so are all those listed",
+      "asked": null
+    },
+    {
+      "word": "実は",
+      "fault": "実際 doesn't always go against what people think: it also confirms it (実際、その通りだった)",
+      "mixed": [
+        {"word": "実際", "reading": "じっさい", "means": "in fact, in practice", "apart": "実は lets out something you didn't know. 実際 is how things are in practice, when you look or try for yourself."},
+        {"word": "本当", "reading": "ほんとう", "means": "truth; true, real", "apart": "本当 says that a thing is true. 実は comes first, before you own up to something."}
+      ]
+    },
+    {
+      "word": "落ちる",
+      "fault": "'Oh, chee' has two long vowels, so it teaches おうちい for おち",
+      "hook": "You 落とす (おとす), drop, your toast, and it 落ちる (おちる), falls. Butter side down, of course."
+    },
+    {
+      "word": "先輩",
+      "fault": "a 先輩 is not a superior: that is a boss, 上司; and a 後輩 is a junior, not 'younger people'",
+      "means": "senior (at school, work)",
+      "wrong_means": {"後輩": "junior (at school, work)"}
+    },
+    {
+      "word": "星",
+      "fault": "月 beside a star is the moon, not a month",
+      "wrong_means": {"月": "moon"}
+    },
+    {
+      "word": "便利",
+      "fault": "不便 is used here as 'inconvenient'; 'inexpediency' is not what it means",
+      "wrong_means": {"不便": "inconvenient"}
+    },
+    {
+      "word": "完全",
+      "fault": "安全な is 'safe', beside 'perfect'",
+      "wrong_means": {"安全": "safe"}
+    },
+    {
+      "word": "そのまま",
+      "fault": "反対でもよかった is 'the other way round', not 'opposition'",
+      "wrong_means": {"反対": "the opposite, the other way round"}
+    }
+  ]
+}

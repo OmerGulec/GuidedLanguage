@@ -11,11 +11,14 @@ gap with that English, not only the best one. Write `blind.json`: `{"1": ["冬"]
 - a hook that teaches a wrong reading (long for short, voiced for plain), has wrong Japanese, tells a made-up origin as fact, or doesn't lead to the meaning;
 - a wrong reading that is a real reading of the word;
 - a meaning under `wrong` that would be a fair translation of the word, or is not what that word means;
-- a sentence whose English misleads about the word.
+- a sentence whose English misleads about the word;
+- a gap that asks for another meaning than the page gives, or in nearly the same sentence as the page's: take another listed in `words.md` (`asked`, by its number, with `answer` and
+  `forms`), or null where none is fair.
 
-Then read `written.json`, and write `corrections.json`: for each fault, and for each question where you accepted more than one choice or none, the word with only the fields that change, in
+Then read `written.json`, `words.md` only where you need a sentence, and write `corrections.json`: for each fault, and for each question where you accepted more than one choice or none, the word with only the fields that change, in
 the format of `brief.md`, and the fault in a few words. A list or an object is replaced whole. Taking other wrong words means `wrong`, and `forms` where it has them. Where a wrong word is good but the meaning given for it is not,
-keep it and give the meaning in `wrong_means`.
+keep it and give the meaning in `wrong_means`. Where the sentences don't hold the word at all, since the analyser took another for it (1日, read いちにち, listed
+under 日, か; 帰る listed under 返る), the word is not taught: give `"left_out": "why"` and nothing else.
 
 ```json
 {"kanji": {}, "words": [{"word": "世界", "fault": "社会 could stand there too", "wrong": ["宇宙", "視界", "国"]}]}

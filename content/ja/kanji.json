@@ -1168,5 +1168,2245 @@
     "means": "time"
    }
   ]
+ },
+ "決": {
+  "means": "decide",
+  "seen_in": [
+   {
+    "word": "決める",
+    "reading": "きめる",
+    "means": "to decide"
+   }
+  ]
+ },
+ "答": {
+  "means": "answer",
+  "seen_in": [
+   {
+    "word": "答え",
+    "reading": "こたえ",
+    "means": "answer"
+   }
+  ]
+ },
+ "的": {
+  "means": "target; -ic, -al",
+  "seen_in": [
+   {
+    "word": "目的",
+    "reading": "もくてき",
+    "means": "purpose"
+   }
+  ]
+ },
+ "働": {
+  "means": "work",
+  "seen_in": [
+   {
+    "word": "働く",
+    "reading": "はたらく",
+    "means": "to work"
+   }
+  ]
+ },
+ "安": {
+  "means": "at ease, safe; cheap",
+  "seen_in": [
+   {
+    "word": "安い",
+    "reading": "やすい",
+    "means": "cheap"
+   }
+  ]
+ },
+ "紅": {
+  "means": "deep red",
+  "seen_in": [
+   {
+    "word": "紅茶",
+    "reading": "こうちゃ",
+    "means": "black tea"
+   }
+  ]
+ },
+ "歳": {
+  "means": "years of age",
+  "seen_in": [
+   {
+    "word": "歳",
+    "reading": "さい",
+    "means": "... years old"
+   }
+  ]
+ },
+ "驚": {
+  "means": "surprise",
+  "seen_in": [
+   {
+    "word": "驚く",
+    "reading": "おどろく",
+    "means": "to be surprised"
+   }
+  ]
+ },
+ "程": {
+  "means": "extent, degree; course",
+  "seen_in": [
+   {
+    "word": "程度",
+    "reading": "ていど",
+    "means": "degree"
+   }
+  ]
+ },
+ "果": {
+  "means": "fruit; outcome, end",
+  "seen_in": [
+   {
+    "word": "果物",
+    "reading": "くだもの",
+    "means": "fruit"
+   }
+  ]
+ },
+ "合": {
+  "means": "fit, come together",
+  "seen_in": [
+   {
+    "word": "試合",
+    "reading": "しあい",
+    "means": "match, game"
+   }
+  ]
+ },
+ "店": {
+  "means": "shop",
+  "seen_in": [
+   {
+    "word": "店",
+    "reading": "みせ",
+    "means": "shop"
+   }
+  ]
+ },
+ "済": {
+  "means": "finish, settle; relieve",
+  "seen_in": [
+   {
+    "word": "済む",
+    "reading": "すむ",
+    "means": "to be finished"
+   }
+  ]
+ },
+ "母": {
+  "means": "mother",
+  "seen_in": [
+   {
+    "word": "お母さん",
+    "reading": "おかあさん",
+    "means": "mother"
+   }
+  ]
+ },
+ "止": {
+  "means": "stop",
+  "seen_in": [
+   {
+    "word": "止まる",
+    "reading": "とまる",
+    "means": "to stop"
+   }
+  ]
+ },
+ "若": {
+  "means": "young; rarely, some",
+  "seen_in": [
+   {
+    "word": "若い",
+    "reading": "わかい",
+    "means": "young"
+   }
+  ]
+ },
+ "落": {
+  "means": "fall, drop",
+  "seen_in": [
+   {
+    "word": "落ちる",
+    "reading": "おちる",
+    "means": "to fall"
+   }
+  ]
+ },
+ "涼": {
+  "means": "cool",
+  "seen_in": [
+   {
+    "word": "涼しい",
+    "reading": "すずしい",
+    "means": "cool"
+   }
+  ]
+ },
+ "寿": {
+  "means": "long life",
+  "seen_in": [
+   {
+    "word": "寿命",
+    "reading": "じゅみょう",
+    "means": "lifespan"
+   }
+  ]
+ },
+ "司": {
+  "means": "be in charge",
+  "seen_in": [
+   {
+    "word": "上司",
+    "reading": "じょうし",
+    "means": "boss, superior"
+   }
+  ]
+ },
+ "便": {
+  "means": "convenience; mail, transport",
+  "seen_in": [
+   {
+    "word": "郵便局",
+    "reading": "ゆうびんきょく",
+    "means": "post office"
+   }
+  ]
+ },
+ "利": {
+  "means": "use, advantage",
+  "seen_in": [
+   {
+    "word": "便利",
+    "reading": "べんり",
+    "means": "convenient"
+   }
+  ]
+ },
+ "有": {
+  "means": "have, exist",
+  "seen_in": [
+   {
+    "word": "有名",
+    "reading": "ゆうめい",
+    "means": "famous"
+   }
+  ]
+ },
+ "点": {
+  "means": "point, dot",
+  "seen_in": [
+   {
+    "word": "点",
+    "reading": "てん",
+    "means": "point"
+   }
+  ]
+ },
+ "秋": {
+  "means": "autumn",
+  "seen_in": [
+   {
+    "word": "秋",
+    "reading": "あき",
+    "means": "autumn"
+   }
+  ]
+ },
+ "着": {
+  "means": "wear; arrive, settle",
+  "seen_in": [
+   {
+    "word": "着物",
+    "reading": "きもの",
+    "means": "kimono"
+   }
+  ]
+ },
+ "座": {
+  "means": "sit; seat",
+  "seen_in": [
+   {
+    "word": "座る",
+    "reading": "すわる",
+    "means": "to sit"
+   }
+  ]
+ },
+ "山": {
+  "means": "mountain",
+  "seen_in": [
+   {
+    "word": "富士山",
+    "reading": "ふじさん",
+    "means": "Mount Fuji"
+   }
+  ]
+ },
+ "守": {
+  "means": "protect, watch over",
+  "seen_in": [
+   {
+    "word": "守る",
+    "reading": "まもる",
+    "means": "to protect"
+   }
+  ]
+ },
+ "道": {
+  "means": "road, way",
+  "seen_in": [
+   {
+    "word": "道",
+    "reading": "みち",
+    "means": "road"
+   }
+  ]
+ },
+ "既": {
+  "means": "already",
+  "seen_in": [
+   {
+    "word": "既に",
+    "reading": "すでに",
+    "means": "already"
+   }
+  ]
+ },
+ "十": {
+  "means": "ten",
+  "seen_in": [
+   {
+    "word": "十",
+    "reading": "じゅう",
+    "means": "ten"
+   }
+  ]
+ },
+ "輩": {
+  "means": "fellow, one of a group",
+  "seen_in": [
+   {
+    "word": "先輩",
+    "reading": "せんぱい",
+    "means": "senior (at school, work)"
+   }
+  ]
+ },
+ "完": {
+  "means": "complete",
+  "seen_in": [
+   {
+    "word": "完全",
+    "reading": "かんぜん",
+    "means": "perfect, complete"
+   }
+  ]
+ },
+ "肉": {
+  "means": "meat, flesh",
+  "seen_in": [
+   {
+    "word": "肉",
+    "reading": "にく",
+    "means": "meat"
+   }
+  ]
+ },
+ "痛": {
+  "means": "pain",
+  "seen_in": [
+   {
+    "word": "痛い",
+    "reading": "いたい",
+    "means": "painful"
+   }
+  ]
+ },
+ "星": {
+  "means": "star",
+  "seen_in": [
+   {
+    "word": "星",
+    "reading": "ほし",
+    "means": "star"
+   }
+  ]
+ },
+ "娘": {
+  "means": "daughter",
+  "seen_in": [
+   {
+    "word": "娘",
+    "reading": "むすめ",
+    "means": "daughter"
+   }
+  ]
+ },
+ "活": {
+  "means": "live, active",
+  "seen_in": [
+   {
+    "word": "生活",
+    "reading": "せいかつ",
+    "means": "life, living"
+   }
+  ]
+ },
+ "忙": {
+  "means": "busy",
+  "seen_in": [
+   {
+    "word": "忙しい",
+    "reading": "いそがしい",
+    "means": "busy"
+   }
+  ]
+ },
+ "疲": {
+  "means": "tired",
+  "seen_in": [
+   {
+    "word": "疲れる",
+    "reading": "つかれる",
+    "means": "to get tired"
+   }
+  ]
+ },
+ "国": {
+  "means": "country",
+  "seen_in": [
+   {
+    "word": "国",
+    "reading": "くに",
+    "means": "country"
+   }
+  ]
+ },
+ "写": {
+  "means": "copy, picture",
+  "seen_in": [
+   {
+    "word": "写真",
+    "reading": "しゃしん",
+    "means": "photograph"
+   }
+  ]
+ },
+ "切": {
+  "means": "cut; keen, close",
+  "seen_in": [
+   {
+    "word": "切る",
+    "reading": "きる",
+    "means": "to cut"
+   }
+  ]
+ },
+ "周": {
+  "means": "around; a lap",
+  "seen_in": [
+   {
+    "word": "周り",
+    "reading": "まわり",
+    "means": "around"
+   }
+  ]
+ },
+ "風": {
+  "means": "wind; style",
+  "seen_in": [
+   {
+    "word": "風",
+    "reading": "かぜ",
+    "means": "wind"
+   }
+  ]
+ },
+ "甘": {
+  "means": "sweet",
+  "seen_in": [
+   {
+    "word": "甘い",
+    "reading": "あまい",
+    "means": "sweet"
+   }
+  ]
+ },
+ "服": {
+  "means": "clothes; submit",
+  "seen_in": [
+   {
+    "word": "服",
+    "reading": "ふく",
+    "means": "clothes"
+   }
+  ]
+ },
+ "曲": {
+  "means": "bend; tune",
+  "seen_in": [
+   {
+    "word": "曲がる",
+    "reading": "まがる",
+    "means": "to bend, turn"
+   }
+  ]
+ },
+ "売": {
+  "means": "sell",
+  "seen_in": [
+   {
+    "word": "売る",
+    "reading": "うる",
+    "means": "to sell"
+   }
+  ]
+ },
+ "意": {
+  "means": "mind, meaning",
+  "seen_in": [
+   {
+    "word": "意味",
+    "reading": "いみ",
+    "means": "meaning"
+   }
+  ]
+ },
+ "空": {
+  "means": "sky; empty",
+  "seen_in": [
+   {
+    "word": "空気",
+    "reading": "くうき",
+    "means": "air"
+   }
+  ]
+ },
+ "受": {
+  "means": "to receive",
+  "seen_in": [
+   {
+    "word": "受け取る",
+    "reading": "うけとる",
+    "means": "to receive"
+   }
+  ]
+ },
+ "学": {
+  "means": "to learn",
+  "seen_in": [
+   {
+    "word": "学生",
+    "reading": "がくせい",
+    "means": "student"
+   }
+  ]
+ },
+ "校": {
+  "means": "school",
+  "seen_in": [
+   {
+    "word": "高校",
+    "reading": "こうこう",
+    "means": "high school"
+   }
+  ]
+ },
+ "欲": {
+  "means": "to want",
+  "seen_in": [
+   {
+    "word": "食欲",
+    "reading": "しょくよく",
+    "means": "appetite"
+   }
+  ]
+ },
+ "職": {
+  "means": "job",
+  "seen_in": [
+   {
+    "word": "職業",
+    "reading": "しょくぎょう",
+    "means": "occupation"
+   }
+  ]
+ },
+ "員": {
+  "means": "member",
+  "seen_in": [
+   {
+    "word": "店員",
+    "reading": "てんいん",
+    "means": "shop assistant"
+   }
+  ]
+ },
+ "綺": {
+  "means": "beautiful",
+  "seen_in": [
+   {
+    "word": "綺麗",
+    "reading": "きれい",
+    "means": "pretty, beautiful"
+   }
+  ]
+ },
+ "麗": {
+  "means": "beautiful",
+  "seen_in": [
+   {
+    "word": "綺麗",
+    "reading": "きれい",
+    "means": "pretty, beautiful"
+   }
+  ]
+ },
+ "小": {
+  "means": "small",
+  "seen_in": [
+   {
+    "word": "小学校",
+    "reading": "しょうがっこう",
+    "means": "primary school"
+   }
+  ]
+ },
+ "夢": {
+  "means": "dream",
+  "seen_in": [
+   {
+    "word": "悪夢",
+    "reading": "あくむ",
+    "means": "nightmare"
+   }
+  ]
+ },
+ "犬": {
+  "means": "dog",
+  "seen_in": [
+   {
+    "word": "子犬",
+    "reading": "こいぬ",
+    "means": "puppy"
+   }
+  ]
+ },
+ "探": {
+  "means": "to search",
+  "seen_in": [
+   {
+    "word": "探検",
+    "reading": "たんけん",
+    "means": "exploration"
+   }
+  ]
+ },
+ "旅": {
+  "means": "journey",
+  "seen_in": [
+   {
+    "word": "旅",
+    "reading": "たび",
+    "means": "journey"
+   }
+  ]
+ },
+ "簡": {
+  "means": "simple",
+  "seen_in": [
+   {
+    "word": "簡単",
+    "reading": "かんたん",
+    "means": "simple, easy"
+   }
+  ]
+ },
+ "単": {
+  "means": "single, simple",
+  "seen_in": [
+   {
+    "word": "単語",
+    "reading": "たんご",
+    "means": "word"
+   }
+  ]
+ },
+ "収": {
+  "means": "to take in",
+  "seen_in": [
+   {
+    "word": "収入",
+    "reading": "しゅうにゅう",
+    "means": "income"
+   }
+  ]
+ },
+ "容": {
+  "means": "to hold; looks",
+  "seen_in": [
+   {
+    "word": "内容",
+    "reading": "ないよう",
+    "means": "contents"
+   }
+  ]
+ },
+ "口": {
+  "means": "mouth, opening",
+  "seen_in": [
+   {
+    "word": "入り口",
+    "reading": "いりぐち",
+    "means": "entrance"
+   }
+  ]
+ },
+ "始": {
+  "means": "to begin",
+  "seen_in": [
+   {
+    "word": "始まる",
+    "reading": "はじまる",
+    "means": "to begin"
+   }
+  ]
+ },
+ "足": {
+  "means": "foot, leg; enough",
+  "seen_in": [
+   {
+    "word": "足りる",
+    "reading": "たりる",
+    "means": "to be enough"
+   }
+  ]
+ },
+ "飼": {
+  "means": "to keep animals",
+  "seen_in": [
+   {
+    "word": "飼い主",
+    "reading": "かいぬし",
+    "means": "pet owner"
+   }
+  ]
+ },
+ "英": {
+  "means": "English; excellent",
+  "seen_in": [
+   {
+    "word": "英語",
+    "reading": "えいご",
+    "means": "English"
+   }
+  ]
+ },
+ "語": {
+  "means": "language, word",
+  "seen_in": [
+   {
+    "word": "日本語",
+    "reading": "にほんご",
+    "means": "Japanese"
+   }
+  ]
+ },
+ "金": {
+  "means": "gold, money",
+  "seen_in": [
+   {
+    "word": "金持ち",
+    "reading": "かねもち",
+    "means": "rich person"
+   }
+  ]
+ },
+ "開": {
+  "means": "to open",
+  "seen_in": [
+   {
+    "word": "開ける",
+    "reading": "あける",
+    "means": "to open"
+   }
+  ]
+ },
+ "共": {
+  "means": "together",
+  "seen_in": [
+   {
+    "word": "共通",
+    "reading": "きょうつう",
+    "means": "in common"
+   }
+  ]
+ },
+ "海": {
+  "means": "sea",
+  "seen_in": [
+   {
+    "word": "海外",
+    "reading": "かいがい",
+    "means": "overseas"
+   }
+  ]
+ },
+ "向": {
+  "means": "to face, direction",
+  "seen_in": [
+   {
+    "word": "方向",
+    "reading": "ほうこう",
+    "means": "direction"
+   }
+  ]
+ },
+ "素": {
+  "means": "plain, basic",
+  "seen_in": [
+   {
+    "word": "素材",
+    "reading": "そざい",
+    "means": "raw material, ingredient"
+   }
+  ]
+ },
+ "敵": {
+  "means": "enemy",
+  "seen_in": [
+   {
+    "word": "敵",
+    "reading": "てき",
+    "means": "enemy"
+   }
+  ]
+ },
+ "段": {
+  "means": "step",
+  "seen_in": [
+   {
+    "word": "階段",
+    "reading": "かいだん",
+    "means": "stairs"
+   }
+  ]
+ },
+ "走": {
+  "means": "to run",
+  "seen_in": [
+   {
+    "word": "走り回る",
+    "reading": "はしりまわる",
+    "means": "to run around"
+   }
+  ]
+ },
+ "配": {
+  "means": "to hand out",
+  "seen_in": [
+   {
+    "word": "配る",
+    "reading": "くばる",
+    "means": "to hand out"
+   }
+  ]
+ },
+ "寒": {
+  "means": "cold",
+  "seen_in": [
+   {
+    "word": "肌寒い",
+    "reading": "はださむい",
+    "means": "chilly"
+   }
+  ]
+ },
+ "残": {
+  "means": "to remain",
+  "seen_in": [
+   {
+    "word": "残業",
+    "reading": "ざんぎょう",
+    "means": "overtime"
+   }
+  ]
+ },
+ "調": {
+  "means": "to check; tone",
+  "seen_in": [
+   {
+    "word": "調査",
+    "reading": "ちょうさ",
+    "means": "investigation"
+   }
+  ]
+ },
+ "無": {
+  "means": "without, no",
+  "seen_in": [
+   {
+    "word": "無料",
+    "reading": "むりょう",
+    "means": "free of charge"
+   }
+  ]
+ },
+ "信": {
+  "means": "trust; message",
+  "seen_in": [
+   {
+    "word": "自信",
+    "reading": "じしん",
+    "means": "self-confidence"
+   }
+  ]
+ },
+ "街": {
+  "means": "town, streets",
+  "seen_in": [
+   {
+    "word": "商店街",
+    "reading": "しょうてんがい",
+    "means": "shopping street"
+   }
+  ]
+ },
+ "水": {
+  "means": "water",
+  "seen_in": [
+   {
+    "word": "水着",
+    "reading": "みずぎ",
+    "means": "swimsuit"
+   }
+  ]
+ },
+ "相": {
+  "means": "each other; aspect",
+  "seen_in": [
+   {
+    "word": "相談",
+    "reading": "そうだん",
+    "means": "talking something over"
+   }
+  ]
+ },
+ "増": {
+  "means": "to increase",
+  "seen_in": [
+   {
+    "word": "増加",
+    "reading": "ぞうか",
+    "means": "increase"
+   }
+  ]
+ },
+ "続": {
+  "means": "to continue",
+  "seen_in": [
+   {
+    "word": "続ける",
+    "reading": "つづける",
+    "means": "to continue"
+   }
+  ]
+ },
+ "異": {
+  "means": "different",
+  "seen_in": [
+   {
+    "word": "異世界",
+    "reading": "いせかい",
+    "means": "another world"
+   }
+  ]
+ },
+ "実": {
+  "means": "real, true",
+  "seen_in": [
+   {
+    "word": "現実",
+    "reading": "げんじつ",
+    "means": "reality"
+   }
+  ]
+ },
+ "際": {
+  "means": "occasion; where two meet",
+  "seen_in": [
+   {
+    "word": "国際",
+    "reading": "こくさい",
+    "means": "international"
+   }
+  ]
+ },
+ "降": {
+  "means": "to come down",
+  "seen_in": [
+   {
+    "word": "降りる",
+    "reading": "おりる",
+    "means": "to get off"
+   }
+  ]
+ },
+ "円": {
+  "means": "yen; circle",
+  "seen_in": [
+   {
+    "word": "円",
+    "reading": "えん",
+    "means": "yen"
+   }
+  ]
+ },
+ "遊": {
+  "means": "to play",
+  "seen_in": [
+   {
+    "word": "遊園地",
+    "reading": "ゆうえんち",
+    "means": "amusement park"
+   }
+  ]
+ },
+ "羨": {
+  "means": "to envy",
+  "seen_in": [
+   {
+    "word": "羨ましい",
+    "reading": "うらやましい",
+    "means": "envious"
+   }
+  ]
+ },
+ "立": {
+  "means": "to stand",
+  "seen_in": [
+   {
+    "word": "立ち上がる",
+    "reading": "たちあがる",
+    "means": "to stand up"
+   }
+  ]
+ },
+ "者": {
+  "means": "person",
+  "seen_in": [
+   {
+    "word": "医者",
+    "reading": "いしゃ",
+    "means": "doctor"
+   }
+  ]
+ },
+ "飯": {
+  "means": "cooked rice, meal",
+  "seen_in": [
+   {
+    "word": "夕飯",
+    "reading": "ゆうはん",
+    "means": "evening meal"
+   }
+  ]
+ },
+ "選": {
+  "means": "to choose",
+  "seen_in": [
+   {
+    "word": "選手",
+    "reading": "せんしゅ",
+    "means": "player (of a sport)"
+   }
+  ]
+ },
+ "父": {
+  "means": "father",
+  "seen_in": [
+   {
+    "word": "お父さん",
+    "reading": "おとうさん",
+    "means": "father"
+   }
+  ]
+ },
+ "興": {
+  "means": "to rouse, interest",
+  "seen_in": [
+   {
+    "word": "興奮",
+    "reading": "こうふん",
+    "means": "excitement"
+   }
+  ]
+ },
+ "趣": {
+  "means": "taste, charm",
+  "seen_in": [
+   {
+    "word": "趣味",
+    "reading": "しゅみ",
+    "means": "hobby"
+   }
+  ]
+ },
+ "誰": {
+  "means": "who",
+  "seen_in": [
+   {
+    "word": "誰",
+    "reading": "だれ",
+    "means": "who"
+   }
+  ]
+ },
+ "車": {
+  "means": "wheels, vehicle",
+  "seen_in": [
+   {
+    "word": "電車",
+    "reading": "でんしゃ",
+    "means": "train"
+   }
+  ]
+ },
+ "昔": {
+  "means": "long ago",
+  "seen_in": [
+   {
+    "word": "昔",
+    "reading": "むかし",
+    "means": "long ago"
+   }
+  ]
+ },
+ "置": {
+  "means": "to put, place",
+  "seen_in": [
+   {
+    "word": "置く",
+    "reading": "おく",
+    "means": "to put"
+   }
+  ]
+ },
+ "体": {
+  "means": "body",
+  "seen_in": [
+   {
+    "word": "体",
+    "reading": "からだ",
+    "means": "body"
+   }
+  ]
+ },
+ "終": {
+  "means": "end",
+  "seen_in": [
+   {
+    "word": "終わる",
+    "reading": "おわる",
+    "means": "to end"
+   }
+  ]
+ },
+ "上": {
+  "means": "up, above",
+  "seen_in": [
+   {
+    "word": "上",
+    "reading": "うえ",
+    "means": "on, on top"
+   }
+  ]
+ },
+ "昨": {
+  "means": "last, just past",
+  "seen_in": [
+   {
+    "word": "昨日",
+    "reading": "きのう",
+    "means": "yesterday"
+   }
+  ]
+ },
+ "二": {
+  "means": "two",
+  "seen_in": [
+   {
+    "word": "二人",
+    "reading": "ふたり",
+    "means": "two people"
+   }
+  ]
+ },
+ "死": {
+  "means": "death",
+  "seen_in": [
+   {
+    "word": "死ぬ",
+    "reading": "しぬ",
+    "means": "to die"
+   }
+  ]
+ },
+ "回": {
+  "means": "to turn; a time",
+  "seen_in": [
+   {
+    "word": "今回",
+    "reading": "こんかい",
+    "means": "this time"
+   }
+  ]
+ },
+ "頭": {
+  "means": "head",
+  "seen_in": [
+   {
+    "word": "頭",
+    "reading": "あたま",
+    "means": "head"
+   }
+  ]
+ },
+ "書": {
+  "means": "to write",
+  "seen_in": [
+   {
+    "word": "書く",
+    "reading": "かく",
+    "means": "to write"
+   }
+  ]
+ },
+ "存": {
+  "means": "to exist, keep",
+  "seen_in": [
+   {
+    "word": "存在",
+    "reading": "そんざい",
+    "means": "existence"
+   }
+  ]
+ },
+ "在": {
+  "means": "to be (there)",
+  "seen_in": [
+   {
+    "word": "現在",
+    "reading": "げんざい",
+    "means": "now, the present"
+   }
+  ]
+ },
+ "他": {
+  "means": "other",
+  "seen_in": [
+   {
+    "word": "他",
+    "reading": "ほか",
+    "means": "other, another"
+   }
+  ]
+ },
+ "問": {
+  "means": "to ask, question",
+  "seen_in": [
+   {
+    "word": "質問",
+    "reading": "しつもん",
+    "means": "question"
+   }
+  ]
+ },
+ "題": {
+  "means": "topic, question",
+  "seen_in": [
+   {
+    "word": "宿題",
+    "reading": "しゅくだい",
+    "means": "homework"
+   }
+  ]
+ },
+ "以": {
+  "means": "from (a point)",
+  "seen_in": [
+   {
+    "word": "以上",
+    "reading": "いじょう",
+    "means": "or more, over"
+   }
+  ]
+ },
+ "忘": {
+  "means": "to forget",
+  "seen_in": [
+   {
+    "word": "忘れる",
+    "reading": "わすれる",
+    "means": "to forget"
+   }
+  ]
+ },
+ "先": {
+  "means": "ahead, before",
+  "seen_in": [
+   {
+    "word": "先生",
+    "reading": "せんせい",
+    "means": "teacher"
+   }
+  ]
+ },
+ "外": {
+  "means": "outside",
+  "seen_in": [
+   {
+    "word": "外",
+    "reading": "そと",
+    "means": "outside"
+   }
+  ]
+ },
+ "博": {
+  "means": "wide (learning)",
+  "seen_in": [
+   {
+    "word": "博物館",
+    "reading": "はくぶつかん",
+    "means": "museum"
+   }
+  ]
+ },
+ "士": {
+  "means": "trained person, warrior",
+  "seen_in": [
+   {
+    "word": "兵士",
+    "reading": "へいし",
+    "means": "soldier"
+   }
+  ]
+ },
+ "夜": {
+  "means": "night",
+  "seen_in": [
+   {
+    "word": "夜",
+    "reading": "よる",
+    "means": "night"
+   }
+  ]
+ },
+ "然": {
+  "means": "so, in that way",
+  "seen_in": [
+   {
+    "word": "自然",
+    "reading": "しぜん",
+    "means": "nature"
+   }
+  ]
+ },
+ "音": {
+  "means": "sound",
+  "seen_in": [
+   {
+    "word": "音楽",
+    "reading": "おんがく",
+    "means": "music"
+   }
+  ]
+ },
+ "料": {
+  "means": "materials; charge",
+  "seen_in": [
+   {
+    "word": "料理",
+    "reading": "りょうり",
+    "means": "cooking"
+   }
+  ]
+ },
+ "辛": {
+  "means": "hard to bear; spicy",
+  "seen_in": [
+   {
+    "word": "辛い",
+    "reading": "つらい",
+    "means": "hard, painful (to bear)"
+   }
+  ]
+ },
+ "我": {
+  "means": "I, self",
+  "seen_in": [
+   {
+    "word": "我々",
+    "reading": "われわれ",
+    "means": "we"
+   }
+  ]
+ },
+ "長": {
+  "means": "long; head, chief",
+  "seen_in": [
+   {
+    "word": "長い",
+    "reading": "ながい",
+    "means": "long"
+   }
+  ]
+ },
+ "朝": {
+  "means": "morning",
+  "seen_in": [
+   {
+    "word": "朝",
+    "reading": "あさ",
+    "means": "morning"
+   }
+  ]
+ },
+ "雨": {
+  "means": "rain",
+  "seen_in": [
+   {
+    "word": "雨",
+    "reading": "あめ",
+    "means": "rain"
+   }
+  ]
+ },
+ "映": {
+  "means": "to reflect, project",
+  "seen_in": [
+   {
+    "word": "映画",
+    "reading": "えいが",
+    "means": "movie"
+   }
+  ]
+ },
+ "系": {
+  "means": "line, group",
+  "seen_in": [
+   {
+    "word": "理系",
+    "reading": "りけい",
+    "means": "the sciences"
+   }
+  ]
+ },
+ "名": {
+  "means": "name",
+  "seen_in": [
+   {
+    "word": "名前",
+    "reading": "なまえ",
+    "means": "name"
+   }
+  ]
+ },
+ "歩": {
+  "means": "to walk, step",
+  "seen_in": [
+   {
+    "word": "歩く",
+    "reading": "あるく",
+    "means": "to walk"
+   }
+  ]
+ },
+ "予": {
+  "means": "beforehand",
+  "seen_in": [
+   {
+    "word": "予約",
+    "reading": "よやく",
+    "means": "reservation"
+   }
+  ]
+ },
+ "定": {
+  "means": "to fix, set",
+  "seen_in": [
+   {
+    "word": "予定",
+    "reading": "よてい",
+    "means": "plans"
+   }
+  ]
+ },
+ "毎": {
+  "means": "every",
+  "seen_in": [
+   {
+    "word": "毎日",
+    "reading": "まいにち",
+    "means": "every day"
+   }
+  ]
+ },
+ "起": {
+  "means": "to rise, start up",
+  "seen_in": [
+   {
+    "word": "起きる",
+    "reading": "おきる",
+    "means": "to get up"
+   }
+  ]
+ },
+ "普": {
+  "means": "general, usual",
+  "seen_in": [
+   {
+    "word": "普通",
+    "reading": "ふつう",
+    "means": "normal, usual"
+   }
+  ]
+ },
+ "通": {
+  "means": "to go through",
+  "seen_in": [
+   {
+    "word": "通る",
+    "reading": "とおる",
+    "means": "to go through, pass"
+   }
+  ]
+ },
+ "記": {
+  "means": "to put on record",
+  "seen_in": [
+   {
+    "word": "日記",
+    "reading": "にっき",
+    "means": "diary"
+   }
+  ]
+ },
+ "憶": {
+  "means": "to remember",
+  "seen_in": [
+   {
+    "word": "記憶",
+    "reading": "きおく",
+    "means": "memory"
+   }
+  ]
+ },
+ "乗": {
+  "means": "to get on, ride",
+  "seen_in": [
+   {
+    "word": "乗る",
+    "reading": "のる",
+    "means": "to get on"
+   }
+  ]
+ },
+ "姫": {
+  "means": "princess",
+  "seen_in": [
+   {
+    "word": "姫",
+    "reading": "ひめ",
+    "means": "young lady of noble birth"
+   }
+  ]
+ },
+ "住": {
+  "means": "to live (somewhere)",
+  "seen_in": [
+   {
+    "word": "住む",
+    "reading": "すむ",
+    "means": "to live (of humans)"
+   }
+  ]
+ },
+ "戻": {
+  "means": "to go back",
+  "seen_in": [
+   {
+    "word": "戻る",
+    "reading": "もどる",
+    "means": "to go back, return"
+   }
+  ]
+ },
+ "嫌": {
+  "means": "to dislike",
+  "seen_in": [
+   {
+    "word": "嫌い",
+    "reading": "きらい",
+    "means": "to dislike, hate"
+   }
+  ]
+ },
+ "力": {
+  "means": "strength, power",
+  "seen_in": [
+   {
+    "word": "力",
+    "reading": "ちから",
+    "means": "strength, power"
+   }
+  ]
+ },
+ "姿": {
+  "means": "figure, appearance",
+  "seen_in": [
+   {
+    "word": "姿",
+    "reading": "すがた",
+    "means": "figure"
+   }
+  ]
+ },
+ "次": {
+  "means": "next",
+  "seen_in": [
+   {
+    "word": "次",
+    "reading": "つぎ",
+    "means": "next"
+   }
+  ]
+ },
+ "新": {
+  "means": "new",
+  "seen_in": [
+   {
+    "word": "新しい",
+    "reading": "あたらしい",
+    "means": "new"
+   }
+  ]
+ },
+ "友": {
+  "means": "friend",
+  "seen_in": [
+   {
+    "word": "友達",
+    "reading": "ともだち",
+    "means": "friend"
+   }
+  ]
+ },
+ "達": {
+  "means": "to reach; (more than one)",
+  "seen_in": [
+   {
+    "word": "友達",
+    "reading": "ともだち",
+    "means": "friend"
+   }
+  ]
+ },
+ "族": {
+  "means": "family, tribe",
+  "seen_in": [
+   {
+    "word": "家族",
+    "reading": "かぞく",
+    "means": "family"
+   }
+  ]
+ },
+ "嬉": {
+  "means": "glad",
+  "seen_in": [
+   {
+    "word": "嬉しい",
+    "reading": "うれしい",
+    "means": "happy"
+   }
+  ]
+ },
+ "後": {
+  "means": "after, behind",
+  "seen_in": [
+   {
+    "word": "午後",
+    "reading": "ごご",
+    "means": "afternoon"
+   }
+  ]
+ },
+ "心": {
+  "means": "heart, mind",
+  "seen_in": [
+   {
+    "word": "心",
+    "reading": "こころ",
+    "means": "heart, mind"
+   }
+  ]
+ },
+ "呼": {
+  "means": "to call; breathe out",
+  "seen_in": [
+   {
+    "word": "呼ぶ",
+    "reading": "よぶ",
+    "means": "to call"
+   }
+  ]
+ },
+ "買": {
+  "means": "buy",
+  "seen_in": [
+   {
+    "word": "買い物",
+    "reading": "かいもの",
+    "means": "shopping"
+   }
+  ]
+ },
+ "前": {
+  "means": "in front, before",
+  "seen_in": [
+   {
+    "word": "名前",
+    "reading": "なまえ",
+    "means": "name"
+   }
+  ]
+ },
+ "美": {
+  "means": "beauty",
+  "seen_in": [
+   {
+    "word": "美しい",
+    "reading": "うつくしい",
+    "means": "beautiful"
+   }
+  ]
+ },
+ "味": {
+  "means": "taste, sense",
+  "seen_in": [
+   {
+    "word": "味",
+    "reading": "あじ",
+    "means": "flavor, taste"
+   }
+  ]
+ },
+ "多": {
+  "means": "many, much",
+  "seen_in": [
+   {
+    "word": "多分",
+    "reading": "たぶん",
+    "means": "probably, maybe"
+   }
+  ]
+ },
+ "来": {
+  "means": "come",
+  "seen_in": [
+   {
+    "word": "来年",
+    "reading": "らいねん",
+    "means": "next year"
+   }
+  ]
+ },
+ "持": {
+  "means": "hold, have",
+  "seen_in": [
+   {
+    "word": "気持ち",
+    "reading": "きもち",
+    "means": "feeling"
+   }
+  ]
+ },
+ "作": {
+  "means": "make",
+  "seen_in": [
+   {
+    "word": "手作り",
+    "reading": "てづくり",
+    "means": "handmade"
+   }
+  ]
+ },
+ "使": {
+  "means": "use; messenger",
+  "seen_in": [
+   {
+    "word": "天使",
+    "reading": "てんし",
+    "means": "angel"
+   }
+  ]
+ },
+ "年": {
+  "means": "year, age",
+  "seen_in": [
+   {
+    "word": "去年",
+    "reading": "きょねん",
+    "means": "last year"
+   }
+  ]
+ },
+ "家": {
+  "means": "house, family; expert",
+  "seen_in": [
+   {
+    "word": "家族",
+    "reading": "かぞく",
+    "means": "family"
+   }
+  ]
+ },
+ "構": {
+  "means": "set up, build; mind",
+  "seen_in": [
+   {
+    "word": "結構",
+    "reading": "けっこう",
+    "means": "quite, pretty; fine"
+   }
+  ]
+ },
+ "方": {
+  "means": "direction, side; way",
+  "seen_in": [
+   {
+    "word": "両方",
+    "reading": "りょうほう",
+    "means": "both"
+   }
+  ]
+ },
+ "考": {
+  "means": "think",
+  "seen_in": [
+   {
+    "word": "考え",
+    "reading": "かんがえ",
+    "means": "idea, thought"
+   }
+  ]
+ },
+ "供": {
+  "means": "offer; go along with",
+  "seen_in": [
+   {
+    "word": "子供",
+    "reading": "こども",
+    "means": "child"
+   }
+  ]
+ },
+ "話": {
+  "means": "talk",
+  "seen_in": [
+   {
+    "word": "電話",
+    "reading": "でんわ",
+    "means": "phone"
+   }
+  ]
+ },
+ "君": {
+  "means": "you",
+  "seen_in": [
+   {
+    "word": "君たち",
+    "reading": "きみたち",
+    "means": "you (plural)"
+   }
+  ]
+ },
+ "飲": {
+  "means": "drink",
+  "seen_in": [
+   {
+    "word": "飲み物",
+    "reading": "のみもの",
+    "means": "drink"
+   }
+  ]
+ },
+ "仕": {
+  "means": "serve, do",
+  "seen_in": [
+   {
+    "word": "仕事",
+    "reading": "しごと",
+    "means": "work"
+   }
+  ]
+ },
+ "事": {
+  "means": "matter, thing",
+  "seen_in": [
+   {
+    "word": "食事",
+    "reading": "しょくじ",
+    "means": "meal"
+   }
+  ]
+ },
+ "楽": {
+  "means": "enjoy; ease; music",
+  "seen_in": [
+   {
+    "word": "音楽",
+    "reading": "おんがく",
+    "means": "music"
+   }
+  ]
+ },
+ "変": {
+  "means": "change; strange",
+  "seen_in": [
+   {
+    "word": "変",
+    "reading": "へん",
+    "means": "strange, odd"
+   }
+  ]
+ },
+ "取": {
+  "means": "take",
+  "seen_in": [
+   {
+    "word": "受け取る",
+    "reading": "うけとる",
+    "means": "to receive"
+   }
+  ]
+ },
+ "顔": {
+  "means": "face",
+  "seen_in": [
+   {
+    "word": "笑顔",
+    "reading": "えがお",
+    "means": "smiling face"
+   }
+  ]
+ },
+ "読": {
+  "means": "read",
+  "seen_in": [
+   {
+    "word": "読書",
+    "reading": "どくしょ",
+    "means": "reading (books)"
+   }
+  ]
+ },
+ "言": {
+  "means": "say, word",
+  "seen_in": [
+   {
+    "word": "言う",
+    "reading": "いう",
+    "means": "to say"
+   }
+  ]
+ },
+ "葉": {
+  "means": "leaf",
+  "seen_in": [
+   {
+    "word": "葉",
+    "reading": "は",
+    "means": "leaf"
+   }
+  ]
+ },
+ "違": {
+  "means": "differ, wrong",
+  "seen_in": [
+   {
+    "word": "間違い",
+    "reading": "まちがい",
+    "means": "mistake"
+   }
+  ]
+ },
+ "笑": {
+  "means": "laugh, smile",
+  "seen_in": [
+   {
+    "word": "笑う",
+    "reading": "わらう",
+    "means": "to laugh"
+   }
+  ]
+ },
+ "色": {
+  "means": "colour",
+  "seen_in": [
+   {
+    "word": "色",
+    "reading": "いろ",
+    "means": "colour"
+   }
+  ]
+ },
+ "早": {
+  "means": "early, fast",
+  "seen_in": [
+   {
+    "word": "早起き",
+    "reading": "はやおき",
+    "means": "getting up early"
+   }
+  ]
+ },
+ "白": {
+  "means": "white",
+  "seen_in": [
+   {
+    "word": "白い",
+    "reading": "しろい",
+    "means": "white"
+   }
+  ]
+ },
+ "同": {
+  "means": "same",
+  "seen_in": [
+   {
+    "word": "同時",
+    "reading": "どうじ",
+    "means": "same time"
+   }
+  ]
+ },
+ "番": {
+  "means": "number, turn",
+  "seen_in": [
+   {
+    "word": "番号",
+    "reading": "ばんごう",
+    "means": "number"
+   }
+  ]
+ },
+ "高": {
+  "means": "high",
+  "seen_in": [
+   {
+    "word": "高校",
+    "reading": "こうこう",
+    "means": "senior high school"
+   }
+  ]
+ },
+ "財": {
+  "means": "money, wealth",
+  "seen_in": [
+   {
+    "word": "財布",
+    "reading": "さいふ",
+    "means": "wallet"
+   }
+  ]
+ },
+ "団": {
+  "means": "group; round",
+  "seen_in": [
+   {
+    "word": "団体",
+    "reading": "だんたい",
+    "means": "group"
+   }
+  ]
+ },
+ "頃": {
+  "means": "around a time",
+  "seen_in": [
+   {
+    "word": "この頃",
+    "reading": "このごろ",
+    "means": "these days"
+   }
+  ]
+ },
+ "必": {
+  "means": "surely, without fail",
+  "seen_in": [
+   {
+    "word": "必ず",
+    "reading": "かならず",
+    "means": "always, without fail"
+   }
+  ]
+ },
+ "要": {
+  "means": "need; main point",
+  "seen_in": [
+   {
+    "word": "重要",
+    "reading": "じゅうよう",
+    "means": "important"
+   }
+  ]
+ },
+ "緒": {
+  "means": "thread, cord",
+  "seen_in": [
+   {
+    "word": "一緒",
+    "reading": "いっしょ",
+    "means": "together"
+   }
+  ]
+ },
+ "気": {
+  "means": "spirit, feeling",
+  "seen_in": [
+   {
+    "word": "元気",
+    "reading": "げんき",
+    "means": "well, fine"
+   }
+  ]
+ },
+ "部": {
+  "means": "part, section",
+  "seen_in": [
+   {
+    "word": "全部",
+    "reading": "ぜんぶ",
+    "means": "all"
+   }
+  ]
+ },
+ "屋": {
+  "means": "house, shop",
+  "seen_in": [
+   {
+    "word": "本屋",
+    "reading": "ほんや",
+    "means": "bookstore"
+   }
+  ]
+ },
+ "難": {
+  "means": "difficult, trouble",
+  "seen_in": [
+   {
+    "word": "難しい",
+    "reading": "むずかしい",
+    "means": "difficult"
+   }
+  ]
+ },
+ "声": {
+  "means": "voice",
+  "seen_in": [
+   {
+    "word": "大声",
+    "reading": "おおごえ",
+    "means": "loud voice"
+   }
+  ]
+ },
+ "全": {
+  "means": "all, whole",
+  "seen_in": [
+   {
+    "word": "全部",
+    "reading": "ぜんぶ",
+    "means": "all"
+   }
+  ]
+ },
+ "暑": {
+  "means": "hot (weather)",
+  "seen_in": [
+   {
+    "word": "暑い",
+    "reading": "あつい",
+    "means": "hot"
+   }
+  ]
+ },
+ "丈": {
+  "means": "height, length",
+  "seen_in": [
+   {
+    "word": "丈夫",
+    "reading": "じょうぶ",
+    "means": "healthy, sturdy"
+   }
+  ]
+ },
+ "夫": {
+  "means": "man, husband",
+  "seen_in": [
+   {
+    "word": "夫",
+    "reading": "おっと",
+    "means": "husband"
+   }
+  ]
+ },
+ "悪": {
+  "means": "bad, evil",
+  "seen_in": [
+   {
+    "word": "最悪",
+    "reading": "さいあく",
+    "means": "the worst"
+   }
+  ]
+ },
+ "怖": {
+  "means": "fear, scary",
+  "seen_in": [
+   {
+    "word": "怖がる",
+    "reading": "こわがる",
+    "means": "to be afraid (of)"
+   }
+  ]
+ },
+ "会": {
+  "means": "meet, gathering",
+  "seen_in": [
+   {
+    "word": "会社",
+    "reading": "かいしゃ",
+    "means": "company"
+   }
+  ]
+ },
+ "寝": {
+  "means": "sleep, lie down",
+  "seen_in": [
+   {
+    "word": "昼寝",
+    "reading": "ひるね",
+    "means": "(afternoon) nap"
+   }
+  ]
  }
 }

@@ -1,0 +1,4081 @@
+{
+ "kanji": [
+  "決",
+  "答",
+  "的",
+  "働",
+  "安",
+  "紅",
+  "歳",
+  "驚",
+  "程",
+  "果",
+  "合",
+  "店",
+  "済",
+  "母",
+  "止",
+  "若",
+  "落",
+  "涼",
+  "寿",
+  "司",
+  "便",
+  "利",
+  "有",
+  "点",
+  "秋",
+  "着",
+  "座",
+  "山",
+  "守",
+  "道",
+  "既",
+  "十",
+  "輩",
+  "完",
+  "肉",
+  "痛",
+  "星",
+  "娘",
+  "活",
+  "忙",
+  "疲",
+  "国",
+  "写",
+  "切",
+  "周",
+  "風",
+  "甘",
+  "服",
+  "曲",
+  "売"
+ ],
+ "words": [
+  {
+   "id": "w:1195970",
+   "word": "過ぎる",
+   "reading": "すぎる",
+   "means": "to pass, go past",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "bcbc49cd6363b19e",
+     "text": "トムは３０過ぎてるよ。",
+     "english": "Tom is past thirty.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "c03c68720835977e",
+     "text": "３時を過ぎたところよ。",
+     "english": "It's just after three o'clock.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "456deb6d92b7059d",
+     "text": "６時を過ぎたばかりだよ。",
+     "english": "It's just past six.",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1432920",
+   "word": "通り",
+   "reading": "とおり",
+   "means": "street, the way, as",
+   "wrong_readings": [
+    "かぎり",
+    "どおり",
+    "とおうり"
+   ],
+   "sentences": [
+    {
+     "passage": "039d627c294a3c0a",
+     "text": "この通り、好きなんだ。",
+     "english": "I like this street.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "35fcdaa8392e1d6b",
+     "text": "あなたは言われた通りにしさえすればいい。",
+     "english": "You have only to do as you were told.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "324effdff7b60707",
+     "text": "あなたは言われた通りにしなくてはならない。",
+     "english": "You must do as you are told.",
+     "start": 8,
+     "end": 10
+    }
+   ]
+  },
+  {
+   "id": "w:1254180",
+   "word": "決める",
+   "reading": "きめる",
+   "means": "to decide",
+   "wrong_readings": [
+    "とめる",
+    "ぎめる",
+    "はじめる"
+   ],
+   "sentences": [
+    {
+     "passage": "24fa3340fa6f6d7a",
+     "text": "やらなきゃいけないことを決めなきゃ。",
+     "english": "We need to decide what needs to be done.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "4be63b299cd25233",
+     "text": "あなたが決めて。",
+     "english": "You decide.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "a76117e6a8a09224",
+     "text": "今日決めないといけないんです。",
+     "english": "We need to decide today.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "86d8e64eb207b80d",
+     "text": "どうするかは君が決めたまえ。",
+     "english": "You decide on what to do.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "65db9f3e531bfa0e",
+     "text": "どこに行くか決めるのは難しい。",
+     "english": "It is difficult to decide where to go.",
+     "start": 6,
+     "end": 9
+    },
+    {
+     "passage": "30c93374198b4948",
+     "text": "ナンシーは自分では何も決められないんだ。",
+     "english": "Nancy can't decide anything for herself.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "4238cdd3d9a53839",
+     "text": "何をすればいいのか、誰にも決めることはできなかった。",
+     "english": "Nobody could decide as to what to do.",
+     "start": 13,
+     "end": 16
+    },
+    {
+     "passage": "90e2b78083ee64e8",
+     "text": "行く場所を決めましょう。",
+     "english": "Let's decide on the places we'll visit.",
+     "start": 5,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1449540",
+   "word": "答える",
+   "reading": "こたえる",
+   "means": "to answer, to reply",
+   "wrong_readings": [
+    "ふえる",
+    "こだえる",
+    "ごたえる"
+   ],
+   "sentences": [
+    {
+     "passage": "93886415b0315d34",
+     "text": "答えなくてもいいよ。",
+     "english": "You don't have to answer.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "3777eb4dfe5d9ba0",
+     "text": "「Yes」か「No」でお答えください。",
+     "english": "Please answer yes or no.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "bfda8cda2fbc276c",
+     "text": "答えたくありません。",
+     "english": "I do not wish to answer.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1165670",
+   "word": "いっぱい",
+   "reading": "いっぱい",
+   "means": "full, a lot",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "dcbc14710acbb05c",
+     "text": "する事がいっぱいあります。",
+     "english": "There's a lot to do.",
+     "start": 4,
+     "end": 8
+    },
+    {
+     "passage": "e08e1ea56f64ace0",
+     "text": "言いたいこといっぱいある。",
+     "english": "I got a lot to say.",
+     "start": 6,
+     "end": 10
+    },
+    {
+     "passage": "e557bb0fe62bda2e",
+     "text": "やることがいっぱいあるんです！",
+     "english": "I have a lot of work to do!",
+     "start": 5,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1049180",
+   "word": "コーヒー",
+   "reading": "コーヒー",
+   "means": "coffee",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "3a4eb76e95ed738c",
+     "text": "コーヒーをごちそうするよ。",
+     "english": "I'll fix you some coffee.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "35e7816a301b15d6",
+     "text": "コーヒーを飲み過ぎてしまった。",
+     "english": "I drank too much coffee.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "0bea1d4fcf02ae93",
+     "text": "それ、コーヒーですか？",
+     "english": "Is that coffee?",
+     "start": 3,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1013050",
+   "word": "ゆっくり",
+   "reading": "ゆっくり",
+   "means": "slowly, without hurrying",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "0349fe47fb0112f9",
+     "text": "ゆっくり見てね。",
+     "english": "Look at it in your own time.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "2b311094ac1750f2",
+     "text": "ゆっくりでいいよ。",
+     "english": "Take your time.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "0a2461927ad3345f",
+     "text": "ゆっくり食べて。",
+     "english": "Eat slowly.",
+     "start": 0,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1437260",
+   "word": "的",
+   "reading": "てき",
+   "means": "-ic, -al, -like",
+   "wrong_readings": [
+    "た",
+    "てぎ",
+    "でき"
+   ],
+   "sentences": [
+    {
+     "passage": "0157d39c66c6d5c9",
+     "text": "フランス的なものが大好きです。",
+     "english": "I really love French things.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "a09a236d5f190ab4",
+     "text": "これ、トムの年齢的にキツイでしょ。",
+     "english": "Tom is too old for this.",
+     "start": 8,
+     "end": 9
+    },
+    {
+     "passage": "e597a6c3866cecb3",
+     "text": "トムがやるには、もう年齢的にきついぞ。",
+     "english": "Tom is too old to be doing that.",
+     "start": 12,
+     "end": 13
+    },
+    {
+     "passage": "234f6b208ea8a7c6",
+     "text": "トムがここで働くには、年齢的にきついな。",
+     "english": "Tom is too old to work here.",
+     "start": 13,
+     "end": 14
+    },
+    {
+     "passage": "d67e306e09be18af",
+     "text": "トムが今からやるには、もう年齢的に無理だよ。",
+     "english": "Tom is too old to do that now.",
+     "start": 15,
+     "end": 16
+    },
+    {
+     "passage": "bb3b126c8f1737b5",
+     "text": "不可能という言葉はフランス的ではない。",
+     "english": "Impossible is not French.",
+     "start": 13,
+     "end": 14
+    },
+    {
+     "passage": "23507cfe0812069f",
+     "text": "彼は的に当てた。",
+     "english": "He hit the mark.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "1b211b554a41cb72",
+     "text": "人生は地獄よりも地獄的である。",
+     "english": "Life is more hellish than hell itself.",
+     "start": 10,
+     "end": 11
+    }
+   ]
+  },
+  {
+   "id": "w:2220340",
+   "word": "あはは",
+   "reading": "あはは",
+   "means": "a-ha-ha",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "94829458d467a59a",
+     "text": "あははは、ほんっと、隠し事するのが苦手なんだね～。",
+     "english": "A-hahaha, you really are bad at keeping secrets.",
+     "start": 0,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1183720",
+   "word": "音楽",
+   "reading": "おんがく",
+   "means": "music",
+   "wrong_readings": [
+    "せいおん",
+    "おんかく",
+    "おんがぐ"
+   ],
+   "sentences": [
+    {
+     "passage": "c9d3888b5f065028",
+     "text": "音楽が好きなの？",
+     "english": "Are you fond of music?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "871ddd0ae78a04af",
+     "text": "音楽が好きです。",
+     "english": "I like music.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "3d8105c9c23c7959",
+     "text": "私は音楽が好きだ。",
+     "english": "I am fond of music.",
+     "start": 2,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1502860",
+   "word": "分",
+   "reading": "ぶん",
+   "means": "part, share, amount",
+   "wrong_readings": [
+    "きぶん",
+    "じぶん",
+    "ぶんや"
+   ],
+   "sentences": [
+    {
+     "passage": "c4577e2e54c51971",
+     "text": "自分の分は払います。",
+     "english": "Let me pay my share.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "f123af4943a8219e",
+     "text": "これが君の分のケーキだよ。",
+     "english": "Here is your share of the cake.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "09d1534c690aa5a8",
+     "text": "一秒は一分の六十分の一です。",
+     "english": "A second is a sixtieth part of a minute.",
+     "start": 8,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1320830",
+   "word": "実は",
+   "reading": "じつは",
+   "means": "actually",
+   "wrong_readings": [
+    "じづは",
+    "しつは",
+    "じつうは"
+   ],
+   "sentences": [
+    {
+     "passage": "b335df656a21fc66",
+     "text": "実は、私もそう思った。",
+     "english": "Actually, that's what I thought.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "5f642cde29dec971",
+     "text": "実は、彼女のことそんなに好きじゃないの。",
+     "english": "To tell the truth, I don't really like her.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "49a14863c657aac7",
+     "text": "実は、知らないんだ。",
+     "english": "Actually, I don't know.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "d684536d78bc09cd",
+     "text": "実は私はそのことを何も知らないのです。",
+     "english": "The truth is that I don't know anything about it.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "ec2e625d8f85c08d",
+     "text": "実は全くあなたの言った通りです。",
+     "english": "In fact, you are quite right.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "bb26ac7193bc7df8",
+     "text": "実はまったくあなたの言う通りです。",
+     "english": "In fact, you are quite right.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "335e4871637d9444",
+     "text": "実はその問題について何も知りません。",
+     "english": "To tell the truth, I know nothing about the matter.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "632d705c043e6112",
+     "text": "実は、エレンはあなたのことが大好きなんです。",
+     "english": "The truth is, Ellen liked you a whole lot.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1588760",
+   "word": "得る",
+   "reading": "える",
+   "means": "to get, gain",
+   "wrong_readings": [
+    "ふる",
+    "きる",
+    "すわる"
+   ],
+   "sentences": [
+    {
+     "passage": "fa515098ac99baf3",
+     "text": "失敗から得るものもある。",
+     "english": "There is something to gain from failing.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "c024d194b65e8515",
+     "text": "痛みなくして得るものなし。",
+     "english": "No pain, no gain.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "f647b7627373e411",
+     "text": "彼は彼女の愛情を得ようとした。",
+     "english": "He tried to gain her affection.",
+     "start": 8,
+     "end": 11
+    }
+   ]
+  },
+  {
+   "id": "w:1451150",
+   "word": "働く",
+   "reading": "はたらく",
+   "means": "to work",
+   "wrong_readings": [
+    "おどろく",
+    "はだらく",
+    "ばたらく"
+   ],
+   "sentences": [
+    {
+     "passage": "6fa65cb560e37cb9",
+     "text": "トムは働けない。",
+     "english": "Tom can't work.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "27c5978ec2af490a",
+     "text": "マックで働いてるよ。",
+     "english": "I work for McDonald's.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "72ff1fa8f930e1dc",
+     "text": "スイスで働いてます。",
+     "english": "I work in Switzerland.",
+     "start": 4,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1604570",
+   "word": "見つける",
+   "reading": "みつける",
+   "means": "to find",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "4ab603542ffcca78",
+     "text": "トムを見つけて。",
+     "english": "Find Tom.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "80daa66ab32b9002",
+     "text": "見つけられますか。",
+     "english": "Can you find it?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "43ad4ca37b7cb959",
+     "text": "トムは見つけれた？",
+     "english": "Were you able to find Tom?",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "fa05db17968acf02",
+     "text": "トムはメアリーを見つける。",
+     "english": "Tom will find Mary.",
+     "start": 8,
+     "end": 12
+    },
+    {
+     "passage": "cae4539443fe29af",
+     "text": "トムはメアリーを見つけられなかった。",
+     "english": "Tom couldn't find Mary.",
+     "start": 8,
+     "end": 11
+    },
+    {
+     "passage": "6868fb05236a9212",
+     "text": "トムはメアリーを見つけることができたの？",
+     "english": "Was Tom able to find Mary?",
+     "start": 8,
+     "end": 12
+    },
+    {
+     "passage": "7d1bb13d44dfe6e9",
+     "text": "私を見つけるの？",
+     "english": "Will you find me?",
+     "start": 2,
+     "end": 6
+    },
+    {
+     "passage": "20f730e635818dca",
+     "text": "それを見つけなくちゃ。",
+     "english": "I have to find it.",
+     "start": 3,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:2019590",
+   "word": "へえ",
+   "reading": "へぇ",
+   "means": "oh, yes?, really?",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "790a0f8cc3e15bfc",
+     "text": "へえ、知らなかった。",
+     "english": "Really? I didn't know that.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "1de5e816df7d447e",
+     "text": "へぇー、僕の趣味は漫画を読むことだよ。",
+     "english": "Really? My hobby is reading comics.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "61927154f14f13ca",
+     "text": "へえ、きっとスポーツが得意なんだろうね。",
+     "english": "Oh, you must be good at sports.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1007720",
+   "word": "ちゃんと",
+   "reading": "ちゃんと",
+   "means": "properly",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "d33323f6bfe9397a",
+     "text": "ちゃんと言ってくれないと分からないじゃないか。",
+     "english": "How am I supposed to understand if you don't say it properly?",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "28fca696434589ca",
+     "text": "わかってるのなら、ちゃんとやりなさい。",
+     "english": "If you understand, then do it properly.",
+     "start": 9,
+     "end": 13
+    },
+    {
+     "passage": "348f8f4e29d87b99",
+     "text": "自分で言ったことはちゃんとします。",
+     "english": "I will properly carry out the things that I said myself.",
+     "start": 9,
+     "end": 13
+    }
+   ]
+  },
+  {
+   "id": "w:1451290",
+   "word": "動画",
+   "reading": "どうが",
+   "means": "video (esp. digital)",
+   "wrong_readings": [
+    "まんが",
+    "どが",
+    "どうか"
+   ],
+   "sentences": [
+    {
+     "passage": "97e1d1cd13851ef6",
+     "text": "この動画を見てほしいんだ。",
+     "english": "I want you to watch this video.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "da8e8a42ef985ba4",
+     "text": "その動画は、まだ見てないよ。",
+     "english": "I haven't yet watched that video.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "6207816d7d86f1a0",
+     "text": "この動画、大好き。",
+     "english": "I love this video.",
+     "start": 2,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1406030",
+   "word": "そのまま",
+   "reading": "そのまま",
+   "means": "as it is",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "6f6d27a0b895383f",
+     "text": "私のものは、そのままにしておいて下さい。",
+     "english": "Please leave my things as they are.",
+     "start": 6,
+     "end": 10
+    },
+    {
+     "passage": "b92a3150921b78f9",
+     "text": "そのままでもよかったのに。",
+     "english": "It was fine the way it was.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "7e2fa1f51a478cab",
+     "text": "本はそのままにしておきなさい。",
+     "english": "Leave the books as they are.",
+     "start": 2,
+     "end": 6
+    },
+    {
+     "passage": "9990876f7aca8034",
+     "text": "部屋をそのままにしておきなさい。",
+     "english": "Leave the room as it is.",
+     "start": 3,
+     "end": 7
+    },
+    {
+     "passage": "9095d4fd880eb8bb",
+     "text": "大丈夫だ、そのまま行け。",
+     "english": "It's okay, just keep going.",
+     "start": 5,
+     "end": 9
+    },
+    {
+     "passage": "e1f6564fb7bd4937",
+     "text": "彼が帰ってくるまで、それはそのままにしておこう。",
+     "english": "Let's leave things as they are until he comes back.",
+     "start": 13,
+     "end": 17
+    },
+    {
+     "passage": "24bc30e95a95ae0c",
+     "text": "そのままでお待ち下さい。",
+     "english": "Please hold on.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "5feb10cb50ae2c24",
+     "text": "そのままでお待ちください。",
+     "english": "Hold on, please.",
+     "start": 0,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1153670",
+   "word": "安い",
+   "reading": "やすい",
+   "means": "cheap, inexpensive",
+   "wrong_readings": [
+    "ちかい",
+    "やずい",
+    "やすうい"
+   ],
+   "sentences": [
+    {
+     "passage": "58dde00fc40fbd62",
+     "text": "安いようでした。",
+     "english": "It seemed to be cheap.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "6f6a1bd554673cc4",
+     "text": "それは安いですね。",
+     "english": "That's cheap, isn't it?",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "c0280bc1974a3544",
+     "text": "それ安かったんだけど、食べれたもんじゃない。",
+     "english": "The food was cheap, but inedible.",
+     "start": 2,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1578760",
+   "word": "紅",
+   "reading": "くれない",
+   "means": "deep red",
+   "wrong_readings": [
+    "こうちゃ",
+    "ぐれない",
+    "おみせ"
+   ],
+   "sentences": [
+    {
+     "passage": "df1fad4aa6c42654",
+     "text": "その紅の花は一月に咲きます。",
+     "english": "The crimson flowers will bloom in January.",
+     "start": 2,
+     "end": 3
+    }
+   ]
+  },
+  {
+   "id": "w:1535780",
+   "word": "もちろん",
+   "reading": "もちろん",
+   "means": "of course, certainly",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "57779189eb34f282",
+     "text": "「ご一緒してもいいですか」「もちろんです」",
+     "english": "\"May I go with you?\" \"Of course.\"",
+     "start": 14,
+     "end": 18
+    },
+    {
+     "passage": "7f866ce9c174ed09",
+     "text": "もちろん、私です。",
+     "english": "I am, of course.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "f63de0dacadcece6",
+     "text": "もちろん、そうするわ。",
+     "english": "Of course, I'm going to do that.",
+     "start": 0,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1345250",
+   "word": "女性",
+   "reading": "じょせい",
+   "means": "woman, female",
+   "wrong_readings": [
+    "しょうじょ",
+    "じょうせい",
+    "じょぜい"
+   ],
+   "sentences": [
+    {
+     "passage": "7839b6abec132ebe",
+     "text": "そんな女性を見たことがなかった。",
+     "english": "I never saw such a woman.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "2ac543f61cde3394",
+     "text": "あなたが女性だなんて知らなかった。",
+     "english": "I didn't know you were a woman.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "623a7d2d7ac6c56c",
+     "text": "あなたはどこでその女性を見ましたか。",
+     "english": "Where did you see the woman?",
+     "start": 9,
+     "end": 11
+    }
+   ]
+  },
+  {
+   "id": "w:1294940",
+   "word": "歳",
+   "reading": "さい",
+   "means": "... years old, age (of) ...",
+   "wrong_readings": [
+    "ない",
+    "ざい",
+    "かげつ"
+   ],
+   "sentences": [
+    {
+     "passage": "4d729c5d045fa9e4",
+     "text": "貴男は何歳ですか？",
+     "english": "How old are you?",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "260577dbadfc98b5",
+     "text": "トムは何歳ですか。",
+     "english": "How old is Tom?",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "cf777e9788fdbda9",
+     "text": "トムは30歳です。",
+     "english": "Tom is thirty years old.",
+     "start": 5,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1602060",
+   "word": "ひどい",
+   "reading": "ひどい",
+   "means": "awful, terrible",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "8c997242b10b9d08",
+     "text": "それはひどいな。",
+     "english": "That's terrible.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "5f3f43a66c306204",
+     "text": "彼はひどい人です。",
+     "english": "He is a cruel person.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "9dbea55513893142",
+     "text": "今日は暑さがひどい。",
+     "english": "The heat is terrible today.",
+     "start": 6,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1238680",
+   "word": "驚く",
+   "reading": "おどろく",
+   "means": "to be surprised",
+   "wrong_readings": [
+    "はたらく",
+    "おどうろく",
+    "おとろく"
+   ],
+   "sentences": [
+    {
+     "passage": "85df9b0a7f6d9f09",
+     "text": "トムは驚いてた？",
+     "english": "Was Tom surprised?",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "177b785c7e66c90c",
+     "text": "トムは驚いたようだった。",
+     "english": "Tom looked surprised.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "e96cffba7f4bb448",
+     "text": "私は彼を見て驚いた。",
+     "english": "I was astonished at sight of him.",
+     "start": 6,
+     "end": 8
+    }
+   ]
+  },
+  {
+   "id": "w:1352290",
+   "word": "上がる",
+   "reading": "あがる",
+   "means": "to go up, rise",
+   "wrong_readings": [
+    "ひろがる",
+    "つながる",
+    "ころがる"
+   ],
+   "sentences": [
+    {
+     "passage": "b84b3beaea6cf3f8",
+     "text": "雨が上がったよ。散歩いこう。",
+     "english": "The rain has stopped. Let's go for a walk.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "7486f691294f3505",
+     "text": "雨が上がったよ。お散歩しようよ。",
+     "english": "It's stopped raining. Let's go for a walk.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "b22b315f4749222d",
+     "text": "雨が上がったら僕らは行きます。",
+     "english": "We'll go when the rain stops.",
+     "start": 2,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1586840",
+   "word": "ある",
+   "reading": "ある",
+   "means": "a certain, some",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "c4f4cbbfecc68d02",
+     "text": "ある日彼がそこで彼女と会ったのは確かだった。",
+     "english": "It was certain that he saw her there on a certain day.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "9cb409d6bbf287b5",
+     "text": "彼女はある理由で来なかった。",
+     "english": "She did not come for a certain reason.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "23e595c3cca81e84",
+     "text": "私はこの問題をある程度理解できる。",
+     "english": "I can understand this problem to some extent.",
+     "start": 7,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1436540",
+   "word": "程度",
+   "reading": "ていど",
+   "means": "degree, amount",
+   "wrong_readings": [
+    "こんど",
+    "ていと",
+    "でいど"
+   ],
+   "sentences": [
+    {
+     "passage": "14b36575a600365a",
+     "text": "彼の報告はある程度信じられます。",
+     "english": "You can believe his report to a certain degree.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "5620b77f7b5f7d8e",
+     "text": "彼らの努力は状況をある程度よりよくした。",
+     "english": "Their efforts made the situation better to a certain degree.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "bfaa1fd7d81e021e",
+     "text": "彼はどの程度興味を示したのですか。",
+     "english": "What degree of interest did he show?",
+     "start": 4,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1207250",
+   "word": "楽しみ",
+   "reading": "たのしみ",
+   "means": "looking forward to it",
+   "wrong_readings": [
+    "だのしみ",
+    "たのうしみ"
+   ],
+   "sentences": [
+    {
+     "passage": "d8dfb037bc4a7653",
+     "text": "それは楽しみです。",
+     "english": "I'm looking forward to it.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "56f3a8309d949aae",
+     "text": "彼と会うのが楽しみだなあ。",
+     "english": "I'm looking forward to seeing him.",
+     "start": 6,
+     "end": 9
+    },
+    {
+     "passage": "c2fe8cce1952272a",
+     "text": "私は君に会うのを楽しみに待っている。",
+     "english": "I am looking forward to seeing you.",
+     "start": 8,
+     "end": 11
+    }
+   ]
+  },
+  {
+   "id": "w:1008920",
+   "word": "どういう",
+   "reading": "どういう",
+   "means": "what kind of, what sort of",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "b7d6b33410c3d2d5",
+     "text": "どう言ったらいいと思う？",
+     "english": "What do you think I should say?",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "dfc755d6e1c2fa04",
+     "text": "それはどういうことか。",
+     "english": "What do you mean?",
+     "start": 3,
+     "end": 7
+    },
+    {
+     "passage": "5e4c7a9535fecf36",
+     "text": "どう言ったらいいのか分からなかった。",
+     "english": "I didn't know what to say.",
+     "start": 0,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1289070",
+   "word": "今回",
+   "reading": "こんかい",
+   "means": "this time, now",
+   "wrong_readings": [
+    "ことし",
+    "こんがい",
+    "ごんかい"
+   ],
+   "sentences": [
+    {
+     "passage": "d88ae2a9a7065ee2",
+     "text": "今回はしないよ。",
+     "english": "I won't do it this time.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "99fa97f1a989433c",
+     "text": "コストコは今回は行かなくてもいい？",
+     "english": "Is it OK if we don't go to Costco this time?",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "f7d4ce61adc4bccd",
+     "text": "今回だけは彼も本当のことを言ったようだ。",
+     "english": "This time it seems as if he is telling the truth.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1254690",
+   "word": "結果",
+   "reading": "けっか",
+   "means": "result",
+   "wrong_readings": [
+    "けっこん",
+    "けか",
+    "けっが"
+   ],
+   "sentences": [
+    {
+     "passage": "8636cc44e748c0df",
+     "text": "結果は私が思った通りだった。",
+     "english": "The result was what I had expected.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "dd9d337a45557234",
+     "text": "あなたに結果を言うつもりはありません。",
+     "english": "I have no intention of telling you the result.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "1cf21cb51963b895",
+     "text": "私は彼に結果を知らせた。",
+     "english": "I informed him of the result.",
+     "start": 4,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1466940",
+   "word": "どうして",
+   "reading": "どうして",
+   "means": "why, how",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "0cbf4087bec1232e",
+     "text": "どうしてですか？",
+     "english": "Why?",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "4050710fc6b6aca4",
+     "text": "どうしてですか。",
+     "english": "Why?",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "98b3bb25a9a714d8",
+     "text": "どうしてでしょう。",
+     "english": "Why is this?",
+     "start": 0,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1427340",
+   "word": "ちょうど",
+   "reading": "ちょうど",
+   "means": "exactly, just, just right",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "22007a5dc4e783cc",
+     "text": "私はちょうど食べ終えたところだ。",
+     "english": "I have just finished eating.",
+     "start": 2,
+     "end": 6
+    },
+    {
+     "passage": "8843d2327a66953e",
+     "text": "丁度いい大きさよ。",
+     "english": "It's just the right size.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "835bdb179f9f40dc",
+     "text": "ちょうどボストンにいたんだ。",
+     "english": "I was just in Boston.",
+     "start": 0,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1215320",
+   "word": "間違い",
+   "reading": "まちがい",
+   "means": "mistake, error",
+   "wrong_readings": [
+    "かんちがい",
+    "まぢがい",
+    "まちかい"
+   ],
+   "sentences": [
+    {
+     "passage": "9f5b683b7668dbe1",
+     "text": "間違いをしてはいけない。",
+     "english": "Don't make a mistake.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "c49942f6c5cf4921",
+     "text": "間違いではないかもしれない。",
+     "english": "It may not be a mistake.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "6f1cf815d5cd3ba4",
+     "text": "間違いがありました。",
+     "english": "An error was made.",
+     "start": 0,
+     "end": 3
+    }
+   ]
+  },
+  {
+   "id": "w:1284430",
+   "word": "合う",
+   "reading": "あう",
+   "means": "to fit, match, suit",
+   "wrong_readings": [
+    "ねがう",
+    "わらう",
+    "うたう"
+   ],
+   "sentences": [
+    {
+     "passage": "e28632d4b1880423",
+     "text": "これは合いません。",
+     "english": "This doesn't fit.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "520e42cf074103c3",
+     "text": "これは合わないね。",
+     "english": "This doesn't fit.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "ca8b5b38976bba4b",
+     "text": "自分には合わない映画だった。",
+     "english": "That movie didn't suit me.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "028a3d263284dfb9",
+     "text": "私の口には合いません。",
+     "english": "It doesn't suit my tastes.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "260e71edabbdfb21",
+     "text": "これはあなたの口に合わないかもしれない。",
+     "english": "This may not suit your taste.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "d933b66e0f9f6bdc",
+     "text": "この色は、あなたには合わないわ。",
+     "english": "This color doesn't suit you.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "3f1570f9d74d4f0f",
+     "text": "この靴は私には合わない。",
+     "english": "This pair of shoes doesn't fit me.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "8c9f83b489a89859",
+     "text": "君の靴はその服と合わない。",
+     "english": "Your shoes do not go with the suit.",
+     "start": 8,
+     "end": 10
+    }
+   ]
+  },
+  {
+   "id": "w:2842661",
+   "word": "お店",
+   "reading": "おみせ",
+   "means": "store, shop",
+   "wrong_readings": [
+    "はは",
+    "おみぜ",
+    "くれない"
+   ],
+   "sentences": [
+    {
+     "passage": "9d93346963551832",
+     "text": "そのお店に行くつもりなの？",
+     "english": "Are you going to the store?",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "30b84c0438400919",
+     "text": "お店では買えないよ。",
+     "english": "You can't buy these in a store.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "96aba15da0c36c91",
+     "text": "それ、何ていうお店で買ったの？",
+     "english": "What's the name of the store where you bought that?",
+     "start": 7,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1316040",
+   "word": "時期",
+   "reading": "じき",
+   "means": "time, season",
+   "wrong_readings": [
+    "きたい",
+    "じぎ",
+    "しき"
+   ],
+   "sentences": [
+    {
+     "passage": "2aa2db3ecfcd4e7c",
+     "text": "ところで、もう本当の話がされてもいい時期だと思うよ。",
+     "english": "Well, I think it's time the real story was told.",
+     "start": 18,
+     "end": 20
+    },
+    {
+     "passage": "1eb05c5007be6aba",
+     "text": "君は新しい車を買う時期ですよ。",
+     "english": "It's time for you to buy a new car.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "8504dca0f638f096",
+     "text": "１年中での楽しい時期です。",
+     "english": "It is an exciting time of the year.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "4d58bcd7f80af145",
+     "text": "君は新しい仕事を始める時期だ。",
+     "english": "It is high time you started a new business.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "d06a25a54db80e80",
+     "text": "一年で一番素敵な時期です。",
+     "english": "It's the most wonderful time of the year.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "994770e7b9bcdcb2",
+     "text": "一番ひどかった時期だった。",
+     "english": "It was the most intense period.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "415776eb227c8199",
+     "text": "一年のこの時期には雪がたくさん降る。",
+     "english": "We have a lot of snow at this time of the year.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "1cd4850c157560de",
+     "text": "この時期に雪が降るのは、ふつうではない。",
+     "english": "Snowing at this time of the year is unusual.",
+     "start": 2,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1295070",
+   "word": "済む",
+   "reading": "すむ",
+   "means": "to be finished",
+   "wrong_readings": [
+    "たのむ",
+    "ずむ",
+    "すすむ"
+   ],
+   "sentences": [
+    {
+     "passage": "88b0ccc741cdfcea",
+     "text": "もう済ませたの？",
+     "english": "Have you finished it already?",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "cbbe802cbbe57c50",
+     "text": "もうお済みですか。",
+     "english": "Have you finished?",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "87e37286eef02853",
+     "text": "もう仕事は済ませたよ。",
+     "english": "I've already finished my work.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "877c51e1346f5f33",
+     "text": "仕事はもうお済みですか。",
+     "english": "Are you finished with your work?",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "a599df49174aa973",
+     "text": "あなたの仕事は済みました。",
+     "english": "You've finished your work.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "419767bcc68526c7",
+     "text": "ただでは済まないぞ。",
+     "english": "You won't get away with it.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "6605540550e837cd",
+     "text": "その仕事は６時に済みます。",
+     "english": "The work will be finished at six.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "e3115e299b95812a",
+     "text": "済んだら教えてね。",
+     "english": "Let me know when it's done.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1514990",
+   "word": "母",
+   "reading": "はは",
+   "means": "mother",
+   "wrong_readings": [
+    "そぼ",
+    "はば",
+    "ばは"
+   ],
+   "sentences": [
+    {
+     "passage": "75157637ca1b4e87",
+     "text": "メアリーは私の母です。",
+     "english": "Mary is my mother.",
+     "start": 7,
+     "end": 8
+    },
+    {
+     "passage": "f90c10abd2f2a1ea",
+     "text": "母に言うべきことなのだろうか？",
+     "english": "Should I tell my mother?",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "4ae12066226515a5",
+     "text": "母のおかげで今の私があるんです。",
+     "english": "My mother made me what I am today.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "87313d8d26511363",
+     "text": "これが私の母です。",
+     "english": "This is my mother.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "96f18db6574ab941",
+     "text": "彼女がこれまでになったのは母のおかげです。",
+     "english": "Her mother has made her what she is.",
+     "start": 13,
+     "end": 14
+    },
+    {
+     "passage": "8f0a4d94843830be",
+     "text": "母は私を今日の私にしてくれた。",
+     "english": "My mother has made me what I am today.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "25c9e73ade883f6b",
+     "text": "私が今日あるのは、母のおかげです。",
+     "english": "My mother has made me what I am today.",
+     "start": 9,
+     "end": 10
+    },
+    {
+     "passage": "14925f52d5e0e59a",
+     "text": "私の今日があるのは母のおかげである。",
+     "english": "My mother has made me what I am today.",
+     "start": 9,
+     "end": 10
+    }
+   ]
+  },
+  {
+   "id": "w:1242130",
+   "word": "近い",
+   "reading": "ちかい",
+   "means": "near, close, soon",
+   "wrong_readings": [
+    "わかい",
+    "ちがい",
+    "ぢかい"
+   ],
+   "sentences": [
+    {
+     "passage": "fc07be9cf53042c1",
+     "text": "ではまた近いうちに！",
+     "english": "See you soon!",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "fbe44f880a0a8aea",
+     "text": "近い内に、また入りますか。",
+     "english": "Do you think you'll be getting more in soon?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "e01c2578e7a3133b",
+     "text": "近いうちに話そう。",
+     "english": "Let's talk soon.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1310670",
+   "word": "止める",
+   "reading": "とめる",
+   "means": "to stop, to park",
+   "wrong_readings": [
+    "きめる",
+    "どめる",
+    "はじめる"
+   ],
+   "sentences": [
+    {
+     "passage": "c9e844dbc382d683",
+     "text": "トムを止めるんだ。",
+     "english": "Stop Tom.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "6029ce78e77e80c9",
+     "text": "止めた方がいいよ。",
+     "english": "You should stop.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "aed919e4dee5915a",
+     "text": "止めたらいいのに。",
+     "english": "Why don't you stop?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "64929ee6bc6c5cbd",
+     "text": "トムは止めようとしたんだ。",
+     "english": "Tom tried to stop it.",
+     "start": 3,
+     "end": 7
+    },
+    {
+     "passage": "bbc138fe5558aa07",
+     "text": "トムは私を止められない。",
+     "english": "Tom can't stop me.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "75250e24c91f69f4",
+     "text": "私のせいにするのは止めてください。",
+     "english": "Stop making it out to be my fault.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "1c08e3fd0fc33eab",
+     "text": "私はトムを止めることができなかった。",
+     "english": "I couldn't stop Tom.",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "98c73a116e145096",
+     "text": "「止めないで、トニー」とリンダは言いました。",
+     "english": "\"Don't stop, Tony,\" said Linda.",
+     "start": 1,
+     "end": 3
+    }
+   ]
+  },
+  {
+   "id": "w:1387240",
+   "word": "まず",
+   "reading": "まず",
+   "means": "first, to start with",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "98cac3ce074c99c7",
+     "text": "まず京都にいく。",
+     "english": "First we'll hit Kyoto.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "478ac4332450e2a4",
+     "text": "まずは食べよう。",
+     "english": "Let's eat first.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "2618f43a846b111c",
+     "text": "トムはまず何をやるべきかわかっていない。",
+     "english": "Tom doesn't know what to do first.",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1324300",
+   "word": "若い",
+   "reading": "わかい",
+   "means": "young, youthful",
+   "wrong_readings": [
+    "ちかい",
+    "わがい",
+    "きらい"
+   ],
+   "sentences": [
+    {
+     "passage": "f92587c8fad351de",
+     "text": "トムは若すぎる。",
+     "english": "Tom is too young.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "0967bd01e52d135b",
+     "text": "トムはメアリーほど若くないよ。",
+     "english": "Tom isn't as young as Mary.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "5fb69adad01f7bfe",
+     "text": "トムは私ほど若くないわ。",
+     "english": "Tom is not as young as I am.",
+     "start": 6,
+     "end": 8
+    }
+   ]
+  },
+  {
+   "id": "w:1548550",
+   "word": "落ちる",
+   "reading": "おちる",
+   "means": "to fall, to fail (a test)",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "e1aac8ccd088568d",
+     "text": "僕は落ちるのが怖い。",
+     "english": "I'm afraid to fall.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "336ca4dc3b06d33b",
+     "text": "頑張らないと、落ちるわよ。",
+     "english": "Work hard, or you will fail.",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "passage": "b61951086f13d39f",
+     "text": "彼は落ちないように、しっかり勉強している。",
+     "english": "He is studying hard for fear he should fail.",
+     "start": 2,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1219980",
+   "word": "いくら",
+   "reading": "いくら",
+   "means": "how much, however much (with ても)",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "7e6950311adf004b",
+     "text": "500gいくら？",
+     "english": "How much for half a kilo?",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "67c12862b5a398b9",
+     "text": "幾らぐらいになる？",
+     "english": "How much will it cost?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "21b37e1c97e566d5",
+     "text": "それはいくらですか。",
+     "english": "How much is it?",
+     "start": 3,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1554370",
+   "word": "涼しい",
+   "reading": "すずしい",
+   "means": "cool, refreshing",
+   "wrong_readings": [
+    "いそがしい",
+    "すすしい",
+    "ずずしい"
+   ],
+   "sentences": [
+    {
+     "passage": "4e9842548488fc1c",
+     "text": "涼しくなってきましたね。",
+     "english": "It's starting to cool off.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "42554217f5b81408",
+     "text": "涼しくてよかったです。",
+     "english": "It was nice and cool there.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "3da5dd80ce5c6441",
+     "text": "今日は涼しいです。",
+     "english": "It's cool today.",
+     "start": 3,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1861770",
+   "word": "多く",
+   "reading": "おおく",
+   "means": "many, a lot, most",
+   "wrong_readings": [
+    "ちかく",
+    "おおうく",
+    "とおく"
+   ],
+   "sentences": [
+    {
+     "passage": "4cafc03b361acb77",
+     "text": "多くの事をすることが出来ます。",
+     "english": "I can do a lot of things.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "8c56e2f5e1005ed6",
+     "text": "私もそのことについて多くの事を聞いています。",
+     "english": "I've heard a lot about that, too.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "d581440c0d62af31",
+     "text": "彼は多くの人によく言われている。",
+     "english": "He is well spoken of by many people.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "722c0deb8feb6820",
+     "text": "彼の顔は多くの人に知られている。",
+     "english": "His face is known to many people.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "aabd8021f17ab039",
+     "text": "多くの人は、私たちのことについて何も知っていない。",
+     "english": "Most people know nothing about us.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "32477f19a0158ebc",
+     "text": "同じ事がほかの多くの人についても言える。",
+     "english": "The same could be said of many others.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "2dd196b3409dfd60",
+     "text": "私は多くの夢を持っています。",
+     "english": "I have a lot of dreams.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "f606575f038c79a9",
+     "text": "最近は多くの人が車で旅行する。",
+     "english": "Nowadays many people travel by car.",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1595650",
+   "word": "寿司",
+   "reading": "すし",
+   "means": "sushi",
+   "wrong_readings": [
+    "えがお",
+    "すじ",
+    "ずし"
+   ],
+   "sentences": [
+    {
+     "passage": "654a220cdb682403",
+     "text": "寿司をご馳走します。",
+     "english": "I'll treat you to sushi.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "61a60edc8d2bb1dd",
+     "text": "寿司が好きです。",
+     "english": "I like sushi.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "b8648cc2352ffde4",
+     "text": "寿司は好きですか。",
+     "english": "Do you like sushi?",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1512610",
+   "word": "便利",
+   "reading": "べんり",
+   "means": "convenient, handy",
+   "wrong_readings": [
+    "ふべん",
+    "へんり",
+    "ゆうめい"
+   ],
+   "sentences": [
+    {
+     "passage": "f7c05191f1f79f06",
+     "text": "それ、本当に便利よ。",
+     "english": "That's real convenient.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "214bbe1c3aea8fc0",
+     "text": "これは大変便利なものです。",
+     "english": "This is very useful.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "12d19bc7e77fa4b9",
+     "text": "それ、とても便利よ。",
+     "english": "That's awfully convenient.",
+     "start": 6,
+     "end": 8
+    }
+   ]
+  },
+  {
+   "id": "w:1405800",
+   "word": "続ける",
+   "reading": "つづける",
+   "means": "to continue, to keep up",
+   "wrong_readings": [
+    "あける",
+    "つつける",
+    "づづける"
+   ],
+   "sentences": [
+    {
+     "passage": "2552e4b8a65be6f7",
+     "text": "よくやっているよ。続けて。",
+     "english": "You are doing very well. Keep it up.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "b65b48b707b82e5a",
+     "text": "ああ、いいよ。続けて。",
+     "english": "Well, OK. Continue.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "61322d3cfb8185d2",
+     "text": "まあ、いいわ。続けて。",
+     "english": "Well, OK. Continue.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "cef6274e42387e29",
+     "text": "今日の勉強を続けましょう。",
+     "english": "Let's continue with the lesson for today.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "02073ee99b974a1d",
+     "text": "勉強を続けることにしました。",
+     "english": "I decided to continue studying.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "12de89f619f14845",
+     "text": "始めたのなら、続けなきゃ駄目よ。",
+     "english": "Once you begin, you must continue.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "ddb4be3be6b58d89",
+     "text": "これを続けるのは無理だよ。",
+     "english": "I can't keep doing this.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "12b6ea99217179b9",
+     "text": "坂本さんこれからもいい仕事を続けてください。",
+     "english": "Keep up the good work, Mr. Sakamoto.",
+     "start": 14,
+     "end": 16
+    }
+   ]
+  },
+  {
+   "id": "w:1591990",
+   "word": "気をつける",
+   "reading": "きをつける",
+   "means": "to be careful, watch out",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "bce3f59c82f14fc2",
+     "text": "気をつけて、トム。",
+     "english": "Be careful, Tom.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "1832b4b34be6c09a",
+     "text": "気をつけて、トム！",
+     "english": "Be careful, Tom!",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "f652beb0951e0884",
+     "text": "トム、気をつけて！",
+     "english": "Tom, be careful!",
+     "start": 3,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1541620",
+   "word": "有名",
+   "reading": "ゆうめい",
+   "means": "famous, well-known",
+   "wrong_readings": [
+    "べんり",
+    "ゆめい",
+    "けっきょく"
+   ],
+   "sentences": [
+    {
+     "passage": "8478b6b533adeec4",
+     "text": "トムって有名なの？",
+     "english": "Is Tom famous?",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "b86109ecb86e3215",
+     "text": "有名になりたいの？",
+     "english": "Do you want to become famous?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "d4eedbe32fc6fdf4",
+     "text": "有名になりたかった。",
+     "english": "I wanted to be famous.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1351400",
+   "word": "笑顔",
+   "reading": "えがお",
+   "means": "smiling face, smile",
+   "wrong_readings": [
+    "わらい",
+    "えかお",
+    "えがおう"
+   ],
+   "sentences": [
+    {
+     "passage": "026e83179569b859",
+     "text": "それ笑顔で言うことじゃないよ。",
+     "english": "Don't talk with that smiling face.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "28c5d0ba3f494b77",
+     "text": "その笑顔いいね！",
+     "english": "I like that smile!",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "bfde2c6b9f4bdde1",
+     "text": "その笑顔いいね。",
+     "english": "I like your smile.",
+     "start": 2,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1441390",
+   "word": "点",
+   "reading": "てん",
+   "means": "point, mark (in a test)",
+   "wrong_readings": [
+    "あき",
+    "でん",
+    "やま"
+   ],
+   "sentences": [
+    {
+     "passage": "6de5540ce33bfb2b",
+     "text": "どうもその点がよくわかりませんね。",
+     "english": "I'm not too clear about that point.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "dc74ae62b4e423db",
+     "text": "彼はその点について何も言わなかった。",
+     "english": "He said nothing on that point.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "98f74bb468ecfe6b",
+     "text": "英語でいい点が取れた。",
+     "english": "I got a good mark in English.",
+     "start": 5,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1332650",
+   "word": "秋",
+   "reading": "あき",
+   "means": "autumn, fall",
+   "wrong_readings": [
+    "てん",
+    "あぎ",
+    "やま"
+   ],
+   "sentences": [
+    {
+     "passage": "446610703063ee8a",
+     "text": "秋じゃないみたいだな。",
+     "english": "It doesn't seem like it's autumn.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "5140924da7d9e240",
+     "text": "秋になりました。",
+     "english": "Autumn is here.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "a329a9f644e5c89c",
+     "text": "秋らしくなってきたね。",
+     "english": "It seems like autumn has come.",
+     "start": 0,
+     "end": 1
+    }
+   ]
+  },
+  {
+   "id": "w:1587590",
+   "word": "今まで",
+   "reading": "いままで",
+   "means": "until now, till now",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "17263df51d848ad8",
+     "text": "今まで、そんなこと思ってもみなかった。",
+     "english": "Until now, that thought had never occurred to me.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "e8db5881de1359e7",
+     "text": "今までどこにいたの。",
+     "english": "Where have you been up to now?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "271d3d7b5c6e4fc4",
+     "text": "今までいったい何をしていたんだ！",
+     "english": "What have you been getting up to till now?!",
+     "start": 0,
+     "end": 3
+    }
+   ]
+  },
+  {
+   "id": "w:1423000",
+   "word": "着る",
+   "reading": "きる",
+   "means": "to put on, wear",
+   "wrong_readings": [
+    "まもる",
+    "ぎる",
+    "うる"
+   ],
+   "sentences": [
+    {
+     "passage": "3680074ee6409edf",
+     "text": "着る物がないの。",
+     "english": "I don't have a thing to wear.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "dfb0734b70476a9d",
+     "text": "トムはこれは着ないよ。",
+     "english": "Tom won't wear this.",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "passage": "0648b742fbe652c0",
+     "text": "本当にあれ着るつもり？",
+     "english": "Are you really going to wear that?",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "e5e41bf30f314a32",
+     "text": "かわいい人は何を着てもかわいい。",
+     "english": "A cute person will look cute no matter what they wear.",
+     "start": 8,
+     "end": 9
+    },
+    {
+     "passage": "3156c14b9da5f9ed",
+     "text": "普段、学校には何着ていくの？",
+     "english": "What do you usually wear to school?",
+     "start": 8,
+     "end": 9
+    },
+    {
+     "passage": "67162d44a155c139",
+     "text": "トムは、まだ着るものを決められないでいる。",
+     "english": "Tom still hasn't decided what to wear.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "4c11f875b043b780",
+     "text": "ケンは服を着た。",
+     "english": "Ken put on his clothes.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "cc9428e4140faca1",
+     "text": "家の中だからって服ぐらい着てくれ。",
+     "english": "I know we're in the house, but put some clothes on, will ya?",
+     "start": 12,
+     "end": 13
+    }
+   ]
+  },
+  {
+   "id": "w:1529550",
+   "word": "なくなる",
+   "reading": "なくなる",
+   "means": "to be gone, get lost",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "93b21e08d67cdf93",
+     "text": "私が戻ると車がなくなっていた。",
+     "english": "When I came back, my car was gone.",
+     "start": 7,
+     "end": 11
+    },
+    {
+     "passage": "8be47734af35ea38",
+     "text": "お金がなくなってしまった。",
+     "english": "I have run short of money.",
+     "start": 3,
+     "end": 7
+    },
+    {
+     "passage": "b2078d535d39f2ca",
+     "text": "お金が無くなってしまった。",
+     "english": "I've run out of money.",
+     "start": 3,
+     "end": 7
+    },
+    {
+     "passage": "5b7b987d76b34721",
+     "text": "全部なくなってしまっていた。",
+     "english": "All of them were gone.",
+     "start": 2,
+     "end": 6
+    },
+    {
+     "passage": "9f3d0b7e863d2aa8",
+     "text": "お金が全部なくなっちゃった。",
+     "english": "All the money was gone.",
+     "start": 5,
+     "end": 9
+    },
+    {
+     "passage": "1efe4b9cb771bc7d",
+     "text": "彼のお金は全部なくなっていた。",
+     "english": "His money was all gone.",
+     "start": 7,
+     "end": 11
+    },
+    {
+     "passage": "96bf78f0d89ac1bb",
+     "text": "それには興味が無くなった。",
+     "english": "I have lost interest in it.",
+     "start": 7,
+     "end": 11
+    },
+    {
+     "passage": "964d715f4234ff39",
+     "text": "食べ物はすべてなくなってしまった。",
+     "english": "All the food was gone.",
+     "start": 7,
+     "end": 11
+    }
+   ]
+  },
+  {
+   "id": "w:1291800",
+   "word": "座る",
+   "reading": "すわる",
+   "means": "to sit (down), to have a seat",
+   "wrong_readings": [
+    "まもる",
+    "ずわる",
+    "きる"
+   ],
+   "sentences": [
+    {
+     "passage": "7599d18601867c2e",
+     "text": "お座りください。",
+     "english": "Sit down, please.",
+     "start": 1,
+     "end": 3
+    },
+    {
+     "passage": "6de00ab19a37cfdb",
+     "text": "座りなさい、ケート。",
+     "english": "Sit down, Kate.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "87add359affdeaf6",
+     "text": "座ってもいいですか。",
+     "english": "May I sit down?",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1512080",
+   "word": "あたり",
+   "reading": "あたり",
+   "means": "around, near, about",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "279e138bd699ecbb",
+     "text": "この辺りにATMはありますか？",
+     "english": "Is there a cash machine near here?",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "9a2b4b4918482e1c",
+     "text": "このあたりにあると思うのですが。",
+     "english": "I think it's somewhere around here.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "e675fa794a912f09",
+     "text": "辺りをよく見なさい。",
+     "english": "Look about you.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1009290",
+   "word": "どれ",
+   "reading": "どれ",
+   "means": "which (of three or more)",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "6dd7efddb1ba1be6",
+     "text": "仕事はあとどれだけ残っていますか。",
+     "english": "How much more work do you have?",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "5bacab7ba342e4e0",
+     "text": "どれでもいいから本を三冊選びなさい。",
+     "english": "Choose three books at random.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "a1b858b09e6b3b03",
+     "text": "この３冊の本のうち、どれが一番オススメ？",
+     "english": "Which of these three books do you recommend?",
+     "start": 10,
+     "end": 12
+    }
+   ]
+  },
+  {
+   "id": "w:1302680",
+   "word": "山",
+   "reading": "やま",
+   "means": "mountain, hill",
+   "wrong_readings": [
+    "みち",
+    "あき",
+    "てん"
+   ],
+   "sentences": [
+    {
+     "passage": "529292ef228aa5d8",
+     "text": "この山について知りたいです。",
+     "english": "I want to know about this mountain.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "af1a6d4411a9c45b",
+     "text": "あの山は高いね。",
+     "english": "That mountain is high.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "fc78ae9794731195",
+     "text": "あの山はなんて高いんだ。",
+     "english": "How tall that mountain is!",
+     "start": 2,
+     "end": 3
+    }
+   ]
+  },
+  {
+   "id": "w:1172910",
+   "word": "運動",
+   "reading": "うんどう",
+   "means": "exercise, movement",
+   "wrong_readings": [
+    "どうが",
+    "うんとう",
+    "うんど"
+   ],
+   "sentences": [
+    {
+     "passage": "77da6a087540743a",
+     "text": "運動した方がいいよ。",
+     "english": "You should do exercise.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "9beb5b781e07f0f7",
+     "text": "運動させなければいけません。",
+     "english": "It needs exercise.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "a629ffe4a8b29061",
+     "text": "彼には運動が必要だ。",
+     "english": "He is in want of exercise.",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1257240",
+   "word": "嫌い",
+   "reading": "きらい",
+   "means": "to dislike, hate",
+   "wrong_readings": [
+    "いたい",
+    "ぎらい",
+    "わかい"
+   ],
+   "sentences": [
+    {
+     "passage": "e8c8818bb25ef82e",
+     "text": "CMが嫌いです。",
+     "english": "I hate commercials.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "96bf49cf3062af0d",
+     "text": "私はトムが嫌いだ。",
+     "english": "I hate Tom.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "654e815ebe123c17",
+     "text": "彼のこと嫌いなの？",
+     "english": "Do you hate him?",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "f0fcfd491be5ec87",
+     "text": "私のこと嫌いなの？",
+     "english": "Do you hate me?",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "eb9d99e751c3c9a8",
+     "text": "トムのこと、嫌いじゃないけど好きでもないな。",
+     "english": "I don't hate Tom, but I don't like him either.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "f43ab9cf1bc4be48",
+     "text": "私は彼女が嫌いになってきた。",
+     "english": "I am growing to hate the girl.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "5d2d9c534b4be14c",
+     "text": "何が好きで、何が嫌いですか。",
+     "english": "What do you like and dislike?",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "62605a5eb3a36e4c",
+     "text": "あなたとトムのことが嫌いではありません。",
+     "english": "I don't hate you and Tom.",
+     "start": 10,
+     "end": 12
+    }
+   ]
+  },
+  {
+   "id": "w:1327120",
+   "word": "守る",
+   "reading": "まもる",
+   "means": "to protect, to keep",
+   "wrong_readings": [
+    "すわる",
+    "まもうる",
+    "きる"
+   ],
+   "sentences": [
+    {
+     "passage": "3cded4a8ee40c81e",
+     "text": "あなたを守れない。",
+     "english": "I can't protect you.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "254cd3dfc49878ee",
+     "text": "僕はトムを守ろうとした。",
+     "english": "I tried to protect Tom.",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "0e7f2f7287b886ef",
+     "text": "自分の子供を守らなければなりません。",
+     "english": "We must protect our children.",
+     "start": 6,
+     "end": 8
+    }
+   ]
+  },
+  {
+   "id": "w:1188420",
+   "word": "なんとか",
+   "reading": "なんとか",
+   "means": "somehow, something or other",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "a4e13ca6599262c2",
+     "text": "なんとかなるさ。",
+     "english": "We'll manage somehow.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "cf859db05d2b93aa",
+     "text": "なんとかしてこの仕事をやってしまいます。",
+     "english": "I will finish this work somehow.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "05083e8f3d910776",
+     "text": "何とかして８時までにはそこに行くよ。",
+     "english": "I'll be there by eight somehow.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "78fe37df37c9bfb9",
+     "text": "お金はなんとかします。",
+     "english": "I'll find the money somehow.",
+     "start": 3,
+     "end": 7
+    },
+    {
+     "passage": "8fb123d3ae026013",
+     "text": "お金はあんまりないけど、何とかやってるよ。",
+     "english": "I don't have much money, but I can get along somehow.",
+     "start": 12,
+     "end": 15
+    },
+    {
+     "passage": "6eea9c0c17b0e8fe",
+     "text": "私たちはなんとかその川を泳ぎ切ることができた。",
+     "english": "We somehow managed to swim across the river.",
+     "start": 4,
+     "end": 8
+    },
+    {
+     "passage": "8246984a8d91581b",
+     "text": "何とか息子に車を洗わせよう。",
+     "english": "I'll get my son to wash my car somehow or other.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "cef6b96549da8b55",
+     "text": "結局、駅まで走って行ったのだが、なんとか間に合った。",
+     "english": "In the end I ran to the station, and somehow got there on time.",
+     "start": 16,
+     "end": 20
+    }
+   ]
+  },
+  {
+   "id": "w:1156410",
+   "word": "意外",
+   "reading": "いがい",
+   "means": "unexpected, surprising",
+   "wrong_readings": [
+    "とくい",
+    "いかい",
+    "あんがい"
+   ],
+   "sentences": [
+    {
+     "passage": "526173f7364f6515",
+     "text": "それは意外だな。",
+     "english": "That is surprising.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "ea846afbd90f126f",
+     "text": "これは確かに意外ですね。",
+     "english": "This is certainly surprising.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "4911a430ae4834f0",
+     "text": "彼女がそう言ったのは意外だ。",
+     "english": "It was surprising that she said that.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "59870f4824585985",
+     "text": "結果は意外だった？",
+     "english": "Were the results surprising?",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "f793d49228cdd627",
+     "text": "初めて彼に会ったとき、意外な質問にびっくりしました。",
+     "english": "When I first met him, I was taken aback by his unexpected question.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "c28a8d0d5c36ec3f",
+     "text": "意外な結果が発表された。",
+     "english": "Unexpected results were announced.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "101e354706a11c38",
+     "text": "奥さんが反対するとは意外だな。",
+     "english": "It is surprising that your wife should object.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "9d46c8814e144d59",
+     "text": "彼はその問題に対処するための意外な方法を見出した。",
+     "english": "He found an unexpected way to deal with the problem.",
+     "start": 14,
+     "end": 16
+    }
+   ]
+  },
+  {
+   "id": "w:1310620",
+   "word": "止まる",
+   "reading": "とまる",
+   "means": "to stop",
+   "wrong_readings": [
+    "きまる",
+    "どまる",
+    "はじまる"
+   ],
+   "sentences": [
+    {
+     "passage": "7a33b2fbdc1aac18",
+     "text": "ここで止まるな。",
+     "english": "Don't stop here.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "4d006e041ee76e59",
+     "text": "そこで止まって。",
+     "english": "Stop there.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "c7e66a627c0e75fc",
+     "text": "笑いが止まらない。",
+     "english": "I can't stop laughing.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "ab4a308b6568870b",
+     "text": "その車は止まらなかった。",
+     "english": "The car didn't stop.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "3556e361715ecbb8",
+     "text": "そこの車、停まりなさい！",
+     "english": "You! In that car over there! Stop!",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "5bd289e2ab74ad17",
+     "text": "トムって、一度話し始めるとなかなか止まんないのよ。",
+     "english": "Once Tom starts talking, he's hard to stop.",
+     "start": 17,
+     "end": 20
+    },
+    {
+     "passage": "8ab68df567090ef8",
+     "text": "私は彼が止まったのに気づいた。",
+     "english": "I observed him stop.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "f0bf26aee4cebc15",
+     "text": "あなたは絶対止まりませんね。",
+     "english": "You never stop, do you?",
+     "start": 6,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1454080",
+   "word": "道",
+   "reading": "みち",
+   "means": "road, street, way",
+   "wrong_readings": [
+    "どうぐ",
+    "みぢ",
+    "にく"
+   ],
+   "sentences": [
+    {
+     "passage": "c3ef130cd40dc18b",
+     "text": "この道でいいの？",
+     "english": "Am I on the right road?",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "325334974a593839",
+     "text": "この道を行くとそこへ出ます。",
+     "english": "This road leads you there.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "982c9a3542faffd5",
+     "text": "この道はどこに出ますか。",
+     "english": "Where does this road lead to?",
+     "start": 2,
+     "end": 3
+    }
+   ]
+  },
+  {
+   "id": "w:1510650",
+   "word": "変える",
+   "reading": "かえる",
+   "means": "to change, to alter",
+   "wrong_readings": [
+    "きえる",
+    "がえる",
+    "こたえる"
+   ],
+   "sentences": [
+    {
+     "passage": "fc3ac6fc19489da5",
+     "text": "何かを変えないといけない。",
+     "english": "We have to change something.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "fc085ca0aff61330",
+     "text": "話変えてもいい？",
+     "english": "Is it OK if we change the subject?",
+     "start": 1,
+     "end": 3
+    },
+    {
+     "passage": "900e8acf6dedd402",
+     "text": "何か変えられるなら、君はどうしたいの？",
+     "english": "If something could change, what would you want it to be?",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "55ae12bc60701972",
+     "text": "私は仕事を変えると思います。",
+     "english": "I think I will change jobs.",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "9b90e96d4c6d9736",
+     "text": "私は仕事を変えるつもりです。",
+     "english": "I intend to change jobs.",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "eec7c6e5069c3431",
+     "text": "私は世界を変えたい。",
+     "english": "I want to change the world.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "fac6ba6adce7ceb5",
+     "text": "あなたみたいな人は世界を変えることが出来ます。",
+     "english": "Someone like you can change the world.",
+     "start": 12,
+     "end": 15
+    },
+    {
+     "passage": "43a4eaf1bd507506",
+     "text": "部屋を変えられますか。",
+     "english": "Could I change rooms?",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1220310",
+   "word": "既に",
+   "reading": "すでに",
+   "means": "already",
+   "wrong_readings": [
+    "べつに",
+    "すてに",
+    "ずでに"
+   ],
+   "sentences": [
+    {
+     "passage": "d758b3f3a79eb21b",
+     "text": "既に奈良にいたことがありますか？",
+     "english": "Have you already been to Nara?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "74c6b201763ac8e6",
+     "text": "彼女は既にその話を知っていた。",
+     "english": "She knew the story already.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "dcb505cc76b8729f",
+     "text": "私は既にこの本を読み終えました。",
+     "english": "I have already finished this book.",
+     "start": 2,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1335080",
+   "word": "十分",
+   "reading": "じゅうぶん",
+   "means": "enough, well, fully",
+   "wrong_readings": [
+    "ずいぶん",
+    "じゅぶん",
+    "じゅうぶうん"
+   ],
+   "sentences": [
+    {
+     "passage": "69f790353e798725",
+     "text": "Aは十分だが、Bはそうではない。",
+     "english": "A is enough, but B is not enough.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "da3cbabac66a35cc",
+     "text": "それで十分だよ。",
+     "english": "You've done more than enough.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "54ae0cb9e05e2c20",
+     "text": "それは十分ではありません。",
+     "english": "That isn't enough.",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1388410",
+   "word": "先輩",
+   "reading": "せんぱい",
+   "means": "senior, superior",
+   "wrong_readings": [
+    "せんせい",
+    "ぜんぱい",
+    "せんじつ"
+   ],
+   "sentences": [
+    {
+     "passage": "df418c27e115e700",
+     "text": "トムは高校の先輩です。",
+     "english": "Tom and I went to the same high school.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "34233593b447ba25",
+     "text": "トムは高校の2つ上の先輩です。",
+     "english": "Tom and I went to the same high school. He was two years above me.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "7a80a703e5f22885",
+     "text": "我々は彼をよき先輩として尊敬している。",
+     "english": "We look up to him as a good senior.",
+     "start": 7,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1211510",
+   "word": "完全",
+   "reading": "かんぜん",
+   "means": "perfect, complete",
+   "wrong_readings": [
+    "ぜんぜん",
+    "かんせん",
+    "がんぜん"
+   ],
+   "sentences": [
+    {
+     "passage": "7e11ed34229d913f",
+     "text": "いつも完全である必要はありません。",
+     "english": "You don't have to be perfect all the time.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "393b088edf86dc62",
+     "text": "われわれは誰ひとりとして完全ではない。",
+     "english": "None of us is perfect.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "1ea176091936ec65",
+     "text": "完全な円にはもう見えないのである。",
+     "english": "It no longer seems to be a perfect circle.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1463520",
+   "word": "肉",
+   "reading": "にく",
+   "means": "meat",
+   "wrong_readings": [
+    "ほし",
+    "にぐ",
+    "にくう"
+   ],
+   "sentences": [
+    {
+     "passage": "f0fb39932e79e934",
+     "text": "肉を食べますか。",
+     "english": "Do you eat meat?",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "ebb36568383b4dc9",
+     "text": "トムは肉は食べないってさ。",
+     "english": "Tom said he doesn't eat meat.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "a77e170247588580",
+     "text": "肉は食べてないって言ってたよ。",
+     "english": "She said that she didn't eat meat.",
+     "start": 0,
+     "end": 1
+    }
+   ]
+  },
+  {
+   "id": "w:1201260",
+   "word": "海外",
+   "reading": "かいがい",
+   "means": "foreign, abroad",
+   "wrong_readings": [
+    "いがい",
+    "かいかい",
+    "がいがい"
+   ],
+   "sentences": [
+    {
+     "passage": "2efa706e6f970ac1",
+     "text": "海外に行きたい。",
+     "english": "I want to go abroad.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "26b2c373f717144f",
+     "text": "海外へ行きます。",
+     "english": "I'm going abroad.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "0c8eb34a2628472d",
+     "text": "海外に行きたかった。",
+     "english": "I wanted to go abroad.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1432680",
+   "word": "痛い",
+   "reading": "いたい",
+   "means": "painful, sore",
+   "wrong_readings": [
+    "きらい",
+    "いだい",
+    "あまい"
+   ],
+   "sentences": [
+    {
+     "passage": "e269f12bee2df487",
+     "text": "それは、痛そうだね。",
+     "english": "It looks painful.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "0033e53f6196a367",
+     "text": "それ、本当に痛そうだよ。",
+     "english": "That looks really painful.",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "passage": "906038f22670b617",
+     "text": "とても痛かった。",
+     "english": "It was very painful.",
+     "start": 3,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1376310",
+   "word": "星",
+   "reading": "ほし",
+   "means": "star, planet",
+   "wrong_readings": [
+    "せいざ",
+    "ほじ",
+    "ぼし"
+   ],
+   "sentences": [
+    {
+     "passage": "a98f02947e2a6fa1",
+     "text": "星を見ることは眼に良い。",
+     "english": "Star-watching is good for your eyes.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "e51ef5e892ef37bf",
+     "text": "星一つ見えなかった。",
+     "english": "Not a star was to be seen.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "a5d1ff64083dcd52",
+     "text": "その星について行きなさい。",
+     "english": "Follow that star.",
+     "start": 2,
+     "end": 3
+    }
+   ]
+  },
+  {
+   "id": "w:1017590",
+   "word": "アニメ",
+   "reading": "アニメ",
+   "means": "animation, animated film",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "cdea17d675a83aa2",
+     "text": "アニメを見ますか？",
+     "english": "Do you watch anime?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "f8daf256083a0351",
+     "text": "ラテンアメリカには、アニメ好きな人が多い。",
+     "english": "There are a lot of people that like Anime in Latin America.",
+     "start": 10,
+     "end": 13
+    },
+    {
+     "passage": "1fcc7cec950867f1",
+     "text": "ラテンアメリカでは、アニメが好きな人が多い。",
+     "english": "There are a lot of people that like Anime in Latin America.",
+     "start": 10,
+     "end": 13
+    }
+   ]
+  },
+  {
+   "id": "w:1531190",
+   "word": "娘",
+   "reading": "むすめ",
+   "means": "daughter, girl",
+   "wrong_readings": [
+    "ほし",
+    "むすうめ",
+    "むずめ"
+   ],
+   "sentences": [
+    {
+     "passage": "3577cd71c5b265cd",
+     "text": "娘のメアリーです。",
+     "english": "This is my daughter, Mary.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "5930a21e3abb7449",
+     "text": "私はヘレンカートライトの娘です。",
+     "english": "I'm Helen Cartwright's daughter.",
+     "start": 12,
+     "end": 13
+    },
+    {
+     "passage": "cfb99a5bf54d87f4",
+     "text": "私、菜々です。山内秀樹の娘です。",
+     "english": "I'm Nana. I'm Hideki Yamauchi's daughter.",
+     "start": 12,
+     "end": 13
+    }
+   ]
+  },
+  {
+   "id": "w:1378860",
+   "word": "生活",
+   "reading": "せいかつ",
+   "means": "life, living",
+   "wrong_readings": [
+    "がくせい",
+    "せいがつ",
+    "せいかづ"
+   ],
+   "sentences": [
+    {
+     "passage": "cb95e6a442b602d2",
+     "text": "トムは今スイスで生活している。",
+     "english": "Tom is now living in Switzerland.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "3b0943420f0beaac",
+     "text": "ドイツでの生活はどう？",
+     "english": "How's life in Germany?",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "7c4477ebe3bc8c64",
+     "text": "ボストンでの生活はどう？",
+     "english": "How's life in Boston?",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "401b50275803664c",
+     "text": "リオでの生活はどうですか？",
+     "english": "How's life in Rio?",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "f80e8030d9e6e44c",
+     "text": "オーストラリアでの生活はどう？",
+     "english": "How's life in Australia?",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "7ed2e9c52872f85a",
+     "text": "ここでの生活は大変ですか？",
+     "english": "Is life here hard?",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "aa7867e06f9da6bd",
+     "text": "メアリーに一人でそこで生活してもらいたくないのだ。",
+     "english": "I do not like Mary's living there alone.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "8116f81996364ed3",
+     "text": "彼の生活は彼女にかかっている。",
+     "english": "His life rests on her.",
+     "start": 2,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1519290",
+   "word": "忙しい",
+   "reading": "いそがしい",
+   "means": "busy, occupied",
+   "wrong_readings": [
+    "すずしい",
+    "いそうがしい",
+    "いぞがしい"
+   ],
+   "sentences": [
+    {
+     "passage": "a0b869a780e1aebe",
+     "text": "忙しそうですね。",
+     "english": "You look busy.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "f04af025f571136e",
+     "text": "忙しいんですか？",
+     "english": "Are you busy?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "9916ea0dbbf173c4",
+     "text": "トムは忙しいんだ。",
+     "english": "Tom is busy.",
+     "start": 3,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1483740",
+   "word": "疲れる",
+   "reading": "つかれる",
+   "means": "to get tired, to tire",
+   "wrong_readings": [
+    "なれる",
+    "つがれる",
+    "づかれる"
+   ],
+   "sentences": [
+    {
+     "passage": "35cd791b8d47cb2e",
+     "text": "疲れているんだ。",
+     "english": "I'm tired.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "ed23ee8e2f34a028",
+     "text": "疲れちゃったの？",
+     "english": "Are you tired?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "ec1c698bb97b1346",
+     "text": "疲れてるんでしょ。",
+     "english": "You are tired, aren't you?",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1592250",
+   "word": "国",
+   "reading": "くに",
+   "means": "country, home country",
+   "wrong_readings": [
+    "むすめ",
+    "ぐに",
+    "ほし"
+   ],
+   "sentences": [
+    {
+     "passage": "7304b6caf38afc46",
+     "text": "ヨーロッパは国ではない。",
+     "english": "Europe is not a country.",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "passage": "54561f4cc57ec6f0",
+     "text": "ジブラルタルって、国なの？",
+     "english": "Is Gibraltar a country?",
+     "start": 9,
+     "end": 10
+    },
+    {
+     "passage": "d34159e2eb27f036",
+     "text": "この国はロシアといいます。",
+     "english": "The name of this country is Russia.",
+     "start": 2,
+     "end": 3
+    }
+   ]
+  },
+  {
+   "id": "w:1321900",
+   "word": "写真",
+   "reading": "しゃしん",
+   "means": "photograph, photo",
+   "wrong_readings": [
+    "せいかつ",
+    "しゃじん",
+    "じゃしん"
+   ],
+   "sentences": [
+    {
+     "passage": "582cf5d56680763f",
+     "text": "彼の写真見たい？",
+     "english": "Would you like to see his picture?",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "f031abf786cbb646",
+     "text": "その写真がみたい。",
+     "english": "I want to see that picture.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "f4b260004982a0d5",
+     "text": "トムはその写真を見た。",
+     "english": "Tom looked at the photograph.",
+     "start": 5,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1384830",
+   "word": "切る",
+   "reading": "きる",
+   "means": "to cut, to turn off, hang up",
+   "wrong_readings": [
+    "うる",
+    "ぎる",
+    "まもる"
+   ],
+   "sentences": [
+    {
+     "passage": "6466c8cac7b0c7c6",
+     "text": "ちょっと待って、すぐ戻るから。切らないでよ！",
+     "english": "Hold on a second, I'll be right back. Don't hang up!",
+     "start": 15,
+     "end": 17
+    },
+    {
+     "passage": "0f796e83e0b7ba98",
+     "text": "そろそろ切るぞ？",
+     "english": "Should we hang up soon?",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "4346446c31ee9a50",
+     "text": "パンの耳を切りました。",
+     "english": "I cut the crust off the bread.",
+     "start": 5,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1223680",
+   "word": "起こる",
+   "reading": "おこる",
+   "means": "to occur, to happen",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "8adbc8824b267135",
+     "text": "何が起こるだろう。",
+     "english": "What would happen?",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "2efb91b93b311052",
+     "text": "何が起こるか分からない。",
+     "english": "There is no telling what will happen.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "6ece5d8b0054c945",
+     "text": "何が起こるかなんて分らないよ。",
+     "english": "You never know what'll happen.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "8ff15e9cc4d856f2",
+     "text": "何が起こるかわかったものではない。",
+     "english": "There is no knowing what will happen.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "a321534847c135fc",
+     "text": "私は何が起こるかを見たかっただけです。",
+     "english": "I just wanted to see what would happen.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "6d47e9ecbe36d2f1",
+     "text": "何が起こるか知ることは出来ない。",
+     "english": "There is no knowing what may happen.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "dd618473ab224b1c",
+     "text": "どこで起こったの？",
+     "english": "Where did it happen?",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "ccf1722b68bca28c",
+     "text": "そのようなことが２度と起こらないようにしなさい。",
+     "english": "See to it that such a thing does not happen again.",
+     "start": 11,
+     "end": 14
+    }
+   ]
+  },
+  {
+   "id": "w:1604290",
+   "word": "周り",
+   "reading": "まわり",
+   "means": "around, the people around you",
+   "wrong_readings": [
+    "かぎり",
+    "かおり",
+    "いかり"
+   ],
+   "sentences": [
+    {
+     "passage": "9b284ff5a2d41644",
+     "text": "周りの人に聞いてみて。",
+     "english": "Ask around.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "65bdea260e649dc5",
+     "text": "彼は多くの点で周りの人と違う。",
+     "english": "He is different from the people around him.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "3e856d0ce664727e",
+     "text": "残念なことに、周りには誰もいなかった。",
+     "english": "Unfortunately, there was no one around.",
+     "start": 7,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1499720",
+   "word": "風",
+   "reading": "かぜ",
+   "means": "wind, breeze",
+   "wrong_readings": [
+    "かせ",
+    "がぜ",
+    "おふろ"
+   ],
+   "sentences": [
+    {
+     "passage": "e2d9ef749d031c3e",
+     "text": "風が出てきました。",
+     "english": "The wind is picking up.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "43a26159b542e201",
+     "text": "今日は風がない。",
+     "english": "There's no wind today.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "0dd4eec8a34ae2a0",
+     "text": "今日は風がありません。",
+     "english": "There is no wind today.",
+     "start": 3,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1213400",
+   "word": "甘い",
+   "reading": "あまい",
+   "means": "sweet, too soft, too easy on",
+   "wrong_readings": [
+    "いたい",
+    "きらい",
+    "わかい"
+   ],
+   "sentences": [
+    {
+     "passage": "b26609042e6c58e6",
+     "text": "そう甘かぁねーんだよ。",
+     "english": "I ain't that soft, y'know!",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "86ac49e0d468b920",
+     "text": "甘くないものが食べたい。",
+     "english": "I want to eat something that isn't sweet.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "9cd692918034868a",
+     "text": "子供に甘くするな！",
+     "english": "Don't be soft with kids.",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1500940",
+   "word": "服",
+   "reading": "ふく",
+   "means": "clothes, clothing",
+   "wrong_readings": [
+    "かぜ",
+    "ふぐ",
+    "ぶく"
+   ],
+   "sentences": [
+    {
+     "passage": "38b9ebe0729cd9e2",
+     "text": "服を買いに行ってたんだよ。",
+     "english": "We went shopping for clothes.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "71e49980f8f8dad0",
+     "text": "彼は彼女に服を買ってやった。",
+     "english": "He bought a dress for her.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "d801b2729ef13ff8",
+     "text": "今日は服を買いに行ったんだ。",
+     "english": "I went clothes shopping today.",
+     "start": 3,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1039140",
+   "word": "カレー",
+   "reading": "カレー",
+   "means": "curry",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "0544bcc3f9057efa",
+     "text": "カレーは好きですか？",
+     "english": "Do you like curry?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "2de7de25454b629f",
+     "text": "日本ではカレーをよく食べました。",
+     "english": "I often ate curry in Japan.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "9c33c4ca3377dc1a",
+     "text": "今日もカレーよ。",
+     "english": "Today it will also be Japanese curry.",
+     "start": 3,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1580290",
+   "word": "少女",
+   "reading": "しょうじょ",
+   "means": "girl",
+   "wrong_readings": [
+    "じょせい",
+    "しょじょ",
+    "しょうしょ"
+   ],
+   "sentences": [
+    {
+     "passage": "b7af68533367555d",
+     "text": "彼は少女をちらっと見た。",
+     "english": "He took a glance at the girl.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "6b0a0603b8d7a689",
+     "text": "少女はそんな人なことは聞いたこともないと言った。",
+     "english": "The girl said that she had never heard of such a person.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "c1800b83430c734e",
+     "text": "私はその少女を知っています。",
+     "english": "I know the girl.",
+     "start": 4,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1226360",
+   "word": "びっくり",
+   "reading": "びっくり",
+   "means": "to be surprised",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "6aa143333fc1690e",
+     "text": "びっくりしました。",
+     "english": "I was surprised.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "d793b5fc42801070",
+     "text": "トムはびっくりしてた？",
+     "english": "Was Tom surprised?",
+     "start": 3,
+     "end": 7
+    },
+    {
+     "passage": "6092d7494b9d35b9",
+     "text": "私もびっくりよ。",
+     "english": "I was surprised, too.",
+     "start": 2,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1594400",
+   "word": "しっかり",
+   "reading": "しっかり",
+   "means": "firmly, properly, well",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "e8c72f3a79153ae2",
+     "text": "しっかり食べなさい。",
+     "english": "Eat well.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "0622c3297e00681d",
+     "text": "彼女の腕をしっかりとつかんだ。",
+     "english": "He clutched her arm firmly.",
+     "start": 5,
+     "end": 9
+    },
+    {
+     "passage": "f4e17e43604f62f3",
+     "text": "彼女は私の腕にしっかりつかまった。",
+     "english": "She held my arm firmly.",
+     "start": 7,
+     "end": 11
+    },
+    {
+     "passage": "ca00533f845b816a",
+     "text": "水分と栄養しっかり摂って、早く元気になってね。",
+     "english": "Be sure to eat right and have lots of liquids. I hope you get well soon!",
+     "start": 5,
+     "end": 9
+    },
+    {
+     "passage": "e00410cf451819a5",
+     "text": "はじめにしっかりと固定しておく必要がある。",
+     "english": "First, you need to fix it firmly in place.",
+     "start": 4,
+     "end": 8
+    },
+    {
+     "passage": "2b9f339f4d0a39d7",
+     "text": "彼はしっかりと枝につかまった。",
+     "english": "He held on firmly to the branch.",
+     "start": 2,
+     "end": 6
+    },
+    {
+     "passage": "29fbff5a7e5652f3",
+     "text": "手すりにしっかりつかまりなさい。",
+     "english": "Hold on firmly to the handrail.",
+     "start": 4,
+     "end": 8
+    },
+    {
+     "passage": "37c74c01164a83b0",
+     "text": "両足をしっかりと地面につけていなさい。",
+     "english": "Keep both feet firmly on the ground.",
+     "start": 3,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1344970",
+   "word": "女の子",
+   "reading": "おんなのこ",
+   "means": "girl, young woman",
+   "wrong_readings": [
+    "かのじょ",
+    "おんなのうこ",
+    "おんなのご"
+   ],
+   "sentences": [
+    {
+     "passage": "0737496f00e511b1",
+     "text": "彼を好きになる女の子がいるだろうか。",
+     "english": "Can any girl like him?",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "passage": "df2a0ef78d640ec3",
+     "text": "エミはよい女の子だ。",
+     "english": "Emi is a good girl.",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "fbfac401d1a09857",
+     "text": "あなたが女の子だからよ。",
+     "english": "That's because you're a girl.",
+     "start": 4,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1239700",
+   "word": "曲",
+   "reading": "きょく",
+   "means": "song, piece of music",
+   "wrong_readings": [
+    "ふく",
+    "きょうく",
+    "きょぐ"
+   ],
+   "sentences": [
+    {
+     "passage": "32ec9770b8af3a7a",
+     "text": "モーツァルトの曲って好き？",
+     "english": "Do you like Mozart's music?",
+     "start": 7,
+     "end": 8
+    },
+    {
+     "passage": "2f8b0ff7eea43255",
+     "text": "その曲、聴いてみて。",
+     "english": "Listen to the song.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "fffcf719547e3102",
+     "text": "この曲聞いたことある？",
+     "english": "Have you listened to this song?",
+     "start": 2,
+     "end": 3
+    }
+   ]
+  },
+  {
+   "id": "w:1473950",
+   "word": "売る",
+   "reading": "うる",
+   "means": "to sell",
+   "wrong_readings": [
+    "きる",
+    "まもる",
+    "すわる"
+   ],
+   "sentences": [
+    {
+     "passage": "a212bd3847e07d6a",
+     "text": "売ることにしたんだ。",
+     "english": "We decided to sell it.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "09f1f6a96a324d14",
+     "text": "それは売らないつもりです。",
+     "english": "I'm not going to sell it.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "bc49cc603391e8f7",
+     "text": "それを売ってはいけません。",
+     "english": "You can't sell it.",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "kanji": {},
+ "words": [
+  {
+   "word": "気持ち",
+   "fault": "気分 could stand in the gap too; and 気分 isn't only mood (気分が悪い is feeling ill)",
+   "wrong": [
+    "感じ",
+    "考え",
+    "性格"
+   ],
+   "why": {
+    "感じ": "トムの感じ would be the impression Tom makes on people."
+   },
+   "mixed": [
+    {
+     "word": "気分",
+     "reading": "きぶん",
+     "means": "mood, how you feel (at the moment)",
+     "apart": "気分 is how you are just now: cheerful, low, ill. What you feel about someone or something is 気持ち."
+    },
+    {
+     "word": "感じ",
+     "reading": "かんじ",
+     "means": "impression (that something gives)",
+     "apart": "感じ is the impression a thing gives you; 気持ち is what's in somebody's heart."
+    }
+   ]
+  },
+  {
+   "word": "こう",
+   "fault": "そう could stand in the gap too (いつもそうなの？)",
+   "wrong": [
+    "どう",
+    "もう",
+    "ここ"
+   ],
+   "why": {}
+  },
+  {
+   "word": "見せる",
+   "fault": "the gap is the page's own sentence without 行こうよ, and all three listed are the same",
+   "asked": null
+  },
+  {
+   "word": "収容",
+   "fault": "the gap is nearly the page's sentence (a place, a number, 収容できる)",
+   "asked": 6
+  },
+  {
+   "word": "やめる",
+   "fault": "the right choice is spelled 辞める, which the page never shows; sentence 6 has it in kana",
+   "asked": 6,
+   "answer": "やめる",
+   "forms": [
+    "始める",
+    "続ける",
+    "休む"
+   ]
+  },
+  {
+   "word": "受ける",
+   "fault": "hook, sentence and gap are all about taking a test, and the meaning given leaves that out",
+   "means": "to receive, to take (a test)"
+  },
+  {
+   "word": "対する",
+   "fault": "the meaning is cut off in the middle of a bracket; 代わる is not 'to succeed' as a learner will read it",
+   "means": "to be directed towards or against",
+   "wrong_means": {
+    "代わる": "to take the place of"
+   }
+  },
+  {
+   "word": "飼う",
+   "fault": "'to keep, to have' without the animal misleads",
+   "means": "to keep (a pet), to have (an animal)"
+  },
+  {
+   "word": "開く",
+   "fault": "'to hold' without the meeting reads as holding in the hand",
+   "means": "to open, to hold (a meeting)"
+  },
+  {
+   "word": "先",
+   "fault": "both sentences mean 'before, first', which the meaning given leaves out",
+   "means": "ahead, first, before"
+  },
+  {
+   "word": "やはり",
+   "fault": "the gap asks for 'still', which the meaning given leaves out",
+   "means": "as I thought, still, after all"
+  },
+  {
+   "word": "イメージ",
+   "fault": "'picture' by itself reads as a drawing or photo; スタイル in this gap is style, not figure",
+   "means": "image, impression",
+   "wrong_means": {
+    "スタイル": "style, (one's) figure"
+   }
+  },
+  {
+   "word": "どの",
+   "fault": "the meaning given for あの is that of the filler word, not of あの before a noun",
+   "wrong_means": {
+    "あの": "that (over there)"
+   }
+  },
+  {
+   "word": "円",
+   "fault": "ポンド is given as the weight; beside yen it is the currency",
+   "wrong_means": {
+    "ポンド": "pound (currency)"
+   }
+  },
+  {
+   "word": "分",
+   "fault": "３０分 on the page is read さんじゅっぷん, not ふん, and nothing says so; １時間 is an hour, not 'time'",
+   "hook": "Time flies when you're having ふん: 分 (ふん), minutes. After some numbers it's ぷん: 30分 (さんじゅっぷん).",
+   "wrong_means": {
+    "時間": "hour, time"
+   }
+  },
+  {
+   "word": "ほとんど",
+   "fault": "もう少しで isn't only for what didn't happen: もう少しで着きます, we're nearly there",
+   "mixed": [
+    {
+     "word": "もう少しで",
+     "reading": "もうすこしで",
+     "means": "nearly, in a little more",
+     "apart": "もう少しで: a little more and it happens, or would have. ほとんど: nearly all, nearly always, or with ない, hardly any."
+    }
+   ]
+  },
+  {
+   "word": "水",
+   "fault": "'Miss! Uh' sounds like みす, one of the wrong readings offered",
+   "hook": "Mizuno, the sports brand, is a surname, 水野 (みずの), 'water field': 水 (みず) is water."
+  },
+  {
+   "word": "サイト",
+   "fault": "not only websites: キャンプサイト is a campsite",
+   "hook": "English 'site', but nearly always the kind you visit in a browser."
+  },
+  {
+   "word": "そちら",
+   "fault": "the page's sentence has そっち, and nothing says it is the same word",
+   "hook": "そ is your side: それ, that thing by you; そちら, that way, where you are. Among friends it's そっち."
+  },
+  {
+   "word": "探す",
+   "fault": "the page's sentence is written with 捜, and nothing says it is the same word",
+   "hook": "The whole long saga of my lost keys: 探す (さがす), to look for. 捜す is さがす too."
+  },
+  {
+   "word": "うまい",
+   "fault": "the page's sentence has 上手く, which looks like じょうず, and nothing says it is うまく",
+   "hook": "The うま in umami, うま味 (うまみ): it's tasty, because the cook is good at it. 上手い is うまい too."
+  },
+  {
+   "word": "いただく",
+   "fault": "both sentences are written with 頂, and nothing says it is this word",
+   "hook": "いただきます, said before every meal, is this word: I humbly receive. In kanji it's 頂く (いただく)."
+  },
+  {
+   "word": "誰か",
+   "fault": "たれか is a real, old reading of it",
+   "wrong_readings": [
+    "なにか",
+    "どれか",
+    "だれが"
+   ]
+  },
+  {
+   "word": "誰も",
+   "fault": "たれも is a real, old reading of it",
+   "wrong_readings": [
+    "いちども",
+    "どれも",
+    "なにも"
+   ]
+  },
+  {
+   "word": "他",
+   "left_out": "the pack lists it as た; its sentences read it ほか"
+  },
+  {
+   "word": "信ずる",
+   "left_out": "its sentences have 信じる, which the pack files under it"
+  }
+ ]
+}

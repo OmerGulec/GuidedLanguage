@@ -1,0 +1,116 @@
+{
+  "kanji": {},
+  "words": [
+    {
+      "word": "誰",
+      "fault": "たれ is a real, old reading of 誰",
+      "wrong_readings": ["どれ", "なに", "だり"]
+    },
+    {
+      "word": "返る",
+      "left_out": "every sentence has 帰る, to go home, a different word; none has 返る"
+    },
+    {
+      "word": "さま",
+      "fault": "the meaning is cut off in the middle of its bracket; くん given as plain Mr would be a fair translation of さま",
+      "means": "Mr, Ms (very polite, for customers and guests)",
+      "wrong_means": {"くん": "Mr, for a boy or a younger man"}
+    },
+    {
+      "word": "どちら",
+      "fault": "the page gives only 'which (of two)', but its sentence asks 'where'; the gap is nearly the page's sentence (どちらへ行かれますか, どちらへ行きたいですか), and so is the third",
+      "means": "which (of two), where (polite)",
+      "asked": null
+    },
+    {
+      "word": "かかる",
+      "fault": "'to hang up' for かける reads as ending a phone call, and 電話をかける is making one",
+      "mixed": [{"word": "かける", "reading": "かける", "means": "to spend (time, money); to hang (a coat)", "apart": "It takes time by itself: 時間がかかる. You spend time on it: 時間をかける."}],
+      "wrong_means": {"かける": "to spend (time, money); to hang (a coat)"}
+    },
+    {
+      "word": "つける",
+      "fault": "the page gives 'to put on, attach', but its sentence is 'to turn on'; the gap is nearly the page's sentence (テレビつけて), and so are all the others",
+      "means": "to turn on; to put on, attach",
+      "asked": null
+    },
+    {
+      "word": "ちゃん",
+      "fault": "the meaning of さま is cut off in the middle of its bracket; くん is more than Mr",
+      "wrong_means": {"くん": "Mr, for a boy or a younger man", "さま": "Mr, Ms (very polite)"}
+    },
+    {
+      "word": "他",
+      "fault": "他の人 isn't always 'the others, everybody but this one': 他の人に聞いて is 'ask somebody else'",
+      "mixed": [{"word": "別", "reading": "べつ", "means": "separate, different", "apart": "他 is what there is besides this: 他に何か (ほかになにか), anything else. 別 is not the same one: 別の話 (べつのはなし), a different matter."}]
+    },
+    {
+      "word": "出す",
+      "fault": "the gap asks for 'to send', which the page's meaning leaves out",
+      "means": "to take out, to hand in, to send"
+    },
+    {
+      "word": "雨",
+      "fault": "the gap is nearly the page's sentence (雨が降り始めた, 雨が降り出しそうだ), and so is the third",
+      "asked": null
+    },
+    {
+      "word": "系",
+      "fault": "the meanings of 語, 用 and 製 are not the ones they have after a noun, as in the gap",
+      "wrong_means": {"語": "language", "用": "for, for use in", "製": "made in, made of"}
+    },
+    {
+      "word": "くん",
+      "left_out": "every sentence has 君, read きみ, you; none has くん"
+    },
+    {
+      "word": "もっと",
+      "fault": "with もっと the first need not be good too: もっと早く来て is said to somebody who came late",
+      "mixed": [
+        {"word": "もう", "reading": "もう", "means": "already; another", "apart": "For \"more\", もう needs an amount after it: もう一つ (もうひとつ), one more. もっと needs none."},
+        {"word": "ずっと", "reading": "ずっと", "means": "all the time; much (better)", "apart": "もっといい is better, ずっといい is far better. Only ずっと is also \"the whole time\"."}
+      ]
+    },
+    {
+      "word": "起きる",
+      "fault": "the gap asks for 'to happen', which the page's meaning leaves out; no other sentence asks for 'to get up'",
+      "means": "to get up, to wake up; to happen"
+    },
+    {
+      "word": "すすめる",
+      "fault": "the word is taught in kana, but the choice in the gap is 薦め, a kanji the learner hasn't been given; the two sentences change places",
+      "shown": 1,
+      "asked": 2,
+      "answer": "すすめ",
+      "forms": ["教え", "見せ", "貸し"]
+    },
+    {
+      "word": "姫",
+      "fault": "both sentences and the hook say 'princess', which the page's meaning leaves out",
+      "means": "princess, young lady of noble birth"
+    },
+    {
+      "word": "力",
+      "fault": "the gap asks for 'ability', which the page doesn't give; sentence 3 asks for 'power'",
+      "asked": 3
+    },
+    {
+      "word": "おる",
+      "fault": "plain 'to be' hides that it is humble, and the gap has it after て, which the page doesn't mention",
+      "means": "to be (humble for いる, also after て)"
+    },
+    {
+      "word": "日",
+      "left_out": "every sentence has 1日, read いちにち, one day; none has the か of dates"
+    },
+    {
+      "word": "味",
+      "fault": "the meaning is one word in two spellings; both sentences say 'taste'",
+      "means": "taste, flavour"
+    },
+    {
+      "word": "いえ",
+      "left_out": "every sentence has いいえ, not いえ, and the page gives いえ the reading いいえ"
+    }
+  ]
+}
