@@ -1,0 +1,330 @@
+{
+ "kanji": {},
+ "words": [
+  {
+   "word": "先日",
+   "fault": "最近 is not only a whole stretch up to now: 最近結婚した is one event",
+   "mixed": [
+    {
+     "word": "この前",
+     "reading": "このまえ",
+     "means": "the other day; last time",
+     "apart": "この前 is for chatting, and can also mean 'last time'; 先日 is more polite, and can't."
+    },
+    {
+     "word": "最近",
+     "reading": "さいきん",
+     "means": "recently, these days",
+     "apart": "最近 is lately, with no day in mind, or how things are these days: 最近忙しい; 先日 is one day, and it's over."
+    }
+   ]
+  },
+  {
+   "word": "マスク",
+   "fault": "a dressing-up mask is as often a マスク or 仮面; お面 is the festival-stall kind",
+   "hook": "The white one for colds and hay fever. The plastic face from a festival stall is an お面 (おめん)."
+  },
+  {
+   "word": "帰る",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "がえる",
+    "もどる",
+    "かわる"
+   ]
+  },
+  {
+   "word": "日",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "がつ",
+    "しゅう",
+    "かん"
+   ]
+  },
+  {
+   "word": "空く",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "ひらく",
+    "からく",
+    "つく"
+   ]
+  },
+  {
+   "word": "毎年",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "まいどし",
+    "まいどき",
+    "まいにち"
+   ]
+  },
+  {
+   "word": "去年",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "きょうねん",
+    "ぎょねん",
+    "さくねん"
+   ]
+  },
+  {
+   "word": "小説",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "しょせつ",
+    "しょうぜつ",
+    "こせつ"
+   ]
+  },
+  {
+   "word": "田舎",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "いなが",
+    "いなや",
+    "たしゃ"
+   ]
+  },
+  {
+   "word": "基本",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "もとほん",
+    "きぼん",
+    "ぎほん"
+   ]
+  },
+  {
+   "word": "医者",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "いじゃ",
+    "いもの",
+    "いっしゃ"
+   ]
+  },
+  {
+   "word": "弱い",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "つよい",
+    "わかい",
+    "ゆるい"
+   ]
+  },
+  {
+   "word": "日本語",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "にほんこ",
+    "にぼんご",
+    "にちほんご"
+   ]
+  },
+  {
+   "word": "出発",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "しゅぱつ",
+    "しゅつはつ",
+    "でぱつ"
+   ]
+  },
+  {
+   "word": "尊敬",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "そんげい",
+    "ぞんけい",
+    "そうけい"
+   ]
+  },
+  {
+   "word": "旦那",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "たんな",
+    "だな",
+    "だんなん"
+   ]
+  },
+  {
+   "word": "男の子",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "おとこのし",
+    "おどこのこ",
+    "おとうこのこ"
+   ]
+  },
+  {
+   "word": "戦争",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "せんぞう",
+    "せんそ",
+    "せんしょう"
+   ]
+  },
+  {
+   "word": "靴",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "くず",
+    "ぐつ",
+    "かわ"
+   ]
+  },
+  {
+   "word": "暇",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "びま",
+    "ひめ",
+    "いま"
+   ]
+  },
+  {
+   "word": "外出",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "がいじゅつ",
+    "がいしゅうつ",
+    "げしゅつ"
+   ]
+  },
+  {
+   "word": "眠い",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "さむい",
+    "ねるい",
+    "ぬるい"
+   ]
+  },
+  {
+   "word": "日本人",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "にほんにん",
+    "にぼんじん",
+    "にほうんじん"
+   ]
+  },
+  {
+   "word": "話題",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "わたい",
+    "わだん",
+    "はなだい"
+   ]
+  },
+  {
+   "word": "お茶",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "おぢゃ",
+    "おゆ",
+    "おちょ"
+   ]
+  },
+  {
+   "word": "小学生",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "しょがくせい",
+    "しょうかくせい",
+    "こがくせい"
+   ]
+  },
+  {
+   "word": "一気に",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "いきに",
+    "いっぎに",
+    "いちきに"
+   ]
+  },
+  {
+   "word": "主人",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "しゅうじん",
+    "しゅしん",
+    "しゅにん"
+   ]
+  },
+  {
+   "word": "晴れる",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "ばれる",
+    "はなれる",
+    "あれる"
+   ]
+  },
+  {
+   "word": "距離",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "きょうり",
+    "ぎょり",
+    "きり"
+   ]
+  },
+  {
+   "word": "夕飯",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "ゆはん",
+    "ゆうばん",
+    "よはん"
+   ]
+  },
+  {
+   "word": "癒す",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "なおす",
+    "いたす",
+    "ゆす"
+   ]
+  },
+  {
+   "word": "年",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "とじ",
+    "どし",
+    "とき"
+   ]
+  },
+  {
+   "word": "相当",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "そとう",
+    "そうどう",
+    "あいとう"
+   ]
+  },
+  {
+   "word": "庭",
+   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "wrong_readings": [
+    "いわ",
+    "にば",
+    "うら"
+   ]
+  },
+  {
+   "word": "習う",
+   "fault": "the wings are the upper half of 習, not something above it",
+   "hook": "習 has wings, 羽, for its upper half: a young bird having flying lessons, 習う (ならう)."
+  }
+ ]
+}

@@ -5868,5 +5868,335 @@
     "means": "side"
    }
   ]
+ },
+ "帰": {
+  "means": "go home, return",
+  "seen_in": [
+   {
+    "word": "帰る",
+    "reading": "かえる",
+    "means": "to go home"
+   }
+  ]
+ },
+ "宿": {
+  "means": "lodging, a place to stay",
+  "seen_in": [
+   {
+    "word": "宿",
+    "reading": "やど",
+    "means": "inn"
+   }
+  ]
+ },
+ "田": {
+  "means": "rice field",
+  "seen_in": [
+   {
+    "word": "田んぼ",
+    "reading": "たんぼ",
+    "means": "rice paddy"
+   }
+  ]
+ },
+ "舎": {
+  "means": "building, hut",
+  "seen_in": [
+   {
+    "word": "校舎",
+    "reading": "こうしゃ",
+    "means": "school building"
+   }
+  ]
+ },
+ "兄": {
+  "means": "older brother",
+  "seen_in": [
+   {
+    "word": "兄",
+    "reading": "あに",
+    "means": "(my) older brother"
+   }
+  ]
+ },
+ "育": {
+  "means": "bring up, raise",
+  "seen_in": [
+   {
+    "word": "教育",
+    "reading": "きょういく",
+    "means": "education"
+   }
+  ]
+ },
+ "基": {
+  "means": "base, foundation",
+  "seen_in": [
+   {
+    "word": "基本",
+    "reading": "きほん",
+    "means": "basics"
+   }
+  ]
+ },
+ "医": {
+  "means": "medicine, healing",
+  "seen_in": [
+   {
+    "word": "医者",
+    "reading": "いしゃ",
+    "means": "doctor"
+   }
+  ]
+ },
+ "借": {
+  "means": "borrow",
+  "seen_in": [
+   {
+    "word": "借りる",
+    "reading": "かりる",
+    "means": "to borrow"
+   }
+  ]
+ },
+ "努": {
+  "means": "try hard",
+  "seen_in": [
+   {
+    "word": "努力",
+    "reading": "どりょく",
+    "means": "effort"
+   }
+  ]
+ },
+ "弱": {
+  "means": "weak",
+  "seen_in": [
+   {
+    "word": "弱い",
+    "reading": "よわい",
+    "means": "weak"
+   }
+  ]
+ },
+ "尊": {
+  "means": "look up to, value",
+  "seen_in": [
+   {
+    "word": "尊敬",
+    "reading": "そんけい",
+    "means": "respect"
+   }
+  ]
+ },
+ "敬": {
+  "means": "respect",
+  "seen_in": [
+   {
+    "word": "敬語",
+    "reading": "けいご",
+    "means": "polite language"
+   }
+  ]
+ },
+ "旦": {
+  "means": "dawn; in 旦那 only for its sound",
+  "seen_in": [
+   {
+    "word": "旦那",
+    "reading": "だんな",
+    "means": "husband (casual)"
+   }
+  ]
+ },
+ "那": {
+  "means": "used only for its sound",
+  "seen_in": [
+   {
+    "word": "旦那",
+    "reading": "だんな",
+    "means": "husband (casual)"
+   }
+  ]
+ },
+ "球": {
+  "means": "ball, globe",
+  "seen_in": [
+   {
+    "word": "地球",
+    "reading": "ちきゅう",
+    "means": "the Earth"
+   }
+  ]
+ },
+ "争": {
+  "means": "fight, compete",
+  "seen_in": [
+   {
+    "word": "戦争",
+    "reading": "せんそう",
+    "means": "war"
+   }
+  ]
+ },
+ "靴": {
+  "means": "shoe",
+  "seen_in": [
+   {
+    "word": "靴",
+    "reading": "くつ",
+    "means": "shoe"
+   }
+  ]
+ },
+ "払": {
+  "means": "pay; sweep away",
+  "seen_in": [
+   {
+    "word": "払う",
+    "reading": "はらう",
+    "means": "to pay"
+   }
+  ]
+ },
+ "暇": {
+  "means": "free time",
+  "seen_in": [
+   {
+    "word": "暇",
+    "reading": "ひま",
+    "means": "free time"
+   }
+  ]
+ },
+ "策": {
+  "means": "plan, measure",
+  "seen_in": [
+   {
+    "word": "対策",
+    "reading": "たいさく",
+    "means": "countermeasure"
+   }
+  ]
+ },
+ "満": {
+  "means": "full",
+  "seen_in": [
+   {
+    "word": "満足",
+    "reading": "まんぞく",
+    "means": "satisfied"
+   }
+  ]
+ },
+ "茶": {
+  "means": "tea",
+  "seen_in": [
+   {
+    "word": "お茶",
+    "reading": "おちゃ",
+    "means": "tea"
+   }
+  ]
+ },
+ "洗": {
+  "means": "wash",
+  "seen_in": [
+   {
+    "word": "洗う",
+    "reading": "あらう",
+    "means": "to wash"
+   }
+  ]
+ },
+ "謝": {
+  "means": "apologise; thank",
+  "seen_in": [
+   {
+    "word": "謝る",
+    "reading": "あやまる",
+    "means": "to apologise"
+   }
+  ]
+ },
+ "主": {
+  "means": "main; master",
+  "seen_in": [
+   {
+    "word": "主人",
+    "reading": "しゅじん",
+    "means": "husband; master"
+   }
+  ]
+ },
+ "距": {
+  "means": "be apart",
+  "seen_in": [
+   {
+    "word": "距離",
+    "reading": "きょり",
+    "means": "distance"
+   }
+  ]
+ },
+ "夕": {
+  "means": "evening",
+  "seen_in": [
+   {
+    "word": "夕方",
+    "reading": "ゆうがた",
+    "means": "early evening"
+   }
+  ]
+ },
+ "癒": {
+  "means": "heal",
+  "seen_in": [
+   {
+    "word": "癒す",
+    "reading": "いやす",
+    "means": "to heal"
+   }
+  ]
+ },
+ "怪": {
+  "means": "strange, suspicious",
+  "seen_in": [
+   {
+    "word": "怪しい",
+    "reading": "あやしい",
+    "means": "suspicious"
+   }
+  ]
+ },
+ "庭": {
+  "means": "garden, yard",
+  "seen_in": [
+   {
+    "word": "庭",
+    "reading": "にわ",
+    "means": "garden"
+   }
+  ]
+ },
+ "宅": {
+  "means": "home, house",
+  "seen_in": [
+   {
+    "word": "帰宅",
+    "reading": "きたく",
+    "means": "going home"
+   }
+  ]
+ },
+ "亡": {
+  "means": "die, be gone",
+  "seen_in": [
+   {
+    "word": "亡くなる",
+    "reading": "なくなる",
+    "means": "to pass away"
+   }
+  ]
  }
 }

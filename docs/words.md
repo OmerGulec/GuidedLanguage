@@ -1,6 +1,6 @@
 # Learning words
 
-Status: built, 26 December 2026; 993 words have a page, 983 of the 1,000 commonest among them (**As built** and **The run**, below). Decisions 004 and 013 say the same since the owner's yes that day.
+Status: built, 26 December 2026; 1,097 words have a page (**As built**, **The run** and **The next thousand**, below). Decisions 004 and 013 say the same since the owner's yes that day.
 
 ## Why
 
@@ -90,7 +90,7 @@ No model runs in the app, so hooks, mix-ups and trick questions are written once
 The owner then read some of them in a table (26 December) and we saw what the lean way had got wrong: for a word not marked slippery the script chose the wrong answers, by shared kanji and rank, so 冬 stood beside 紅, 分 and お店, and about 15 of the 38 such gap questions could be answered without knowing the word. The owner: "Yes, fix them first". So a person's judgement chooses them now, for every word: three wrong words, close in meaning (冬: 夏, 秋, 春), which make the wrong meanings of the first question and the wrong words of the gap. Words with endings stand in the gap with them (飛んで beside 歩いて), so the app no longer says that the choices are in their dictionary form. A word too plain to need a line to remember it by may have none.
 
 Making a batch, from `server/`, each `uv run python` with the script's path in `docs/brainstorm/2026-12-26/lean/`; each batch is a folder there and a file in `content/ja/words/`:
-1. Done once: `material.py list` wrote the 1,000 commonest words, and an agent named the slippery ones, 205: `slippery.tsv`.
+1. `material.py list` writes the 2,000 commonest words. An agent named the slippery ones of the first 1,000, 205: `slippery.tsv`. For later words they are added to it before a batch is cut.
 2. `material.py cut BATCH NUMBER` takes the next words without a page, with sentences and wrong readings chosen by rule. Batches can be cut ahead and written side by side.
 3. An agent writes `written.json` from `brief.md` and the batch's `words.md`, and runs `build.py BATCH`, which names the faults a script can find.
 4. A new agent follows `check.md`: it answers the gap questions blind, naming every choice it could accept, then checks the rest and writes `corrections.json`. It can't be dropped.
@@ -100,7 +100,7 @@ Making a batch, from `server/`, each `uv run python` with the script's path in `
 
 71 words have no gap question, nearly always because the easiest sentences listed for them are the same sentence over again (温泉, 公園, 静か): `by_rule` in `material.py` should list sentences that differ. 14 have no hook, being too plain to need one.
 
-13 words are left out, because the library files another word's sentences under them (`left_out` in each batch's `corrections.json`). To fix before the pack is built: `status.md`, Next.
+13 words were left out, because the library filed another word's sentences under them (`left_out` in each batch's `corrections.json`). That is mended, and they are in batch `words-11`.
 
 ## Past the first 1,000
 
@@ -120,6 +120,14 @@ The app's path aims at the 5,000 commonest words (001), and N2 is put at about 6
 - **Before cutting more:** the words the library files wrongly are fixed and the pack is built (`status.md`, Next), and `material.py` points at that pack and its kept library is made anew (`data/dev/lean-library.pickle`).
 - **What the scripts need:** `LISTED` raised and the slippery words of the next thousand named, as `slippery.tsv` has for the first; sentences that differ from one another, not only the easiest (this is what 71 words lack a gap question for); and, since the rarer a word the fewer Tatoeba has, sentences from the chats and stories that have English too, not Tatoeba alone.
 
+## The next thousand
+
+Begun on 26 December, in the evening, on a pack built elsewhere: without the 2,200 or so SCP stories that have no English yet, whose Japanese is not in the repository. So the order of the words differs a little from the app's: 844 of the old list's first 1,000 are in the new one's.
+
+What changed in `material.py`: a word's sentences differ from one another (two that share half their other words are one), so nearly every word has a fair gap; lines from chats and stories fill in where Tatoeba runs out; sentences in the spelling taught come first; a word met nearly only in stories (魔王, or 静音, a name) waits; a wrong reading comes from a word that shares a kanji or is a slip, and else the writer gives it.
+
+**Batch `words-11`:** 104 words, 33 kanji cards, 101 hooks, 102 gap questions. Answered blind, all 102 as meant and no second answer accepted. The checker corrected 2 lines. Read through here, 33 words had a wrong reading that gave itself away (毎年: じゆう), chosen by the script as in every batch before: replaced, and the script no longer does it. The pages of the first 1,000 still have such readings. The writer took 285,000 tokens and the checker 201,000, about 4,700 a word together, against 3,000 in the first run.
+
 ## Where the rest could come from
 
 - **Pitch accent:** already in UniDic, which the analyser uses (`aType`): 85% of the 6,000 commonest words have it. A verb read alone in kana can take another verb's (かける).
@@ -130,6 +138,6 @@ The app's path aims at the 5,000 commonest words (001), and N2 is put at about 6
 
 ## Next
 
-In `docs/status.md`. For the words themselves: the words left out, once the library files them rightly; a gap question for the 71 without one; then 1,001 to 2,000.
+In `docs/status.md`. For the words themselves: the rest of the 2,000 commonest; a gap question for the 71 without one; wrong readings that don't give themselves away for the first 1,000.
 
 Still open: sound; pictures; asking again the pairs a learner mixes up.
