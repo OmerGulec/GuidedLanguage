@@ -4,7 +4,8 @@ GuidedLanguage teaches Japanese to English readers who know kana. Each word gets
 meaning; and a real sentence with a gap and its English, for the word. The learner answers in their head, then picks. No model runs in the app, so what you
 write is what every learner sees.
 
-A script has chosen real sentences for each word in `words.md`. Read it, and write `written.json` beside it, with every word, in order:
+A script has chosen real sentences for each word in `words.md`. Read it, and write beside it `written-1.json`, `written-2.json` and so on, about 50 words to a file, so that together they have every word, in order.
+Each file has this form, on one line a word:
 
 ```json
 {
@@ -38,12 +39,13 @@ egg; to fly: to walk, to swim, to run), the opposite, or a word it is really tak
 early. Yet with that sentence and that English, only this word may be right, and no wrong word's meaning may be a fair translation of this one: if a Japanese reader could
 accept it in the gap, take another. Two are enough where no third is fair.
 
-**shown and asked.** The numbers of the sentences used: `shown` on the word's page, `asked` with the gap. They are 1 and 2 unless you say otherwise. Choose others where one is odd, or its
+**shown and asked.** The numbers of the sentences used: `shown` on the word's page, `asked` with the gap. They are 1 and 2 unless you say otherwise. Read them all, and choose others where one is odd, or its
 English doesn't show the word, and always for a word marked SLIPPERY or CHOOSE. `shown` best shows what the word means by itself. `asked` is null where no listed sentence is fair. Never the same for both, nor nearly
 the same, and the gap asks for the meaning the page gives, not another one of the word.
 
 The gap must need the word. Another agent judges each by `fair.md` and sends it back where the word stands in a set phrase (基本のキ, 実を言うと), where the rest of the sentence or a loanword's sound gives it
-away (日本語 beside 「日本」; トマト, tomato: `asked` is null), where a wrong word can't stand there even without the English (昨夜 with つもり, 車を払う), or where the sentence or its English is odd.
+away (日本語 beside 「日本」; トマト, tomato: `asked` is null, as for every word that is its English word sounded out), where a wrong word can't stand there even without the English (昨夜 with つもり, 車を払う), or where the sentence or its English is odd.
+Most of what came back lately was `odd`: English that nobody would say, that leaves out or adds something, or that uses the word in a meaning the page doesn't give. Read each line you ask as its first reader would, and take another if anything catches.
 At least two of the wrong words must be other than plain katakana, which a learner sounds out.
 
 **answer and forms.** What stands in the sentence in brackets is taken out. Where that is not the word as listed, give `answer`, the word with its endings exactly as it stands in the sentence,
@@ -68,3 +70,15 @@ real reading of it: a slip (きょうり for きょり), another reading of one 
 nothing to do with it, which gives itself away.
 
 Everything about Japanese must be true. UTF-8 JSON. Then run the check named in your task, and correct what it names.
+
+## Mending
+
+`mend.md` lists the questions that were sent back, by batch: each with its sentences and wrong words as they stand, what was found, and every sentence there is for the word. Give each another sentence, other wrong
+words, or both, so that nothing named is left and nothing new comes in: hold the new question to all of `fair.md`. `asked` is null only where no sentence listed can be made fair, not to be done sooner. Where a
+judge is plainly mistaken, change something small all the same, or the question can't be put again.
+
+Write in the folder of each batch the file your task names, with only the words you change and in them only the fields that change, but `wrong` always with its `forms`, and `answer` with a new sentence:
+
+```json
+{"words": [{"word": "昨日", "asked": 4, "answer": "昨日", "wrong": ["今朝", "一昨日", "先週"], "forms": ["今朝", "一昨日", "先週"]}]}
+```

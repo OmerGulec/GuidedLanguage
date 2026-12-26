@@ -1,4 +1,5 @@
-"""Checks what was written for a batch of words (written.json) against what the script chose for it
+"""Checks what was written for a batch of words (written.json, or written-1.json, written-2.json and
+so on, joined) against what the script chose for it
 (words.json), and makes the app's pages from it.
 
 From `server/`, with this file's path: `... build.py BATCH` names the faults a script can find and
@@ -6,7 +7,10 @@ writes what the others read: questions.md, the gap questions without their answe
 review.md, all else a learner would see, and judge.md, the same questions with their answers and
 meanings. What the checker corrected (corrections.json) is taken in, its blind answers (blind.json)
 are held against the key, and what either judge sends back (fair.json, fair-b.json) is named. A
-question that is changed after that is asked and judged again, in questions-2.md, judge-2.md and so on.
+question that is changed after that (corrections-2.json) is asked and judged again, in questions-2.md,
+judge-2.md and so on.
+`... build.py mend BATCH...` lists what was sent back in those batches in mend.md, each with its
+faults and all the sentences there are for it, for whoever changes them.
 `... build.py BATCH keep` writes the pages into `content/ja/`, if nothing is wrong and every
 question was answered blind as meant and judged fair by both as it now stands, but for a word whose
 correction says why it is `left_out`."""
@@ -17,6 +21,7 @@ import re
 import sqlite3
 import sys
 from dataclasses import dataclass
+from itertools import zip_longest
 from pathlib import Path
 from typing import Any
 
@@ -64,17 +69,31 @@ class Dictionary:
                     self.by_spelling[spelling] = word
 
 
+def joined(folder: Path) -> dict[str, Any]:
+    """What was written, from one file or from several that follow on each other."""
+    written: dict[str, Any] = {"kanji": {}, "words": []}
+    for path in sorted(folder.glob("written*.json")):
+        part = json.loads(path.read_text(encoding="utf-8"))
+        written["kanji"] |= part.get("kanji", {})
+        written["words"] += part["words"]
+    return written
+
+
 def corrected(folder: Path, chosen: list[Any]) -> dict[str, Any]:
-    """What was written, each word with its id, and what the checker corrected in it. A
-    correction gives the id where two words of the batch are written alike."""
-    written = json.loads((folder / "written.json").read_text(encoding="utf-8"))
-    if [word["word"] for word in written["words"]] != [word["word"] for word in chosen]:
-        sys.exit("written.json does not have the words of words.json, in their order")
+    """What was written, each word with its id, and what was corrected in it since, round after
+    round. A correction gives the id where two words of the batch are written alike."""
+    written = joined(folder)
+    names = [word["word"] for word in written["words"]]
+    expected = [word["word"] for word in chosen]
+    if names != expected:
+        pairs = zip_longest(names, expected)
+        first = next((was, wanted) for was, wanted in pairs if was != wanted)
+        sys.exit(f"the words written are not those of words.md in their order: {first}")
     for mine, word in zip(written["words"], chosen, strict=True):
         mine["id"] = word["id"]
-    path = folder / "corrections.json"
-    if path.exists():
-        corrections = json.loads(path.read_text(encoding="utf-8"))
+    number = 1
+    while corrections := read(folder / in_round("corrections.json", number)):
+        number += 1
         written["kanji"] |= corrections.get("kanji", {})
         for correction in corrections["words"]:
             key = "id" if "id" in correction else "word"
@@ -82,6 +101,10 @@ def corrected(folder: Path, chosen: list[Any]) -> dict[str, Any]:
             if len(named) != 1:
                 sys.exit(f"{len(named)} words are {correction[key]}: a correction needs its id")
             named[0].update({k: v for k, v in correction.items() if k != "fault"})
+            if "why" not in correction and "why" in named[0]:
+                offered = named[0].get("forms", named[0]["wrong"])
+                why = named[0]["why"].items()
+                named[0]["why"] = {form: line for form, line in why if form in offered}
     return written
 
 
@@ -189,8 +212,17 @@ def page(
     return made, faults
 
 
+def gap_line(word: dict[str, Any], mine: dict[str, Any], asked: dict[str, Any] | None) -> str:
+    if asked is None:
+        return "asked: null"
+    number = mine.get("asked", 2)
+    text = next(s["text"] for s in word["sentences"] if s["passage"] == asked["passage"])
+    marked = f"{text[: asked['start']]}[{asked['answer']}]{text[asked['end'] :]}"
+    return f"asked {number}: {marked} | forms: {'、'.join(o['form'] for o in asked['others'])}"
+
+
 def review(words: list[Any], written: dict[str, Any], pages: list[Any]) -> str:
-    """All a learner would see but the gap questions, in few words, for whoever checks it."""
+    """All a learner would see, in few words, for whoever checks it."""
     lines = ["# Kanji cards", ""]
     for kanji, card in written["kanji"].items():
         example = f"{card['word']} {card['reading']}, {card['word_means']}"
@@ -203,7 +235,8 @@ def review(words: list[Any], written: dict[str, Any], pages: list[Any]) -> str:
         wrong = zip(mine["wrong"], made["wrong_meanings"], strict=False)
         lines.append(f"## {made['word']} ({made['reading']}): {made['means']}")
         lines += [f"hook: {made['hook']}"] if made["hook"] else []
-        lines.append(f"sentence: {marked} | {shown['english']}")
+        lines.append(f"shown {mine.get('shown', 1)}: {marked} | {shown['english']}")
+        lines.append(gap_line(word, mine, made["gap"]))
         if made["wrong_readings"]:
             lines.append(f"wrong readings: {'、'.join(made['wrong_readings'])}")
         lines.append("wrong: " + "; ".join(f"{other} = {meaning}" for other, meaning in wrong))
@@ -245,6 +278,13 @@ def read(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+def verdicts(judged: dict[str, Any] | None) -> dict[str, Any] | None:
+    """A judge's verdicts by number, without what they noted before each."""
+    if judged is None:
+        return None
+    return {n: said[-1] if isinstance(said, list) else said for n, said in judged.items()}
+
+
 def rounds(folder: Path) -> list[Round]:
     found = []
     while (asked := folder / in_round("questions.md", len(found) + 1)).exists():
@@ -256,7 +296,7 @@ def rounds(folder: Path) -> list[Round]:
             line, choices = rest.rsplit(" | ", 1)
             questions[n] = Question(line, frozenset(choices.split(" / ")), key[n])
         blind = read(folder / in_round("blind.json", number))
-        fair = {name: read(folder / in_round(name, number)) for name in JUDGES}
+        fair = {name: verdicts(read(folder / in_round(name, number))) for name in JUDGES}
         found.append(Round(number, questions, blind, fair))
     return found
 
@@ -285,9 +325,9 @@ def standing(question: Question, asked: list[Round]) -> list[str]:
             if one.blind is not None:
                 answered = one.blind.get(n)
                 wrong["blind"] = "" if answered == [question.answer] else f"answered {answered}"
-            for judge, verdicts in one.fair.items():
-                if verdicts is not None and n in verdicts:
-                    said = verdicts[n]
+            for judge, judged in one.fair.items():
+                if judged is not None and n in judged:
+                    said = judged[n]
                     faults = {} if said == "fair" else said
                     wrong[judge] = "; ".join(f"{fault}: {why}" for fault, why in faults.items())
     return [f"{who}: {what}" for who, what in wrong.items() if what]
@@ -369,11 +409,28 @@ def keep(folder: Path, written: dict[str, Any], pages: list[Any]) -> None:
         print(f"  left out {word['word']}: {word['left_out']}")
 
 
-def main(folder: Path, keeping: bool) -> None:
+@dataclass
+class Batch:
+    folder: Path
+    words: list[Any]
+    written: dict[str, Any]
+    pages: list[Any]
+    faults: list[str]
+
+    @property
+    def now(self) -> dict[str, Any]:
+        return questions_now(self.words, self.written, self.pages)
+
+    @property
+    def by_id(self) -> Words:
+        both = zip(self.written["words"], self.pages, strict=True)
+        return {made["id"]: (mine, made) for mine, made in both}
+
+
+def load(folder: Path, dictionary: Dictionary, tagger: fugashi.Tagger) -> Batch:
     chosen = json.loads((folder / "words.json").read_text(encoding="utf-8"))
     written = corrected(folder, chosen["words"])
 
-    dictionary, tagger = Dictionary(), fugashi.Tagger()
     cards = {*json.loads((CONTENT / "kanji.json").read_text(encoding="utf-8"))}
     cards |= {kanji for batch in material.batches("words.json") for kanji in batch["kanji"]}
     faults = [
@@ -393,27 +450,55 @@ def main(folder: Path, keeping: bool) -> None:
         if "left_out" not in mine:
             faults += [f"{word['word']}: {fault}" for fault in found]
         pages.append(made)
+    return Batch(folder, chosen["words"], written, pages, faults)
 
-    now = questions_now(chosen["words"], written, pages)
-    by_id = {made["id"]: (mine, made) for mine, made in zip(written["words"], pages, strict=True)}
-    left = ask(folder, now, by_id)
+
+def check(batch: Batch, keeping: bool) -> None:
+    left = ask(batch.folder, batch.now, batch.by_id)
     if keeping:
-        if faults or left:
-            sys.exit("\n".join(["not kept:", *faults, *left]))
-        keep(folder, written, pages)
+        if batch.faults or left:
+            sys.exit("\n".join(["not kept:", *batch.faults, *left]))
+        keep(batch.folder, batch.written, batch.pages)
         return
-    material.write(folder / "review.md", review(chosen["words"], written, pages))
+    material.write(batch.folder / "review.md", review(batch.words, batch.written, batch.pages))
     print("\n".join(left))
-    hooks = sum(bool(made["hook"]) for made in pages)
-    print("\n".join([f"{len(pages)} words, {hooks} hooks, {len(faults)} faults", *faults]))
+    hooks = sum(bool(made["hook"]) for made in batch.pages)
+    counts = f"{len(batch.pages)} words, {hooks} hooks, {len(batch.faults)} faults"
+    print("\n".join([counts, *batch.faults]))
+
+
+def mend(batches: list[Batch]) -> None:
+    """What was sent back, with its faults and every sentence there is for the word."""
+    lines = []
+    for batch in batches:
+        asked = rounds(batch.folder)
+        back = {id: wrong for id, q in batch.now.items() if (wrong := standing(q, asked))}
+        material.further(material.library(), batch.folder, {*back})
+        words = json.loads((batch.folder / "words.json").read_text(encoding="utf-8"))["words"]
+        lines += [f"# {batch.folder.name}", ""]
+        for word in (word for word in words if word["id"] in back):
+            mine, made = batch.by_id[word["id"]]
+            lines += [
+                f"## {word['word']} ({made['reading']}): {made['means']}",
+                f"shown {mine.get('shown', 1)}; {gap_line(word, mine, made['gap'])}",
+                f"wrong: {'、'.join(mine['wrong'])}",
+                *(f"- {fault}" for fault in back[word["id"]]),
+                *(material.as_line(n, s) for n, s in enumerate(word["sentences"], 1)),
+                "",
+            ]
+    material.write(HERE / "mend.md", "\n".join(lines))
+    print(sum(line.startswith("## ") for line in lines), "questions to mend in mend.md")
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
+    dictionary, tagger = Dictionary(), fugashi.Tagger()
     match sys.argv[1:]:
-        case [batch]:
-            main(HERE / batch, keeping=False)
-        case [batch, "keep"]:
-            main(HERE / batch, keeping=True)
+        case ["mend", *names] if names:
+            mend([load(HERE / name, dictionary, tagger) for name in names])
+        case [name]:
+            check(load(HERE / name, dictionary, tagger), keeping=False)
+        case [name, "keep"]:
+            check(load(HERE / name, dictionary, tagger), keeping=True)
         case _:
-            sys.exit("usage: build.py BATCH [keep]")
+            sys.exit("usage: build.py BATCH [keep] | mend BATCH...")

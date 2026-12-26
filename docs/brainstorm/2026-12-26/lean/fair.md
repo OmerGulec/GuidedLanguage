@@ -25,9 +25,14 @@ one learners make; never in time.
 **4. The two lines.** The fault is `odd` where a Japanese speaker wouldn't say the sentence, or not in that meaning; where the English isn't what the Japanese says, or isn't English anybody would say, so that a learner
 who knows the word is puzzled or learns something wrong; or where the word means something else there than its page teaches. A line that is stiff but clear is no fault.
 
-Write the file named in your task: every number, with `"fair"`, or with each fault it has and why in a few words. Judge each one: how many you send back doesn't matter, neither few nor many.
-Where you waver, send it back: another sentence costs little, a weak question a learner's trust.
+Write the file named in your task: for every number a pair, first what you saw, then the verdict. What you saw goes test by test, in a few words each, for every question, since a fault is found by looking and not by a first impression:
+the sentence word by word; how someone without the word might get it, or `no way round`; each wrong word read in its place with the English covered, `stands` or why not; whether anybody would say either line. The verdict is
+`"fair"`, or each fault it has and why in a few words. Judge each one: how many you send back doesn't matter, neither few nor many. Where you waver, send it back: another sentence costs little, a weak question a learner's trust.
 
 ```json
-{"1": "fair", "2": {"falls out": "昨日 can't stand with つもり", "odd": "the English says 'must', the Japanese 'may'"}, "3": {"loanword": "コーヒー is coffee"}}
+{
+"1": ["winter-topic cold-is; no way round; 夏は寒い、秋は寒い、春は寒い all stand; both said", "fair"],
+"2": ["tomorrow go intend; no way round; 昨日 no: past day with つもり, 今日 stands, 来週 stands; both said", {"falls out": "昨日 can't stand with つもり"}],
+"3": ["coffee-to like-is; the kana say coffee; 紅茶、水、お酒 stand; both said", {"loanword": "コーヒー is coffee"}]
+}
 ```

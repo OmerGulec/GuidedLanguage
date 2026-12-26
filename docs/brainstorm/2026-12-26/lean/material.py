@@ -28,7 +28,7 @@ LISTED = 2000
 # Words that wrong answers and kanji examples may come from.
 COMMON = 6000
 # Sentences to choose from: where the script's own choice should do, and where it may not.
-FEW, CHOICES = 3, 8
+FEW, CHOICES = 5, 8
 READINGS = 3
 # Where a sentence stands by itself, taken before a line out of a chat or a story.
 SENTENCES = "tatoeba"
@@ -304,13 +304,15 @@ def batches(name: str) -> list[Any]:
 
 def refiled(library: Library) -> set[str]:
     """Words left out of a batch, since the library had another word's sentences under them, that
-    have lost most of those sentences now, or are taught in another spelling or meaning."""
-    found = set()
+    have lost most of those sentences now, or are taught in another spelling or meaning; but for
+    those that a batch has taken up since."""
+    found, held = set(), set()
     for path in HERE.glob("*/corrections.json"):
         corrections = json.loads(path.read_text(encoding="utf-8"))["words"]
         left_out = {word["word"] for word in corrections if "left_out" in word}
         for word in json.loads((path.parent / "words.json").read_text(encoding="utf-8"))["words"]:
             if word["word"] not in left_out:
+                held.add(word["id"])
                 continue
             now = library.words.get(word["id"])
             if now is None:
@@ -320,7 +322,7 @@ def refiled(library: Library) -> set[str]:
             as_before = (now.spelling, now.means) == (word["word"], word["means"])
             if 2 * len(still) < len(had) or not as_before:
                 found.add(word["id"])
-    return found
+    return found - held
 
 
 def listed(library: Library, places: list[Place]) -> list[dict[str, Any]]:
@@ -341,18 +343,27 @@ def as_line(number: int, sentence: dict[str, Any]) -> str:
     return f"{number} {text[:start]}[{text[start:end]}]{text[end:]} | {sentence['english']}"
 
 
-def more(library: Library, folder: Path, spellings: list[str]) -> None:
-    """Further sentences for these words of a batch, after those they have."""
+def further(library: Library, folder: Path, ids: set[str]) -> dict[str, list[dict[str, Any]]]:
+    """Adds further sentences for these words of a batch, after those they have."""
     path = folder / "words.json"
     batch = json.loads(path.read_text(encoding="utf-8"))
-    for word in (word for word in batch["words"] if word["word"] in spellings):
+    added = {}
+    for word in (word for word in batch["words"] if word["id"] in ids):
         had = frozenset(sentence["passage"] for sentence in word["sentences"])
-        found = listed(library, library.by_rule(library.words[word["id"]], had))
-        print(f"## {word['word']} ({word['reading']}): {word['means']}")
-        for n, sentence in enumerate(found, len(word["sentences"]) + 1):
-            print(as_line(n, sentence))
-        word["sentences"] += found
+        added[word["id"]] = listed(library, library.by_rule(library.words[word["id"]], had))
+        word["sentences"] += added[word["id"]]
     write(path, json.dumps(batch, ensure_ascii=False, indent=1))
+    return added
+
+
+def more(library: Library, folder: Path, spellings: list[str]) -> None:
+    batch = json.loads((folder / "words.json").read_text(encoding="utf-8"))
+    chosen = [word for word in batch["words"] if word["word"] in spellings]
+    added = further(library, folder, {word["id"] for word in chosen})
+    for word in chosen:
+        print(f"## {word['word']} ({word['reading']}): {word['means']}")
+        for n, sentence in enumerate(added[word["id"]], len(word["sentences"]) + 1):
+            print(as_line(n, sentence))
 
 
 def cut(library: Library, folder: Path, number: int) -> None:
