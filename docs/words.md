@@ -1,6 +1,6 @@
 # Learning words
 
-Status: built, 26 December 2026; 1,097 words have a page (**As built**, **The run** and **The next thousand**, below). Decisions 004 and 013 say the same since the owner's yes that day.
+Status: built, 26 December 2026; 1,978 words have a page (**As built**, **The run** and **The next thousand**, below). Decisions 004 and 013 say the same since the owner's yes that day.
 
 ## Why
 
@@ -90,12 +90,14 @@ No model runs in the app, so hooks, mix-ups and trick questions are written once
 The owner then read some of them in a table (26 December) and we saw what the lean way had got wrong: for a word not marked slippery the script chose the wrong answers, by shared kanji and rank, so 冬 stood beside 紅, 分 and お店, and about 15 of the 38 such gap questions could be answered without knowing the word. The owner: "Yes, fix them first". So a person's judgement chooses them now, for every word: three wrong words, close in meaning (冬: 夏, 秋, 春), which make the wrong meanings of the first question and the wrong words of the gap. Words with endings stand in the gap with them (飛んで beside 歩いて), so the app no longer says that the choices are in their dictionary form. A word too plain to need a line to remember it by may have none.
 
 Making a batch, from `server/`, each `uv run python` with the script's path in `docs/brainstorm/2026-12-26/lean/`; each batch is a folder there and a file in `content/ja/words/`:
-1. `material.py list` writes the 2,000 commonest words. An agent named the slippery ones of the first 1,000, 205: `slippery.tsv`. For later words they are added to it before a batch is cut.
+1. `material.py list` writes the 2,000 commonest words. Agents named the slippery ones among them, some 390: `slippery.tsv`. For later words they are added to it before a batch is cut.
 2. `material.py cut BATCH NUMBER` takes the next words without a page, with sentences and wrong readings chosen by rule. Batches can be cut ahead and written side by side.
-3. An agent writes `written.json` from `brief.md` and the batch's `words.md`, and runs `build.py BATCH`, which names the faults a script can find.
+3. An agent writes `written-1.json` and so on, 50 words to a file, from `brief.md`, `fair.md` and the batch's `words.md`, and runs `build.py BATCH`, which names the faults a script can find.
 4. A new agent follows `check.md`: it answers the gap questions blind, naming every choice it could accept, then checks the rest and writes `corrections.json`. It can't be dropped.
-5. Two more agents, each by itself, follow `fair.md` with the batch's `judge.md`: must a learner know the word to find the answer? They write `fair.json` and `fair-b.json`. Neither wrote the questions nor answered them.
-6. `build.py BATCH` again takes the corrections in, compares the blind answers with the key and names what a judge sent back. Each of those gets another sentence or other choices in `corrections.json`, or `asked` null where none is fair (`material.py more BATCH WORD...` lists further sentences). The script then puts the changed ones again, in `questions-2.md` and `judge-2.md`, for agents that haven't seen them, and so on until none is left; what they pass is read here. `build.py BATCH keep` writes the pages the app reads, and refuses while there is a fault or a question that wasn't answered blind as meant and passed by both judges as it now stands.
+5. Two more agents, each by itself, follow `fair.md` with the batch's `judge.md`: must a learner know the word to find the answer? They write `fair.json` and `fair-b.json`, for each question what they saw and then the verdict. Neither wrote the questions nor answered them.
+6. `build.py BATCH` again takes the corrections in, compares the blind answers with the key and names what a judge sent back. `build.py mend BATCH...` lists those of several batches in one file, with every sentence there is, and an agent gives each another sentence or other choices in `corrections-2.json`, or `asked` null where none is fair. The script then puts the changed ones again, in `questions-2.md` and `judge-2.md`, for agents that haven't seen them, and so on until none is left. Of what they pass, 20 questions a batch, drawn at random, are read here. `build.py BATCH keep` writes the pages the app reads, and refuses while there is a fault or a question that wasn't answered blind as meant and passed by both judges as it now stands.
+
+The writer, the checker and the judge are agent types in `.claude/agents/`, with only the tools they need. A session started in the repository's folder finds them; in another, a general agent is told to follow the file.
 
 **The run** (26 December 2026). Ten batches, 907 words; with the trials 993 words have a page, and 586 kanji a card. Of 868 gap questions 864 were answered blind as meant; three could take a second word (そう beside こう) and were given other words or another sentence, and one had no such word in its sentence and is left out. The checkers wrote about 140 corrections: a wrong meaning that was right too, a line that tells two words apart but isn't always true, a hook that taught a long vowel for a short one. A writer took about 150,000 tokens for 100 words and a checker as many. All of it, with the rework before it, took 59 points of a 5-hour limit and 9 of the week's.
 
@@ -135,6 +137,13 @@ What changed in `material.py`: a word's sentences differ from one another (two t
 - 83 are left, 31 of them changed, each answered blind as meant and passed by both. 19 have no gap question now: 15 loanwords, and 実, そうめん, 対策 and あの人, for which no sentence was fair. Whether loanwords should have one is the owner's to say.
 - The six agents took 807,000 tokens, but one that reads 14 questions takes 118,000, nearly all of it its start: so judge 200 or more at a time.
 
+**The rest of the 2,000 commonest** (the same evening, with the owner's yes). Batches `words-12` to `words-15`, 893 words cut: 881 pages, 310 kanji cards, 747 gap questions.
+- Of 764 questions the judges sent back 53 (7%, against 42% in `words-11`), since the writer now works from `fair.md` and has five sentences to choose from. 42 of them were mended with another sentence or other words, and 11 dropped; 6 more went with words left out or cut twice, or by the checker.
+- The judges were tested without knowing it: clear faults of `words-11` were hidden among the new questions, and the judges found 31 of 36. All 747 were answered blind as meant and passed by both as they stand. 80 of them, drawn at random, were read here, and none was plainly weak.
+- 134 words have no gap question: 101 are katakana, nearly all the English word sounded out; the rest had no fair sentence (なさる, ほう, 味噌汁).
+- Seven words were left out, for what the library files under them: お家 (read おうち, filed under おいえ), 鬼 (鬼滅), 島 read とう (淡路島), かん (なんでもかんでも) and テン (１０年); あの and さ, among others, were cut twice, which the script no longer does.
+- What it took: one agent of 151,000 tokens for the slippery words; for each 200 words or so a writer (270,000 to 290,000), a checker (200,000) and two judges (150,000 to 160,000 each); one agent to mend and three to ask again, 550,000. About 116,000 of each is its start, read from the cache when agents follow each other within five minutes.
+
 The 922 gap questions of the first 993 words have not been through this. 30 of them have an answer in katakana, and in 17 two wrong words can be sounded out; the rest only a judge can tell.
 
 ## Where the rest could come from
@@ -147,6 +156,6 @@ The 922 gap questions of the first 993 words have not been through this. 30 of t
 
 ## Next
 
-In `docs/status.md`. For the words themselves: the rest of the 2,000 commonest; a gap question for the 71 without one; wrong readings that don't give themselves away for the first 1,000.
+In `docs/status.md`. For the words themselves: the judges over the 922 gap questions of the first 993 words; a gap question for the 71 without one; wrong readings that don't give themselves away for the first 1,000.
 
 Still open: sound; pictures; asking again the pairs a learner mixes up.
