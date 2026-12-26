@@ -1,0 +1,227 @@
+import re
+from collections.abc import Mapping
+from datetime import datetime, timedelta
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+from pydantic import ValidationError
+
+from api.library import word_page_view
+from api.study import CardStep, MeetingStep, PageStep, picks
+from api.word_pages import Gap, Kanji, MixedUp, OtherWord, SeenIn, WordPage, WordPages
+from api.word_pages import read_word_pages as read
+from core.cards import Card
+from core.settings import Settings
+from tests.server import NOW, OWNER, app_client, owner_database
+from tests.test_study import answer, next_step, session
+
+KANJI = re.compile(r"[一-鿿]")
+MORA = re.compile(r".[ゃゅょぁぃぅぇぉ]?")
+
+
+def written(**changes: object) -> Mapping[str, object]:
+    return {
+        "id": "w:1205900",
+        "word": "確認",
+        "reading": "かくにん",
+        "accent": 0,
+        "means": "checking, making sure",
+        "hook": "Ka-ku-nin: the check you do before leaving home.",
+        "passage": "p0",
+        "wrong_readings": ["かくじん"],
+        "wrong_meanings": ["permission"],
+        "mixed": [],
+        "gap": None,
+        **changes,
+    }
+
+
+def test_no_choice_may_be_offered_twice_or_be_right_where_it_is_wrong() -> None:
+    WordPage.model_validate(written())
+    gap = {"passage": "p1", "start": 0, "end": 2, "answer": "確認", "listed": False}
+    faults: list[Mapping[str, object]] = [
+        {"wrong_readings": ["かくにん"]},
+        {"wrong_meanings": ["permission", "permission"]},
+        {"gap": {**gap, "others": [{"form": "確認", "why": None}]}},
+        {"gap": {**gap, "others": []}},
+    ]
+    for fault in faults:
+        with pytest.raises(ValidationError):
+            WordPage.model_validate(written(**fault))
+
+
+def test_a_kanji_is_shown_in_another_word_than_the_one_being_learned() -> None:
+    def seen(word: str) -> SeenIn:
+        return SeenIn(word=word, reading="よみ", means="a meaning")
+
+    cards = {
+        "確": Kanji(means="sure", seen_in=[seen("確認"), seen("確か")]),
+        "認": Kanji(means="recognise", seen_in=[seen("確認")]),
+    }
+    view = word_page_view(WordPage.model_validate(written()), cards)
+    assert [(k.kanji, k.seen_in and k.seen_in.word) for k in view.kanji] == [
+        ("確", "確か"),
+        ("認", None),
+    ]
+
+
+def test_every_page_written_can_be_shown_whole() -> None:
+    pages = read()
+    assert pages.by_word
+    for page in pages.by_word.values():
+        assert set(KANJI.findall(page.word)) <= pages.kanji.keys()
+        assert page.accent is None or page.accent <= len(MORA.findall(page.reading))
+        # A word with a reading to ask is asked it.
+        assert page.word == page.reading or page.wrong_readings
+        assert page.wrong_meanings
+
+
+def test_a_word_in_kanji_is_picked_by_reading_and_meaning_and_one_in_kana_by_meaning() -> None:
+    page = WordPage.model_validate(written())
+
+    def asks(spelling: str | None) -> list[str]:
+        return [pick.asks for pick in picks(Card((page.id,), spelling, "recognize"), page)]
+
+    assert asks("確認") == ["reading", "meaning"]
+    assert asks(None) == ["meaning"]
+    # The page says nothing of how another spelling is read, so the learner marks that card.
+    assert asks("確忍") == []
+
+
+@pytest.fixture
+def users(tmp_path: Path) -> Path:
+    return owner_database(tmp_path)
+
+
+@pytest.fixture
+def pages(users: Path) -> WordPages:
+    """A page for the first word in kanji a new learner meets, on the sentence they meet it in."""
+    word = first_word_in_kanji(signed_in(app_client(users)))
+    assert word.passage is not None
+    span = next(s for s in word.passage.spans if word.item.id in s.items)
+    gap = Gap(
+        passage=word.passage.id,
+        start=span.start,
+        end=span.end,
+        answer=word.passage.text[span.start : span.end],
+        listed=False,
+        others=[OtherWord(form="猫", why="A cat does not fit."), OtherWord(form="犬", why=None)],
+    )
+    kanji = {
+        character: Kanji(
+            means="a meaning",
+            seen_in=[
+                SeenIn(word=word.spelling, reading="よみ", means="the word itself"),
+                SeenIn(word="別", reading="べつ", means="another word"),
+            ],
+        )
+        for character in KANJI.findall(word.spelling)
+    }
+    page = WordPage(
+        id=word.item.id,
+        word=word.spelling,
+        reading=word.item.readings[0],
+        accent=1,
+        means="what the page says it means",
+        hook="A line to remember it by.",
+        passage=word.passage.id,
+        wrong_readings=["ちがう"],
+        wrong_meanings=["something else"],
+        mixed=[MixedUp(word="犬", reading="いぬ", means="dog", apart="A dog is not this.")],
+        gap=gap,
+    )
+    return WordPages({page.id: page}, kanji)
+
+
+def signed_in(client: TestClient) -> TestClient:
+    client.post("/api/session", json=OWNER)
+    return client
+
+
+def first_word_in_kanji(client: TestClient) -> MeetingStep:
+    """What a new learner's day shows after what comes before it is met."""
+    for n in range(Settings().new_budget):
+        step = next_step(client, "new")
+        if isinstance(step, MeetingStep) and KANJI.search(step.spelling):
+            return step
+        assert isinstance(step, PageStep | MeetingStep)
+        post(client, f"before-{n}", NOW - timedelta(minutes=9), answer(step))
+    raise AssertionError("the first day has no word in kanji")
+
+
+def post(client: TestClient, id: str, when: datetime, payload: dict[str, object]) -> None:
+    sent = client.post("/api/events", json=[{"id": id, "at": when.isoformat(), "payload": payload}])
+    assert sent.json()["refused"] == []
+
+
+def test_a_word_with_a_page_is_met_from_it_and_picked(users: Path, pages: WordPages) -> None:
+    (page,) = pages.by_word.values()
+    steps = session(signed_in(app_client(users, word_pages=pages)), "new")
+
+    met = next(s for s in steps if isinstance(s, MeetingStep) and s.item.id == page.id)
+    assert met.item.meaning == [page.means]
+    assert met.item.page is not None
+    assert (met.item.page.hook, met.item.page.mixed) == (page.hook, page.mixed)
+    assert met.passage is not None and met.passage.id == page.passage
+
+    cards = [s for s in steps if isinstance(s, CardStep)]
+    for card in cards:
+        assert bool(card.picks) == (card.item.id == page.id)
+    # Its gap question waits for another day.
+    assert {card.rung for card in cards} <= {"recognize", "sentence"}
+
+
+def practise(users: Path, pages: WordPages, day: int) -> list[CardStep]:
+    """The reviews of a day after the first, all passed, each a second after the last."""
+    now = NOW + timedelta(days=day)
+    client = signed_in(app_client(users, word_pages=pages, now=now))
+    found: list[CardStep] = []
+    while isinstance(step := next_step(client, "reviews"), CardStep):
+        when = now - timedelta(minutes=5) + timedelta(seconds=len(found))
+        post(client, f"day{day}-{len(found)}", when, answer(step))
+        found.append(step)
+
+    # Every one of them is counted as practice, a gap question's first time too.
+    assert client.get("/api/today").json()["reviewed"] == len(found)
+    return found
+
+
+def test_the_gap_question_is_a_review_days_after_the_word_was_read(
+    users: Path, pages: WordPages
+) -> None:
+    (page,) = pages.by_word.values()
+    session(signed_in(app_client(users, word_pages=pages)), "new")
+    asked = {
+        day: [step.rung for step in practise(users, pages, day) if step.item.id == page.id]
+        for day in range(1, 12)
+    }
+
+    first_read = next(day for day, rungs in asked.items() if rungs == ["recognize"])
+    first_gap = next(day for day, rungs in asked.items() if rungs == ["gap"])
+    assert first_gap >= first_read + Settings().spacing_days
+    assert all(len(rungs) <= 1 for rungs in asked.values())
+
+
+def test_the_gap_question_shows_its_own_sentence_and_says_why_a_wrong_word_is_wrong(
+    users: Path, pages: WordPages
+) -> None:
+    (page,) = pages.by_word.values()
+    assert page.gap is not None
+    client = signed_in(app_client(users, word_pages=pages))
+    session(client, "new")
+    assert client.put("/api/settings", json={"readings": "kanji"}).status_code == 200
+    reviews = (step for day in range(1, 12) for step in practise(users, pages, day))
+    step = next(step for step in reviews if step.rung == "gap")
+
+    assert step.passage is not None and step.passage.id == page.gap.passage
+    assert step.gap is not None
+    at = step.gap.at
+    assert step.passage.text[at.start : at.end] == page.gap.answer
+    # No reading over the gap, which would give the word away, though every kanji has its own.
+    assert step.passage.ruby
+    assert not any(at.start <= ruby.start < at.end for ruby in step.passage.ruby)
+    (pick,) = step.picks
+    assert (pick.asks, pick.right) == ("word", page.gap.answer)
+    assert [(w.text, w.why) for w in pick.wrong] == [("猫", "A cat does not fit."), ("犬", None)]
+    assert step.back_in > 0

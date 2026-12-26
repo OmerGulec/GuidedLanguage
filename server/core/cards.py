@@ -19,8 +19,12 @@ _ALL: frozenset[Goal] = frozenset({"reader", "listener", "kanji", "complete"})
 _LISTENING: frozenset[Goal] = frozenset({"listener", "complete"})
 _KANJI: frozenset[Goal] = frozenset({"kanji", "complete"})
 _COMPLETE: frozenset[Goal] = frozenset({"complete"})
+# From its spelling, then from its meaning: a real sentence with a gap for the word.
+RECOGNIZE = "recognize"
+GAP = "gap"
 _WORD = (
-    Rung("recognize", _ALL),
+    Rung(RECOGNIZE, _ALL),
+    Rung(GAP, _ALL),
     Rung("listen", _LISTENING, needs_sound=True),
     Rung("cloze", _COMPLETE, needs_keyboard=True),
     Rung("pitch", _COMPLETE, needs_sound=True),

@@ -11,7 +11,7 @@ handler must take.
 import re
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from typing import Annotated, Literal
 
 import numpy as np
@@ -30,14 +30,16 @@ from api.library import (
 )
 from api.server import Server
 from api.settings import Readings, core_settings, learner_settings
+from api.word_pages import WordPage
 from core.candidates import offered_item
-from core.cards import Card, Goal
+from core.cards import FIRST_RUNGS, GAP, Card, Goal
 from core.days import next_boundary, study_day
+from core.events import Event, Reviewed
 from core.pack import Column
 from core.passages import card_passages, columns_showing, examples, showing
 from core.plan import Plan, Situation, plan
 from core.settings import Settings
-from core.state import State
+from core.state import State, advance
 from core.unknowns import unknowns
 from core.values import values
 from store.texts import read_page
@@ -45,12 +47,39 @@ from store.texts import read_page
 # v1 has the Reader goal only (docs/v1.md); other goals arrive as a setting, and their rungs as
 # new members here.
 GOAL: Goal = "reader"
-type ReaderRung = Literal["recognize", "sentence"]
+type ReaderRung = Literal["recognize", "gap", "sentence"]
 EXAMPLES = 3
 # Sentences weighed for a word's first meeting, to find one that shows it as listed.
 MEETING_CHOICES = 10
 
 type Part = Literal["reviews", "new"]
+
+
+class Wrong(BaseModel):
+    text: str
+    # Why it is wrong here, where that was written.
+    why: str | None
+
+
+class Pick(BaseModel):
+    """A question answered by picking: the right choice and the wrong ones, in no order."""
+
+    asks: Literal["reading", "meaning", "word"]
+    right: str
+    wrong: list[Wrong]
+
+
+class Mark(BaseModel):
+    start: int
+    end: int
+
+
+class GapView(BaseModel):
+    """Where the word is left out of the card's passage."""
+
+    at: Mark
+    # The choices are as the dictionary lists them, where the sentence has another form.
+    listed: bool
 
 
 class CardStep(BaseModel):
@@ -63,11 +92,11 @@ class CardStep(BaseModel):
     passage: PassageView | None
     # A grammar card marks its form until the card graduates (004).
     marked: bool
-
-
-class Mark(BaseModel):
-    start: int
-    end: int
+    # What the learner picks, all of it right for a pass; none where they mark themselves (004).
+    picks: list[Pick]
+    gap: GapView | None
+    # Days until the card comes back if it is passed now.
+    back_in: int
 
 
 class Example(BaseModel):
@@ -134,6 +163,7 @@ class Day:
     plan: Plan
     state: State
     settings: Settings
+    now: datetime
     study_day: date
     # Values and unknowns for reading, at the next study-day boundary (013).
     reading: NDArray[np.float64]
@@ -144,6 +174,13 @@ class Day:
     def viewer(self) -> Viewer:
         return Viewer(self.state, self.reading, self.readings, self.settings)
 
+    def begun(self, card: str) -> bool:
+        """Whether a card is a new item's, first asked today. A word's gap card starts days
+        after the word was met, so it is practice from the first."""
+        held = self.state.cards.get(card)
+        first = Card.parse(card).rung in FIRST_RUNGS
+        return first and held is not None and held.learned == self.study_day
+
 
 def planned(server: Server, library: Library, account: int, situation: Situation) -> Day:
     learner = learner_settings(server, account)
@@ -153,7 +190,8 @@ def planned(server: Server, library: Library, account: int, situation: Situation
     reading = values(state, library.pack, settings, next_boundary(now, settings), "reading")
     unknown = unknowns(reading, library.pack)
     today = plan(state, library.pack, library.ranking, GOAL, situation, settings, now)
-    return Day(today, state, settings, study_day(now, settings), reading, unknown, learner.readings)
+    day = study_day(now, settings)
+    return Day(today, state, settings, now, day, reading, unknown, learner.readings)
 
 
 @dataclass(frozen=True, slots=True)
@@ -175,27 +213,24 @@ class Meet:
 def sequence(part: Part, day: Day, library: Library) -> list[Ask | Teach | Meet]:
     """What the part still holds, in order."""
     today, state = day.plan, day.state
-
-    def learned_today(card: str) -> bool:
-        held = state.cards.get(card)
-        return held is not None and held.learned == day.study_day
-
-    cards = [*today.reviews, *today.later]
+    cards = [offer for offer in today.new if offer not in library.pack.grammar]
+    checks = [card for card in cards if Card.parse(card).rung in FIRST_RUNGS]
     if part == "reviews":
+        unlocked = [card for card in cards if card not in checks]
+        practice = [*today.reviews, *unlocked, *today.later]
         return [
             *(Teach(item, "reteach") for item in today.reteach),
-            *(Ask(card) for card in cards if not learned_today(card)),
+            *(Ask(card) for card in practice if not day.begun(card)),
         ]
 
     pages: list[Ask | Teach | Meet] = []
     for offer in today.new:
         item = offered_item(offer, library.ranking)
-        if item in state.introduced:
+        if item in state.introduced or (offer in cards and offer not in checks):
             continue
         pages.append(Teach(item, "new") if item in library.pack.grammar else Meet(offer))
-    checks = [Ask(offer) for offer in today.new if offer not in library.pack.grammar]
-    retries = [Ask(card) for card in cards if learned_today(card)]
-    return [*pages, *checks, *retries]
+    retries = [card for card in (*today.reviews, *today.later) if day.begun(card)]
+    return [*pages, *(Ask(card) for card in (*checks, *retries))]
 
 
 def item_of(step: Ask | Teach | Meet, library: Library) -> str:
@@ -211,31 +246,9 @@ def item_of(step: Ask | Teach | Meet, library: Library) -> str:
 def _step(
     first: Ask | Teach | Meet | None, day: Day, library: Library
 ) -> CardStep | PageStep | MeetingStep | DoneStep:
-    state, reading, unknown = day.state, day.reading, day.unknown
-
-    def passage_of(card: str) -> PassageView | None:
-        chosen = card_passages(
-            [card], state, reading, unknown, library.pack, library.columns, library.eligible
-        )
-        passage = chosen[card]
-        if passage is None:
-            return None
-        return passage_view(library, passage, day.viewer, Card.parse(card).items[0])
-
     match first:
         case Ask(card=card):
-            parsed = Card.parse(card)
-            held = state.cards.get(card)
-            view = _view(library, parsed.items[0], day)
-            grammar = isinstance(view, GrammarView)
-            return CardStep(
-                card=card,
-                rung=_reader_rung(parsed),
-                spelling=None if isinstance(view, GrammarView) else _spelling(parsed, view),
-                item=view,
-                passage=passage_of(card),
-                marked=grammar and (held is None or not held.graduated),
-            )
+            return _card_step(card, day, library)
         case Teach(item=item, reason=reason):
             return PageStep(
                 reason=reason,
@@ -258,7 +271,70 @@ def _step(
             return DoneStep()
 
 
+def _card_step(id: str, day: Day, library: Library) -> CardStep:
+    card, held = Card.parse(id), day.state.cards.get(id)
+    item = card.items[0]
+    view = _view(library, item, day)
+    grammar = isinstance(view, GrammarView)
+    page = library.word_pages.by_word.get(item)
+    gap = page.gap if page is not None and card.rung == GAP else None
+    chosen = _card_passage(id, day, library) if gap is None else gap.passage
+    return CardStep(
+        card=id,
+        rung=_reader_rung(card),
+        spelling=None if isinstance(view, GrammarView) else _spelling(card, view),
+        item=view,
+        passage=None if chosen is None else passage_view(library, chosen, day.viewer, item),
+        marked=grammar and (held is None or not held.graduated),
+        picks=[] if page is None else picks(card, page),
+        gap=None
+        if gap is None
+        else GapView(at=Mark(start=gap.start, end=gap.end), listed=gap.listed),
+        back_in=_back_in(id, day),
+    )
+
+
+def _card_passage(card: str, day: Day, library: Library) -> str | None:
+    pack, columns, eligible = library.pack, library.columns, library.eligible
+    chosen = card_passages([card], day.state, day.reading, day.unknown, pack, columns, eligible)
+    return chosen[card]
+
+
+def picks(card: Card, page: WordPage) -> list[Pick]:
+    """What a word's card asks to pick (004): from its meaning, the word; from its spelling, how
+    it is read and what it means, or in kana, what it means. None in a kanji spelling the page was
+    not written for, whose reading it would leave unasked."""
+    if card.rung == GAP:
+        assert page.gap is not None, f"{card.id} was asked without a gap question"
+        others = [Wrong(text=other.form, why=other.why) for other in page.gap.others]
+        return [Pick(asks="word", right=page.gap.answer, wrong=others)]
+
+    in_kana = card.spelling is None
+    if not in_kana and card.spelling != page.word:
+        return []
+    meaning = Pick(asks="meaning", right=page.means, wrong=_wrong(page.wrong_meanings))
+    if in_kana or page.word == page.reading:
+        return [meaning]
+    reading = Pick(asks="reading", right=page.reading, wrong=_wrong(page.wrong_readings))
+    return [reading, meaning]
+
+
+def _wrong(texts: Sequence[str]) -> list[Wrong]:
+    return [Wrong(text=text, why=None) for text in texts]
+
+
+def _back_in(card: str, day: Day) -> int:
+    passed = Event("passed now", day.now, "ours", Reviewed(card, passed=True, method="self"))
+    due = advance(day.state, [passed], day.settings).cards[card].memory.due
+    return (study_day(due, day.settings) - day.study_day).days
+
+
 def _meeting_passage(card: Card, word: WordView, day: Day, library: Library) -> PassageView | None:
+    """The sentence the word's page was written with, or the clearest the library has."""
+    page = library.word_pages.by_word.get(word.id)
+    if page is not None and page.passage in library.pack.passage_index:
+        return passage_view(library, page.passage, day.viewer, None)
+
     column = library.columns.get(Column(word.id, card.spelling))
     if column is None:
         return None
@@ -331,7 +407,7 @@ def _examples(item: str, day: Day, library: Library) -> list[Example]:
 
 def _reader_rung(card: Card) -> ReaderRung:
     match card.rung:
-        case "recognize" | "sentence" as rung:
+        case "recognize" | "gap" | "sentence" as rung:
             return rung
         case rung:
             raise AssertionError(f"{rung} is not a rung of the Reader goal")

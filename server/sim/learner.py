@@ -7,7 +7,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from core.candidates import Ranking
-from core.cards import Card, Goal
+from core.cards import GAP, RECOGNIZE, Card, Goal
 from core.days import study_day
 from core.events import Event, Introduced, LookedUp, Marked, Modality, Payload, Read, Reviewed
 from core.pack import Pack
@@ -29,6 +29,10 @@ HALF_LIFE_SPREAD = 0.5
 SPACING_GAIN = 15.0
 SHRINK_ON_FAIL = 0.5
 FIRST_ANSWER_PASS = 0.8
+# A word asked from its meaning for the first time, by whether it was last right from its spelling:
+# how one learner's answers in Renshuu went (docs/words.md).
+FIRST_GAP_PASS = 0.82
+FIRST_GAP_PASS_AFTER_MISS = 0.63
 LOOKUP_CHANCE = 0.6
 
 STUDY_HOUR = 20
@@ -150,6 +154,31 @@ class Simulation:
         self.days.append(DayRecord(self.day, reviews, failed, new))
 
     def _answer(self, card: str, at: datetime) -> bool:
+        """Being asked from its spelling keeps a word known from its meaning too, and being asked
+        from its meaning does nothing for its spelling, as the same learner's answers show."""
+        parsed = Card.parse(card)
+        if parsed.rung == GAP and card not in self._traces:
+            return self._first_gap(card, at)
+
+        passed = self._recall(card, at)
+        gap = self._traces.get(Card(parsed.items, None, GAP).id)
+        if parsed.rung == RECOGNIZE and gap is not None:
+            self._practise(gap, passed, at)
+        return passed
+
+    def _first_gap(self, card: str, at: datetime) -> bool:
+        item = Card.parse(card).items[0]
+        known = [t for t in (*self._item_traces.get(item, ()), self._known.get(item)) if t]
+        strongest = max(trace.half_life for trace in known)
+        self._traces[card] = _Trace(strongest, at)
+        missed = any(
+            not held.passed
+            for id, held in self.state.cards.items()
+            if (read := Card.parse(id)).rung == RECOGNIZE and item in read.items
+        )
+        return self._random.random() < (FIRST_GAP_PASS_AFTER_MISS if missed else FIRST_GAP_PASS)
+
+    def _recall(self, card: str, at: datetime) -> bool:
         trace = self._traces.get(card)
         if trace is None:
             known = self._first_rung_known(card)
@@ -158,14 +187,14 @@ class Simulation:
                 return self._random.random() < FIRST_ANSWER_PASS
             trace = self._trace(card, _Trace(known.half_life, known.seen))
 
-        chance = self._chance(trace, at)
-        passed = self._random.random() < chance
-        if passed:
-            trace.half_life *= 1 + SPACING_GAIN * (1 - chance)
-        else:
-            trace.half_life *= SHRINK_ON_FAIL
-        trace.seen = at
+        passed = self._random.random() < self._chance(trace, at)
+        self._practise(trace, passed, at)
         return passed
+
+    def _practise(self, trace: _Trace, passed: bool, at: datetime) -> None:
+        gain = 1 + SPACING_GAIN * (1 - self._chance(trace, at))
+        trace.half_life *= gain if passed else SHRINK_ON_FAIL
+        trace.seen = at
 
     def _read(
         self,

@@ -16,6 +16,7 @@ from api.app import now, serving
 from api.library import Library, grammar_view, text_view, word_view
 from api.study import Day, item_of, planned, sequence
 from api.today import today_of
+from api.word_pages import read_word_pages
 from core.plan import Situation
 from core.reading import lines_read
 from core.state import due_cards
@@ -125,7 +126,7 @@ if __name__ == "__main__":
         case _:
             raise SystemExit("usage: python -m api.overview EMAIL [TEXT] [--pack PACK]")
 
-    server, library = serving(USERS, pack, now)
+    server, library = serving(USERS, pack, now, word_pages=read_word_pages())
     account = account_by_email(server.db(), email)
     if account is None:
         raise SystemExit(f"no account has {email}")

@@ -2,7 +2,7 @@ from dataclasses import replace
 from datetime import timedelta
 from typing import Literal
 
-from core.candidates import candidates, ranking
+from core.candidates import Ranking, candidates, ranking
 from core.cards import Card
 from core.events import Chosen, Event, Introduced, LookedUp, Marked, Reviewed
 from core.pack import Column, GrammarItem
@@ -27,6 +27,10 @@ RANKING = ranking(PACK, TOKYO, everywhere(PACK))
 RECOGNIZE = Card((WAKARU,), "分かる", "recognize").id
 LISTEN = Card((WAKARU,), None, "listen").id
 KOTO_RECOGNIZE = Card((KOTO,), None, "recognize").id
+GAP = Card((WAKARU,), None, "gap").id
+ASKED_BOTH_WAYS = ranking(PACK, TOKYO, everywhere(PACK), gaps={WAKARU})
+# The first day an item's other cards may come after its card was answered on day 2.
+RESTED = 2 + TOKYO.spacing_days
 
 
 def review(card: str, day: int, passed: bool = True, hour: int = 9) -> Event:
@@ -40,6 +44,11 @@ def learned(card: str, item: str = WAKARU) -> list[Event]:
 def planned(history: list[Event], day: int, settings: Settings = TOKYO, **situation: bool) -> Plan:
     state = derive(history, settings)
     return plan(state, PACK, RANKING, "listener", Situation(**situation), settings, at(day, 20))
+
+
+def reader(history: list[Event], day: int, ranking: Ranking = ASKED_BOTH_WAYS) -> Plan:
+    state = derive(history, TOKYO)
+    return plan(state, PACK, ranking, "reader", Situation(), TOKYO, at(day, 20))
 
 
 def test_new_items_start_in_their_most_common_spelling_most_frequent_first() -> None:
@@ -109,10 +118,49 @@ def test_suspended_items_are_retaught_first_out_of_the_new_budget() -> None:
 def test_unlocked_rungs_get_their_own_allowance_beside_the_new_items() -> None:
     settings = replace(TOKYO, new_budget=1)
     history = learned(RECOGNIZE)
-    assert planned(history, 3, settings).new == (LISTEN, KOTO_RECOGNIZE)
+    assert planned(history, RESTED, settings).new == (LISTEN, KOTO_RECOGNIZE)
 
-    history.append(review(LISTEN, 3, hour=10))
-    assert planned(history, 3, settings).new == (KOTO_RECOGNIZE,)
+    history.append(review(LISTEN, RESTED, hour=10))
+    assert planned(history, RESTED, settings).new == (KOTO_RECOGNIZE,)
+
+
+def test_a_rung_that_unlocked_waits_as_long_after_an_answer_as_the_items_other_cards() -> None:
+    history = learned(RECOGNIZE)
+    assert LISTEN not in planned(history, RESTED - 1).new
+    assert LISTEN in planned(history, RESTED).new
+
+
+def test_only_a_word_with_a_gap_question_is_asked_from_its_meaning() -> None:
+    history = learned(RECOGNIZE)
+    assert GAP in reader(history, RESTED).new
+    assert GAP not in reader(history, RESTED, RANKING).new
+    # A gap card without its question, such as one whose page was taken back, is not reviewed.
+    asked = [*history, review(GAP, RESTED, passed=False)]
+    assert GAP in reader(asked, RESTED + 1).reviews
+    assert GAP not in reader(asked, RESTED + 1, RANKING).reviews
+
+
+def test_a_word_due_from_its_spelling_is_not_asked_from_its_meaning_the_same_day() -> None:
+    history = [*learned(RECOGNIZE), review(GAP, RESTED)]
+    cards = derive(history, TOKYO).cards
+    due = max(cards[RECOGNIZE].memory.due, cards[GAP].memory.due)
+    both_due = (due.astimezone(TOKYO.zone) - at(1, 4)).days + 1
+
+    today = reader(history, both_due)
+    assert RECOGNIZE in today.reviews
+    assert GAP not in today.reviews
+
+    # Passed from its spelling, it needs no asking from its meaning until much later.
+    answered = [*history, review(RECOGNIZE, both_due)]
+    assert GAP not in reader(answered, both_due + TOKYO.spacing_days).reviews
+
+    # Nor is it first asked from its meaning on such a day.
+    unasked = learned(RECOGNIZE)
+    first_due = derive(unasked, TOKYO).cards[RECOGNIZE].memory.due
+    due_day = (first_due.astimezone(TOKYO.zone) - at(1, 4)).days + 1
+    assert due_day > RESTED
+    assert GAP in reader(unasked, due_day - 1).new
+    assert GAP not in reader(unasked, due_day).new
 
 
 def test_past_the_review_cap_the_most_frequent_items_come_first() -> None:

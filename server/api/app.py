@@ -11,6 +11,7 @@ from api.learners import Learners
 from api.library import Library, load_library
 from api.questions import Questions, read_questions
 from api.server import Server
+from api.word_pages import NO_WORD_PAGES, WordPages
 from core.settings import Settings
 from store.database import connect, open_database, per_thread
 from store.paths import QUESTIONS
@@ -35,8 +36,9 @@ def create_app(
     secure_cookies: bool = False,
     built_web: Path | None = None,
     questions: Path | None = QUESTIONS,
+    word_pages: WordPages = NO_WORD_PAGES,
 ) -> FastAPI:
-    server, library = serving(users, pack, clock, secure_cookies)
+    server, library = serving(users, pack, clock, secure_cookies, word_pages)
     signed_in = session.signed_in(server)
     asked: Mapping[str, Questions] = {} if questions is None else read_questions(questions)
 
@@ -53,14 +55,19 @@ def create_app(
 
 
 def serving(
-    users: Path, pack: Path, clock: Callable[[], datetime], secure_cookies: bool = False
+    users: Path,
+    pack: Path,
+    clock: Callable[[], datetime],
+    secure_cookies: bool = False,
+    word_pages: WordPages = NO_WORD_PAGES,
 ) -> tuple[Server, Library]:
     """What the app answers from: the learners and the library. Commands that report on an
     account start from the same."""
     # Created or migrated once, before the threads that answer requests connect to it.
     open_database(users).close()
     db = per_thread(lambda: connect(users))
-    return Server(db, Learners(db), clock, secure_cookies), load_library(pack, Settings())
+    server = Server(db, Learners(db), clock, secure_cookies)
+    return server, load_library(pack, Settings(), word_pages)
 
 
 def now() -> datetime:

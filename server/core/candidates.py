@@ -5,7 +5,7 @@ from functools import cache
 import numpy as np
 from numpy.typing import NDArray
 
-from core.cards import LADDERS, Card, Goal, LadderKind, Rung, ladder
+from core.cards import GAP, LADDERS, Card, Goal, LadderKind, Rung, ladder
 from core.pack import GrammarItem, Pack
 from core.passages import exemplified
 from core.settings import Settings
@@ -29,9 +29,13 @@ class Ranking:
     teachable: frozenset[str]
     # Every ranked item, highest rank first, ties by id (009).
     order: tuple[str, ...]
+    # The words a gap question is written for; no other word is asked one.
+    gaps: frozenset[str]
 
 
-def ranking(pack: Pack, settings: Settings, eligible: NDArray[np.bool_]) -> Ranking:
+def ranking(
+    pack: Pack, settings: Settings, eligible: NDArray[np.bool_], gaps: Set[str] = frozenset()
+) -> Ranking:
     """Eligible passages are those the shell may show: translated, and allowed by their
     source's display policy."""
     items = sorted({column.item for column in pack.columns})
@@ -62,7 +66,7 @@ def ranking(pack: Pack, settings: Settings, eligible: NDArray[np.bool_]) -> Rank
     ranks = _ranks(frequency, pack.grammar, settings)
     order = tuple(sorted(ranks, key=lambda item: _place(item, ranks, pack.grammar)))
     teachable = exemplified(pack, eligible) - pack.unlisted
-    return Ranking(frequency, ranks, spellings, pack.grammar, teachable, order)
+    return Ranking(frequency, ranks, spellings, pack.grammar, teachable, order, frozenset(gaps))
 
 
 def _ranks(
@@ -129,7 +133,8 @@ def offers(state: State, ranking: Ranking, goal: Goal) -> Iterator[str]:
                 yield item
             continue
 
-        rungs = ladder("word" if grammar is None else LADDER_OF[grammar.kind], goal)
+        kind = "word" if grammar is None else LADDER_OF[grammar.kind]
+        rungs = tuple(r for r in ladder(kind, goal) if r.name != GAP or item in ranking.gaps)
         held_rungs = held.get(item, {})
         if mark is None and rungs[0].name not in held_rungs:
             spelling = ranking.spellings.get(item) if grammar is None else None
@@ -140,10 +145,13 @@ def offers(state: State, ranking: Ranking, goal: Goal) -> Iterator[str]:
             yield card
 
 
-def showable(item: str, ranking: Ranking) -> bool:
-    """A grammar use's cards need a passage that settles it (013)."""
-    grammar = ranking.grammar.get(item)
-    return grammar is None or grammar.kind != "use" or item in ranking.teachable
+def showable(card: Card, ranking: Ranking) -> bool:
+    """A gap card needs its question written, a grammar use's cards a passage that settles it
+    (013)."""
+    if card.rung == GAP:
+        return ranking.gaps.issuperset(card.items)
+    uses = (i for i in card.items if i in ranking.grammar and ranking.grammar[i].kind == "use")
+    return ranking.teachable.issuperset(uses)
 
 
 def offered_item(offer: str, ranking: Ranking) -> str:

@@ -13,6 +13,7 @@ import uvicorn
 import console
 from api.app import address, create_app, now
 from api.web import BUILD
+from api.word_pages import read_word_pages
 from store.paths import PACK, USERS
 
 DEFAULT_PORT = 8000
@@ -28,4 +29,5 @@ if __name__ == "__main__":
         case _:
             raise SystemExit("usage: python -m api [PORT] [--localhost]")
     built_web = BUILD if BUILD.is_dir() else None
-    uvicorn.run(create_app(USERS, PACK, now, built_web=built_web), host=host, port=port)
+    app = create_app(USERS, PACK, now, built_web=built_web, word_pages=read_word_pages())
+    uvicorn.run(app, host=host, port=port)

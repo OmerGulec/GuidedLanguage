@@ -20,7 +20,7 @@ class Today(BaseModel):
     reviews: int
     new: int
     reading: int
-    # Done today: cards learned on earlier days answered, and new items met.
+    # Done today: cards of items met on earlier days answered, and new items met.
     reviewed: int
     met: int
 
@@ -45,8 +45,8 @@ def today_of(day: Day, library: Library) -> Today:
         new=len({item_of(step, library) for step in sequence("new", day, library)}),
         reading=day.plan.reading["reading"],
         reviewed=sum(
-            held.learned < when and study_day(held.memory.last_review, day.settings) == when
-            for held in day.state.cards.values()
+            study_day(held.asked, day.settings) == when and not day.begun(card)
+            for card, held in day.state.cards.items()
         ),
         met=sum(study_day(at, day.settings) == when for at in day.state.introduced.values()),
     )

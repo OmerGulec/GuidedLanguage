@@ -1,4 +1,5 @@
 import random
+from dataclasses import replace
 from datetime import datetime, timedelta
 
 from core.events import (
@@ -12,13 +13,14 @@ from core.events import (
     Retracted,
     Reviewed,
 )
-from core.memory import recall
+from core.memory import recall, review
 from core.settings import Settings
 from core.state import MOST_WAITING, State, derive, waiting
 from core.values import value
 from tests.history import TOKYO, at, event
 
 CARD = "w:1606560@分かる/recognize"
+GAP = "w:1606560/gap"
 ITEM = "w:1606560"
 
 
@@ -56,10 +58,46 @@ def test_retracting_a_review_undoes_it() -> None:
     assert undone == derive([first], TOKYO)
 
 
-def test_multiple_choice_never_changes_memory() -> None:
+def test_a_picked_answer_counts_as_one_the_learner_marked() -> None:
     first = passed(at(1, 9))
-    guess = event(at(2, 9), Reviewed(CARD, passed=False, method="choice"))
-    assert derive([first, guess], TOKYO).cards == derive([first], TOKYO).cards
+    picked = event(at(2, 9), Reviewed(CARD, passed=False, method="choice", answer="to divide"))
+    assert derive([first, picked], TOKYO).cards == derive([first, failed(at(2, 9))], TOKYO).cards
+
+
+def test_a_word_first_asked_from_its_meaning_goes_on_from_what_its_spelling_showed() -> None:
+    read = [passed(at(1, 9)), passed(at(4, 9))]
+    asked = event(at(8, 9), Reviewed(GAP, passed=True, method="choice"))
+    held = derive([*read, asked], TOKYO).cards
+
+    assert held[GAP].memory == derive([*read, passed(at(8, 9))], TOKYO).cards[CARD].memory
+    assert not held[GAP].graduated
+
+
+def test_an_answer_from_the_spelling_counts_for_the_gap_card_and_not_the_other_way_round() -> None:
+    begun = [passed(at(1, 9)), passed(at(4, 9))]
+    begun.append(event(at(8, 9), Reviewed(GAP, passed=True, method="choice")))
+    before = derive(begun, TOKYO).cards
+
+    for answered in (passed, failed):
+        after = derive([*begun, answered(at(15, 9))], TOKYO).cards
+        expected = review(before[GAP].memory, answered is passed, at(15, 9), TOKYO)
+        assert after[GAP].memory == expected
+        # What the card itself was asked stays as it was.
+        assert replace(after[GAP], memory=before[GAP].memory) == before[GAP]
+
+    from_meaning = event(at(15, 9), Reviewed(GAP, passed=False, method="choice"))
+    assert derive([*begun, from_meaning], TOKYO).cards[CARD] == before[CARD]
+
+
+def test_a_look_up_still_brings_the_spelling_card_after_the_word_is_asked_from_its_meaning() -> (
+    None
+):
+    looked_up = event(at(4, 10), LookedUp(ITEM, "p0", "分かる", "分かる"))
+    asked = event(at(5, 9), Reviewed(GAP, passed=True, method="choice"))
+    history = [passed(at(1, 9)), passed(at(4, 9)), looked_up]
+
+    assert ITEM in derive([*history, asked], TOKYO).made_due
+    assert ITEM not in derive([*history, passed(at(5, 9))], TOKYO).made_due
 
 
 def test_graduating_needs_a_pass_on_a_later_study_day() -> None:

@@ -2,7 +2,7 @@
 
 import sqlite3
 from collections import defaultdict
-from collections.abc import Callable, Set
+from collections.abc import Callable, Mapping, Set
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -15,8 +15,9 @@ from pydantic import BaseModel, Field
 from api.prose import Block, blocks, taught
 from api.ruby import Printed, Ruby, chosen
 from api.settings import Readings
+from api.word_pages import NO_WORD_PAGES, Kanji, MixedUp, SeenIn, WordPage, WordPages
 from core.candidates import Ranking, ranking
-from core.cards import Card
+from core.cards import FIRST_RUNGS, Card
 from core.pack import Column, Pack, Register, Role, Source
 from core.passages import SETTLED
 from core.settings import Settings
@@ -49,6 +50,23 @@ type Status = Literal["known", "new", "fading", "partly", "unknown"]
 NEW_STABILITY_DAYS = 21
 
 
+class KanjiView(BaseModel):
+    kanji: str
+    means: str
+    # Another word it is in; none where no other is written.
+    seen_in: SeenIn | None
+
+
+class WordPageView(BaseModel):
+    """What was written ahead of time to learn a word from."""
+
+    # The last mora said high, 0 where the voice never drops; none where the accent is not known.
+    accent: int | None
+    hook: str
+    kanji: list[KanjiView]
+    mixed: list[MixedUp]
+
+
 class WordView(BaseModel):
     kind: Literal["word"] = "word"
     id: str
@@ -57,6 +75,7 @@ class WordView(BaseModel):
     # The main meaning, which cards are graded on (004), then the other senses.
     meaning: list[str]
     senses: list[list[str]]
+    page: WordPageView | None = None
 
 
 class FormView(BaseModel):
@@ -140,6 +159,7 @@ class Library:
     eligible: NDArray[np.bool_]
     columns: dict[Column, int]
     sources: dict[str, Source]
+    word_pages: WordPages
 
 
 @dataclass(frozen=True, slots=True)
@@ -153,17 +173,27 @@ class Viewer:
     settings: Settings
 
 
-def load_library(path: Path, settings: Settings) -> Library:
+def load_library(path: Path, settings: Settings, word_pages: WordPages = NO_WORD_PAGES) -> Library:
     pack, eligible = read_pack(path), read_eligible(path)
     columns = {column: i for i, column in enumerate(pack.columns)}
     texts = per_thread(lambda: open_texts(path))
     return Library(
         texts,
         pack,
-        ranking(pack, settings, eligible),
+        ranking(pack, settings, eligible, gaps(word_pages, pack)),
         eligible,
         columns,
         read_sources(texts()),
+        word_pages,
+    )
+
+
+def gaps(word_pages: WordPages, pack: Pack) -> frozenset[str]:
+    """The words whose gap question can be asked: the pack has its sentence."""
+    return frozenset(
+        page.id
+        for page in word_pages.by_word.values()
+        if page.gap is not None and page.gap.passage in pack.passage_index
     )
 
 
@@ -172,13 +202,28 @@ def word_view(library: Library, id: str) -> WordView | None:
     if word is None:
         return None
     senses = read_senses(library.db(), id)
+    page = library.word_pages.by_word.get(id)
     return WordView(
         id=id,
         spellings=list(word.spellings),
         readings=list(word.readings),
-        meaning=list(word.glosses),
+        meaning=list(word.glosses) if page is None else [page.means],
         senses=[list(sense) for sense in senses[1:]],
+        page=None if page is None else word_page_view(page, library.word_pages.kanji),
     )
+
+
+def word_page_view(page: WordPage, cards: Mapping[str, Kanji]) -> WordPageView:
+    kanji = [
+        KanjiView(
+            kanji=character,
+            means=card.means,
+            seen_in=next((seen for seen in card.seen_in if seen.word != page.word), None),
+        )
+        for character in dict.fromkeys(page.word)
+        if (card := cards.get(character)) is not None
+    ]
+    return WordPageView(accent=page.accent, hook=page.hook, kanji=kanji, mixed=page.mixed)
 
 
 def grammar_view(library: Library, id: str, viewer: Viewer) -> GrammarView | None:
@@ -360,10 +405,10 @@ def _status(found: list[tuple[str, float, float]], retention: float) -> Status:
 
 
 def _new(state: State) -> frozenset[str]:
-    """Items whose best card's memory lasts less than three weeks."""
+    """Items whose best first card's memory lasts less than three weeks."""
     best: dict[str, float] = {}
-    for id, card in state.cards.items():
-        items = Card.parse(id).items
-        if card.passed and len(items) == 1:
-            best[items[0]] = max(best.get(items[0], 0.0), card.memory.stability)
+    for id, held in state.cards.items():
+        card = Card.parse(id)
+        if held.passed and len(card.items) == 1 and card.rung in FIRST_RUNGS:
+            best[card.items[0]] = max(best.get(card.items[0], 0.0), held.memory.stability)
     return frozenset(item for item, days in best.items() if days < NEW_STABILITY_DAYS)

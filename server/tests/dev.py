@@ -22,7 +22,9 @@ from numpy.typing import NDArray
 
 import console
 from api.app import address, create_app, now
+from api.library import gaps
 from api.web import BUILD
+from api.word_pages import read_word_pages
 from core.candidates import Ranking, ranking
 from core.days import study_day
 from core.events import Event
@@ -74,9 +76,13 @@ def ending_yesterday(events: list[Event], today: datetime, settings: Settings) -
 
 
 def fingerprint(name: str, pack: Path) -> str:
-    """Changes whenever the learner's simulation could: another pack, or other code."""
+    """Changes whenever the learner's simulation could: another pack, other words with a gap
+    question, or other code."""
     stat = pack.stat()
-    digest = hashlib.sha256(f"{name}:{pack.resolve()}:{stat.st_size}:{stat.st_mtime_ns}".encode())
+    asked = sorted(page.id for page in read_word_pages().by_word.values() if page.gap is not None)
+    digest = hashlib.sha256(
+        f"{name}:{pack.resolve()}:{stat.st_size}:{stat.st_mtime_ns}:{asked}".encode()
+    )
     digest.update(LOCKED.read_bytes())
     for package in SIMULATED_BY:
         for source in sorted((SERVER / package).rglob("*.py")):
@@ -91,7 +97,8 @@ def simulated(name: str, pack: Path, folder: Path, settings: Settings) -> list[E
         return pickle.loads(kept.read_bytes())
 
     read, eligible = read_pack(pack), read_eligible(pack)
-    events = LEARNERS[name](read, ranking(read, settings, eligible), eligible, settings).events
+    order = ranking(read, settings, eligible, gaps(read_word_pages(), read))
+    events = LEARNERS[name](read, order, eligible, settings).events
     kept.parent.mkdir(parents=True, exist_ok=True)
     for stale in kept.parent.glob(f"{name}-*.pickle"):
         stale.unlink()
@@ -133,4 +140,5 @@ if __name__ == "__main__":
     users = learner_database(name, pack, DATA / "dev", now())
     print(f"{name}: sign in as {EMAIL} with the password {PASSWORD}", flush=True)
     built_web = BUILD if BUILD.is_dir() else None
-    uvicorn.run(create_app(users, pack, now, built_web=built_web), host=host, port=port)
+    app = create_app(users, pack, now, built_web=built_web, word_pages=read_word_pages())
+    uvicorn.run(app, host=host, port=port)

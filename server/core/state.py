@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
 from typing import Literal, assert_never
 
-from core.cards import FIRST_RUNGS, Card
+from core.cards import FIRST_RUNGS, GAP, RECOGNIZE, Card
 from core.days import end_of, study_day
 from core.events import (
     Chosen,
@@ -35,7 +35,10 @@ MOST_WAITING = 20
 
 @dataclass(frozen=True, slots=True)
 class CardState:
+    # Fed by the card's own answers, and a gap card's by those from the word's spelling (013).
     memory: Memory
+    # When the card itself was last answered.
+    asked: datetime
     learned: date
     graduated: bool
     passed: bool
@@ -136,10 +139,9 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                         if item in Card.parse(card).items:
                             cards[card] = replace(held, lapses=0, suspended=False)
                     made_due[item] = day
-            case Reviewed(card=card, passed=passed, method=method, passage=passage) if (
-                method != "choice"
-            ):
-                _record_shown(shown, Card.parse(card).items, passage)
+            case Reviewed(card=card, passed=passed, passage=passage):
+                parsed = Card.parse(card)
+                _record_shown(shown, parsed.items, passage)
                 marked = None if card in cards else _marked_item(card, marks)
                 if marked is not None and not passed:
                     # A failed first review refutes the mark: memory restarts from real reviews
@@ -148,15 +150,21 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                     withdrawn[marked] = day
                     fresh = _reviewed(None, passed, event.at, settings)
                     cards[card] = replace(fresh, suspended=True)
+                elif parsed.rung == GAP and card not in cards:
+                    start = _spelling_memory(parsed.items[0], cards, marks, settings)
+                    cards[card] = _reviewed(None, passed, event.at, settings, start)
                 else:
                     start = None if marked is None else starting(marked, marks[marked], settings)
                     cards[card] = _reviewed(cards.get(card) or start, passed, event.at, settings)
-                for item in Card.parse(card).items:
-                    made_due.pop(item, None)
+                _carry(parsed, passed, cards, event.at, settings)
+                if parsed.rung in FIRST_RUNGS:
+                    for item in parsed.items:
+                        made_due.pop(item, None)
             case Missed(item=item) if missed := _first_cards(item, cards):
                 # The learner says they did not know it, which a look-up alone does not say.
                 for card in missed:
                     cards[card] = _reviewed(cards[card], False, event.at, settings)
+                    _carry(Card.parse(card), False, cards, event.at, settings)
             case LookedUp(item=item) | Missed(item=item):
                 made_due[item] = day + timedelta(days=1)
             case Exercised(passed=False, items=items):
@@ -172,8 +180,6 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                 if text is not None:
                     texts_read[modality][text] = day
                 reads.append((day, payload))
-            case Reviewed(card=card, passage=passage):
-                _record_shown(shown, Card.parse(card).items, passage)
             case Skipped(text=text, reason=reason):
                 skipped[text] = Skip(day, reason)
             case Chosen(item=item, passage=passage) if (
@@ -252,6 +258,32 @@ def _first_cards(item: str, cards: Mapping[str, CardState]) -> list[str]:
     ]
 
 
+def _carry(
+    card: Card, passed: bool, cards: dict[str, CardState], at: datetime, settings: Settings
+) -> None:
+    """An answer from a word's spelling counts for its gap card too: who can read the word and
+    say what it means can mostly find it from its meaning. The other way round does not hold
+    (013)."""
+    if card.rung != RECOGNIZE:
+        return
+    gap = Card(card.items, None, GAP).id
+    if (held := cards.get(gap)) is not None:
+        cards[gap] = replace(held, memory=review(held.memory, passed, at, settings))
+
+
+def _spelling_memory(
+    item: str, cards: Mapping[str, CardState], marks: Mapping[str, Mark], settings: Settings
+) -> Memory | None:
+    """What a word's gap card starts from: the best memory of its spellings, or of its mark."""
+    held = [cards[card].memory for card in _first_cards(item, cards)]
+    if held:
+        return max(held, key=lambda memory: memory.stability)
+    mark = marks.get(item)
+    if mark is None or mark.status != "known":
+        return None
+    return starting(item, mark, settings).memory
+
+
 def _record_shown(
     shown: dict[str, tuple[str, ...]], items: Iterable[str], passage: str | None
 ) -> None:
@@ -279,7 +311,9 @@ def starting(item: str, mark: Mark, settings: Settings) -> CardState:
         last_review=mark.at,
     )
     learned = study_day(mark.at, settings)
-    return CardState(memory, learned, graduated=True, passed=True, lapses=0, suspended=False)
+    return CardState(
+        memory, mark.at, learned, graduated=True, passed=True, lapses=0, suspended=False
+    )
 
 
 def _marked_item(card: str, marks: Mapping[str, Mark]) -> str | None:
@@ -295,17 +329,24 @@ def _marked_item(card: str, marks: Mapping[str, Mark]) -> str | None:
 
 
 def _reviewed(
-    previous: CardState | None, passed: bool, at: datetime, settings: Settings
+    previous: CardState | None,
+    passed: bool,
+    at: datetime,
+    settings: Settings,
+    start: Memory | None = None,
 ) -> CardState:
+    """The card after an answer. One asked for the first time starts from the memory given, or
+    from none."""
     day = study_day(at, settings)
     if previous is None:
-        memory = review(None, passed, at, settings)
-        return CardState(memory, day, graduated=False, passed=passed, lapses=0, suspended=False)
+        memory = review(start, passed, at, settings)
+        return CardState(memory, at, day, graduated=False, passed=passed, lapses=0, suspended=False)
 
     overdue = study_day(previous.memory.due, settings) < day
     lapses = previous.lapses + (previous.graduated and not passed and not overdue)
     return CardState(
         memory=review(previous.memory, passed, at, settings),
+        asked=at,
         learned=previous.learned,
         graduated=previous.graduated or (passed and day > previous.learned),
         passed=passed,

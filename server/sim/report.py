@@ -3,7 +3,7 @@ from dataclasses import replace
 import numpy as np
 
 import console
-from core.candidates import ranking
+from core.candidates import Ranking, ranking
 from core.plan import Situation
 from core.settings import Settings
 from core.unknowns import unknowns
@@ -22,18 +22,22 @@ def report() -> None:
     settings = Settings()
     eligible = read_eligible(PACK)
     pack_ranking = ranking(pack, settings, eligible)
-    learners = [
-        (Learner("regular", seed=3), settings),
+    words = frozenset(column.item for column in pack.columns if column.item not in pack.grammar)
+    learners: list[tuple[Learner, Settings, Ranking]] = [
+        (Learner("regular", seed=3), settings, pack_ranking),
+        # As if every word had a gap question written, so was asked from its meaning too.
+        (Learner("both ways", seed=3), settings, replace(pack_ranking, gaps=words)),
         (
             Learner("heavy", seed=4, goal="listener", situation=Situation()),
             replace(settings, new_budget=HEAVY_NEW_BUDGET),
+            pack_ranking,
         ),
     ]
 
-    for learner, learner_settings in learners:
+    for learner, learner_settings, order in learners:
         print(f"\n{learner.name}: {learner.goal}, {learner_settings.new_budget} new words a day")
         print("month  reviews/day  busiest day  failed  cards  fully known  one unknown")
-        simulation = Simulation(learner, pack, pack_ranking, eligible, learner_settings, START)
+        simulation = Simulation(learner, pack, order, eligible, learner_settings, START)
         for month in range(1, MONTHS + 1):
             simulation.run(DAYS_PER_MONTH)
             days = simulation.days[-DAYS_PER_MONTH:]

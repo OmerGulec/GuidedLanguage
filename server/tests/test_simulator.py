@@ -6,7 +6,7 @@ import pytest
 from core.candidates import Ranking, candidates, offered_item, ranking
 from core.cards import Card
 from core.days import study_day
-from core.events import Read
+from core.events import Read, Reviewed
 from core.pack import Pack
 from core.reading import lines_read
 from core.settings import Settings
@@ -45,6 +45,31 @@ def test_replaying_a_simulated_history_gives_the_state_built_along_the_way(
     regular: Simulation,
 ) -> None:
     assert derive(regular.events, SETTINGS) == regular.state
+
+
+def test_words_with_a_gap_question_are_asked_both_ways_and_each_day_fewer_from_the_meaning() -> (
+    None
+):
+    words = {column.item for column in PACK.columns if column.item not in PACK.grammar}
+    both = ranking(PACK, SETTINGS, ELIGIBLE, gaps=words)
+    simulation = Simulation(Learner("both ways", 3), PACK, both, ELIGIBLE, SETTINGS, START)
+    simulation.run(40)
+    assert derive(simulation.events, SETTINGS) == simulation.state
+
+    asked: defaultdict[str, list[date]] = defaultdict(list)
+    for event in simulation.events:
+        if isinstance(event.payload, Reviewed):
+            asked[event.payload.card].append(study_day(event.at, SETTINGS))
+    rungs = Counter(Card.parse(card).rung for card, days in asked.items() for _ in days)
+    assert 0 < rungs["gap"] < rungs["recognize"] / 2
+
+    # Never both on one day, nor from the meaning before the word was read on another day.
+    for card, days in asked.items():
+        parsed = Card.parse(card)
+        if parsed.rung == "gap":
+            spelled = Card(parsed.items, both.spellings[parsed.items[0]], "recognize").id
+            assert not set(days) & set(asked[spelled])
+            assert min(days) > min(asked[spelled])
 
 
 def test_a_seed_always_produces_the_same_learner_and_another_seed_does_not() -> None:

@@ -1,17 +1,17 @@
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from itertools import chain
 
 from core.candidates import LADDER_OF, Ranking, offers, showable
-from core.cards import FIRST_RUNGS, LADDERS, RUNGS, Card, Goal, ladder
+from core.cards import FIRST_RUNGS, GAP, LADDERS, RUNGS, Card, Goal, ladder
 from core.days import next_boundary, study_day
 from core.events import Modality
 from core.pack import Pack
 from core.reading import words_left
 from core.settings import Settings
-from core.state import State, starting, waiting
+from core.state import CardState, State, starting, waiting
 
 LISTENING_GOALS: frozenset[Goal] = frozenset({"listener", "complete"})
 
@@ -72,6 +72,8 @@ def plan(
     )
     chosen = _chosen(state, ranking, goal, today, settings.chosen_per_day - chosen_started)
     ranked = (offer for offer in offers(state, ranking, goal) if offer not in chosen)
+    rested = _rested(state, today, settings)
+    carrying = _carrying(state, now, settings)
     new: list[str] = []
     for offer in chain(chosen, ranked):
         if allowance[True] == 0 and allowance[False] == 0:
@@ -81,6 +83,11 @@ def plan(
         grammar = first and (card is None or card.items[0] in ranking.grammar)
         if allowance[first] == 0 or (grammar and grammar_left == 0):
             continue
+        # A rung that unlocked waits as the item's other cards do.
+        if not first and card is not None:
+            asked_soon = card.rung == GAP and not carrying.isdisjoint(card.items)
+            if asked_soon or not all(rested(item, offer) for item in card.items):
+                continue
         if card is None or _possible(offer, situation):
             new.append(offer)
             allowance[first] -= 1
@@ -139,6 +146,43 @@ def _possible(card: str, situation: Situation) -> bool:
     )
 
 
+def _rested(state: State, today: date, settings: Settings) -> Callable[[str, str], bool]:
+    """Whether a card may be asked for all its item's other cards say: after any answer on an
+    item, its other cards wait the set spacing (013)."""
+    latest: dict[str, tuple[datetime, str]] = {}
+    for card_id, held in state.cards.items():
+        for item in Card.parse(card_id).items:
+            if item not in latest or held.asked > latest[item][0]:
+                latest[item] = (held.asked, card_id)
+    spacing = timedelta(days=settings.spacing_days)
+
+    def rested(item: str, card_id: str) -> bool:
+        if item not in latest:
+            return True
+        asked, asked_card = latest[item]
+        return asked_card == card_id or study_day(asked, settings) + spacing <= today
+
+    return rested
+
+
+def _carrying(state: State, now: datetime, settings: Settings) -> frozenset[str]:
+    """Items whose first card is about to be asked or taught again. Its answer counts for the gap
+    card too, which would otherwise ask the same word twice (013)."""
+    today, end_of_day = study_day(now, settings), next_boundary(now, settings)
+
+    def coming(card: Card, held: CardState) -> bool:
+        looked_up = any(state.made_due.get(item, date.max) <= today for item in card.items)
+        return held.suspended or looked_up or held.memory.due < end_of_day
+
+    cards = ((Card.parse(card_id), held) for card_id, held in state.cards.items())
+    return frozenset(
+        item
+        for card, held in cards
+        if card.rung in FIRST_RUNGS and coming(card, held)
+        for item in card.items
+    )
+
+
 def _reviews(
     state: State,
     ranking: Ranking,
@@ -150,23 +194,14 @@ def _reviews(
     """Cards due now, then learning steps due later in the study day."""
     today = study_day(now, settings)
     end_of_day = next_boundary(now, settings)
-    spacing = timedelta(days=settings.spacing_days)
-
-    latest: dict[str, tuple[datetime, str]] = {}
-    for card_id, held in state.cards.items():
-        for item in Card.parse(card_id).items:
-            if item not in latest or held.memory.last_review > latest[item][0]:
-                latest[item] = (held.memory.last_review, card_id)
-
-    def spaced(item: str, card_id: str) -> bool:
-        reviewed_at, reviewed_card = latest[item]
-        return reviewed_card == card_id or study_day(reviewed_at, settings) + spacing <= today
+    rested = _rested(state, today, settings)
+    carrying = _carrying(state, now, settings)
 
     # The cap limits reviews of learned cards. Same-day learning steps are never capped, or
     # reaching the cap would leave just-learned words half taught; a step left from an earlier
     # study day is overdue like any other card.
     reviewed_today = sum(
-        study_day(held.memory.last_review, settings) == today and held.learned < today
+        study_day(held.asked, settings) == today and held.learned < today
         for held in state.cards.values()
     )
     steps: list[tuple[datetime, str]] = []
@@ -174,18 +209,19 @@ def _reviews(
     for card_id, held in state.cards.items():
         card = Card.parse(card_id)
         # Cards outside the goal, such as imported ones, are kept but not reviewed (013). Cards
-        # the situation rules out, or with no passage to show, wait.
+        # the situation rules out, with nothing to show, or that the first card answers for, wait.
         if (
             held.suspended
             or goal not in RUNGS[card.rung].goals
             or not _possible(card_id, situation)
-            or not all(showable(item, ranking) for item in card.items)
+            or not showable(card, ranking)
+            or (card.rung == GAP and not carrying.isdisjoint(card.items))
         ):
             continue
         made_due = card.rung in FIRST_RUNGS and any(
             state.made_due.get(item, date.max) <= today for item in card.items
         )
-        scheduled = held.memory.due < end_of_day and all(spaced(i, card_id) for i in card.items)
+        scheduled = held.memory.due < end_of_day and all(rested(i, card_id) for i in card.items)
         stepping = held.memory.phase != "review" and study_day(held.memory.due, settings) == today
         if scheduled and stepping:
             steps.append((held.memory.due, card_id))
@@ -207,7 +243,7 @@ def _reviews(
             mark.status != "known"
             or card_id is None
             or item in first_held
-            or not showable(item, ranking)
+            or not showable(Card.parse(card_id), ranking)
         ):
             continue
         grammar = ranking.grammar.get(item)
