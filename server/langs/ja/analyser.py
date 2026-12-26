@@ -120,7 +120,7 @@ def _filed(form: str) -> str:
 
 
 def read_links(path: Path) -> dict[tuple[str, str], int]:
-    return {(word, reading): int(entry) for word, reading, entry in rows(path)}
+    return {(lemma, reading): int(entry) for lemma, reading, entry in rows(path)}
 
 
 class _Tagger(Protocol):
@@ -202,6 +202,12 @@ def _fitting(entries: Iterable[Entry], token: Token) -> list[Entry]:
     return [e for e in entries if any(p.startswith(prefixes) for p in e.parts_of_speech)]
 
 
+def _written_so(entry: Entry, reading: str, token: Token) -> bool:
+    """Whether the dictionary has the word in the token's kana: もてない is not モテる."""
+    in_hiragana = token.surface == hiragana(token.surface)
+    return reading in (entry.readings if in_hiragana else map(hiragana, entry.readings))
+
+
 class Lexicon:
     def __init__(
         self,
@@ -281,7 +287,7 @@ class Lexicon:
         # The lemma (居る for いる, 事 for こと) is the analyser's strongest evidence. Matching kana
         # forms first would pick whichever entry shares the reading and has the lowest id.
         kana = is_kana(token.surface)
-        meant = self._links.get((token.lemma if kana else token.base, token.reading))
+        meant = self._links.get((token.lemma, token.reading)) if kana else None
         if meant is not None:
             return self._by_id[meant]
         written = None if kana else self._as_written(token)
@@ -294,9 +300,15 @@ class Lexicon:
                 found = {e.id: e for f in forms for e in self._by_form.get(_filed(f), ())}
                 heard = [e for e in found.values() if reading in map(hiragana, e.readings)]
                 # Kana that is not how its lemma is read is a word only if the dictionary writes
-                # one so: a stammered そ (そう) is not 祖.
+                # one so: a stammered そ (そう) is not 祖, nor the ソ of ド, レ, ミ.
                 if kana and reading != token.reading:
-                    heard = [e for e in heard if e.kana or token.lemma in e.spellings]
+                    stammered = len(reading) == 1 and not cried
+                    heard = [
+                        e
+                        for e in heard
+                        if token.lemma in e.spellings
+                        or (e.kana and not stammered and _written_so(e, reading, token))
+                    ]
                 if cried:
                     heard = _fitting(heard, token)
                 if heard:
@@ -304,12 +316,12 @@ class Lexicon:
 
         # Kana the analyser took for another word, as つくね (a dish) for a form of 捏ねる, may
         # still be a word as written.
-        if kana:
-            written = hiragana(token.surface)
+        written = hiragana(token.surface)
+        if kana and (cried or len(written) > 1):
             heard = [
                 e
                 for e in self._by_form.get(written, ())
-                if e.kana and written in map(hiragana, e.readings)
+                if e.kana and _written_so(e, written, token)
             ]
             if cried:
                 heard = _fitting(heard, token)

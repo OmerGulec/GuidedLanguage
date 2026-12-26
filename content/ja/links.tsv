@@ -1,10 +1,7 @@
-# Words the analyser takes for a rarer one, or for one that is only written alike: the word, by the
-# analyser's lemma where the text has it in kana and as written where it has kanji, its reading,
+# Words the analyser takes for a rarer one when they are written in kana: its lemma and reading,
 # then the JMdict entry meant.
 つく	つく	1495740
 # 帰る in kana
 返る	かえる	1221270
 # the す of すべき
 為る	する	1157170
-# "LOL" at the end of a message
-笑	わらい	2714230

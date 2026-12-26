@@ -49,6 +49,8 @@ OPENS = frozenset(
         *("美術館", "博物館"),
     }
 )
+# Before these 今 is こん, the one going on; elsewhere it is now (今病院にいる).
+GOING_ON = frozenset({"学期", "大会", "世紀", "シーズン", "会期", "国会", "年度", "期", "回"})
 SUBJECT = frozenset({"が", "は", "も"})
 OBJECT = "を"
 PASSIVE_OR_CAUSATIVE = frozenset({"れる", "せる"})
@@ -132,6 +134,20 @@ def _number(tokens: Sequence[Token]) -> str:
     return unicodedata.normalize("NFKC", "".join(token.surface for token in tokens[start:]))
 
 
+def _one_day(token: Token, before: Sequence[Token], after: Token | None) -> list[Token]:
+    """一日 is ついたち only behind its month (４月１日)."""
+    dated = bool(before) and before[-1].surface == "月"
+    if token.reading != "ついたち" or dated:
+        return [token]
+    return [_heard(token, "いちにち", token.part_of_speech, token.subtype)]
+
+
+def _now(token: Token, before: Sequence[Token], after: Token | None) -> list[Token]:
+    if token.reading != "こん" or (after is not None and after.surface in GOING_ON):
+        return [token]
+    return [replace(_heard(token, "いま", NOUN, COMMON_NOUN), adverbial=True)]
+
+
 def _time(token: Token, before: Sequence[Token], after: Token | None) -> list[Token]:
     """時 is じ only behind a number (あの時)."""
     if token.reading != "じ" or not before or before[-1].part_of_speech != ADNOMINAL:
@@ -154,6 +170,18 @@ def _said(token: Token, before: Sequence[Token], after: Token | None) -> list[To
     return [token]
 
 
+def _laughed(token: Token, before: Sequence[Token], after: Token | None) -> list[Token]:
+    """笑 behind a message is わら, "LOL", unless it goes on as a noun would (笑をこらえる)."""
+    goes_on = (
+        after is not None
+        and after.start == token.end
+        and after.part_of_speech in (PARTICLE, SUFFIX, VERB)
+    )
+    if token.reading != "わらい" or goes_on:
+        return [token]
+    return [_heard(token, "わら", token.part_of_speech, token.subtype)]
+
+
 def _this_evening(token: Token, before: Sequence[Token], after: Token | None) -> list[Token]:
     """今晩は in kanji is the greeting only where nothing is said of the evening."""
     if after is None or after.part_of_speech == SYMBOL:
@@ -173,8 +201,12 @@ _READ: dict[str, Reader] = {
     "君": _you,
     "他": _other,
     "日": _day,
+    "一日": _one_day,
+    "１日": _one_day,
     "時": _time,
+    "今": _now,
     "さ": _said,
+    "笑": _laughed,
     "今晩は": _this_evening,
 }
 

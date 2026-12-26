@@ -215,7 +215,8 @@ def test_link_checks_report_words_linked_elsewhere_or_not_at_all(
 
 def test_a_stammer_is_not_a_word_that_sounds_like_it(analyser: Analyser) -> None:
     ancestor = Entry(1, ("祖",), ("そ",), (("ancestor",),), frozenset({"n"}), True, "thing")
-    lexicon = Lexicon([ancestor], READINGS)
+    note = Entry(2, (), ("ソ",), (("so",),), frozenset({"n"}), False, "thing", kana=True)
+    lexicon = Lexicon([ancestor, note], READINGS)
     assert links(analyser, lexicon, "そ、そうか。")["そ"].item.startswith("u:")
 
 
@@ -255,6 +256,10 @@ def heard(analyser: Analyser, text: str, surface: str) -> tuple[str, str]:
         ("三日かかった。", "日", "か"),
         ("十二日に会う。", "日", "にち"),
         ("十四日に会う。", "日", "か"),
+        ("それは１日でできる。", "１日", "いちにち"),
+        ("４月１日に会う。", "１日", "ついたち"),
+        ("父は今病院で仕事だ。", "今", "いま"),
+        ("今学期は忙しい。", "今", "こん"),
         ("あの時は楽しかった。", "時", "とき"),
         ("６時に起きた。", "時", "じ"),
         ("ドアが開いた。", "開い", "あく"),
@@ -324,9 +329,9 @@ def test_a_groan_is_not_a_word_that_sounds_like_it(analyser: Analyser) -> None:
     assert links(analyser, lexicon, "うさぎの耳。")["うさぎ"].item == word(rabbit).id
 
 
-def test_a_word_linked_by_hand_goes_by_its_kanji_or_by_its_lemma(analyser: Analyser) -> None:
+def test_a_laugh_behind_a_message_is_not_the_noun(analyser: Analyser) -> None:
     laugh = Entry(1, ("笑い", "笑"), ("わらい",), (("laugh",),), frozenset({"n"}), True, "thing")
     lol = Entry(2, ("笑",), ("わら", "わらい"), (("LOL",),), frozenset({"exp"}), False, "other")
-    lexicon = Lexicon([laugh, lol], READINGS, {("笑", "わらい"): 2})
+    lexicon = Lexicon([laugh, lol], READINGS)
     assert links(analyser, lexicon, "そうなんだ笑")["笑"].item == word(lol).id
-    assert links(analyser, lexicon, "笑いが止まらない。")["笑い"].item == word(laugh).id
+    assert links(analyser, lexicon, "笑をこらえる。")["笑"].item == word(laugh).id
