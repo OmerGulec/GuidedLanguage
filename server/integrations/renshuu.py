@@ -26,6 +26,7 @@ from core.state import derive
 from core.unknowns import unknowns
 from core.values import values
 from integrations.wordlist import match
+from langs.ja.analyser import is_kana
 from langs.ja.content import rows
 from store.accounts import account_by_email
 from store.database import open_database
@@ -245,10 +246,13 @@ def _item(renshuu_word: RenshuuWord, known: Mapping[str, Word]) -> str | None:
 
 
 def _spelling(renshuu_word: RenshuuWord, word: Word) -> str | None:
-    """The kanji spelling Renshuu showed, if the dictionary has it; kana words have none."""
+    """The kanji spelling Renshuu showed, or the dictionary's first where it lacks that one; none
+    for a word shown in kana, whatever kanji the dictionary has for it (屹度 for きっと)."""
     if renshuu_word.spelling in word.spellings:
         return renshuu_word.spelling
-    return word.spellings[0] if word.spellings else None
+    if is_kana(renshuu_word.spelling) or not word.spellings:
+        return None
+    return word.spellings[0]
 
 
 def _at(day: str) -> datetime:

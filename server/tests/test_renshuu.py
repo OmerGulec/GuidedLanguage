@@ -96,6 +96,13 @@ def test_the_spelling_renshuu_showed_is_kept_if_the_dictionary_has_it() -> None:
     assert reviews(unlisted)[0][0] == Card((AU.id,), "会う", "recognize").id
 
 
+def test_a_word_renshuu_shows_in_kana_is_asked_in_kana() -> None:
+    day = {"Kanji > Meaning": [("2025/01/02", "yes")]}
+    in_kana, unwritten = renshuu_word(day, spelling="あう"), renshuu_word(day, spelling="")
+    kana_card = Card((AU.id,), None, "recognize").id
+    assert reviews(in_kana)[0][0] == reviews(unwritten)[0][0] == kana_card
+
+
 def test_suru_verbs_without_an_entry_go_to_their_noun_and_unknown_entries_are_reported() -> None:
     day = {"Kanji > Kana": [("2025/01/02", "yes")]}
     suru = renshuu_word(day, entry=None, spelling="勉強する", reading="べんきょうする")
