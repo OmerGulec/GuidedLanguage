@@ -21,8 +21,9 @@
   },
   {
    "word": "マスク",
-   "fault": "a dressing-up mask is as often a マスク or 仮面; お面 is the festival-stall kind",
-   "hook": "The white one for colds and hay fever. The plastic face from a festival stall is an お面 (おめん)."
+   "fault": "a dressing-up mask is as often a マスク or 仮面; お面 is the festival-stall kind; sent back by the judge: a loanword: sounding it out gives the English",
+   "hook": "The white one for colds and hay fever. The plastic face from a festival stall is an お面 (おめん).",
+   "asked": null
   },
   {
    "word": "帰る",
@@ -62,11 +63,16 @@
   },
   {
    "word": "去年",
-   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "fault": "a wrong reading the script chose had nothing to do with the word; sent back by the judge: 来年 can't stand with いました",
    "wrong_readings": [
     "きょうねん",
     "ぎょねん",
     "さくねん"
+   ],
+   "wrong": [
+    "今年",
+    "先月",
+    "先週"
    ]
   },
   {
@@ -89,12 +95,14 @@
   },
   {
    "word": "基本",
-   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "fault": "a wrong reading the script chose had nothing to do with the word; sent back by the judge: 基本のキ is a play on words, and its キ gives the first sound away",
    "wrong_readings": [
     "もとほん",
     "きぼん",
     "ぎほん"
-   ]
+   ],
+   "shown": 6,
+   "asked": 1
   },
   {
    "word": "医者",
@@ -116,12 +124,13 @@
   },
   {
    "word": "日本語",
-   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "fault": "a wrong reading the script chose had nothing to do with the word; sent back by the judge: 「日本」 stands in the sentence",
    "wrong_readings": [
     "にほんこ",
     "にぼんご",
     "にちほんご"
-   ]
+   ],
+   "asked": 9
   },
   {
    "word": "出発",
@@ -215,20 +224,32 @@
   },
   {
    "word": "話題",
-   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "fault": "a wrong reading the script chose had nothing to do with the word; sent back by the second judge: 話 stands in 話しません",
    "wrong_readings": [
     "わたい",
     "わだん",
     "はなだい"
-   ]
+   ],
+   "asked": 2,
+   "wrong": [
+    "計画",
+    "事件",
+    "場所"
+   ],
+   "wrong_means": {}
   },
   {
    "word": "お茶",
-   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "fault": "a wrong reading the script chose had nothing to do with the word; two of the wrong words can be sounded out",
    "wrong_readings": [
     "おぢゃ",
     "おゆ",
     "おちょ"
+   ],
+   "wrong": [
+    "水",
+    "牛乳",
+    "お酒"
    ]
   },
   {
@@ -269,12 +290,13 @@
   },
   {
    "word": "距離",
-   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "fault": "a wrong reading the script chose had nothing to do with the word; sent back by the judge: 距離を置く is a set phrase",
    "wrong_readings": [
     "きょうり",
     "ぎょり",
     "きり"
-   ]
+   ],
+   "asked": 9
   },
   {
    "word": "夕飯",
@@ -287,12 +309,26 @@
   },
   {
    "word": "癒す",
-   "fault": "a wrong reading the script chose had nothing to do with the word",
+   "fault": "a wrong reading the script chose had nothing to do with the word; sent back by the second judge: a scrap of speech, whose English is no sentence",
    "wrong_readings": [
     "なおす",
     "いたす",
     "ゆす"
-   ]
+   ],
+   "shown": 4,
+   "asked": 1,
+   "wrong": [
+    "変える",
+    "隠す",
+    "増やす"
+   ],
+   "answer": "癒し",
+   "forms": [
+    "変え",
+    "隠し",
+    "増やし"
+   ],
+   "wrong_means": {}
   },
   {
    "word": "年",
@@ -325,6 +361,427 @@
    "word": "習う",
    "fault": "the wings are the upper half of 習, not something above it",
    "hook": "習 has wings, 羽, for its upper half: a young bird having flying lessons, 習う (ならう)."
+  },
+  {
+   "word": "全力",
+   "fault": "sent back by the judge: 努力をあげる is not said",
+   "asked": 8,
+   "wrong": [
+    "両手",
+    "片手",
+    "一人"
+   ],
+   "wrong_means": {}
+  },
+  {
+   "word": "しんどい",
+   "fault": "sent back by the judge: too serious can't lead to fun",
+   "asked": 8,
+   "wrong": [
+    "楽しい",
+    "忙しい",
+    "眠い"
+   ]
+  },
+  {
+   "word": "感じる",
+   "fault": "sent back by the judge: 寒さを信じる is nonsense",
+   "asked": 3,
+   "wrong": [
+    "信じる",
+    "考える",
+    "忘れる"
+   ],
+   "answer": "感じられ",
+   "forms": [
+    "信じられ",
+    "考えられ",
+    "忘れられ"
+   ],
+   "why": {}
+  },
+  {
+   "word": "今夜",
+   "fault": "sent back by the judge: 昨夜 can't stand with つもり",
+   "wrong": [
+    "明日",
+    "週末",
+    "午後"
+   ]
+  },
+  {
+   "word": "あの人",
+   "fault": "sent back by the judge: its English is in another tense; sent back by the second judge: only it had あの, and the English says 'that'; answered blind あの子 could stand there too, and without it only the right word has あの; a wrong reading was that of a word far from it; 'this person, he' says he, as its own meaning does",
+   "asked": null,
+   "wrong": [
+    "この人",
+    "あの子",
+    "先生"
+   ],
+   "wrong_means": {
+    "この人": "this person",
+    "先生": "teacher"
+   },
+   "wrong_readings": [
+    "あのにん",
+    "あのじん",
+    "あのびと"
+   ]
+  },
+  {
+   "word": "きっかけ",
+   "fault": "sent back by the judge: its English says 'this next part', which the Japanese doesn't; sent back by the second judge: 最後 and 記念 make no sense there",
+   "asked": 9,
+   "wrong": [
+    "予定",
+    "約束",
+    "夢"
+   ],
+   "why": {},
+   "wrong_means": {}
+  },
+  {
+   "word": "すっごい",
+   "fault": "sent back by the judge: たぶん can't follow ほんと、ほんと",
+   "asked": 10,
+   "wrong": [
+    "まあまあ",
+    "たぶん",
+    "やっぱり"
+   ],
+   "answer": "すっごく",
+   "forms": [
+    "まあまあ",
+    "たぶん",
+    "やっぱり"
+   ],
+   "wrong_means": {}
+  },
+  {
+   "word": "あそこ",
+   "fault": "sent back by the judge: どこには行かない is not grammatical",
+   "asked": 15,
+   "wrong": [
+    "ここ",
+    "外",
+    "駅"
+   ],
+   "wrong_means": {}
+  },
+  {
+   "word": "実",
+   "fault": "sent back by the judge: it stands only in 実を言うと and 実のところ, set phrases both",
+   "asked": null
+  },
+  {
+   "word": "こんばんは",
+   "fault": "sent back by the judge: nobody says good night and then asks what you would like to eat",
+   "asked": 8
+  },
+  {
+   "word": "洗う",
+   "fault": "sent back by the judge: 車を払う is not said; a wrong reading was that of a word far from it",
+   "asked": 8,
+   "wrong": [
+    "上げる",
+    "見せる",
+    "拭く"
+   ],
+   "answer": "洗い",
+   "forms": [
+    "上げ",
+    "見せ",
+    "拭き"
+   ],
+   "wrong_readings": [
+    "はらう",
+    "ならう",
+    "わらう"
+   ]
+  },
+  {
+   "word": "満足",
+   "fault": "sent back by the judge: after a favour no bad feeling can follow",
+   "asked": 7,
+   "wrong": [
+    "感謝",
+    "集中",
+    "失望"
+   ]
+  },
+  {
+   "word": "いかが",
+   "fault": "sent back by the judge: 皆はいつですか is nonsense, and 皆はいかが does not ask how they are",
+   "shown": 11,
+   "asked": 5
+  },
+  {
+   "word": "いいえ",
+   "fault": "sent back by the judge: どうぞ can't stand there, and 'I suppose not' half agrees",
+   "asked": 9,
+   "wrong": [
+    "はい",
+    "たぶん",
+    "すみません"
+   ]
+  },
+  {
+   "word": "そうめん",
+   "fault": "sent back by the judge: the English line always has it in Latin letters",
+   "asked": null
+  },
+  {
+   "word": "感謝",
+   "fault": "sent back by the judge: after 助けていただいて nothing but thanks can follow",
+   "asked": 4,
+   "wrong": [
+    "謝罪",
+    "尊敬",
+    "感動"
+   ]
+  },
+  {
+   "word": "野球",
+   "fault": "two of the wrong words can be sounded out; a wrong reading was that of a word far from it",
+   "wrong": [
+    "卓球",
+    "相撲",
+    "柔道"
+   ],
+   "wrong_readings": [
+    "やぎゅう",
+    "やきゅ",
+    "のきゅう"
+   ]
+  },
+  {
+   "word": "ジャンル",
+   "fault": "two of the wrong words can be sounded out; a loanword: sounding it out gives genre, which is as good as kind of music",
+   "wrong": [
+    "歌手",
+    "時代",
+    "バンド"
+   ],
+   "asked": null
+  },
+  {
+   "word": "こちらこそ",
+   "fault": "はじめまして hardly goes before ありがとうございました",
+   "asked": 7,
+   "wrong": [
+    "本当に",
+    "いつも",
+    "大丈夫"
+   ],
+   "wrong_means": {}
+  },
+  {
+   "word": "お疲れ様",
+   "fault": "今日は一日残念でした is hardly said; sent back by the second judge: it was the only greeting",
+   "shown": 9,
+   "asked": 1,
+   "wrong": [
+    "ごちそうさま",
+    "残念",
+    "大変"
+   ],
+   "wrong_means": {}
+  },
+  {
+   "word": "チョコ",
+   "fault": "sent back by the judge: a loanword: sounding it out gives the English",
+   "asked": null
+  },
+  {
+   "word": "チーズ",
+   "fault": "sent back by the judge: a loanword: sounding it out gives the English",
+   "asked": null
+  },
+  {
+   "word": "ケーキ",
+   "fault": "sent back by the judge: a loanword: sounding it out gives the English",
+   "asked": null
+  },
+  {
+   "word": "テニス",
+   "fault": "sent back by the judge: a loanword: sounding it out gives the English",
+   "asked": null
+  },
+  {
+   "word": "メニュー",
+   "fault": "sent back by the judge: a loanword: sounding it out gives the English",
+   "asked": null
+  },
+  {
+   "word": "ドル",
+   "fault": "sent back by the judge: a loanword: sounding it out gives the English",
+   "asked": null
+  },
+  {
+   "word": "ジム",
+   "fault": "sent back by the judge: a loanword: sounding it out gives the English",
+   "asked": null
+  },
+  {
+   "word": "プール",
+   "fault": "sent back by the judge: a loanword: sounding it out gives the English",
+   "asked": null
+  },
+  {
+   "word": "パスタ",
+   "fault": "sent back by the judge: a loanword: sounding it out gives the English",
+   "asked": null
+  },
+  {
+   "word": "ライブ",
+   "fault": "sent back by the judge: a loanword: sounding it out gives the English",
+   "asked": null
+  },
+  {
+   "word": "サッカー",
+   "fault": "sent back by the judge: a loanword: sounding it out gives the English",
+   "asked": null
+  },
+  {
+   "word": "ペット",
+   "fault": "sent back by the judge: a loanword: sounding it out gives the English",
+   "asked": null
+  },
+  {
+   "word": "トマト",
+   "fault": "sent back by the judge: a loanword: sounding it out gives the English",
+   "asked": null
+  },
+  {
+   "word": "信じる",
+   "fault": "sent back by the second judge: nobody feels what somebody said",
+   "wrong": [
+    "疑う",
+    "覚える",
+    "わかる"
+   ],
+   "wrong_means": {}
+  },
+  {
+   "word": "感動",
+   "fault": "sent back by the second judge: とても is missing from its English",
+   "asked": 6,
+   "wrong": [
+    "心配",
+    "感謝",
+    "失望"
+   ],
+   "wrong_means": {}
+  },
+  {
+   "word": "気持ちいい",
+   "fault": "sent back by the second judge: only it had いい, and the English says 'great'",
+   "shown": 2,
+   "asked": 1,
+   "wrong": [
+    "かっこいい",
+    "かわいい",
+    "気持ち悪い"
+   ],
+   "wrong_means": {}
+  },
+  {
+   "word": "りんご",
+   "fault": "sent back by the second judge: やる, for giving to a person, talks down",
+   "asked": 6
+  },
+  {
+   "word": "対策",
+   "fault": "sent back by the second judge: its English says 'as a', which the Japanese doesn't; sent back again: none of its three sentences has an English line that is clear by itself",
+   "shown": 1,
+   "asked": null,
+   "wrong": [
+    "問題",
+    "原因",
+    "理由"
+   ],
+   "wrong_means": {}
+  },
+  {
+   "word": "我が家",
+   "fault": "sent back by the second judge: its English is a saying; a wrong reading was that of a word far from it",
+   "asked": 6,
+   "wrong": [
+    "学校",
+    "会社",
+    "駅"
+   ],
+   "wrong_means": {},
+   "wrong_readings": [
+    "わかや",
+    "わがか",
+    "われがや"
+   ]
+  },
+  {
+   "word": "今朝",
+   "fault": "sent back by the second judge: 今夜 hardly stands with 見なかった",
+   "wrong": [
+    "昨日",
+    "昨夜",
+    "先週"
+   ],
+   "wrong_means": {}
+  },
+  {
+   "word": "いきなり",
+   "fault": "だんだん hardly goes with one turn of a taxi",
+   "wrong": [
+    "ゆっくり",
+    "やっと",
+    "また"
+   ]
+  },
+  {
+   "word": "どのくらい",
+   "fault": "いくら and いくつ hardly go with いたの",
+   "wrong": [
+    "いつ",
+    "どこ",
+    "何人"
+   ],
+   "wrong_means": {}
+  },
+  {
+   "word": "飛行機",
+   "fault": "a wrong reading was that of a word far from it",
+   "wrong_readings": [
+    "ひごうき",
+    "ひこき",
+    "ひぎょうき"
+   ]
+  },
+  {
+   "word": "近所",
+   "fault": "a wrong reading was that of a word far from it",
+   "wrong_readings": [
+    "きんしょ",
+    "ぎんじょ",
+    "ちかじょ"
+   ]
+  },
+  {
+   "word": "一日",
+   "fault": "a wrong reading was that of a word far from it",
+   "wrong_readings": [
+    "いちび",
+    "いにち",
+    "いちにぢ"
+   ]
+  },
+  {
+   "word": "怪我",
+   "fault": "a wrong reading was that of a word far from it",
+   "wrong_readings": [
+    "けか",
+    "げが",
+    "かいが"
+   ]
   }
  ]
 }

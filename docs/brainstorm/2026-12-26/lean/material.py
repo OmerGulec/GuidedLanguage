@@ -5,6 +5,8 @@ From `server/`, with this file's path:
 `... material.py cut BATCH NUMBER` reads the sorting (slippery.tsv) and writes words.md and words.json
 in the folder BATCH: the next words of the 2,000 without a page, with sentences and wrong readings
 chosen by rule. Batches may be cut ahead: a word or a kanji in one is left out of the next.
+`... material.py more BATCH WORD...` adds further sentences for those words, where none of theirs
+makes a fair question;
 `... material.py stale` names the pages whose sentences no longer hold their word in this pack."""
 
 import collections
@@ -161,13 +163,15 @@ class Library:
         )
         return hardest, len(self.texts[passage][0])
 
-    def by_rule(self, word: Word) -> list[Place]:
-        """Its sentences that hold it once and say its meaning in English, the best first."""
+    def by_rule(self, word: Word, had: frozenset[str] = frozenset()) -> list[Place]:
+        """Its sentences that hold it once and say its meaning in English, the best first; none
+        that it had before."""
         times = collections.Counter(place.passage for place in word.sentences)
         telling = [
             place
             for place in word.sentences
             if times[place.passage] == 1
+            and place.passage not in had
             and len(self.texts[place.passage][0]) >= 8
             and word.meaning & set(re.findall(r"[a-z']+", self.texts[place.passage][1].lower()))
         ]
@@ -319,6 +323,38 @@ def refiled(library: Library) -> set[str]:
     return found
 
 
+def listed(library: Library, places: list[Place]) -> list[dict[str, Any]]:
+    return [
+        {
+            "passage": place.passage,
+            "text": library.texts[place.passage][0],
+            "english": library.texts[place.passage][1],
+            "start": place.start,
+            "end": place.end,
+        }
+        for place in places
+    ]
+
+
+def as_line(number: int, sentence: dict[str, Any]) -> str:
+    text, start, end = sentence["text"], sentence["start"], sentence["end"]
+    return f"{number} {text[:start]}[{text[start:end]}]{text[end:]} | {sentence['english']}"
+
+
+def more(library: Library, folder: Path, spellings: list[str]) -> None:
+    """Further sentences for these words of a batch, after those they have."""
+    path = folder / "words.json"
+    batch = json.loads(path.read_text(encoding="utf-8"))
+    for word in (word for word in batch["words"] if word["word"] in spellings):
+        had = frozenset(sentence["passage"] for sentence in word["sentences"])
+        found = listed(library, library.by_rule(library.words[word["id"]], had))
+        print(f"## {word['word']} ({word['reading']}): {word['means']}")
+        for n, sentence in enumerate(found, len(word["sentences"]) + 1):
+            print(as_line(n, sentence))
+        word["sentences"] += found
+    write(path, json.dumps(batch, ensure_ascii=False, indent=1))
+
+
 def cut(library: Library, folder: Path, number: int) -> None:
     slippery = {}
     for line in (HERE / "slippery.tsv").read_text(encoding="utf-8").splitlines():
@@ -348,16 +384,7 @@ def cut(library: Library, folder: Path, number: int) -> None:
         plain = word.spelling not in slippery and len(ruled) > 1
         rest = sorted(word.sentences, key=lambda place: library.order(word, place))
         places = ruled[:FEW] if plain else library.varied(word, [*ruled, *rest])
-        sentences = [
-            {
-                "passage": place.passage,
-                "text": library.texts[place.passage][0],
-                "english": library.texts[place.passage][1],
-                "start": place.start,
-                "end": place.end,
-            }
-            for place in places
-        ]
+        sentences = listed(library, places)
         words.append(
             {
                 "id": word.id,
@@ -378,9 +405,7 @@ def cut(library: Library, folder: Path, number: int) -> None:
         read = "" if word.spelling == word.readings[0] else f" ({word.readings[0]})"
         page.append(f"## {word.spelling}{read}: {'; '.join(word.glosses[:4])}")
         page += [" ".join(marks)] if marks else []
-        for n, s in enumerate(sentences, 1):
-            text, start, end = s["text"], s["start"], s["end"]
-            page.append(f"{n} {text[:start]}[{text[start:end]}]{text[end:]} | {s['english']}")
+        page += [as_line(n, sentence) for n, sentence in enumerate(sentences, 1)]
         page.append("")
 
     kanji = [
@@ -455,10 +480,12 @@ def main() -> None:
             write_list(library())
         case ["cut", batch, number] if number.isdigit():
             cut(library(), HERE / batch, int(number))
+        case ["more", batch, *spellings] if spellings:
+            more(library(), HERE / batch, spellings)
         case ["stale"]:
             stale(library())
         case _:
-            sys.exit("usage: material.py list | cut BATCH NUMBER | stale")
+            sys.exit("usage: material.py list | cut BATCH NUMBER | more BATCH WORD... | stale")
 
 
 if __name__ == "__main__":

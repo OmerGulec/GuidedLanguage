@@ -40,9 +40,8 @@
 hook: Learning 漢字 (かんじ) gives you feelings: 感じる (かんじる), to feel.
 sentence: 何も[感じ]ないよ。 | I don't feel anything.
 wrong readings: しんじる、がんじる、ぞんじる
-wrong: 思う = to think; 信じる = to believe, to believe in; 考える = to think about
+wrong: 信じる = to believe, to believe in; 考える = to think about; 忘れる = to forget, to forget about
 mixed: 思う (おもう) to think: You 感じる the cold, a pain, somebody's eyes on you; you 思う an opinion or a guess.
-not 思い: 思う is for an opinion: 寒いと思いませんか, don't you think it's cold? The cold itself you 感じる.
 
 ## 帰る (かえる): to return, to come home
 hook: かえる is also a frog, so people carry a little frog charm to get home safe: 帰る (かえる).
@@ -63,13 +62,13 @@ mixed: ちゃん (ちゃん) ending for the name of a small child or a close fri
 ## いいえ (いいえ): no
 hook: いい is good. Put え on the end and it's a no: いいえ.
 sentence: [いいえ]、行きません。 | No, I'm not going.
-wrong: たぶん = probably, maybe; もちろん = of course, certainly; どうぞ = please, go ahead
+wrong: はい = yes, that is correct; たぶん = probably, maybe; すみません = I'm sorry, excuse me
 
 ## 信じる (しんじる): to believe, to believe in
 hook: 信 is a person 亻 next to their words 言: you believe what they say, 信じる (しんじる).
 sentence: 私も[信じ]てるよ。 | I also believe that.
 wrong readings: かんじる、じんじる、ぞんじる
-wrong: 疑う = to doubt, to distrust; 感じる = to feel, to sense; 覚える = to remember, memorize
+wrong: 疑う = to doubt, to distrust; 覚える = to remember, memorize; わかる = to understand
 
 ## 日 (か): day (after a number)
 hook: Count from two days to ten, ふつか, みっか, よっか… とおか: each one ends in 日 (か).
@@ -103,7 +102,7 @@ wrong: 毎日 = every day, daily; 毎週 = every week; 毎月 = every month, eac
 hook: 去 is to go away, as in 過去 (かこ), the past: the year that has gone, 去年 (きょねん).
 sentence: 私たちは[去年]ロンドンに行きました。 | We went to London last year.
 wrong readings: きょうねん、ぎょねん、さくねん
-wrong: 来年 = next year; 今年 = this year; 先月 = last month
+wrong: 今年 = this year; 先月 = last month; 先週 = last week, the week before
 
 ## 小説 (しょうせつ): novel, story
 hook: 小 small + 説 telling: 小説 (しょうせつ), a small telling that keeps you up all night.
@@ -113,9 +112,9 @@ wrong: 日記 = diary, journal; 手紙 = letter, note; 記事 = newspaper articl
 
 ## 気持ちいい (きもちいい): feels good, nice
 hook: 気持ち (きもち) feeling + いい good: the first minute in a hot bath, 気持ちいい (きもちいい).
-sentence: これ、[気持ちいい]！ | This feels good.
+sentence: 今日は風が[気持ちいい]ね。 | The wind feels great today.
 wrong readings: ぎもちいい、きもうちいい
-wrong: 気持ち悪い = unpleasant, revolting; 冷たい = cold (to the touch); うるさい = noisy
+wrong: かっこいい = attractive, good-looking; かわいい = cute, pretty; 気持ち悪い = unpleasant, revolting
 
 ## 宿題 (しゅくだい): homework, assignment
 hook: 宿 a place to stay the night, 題 a question: 宿題 (しゅくだい) comes home with you and stays the night.
@@ -137,7 +136,7 @@ wrong: クッキー = cookie, biscuit; アイス = ice cream; ケーキ = cake
 ## 飛行機 (ひこうき): airplane, plane
 hook: 飛 fly + 行 go + 機 machine: the machine that goes flying, 飛行機 (ひこうき).
 sentence: その[飛行機]は東京からイタリアへ行くところである。 | The plane is on the way from Tokyo to Italy.
-wrong readings: せんぷうき、ひごうき、ひこき
+wrong readings: ひごうき、ひこき、ひぎょうき
 wrong: 電車 = train, electric train; 船 = ship, boat; バス = bus
 
 ## チーズ (チーズ): cheese
@@ -167,20 +166,20 @@ not 育つ: 育つ is what children do by themselves, with no を. The mother �
 ## 近所 (きんじょ): neighbourhood
 hook: 近 near + 所 place, as in 場所 (ばしょ): the places near home, 近所 (きんじょ).
 sentence: 彼女の家は私の家の[近所]です。 | Her house is in the neighborhood of mine.
-wrong readings: ばしょ、きんしょ、ぎんじょ
+wrong readings: きんしょ、ぎんじょ、ちかじょ
 wrong: 田舎 = the countryside; 都会 = city; 遠く = a place far away
 mixed: 近く (ちかく) near, close by: 近所 is a neighbourhood, mostly the one round a home; 近く is near anything at all, a station or a lamp.
 
 ## 一日 (いちにち): one day
 hook: いち, one, + にち, the day of 毎日 (まいにち), every day: 一日 (いちにち).
 sentence: [一日]でこの本を読み終えたんだって。 | He finished reading the book in a single day.
-wrong readings: いっしゅん、いぢにち、いちにぢ
+wrong readings: いちび、いにち、いちにぢ
 wrong: 一週間 = one week; 一年 = one year; 一時間 = one hour
 mixed: 一日 (ついたち) the 1st of the month: Written the same: いちにち is how long, one day; ついたち is which day, the 1st.
 
 ## 基本 (きほん): basics, fundamentals
 hook: 本 is a tree 木 with a line across its root, 基 is a base. Start down there: 基本 (きほん), the basics.
-sentence: [基本]から始めなさい。 | Start with the basics.
+sentence: [基本]ですよね。それが一番大事ですし。 | Those are the basics, aren't they? And they're the most important thing.
 wrong readings: もとほん、きぼん、ぎほん
 wrong: 応用 = (practical) application; 結論 = conclusion; 詳細 = details, particulars
 
@@ -217,7 +216,7 @@ not 見える: 見える can't have 彼を before it: it would be 彼が見え�
 ## こちらこそ (こちらこそ): likewise, I'm the one who should say so
 hook: こちら is this side, so me, and こそ underlines it: I'm the one who should say so.
 sentence: [こちらこそ]、私もお会いできてよかったです。 | Likewise, it was nice to meet you.
-wrong: はじめまして = nice to meet you; おめでとう = congratulations; ごめんなさい = I'm sorry, my apologies
+wrong: 本当に = really, truly; いつも = always, usually; 大丈夫 = all right, OK, no thanks, I'm fine
 
 ## 間違う (まちがう): to be wrong, to make a mistake
 hook: 間 (ま) a gap + 違う (ちがう) to differ: a gap between you and the right answer, 間違う (まちがう).
@@ -266,7 +265,7 @@ wrong: 帽子 = hat, cap; 眼鏡 = glasses; 手袋 = glove, mitten
 
 ## いかが (いかが): how, how about (polite)
 hook: The waiter's どう: お茶はいかがですか, how about some tea?
-sentence: 日本は[いかが]ですか。 | How do you like Japan?
+sentence: コーヒーもう一杯[いかが]ですか。 | How about another cup of coffee?
 wrong: どこ = where; いくら = how much (money); いつ = when
 
 ## どうやって (どうやって): how, in what way
@@ -299,8 +298,8 @@ wrong: 仕事 = work, job; 病気 = illness, disease; 誕生日 = birthday
 ## 野球 (やきゅう): baseball
 hook: 野 field + 球 ball: the ball game out in the field, 野球 (やきゅう).
 sentence: [野球]をしますか？ | Do you play baseball?
-wrong readings: やさい、やぎゅう、やきゅ
-wrong: サッカー = soccer, (association) football; テニス = tennis; 卓球 = table tennis, ping-pong
+wrong readings: やぎゅう、やきゅ、のきゅう
+wrong: 卓球 = table tennis, ping-pong; 相撲 = sumo (wrestling); 柔道 = judo
 
 ## 戦争 (せんそう): war
 hook: 戦う (たたかう) to fight + 争う (あらそう) to compete: fighting twice over, 戦争 (せんそう), war.
@@ -326,7 +325,7 @@ wrong: 靴下 = socks; 帽子 = hat, cap; 鞄 = bag, satchel
 ## ジャンル (ジャンル): genre, category
 hook: French 'genre', said the Japanese way: ジャンル.
 sentence: 歴史小説はとても人気の高い[ジャンル]でした。 | The historical novel was a very popular genre.
-wrong: 歌手 = singer; バンド = band; アルバム = album
+wrong: 歌手 = singer; 時代 = period, epoch; バンド = band
 
 ## どんどん (どんどん): more and more, quickly
 hook: どんどん is also the beat of a big drum, and it doesn't let up: more and more, faster.
@@ -345,13 +344,13 @@ wrong: お母さん = mother, mom; お兄さん = older brother; 先生 = teache
 hook: 今 this + 朝 morning, melted down to two kana: 今朝 (けさ).
 sentence: [今朝]は何を食べたんだい？ | What did you eat this morning?
 wrong readings: こんや、けざ、げさ
-wrong: 昨日 = yesterday; 昨夜 = last night; 今夜 = this evening, tonight
+wrong: 昨日 = yesterday; 昨夜 = last night, yesterday evening; 先週 = last week, the week before
 
 ## お疲れ様 (おつかれさま): thanks for your work
 hook: 疲れ (つかれ) is tiredness, politely wrapped in お and 様 (さま): you must be tired, so thank you.
-sentence: 私もです！[お疲れ様]です。。 | Me too! Good work today...
+sentence: 今日も[お疲れ様]です！ | Good work again today!
 wrong readings: おつうかれさま、おづかれさま、おつがれさま
-wrong: ごちそうさま = thank you (for the meal); 残念 = too bad, a shame; 失礼 = rude, excuse me
+wrong: ごちそうさま = thank you (for the meal); 残念 = too bad, a shame; 大変 = hard, tough, terrible
 
 ## 払う (はらう): to pay
 hook: First fill your 腹 (はら), your belly; then 払う (はらう), pay.
@@ -373,7 +372,7 @@ wrong: 中学校 = junior high school; 小学校 = primary school; 大学 = univ
 hook: 全 all + 力 strength, the りょく of 努力 (どりょく): nothing held back, 全力 (ぜんりょく).
 sentence: 彼は仕事に[全力]を尽くした。 | He directed all his energy to his business.
 wrong readings: どりょく、ぜんりょうく、ぜんりょぐ
-wrong: 努力 = effort, exertion; 体力 = physical strength; 実力 = real ability
+wrong: 両手 = both hands, both arms; 片手 = one hand; 一人 = one person, alone
 
 ## 暇 (ひま): free time, free, not busy
 hook: With enough 暇 (ひま) you could walk right across the ヒマラヤ, the Himalayas.
@@ -384,7 +383,7 @@ wrong: 場所 = place, location; 元気 = energy, good spirits; 理由 = reason,
 ## しんどい (しんどい): tired, worn out; tough
 hook: Sore shins, and the top still an hour away: しんどい, しんどい.
 sentence: [しんどかっ]たから、家に帰ったの。 | I was tired, so I went home.
-wrong: 楽しい = enjoyable, fun; 眠い = sleepy, drowsy; 怖い = scary, scared
+wrong: 楽しい = enjoyable, fun; 忙しい = busy, occupied; 眠い = sleepy, drowsy
 
 ## やっと (やっと): finally, at last
 hook: Say them in this order: やっと, at last, and then やった, I did it!
@@ -406,9 +405,9 @@ wrong: 冗談 = joke, jest; 嘘 = lie, fib; 大声 = loud voice
 
 ## 対策 (たいさく): countermeasure, steps against something
 hook: 対 against + 策 a plan: what you do against the heat is 暑さ対策 (あつさたいさく).
-sentence: それが一番の[対策]なのかもです。暑さもすごいですし。 | That may be the best measure. The heat is awful, too.
+sentence: それだけでは、抜本的[対策]にはならない。 | That alone isn't a drastic measure.
 wrong readings: たいおう、たいざく、たいさぐ
-wrong: 問題 = problem, question (in a test); 会議 = meeting, conference; 情報 = information, news
+wrong: 問題 = problem, question (in a test); 原因 = cause, origin; 理由 = reason, grounds
 
 ## 休日 (きゅうじつ): holiday, day off
 hook: 休 rest + 日 day, and the day is じつ here: 休日 (きゅうじつ), a day for resting.
@@ -419,7 +418,7 @@ wrong: 平日 = weekday; 誕生日 = birthday; 日曜日 = Sunday
 ## どのくらい (どのくらい): how long, how far, how big
 hook: どの which + くらい about: about which size, which distance, which time? どのくらい.
 sentence: ニューヨークからロンドンまで、[どのくらい]ありますか。 | How far is it from New York to London?
-wrong: いくら = how much (money); いくつ = how many; how old; いつ = when
+wrong: いつ = when; どこ = where; 何人 = how many people
 mixed: いくら (いくら) how much (money): いくら asks a price; どのくらい asks about time, distance, size, anything you can measure.
 mixed: いくつ (いくつ) how many; how old: いくつ counts: how many apples, how many years old. どのくらい measures.
 
@@ -432,7 +431,7 @@ wrong: 円 = yen; ユーロ = euro; ポンド = pound
 hook: 満 full + 足, the 'enough' of 足りる (たりる): full, and it was enough, 満足 (まんぞく).
 sentence: [満足]しています。 | I'm satisfied.
 wrong readings: ふそく、まんぞうく、まんそく
-wrong: 不満 = dissatisfaction; 心配 = worry, concern; 残念 = too bad, a shame
+wrong: 感謝 = thanks, gratitude; 集中 = concentration; 失望 = disappointment
 
 ## 眠い (ねむい): sleepy, drowsy
 hook: An eye 目 on the left, and it keeps falling shut: 眠い (ねむい).
@@ -450,7 +449,7 @@ wrong: 日本語 = Japanese (language); 外国人 = foreigner; アメリカ人 =
 hook: 話 talk + 題 topic, the だい of 宿題 (しゅくだい): what the talk is about, 話題 (わだい).
 sentence: 新しい[話題]が出た。 | A new topic came up in conversation.
 wrong readings: わたい、わだん、はなだい
-wrong: 会話 = conversation; 事件 = incident, case; 計画 = plan, project
+wrong: 計画 = plan, project; 事件 = event, affair; 場所 = place, location
 
 ## ジム (ジム): gym, gymnasium
 hook: The man's name Jim is ジム too. So ジムはジムにいる: Jim's at the gym.
@@ -461,7 +460,7 @@ wrong: プール = (swimming) pool; 図書館 = library; 公園 = (public) park
 hook: The ちゃ of お茶 (おちゃ) is the 'cha' of chai: the same word, but no milk in this one.
 sentence: この[お茶]美味しい。 | This tea tastes good.
 wrong readings: おぢゃ、おゆ、おちょ
-wrong: コーヒー = coffee; 水 = water; ジュース = juice
+wrong: 水 = water; 牛乳 = (cow's) milk; お酒 = alcohol, sake
 
 ## プール (プール): (swimming) pool
 hook: The one you swim in. The pool you play with a cue is ビリヤード.
@@ -481,14 +480,14 @@ wrong: 中学生 = junior high school student; 高校生 = senior high school st
 ## 洗う (あらう): to wash, to cleanse
 hook: Water 氵 on the left: 洗う (あらう), to wash. A hand 扌 on the left: 払う (はらう), to pay.
 sentence: 車、[洗わ]なきゃ。 | I need to wash my car.
-wrong readings: はらう、ならう、かまう
-wrong: 払う = to pay; 売る = to sell; 買う = to buy, to purchase
+wrong readings: はらう、ならう、わらう
+wrong: 上げる = to give, to raise, lift; 見せる = to show; 拭く = to wipe, to dry
 
 ## 感謝 (かんしゃ): thanks, gratitude
 hook: 感 feel + 謝, the kanji of 謝る (あやまる), to apologise. In 感謝 (かんしゃ) it's thanks you feel.
 sentence: ありがとう。[感謝]してます。 | Thanks. I appreciate it.
 wrong readings: かんどう、かんじゃ、がんしゃ
-wrong: 謝罪 = apology; 感動 = being deeply moved; 心配 = worry, concern
+wrong: 謝罪 = apology; 尊敬 = respect, esteem; 感動 = being deeply moved
 
 ## 一気に (いっきに): in one go
 hook: 'イッキ! イッキ!' they shout, and the glass is emptied in one go: 一気に (いっきに).
@@ -537,8 +536,8 @@ wrong: ありがとう = thank you, thanks; さようなら = goodbye; おめで
 ## 我が家 (わがや): my home, our home
 hook: 我が (わが), 'my' the way a king says it, + 家 (や) house: 我が家 (わがや), where I'm the king.
 sentence: ようこそ、[我が家]へ。 | Welcome to our home.
-wrong readings: けが、わかや、かじ
-wrong: 学校 = school; 旅行 = travel, trip; 会社 = company, corporation
+wrong readings: わかや、わがか、われがや
+wrong: 学校 = school; 会社 = company, corporation; 駅 = railway station
 
 ## 夕飯 (ゆうはん): evening meal, dinner
 hook: 夕 evening, as in 夕方 (ゆうがた), + 飯 meal: 夕飯 (ゆうはん), dinner.
@@ -554,14 +553,14 @@ wrong: 野球 = baseball; テニス = tennis; ゴルフ = golf
 ## あの人 (あのひと): that person, he or she
 hook: あの that, over there, + 人 (ひと) person: not beside me, not beside you, あの人 (あのひと).
 sentence: [あの人]を知っていますか？ | Do you know that person?
-wrong readings: しゅじん、あのうひと、あのびと
-wrong: 君 = you; みんな = everyone; 先生 = teacher
+wrong readings: あのにん、あのじん、あのびと
+wrong: この人 = this person; あの子 = that child, that kid; 先生 = teacher
 
 ## 癒す (いやす): to heal, to cure
 hook: 'いや!', no!, you tell the pain, and it goes: 癒す (いやす), to heal.
-sentence: 時が彼女の悲しみを[癒し]た。 | Time cured her of her sorrow.
+sentence: はい、疲れを[癒し]たいです。 | Yes, I want to recover from my fatigue.
 wrong readings: なおす、いたす、ゆす
-wrong: 騙す = to trick, to cheat; 残す = to leave behind; 許す = to forgive, to allow
+wrong: 変える = to change, to alter; 隠す = to hide, to conceal; 増やす = to increase, to add to
 
 ## 年 (とし): year, age
 hook: 今年 (ことし) is this year. Take away the こ and you have 年 (とし).
@@ -578,13 +577,13 @@ wrong: 犬 = dog; 猫 = cat; 鳥 = bird
 hook: 感 feel + 動 move: what you feel when something moves you, 感動 (かんどう).
 sentence: 私はこの映画に[感動]した。 | I was moved by this movie.
 wrong readings: かんしゃ、かんとう、かんど
-wrong: 緊張 = being nervous, tension; 感謝 = thanks, gratitude; 心配 = worry, concern
+wrong: 心配 = worry, concern; 感謝 = thanks, gratitude; 失望 = disappointment
 
 ## 今夜 (こんや): this evening, tonight
 hook: Noodles tonight: 今夜 (こんや), ラーメン屋 (ラーメンや). It rhymes.
 sentence: [今夜]、何食べる？ | What are we going to eat tonight?
 wrong readings: けさ、ごんや、こんご
-wrong: 昨夜 = last night; 明日 = tomorrow; 週末 = weekend
+wrong: 明日 = tomorrow; 週末 = weekend; 午後 = afternoon, p.m.
 mixed: 今晩 (こんばん) this evening, tonight: Both are tonight, and nearly always either will do. 今晩 is the one inside こんばんは.
 mixed: 昨夜 (さくや) last night: 今夜 is the night of today; 昨夜 is the one before it.
 
@@ -599,7 +598,7 @@ mixed: 結構 (けっこう) quite, pretty: 結構 is lighter, for chatting, and
 ## 怪我 (けが): injury, wound
 hook: Drop a keg on your foot: 怪我 (けが), an injury.
 sentence: 何やっててそんな[怪我]したの？ | What were you doing to get that injury?
-wrong readings: わがや、けか、げが
+wrong readings: けか、げが、かいが
 wrong: 病気 = illness, disease; 風邪 = a cold; 事故 = accident
 
 ## そうめん (そうめん): sōmen, very thin white noodles
@@ -637,22 +636,21 @@ not 無くなり: The same sound, but 無 is for things that get lost or run out
 ## すっごい (すっごい): amazing, so, really
 hook: すごい with a run-up: hold it at the っ, then let go. すっ… ごい!
 sentence: トムのこと、[すっごく]心配だったんだ。 | I was really worried about Tom.
-wrong: ちょっと = a little; まあまあ = so-so, passable; たぶん = probably, maybe
+wrong: まあまあ = so-so, passable; たぶん = probably, maybe; やっぱり = as I thought, after all
 
 ## いきなり (いきなり): abruptly, suddenly
 hook: No time even for an 息 (いき), a breath: いきなり, and there it is.
 sentence: 彼が[いきなり]、目の前に出てきたの。 | He suddenly appeared in front of me.
-wrong: ゆっくり = slowly, without hurrying; だんだん = gradually; また = again, also
+wrong: ゆっくり = slowly, without hurrying; やっと = finally, at last; また = again, also
 mixed: 急に (きゅうに) suddenly: 急に is mostly for a quick change, 急に寒くなった; いきなり for a thing done with no warning.
 mixed: 突然 (とつぜん) suddenly: 突然 only says that nobody expected it; いきなり often adds that a step was skipped: no knock, no hello.
 
 ## きっかけ (きっかけ): what sets something off, a start
 hook: The kick that gets it all going: きっかけ.
 sentence: 英会話を始めた[きっかけ]は何ですか？ | What made you start conversing in English?
-wrong: 理由 = reason; 結果 = result; 目的 = purpose, goal
+wrong: 予定 = plans, arrangement; 約束 = promise, plans to meet; 夢 = dream
 mixed: 理由 (りゆう) reason: 理由 tells you why; きっかけ tells you what set it off, that one day.
 mixed: 機会 (きかい) chance, opportunity: 機会 is a chance you can take or miss; きっかけ is what got a thing going.
-not 理由: That would be the real reason. The English speaks of where it started.
 
 ## りんご (りんご): apple
 hook: Ringo Starr, whose band called its company Apple: りんご.
@@ -673,6 +671,6 @@ wrong: にんじん = carrot; じゃがいも = potato; 玉ねぎ = onion
 ## あそこ (あそこ): over there, that place
 hook: ここ by me, そこ by you, あそこ away from us both: a longer word for further off.
 sentence: [あそこ]で何をしていたの？ | What were you doing down there?
-wrong: ここ = here, this place; どこ = where; 海外 = abroad
+wrong: ここ = here, this place; 外 = outside, exterior; 駅 = railway station
 mixed: そこ (そこ) there (near you): そこ is near the one you talk to, or was just mentioned; あそこ is away from you both.
 mixed: ここ (ここ) here, this place: ここ is where the speaker is; あそこ is away from both of you.

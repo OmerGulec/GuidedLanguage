@@ -94,7 +94,8 @@ Making a batch, from `server/`, each `uv run python` with the script's path in `
 2. `material.py cut BATCH NUMBER` takes the next words without a page, with sentences and wrong readings chosen by rule. Batches can be cut ahead and written side by side.
 3. An agent writes `written.json` from `brief.md` and the batch's `words.md`, and runs `build.py BATCH`, which names the faults a script can find.
 4. A new agent follows `check.md`: it answers the gap questions blind, naming every choice it could accept, then checks the rest and writes `corrections.json`. It can't be dropped.
-5. `build.py BATCH` again takes the corrections in and compares the blind answers with the key; what is left is read here. `build.py BATCH keep` writes the pages the app reads, and refuses while there is a fault.
+5. Two more agents, each by itself, follow `fair.md` with the batch's `judge.md`: must a learner know the word to find the answer? They write `fair.json` and `fair-b.json`. Neither wrote the questions nor answered them.
+6. `build.py BATCH` again takes the corrections in, compares the blind answers with the key and names what a judge sent back. Each of those gets another sentence or other choices in `corrections.json`, or `asked` null where none is fair (`material.py more BATCH WORD...` lists further sentences). The script then puts the changed ones again, in `questions-2.md` and `judge-2.md`, for agents that haven't seen them, and so on until none is left; what they pass is read here. `build.py BATCH keep` writes the pages the app reads, and refuses while there is a fault or a question that wasn't answered blind as meant and passed by both judges as it now stands.
 
 **The run** (26 December 2026). Ten batches, 907 words; with the trials 993 words have a page, and 586 kanji a card. Of 868 gap questions 864 were answered blind as meant; three could take a second word (そう beside こう) and were given other words or another sentence, and one had no such word in its sentence and is left out. The checkers wrote about 140 corrections: a wrong meaning that was right too, a line that tells two words apart but isn't always true, a hook that taught a long vowel for a short one. A writer took about 150,000 tokens for 100 words and a checker as many. All of it, with the rework before it, took 59 points of a 5-hour limit and 9 of the week's.
 
@@ -127,6 +128,14 @@ Begun on 26 December, in the evening, on a pack built elsewhere: without the 2,2
 What changed in `material.py`: a word's sentences differ from one another (two that share half their other words are one), so nearly every word has a fair gap; lines from chats and stories fill in where Tatoeba runs out; sentences in the spelling taught come first; a word met nearly only in stories (魔王, or 静音, a name) waits; a wrong reading comes from a word that shares a kanji or is a slip, and else the writer gives it.
 
 **Batch `words-11`:** 104 words, 33 kanji cards, 101 hooks, 102 gap questions. Answered blind, all 102 as meant and no second answer accepted. The checker corrected 2 lines. Read through here, 33 words had a wrong reading that gave itself away (毎年: じゆう), chosen by the script as in every batch before: replaced, and the script no longer does it. The pages of the first 1,000 still have such readings. The writer took 285,000 tokens and the checker 201,000, about 4,700 a word together, against 3,000 in the first run.
+
+**The judges** (the same evening). The owner read nine of the 102 and asked why 基本のキ was weak, then: "i will give the yes if the process catches things like that". Blind answers show that a question has one right answer, not that a learner must know the word to find it. So steps 5 and 6 above. What came of it on this batch:
+- The first judge, not told which were known to be weak, sent back 34 of 102, among them the three named to the owner (基本, トマト, 日本語). A second, given what it had passed, the mended ones and eight known weak ones mixed in, found all eight and 12 more. One judge misses what another sees, so there are two.
+- In all 43 of the 102 were sent back, by their main fault: a wrong word that falls out by itself 15 (来年 with いました), a loanword 14, an odd sentence or English 6, given away 4, a set phrase 4. Seven more were changed here, three of them because two of the wrong words could be sounded out, which `build.py` now refuses.
+- 83 are left, 31 of them changed, each answered blind as meant and passed by both. 19 have no gap question now: 15 loanwords, and 実, そうめん, 対策 and あの人, for which no sentence was fair. Whether loanwords should have one is the owner's to say.
+- The six agents took 807,000 tokens, but one that reads 14 questions takes 118,000, nearly all of it its start: so judge 200 or more at a time.
+
+The 922 gap questions of the first 993 words have not been through this. 30 of them have an answer in katakana, and in 17 two wrong words can be sounded out; the rest only a judge can tell.
 
 ## Where the rest could come from
 

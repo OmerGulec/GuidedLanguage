@@ -2,16 +2,21 @@
 (words.json), and makes the app's pages from it.
 
 From `server/`, with this file's path: `... build.py BATCH` names the faults a script can find and
-writes what the checker reads: questions.md, the gap questions without their answers (key.json), and
-review.md, all else a learner would see. What the checker corrected (corrections.json) is taken in,
-and its blind answers (blind.json) are held against the key. `... build.py BATCH keep` writes the pages
-into `content/ja/`, if nothing is wrong, but for a word whose correction says why it is `left_out`."""
+writes what the others read: questions.md, the gap questions without their answers (key.json),
+review.md, all else a learner would see, and judge.md, the same questions with their answers and
+meanings. What the checker corrected (corrections.json) is taken in, its blind answers (blind.json)
+are held against the key, and what either judge sends back (fair.json, fair-b.json) is named. A
+question that is changed after that is asked and judged again, in questions-2.md, judge-2.md and so on.
+`... build.py BATCH keep` writes the pages into `content/ja/`, if nothing is wrong and every
+question was answered blind as meant and judged fair by both as it now stands, but for a word whose
+correction says why it is `left_out`."""
 
 import json
 import random
 import re
 import sqlite3
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +30,12 @@ from to_app import CONTENT, analysed_accent, keep_kanji, mixed_up, write  # noqa
 KANJI = material.KANJI
 LONGEST_HOOK = 26
 FEWEST_WRONG, MOST_WRONG = 2, 3
+# Two agents judge every question, each by itself: either finds some that the other passes.
+JUDGES = ("fair.json", "fair-b.json")
+# A wrong word all in katakana is ruled out by sounding it out, where the English doesn't have it.
+SOUNDED_OUT = re.compile(r"[ァ-ヶー]+")
+# What was written for each word, with its page, by the word's id.
+Words = dict[str, tuple[dict[str, Any], dict[str, Any]]]
 
 
 class Dictionary:
@@ -104,6 +115,8 @@ def gap(
     forms = mine.get("forms", mine["wrong"])
     if len(forms) != len(mine["wrong"]):
         faults.append("forms and wrong differ in number")
+    if len([form for form in forms if not SOUNDED_OUT.fullmatch(form)]) < FEWEST_WRONG:
+        faults.append(f"fewer than {FEWEST_WRONG} wrong words that can't be sounded out")
     if len({answer, *forms}) != len(forms) + 1:
         faults.append("a choice is offered twice in the gap")
     why = mine.get("why", {})
@@ -146,7 +159,11 @@ def page(
             faults.append(f"{other} is the word itself")
         else:
             wrong_meanings.append(found.means)
-    faults += [f"a meaning is cut short: {m}" for m in (means, *wrong_meanings) if m.count("(") != m.count(")")]
+    faults += [
+        f"a meaning is cut short: {m}"
+        for m in (means, *wrong_meanings)
+        if m.count("(") != m.count(")")
+    ]
     if len({means, *wrong_meanings}) != len(wrong_meanings) + 1:
         faults.append(f"two choices mean the same: {means} / {' / '.join(wrong_meanings)}")
 
@@ -198,28 +215,145 @@ def review(words: list[Any], written: dict[str, Any], pages: list[Any]) -> str:
     return "\n".join(lines)
 
 
-def write_questions(folder: Path, words: list[Any], pages: list[Any]) -> int:
-    """The gap questions in no order, and their answers apart."""
-    chance = random.Random(folder.name)
-    questions = []
-    for word, made in zip(words, pages, strict=True):
+@dataclass(frozen=True)
+class Question:
+    """A gap question as it is put: a change of its sentence or of a choice makes it another."""
+
+    line: str
+    choices: frozenset[str]
+    answer: str
+
+
+@dataclass
+class Round:
+    """Questions that were put together, by their numbers, with what came back."""
+
+    number: int
+    questions: dict[str, Question]
+    blind: dict[str, list[str]] | None
+    # From each of the two judges, by the name of the file.
+    fair: dict[str, dict[str, Any] | None]
+
+
+def in_round(name: str, number: int) -> str:
+    """The name of a file of that round: blind.json, then blind-2.json."""
+    stem, ending = name.split(".")
+    return name if number == 1 else f"{stem}-{number}.{ending}"
+
+
+def read(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def rounds(folder: Path) -> list[Round]:
+    found = []
+    while (asked := folder / in_round("questions.md", len(found) + 1)).exists():
+        number = len(found) + 1
+        key = read(folder / in_round("key.json", number))
+        questions = {}
+        for row in asked.read_text(encoding="utf-8").splitlines():
+            n, rest = row.split(". ", 1)
+            line, choices = rest.rsplit(" | ", 1)
+            questions[n] = Question(line, frozenset(choices.split(" / ")), key[n])
+        blind = read(folder / in_round("blind.json", number))
+        fair = {name: read(folder / in_round(name, number)) for name in JUDGES}
+        found.append(Round(number, questions, blind, fair))
+    return found
+
+
+def questions_now(words: list[Any], written: dict[str, Any], pages: list[Any]) -> dict[str, Any]:
+    """The gap question of each word that has one, by the word's id."""
+    now = {}
+    for word, mine, made in zip(words, written["words"], pages, strict=True):
         asked = made["gap"]
-        if asked is None:
+        if asked is None or "left_out" in mine:
             continue
         sentence = next(s for s in word["sentences"] if s["passage"] == asked["passage"])
         text = sentence["text"]
-        forms = [asked["answer"], *(o["form"] for o in asked["others"])]
-        chance.shuffle(forms)
         blank = f"{text[: asked['start']]}＿＿{text[asked['end'] :]}"
-        questions.append(
-            (f"{blank} | {sentence['english']} | {' / '.join(forms)}", asked["answer"])
-        )
-    chance.shuffle(questions)
-    lines = [f"{n}. {question}" for n, (question, _) in enumerate(questions, 1)]
-    key = {str(n): answer for n, (_, answer) in enumerate(questions, 1)}
-    material.write(folder / "questions.md", "\n".join(lines))
-    material.write(folder / "key.json", json.dumps(key, ensure_ascii=False))
-    return len(questions)
+        choices = frozenset([asked["answer"], *(o["form"] for o in asked["others"])])
+        now[made["id"]] = Question(f"{blank} | {sentence['english']}", choices, asked["answer"])
+    return now
+
+
+def standing(question: Question, asked: list[Round]) -> list[str]:
+    """What is still wrong with a question as it now stands: nothing, once it was answered blind
+    as meant and both judges found it fair. The last time each was done counts."""
+    wrong = {"blind": "not answered", **{judge: "not judged" for judge in JUDGES}}
+    for one in asked:
+        for n in (n for n, put in one.questions.items() if put == question):
+            if one.blind is not None:
+                answered = one.blind.get(n)
+                wrong["blind"] = "" if answered == [question.answer] else f"answered {answered}"
+            for judge, verdicts in one.fair.items():
+                if verdicts is not None and n in verdicts:
+                    said = verdicts[n]
+                    faults = {} if said == "fair" else said
+                    wrong[judge] = "; ".join(f"{fault}: {why}" for fault, why in faults.items())
+    return [f"{who}: {what}" for who, what in wrong.items() if what]
+
+
+def put(folder: Path, number: int, ids: list[str], now: dict[str, Any]) -> None:
+    """Writes the questions of a round, in no order, and their answers apart."""
+    chance = random.Random(folder.name if number == 1 else f"{folder.name} {number}")
+    ids = [*ids]
+    chance.shuffle(ids)
+    lines, key = [], {}
+    for n, question in enumerate((now[id] for id in ids), 1):
+        choices = sorted(question.choices)
+        chance.shuffle(choices)
+        lines.append(f"{n}. {question.line} | {' / '.join(choices)}")
+        key[str(n)] = question.answer
+    material.write(folder / in_round("questions.md", number), "\n".join(lines))
+    material.write(folder / in_round("key.json", number), json.dumps(key, ensure_ascii=False))
+
+
+def for_judge(folder: Path, one: Round, now: dict[str, Any], words: Words) -> None:
+    """The questions of a round by the same numbers, with their answers and all meanings."""
+    by_question = {question: id for id, question in now.items()}
+    lines = []
+    for n, question in one.questions.items():
+        if question not in by_question:
+            continue
+        mine, made = words[by_question[question]]
+        reading = f" ({made['reading']})" if made["reading"] != made["word"] else ""
+        mixed = {m["word"] for m in made["mixed"]}
+        others = zip(mine["wrong"], made["gap"]["others"], made["wrong_meanings"], strict=False)
+        wrong = [
+            f"{'⇄ ' if other in mixed else ''}{gap['form']} = {meaning}"
+            for other, gap, meaning in others
+        ]
+        lines += [
+            f"## {n}. {question.line}",
+            f"right: {question.answer}, from {made['word']}{reading}: {made['means']}",
+            f"wrong: {'; '.join(wrong)}",
+            "",
+        ]
+    material.write(folder / in_round("judge.md", one.number), "\n".join(lines))
+
+
+def ask(folder: Path, now: dict[str, Any], words: Words) -> list[str]:
+    """Puts the questions that nobody has seen as they now stand, and says what is left to do."""
+    asked = rounds(folder)
+    if asked and asked[-1].blind is None and not any(asked[-1].fair.values()):
+        asked.pop()
+    new = [id for id, q in now.items() if not any(q in one.questions.values() for one in asked)]
+    if new:
+        put(folder, len(asked) + 1, new, now)
+        print(f"{len(new)} gap questions put in {in_round('questions.md', len(asked) + 1)}")
+    asked = rounds(folder)
+    for one in asked:
+        if None in one.fair.values():
+            for_judge(folder, one, now, words)
+        for name, came_back in {"blind.json": one.blind, **one.fair}.items():
+            if came_back is None:
+                print(f"round {one.number}: no {in_round(name, one.number)} yet")
+    left = []
+    for id, question in now.items():
+        if wrong := standing(question, asked):
+            left.append(f"{words[id][1]['word']}: {' / '.join(wrong)}")
+    print(f"{len(now) - len(left)} of {len(now)} gap questions answered blind as meant and fair")
+    return left
 
 
 def keep(folder: Path, written: dict[str, Any], pages: list[Any]) -> None:
@@ -260,23 +394,16 @@ def main(folder: Path, keeping: bool) -> None:
             faults += [f"{word['word']}: {fault}" for fault in found]
         pages.append(made)
 
+    now = questions_now(chosen["words"], written, pages)
+    by_id = {made["id"]: (mine, made) for mine, made in zip(written["words"], pages, strict=True)}
+    left = ask(folder, now, by_id)
     if keeping:
-        if faults:
-            sys.exit("\n".join(["not kept:", *faults]))
+        if faults or left:
+            sys.exit("\n".join(["not kept:", *faults, *left]))
         keep(folder, written, pages)
         return
     material.write(folder / "review.md", review(chosen["words"], written, pages))
-    blind = folder / "blind.json"
-    if blind.exists():
-        # The questions stay as they were answered.
-        key = json.loads((folder / "key.json").read_text(encoding="utf-8"))
-        answers = json.loads(blind.read_text(encoding="utf-8"))
-        missed = {n: answers.get(n) for n, right in key.items() if answers.get(n) != [right]}
-        print(f"blind: {len(key) - len(missed)} of {len(key)} as meant")
-        for n, answer in missed.items():
-            print(f"  {n}: meant {key[n]}, answered {answer}")
-    else:
-        print(write_questions(folder, chosen["words"], pages), "gap questions")
+    print("\n".join(left))
     hooks = sum(bool(made["hook"]) for made in pages)
     print("\n".join([f"{len(pages)} words, {hooks} hooks, {len(faults)} faults", *faults]))
 

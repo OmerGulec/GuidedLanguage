@@ -13,7 +13,9 @@ gap with that English, not only the best one. Write `blind.json`: `{"1": ["冬"]
 - a meaning under `wrong` that would be a fair translation of the word, or is not what that word means;
 - a sentence whose English misleads about the word;
 - a gap that asks for another meaning than the page gives, or in nearly the same sentence as the page's: take another listed in `words.md` (`asked`, by its number, with `answer` and
-  `forms`), or null where none is fair.
+  `forms`), or null where none is fair;
+- a gap whose answer comes from a set phrase, or from the rest of the sentence, and not from the word. Another agent judges every gap for this by `fair.md`; name what you see, and make sure that what
+  you change would pass there.
 
 Then read `written.json`, `words.md` only where you need a sentence, and write `corrections.json`: for each fault, and for each question where you accepted more than one choice or none, the word with only the fields that change, in
 the format of `brief.md`, and the fault in a few words. A list or an object is replaced whole. Taking other wrong words means `wrong`, and `forms` where it has them. Where a wrong word is good but the meaning given for it is not,

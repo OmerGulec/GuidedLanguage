@@ -13,9 +13,9 @@
    "ぞんじる"
   ],
   "wrong_meanings": [
-   "to think",
    "to believe, to believe in",
-   "to think about"
+   "to think about",
+   "to forget, to forget about"
   ],
   "mixed": [
    {
@@ -26,21 +26,21 @@
    }
   ],
   "gap": {
-   "passage": "4db1e42852068ea2",
-   "start": 3,
-   "end": 5,
-   "answer": "感じ",
+   "passage": "887f69990b985932",
+   "start": 7,
+   "end": 11,
+   "answer": "感じられ",
    "others": [
     {
-     "form": "思い",
-     "why": "思う is for an opinion: 寒いと思いませんか, don't you think it's cold? The cold itself you 感じる."
-    },
-    {
-     "form": "信じ",
+     "form": "信じられ",
      "why": null
     },
     {
-     "form": "考え",
+     "form": "考えられ",
+     "why": null
+    },
+    {
+     "form": "忘れられ",
      "why": null
     }
    ]
@@ -139,27 +139,27 @@
   "passage": "2723cc7076449321",
   "wrong_readings": [],
   "wrong_meanings": [
+   "yes, that is correct",
    "probably, maybe",
-   "of course, certainly",
-   "please, go ahead"
+   "I'm sorry, excuse me"
   ],
   "mixed": [],
   "gap": {
-   "passage": "9518f8ebd04a3d3e",
+   "passage": "56e1cd8ef92d8ade",
    "start": 0,
    "end": 3,
    "answer": "いいえ",
    "others": [
     {
+     "form": "はい",
+     "why": null
+    },
+    {
      "form": "たぶん",
      "why": null
     },
     {
-     "form": "もちろん",
-     "why": null
-    },
-    {
-     "form": "どうぞ",
+     "form": "すみません",
      "why": null
     }
    ]
@@ -180,8 +180,8 @@
   ],
   "wrong_meanings": [
    "to doubt, to distrust",
-   "to feel, to sense",
-   "to remember, memorize"
+   "to remember, memorize",
+   "to understand"
   ],
   "mixed": [],
   "gap": {
@@ -195,11 +195,11 @@
      "why": null
     },
     {
-     "form": "感じる",
+     "form": "覚える",
      "why": null
     },
     {
-     "form": "覚える",
+     "form": "わかる",
      "why": null
     }
    ]
@@ -327,9 +327,9 @@
   ],
   "mixed": [],
   "gap": {
-   "passage": "0202fe9af26e10bd",
-   "start": 0,
-   "end": 5,
+   "passage": "bc8d32cba43096ca",
+   "start": 3,
+   "end": 8,
    "answer": "こんばんは",
    "others": [
     {
@@ -401,9 +401,9 @@
    "さくねん"
   ],
   "wrong_meanings": [
-   "next year",
    "this year",
-   "last month"
+   "last month",
+   "last week, the week before"
   ],
   "mixed": [],
   "gap": {
@@ -413,15 +413,15 @@
    "answer": "去年",
    "others": [
     {
-     "form": "来年",
-     "why": null
-    },
-    {
      "form": "今年",
      "why": null
     },
     {
      "form": "先月",
+     "why": null
+    },
+    {
+     "form": "先週",
      "why": null
     }
    ]
@@ -474,33 +474,33 @@
   "accent": null,
   "means": "feels good, nice",
   "hook": "気持ち (きもち) feeling + いい good: the first minute in a hot bath, 気持ちいい (きもちいい).",
-  "passage": "5ff7fba0b87a313d",
+  "passage": "8161d83186cf364e",
   "wrong_readings": [
    "ぎもちいい",
    "きもうちいい"
   ],
   "wrong_meanings": [
-   "unpleasant, revolting",
-   "cold (to the touch)",
-   "noisy"
+   "attractive, good-looking",
+   "cute, pretty",
+   "unpleasant, revolting"
   ],
   "mixed": [],
   "gap": {
-   "passage": "8161d83186cf364e",
-   "start": 5,
-   "end": 10,
+   "passage": "5ff7fba0b87a313d",
+   "start": 3,
+   "end": 8,
    "answer": "気持ちいい",
    "others": [
     {
+     "form": "かっこいい",
+     "why": null
+    },
+    {
+     "form": "かわいい",
+     "why": null
+    },
+    {
      "form": "気持ち悪い",
-     "why": null
-    },
-    {
-     "form": "冷たい",
-     "why": null
-    },
-    {
-     "form": "うるさい",
      "why": null
     }
    ]
@@ -601,26 +601,7 @@
    "cake"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "bebd72f9e3e16760",
-   "start": 0,
-   "end": 3,
-   "answer": "チョコ",
-   "others": [
-    {
-     "form": "クッキー",
-     "why": null
-    },
-    {
-     "form": "アイス",
-     "why": null
-    },
-    {
-     "form": "ケーキ",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1485470",
@@ -631,9 +612,9 @@
   "hook": "飛 fly + 行 go + 機 machine: the machine that goes flying, 飛行機 (ひこうき).",
   "passage": "2b58af7390e73b5b",
   "wrong_readings": [
-   "せんぷうき",
    "ひごうき",
-   "ひこき"
+   "ひこき",
+   "ひぎょうき"
   ],
   "wrong_meanings": [
    "train, electric train",
@@ -677,26 +658,7 @@
    "egg"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "ecb210f13ca5943f",
-   "start": 2,
-   "end": 5,
-   "answer": "チーズ",
-   "others": [
-    {
-     "form": "バター",
-     "why": null
-    },
-    {
-     "form": "牛乳",
-     "why": null
-    },
-    {
-     "form": "卵",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1047860",
@@ -713,26 +675,7 @@
    "cookie, biscuit"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "a70d0ec139a960f1",
-   "start": 0,
-   "end": 3,
-   "answer": "ケーキ",
-   "others": [
-    {
-     "form": "パン",
-     "why": null
-    },
-    {
-     "form": "アイス",
-     "why": null
-    },
-    {
-     "form": "クッキー",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1001840",
@@ -830,9 +773,9 @@
   "hook": "近 near + 所 place, as in 場所 (ばしょ): the places near home, 近所 (きんじょ).",
   "passage": "0f1609c638d041e7",
   "wrong_readings": [
-   "ばしょ",
    "きんしょ",
-   "ぎんじょ"
+   "ぎんじょ",
+   "ちかじょ"
   ],
   "wrong_meanings": [
    "the countryside",
@@ -877,8 +820,8 @@
   "hook": "いち, one, + にち, the day of 毎日 (まいにち), every day: 一日 (いちにち).",
   "passage": "6475252336e408ab",
   "wrong_readings": [
-   "いっしゅん",
-   "いぢにち",
+   "いちび",
+   "いにち",
    "いちにぢ"
   ],
   "wrong_meanings": [
@@ -922,7 +865,7 @@
   "accent": 0,
   "means": "basics, fundamentals",
   "hook": "本 is a tree 木 with a line across its root, 基 is a base. Start down there: 基本 (きほん), the basics.",
-  "passage": "a7a2fea047dd59be",
+  "passage": "44492494ebaa4d40",
   "wrong_readings": [
    "もとほん",
    "きぼん",
@@ -935,9 +878,9 @@
   ],
   "mixed": [],
   "gap": {
-   "passage": "69df0798f30e4c7f",
-   "start": 3,
-   "end": 5,
+   "passage": "a7a2fea047dd59be",
+   "start": 0,
+   "end": 2,
    "answer": "基本",
    "others": [
     {
@@ -1145,27 +1088,27 @@
   "passage": "7618de95033ceb09",
   "wrong_readings": [],
   "wrong_meanings": [
-   "nice to meet you",
-   "congratulations",
-   "I'm sorry, my apologies"
+   "really, truly",
+   "always, usually",
+   "all right, OK, no thanks, I'm fine"
   ],
   "mixed": [],
   "gap": {
-   "passage": "ac07ab799654109c",
-   "start": 0,
-   "end": 5,
+   "passage": "2a9a39da578853ac",
+   "start": 7,
+   "end": 12,
    "answer": "こちらこそ",
    "others": [
     {
-     "form": "はじめまして",
+     "form": "本当に",
      "why": null
     },
     {
-     "form": "おめでとう",
+     "form": "いつも",
      "why": null
     },
     {
-     "form": "ごめんなさい",
+     "form": "大丈夫",
      "why": null
     }
    ]
@@ -1278,9 +1221,9 @@
   ],
   "mixed": [],
   "gap": {
-   "passage": "e666e47bcc98cd4b",
-   "start": 5,
-   "end": 8,
+   "passage": "0b55747f9967f22b",
+   "start": 0,
+   "end": 3,
    "answer": "日本語",
    "others": [
     {
@@ -1313,26 +1256,7 @@
    "golf"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "18d4a1dbee544a57",
-   "start": 0,
-   "end": 3,
-   "answer": "テニス",
-   "others": [
-    {
-     "form": "野球",
-     "why": null
-    },
-    {
-     "form": "サッカー",
-     "why": null
-    },
-    {
-     "form": "ゴルフ",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1340000",
@@ -1465,26 +1389,7 @@
    "glove, mitten"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "29a2daec46cb4680",
-   "start": 0,
-   "end": 3,
-   "answer": "マスク",
-   "others": [
-    {
-     "form": "帽子",
-     "why": null
-    },
-    {
-     "form": "眼鏡",
-     "why": null
-    },
-    {
-     "form": "手袋",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:2845606",
@@ -1493,7 +1398,7 @@
   "accent": 2,
   "means": "how, how about (polite)",
   "hook": "The waiter's どう: お茶はいかがですか, how about some tea?",
-  "passage": "29d601a5db54b45c",
+  "passage": "b6b24dc2fa1b705e",
   "wrong_readings": [],
   "wrong_meanings": [
    "where",
@@ -1502,9 +1407,9 @@
   ],
   "mixed": [],
   "gap": {
-   "passage": "c486ced0886f8a7c",
-   "start": 2,
-   "end": 5,
+   "passage": "1248edd430a4e23e",
+   "start": 5,
+   "end": 8,
    "answer": "いかが",
    "others": [
     {
@@ -1707,14 +1612,14 @@
   "hook": "野 field + 球 ball: the ball game out in the field, 野球 (やきゅう).",
   "passage": "1b456c64769f2fa4",
   "wrong_readings": [
-   "やさい",
    "やぎゅう",
-   "やきゅ"
+   "やきゅ",
+   "のきゅう"
   ],
   "wrong_meanings": [
-   "soccer, (association) football",
-   "tennis",
-   "table tennis, ping-pong"
+   "table tennis, ping-pong",
+   "sumo (wrestling)",
+   "judo"
   ],
   "mixed": [],
   "gap": {
@@ -1724,15 +1629,15 @@
    "answer": "野球",
    "others": [
     {
-     "form": "サッカー",
-     "why": null
-    },
-    {
-     "form": "テニス",
-     "why": null
-    },
-    {
      "form": "卓球",
+     "why": null
+    },
+    {
+     "form": "相撲",
+     "why": null
+    },
+    {
+     "form": "柔道",
      "why": null
     }
    ]
@@ -1882,30 +1787,11 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "singer",
-   "band",
-   "album"
+   "period, epoch",
+   "band"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "f67f6f7d2ec8dd7f",
-   "start": 2,
-   "end": 6,
-   "answer": "ジャンル",
-   "others": [
-    {
-     "form": "歌手",
-     "why": null
-    },
-    {
-     "form": "バンド",
-     "why": null
-    },
-    {
-     "form": "アルバム",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1009320",
@@ -2005,8 +1891,8 @@
   ],
   "wrong_meanings": [
    "yesterday",
-   "last night",
-   "this evening, tonight"
+   "last night, yesterday evening",
+   "last week, the week before"
   ],
   "mixed": [],
   "gap": {
@@ -2024,7 +1910,7 @@
      "why": null
     },
     {
-     "form": "今夜",
+     "form": "先週",
      "why": null
     }
    ]
@@ -2037,7 +1923,7 @@
   "accent": null,
   "means": "thanks for your work",
   "hook": "疲れ (つかれ) is tiredness, politely wrapped in お and 様 (さま): you must be tired, so thank you.",
-  "passage": "7f9417aa01b9e5fc",
+  "passage": "60f9821eb55323ee",
   "wrong_readings": [
    "おつうかれさま",
    "おづかれさま",
@@ -2046,13 +1932,13 @@
   "wrong_meanings": [
    "thank you (for the meal)",
    "too bad, a shame",
-   "rude, excuse me"
+   "hard, tough, terrible"
   ],
   "mixed": [],
   "gap": {
-   "passage": "f32cf63558234fc4",
-   "start": 5,
-   "end": 9,
+   "passage": "30e4371e0224abdc",
+   "start": 0,
+   "end": 4,
    "answer": "お疲れ様",
    "others": [
     {
@@ -2064,7 +1950,7 @@
      "why": null
     },
     {
-     "form": "失礼",
+     "form": "大変",
      "why": null
     }
    ]
@@ -2125,26 +2011,7 @@
    "magazine, journal"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "46d2a5ba24b77517",
-   "start": 3,
-   "end": 7,
-   "answer": "メニュー",
-   "others": [
-    {
-     "form": "新聞",
-     "why": null
-    },
-    {
-     "form": "地図",
-     "why": null
-    },
-    {
-     "form": "雑誌",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1283500",
@@ -2200,27 +2067,27 @@
    "ぜんりょぐ"
   ],
   "wrong_meanings": [
-   "effort, exertion",
-   "physical strength",
-   "real ability"
+   "both hands, both arms",
+   "one hand",
+   "one person, alone"
   ],
   "mixed": [],
   "gap": {
-   "passage": "b81f4a1dda78e40d",
-   "start": 0,
-   "end": 2,
+   "passage": "041d11e7a97d6bc9",
+   "start": 2,
+   "end": 4,
    "answer": "全力",
    "others": [
     {
-     "form": "努力",
+     "form": "両手",
      "why": null
     },
     {
-     "form": "体力",
+     "form": "片手",
      "why": null
     },
     {
-     "form": "実力",
+     "form": "一人",
      "why": null
     }
    ]
@@ -2277,14 +2144,14 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "enjoyable, fun",
-   "sleepy, drowsy",
-   "scary, scared"
+   "busy, occupied",
+   "sleepy, drowsy"
   ],
   "mixed": [],
   "gap": {
-   "passage": "6fd8e9170b29732e",
-   "start": 8,
-   "end": 12,
+   "passage": "e87cecdd92bbca12",
+   "start": 2,
+   "end": 6,
    "answer": "しんどい",
    "others": [
     {
@@ -2292,11 +2159,11 @@
      "why": null
     },
     {
-     "form": "眠い",
+     "form": "忙しい",
      "why": null
     },
     {
-     "form": "怖い",
+     "form": "眠い",
      "why": null
     }
    ]
@@ -2434,7 +2301,7 @@
   "accent": 0,
   "means": "countermeasure, steps against something",
   "hook": "対 against + 策 a plan: what you do against the heat is 暑さ対策 (あつさたいさく).",
-  "passage": "80184a38c3c25dea",
+  "passage": "4712ce1fc6831229",
   "wrong_readings": [
    "たいおう",
    "たいざく",
@@ -2442,30 +2309,11 @@
   ],
   "wrong_meanings": [
    "problem, question (in a test)",
-   "meeting, conference",
-   "information, news"
+   "cause, origin",
+   "reason, grounds"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "33cb03fb1d3daa5c",
-   "start": 5,
-   "end": 7,
-   "answer": "対策",
-   "others": [
-    {
-     "form": "問題",
-     "why": null
-    },
-    {
-     "form": "会議",
-     "why": null
-    },
-    {
-     "form": "情報",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1228040",
@@ -2517,9 +2365,9 @@
   "passage": "9ee00d7de1c851f8",
   "wrong_readings": [],
   "wrong_meanings": [
-   "how much (money)",
-   "how many; how old",
-   "when"
+   "when",
+   "where",
+   "how many people"
   ],
   "mixed": [
    {
@@ -2542,15 +2390,15 @@
    "answer": "どのくらい",
    "others": [
     {
-     "form": "いくら",
-     "why": null
-    },
-    {
-     "form": "いくつ",
-     "why": null
-    },
-    {
      "form": "いつ",
+     "why": null
+    },
+    {
+     "form": "どこ",
+     "why": null
+    },
+    {
+     "form": "何人",
      "why": null
     }
    ]
@@ -2571,26 +2419,7 @@
    "pound"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "8173612ec6d0e718",
-   "start": 6,
-   "end": 8,
-   "answer": "ドル",
-   "others": [
-    {
-     "form": "円",
-     "why": null
-    },
-    {
-     "form": "ユーロ",
-     "why": null
-    },
-    {
-     "form": "ポンド",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1526860",
@@ -2606,27 +2435,27 @@
    "まんそく"
   ],
   "wrong_meanings": [
-   "dissatisfaction",
-   "worry, concern",
-   "too bad, a shame"
+   "thanks, gratitude",
+   "concentration",
+   "disappointment"
   ],
   "mixed": [],
   "gap": {
-   "passage": "50c95d29324a2522",
-   "start": 11,
-   "end": 13,
+   "passage": "c8bc4fcd1bc8cc06",
+   "start": 6,
+   "end": 8,
    "answer": "満足",
    "others": [
     {
-     "form": "不満",
+     "form": "感謝",
      "why": null
     },
     {
-     "form": "心配",
+     "form": "集中",
      "why": null
     },
     {
-     "form": "残念",
+     "form": "失望",
      "why": null
     }
    ]
@@ -2707,19 +2536,19 @@
    "はなだい"
   ],
   "wrong_meanings": [
-   "conversation",
-   "incident, case",
-   "plan, project"
+   "plan, project",
+   "event, affair",
+   "place, location"
   ],
   "mixed": [],
   "gap": {
-   "passage": "b3939fbd65d2a5d5",
-   "start": 2,
-   "end": 4,
+   "passage": "676d8e1e3f871529",
+   "start": 14,
+   "end": 16,
    "answer": "話題",
    "others": [
     {
-     "form": "会話",
+     "form": "計画",
      "why": null
     },
     {
@@ -2727,7 +2556,7 @@
      "why": null
     },
     {
-     "form": "計画",
+     "form": "場所",
      "why": null
     }
    ]
@@ -2748,26 +2577,7 @@
    "(public) park"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "8d708890c0f5b78e",
-   "start": 6,
-   "end": 8,
-   "answer": "ジム",
-   "others": [
-    {
-     "form": "プール",
-     "why": null
-    },
-    {
-     "form": "図書館",
-     "why": null
-    },
-    {
-     "form": "公園",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1002430",
@@ -2783,9 +2593,9 @@
    "おちょ"
   ],
   "wrong_meanings": [
-   "coffee",
    "water",
-   "juice"
+   "(cow's) milk",
+   "alcohol, sake"
   ],
   "mixed": [],
   "gap": {
@@ -2795,15 +2605,15 @@
    "answer": "お茶",
    "others": [
     {
-     "form": "コーヒー",
-     "why": null
-    },
-    {
      "form": "水",
      "why": null
     },
     {
-     "form": "ジュース",
+     "form": "牛乳",
+     "why": null
+    },
+    {
+     "form": "お酒",
      "why": null
     }
    ]
@@ -2824,26 +2634,7 @@
    "river, stream"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "91ab546ed5c48f8a",
-   "start": 0,
-   "end": 3,
-   "answer": "プール",
-   "others": [
-    {
-     "form": "海",
-     "why": null
-    },
-    {
-     "form": "公園",
-     "why": null
-    },
-    {
-     "form": "川",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1101460",
@@ -2860,26 +2651,7 @@
    "fish"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "b037b7d0c053fe8e",
-   "start": 5,
-   "end": 8,
-   "answer": "パスタ",
-   "others": [
-    {
-     "form": "パン",
-     "why": null
-    },
-    {
-     "form": "カレー",
-     "why": null
-    },
-    {
-     "form": "魚",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1347880",
@@ -2932,30 +2704,30 @@
   "wrong_readings": [
    "はらう",
    "ならう",
-   "かまう"
+   "わらう"
   ],
   "wrong_meanings": [
-   "to pay",
-   "to sell",
-   "to buy, to purchase"
+   "to give, to raise, lift",
+   "to show",
+   "to wipe, to dry"
   ],
   "mixed": [],
   "gap": {
-   "passage": "efba19671b0042cb",
-   "start": 6,
-   "end": 8,
-   "answer": "洗わ",
+   "passage": "d5a617ac24b4aab0",
+   "start": 2,
+   "end": 4,
+   "answer": "洗い",
    "others": [
     {
-     "form": "払わ",
+     "form": "上げ",
      "why": null
     },
     {
-     "form": "売ら",
+     "form": "見せ",
      "why": null
     },
     {
-     "form": "買わ",
+     "form": "拭き",
      "why": null
     }
    ]
@@ -2976,14 +2748,14 @@
   ],
   "wrong_meanings": [
    "apology",
-   "being deeply moved",
-   "worry, concern"
+   "respect, esteem",
+   "being deeply moved"
   ],
   "mixed": [],
   "gap": {
-   "passage": "2fe0f33afe5134f2",
-   "start": 9,
-   "end": 11,
+   "passage": "f39cff80abb60e1f",
+   "start": 0,
+   "end": 2,
    "answer": "感謝",
    "others": [
     {
@@ -2991,11 +2763,11 @@
      "why": null
     },
     {
-     "form": "感動",
+     "form": "尊敬",
      "why": null
     },
     {
-     "form": "心配",
+     "form": "感動",
      "why": null
     }
    ]
@@ -3056,26 +2828,7 @@
    "party"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "73310c7d10990dfe",
-   "start": 13,
-   "end": 16,
-   "answer": "ライブ",
-   "others": [
-    {
-     "form": "映画",
-     "why": null
-    },
-    {
-     "form": "試合",
-     "why": null
-    },
-    {
-     "form": "パーティー",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1579780",
@@ -3243,9 +2996,9 @@
   ],
   "mixed": [],
   "gap": {
-   "passage": "c826e47fd4a6838e",
-   "start": 7,
-   "end": 9,
+   "passage": "884d03aa82cf2e87",
+   "start": 0,
+   "end": 2,
    "answer": "距離",
    "others": [
     {
@@ -3308,18 +3061,18 @@
   "hook": "我が (わが), 'my' the way a king says it, + 家 (や) house: 我が家 (わがや), where I'm the king.",
   "passage": "0817dec699e65e79",
   "wrong_readings": [
-   "けが",
    "わかや",
-   "かじ"
+   "わがか",
+   "われがや"
   ],
   "wrong_meanings": [
    "school",
-   "travel, trip",
-   "company, corporation"
+   "company, corporation",
+   "railway station"
   ],
   "mixed": [],
   "gap": {
-   "passage": "9d1115a82ef8206b",
+   "passage": "fe0cd3c4490c34cd",
    "start": 0,
    "end": 3,
    "answer": "我が家",
@@ -3329,11 +3082,11 @@
      "why": null
     },
     {
-     "form": "旅行",
+     "form": "会社",
      "why": null
     },
     {
-     "form": "会社",
+     "form": "駅",
      "why": null
     }
    ]
@@ -3394,26 +3147,7 @@
    "golf"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "a8bef12d73884a1e",
-   "start": 3,
-   "end": 7,
-   "answer": "サッカー",
-   "others": [
-    {
-     "form": "野球",
-     "why": null
-    },
-    {
-     "form": "テニス",
-     "why": null
-    },
-    {
-     "form": "ゴルフ",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1000440",
@@ -3424,36 +3158,17 @@
   "hook": "あの that, over there, + 人 (ひと) person: not beside me, not beside you, あの人 (あのひと).",
   "passage": "7084e7a1d5e8c212",
   "wrong_readings": [
-   "しゅじん",
-   "あのうひと",
+   "あのにん",
+   "あのじん",
    "あのびと"
   ],
   "wrong_meanings": [
-   "you",
-   "everyone",
+   "this person",
+   "that child, that kid",
    "teacher"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "61944c0121dfba5a",
-   "start": 0,
-   "end": 3,
-   "answer": "あの人",
-   "others": [
-    {
-     "form": "君",
-     "why": null
-    },
-    {
-     "form": "みんな",
-     "why": null
-    },
-    {
-     "form": "先生",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1538750",
@@ -3462,34 +3177,34 @@
   "accent": 2,
   "means": "to heal, to cure",
   "hook": "'いや!', no!, you tell the pain, and it goes: 癒す (いやす), to heal.",
-  "passage": "cd41d4fd7526db39",
+  "passage": "7267633e2c049225",
   "wrong_readings": [
    "なおす",
    "いたす",
    "ゆす"
   ],
   "wrong_meanings": [
-   "to trick, to cheat",
-   "to leave behind",
-   "to forgive, to allow"
+   "to change, to alter",
+   "to hide, to conceal",
+   "to increase, to add to"
   ],
   "mixed": [],
   "gap": {
-   "passage": "20aea896c78c30e0",
-   "start": 10,
-   "end": 12,
-   "answer": "癒さ",
+   "passage": "cd41d4fd7526db39",
+   "start": 9,
+   "end": 11,
+   "answer": "癒し",
    "others": [
     {
-     "form": "騙さ",
+     "form": "変え",
      "why": null
     },
     {
-     "form": "残さ",
+     "form": "隠し",
      "why": null
     },
     {
-     "form": "許さ",
+     "form": "増やし",
      "why": null
     }
    ]
@@ -3550,26 +3265,7 @@
    "bird"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "0f7e1a7fd19eb8af",
-   "start": 0,
-   "end": 3,
-   "answer": "ペット",
-   "others": [
-    {
-     "form": "犬",
-     "why": null
-    },
-    {
-     "form": "猫",
-     "why": null
-    },
-    {
-     "form": "鳥",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1212570",
@@ -3585,19 +3281,19 @@
    "かんど"
   ],
   "wrong_meanings": [
-   "being nervous, tension",
+   "worry, concern",
    "thanks, gratitude",
-   "worry, concern"
+   "disappointment"
   ],
   "mixed": [],
   "gap": {
-   "passage": "3d67229bf7f3ec7e",
-   "start": 3,
-   "end": 5,
+   "passage": "ce426f3f53c41136",
+   "start": 8,
+   "end": 10,
    "answer": "感動",
    "others": [
     {
-     "form": "緊張",
+     "form": "心配",
      "why": null
     },
     {
@@ -3605,7 +3301,7 @@
      "why": null
     },
     {
-     "form": "心配",
+     "form": "失望",
      "why": null
     }
    ]
@@ -3625,9 +3321,9 @@
    "こんご"
   ],
   "wrong_meanings": [
-   "last night",
    "tomorrow",
-   "weekend"
+   "weekend",
+   "afternoon, p.m."
   ],
   "mixed": [
    {
@@ -3650,15 +3346,15 @@
    "answer": "今夜",
    "others": [
     {
-     "form": "昨夜",
-     "why": null
-    },
-    {
      "form": "明日",
      "why": null
     },
     {
      "form": "週末",
+     "why": null
+    },
+    {
+     "form": "午後",
      "why": null
     }
    ]
@@ -3726,9 +3422,9 @@
   "hook": "Drop a keg on your foot: 怪我 (けが), an injury.",
   "passage": "cd50c9cd17d83971",
   "wrong_readings": [
-   "わがや",
    "けか",
-   "げが"
+   "げが",
+   "かいが"
   ],
   "wrong_meanings": [
    "illness, disease",
@@ -3772,26 +3468,7 @@
    "ramen, Chinese-style noodles"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "519725f0ff9c6d5c",
-   "start": 0,
-   "end": 4,
-   "answer": "そうめん",
-   "others": [
-    {
-     "form": "うどん",
-     "why": null
-    },
-    {
-     "form": "そば",
-     "why": null
-    },
-    {
-     "form": "ラーメン",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1436130",
@@ -3892,26 +3569,7 @@
    "joke, jest"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "c63fa02bf0bd4e27",
-   "start": 0,
-   "end": 1,
-   "answer": "実",
-   "others": [
-    {
-     "form": "嘘",
-     "why": null
-    },
-    {
-     "form": "文句",
-     "why": null
-    },
-    {
-     "form": "冗談",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1518540",
@@ -3976,27 +3634,27 @@
   "passage": "e2ffb1d65fca1b52",
   "wrong_readings": [],
   "wrong_meanings": [
-   "a little",
    "so-so, passable",
-   "probably, maybe"
+   "probably, maybe",
+   "as I thought, after all"
   ],
   "mixed": [],
   "gap": {
-   "passage": "965842c7dbc7d61e",
-   "start": 8,
-   "end": 12,
-   "answer": "すっごい",
+   "passage": "8d1a8334fb8ae054",
+   "start": 3,
+   "end": 7,
+   "answer": "すっごく",
    "others": [
-    {
-     "form": "ちょっと",
-     "why": null
-    },
     {
      "form": "まあまあ",
      "why": null
     },
     {
      "form": "たぶん",
+     "why": null
+    },
+    {
+     "form": "やっぱり",
      "why": null
     }
    ]
@@ -4013,7 +3671,7 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "slowly, without hurrying",
-   "gradually",
+   "finally, at last",
    "again, also"
   ],
   "mixed": [
@@ -4041,7 +3699,7 @@
      "why": null
     },
     {
-     "form": "だんだん",
+     "form": "やっと",
      "why": null
     },
     {
@@ -4061,9 +3719,9 @@
   "passage": "1724162e9f2de49b",
   "wrong_readings": [],
   "wrong_meanings": [
-   "reason",
-   "result",
-   "purpose, goal"
+   "plans, arrangement",
+   "promise, plans to meet",
+   "dream"
   ],
   "mixed": [
    {
@@ -4080,21 +3738,21 @@
    }
   ],
   "gap": {
-   "passage": "19fa2936c3f2f628",
+   "passage": "aa64605bb85677b8",
    "start": 9,
    "end": 13,
    "answer": "きっかけ",
    "others": [
     {
-     "form": "理由",
-     "why": "That would be the real reason. The English speaks of where it started."
-    },
-    {
-     "form": "結果",
+     "form": "予定",
      "why": null
     },
     {
-     "form": "目的",
+     "form": "約束",
+     "why": null
+    },
+    {
+     "form": "夢",
      "why": null
     }
    ]
@@ -4116,9 +3774,9 @@
   ],
   "mixed": [],
   "gap": {
-   "passage": "b8264c52660ff8c5",
-   "start": 9,
-   "end": 12,
+   "passage": "81b20b58d8cb3ec2",
+   "start": 2,
+   "end": 5,
    "answer": "りんご",
    "others": [
     {
@@ -4191,26 +3849,7 @@
    "onion"
   ],
   "mixed": [],
-  "gap": {
-   "passage": "c0b64ce79e9e5136",
-   "start": 5,
-   "end": 8,
-   "answer": "トマト",
-   "others": [
-    {
-     "form": "にんじん",
-     "why": null
-    },
-    {
-     "form": "じゃがいも",
-     "why": null
-    },
-    {
-     "form": "玉ねぎ",
-     "why": null
-    }
-   ]
-  }
+  "gap": null
  },
  {
   "id": "w:1000320",
@@ -4223,8 +3862,8 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "here, this place",
-   "where",
-   "abroad"
+   "outside, exterior",
+   "railway station"
   ],
   "mixed": [
    {
@@ -4241,9 +3880,9 @@
    }
   ],
   "gap": {
-   "passage": "8540437c917525f8",
-   "start": 2,
-   "end": 5,
+   "passage": "734ae1f0be9dae25",
+   "start": 0,
+   "end": 3,
    "answer": "あそこ",
    "others": [
     {
@@ -4251,11 +3890,11 @@
      "why": null
     },
     {
-     "form": "どこ",
+     "form": "外",
      "why": null
     },
     {
-     "form": "海外",
+     "form": "駅",
      "why": null
     }
    ]

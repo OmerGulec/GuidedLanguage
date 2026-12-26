@@ -42,6 +42,10 @@ accept it in the gap, take another. Two are enough where no third is fair.
 English doesn't show the word, and always for a word marked SLIPPERY or CHOOSE. `shown` best shows what the word means by itself. `asked` is null where no listed sentence is fair. Never the same for both, nor nearly
 the same, and the gap asks for the meaning the page gives, not another one of the word.
 
+The gap must need the word. Another agent judges each by `fair.md` and sends it back where the word stands in a set phrase (基本のキ, 実を言うと), where the rest of the sentence or a loanword's sound gives it
+away (日本語 beside 「日本」; トマト, tomato: `asked` is null), where a wrong word can't stand there even without the English (昨夜 with つもり, 車を払う), or where the sentence or its English is odd.
+At least two of the wrong words must be other than plain katakana, which a learner sounds out.
+
 **answer and forms.** What stands in the sentence in brackets is taken out. Where that is not the word as listed, give `answer`, the word with its endings exactly as it stands in the sentence,
 as far as a wrong word would change (飛んで, not 飛ん), and `forms`, the wrong words in the same form, in the order of `wrong`. If only the spelling differs (凄い for すごい), neither is needed.
 
