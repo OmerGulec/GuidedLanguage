@@ -300,7 +300,7 @@ def write_words(library: Library) -> None:
 
 def library() -> Library:
     """Read from the pack once and kept, since reading it takes minutes on the stick."""
-    if KEPT.exists():
+    if KEPT.exists() and KEPT.stat().st_mtime > PACK.stat().st_mtime:
         return pickle.loads(KEPT.read_bytes())
     read = Library()
     KEPT.write_bytes(pickle.dumps(read))
