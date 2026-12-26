@@ -344,11 +344,12 @@ def as_line(number: int, sentence: dict[str, Any]) -> str:
 
 
 def further(library: Library, folder: Path, ids: set[str]) -> dict[str, list[dict[str, Any]]]:
-    """Adds further sentences for these words of a batch, after those they have."""
+    """Adds further sentences for these words of a batch, after those they have; none for a word that
+    isn't among the common ones of this pack."""
     path = folder / "words.json"
     batch = json.loads(path.read_text(encoding="utf-8"))
     added = {}
-    for word in (word for word in batch["words"] if word["id"] in ids):
+    for word in (word for word in batch["words"] if word["id"] in ids & library.words.keys()):
         had = frozenset(sentence["passage"] for sentence in word["sentences"])
         added[word["id"]] = listed(library, library.by_rule(library.words[word["id"]], had))
         word["sentences"] += added[word["id"]]

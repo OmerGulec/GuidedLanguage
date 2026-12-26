@@ -171,17 +171,19 @@ def page(
     if not FEWEST_WRONG <= len(mine["wrong"]) <= MOST_WRONG:
         faults.append(f"{len(mine['wrong'])} wrong words")
     stated = {m["word"]: m["means"] for m in mixed} | mine.get("wrong_means", {})
-    wrong_meanings = []
     for other in mine["wrong"]:
         found = dictionary.by_spelling.get(other)
         if other in stated:
-            wrong_meanings.append(stated[other])
-        elif found is None:
+            continue
+        if found is None:
             faults.append(f"{other} is not a common word as written: take another")
         elif found.id == word["id"]:
             faults.append(f"{other} is the word itself")
         else:
-            wrong_meanings.append(found.means)
+            stated[other] = found.means
+    mine["wrong_means"] = {other: stated.get(other, "") for other in mine["wrong"]}
+    # The first trial chose its wrong meanings apart from the wrong words of the gap.
+    wrong_meanings = mine.get("wrong_meanings", [*mine["wrong_means"].values()])
     faults += [
         f"a meaning is cut short: {m}"
         for m in (means, *wrong_meanings)
@@ -232,14 +234,16 @@ def review(words: list[Any], written: dict[str, Any], pages: list[Any]) -> str:
         shown = word["sentences"][mine.get("shown", 1) - 1]
         text, start, end = shown["text"], shown["start"], shown["end"]
         marked = f"{text[:start]}[{text[start:end]}]{text[end:]}"
-        wrong = zip(mine["wrong"], made["wrong_meanings"], strict=False)
         lines.append(f"## {made['word']} ({made['reading']}): {made['means']}")
         lines += [f"hook: {made['hook']}"] if made["hook"] else []
         lines.append(f"shown {mine.get('shown', 1)}: {marked} | {shown['english']}")
         lines.append(gap_line(word, mine, made["gap"]))
         if made["wrong_readings"]:
             lines.append(f"wrong readings: {'、'.join(made['wrong_readings'])}")
-        lines.append("wrong: " + "; ".join(f"{other} = {meaning}" for other, meaning in wrong))
+        lines.append(
+            "wrong: "
+            + "; ".join(f"{other} = {meaning}" for other, meaning in mine["wrong_means"].items())
+        )
         lines += [
             f"mixed: {m['word']} ({m['reading']}) {m['means']}: {m['apart']}" for m in made["mixed"]
         ]
@@ -358,10 +362,9 @@ def for_judge(folder: Path, one: Round, now: dict[str, Any], words: Words) -> No
         mine, made = words[by_question[question]]
         reading = f" ({made['reading']})" if made["reading"] != made["word"] else ""
         mixed = {m["word"] for m in made["mixed"]}
-        others = zip(mine["wrong"], made["gap"]["others"], made["wrong_meanings"], strict=False)
         wrong = [
-            f"{'⇄ ' if other in mixed else ''}{gap['form']} = {meaning}"
-            for other, gap, meaning in others
+            f"{'⇄ ' if other in mixed else ''}{offered['form']} = {mine['wrong_means'][other]}"
+            for other, offered in zip(mine["wrong"], made["gap"]["others"], strict=False)
         ]
         lines += [
             f"## {n}. {question.line}",
