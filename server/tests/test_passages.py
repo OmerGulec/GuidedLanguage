@@ -76,13 +76,19 @@ def test_reviews_go_through_every_passage_before_one_repeats() -> None:
 
 
 def test_the_rest_known_outweighs_a_fresh_passage_and_a_fresh_one_fewer_unknowns() -> None:
-    unknown_rest = pack_of((IN_KANJI,), (IN_KANJI, KOTO_IN_KANA))
-    assert chosen(unknown_rest, RECOGNIZE, [shown(RECOGNIZE, "p0", 1)]) == "p0"
+    unknown_rest = pack_of((IN_KANJI, NEKO_IN_KANA), (IN_KANJI, KOTO_IN_KANA))
+    known = {NEKO_IN_KANA: 1.0}
+    assert chosen(unknown_rest, RECOGNIZE, [shown(RECOGNIZE, "p0", 1)], known) == "p0"
 
     nearly_known_rest = pack_of((IN_KANJI, KOTO_IN_KANA), (IN_KANJI, NEKO_IN_KANA, IN_KANA))
     nearly = {KOTO_IN_KANA: 0.8, NEKO_IN_KANA: 1.0, IN_KANA: 1.0}
     assert chosen(nearly_known_rest, RECOGNIZE, known=nearly) == "p1"
     assert chosen(nearly_known_rest, RECOGNIZE, [shown(RECOGNIZE, "p1", 1)], nearly) == "p0"
+
+
+def test_a_passage_of_the_word_alone_is_shown_only_where_no_other_holds_it() -> None:
+    assert chosen(pack_of((IN_KANJI,), (IN_KANJI, KOTO_IN_KANA)), RECOGNIZE) == "p1"
+    assert chosen(pack_of((IN_KANJI,), (KOTO_IN_KANA,)), RECOGNIZE) == "p0"
 
 
 def test_only_eligible_passages_are_shown() -> None:
@@ -156,8 +162,9 @@ def test_a_page_shows_distinct_passages_the_rest_known_first_and_a_formation_its
         columns = columns_showing(item, pack)
         return examples(columns, count, values, unknowns(values, pack), pack, everything)
 
-    assert shown(WAKARU, 5) == ["p1", "p2", "p0", "p3"]
-    assert shown(WAKARU, 2) == ["p1", "p2"]
+    # The sentence with nothing but the word comes last.
+    assert shown(WAKARU, 5) == ["p2", "p0", "p3", "p1"]
+    assert shown(WAKARU, 2) == ["p2", "p0"]
     assert shown(TE.id, 3) == ["p4"]
 
 
@@ -169,8 +176,8 @@ def test_a_page_shows_the_passages_its_lesson_cites_first() -> None:
     def shown(cited: list[int]) -> list[str]:
         return examples(columns, 3, nothing, unknowns(nothing, pack), pack, everywhere(pack), cited)
 
-    assert shown([]) == ["p0", "p2", "p1"]
-    assert shown([1]) == ["p1", "p0", "p2"]
+    assert shown([]) == ["p2", "p1", "p0"]
+    assert shown([1]) == ["p1", "p2", "p0"]
 
 
 def test_a_word_is_teachable_where_a_shown_sentence_holds_it_and_nothing_else_unknown() -> None:

@@ -14,6 +14,8 @@ from core.state import State
 SETTLED = 1.0
 # Fewer unknowns than this besides the card's own, and the rest of the passage counts as known.
 KNOWN_REST = 0.5
+# A passage of one word shows it in no use, and its English can say another meaning of it.
+ALONE = 1
 
 
 def card_passages(
@@ -25,11 +27,11 @@ def card_passages(
     index: Mapping[Column, int],
     eligible: NDArray[np.bool_],
 ) -> dict[str, str | None]:
-    """The passage each card shows, from the eligible passages holding the card's column: the
-    rest known if possible; then one the item has not shown, or else showed longest ago; then
-    the fewest other unknowns; then the fewest items. None when no passage qualifies or the
-    card holds no column. Values and unknowns are the plan's, for reading; the index gives each
-    of the pack's columns its position."""
+    """The passage each card shows, from the eligible passages holding the card's column: one
+    that says more than the item, if any does; then the rest known if possible; then one the item
+    has not shown, or else showed longest ago; then the fewest other unknowns; then the fewest
+    items. None when no passage qualifies or the card holds no column. Values and unknowns are
+    the plan's, for reading; the index gives each of the pack's columns its position."""
     columns = {card: _column(Card.parse(card), index) for card in cards}
     wanted = np.array(sorted({c for c in columns.values() if c is not None}), dtype=np.int32)
 
@@ -68,7 +70,8 @@ def card_passages(
         for n, shown in enumerate(state.shown.get(pack.columns[column].item, ())):
             if shown in found:
                 age[found[shown]] = n
-        order = np.lexsort((passages, sizes[passages], rest, age, rest >= KNOWN_REST))
+        alone = pack.passage_words[passages] <= ALONE
+        order = np.lexsort((passages, sizes[passages], rest, age, rest >= KNOWN_REST, alone))
         chosen[card] = pack.passages[passages[order[0]]]
     return chosen
 
@@ -98,8 +101,9 @@ def examples(
     eligible: NDArray[np.bool_],
     cited: Iterable[int] = (),
 ) -> list[str]:
-    """Passages that show any of the columns, best first: those a lesson cites, then the rest
-    known if possible, then the fewest other unknowns, then the fewest items."""
+    """Passages that show any of the columns, best first: those a lesson cites, then those that
+    say more than the item, then the rest known if possible, then the fewest other unknowns, then
+    the fewest items."""
     wanted = np.zeros(len(pack.columns), dtype=bool)
     wanted[list(columns)] = True
     uncited = np.ones(len(pack.passages), dtype=bool)
@@ -114,7 +118,8 @@ def examples(
     columns = pack.appearance_columns[rows]
     rest = unknowns[passages] - (1.0 - values[columns])
     sizes = np.bincount(pack.appearance_passages, minlength=len(pack.passages))[passages]
-    order = np.lexsort((passages, sizes, rest, rest >= KNOWN_REST, uncited[passages]))
+    alone = pack.passage_words[passages] <= ALONE
+    order = np.lexsort((passages, sizes, rest, rest >= KNOWN_REST, alone, uncited[passages]))
 
     best: list[int] = passages[order].tolist()
     chosen: list[str] = []

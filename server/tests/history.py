@@ -6,7 +6,8 @@ from core.events import Event, Payload
 from core.settings import Settings
 
 TOKYO = Settings(zone=ZoneInfo("Asia/Tokyo"))
-_ids = count()
+# Of one width, since events of one instant replay in the order of their ids.
+_ids = count(100_000)
 
 
 def at(day: int, hour: int) -> datetime:
