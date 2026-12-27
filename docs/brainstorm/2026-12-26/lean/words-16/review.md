@@ -96,9 +96,9 @@ wrong: 相手 = the other person; opponent; 仲間 = companion, one of the group
 ## 申し訳ない (もうしわけない): I'm very sorry (polite)
 hook: 言い訳 (いいわけ) is an excuse. 申し訳ない (もうしわけない): I have no excuse to offer.
 shown 2: [申し訳ない]けど、できません。 | I'm sorry, but it's impossible.
-asked 5: こんなことになってしまって[申し訳ない]。 | forms: 恥ずかしい、寂しい、嬉しい
+asked 5: こんなことになってしまって[申し訳ない]。 | forms: 恥ずかしい、悔しい、寂しい
 wrong readings: もうしやくない、しんしわけない、しんしやくない
-wrong: 恥ずかしい = embarrassing, embarrassed; 寂しい = lonely, to miss (somebody); 嬉しい = happy, glad
+wrong: 恥ずかしい = embarrassing, embarrassed; 悔しい = frustrated, annoyed; 寂しい = lonely, to miss (somebody)
 
 ## 揃える (そろえる): to get together (all that is needed); to complete (a set)
 hook: Tea for four needs four cups, a pot and a tray. Get the whole set: 揃える (そろえる).
@@ -218,9 +218,9 @@ wrong: 落ちる = to fall, to fail (a test); 触る = to touch, to feel; 浮く
 ## よろしくお願いいたします (よろしくおねがいいたします): thank you (in advance); nice to meet you (very polite)
 hook: よろしく in its best suit: said before the favour is done, and to someone you have just met.
 shown 3: ご協力のほど、[よろしくお願いいたします]。 | Thank you in advance for your cooperation.
-asked 4: そうですか、[よろしくお願い致します]。 | forms: 失礼いたします、おめでとうございます、お大事に
+asked 10: 今日は[宜しくお願いいたします]。 | forms: 失礼いたします、おめでとうございます、ありがとうございました
 wrong readings: よろしくおつかいいたします、よろしくおてつだいいたします、よろしくおあつかいいたします
-wrong: 失礼いたします = excuse me; goodbye (very polite); おめでとうございます = congratulations; お大事に = get well soon
+wrong: 失礼いたします = excuse me; goodbye (very polite); おめでとうございます = congratulations; ありがとうございました = thank you
 
 ## 進化 (しんか): evolution
 hook: 進む (すすむ), to go forward, and 化, to change: a fish changes, step by step, into you.
@@ -328,7 +328,7 @@ wrong: 若い = young, youthful; 美しい = beautiful; 貧しい = poor, needy
 hook: Six are coming. Did you count yourself? 含める (ふくめる), count it in: seven.
 shown 7: 私達の家は食堂を[含め]て７部屋あります。 | Our house has seven rooms including the dining room.
 asked 4: トムを[含め]、みんなが笑った。 | forms: 除き、囲み、見つめ
-wrong readings: あつめる、ふかめる、つとめる
+wrong readings: ふかめる、あつめる、つめる
 wrong: 除く = to leave out, to exclude; 囲む = to surround, to encircle; 見つめる = to stare (at), to gaze (at)
 mixed: 含む (ふくむ) to contain: A thing 含む what is in it, like a price the tax; a person 含める something, counting it in.
 
@@ -449,9 +449,9 @@ not 解けて: 解ける is to get solved, or to be able to solve. What you try 
 ## 位 (い): place (in a race or ranking)
 hook: The number comes first: 一位 (いちい) gets gold, 二位 (にい) silver, 三位 (さんい) bronze.
 shown 4: 運よく、1[位]になった。 | Luckily, I won first prize.
-asked 3: 彼はいいとこ三[位]だろう。 | forms: 歳、年、回
+asked 5: 彼は１[位]を勝ち取った。 | forms: 点、票、席
 wrong readings: ち、り、き
-wrong: 歳 = years old; 年 = year; 回 = times
+wrong: 点 = point (in a score); 票 = vote; 席 = seat
 
 ## キャラクター (キャラクター): character (in a story or game)
 hook: From manga heroes to town mascots. Fans cut it short: キャラ.
@@ -1043,7 +1043,7 @@ wrong: 特に = particularly, especially; 本当に = really, truly; いつも =
 hook: 味 (あじ) is taste, 付ける (つける) to put on: 味付け (あじつけ), putting the taste on.
 shown 2: [味付け]はどんな感じでしたか？ | What was the flavor like?
 asked 4: [味付け]がちがいますね | forms: 盛り付け、作り方、値段
-wrong readings: あじづけ、みつけ、みづけ
+wrong readings: みつけ、みづけ、かたづけ
 wrong: 盛り付け = arrangement on the plate; 作り方 = way of making it; 値段 = price, cost
 
 ## 多め (おおめ): a little more (than usual)
@@ -1285,7 +1285,7 @@ mixed: 煮る (にる) to simmer, to stew: 茹でる is in plain hot water that 
 hook: お酒 (おさけ) is any alcohol. 日本 (にほん) + 酒 (しゅ) is what English calls sake.
 shown 5: 父は以前ビールを飲んでいたが、今は[日本酒]を飲む。 | My father used to drink beer, but now he drinks sake.
 asked 4: [日本酒]を飲むと、いつも頭が痛くなるんだ。 | forms: 梅酒、焼酎、ワイン
-wrong readings: にほんざけ、にほんさけ、にほんさか
+wrong readings: にほんじゅ、にほんざけ、にほんさけ
 wrong: 梅酒 = ume liqueur, Japanese plum brandy; 焼酎 = shōchū; ワイン = wine
 
 ## 台詞 (せりふ): line (that an actor says)
@@ -1306,8 +1306,8 @@ mixed: プレゼント (プレゼント) present, gift: プレゼント is a gif
 ## こもる (こもる): to shut oneself in, to stay in
 hook: A bear asleep in its cave till spring: 冬ごもり (ふゆごもり) is こもる for a whole winter.
 shown 4: いや、ないですね。家に[こもっ]て本でも読んでます。 | No, I don't. I'll be shut up at home reading books or something.
-asked 3: ずっと家に[こもって]います。 | forms: 隠れて、残って、住んで
-wrong: 隠れる = to hide, to conceal oneself; 残る = to remain, to be left; 住む = to live (of humans)
+asked 3: ずっと家に[こもって]います。 | forms: 隠れて、残って、泊まって
+wrong: 隠れる = to hide, to conceal oneself; 残る = to remain, to be left; 泊まる = to stay at (e.g. hotel)
 
 ## 調整 (ちょうせい): adjustment
 hook: 調 is to check, 整 to put straight: 調整 (ちょうせい), an adjustment.
@@ -1327,9 +1327,9 @@ wrong: 性格 = character (of a person); 気持ち = feeling; 声 = voice
 ## いつ頃 (いつごろ): about when, around what time
 hook: いつ is when, 頃 (ごろ) is around: いつ頃 (いつごろ), around when.
 shown 1: [いつ頃]お戻りになりますか。 | When will you be back?
-asked 5: フランス語を習い始めたのは[いつ頃]なの？ | forms: どこ、どうして、最近
+asked 6: [いつ頃]パリに旅行なさいますか。 | forms: いつも、いつか、毎年
 wrong readings: いつごう、いつとき、いつどき
-wrong: どこ = where; どうして = why, how; 最近 = recently, lately
+wrong: いつも = always, usually; いつか = some day, once, some time ago; 毎年 = every year, yearly
 
 ## 夢を見る (ゆめをみる): to have a dream
 hook: In Japanese you don't have a dream, you see one: 夢を見る (ゆめをみる).
@@ -1341,9 +1341,9 @@ wrong: 眠る = to sleep; 起きる = to get up, to wake up; 忘れる = to forg
 ## 付き (つき): with, including (after a noun)
 hook: 付く (つく) is to stick: with 朝食付き (ちょうしょくつき), breakfast comes stuck to the room.
 shown 7: 私は車庫[付き]の家を借りた。 | I rented a house with a garage.
-asked 5: 私はシャワー[付き]の部屋が欲しい。 | forms: なし、以外、専用
+asked 5: 私はシャワー[付き]の部屋が欲しい。 | forms: なし、専用、近く
 wrong readings: ふき、ぶき、すき
-wrong: なし = without; 以外 = other than; 専用 = only for
+wrong: なし = without; 専用 = only for; 近く = near
 
 ## 一切 (いっさい): (not) at all, none whatever
 hook: One (一) cut (切) and it's all gone: 一切 (いっさい), not a bit of it.

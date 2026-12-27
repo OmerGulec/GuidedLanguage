@@ -314,6 +314,62 @@
      "english": "I'm sorry it worked out this way.",
      "start": 13,
      "end": 18
+    },
+    {
+     "passage": "6a0cfe5a045b3cc7",
+     "text": "申し訳ないけど、帰りますね。",
+     "english": "I'm sorry, but I'm going home.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "89db76732a401c2d",
+     "text": "申し訳ないけど、ホント無理なんだ。",
+     "english": "I'm sorry, but it's really not possible.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "84a9f92f9772403e",
+     "text": "申し訳ないんだけど、今忙しいの。",
+     "english": "I'm sorry, but I'm busy right now.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "afe01d679dd9eb0c",
+     "text": "トムは申し訳ないと答えた。",
+     "english": "Tom replied that he was sorry.",
+     "start": 3,
+     "end": 8
+    },
+    {
+     "passage": "4c8c009d6a68654a",
+     "text": "申し訳ないけど、手伝ってあげられないんだ。",
+     "english": "I'm afraid I can't help you.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "7327e853ea6a0981",
+     "text": "申し訳ないけど、助けてあげられないんだ。",
+     "english": "I'm sorry, I can't help you.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "749a2d251e6ffed5",
+     "text": "遅れて申し訳ない。",
+     "english": "I'm sorry I'm late.",
+     "start": 3,
+     "end": 8
+    },
+    {
+     "passage": "21ecb6bfd5cf209c",
+     "text": "今夜、あなたに会うことができなくて申し訳ないです。",
+     "english": "I'm sorry that I can't meet up with you tonight.",
+     "start": 17,
+     "end": 22
     }
    ]
   },
@@ -1176,6 +1232,62 @@
      "english": "Well then, nice to meet you.",
      "start": 4,
      "end": 16
+    },
+    {
+     "passage": "77f754bd9343cc8c",
+     "text": "宜しくお願いいたします",
+     "english": "Nice to meet you too.",
+     "start": 0,
+     "end": 11
+    },
+    {
+     "passage": "e13ce4db807640ad",
+     "text": "それではよろしくお願いいたします。",
+     "english": "Thank you.",
+     "start": 4,
+     "end": 16
+    },
+    {
+     "passage": "444b74d53b5f6f98",
+     "text": "岸田さん、よろしくお願い致します。",
+     "english": "Nice meeting you too, Ms. Kishida.",
+     "start": 5,
+     "end": 16
+    },
+    {
+     "passage": "572616b86e798ede",
+     "text": "はい、宜しくお願いいたします。",
+     "english": "Yes, nice to meet you.",
+     "start": 3,
+     "end": 14
+    },
+    {
+     "passage": "111b7babe825aede",
+     "text": "今日は宜しくお願いいたします。",
+     "english": "Nice to meet you today.",
+     "start": 3,
+     "end": 14
+    },
+    {
+     "passage": "010a5c7ed0db9139",
+     "text": "どうも、宜しくお願いいたします！",
+     "english": "Hello, nice to meet you too!",
+     "start": 4,
+     "end": 15
+    },
+    {
+     "passage": "4836a33165ee707a",
+     "text": "よろしくお願いいたします。24時間TV見ていますか？",
+     "english": "Nice to meet you too. Are you watching 24-Hour TV?",
+     "start": 0,
+     "end": 12
+    },
+    {
+     "passage": "71a47edcdc08475e",
+     "text": "ありがとうございました。また宜しくお願いいたします。",
+     "english": "Thank you very much. I hope we can talk again.",
+     "start": 14,
+     "end": 25
     }
    ]
   },
@@ -2821,6 +2933,34 @@
      "english": "He took the first prize.",
      "start": 3,
      "end": 4
+    },
+    {
+     "passage": "39340c6424cdc588",
+     "text": "案の定、彼は第一位になった。",
+     "english": "As was to be expected, he took the first place.",
+     "start": 8,
+     "end": 9
+    },
+    {
+     "passage": "43c42efc87336ae0",
+     "text": "そうなんです。その人に一位をとってもらいます。",
+     "english": "Exactly. I let that person get first place for us.",
+     "start": 12,
+     "end": 13
+    },
+    {
+     "passage": "5571db2a55a4f7f8",
+     "text": "１年生位だと思いますね",
+     "english": "I think it was around first grade",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "0efcac7b2177dc35",
+     "text": "阪神ファンはアツいですね。今は3位争い激しいですね",
+     "english": "Hanshin fans are passionate, aren't they? The battle for third place is fierce right now.",
+     "start": 16,
+     "end": 17
     }
    ]
   },
@@ -9193,6 +9333,62 @@
      "english": "Yeah... right now I'm just shut up in my room the whole time",
      "start": 10,
      "end": 13
+    },
+    {
+     "passage": "516d8aef44e83c13",
+     "text": "そうですね、ずっと家にこもってしまいます。",
+     "english": "It is. I end up staying shut up at home the whole time.",
+     "start": 11,
+     "end": 14
+    },
+    {
+     "passage": "efc47f4871f00689",
+     "text": "暑かったですねー。ずっと部屋にこもっていました。",
+     "english": "It sure was. I was holed up in my room the whole time.",
+     "start": 15,
+     "end": 18
+    },
+    {
+     "passage": "4b9f039fb75a3bb8",
+     "text": "では冬は家にこもりっぱなしですか。",
+     "english": "Then do you stay shut up at home all winter?",
+     "start": 6,
+     "end": 9
+    },
+    {
+     "passage": "0b53159217f692c9",
+     "text": "いえ、自宅にこもりきりです",
+     "english": "No, I've been shut up at home the whole time.",
+     "start": 6,
+     "end": 9
+    },
+    {
+     "passage": "a213ad24d1f6180c",
+     "text": "こもっているときは何をなさってますか？",
+     "english": "What do you do while you're shut in?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "e7a5a8540160dbf3",
+     "text": "連休は台風のせいで家にこもってました。",
+     "english": "I was shut up at home over the long weekend because of the typhoon.",
+     "start": 11,
+     "end": 14
+    },
+    {
+     "passage": "adc744608d602587",
+     "text": "そうですよね。クーラーつけて部屋にこもり気味です。",
+     "english": "It is, isn't it? I tend to shut myself up in my room with the air conditioner on.",
+     "start": 17,
+     "end": 20
+    },
+    {
+     "passage": "675298e5199b7047",
+     "text": "今はずっと部屋こもってるので節約しなきゃですね",
+     "english": "I'm shut up in my room all the time now, so I've got to save money",
+     "start": 7,
+     "end": 10
     }
    ]
   },
@@ -9357,6 +9553,62 @@
      "english": "When did you start studying French?",
      "start": 13,
      "end": 16
+    },
+    {
+     "passage": "3616e13b11f9bcf1",
+     "text": "いつ頃パリに旅行なさいますか。",
+     "english": "When will you travel to Paris?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "fda81ba7a03f9a87",
+     "text": "この痛みはいつ頃からですか？",
+     "english": "How long have you had this pain?",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "081179161db10424",
+     "text": "このビルをご購入されたのはいつ頃ですか？",
+     "english": "When did you buy this building?",
+     "start": 13,
+     "end": 16
+    },
+    {
+     "passage": "59d1c72092eb43e6",
+     "text": "ご帰宅はいつ頃でしょうか？",
+     "english": "When will she return home?",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "729588a44dc53e2c",
+     "text": "いつ頃連絡をもらえますか。",
+     "english": "When can you let me know the result?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "d7fcd77a93b1127b",
+     "text": "この木は、いつ頃植えられたものなの？",
+     "english": "When was this tree planted?",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "daa8f995aff091be",
+     "text": "その本が市場に出るのはいつ頃でしょうか？",
+     "english": "When are they going to put the book on the market?",
+     "start": 11,
+     "end": 14
+    },
+    {
+     "passage": "bfe38f02392d5990",
+     "text": "このドレスはいつ頃、できあがりますか。",
+     "english": "How soon can you have this dress ready?",
+     "start": 6,
+     "end": 9
     }
    ]
   },
@@ -9818,6 +10070,13 @@
      "english": "The accomplishment of the task took several years.",
      "start": 5,
      "end": 7
+    },
+    {
+     "passage": "c0cb4f809aea5ad1",
+     "text": "銅像の完成はその彫刻家に名誉となった。",
+     "english": "The completion of the bronze statue did credit to the sculptor.",
+     "start": 3,
+     "end": 5
     }
    ]
   },

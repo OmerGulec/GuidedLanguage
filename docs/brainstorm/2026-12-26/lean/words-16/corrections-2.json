@@ -1,0 +1,11 @@
+{"words": [
+{"word": "申し訳ない", "wrong": ["恥ずかしい", "悔しい", "寂しい"]},
+{"word": "よろしくお願いいたします", "asked": 10, "answer": "宜しくお願いいたします", "wrong": ["失礼いたします", "おめでとうございます", "ありがとうございました"], "forms": ["失礼いたします", "おめでとうございます", "ありがとうございました"], "wrong_means": {"失礼いたします": "excuse me; goodbye (very polite)", "おめでとうございます": "congratulations"}},
+{"word": "位", "asked": 5, "wrong": ["点", "票", "席"], "forms": ["点", "票", "席"], "wrong_means": {"点": "point (in a score)", "票": "vote", "席": "seat"}},
+{"word": "こもる", "wrong": ["隠れる", "残る", "泊まる"], "answer": "こもって", "forms": ["隠れて", "残って", "泊まって"]},
+{"word": "いつ頃", "asked": 6, "wrong": ["いつも", "いつか", "毎年"]},
+{"word": "付き", "wrong": ["なし", "専用", "近く"], "forms": ["なし", "専用", "近く"], "wrong_means": {"なし": "without", "専用": "only for", "近く": "near"}},
+{"word": "味付け", "wrong_readings": ["みつけ", "みづけ", "かたづけ"]},
+{"word": "日本酒", "wrong_readings": ["にほんじゅ", "にほんざけ", "にほんさけ"]},
+{"word": "含める", "wrong_readings": ["ふかめる", "あつめる", "つめる"]}
+]}

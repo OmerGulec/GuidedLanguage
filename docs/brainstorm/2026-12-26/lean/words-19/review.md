@@ -123,9 +123,9 @@ wrong: 建物 = building; 森 = forest; 市場 = market, marketplace
 ## 社員 (しゃいん): company employee
 hook: The 社 of 会社 (かいしゃ), company, and 員, a member: a member of the company.
 shown 8: [社員]４人の小さな会社ですからね、いいと思いますよ。 | We're a small company with 4 employees so I think it's okay.
-asked 1: この会社の[社員]の3分の2はエンジニアです。 | forms: 役員、新人、客
+asked 10: [社員]の権利なんだし。 | forms: 学生、国民、客
 wrong readings: しゃじん、かいいん、かいじん
-wrong: 役員 = executive; 新人 = newcomer; 客 = customer
+wrong: 学生 = student; 国民 = people (of a country); 客 = customer
 mixed: 会社員 (かいしゃいん) office worker: 会社員 is what you do for a living; 社員 is the staff of one company.
 
 ## おっと (おっと): oops; whoa
@@ -308,7 +308,7 @@ wrong: 雑誌 = magazine, journal; 辞書 = dictionary, lexicon; 地図 = map, a
 hook: The long one, 捕まえる (つかまえる), does the chasing; the short one, 捕まる, gets caught.
 shown 7: 鳥がネコに[捕まっ]ちゃったよ。 | A bird was caught by a cat.
 asked 8: 警察に[捕まる]かと思った。 | forms: 捕まえる、会う、負ける
-wrong readings: あつまる、はじまる、とまる
+wrong readings: つまる、あつまる、とまる
 wrong: 捕まえる = to catch; to arrest; 会う = to meet, to see (somebody); 負ける = to lose, be beaten
 mixed: 捕まえる (つかまえる) to catch; to arrest: The police 捕まえる; the thief 捕まる.
 not 捕まえる: That is what the police do; the one who gets caught 捕まる.
@@ -345,7 +345,7 @@ mixed: わざわざ (わざわざ) going to the trouble of: わざわざ is taki
 hook: 連 is linked, 続 is the 続く (つづく), to go on: linked up, on and on.
 shown 7: ３日[連続]して雨が降った。 | It rained three days on end.
 asked 1: 人生は決して失敗の[連続]ではない。 | forms: 続き、結果、証拠
-wrong readings: れんらく、けいぞく、けいらく
+wrong readings: れんそく、けいぞく、けいそく
 wrong: 続き = the rest; what comes next; 結果 = result; 証拠 = evidence, proof
 mixed: 続き (つづき) the rest; what comes next: 続き is the next part of a story; 連続 is one thing after another in a row.
 mixed: 継続 (けいぞく) carrying on: 継続 keeps one thing going; 連続 is one thing after another.
@@ -456,9 +456,9 @@ wrong: 夫婦 = married couple; 兄弟 = brothers and sisters; 友達 = friend, 
 ## 要素 (ようそ): element; factor
 hook: 要 is the need in 必要 (ひつよう), necessary: a part that the whole thing needs.
 shown 1: 努力は成功の基本[要素]である。 | Hard work is an essential element of success.
-asked 4: 教育は重要な[要素]である。 | forms: 目的、手段、問題
+asked 8: 新しい家を買う時の主な[要素]はお金です。 | forms: 問題、条件、悩み
 wrong readings: ようす、よそ、よす
-wrong: 目的 = purpose, goal; 手段 = means, way; 問題 = problem, question (in a test)
+wrong: 問題 = problem, question (in a test); 条件 = condition, term; 悩み = trouble, troubles
 
 ## 呆れる (あきれる): to be amazed, shocked (at something bad)
 hook: Again?! Past anger, you just stand there with your 口 (くち), mouth, open: see it on top in 呆.
@@ -470,9 +470,9 @@ wrong: 慣れる = to get used to; 困る = to be in trouble; 疲れる = to get
 ## 関連 (かんれん): relation; connection
 hook: 関 from 関係 (かんけい), relationship, and 連 from 連れる (つれる), to take along: one topic brings the other along.
 shown 8: コンピューター[関連]の仕事をしています。 | I do work related to computers.
-asked 7: この事実はお互いに[関連]し合っている。 | forms: 矛盾、影響、対立
+asked 6: 警察はその強盗に[関連]のある容疑者を逮捕した。 | forms: 興味、責任、恨み
 wrong readings: がんれん、かんけい、がんけい
-wrong: 矛盾 = contradiction, inconsistency; 影響 = influence, effect; 対立 = confrontation, opposition
+wrong: 興味 = interest (in something); 責任 = duty, responsibility; 恨み = resentment, grudge
 mixed: 関係 (かんけい) relationship: 関係 can be a bond between people, too. 関連 is only for things and topics that have to do with each other.
 
 ## 撫でる (なでる): to stroke; to pet
@@ -585,7 +585,7 @@ not 部屋: That is a house with ten rooms.
 hook: The very word that became オタク, geek: fans used to call each other お宅, a stiff 'you'.
 shown 1: [お宅]はどちらですか？ | Where is your house?
 asked 4: [お宅]の犬はここにはいませんよ。 | forms: うち、隣、友達
-wrong readings: おだく、ごたく、ごだく
+wrong readings: おだく、おいえ、おやど
 wrong: うち = my own house; our family; 隣 = next door; 友達 = friend, companion
 not うち: うちの犬 is our own dog.
 
@@ -616,10 +616,9 @@ not 崩した: 崩す needs somebody who does it. The wall came down by itself.
 ## 頼り (たより): reliance; someone to rely on
 hook: 頼 is in 頼む (たのむ), to ask a favour. The one you can always ask is your 頼り.
 shown 3: 私は彼を[頼り]にした。 | I relied on him.
-asked 6: あなただけが[頼り]なのです。 | forms: 味方、心配、自慢
+asked 8: 私が知る限りでは、彼は[頼り]になる人だ。 | forms: 邪魔、迷惑、参考
 wrong readings: だより、たのり、だのり
-wrong: 味方 = friend, ally; 心配 = worry, concern; 自慢 = pride, self-praise
-not 味方: That is the only one on my side.
+wrong: 邪魔 = in the way, to visit (お邪魔します); 迷惑 = trouble, bother; 参考 = reference, consultation
 
 ## 厚い (あつい): thick
 hook: In a thick coat you're soon hot: 厚い sounds just like 暑い (あつい).
@@ -642,7 +641,7 @@ wrong: 許す = to forgive, to allow; 褒める = to praise, to commend; 見守�
 hook: 買う (かう), to buy, and 替える (かえる), to change: out with the old one, in with a new one.
 shown 5: 私だったら、車のタイヤ、新しいのに[買い替える]けどね。 | I'd buy new tires for your car if I were you.
 asked 1: 本当に車を[買い替えた]方がいい。 | forms: 売った、洗った、直した
-wrong readings: かいがえる、ばいかえる、ばいがえる
+wrong readings: とりかえる、ばいかえる、いれかえる
 wrong: 売る = to sell; 洗う = to wash, to cleanse; 直す = to fix, repair
 
 ## タコ (タコ): octopus
@@ -738,7 +737,7 @@ wrong: 自由 = free, freedom; 夢 = dream; 仕事 = work, job
 ## ミス (ミス): mistake, error
 hook: The front of 'mistake', and the rest is missing. A mistake in itself.
 shown 2: ちょっとした[ミス]をした。 | I made a little mistake.
-asked 7: トムはまだ自分の[ミス]に気づいていない。 | forms: 才能、病気、ストレス
+asked: null
 wrong: 才能 = talent, ability; 病気 = illness, disease; ストレス = stress, strain
 mixed: 間違い (まちがい) mistake; error: 間違い is anything that isn't right, a wrong number too. ミス is a slip that somebody makes.
 mixed: 失敗 (しっぱい) failure: 失敗 is when the whole thing doesn't work out. ミス is one slip on the way.
@@ -854,7 +853,7 @@ mixed: 飽きる (あきる) to get tired of: With 飽きる the fun has worn of
 hook: きれい (綺麗) turned round: whatever isn't きれい is きたない.
 shown 3: あなたの手、[汚い]わね。 | Your hands are filthy.
 asked 4: トムの部屋は[汚い]。 | forms: 狭い、暗い、寒い
-wrong readings: きだない、あぶない、すくない
+wrong readings: きだない、あぶない、よごない
 wrong: 狭い = narrow, confined; 暗い = dark, gloomy; 寒い = cold (of weather)
 
 ## 数える (かぞえる): to count
@@ -951,7 +950,7 @@ wrong: 年齢 = age, years; 授業 = lesson, class; 仕事 = work, job
 hook: 巡 is in お巡りさん (おまわりさん), the policeman: he goes around his beat.
 shown 5: うらやましいです！車で[巡る]んですか？ | I'm jealous! Are you going to tour around by car?
 asked 4: わたしは北海道内を[巡り]ました！ | forms: 走り、歩き、探し
-wrong readings: めくる、もぐる、わたる
+wrong readings: めくる、まくる、わたる
 wrong: 走る = to run; 歩く = to walk; 探す = to look for
 
 ## 豆 (まめ): bean; pea

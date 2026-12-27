@@ -1,0 +1,14 @@
+{"words": [
+{"word": "姉さん", "asked": 12, "wrong": ["奥さん", "娘さん", "お母さん"], "forms": ["奥さん", "娘さん", "お母さん"]},
+{"word": "目覚める", "wrong": ["出かける", "着替える", "帰る"], "answer": "目覚めます", "forms": ["出かけます", "着替えます", "帰ります"], "wrong_means": {"着替える": "to get changed"}},
+{"word": "パン屋", "fault": "パン says bread", "asked": null},
+{"word": "食パン", "fault": "パン says bread", "asked": null},
+{"word": "外れる", "asked": 11, "answer": "はずれて", "wrong": ["外す", "割れる", "汚れる"], "forms": ["はずして", "割れて", "汚れて"], "wrong_means": {"外す": "to take off; to undo"}},
+{"word": "主", "left_out": "its sentences have 主 read あるじ rather than ぬし"},
+{"word": "具合", "asked": 8, "wrong": ["都合", "機嫌", "運"], "forms": ["都合", "機嫌", "運"], "wrong_means": {"機嫌": "mood"}},
+{"word": "炎", "asked": 2, "wrong": ["光", "風", "力"], "forms": ["光", "風", "力"]},
+{"word": "気持ち悪い", "asked": 2, "wrong": ["気持ちいい", "面白い", "柔らかい"], "forms": ["気持ちいい", "面白い", "柔らかい"]},
+{"word": "当たり", "fault": "no sentence is fair", "asked": null},
+{"word": "種", "wrong_readings": ["しょ", "るい", "しな"]},
+{"word": "炒める", "wrong_readings": ["あたためる", "とめる", "さめる"]}
+]}

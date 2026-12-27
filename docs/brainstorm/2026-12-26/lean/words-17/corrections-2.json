@@ -1,0 +1,6 @@
+{"words": [
+{"word": "上", "wrong": ["以外", "中"], "forms": ["以外", "中"], "wrong_means": {"以外": "other than", "中": "in the middle of"}},
+{"word": "つなぐ", "wrong": ["繋がる", "守る", "変える"], "forms": ["繋がる", "守る", "変える"], "wrong_means": {"繋がる": "to be connected"}},
+{"word": "曲がる", "shown": 7, "asked": 3, "answer": "曲がり", "wrong": ["曲げる", "折れる", "揺れる"], "forms": ["曲げ", "折れ", "揺れ"]},
+{"word": "あああ", "fault": "a cry: the kana say it", "asked": null}
+]}

@@ -206,6 +206,62 @@
      "english": "Ben loves your sister.",
      "start": 5,
      "end": 8
+    },
+    {
+     "passage": "f8836583ede6ae23",
+     "text": "彼女は姉さんと同じように美しい。",
+     "english": "She is no less beautiful than her sister.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "b6ef74ce30d61be3",
+     "text": "姉さんにけがはなかっただろうね？",
+     "english": "Your sister didn't hurt herself, did she?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "5468833ea35df932",
+     "text": "あなたの姉さんが持っているのと同じ辞書が欲しい。",
+     "english": "I want the same dictionary that your sister has.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "412e6dd535a4c752",
+     "text": "ジョーンは姉さんと同じように魅力がある。",
+     "english": "Joan is as charming as her sister.",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "78e1b741adb886d4",
+     "text": "僕、妹の彼氏の姉さんと付き合ってるんだ。",
+     "english": "I'm dating my sister's boyfriend's sister.",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "passage": "75fa12c67d746578",
+     "text": "姉さんはどんな医者も怖がる。",
+     "english": "My elder sister is afraid of all doctors.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "7436eab50203694f",
+     "text": "彼の姉さんはすごい美人だ。",
+     "english": "His sister is a real beauty.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "ca9d0788e60e5335",
+     "text": "姉さんを見習いなさい。",
+     "english": "Follow the example of your sister.",
+     "start": 0,
+     "end": 3
     }
    ]
   },
@@ -1330,6 +1386,62 @@
      "english": "That secret can't be kept forever.",
      "start": 0,
      "end": 5
+    },
+    {
+     "passage": "b2cc89e787fe7434",
+     "text": "いつまでも見れますもんね。",
+     "english": "You could watch them forever, after all.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "a0146859be9681b7",
+     "text": "いつまでもおいしく食べたいですもんね。",
+     "english": "We want to be able to enjoy our food forever, after all.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "0fb3487c9442b5e5",
+     "text": "僕はいつまでもここにいていいんだ。",
+     "english": "I can stay here forever.",
+     "start": 2,
+     "end": 7
+    },
+    {
+     "passage": "e59e55544776be29",
+     "text": "いつまでも楽しめていいですね。",
+     "english": "It's nice that you can go on enjoying it forever.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "9bca388f65336ab1",
+     "text": "いつまでも寒くて、",
+     "english": "It just stays cold forever,",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "3e065eb9aae1d010",
+     "text": "いつまでも若くいて下さい",
+     "english": "Please stay young forever.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "b511e079191c661d",
+     "text": "いつまでも変わらずいたいですよねー",
+     "english": "We want to stay like this forever, right~",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "97ac01cbae1e271d",
+     "text": "ただ、誰もいないこの夜だけは、いつまでも残り続ける。",
+     "english": "Only this night, with no one in it, will remain forever.",
+     "start": 15,
+     "end": 20
     }
    ]
   },
@@ -2272,6 +2384,62 @@
      "english": "Tokyo, which is the largest city in Japan, is awake 24 hours.",
      "start": 19,
      "end": 22
+    },
+    {
+     "passage": "b48bbd283ee0f9a9",
+     "text": "姫！ 目覚めたのか！",
+     "english": "姫! You're awake!",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "58991aaf0f4028be",
+     "text": "それは羨ましい！暑くても目覚めないってことですか？",
+     "english": "I envy you! You mean you don't wake up even when it's hot?",
+     "start": 12,
+     "end": 15
+    },
+    {
+     "passage": "d656a3357f3b7cce",
+     "text": "そうですね。これで夜目覚めることがなくなりそうです。",
+     "english": "That's right. Now I probably won't wake up during the night anymore.",
+     "start": 10,
+     "end": 14
+    },
+    {
+     "passage": "5913e3dcd59e5c66",
+     "text": "もう目覚めてはいるようなので、そろそろですかね。",
+     "english": "They seem to be awake already, so probably soon.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "7c964abe596c02d6",
+     "text": "目覚めますが、一応かけてます",
+     "english": "I do wake up, but I set one just in case.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "97a1fc7b4a5e97c3",
+     "text": "お、やっと目覚めたか。大丈夫か、姫？",
+     "english": "Oh, finally awake? You all right, 姫?",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "5b2faca31926fdb7",
+     "text": "そういう状況の場合、すっきり目覚められる気がします",
+     "english": "In that kind of situation, I feel like I can wake up refreshed",
+     "start": 14,
+     "end": 17
+    },
+    {
+     "passage": "16643152428f1690",
+     "text": "すっきりでないかもしれないですが、ぱっと目覚めます。",
+     "english": "Maybe not refreshed, but I wake up in a snap.",
+     "start": 20,
+     "end": 23
     }
    ]
   },
@@ -5294,6 +5462,62 @@
      "english": "The girl who works at the bakery is pretty.",
      "start": 2,
      "end": 5
+    },
+    {
+     "passage": "f50217c1259e0008",
+     "text": "小さくてどこにでもあるようなパン屋さんだった。",
+     "english": "It was a small and unremarkable bakery.",
+     "start": 14,
+     "end": 17
+    },
+    {
+     "passage": "6488ca5271699d3b",
+     "text": "彼は息子にパン屋をやらせた。",
+     "english": "He set his son up as a baker.",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "3ffb4bb11c96b28f",
+     "text": "そのパン屋の主人はいい人です。",
+     "english": "The baker is a good man.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "fd85a2cb98e70b66",
+     "text": "パン屋のバイトまだやってるの？",
+     "english": "You're still working part time at a bakery?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "cf7ad2cf721deef0",
+     "text": "市役所前のパン屋さんが値上げしてた。",
+     "english": "The baker in front of City Hall increased his prices.",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "43c048b97d0e4a27",
+     "text": "街角のパン屋にアップルタルトはありますか？",
+     "english": "Are there apple tarts at the corner bakery?",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "4290021bc305fa62",
+     "text": "村のパン屋さんね、店じまいしちゃったのよ。",
+     "english": "The village bakery has closed.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "2e93f3578e40a6f8",
+     "text": "こぢんまりとした何の変哲もないパン屋だった。",
+     "english": "It was a small and unremarkable bakery.",
+     "start": 15,
+     "end": 18
     }
    ]
   },
@@ -5921,6 +6145,27 @@
      "english": "My first guess was wide off the mark.",
      "start": 8,
      "end": 11
+    },
+    {
+     "passage": "b7e592e020dbdc75",
+     "text": "彼の話は要点をはずれている。",
+     "english": "His talk is off the point.",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "passage": "dc8c06e4231eaf61",
+     "text": "君の言うことはピントがはずれている。",
+     "english": "You are off the point.",
+     "start": 11,
+     "end": 14
+    },
+    {
+     "passage": "0cc4e586461bc2a2",
+     "text": "バックミラーがはずれてしまいました。",
+     "english": "The rear-view mirror fell off.",
+     "start": 7,
+     "end": 10
     }
    ]
   },
@@ -7168,6 +7413,62 @@
      "english": "Just bread?",
      "start": 0,
      "end": 3
+    },
+    {
+     "passage": "b9761558ad02c1d6",
+     "text": "そうなんですね。食パンですか？",
+     "english": "Oh, really. Sliced bread?",
+     "start": 8,
+     "end": 11
+    },
+    {
+     "passage": "1acb8c710f11e7b0",
+     "text": "食パン！いいですねー",
+     "english": "Bread! Nice!",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "89973c24adfeb103",
+     "text": "私も食パンが多いかな",
+     "english": "I often have bread too, I guess",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "1d5beea9fdffd346",
+     "text": "私は家で食パンを食べました。",
+     "english": "I had some sliced bread at home.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "40f74216c31728cf",
+     "text": "朝だと食パンですか？",
+     "english": "In the morning, is it sliced bread?",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "2d2806bb7d001162",
+     "text": "なるほど。食パンには何をつけたりしますか？",
+     "english": "I see. What do you put on sliced bread?",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "c1af793449705f56",
+     "text": "普通の食パンですか？",
+     "english": "Just regular sliced bread?",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "3b579ecbe27388dd",
+     "text": "パンは食パンですか？",
+     "english": "By bread, do you mean sliced bread?",
+     "start": 3,
+     "end": 6
     }
    ]
   },
@@ -7812,6 +8113,20 @@
      "english": "The brightest flame burns quickest.",
      "start": 5,
      "end": 6
+    },
+    {
+     "passage": "d2e2bea033f3d55d",
+     "text": "炎の周りは暑いですからね。",
+     "english": "It's hot around a flame, after all.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "e58aa61b269da592",
+     "text": "試す？ ああ、あの炎の剣での攻撃のことか",
+     "english": "Testing? Oh, you mean that attack with the flame sword?",
+     "start": 9,
+     "end": 10
     }
    ]
   },
@@ -7860,6 +8175,62 @@
      "english": "He told me how to get to the museum.",
      "start": 4,
      "end": 7
+    },
+    {
+     "passage": "342f097eadad8661",
+     "text": "この博物館は、ぜひ行ってみるべきよ。",
+     "english": "This museum is worth a visit.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "ef07fb663448d69c",
+     "text": "それが私がその博物館に行った最初だった。",
+     "english": "It was the first time that I visited the museum.",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "passage": "70652881eadf5347",
+     "text": "我々は博物館へ行った。",
+     "english": "We went to the museum.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "b10a7ec828d9d2cd",
+     "text": "一番近い博物館はどこにありますか。",
+     "english": "Where's the nearest museum?",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "f02b66dffd05d94d",
+     "text": "この町に博物館はありますか。",
+     "english": "Is there a museum in this town?",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "90945bd3aebfa54e",
+     "text": "数分歩くと、私は博物館についた。",
+     "english": "I reached the museum after a few minutes' walk.",
+     "start": 8,
+     "end": 11
+    },
+    {
+     "passage": "9f9c146e31759604",
+     "text": "この道をでたら博物館にでます。",
+     "english": "This road will take you to the museum.",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "passage": "233b2154db6e3be7",
+     "text": "彼は博物館へ行く道を私に聞いた。",
+     "english": "He asked me the way to the museum.",
+     "start": 2,
+     "end": 5
     }
    ]
   },
@@ -7976,6 +8347,20 @@
      "english": "Their warmth is still there, and it's hot and gross.",
      "start": 11,
      "end": 16
+    },
+    {
+     "passage": "18fc7c8ffef74c22",
+     "text": "しますよ！気持ち悪いです",
+     "english": "It does! It's gross",
+     "start": 5,
+     "end": 10
+    },
+    {
+     "passage": "4c798d9463d71299",
+     "text": "そうです、ちょっと気持ち悪そうですよね。",
+     "english": "Yes, they seem kind of gross, don't they?",
+     "start": 9,
+     "end": 13
     }
    ]
   },

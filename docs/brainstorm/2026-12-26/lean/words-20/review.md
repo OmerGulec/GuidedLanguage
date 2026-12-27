@@ -72,7 +72,7 @@ wrong: 理由 = reason, grounds; 必要 = necessary, needed; 権利 = right, pri
 hook: The water 氵 in 測 is having its depth taken: 測る (はかる).
 shown 3: ものさしでその棒の長さを[測り]なさい。 | Measure the length of the stick with a ruler.
 asked 1: その長さを[測れます]か。 | forms: 決められます、変えられます、覚えられます
-wrong readings: くばる、のぼる、おくる
+wrong readings: はがる、さがる、さかる
 wrong: 決める = to decide; 変える = to change, to alter; 覚える = to remember, memorize
 mixed: 計る (はかる) to time; to measure: Both are はかる: 計る is mostly for time, 測る for length, height and temperature.
 mixed: 量る (はかる) to weigh: Both are はかる: 量る is for weight and amounts, on a scale or in a cup; 測る for length, height and temperature.
@@ -169,9 +169,9 @@ wrong: 机 = desk; 椅子 = chair, seat; 箱 = box, case
 ## 捉える (とらえる): to catch; to grasp; to take (as)
 hook: The tiger, 虎 (とら), always does: とらえる, it catches.
 shown 7: 彼らが黙ったままでいるのを、私は同意だと[捉え]た。 | I interpreted their silence as consent.
-asked 4: 彼はその動物を[捉える]ためにわなをしかけた。 | forms: 殺す、調べる、食べる
+asked 8: ここでは物事を大局的に[捉え]なければいけないよ。 | forms: 進め、決め、話さ
 wrong readings: むかえる、そなえる、ささえる
-wrong: 殺す = to kill, to slay; 調べる = to look up, to check, investigate; 食べる = to eat
+wrong: 進める = to advance, to move forward; 決める = to decide; 話す = to talk, to speak
 mixed: 捕まえる (つかまえる) to catch; to grab hold of: 捕まえる is to get hold of someone or something, a thief or a taxi; 捉える also catches what no hand can, a meaning or a chance.
 
 ## ぶつかる (ぶつかる): to bump into, to run into
@@ -236,9 +236,9 @@ wrong: 触る = to touch, to feel; 見る = to see, to look at; 洗う = to wash
 ## 次第 (しだい): as soon as; depending on
 hook: 次 (つぎ) is next: the moment one thing is done, the next follows. 終わり次第 (おわりしだい), as soon as it's over.
 shown 2: ジョンが来[次第]出発しよう。 | Let's go as soon as John comes.
-asked 5: 確認[次第]、すぐに対応させていただきます。 | forms: 前、中、通り
+asked 3: 結果が公表[され次第]お知らせします。 | forms: される前に、されるたびに、されなくても
 wrong readings: じだい、したい、じたい
-wrong: 前 = before; 中 = during; in the middle of; 通り = just as; in line with
+wrong: 前 = before; たび = every time; ても = even if
 mixed: 途端 (とたん) the very moment: 途端 looks back at a surprise, after た: 立った途端. 次第 looks ahead to a plan: 着き次第.
 
 ## 一般 (いっぱん): general; in general
@@ -292,7 +292,7 @@ not 愛人: That is a mistress, the lover of someone who is married.
 hook: The one at the convenience store till asks: 温めますか (あたためますか)? Your lunch is about to get 温かい (あたたかい).
 shown 6: スープ、[温める]ね。 | I'll heat up the soup for you.
 asked 7: ミルクを[温めて]くれませんか。 | forms: 温まって、冷やして、混ぜて
-wrong readings: あらためる、たしかめる、いましめる
+wrong readings: あらためる、あつめる、さめる
 wrong: 温まる = to get warm (by itself); 冷やす = to cool, to chill; 混ぜる = to mix, to stir
 mixed: 温まる (あたたまる) to get warm: You 温める the soup, and the soup 温まる.
 not 温まって: That is what the milk does, with が. You do it to the milk, with を.
@@ -416,7 +416,7 @@ not 今日: That is today. The question is about whichever day the event falls o
 ## 麦茶 (むぎちゃ): barley tea
 hook: 麦 (むぎ) is barley, お茶 (おちゃ) is tea: 麦茶 (むぎちゃ), cold from the fridge all summer.
 shown 3: [麦茶]がいいらしいですね。 | I hear barley tea is good for it.
-asked 2: 競争の後に、ジェーンは[麦茶]を２杯のみました。 | forms: 紅茶、緑茶、牛乳
+asked 8: 私は[麦茶]を飲むことが多いです。 | forms: 紅茶、緑茶、牛乳
 wrong readings: むぎさ、ばくちゃ、ばくさ
 wrong: 紅茶 = black tea; 緑茶 = green tea, Japanese tea; 牛乳 = (cow's) milk
 
@@ -644,7 +644,7 @@ wrong: 工場 = factory; 会社 = company; 地域 = area; region
 ## いい加減 (いいかげん): enough already!; careless, sloppy
 hook: 加 add, 減 take away: 加減 (かげん) is how much. いい加減 (いいかげん): that's a good amount, now stop!
 shown 5: [いい加減]に目を覚ましてくれ。 | That's enough! Open your eyes and wake up now!
-asked 8: [いい加減]にしろよ。 | forms: 静か、大切、好き
+asked: null
 wrong readings: いいがげん、いいかけん、いいがけん
 wrong: 静か = quiet; 大切 = important; with care; 好き = liked; as one likes
 mixed: 適当 (てきとう) suitable; any old way: 適当にして tells someone to do it any way they like; いい加減にして tells them to stop.
@@ -654,7 +654,7 @@ not 好き: That is 'Do as you like!'
 hook: 活 lively, 躍 leap: the player the whole stadium leaps up for, 活躍 (かつやく).
 shown 4: 彼は政界で[活躍]している。 | He is playing an active part in politics.
 asked 7: 今年も、大谷さんの[活躍]が楽しみですね！ | forms: 活動、試合、挑戦
-wrong readings: かつよう、ひやく、ひよう
+wrong readings: かつよう、かつよく、かつどう
 wrong: 活動 = activity; 試合 = match; game; 挑戦 = challenge; attempt
 mixed: 活動 (かつどう) activity: 活動 is any activity, good or bad; 活躍 is doing so well at it that people notice.
 not 活動: That is any activity at all. Doing it brilliantly is 活躍.
@@ -769,7 +769,7 @@ wrong: 資料 = materials; documents; 道具 = tool; 部屋 = room
 hook: 違 different, 和 harmony, 感 feeling: 違和感 (いわかん), one wrong note, one stone in the shoe.
 shown 2: [違和感]あったけど足になじんで今じゃ快適。 | They felt uncomfortable at first, but now they fit my feet well and are comfortable.
 asked 3: おとといから鼻水が出て、のどに[違和感]があります。 | forms: 痛み、傷、かゆみ
-wrong readings: いわがん、いかん、いがん
+wrong readings: いわがん、ちわかん、ちわがん
 wrong: 痛み = pain; 傷 = wound; cut; かゆみ = itch
 
 ## 効率 (こうりつ): efficiency
@@ -941,9 +941,9 @@ wrong: 久しぶり = for the first time in a long while; 初めて = for the fi
 ## 試し (ためし): a try; a trial
 hook: 試験 (しけん), an exam, tries you. 試し (ためし) is you trying the thing.
 shown 3: [試し]に料理をしてみようかな。 | I'll try my hand at cooking.
-asked 4: 彼は[試し]にその車に乗ってみた。 | forms: 最後、一緒、久しぶり
+asked 2: わかった、[試し]にやってみよう。 | forms: 一緒、最後、本気
 wrong readings: こころし、ただし、さがし
-wrong: 最後 = the end; last; 一緒 = together; 久しぶり = for the first time in a long while
+wrong: 一緒 = together; 最後 = the end; last; 本気 = seriousness, being in earnest
 
 ## ポケット (ポケット): pocket
 shown 5: この本は大きすぎて私の[ポケット]に入らない。 | This book is too large to go in my pocket.
@@ -1214,7 +1214,7 @@ wrong: 花嫁 = bride; 店員 = employee (of a store); 看護師 = (hospital) nu
 ## ふう (ふう): phew, whew
 hook: Round your lips and let the breath out: ふう.
 shown 1: [ふう]、さすがに疲れたな | Phew, now I really am tired.
-asked 4: [ふう]、なんとか間に合ったな | forms: ほら、あれ、わあ
+asked: null
 wrong: ほら = look!; see!; あれ = huh?; what?; わあ = wow!
 
 ## 凍る (こおる): to freeze
@@ -1397,7 +1397,7 @@ wrong: 権利 = right, privilege; 夢 = dream; 目的 = purpose, goal
 ## 地 (ち): ground; earth; land
 hook: A map, 地図 (ちず), is a drawing, 図, of the 地 (ち), the land.
 shown 1: 彼は[地]に足がついていない。 | He doesn't have his feet on the ground.
-asked 4: 神は天と[地]を創造した。 | forms: 海、星、人
+asked: null
 wrong readings: いけ、た、ど
 wrong: 海 = sea, ocean; 星 = star, planet; 人 = person, people
 

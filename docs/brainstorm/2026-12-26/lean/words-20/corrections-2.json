@@ -1,0 +1,13 @@
+{"words": [
+{"word": "捉える", "asked": 8, "answer": "捉え", "wrong": ["進める", "決める", "話す"], "forms": ["進め", "決め", "話さ"]},
+{"word": "次第", "asked": 3, "answer": "され次第", "wrong": ["前", "たび", "ても"], "forms": ["される前に", "されるたびに", "されなくても"], "wrong_means": {"前": "before", "たび": "every time", "ても": "even if"}},
+{"word": "麦茶", "asked": 8},
+{"word": "いい加減", "fault": "only the set scolding いい加減にしろ", "asked": null},
+{"word": "試し", "asked": 2, "wrong": ["一緒", "最後", "本気"], "forms": ["一緒", "最後", "本気"], "wrong_means": {"最後": "the end; last", "一緒": "together", "本気": "seriousness, being in earnest"}},
+{"word": "ふう", "fault": "the kana say phew", "asked": null},
+{"word": "地", "fault": "天と地 is a fixed pair", "asked": null},
+{"word": "違和感", "wrong_readings": ["いわがん", "ちわかん", "ちわがん"]},
+{"word": "温める", "wrong_readings": ["あらためる", "あつめる", "さめる"]},
+{"word": "活躍", "wrong_readings": ["かつよう", "かつよく", "かつどう"]},
+{"word": "測る", "wrong_readings": ["はがる", "さがる", "さかる"]}
+]}

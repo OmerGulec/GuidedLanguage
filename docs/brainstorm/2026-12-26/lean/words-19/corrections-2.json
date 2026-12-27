@@ -1,0 +1,13 @@
+{"words": [
+{"word": "社員", "asked": 10, "wrong": ["学生", "国民", "客"], "forms": ["学生", "国民", "客"], "wrong_means": {"客": "customer"}},
+{"word": "要素", "asked": 8, "wrong": ["問題", "条件", "悩み"], "forms": ["問題", "条件", "悩み"]},
+{"word": "関連", "asked": 6, "wrong": ["興味", "責任", "恨み"], "forms": ["興味", "責任", "恨み"]},
+{"word": "頼り", "asked": 8, "wrong": ["邪魔", "迷惑", "参考"], "forms": ["邪魔", "迷惑", "参考"]},
+{"word": "ミス", "fault": "half of the English word mistake, sounded out", "asked": null},
+{"word": "巡る", "wrong_readings": ["めくる", "まくる", "わたる"]},
+{"word": "お宅", "wrong_readings": ["おだく", "おいえ", "おやど"]},
+{"word": "捕まる", "wrong_readings": ["つまる", "あつまる", "とまる"]},
+{"word": "連続", "wrong_readings": ["れんそく", "けいぞく", "けいそく"]},
+{"word": "買い替える", "wrong_readings": ["とりかえる", "ばいかえる", "いれかえる"]},
+{"word": "汚い", "wrong_readings": ["きだない", "あぶない", "よごない"]}
+]}

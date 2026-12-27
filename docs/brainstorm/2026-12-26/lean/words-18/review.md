@@ -72,9 +72,9 @@ wrong: 食事 = meal; 散歩 = walk, stroll; 買い物 = shopping, purchased goo
 ## 姉さん (ねえさん): older sister, elder sister
 hook: ねえ! is how you get someone's attention; ねえさん is who comes running.
 shown 5: ベンは君の[姉さん]のこと愛してるんだよ。 | Ben loves your sister.
-asked 3: あなたの[姉さん]はピアノが上手ですね。 | forms: 兄さん、娘さん、奥さん
+asked 12: 彼の[姉さん]はすごい美人だ。 | forms: 奥さん、娘さん、お母さん
 wrong readings: にいさん、かあさん、とうさん
-wrong: 兄さん = older brother, elder brother; 娘さん = daughter; 奥さん = wife, your wife
+wrong: 奥さん = wife, your wife; 娘さん = daughter; お母さん = mother, mom
 
 ## 権利 (けんり): right (to do something)
 hook: 権 (けん) a claim, 利 (り) a benefit: something good that you may claim.
@@ -361,9 +361,9 @@ not 傷つく: That is getting hurt yourself. Tom would be hurting you, あな�
 ## 目覚める (めざめる): to wake up
 hook: 目 (め), the eyes, and 覚める (さめる), to wake: 目が覚める in one word.
 shown 1: [目覚める]まで長かった。 | It took me a long time to wake up.
-asked 4: あなたは朝何時に[目覚めます]か。 | forms: 出かけます、着替えます、集まります
+asked 4: あなたは朝何時に[目覚めます]か。 | forms: 出かけます、着替えます、帰ります
 wrong readings: めさめる、まざめる、まさめる
-wrong: 出かける = to go out; 着替える = to get changed; 集まる = to gather, to collect
+wrong: 出かける = to go out; 着替える = to get changed; 帰る = to return, to come home
 
 ## 約 (やく): about, approximately
 hook: "約 (やく) ten people are coming" is about ten, and no 約束 (やくそく), no promise.
@@ -765,7 +765,7 @@ wrong: なくす = to lose (something); 捨てる = to throw away, to cast away;
 ## パン屋 (パンや): bakery, baker
 hook: 屋 (や) makes a shop of anything: 本屋 (ほんや) sells books, パン屋 bread.
 shown 4: メアリーは[パン屋]さんで働いてるのよ。 | Mary works in a bakery.
-asked 3: この近くに[パン屋]さんってありますか？ | forms: 本屋、花屋、魚屋
+asked: null
 wrong readings: パンおく、パンみせ、パンてん
 wrong: 本屋 = bookstore, bookshop; 花屋 = florist, flower shop; 魚屋 = fish market, fish dealer
 
@@ -848,11 +848,10 @@ wrong: 合格 = passing (an exam); 失敗 = failure, mistake; 引退 = retiremen
 ## 外れる (はずれる): to come off; to miss (the mark)
 hook: 外 (outside): the button is out of its place, the arrow outside its target: 外れる (はずれる).
 shown 7: 車の車輪の１つが[はずれ]た。 | One of the car wheels came off.
-asked 1: ボタンがコートから[外れている]。 | forms: 外している、消えている、見えている
+asked 11: バックミラーが[はずれて]しまいました。 | forms: はずして、割れて、汚れて
 wrong readings: はすれる、わすれる、はなれる
-wrong: 外す = to take off; to undo; 消える = to disappear, to go out (of a light); 見える = to be visible
+wrong: 外す = to take off; to undo; 割れる = to break, to be smashed; 汚れる = to get dirty, to become dirty
 mixed: 外す (はずす) to take off; to undo: You 外す a button; a button 外れる by itself.
-not 外している: 外す is what a person does: ボタンを外す. This button came off by itself.
 
 ## こつ (こつ): knack; trick (to doing something)
 hook: 骨 (こつ) is bone: get down to the bone of a thing, and you have its コツ.
@@ -1029,7 +1028,7 @@ mixed: 真面目 (まじめ) serious; earnest: 真面目 is hard-working and ear
 ## 食パン (しょくパン): bread (a loaf, or a slice of one)
 hook: The square loaf for toast. In anime you run to school with a slice of 食パン (しょくパン) in your mouth.
 shown 3: 私はパン屋で[食パン]を１つ買った。 | I bought a loaf of bread at the baker's.
-asked 2: トムは[食パン]にバターを塗った。 | forms: パンケーキ、とうもろこし、じゃがいも
+asked: null
 wrong readings: たべパン、くいパン、じきパン
 wrong: パンケーキ = pancake; とうもろこし = corn (Zea mays); じゃがいも = potato
 
@@ -1108,9 +1107,9 @@ not 欠ける: 欠ける happens to a thing: a cup gets chipped, a part is lacki
 ## 具合 (ぐあい): condition; how one feels
 hook: “Goo... eye (ぐあい)...” With goo in your eye, your 具合 is not good.
 shown 7: 彼女は昨日少し[具合]がよかった。 | She was slightly better yesterday.
-asked 6: 今日はずっと[具合]がいい。 | forms: 都合、天気、機嫌
+asked 8: 私は昨日より今日の方がずっと[具合]がよい。 | forms: 都合、機嫌、運
 wrong readings: くあい、ぐごう、くごう
-wrong: 都合 = convenience; 天気 = weather; 機嫌 = mood
+wrong: 都合 = convenience; 機嫌 = mood; 運 = fortune, luck
 mixed: 調子 (ちょうし) condition; how well it goes: Near twins. Ill, you say 具合が悪い (わるい); on top form, 調子がいい.
 mixed: 都合 (つごう) convenience: 具合 is how you feel; 都合 is whether the time suits you.
 not 都合: 都合がいい says that today suits you, not that you feel well.
@@ -1118,9 +1117,9 @@ not 都合: 都合がいい says that today suits you, not that you feel well.
 ## 炎 (ほのお): flame
 hook: 火 (ひ), fire, on top of another 火: that makes a 炎 (ほのお).
 shown 3: 硫黄は青い[炎]を上げて燃える。 | Sulfur burns with a blue flame.
-asked 1: [炎]を弱くしなさい。 | forms: 光、風、音
+asked 2: その[炎]は衰え始めた。 | forms: 光、風、力
 wrong readings: ほのう、ひかり、ひばな
-wrong: 光 = light; 風 = wind, breeze; 音 = sound, noise
+wrong: 光 = light; 風 = wind, breeze; 力 = strength, power
 
 ## 博物館 (はくぶつかん): museum
 hook: 物 is things, 館 is a big building: a hall full of things to look at.
@@ -1139,7 +1138,7 @@ wrong: 冬場 = wintertime, winter season; 春先 = beginning of spring; 夕方 
 ## 気持ち悪い (きもちわるい): gross; disgusting
 hook: 気持ち (きもち), feeling, plus 悪い (わるい), bad: it gives you a bad feeling. Yuck.
 shown 1: するなよ！[気持ち悪い]。 | Don't do that! That's gross.
-asked 7: 私もです！食感が[気持ち悪い]です。 | forms: 気持ちいい、面白い、柔らかい
+asked 2: [気持ち悪い]ですよね | forms: 気持ちいい、面白い、柔らかい
 wrong readings: きもちにくい、きぶんわるい、きぶんにくい
 wrong: 気持ちいい = to feel good; pleasant; 面白い = interesting, funny; 柔らかい = soft, tender
 mixed: 気持ちいい (きもちいい) to feel good; pleasant: The same 気持ち, feeling: with いい it is a good one, with 悪い a nasty one.
@@ -1232,7 +1231,7 @@ mixed: 指す (さす) to point at: They sound the same: 刺す goes in with som
 ## 当たり (あたり): a hit; a win; a winning draw
 hook: 当たる (あたる) is to hit; 当たり is the hit, and what it says on a winning ticket.
 shown 3: 間違いようのない[当たり]を引いたようだな、大地 | It seems you've hit the jackpot, no mistake about it, 大地.
-asked 1: ときどき素晴らしい[当たり]があります。 | forms: 出会い、発見、作品
+asked: null
 wrong readings: わたり、とうたり、ひたり
 wrong: 出会い = meeting, rendezvous; 発見 = discovery, detection; 作品 = work, piece
 
@@ -1308,7 +1307,7 @@ wrong: 知らせる = to notify, to advise; 隠れる = to hide, to conceal ones
 hook: 火, fire, beside 少, a little: a little oil on the fire, and keep it moving.
 shown 4: 一緒に[炒め]たらすぐできそうですね | It sounds like you just stir-fry it all together and it's done in no time.
 asked 8: 野菜は[炒めちゃ]いましょう | forms: 焼いちゃ、揚げちゃ、煮ちゃ
-wrong readings: あたためる、まとめる、とめる
+wrong readings: あたためる、とめる、さめる
 wrong: 焼く = to grill; to bake; 揚げる = to deep-fry; 煮る = to simmer
 mixed: 焼く (やく) to grill; to bake: 炒める keeps small pieces moving in an oiled pan; 焼く grills, roasts or bakes, with no stirring about.
 mixed: 揚げる (あげる) to deep-fry: 揚げる drowns it in hot oil; 炒める needs only a spoonful.
@@ -1378,7 +1377,7 @@ wrong: 破る = to break (a promise); 忘れる = to forget, to forget about; �
 hook: 種類 (しゅるい), kind, starts with it. Read たね it is a seed, and each kind has its own.
 shown 3: 緑色である事がその[種]のりんごの特徴なのです。 | A green color is a characteristic of that type of apple.
 asked 1: 私はその時まで、その[種]の魚を見たことがなかった。 | forms: 色、形、国
-wrong readings: しょ、かい、るい
+wrong readings: しょ、るい、しな
 wrong: 色 = colour, color; 形 = shape, form; 国 = country, home country
 
 ## チキン (チキン): chicken

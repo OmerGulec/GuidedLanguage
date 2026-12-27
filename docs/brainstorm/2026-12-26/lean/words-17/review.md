@@ -137,9 +137,9 @@ not 焼いた: That would have the houses burn something. They burned down thems
 ## 上 (じょう): in terms of, for reasons of (after a noun)
 hook: Seen from on top of (上) the matter: 仕事上 (しごとじょう), as far as work goes.
 shown 1: 彼は経済[上]の理由で計画を断念した。 | He gave up the plan for economic reasons.
-asked 8: 仕事[上]の知人はこの電話番号を知っている。 | forms: 以外、中、なし
+asked 8: 仕事[上]の知人はこの電話番号を知っている。 | forms: 以外、中
 wrong readings: じょ、しょう、しょ
-wrong: 以外 = other than; 中 = in the middle of; なし = without
+wrong: 以外 = other than; 中 = in the middle of
 not 中: 仕事中の知人 are acquaintances who are at work right now.
 
 ## 専門 (せんもん): specialty, special field
@@ -948,8 +948,8 @@ wrong: 履く = to put on, to wear; 洗う = to wash, to cleanse; 磨く = to po
 ## つなぐ (つなぐ): to connect, join, link
 hook: 手をつなぐ (てをつなぐ), to hold hands: two people, connected.
 shown 4: テープの両端を[つない]で下さい。 | Please join the two ends of the tape together.
-asked 3: その新しいトンネルは英国とフランスを[つなぐ]でしょう。 | forms: 繋がる、分ける、変える
-wrong: 繋がる = to be connected; 分ける = to divide (into); 変える = to change, to alter
+asked 3: その新しいトンネルは英国とフランスを[つなぐ]でしょう。 | forms: 繋がる、守る、変える
+wrong: 繋がる = to be connected; 守る = to protect, to keep; 変える = to change, to alter
 mixed: 繋がる (つながる) to be connected: You connect it: つなぐ. It connects, or doesn't, as Wi-Fi will: 繋がる.
 mixed: 結ぶ (むすぶ) to tie: 結ぶ ties a knot, as in shoelaces. つなぐ makes one line out of two, knot or no knot.
 not 繋がる: That is for what gets connected. The tunnel does the connecting.
@@ -1107,12 +1107,11 @@ wrong: 喫茶店 = coffee shop, tearoom; 食堂 = dining room, dining hall; 本�
 
 ## 曲がる (まがる): to bend, to curve
 hook: A 曲 (きょく), a tune, bends up and down; a road 曲がる (まがる) left and right.
-shown 3: 私が登るにつれて枝が[曲がり]はじめた。 | The branch began to bend as I climbed along it.
-asked 1: 風に吹かれて木が[曲がった]。 | forms: 曲げた、折れた、倒れた
+shown 7: 私達は道が[曲がっ]たところに来た。 | We came to a turn in the road.
+asked 3: 私が登るにつれて枝が[曲がり]はじめた。 | forms: 曲げ、折れ、揺れ
 wrong readings: さがる、あがる、ころがる
-wrong: 曲げる = to bend (something); 折れる = to break, to be broken; 倒れる = to fall over, to collapse
+wrong: 曲げる = to bend (something); 折れる = to break, to be broken; 揺れる = to shake, to sway
 mixed: 曲げる (まげる) to bend (something): It 曲がる by itself; you 曲げる it with your hands.
-not 曲げた: That is bending something else. The tree itself bent, so it 曲がった.
 
 ## 見守る (みまもる): to watch over, to keep an eye on
 hook: 見る (みる), to look, and 守る (まもる), to protect: you keep someone safe with your eyes.
@@ -1352,7 +1351,7 @@ wrong: お菓子 = confections, sweets; 飲み物 = drink, beverage; 切符 = ti
 ## あああ (あああ): oh no!, oh man! (a sigh)
 hook: あーあ: your ice cream has just hit the floor.
 shown 2: [あーあ]、トーストが真っ黒に焦げてしまっているよ。 | Oh, the toast is burned black.
-asked 1: [あああ]、絶対うまくいくと思ったのになあ。 | forms: ほら、ねえ
+asked: null
 wrong: ほら = look!; ねえ = hey
 
 ## がっつり (がっつり): a lot, heartily
