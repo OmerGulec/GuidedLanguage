@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { OftenMissed } from '../../api/client';
 	import Band from '../../ui/Band.svelte';
 	import Content from '../../ui/Content.svelte';
 	import Entries from '../../ui/Entries.svelte';
@@ -6,7 +7,6 @@
 	import MarkKey from '../../ui/MarkKey.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
-	import type { OftenMissed } from './answers';
 	import { entry, LAST_ANSWERS } from './wording';
 
 	let { rows, onback }: { rows: OftenMissed[]; onback: () => void } = $props();
@@ -19,7 +19,7 @@
 			The number is how many times you missed it, of the last {LAST_ANSWERS} times it was asked.
 		</Text>
 		<MarkKey />
-		<Entries set="words" pairs entries={rows.map((row) => entry(row, String(row.missed)))} />
+		<Entries set="words" pairs entries={rows.map(({ row, missed }) => entry(row, String(missed)))} />
 	</Stack>
 	{#snippet actions()}
 		<Key shortcut="Escape" onpress={onback}>Back</Key>

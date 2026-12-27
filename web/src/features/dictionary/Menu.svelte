@@ -1,20 +1,20 @@
 <script lang="ts">
+	import type { Found as FoundRows, Overview, Standing } from '../../api/client';
 	import Band from '../../ui/Band.svelte';
 	import Content from '../../ui/Content.svelte';
 	import Link from '../../ui/Link.svelte';
-	import { MARK_NAMES, type Standing } from '../../ui/Mark.svelte';
+	import { MARK_NAMES } from '../../ui/Mark.svelte';
 	import Search from '../../ui/Search.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Tally from '../../ui/Tally.svelte';
 	import Found from './Found.svelte';
-	import type { ItemRow, Overview } from './answers';
 	import { learned, listHref } from './wording';
 
 	interface Props {
 		overview: Overview;
 		typed: string;
-		/** What was found for what is typed; null while nothing is. */
-		found: { rows: ItemRow[]; parts: boolean } | null;
+		/** The last that was found, and what was typed for it; null while nothing is typed. */
+		found: { typed: string; rows: FoundRows } | null;
 		/** The list open beside the menu. */
 		current?: string | undefined;
 	}
@@ -42,7 +42,7 @@
 			bind:value={typed}
 		/>
 		{#if found !== null}
-			<Found {typed} rows={found.rows} parts={found.parts} />
+			<Found typed={found.typed} found={found.rows} />
 		{:else}
 			<Tally
 				label="What you have learned and what is to come"
@@ -59,7 +59,7 @@
 							counts: counts(standing)
 						}))
 					],
-					[{ name: 'To come', counts: counts('to come') }]
+					[{ name: MARK_NAMES.coming, counts: counts('coming') }]
 				]}
 				{current}
 			/>

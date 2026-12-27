@@ -14,7 +14,7 @@ from api.library import GrammarView, Library, WordView, item_view
 from api.reader import Unmet, unmet
 from api.server import Server
 from api.settings import core_settings, learner_settings
-from api.standing import Next, Standing, Standings
+from api.standing import Standing, Standings, WhatNext
 from api.study import GOAL, Day, Example, planned, shown_examples
 from core.candidates import offered_item, offers
 from core.cards import FIRST_RUNGS, Card
@@ -101,7 +101,7 @@ class Stands(BaseModel):
     missed: int
     # The day of the last answer.
     last: date | None
-    next: Next
+    next: WhatNext
     # The cards that fail when the learner says they forgot it; none where that is not offered.
     forgotten_by: list[str]
 
@@ -317,7 +317,7 @@ def _item(id: str, shelf: Shelf, day: Day) -> WordItem | GrammarItem:
                 item=view,
                 stands=stands,
                 examples=examples,
-                unmet=unmet({id: view}, day, library).get(id),
+                unmet=None if shelf.standings.met(id) else unmet({id: view}, day, library)[id],
             )
         case GrammarView():
             grammar = library.pack.grammar

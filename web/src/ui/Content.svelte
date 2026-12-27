@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
+	import { phone } from './narrow';
+
 	interface Props {
 		children: Snippet;
 		/** Details of the work: beside it on a wide screen, where its place is kept while empty,
@@ -14,19 +16,6 @@
 	}
 
 	let { children, aside, actions, heading }: Props = $props();
-
-	// Rendered in one place only, so that its keyboard shortcuts are not bound twice.
-	const PHONE = '(max-width: 640px)';
-	let phone = $state(false);
-	$effect(() => {
-		const query = matchMedia(PHONE);
-		const measure = (): void => {
-			phone = query.matches;
-		};
-		measure();
-		query.addEventListener('change', measure);
-		return () => query.removeEventListener('change', measure);
-	});
 
 	// Whether the screen runs on below where it is scrolled to, which held keys would hide.
 	let keys = $state<HTMLElement>();
@@ -57,9 +46,9 @@
 </script>
 
 {#snippet held()}
-	{#if actions !== undefined || (aside !== undefined && phone)}
+	{#if actions !== undefined || (aside !== undefined && phone.current)}
 		<div class="actions" class:more bind:this={keys}>
-			{#if aside !== undefined && phone}<aside class="sheet">{@render aside()}</aside>{/if}
+			{#if aside !== undefined && phone.current}<aside class="sheet">{@render aside()}</aside>{/if}
 			{@render actions?.()}
 		</div>
 	{/if}
@@ -71,9 +60,9 @@
 		{@render held()}
 	</div>
 {/if}
-<div class="content" class:beside={aside !== undefined && !phone}>
+<div class="content" class:beside={aside !== undefined && !phone.current}>
 	<div>{@render children()}</div>
-	{#if aside !== undefined && !phone}<aside>{@render aside()}</aside>{/if}
+	{#if aside !== undefined && !phone.current}<aside>{@render aside()}</aside>{/if}
 </div>
 {#if heading === undefined}{@render held()}{/if}
 

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
+	import type { GrammarRow, Item } from '../../api/client';
 	import Band from '../../ui/Band.svelte';
 	import Content from '../../ui/Content.svelte';
 	import Entries from '../../ui/Entries.svelte';
@@ -8,32 +9,40 @@
 	import Label from '../../ui/Label.svelte';
 	import Link from '../../ui/Link.svelte';
 	import Mark from '../../ui/Mark.svelte';
+	import Notice from '../../ui/Notice.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
-	import type { GrammarItem, GrammarRow, WordItem } from './answers';
 	import { entry, standing } from './wording';
 
 	interface Props {
-		found: WordItem | GrammarItem;
+		found: Item;
 		/** The word's entry or the lesson, as the study steps show it, with what is said here of
 		 * how the item stands. */
-		page: Snippet<[Snippet]>;
+		page: Snippet<[Item, Snippet]>;
+		/** What came of what the learner just said of it. */
+		noted: string | null;
+		/** Whether it was not kept, this device's clock being ahead of the server's. */
+		clockAhead: boolean;
 		onback: () => void;
 		onforgot: () => void;
 		onlearn: () => void;
 		onknow: () => void;
 	}
 
-	let { found, page, onback, onforgot, onlearn, onknow }: Props = $props();
+	let { found, page, noted, clockAhead, onback, onforgot, onlearn, onknow }: Props = $props();
 
 	const said = $derived(standing(found));
 	const unmet = $derived(found.kind === 'word' ? found.unmet : null);
 </script>
 
 {#snippet stands()}
+	{#if clockAhead}
+		<Notice>This device's clock is ahead of the server's, so that was not kept.</Notice>
+	{/if}
+	{#if noted !== null}<Text>{noted}</Text>{/if}
 	{#if said !== null}
 		<Text>
-			{#if found.row.status !== 'to come'}<Mark standing={found.row.status} />{/if}{said}
+			{#if found.row.standing !== 'coming'}<Mark standing={found.row.standing} />{/if}{said}
 		</Text>
 	{/if}
 	{#if unmet === 'chosen'}
@@ -56,19 +65,17 @@
 <Band title={found.kind === 'word' ? 'Word' : 'Grammar'} />
 <Content>
 	<Stack gap="loose">
-		{@render page(stands)}
+		{@render page(found, stands)}
 		{#if found.kind === 'grammar'}
-			{@render related('It builds on', found.after)}
-			{@render related('Other uses of this form', found.same, found.same_to_come)}
-			{@render related('It leads to', found.before)}
+			{@render related('It builds on', found.builds_on)}
+			{@render related('Other uses of this form', found.other_uses, found.other_uses_coming)}
+			{@render related('It leads to', found.leads_to)}
 		{/if}
 	</Stack>
 	{#snippet actions()}
 		<Key shortcut="Escape" onpress={onback}>Back</Key>
 		{#if unmet === 'learnable'}<Link onpress={onlearn}>Learn this</Link>{/if}
 		{#if unmet !== null}<Link onpress={onknow}>I know this</Link>{/if}
-		{#if found.row.status === 'held' && found.next.when === 'days'}
-			<Link onpress={onforgot}>I forgot this</Link>
-		{/if}
+		{#if found.stands.forgotten_by.length > 0}<Link onpress={onforgot}>I forgot this</Link>{/if}
 	{/snippet}
 </Content>

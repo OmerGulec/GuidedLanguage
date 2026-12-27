@@ -302,7 +302,10 @@ def test_a_forgotten_word_comes_back_in_todays_reviews(importer: TestClient) -> 
     record(importer, *said)
 
     found = item(importer, held.row.id)
+    assert isinstance(found, WordItem)
     assert (found.row.standing, found.stands.forgotten_by) == ("missed", [])
+    # It was known by a mark alone, which this ends; that does not make it a word not met.
+    assert found.unmet is None
     assert importer.get("/api/today").json()["reviews"] == reviews + 1
 
 

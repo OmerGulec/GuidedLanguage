@@ -5,16 +5,17 @@
 		title: string;
 		/** How much is inside. */
 		note: string;
-		open?: boolean;
+		open: boolean;
+		onturn: (open: boolean) => void;
 		children: Snippet;
 	}
 
-	let { title, note, open = $bindable(false), children }: Props = $props();
+	let { title, note, open, onturn, children }: Props = $props();
 </script>
 
 <section>
 	<h2>
-		<button type="button" aria-expanded={open} onclick={() => (open = !open)}>
+		<button type="button" aria-expanded={open} onclick={() => onturn(!open)}>
 			<span class="arrow" class:open></span>
 			<span class="title">{title}</span>
 			<span class="note">{note}</span>

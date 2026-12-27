@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Span, Unmet, Word } from '../../api/client';
+	import { itemHref } from '../../ui/address';
 	import Japanese from '../../ui/Japanese.svelte';
 	import Label from '../../ui/Label.svelte';
 	import Link from '../../ui/Link.svelte';
@@ -106,6 +107,7 @@
 						{#if readings(view) !== ''}<Japanese size="lead">{readings(view)}</Japanese>{/if}
 					</Text>
 					<Text>{view.meaning.join('; ')}</Text>
+					<Link href={itemHref(view.id)} external>Its page</Link>
 				</Stack>
 			{:else}
 				<Stack gap="tight">
@@ -115,6 +117,7 @@
 					{/if}
 					<Text bold><Printed {...view.name} /></Text>
 					{#if view.key !== null}<Text><Printed {...view.key} /></Text>{/if}
+					<Link href={itemHref(view.id)} external>Its page</Link>
 				</Stack>
 			{/if}
 		{/each}

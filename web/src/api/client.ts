@@ -20,6 +20,22 @@ export type Span = Schemas['Span'];
 export type Part = 'lessons' | 'reviews' | 'new';
 export type Payload = Schemas['Event']['payload'];
 export type Settings = Schemas['LearnerSettings'];
+export type Overview = Schemas['Overview'];
+export type Counts = Schemas['Counts'];
+export type Standing = Schemas['WordRow']['standing'];
+export type GrammarRow = Schemas['GrammarRow'];
+export type ItemRow = Schemas['WordRow'] | GrammarRow;
+export type WordList = Schemas['WordList'];
+export type WordPart = Schemas['WordPart'];
+export type GrammarList = Schemas['GrammarList'];
+export type GrammarSection = Schemas['GrammarSection'];
+export type OftenMissed = Schemas['OftenMissed'];
+export type Found = Schemas['Found'];
+export type WordItem = Schemas['WordItem'];
+export type GrammarItem = Schemas['GrammarItem'];
+export type Item = WordItem | GrammarItem;
+/** What a list of the Dictionary holds: everything, all that was learned, or one standing. */
+export type Show = 'all' | 'learned' | Standing;
 
 export const SIGNED_OUT = 'signed out';
 export type SignedOut = typeof SIGNED_OUT;
@@ -62,6 +78,31 @@ export function nextStep(part: Part): Promise<Next | SignedOut> {
 
 export function nextReading(): Promise<Reading | SignedOut> {
 	return read<Reading>('/api/reader/next');
+}
+
+export function dictionary(): Promise<Overview | SignedOut> {
+	return read<Overview>('/api/dictionary');
+}
+
+export function wordList(show: Show): Promise<WordList | SignedOut> {
+	return read<WordList>(`/api/dictionary/words?show=${show}`);
+}
+
+export function grammarList(show: Show): Promise<GrammarList | SignedOut> {
+	return read<GrammarList>(`/api/dictionary/grammar?show=${show}`);
+}
+
+export function oftenMissed(): Promise<OftenMissed[] | SignedOut> {
+	return read<OftenMissed[]>('/api/dictionary/often-missed');
+}
+
+export function search(typed: string): Promise<Found | SignedOut> {
+	return read<Found>(`/api/dictionary/search?typed=${encodeURIComponent(typed)}`);
+}
+
+/** An item with its page; null where the Dictionary has none by that id. */
+export function dictionaryItem(id: string): Promise<Item | null | SignedOut> {
+	return read<Item | null>(`/api/dictionary/items/${encodeURIComponent(id)}`);
 }
 
 export function settings(): Promise<Settings | SignedOut> {

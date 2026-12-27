@@ -11,11 +11,13 @@
 		type Payload,
 		type Step
 	} from '../../api/client';
+	import { itemHref } from '../../ui/address';
 	import Band from '../../ui/Band.svelte';
 	import Content from '../../ui/Content.svelte';
 	import Key from '../../ui/Key.svelte';
 	import Link from '../../ui/Link.svelte';
 	import Notice from '../../ui/Notice.svelte';
+	import { scrollDownTo } from '../../ui/scrolling';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
 	import CardFace from './CardFace.svelte';
@@ -96,8 +98,7 @@
 	/** The answer opens at its top, wherever the choices were scrolled to. */
 	function reveal(): void {
 		shown = true;
-		document.querySelector('main')?.scrollTo(0, 0);
-		scrollTo(0, 0);
+		scrollDownTo(0);
 	}
 
 	async function undo(): Promise<void> {
@@ -163,6 +164,9 @@
 				<Text size="lead">{DONE[part]}</Text>
 			{:else}
 				{unhandled(step)}
+			{/if}
+			{#if step.kind === 'card' && shown}
+				<Link href={itemHref(step.item.id)} external>Its page</Link>
 			{/if}
 		</Stack>
 

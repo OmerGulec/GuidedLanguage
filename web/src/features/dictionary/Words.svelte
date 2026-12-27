@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { Show, WordPart } from '../../api/client';
 	import Band from '../../ui/Band.svelte';
 	import Content from '../../ui/Content.svelte';
 	import Entries from '../../ui/Entries.svelte';
@@ -7,25 +8,26 @@
 	import MarkKey from '../../ui/MarkKey.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
-	import type { Band as Common } from './answers';
-	import { entry, NOTES, TITLES, type Show } from './wording';
+	import { entry, NOTES, TITLES } from './wording';
 
 	interface Props {
 		show: Show;
-		bands: Common[];
+		parts: WordPart[];
 		/** The words New brings on its next day. */
 		next: string[];
+		open: (part: WordPart, title: string) => boolean;
+		onturn: (title: string, open: boolean) => void;
 		onback: () => void;
 	}
 
-	let { show, bands, next, onback }: Props = $props();
+	let { show, parts, next, open, onturn, onback }: Props = $props();
 
-	const amount = $derived(bands.reduce((sum, band) => sum + band.rows.length, 0));
+	const amount = $derived(parts.reduce((sum, part) => sum + part.rows.length, 0));
 
-	function among({ from, to }: Common): string {
-		const first = from.toLocaleString('en');
-		if (to === null) return `Past the ${(from - 1).toLocaleString('en')} most common`;
-		return from === 1 ? `The ${to} most common` : `${first} to ${to.toLocaleString('en')}`;
+	function among({ first, last }: WordPart): string {
+		if (last === null) return `Past the ${(first - 1).toLocaleString('en')} most common`;
+		const to = last.toLocaleString('en');
+		return first === 1 ? `The ${to} most common` : `${first.toLocaleString('en')} to ${to}`;
 	}
 </script>
 
@@ -38,12 +40,18 @@
 		{#if NOTES[show] !== null}<Text>{NOTES[show]}</Text>{/if}
 		{#if show === 'all' || show === 'learned'}<MarkKey unmet={show === 'all'} />{/if}
 		<Stack gap="tight">
-			{#each bands as band, n (band.from)}
-				<Fold title={among(band)} note={band.rows.length.toLocaleString('en')} open={n === 0}>
+			{#each parts as part (part.first)}
+				{@const title = among(part)}
+				<Fold
+					{title}
+					note={part.rows.length.toLocaleString('en')}
+					open={open(part, title)}
+					onturn={(turned) => onturn(title, turned)}
+				>
 					<Entries
 						set="words"
 						pairs
-						entries={band.rows.map((row) =>
+						entries={part.rows.map((row) =>
 							entry(row, next.includes(row.id) ? 'next' : undefined)
 						)}
 					/>

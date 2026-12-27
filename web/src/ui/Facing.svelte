@@ -1,21 +1,27 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
+	import { phone } from './narrow';
+
 	interface Props {
 		/** What the other page is chosen from. */
 		left: Snippet;
 		right: Snippet;
-		/** The page a phone shows, which has room for one; the right one has its own way back. */
-		phone: 'left' | 'right';
+		/** The page a phone shows, which has room for one. */
+		first: 'left' | 'right';
 	}
 
-	let { left, right, phone }: Props = $props();
+	let { left, right, first }: Props = $props();
 </script>
 
-<div class="facing {phone}">
-	<div>{@render left()}</div>
-	<div>{@render right()}</div>
-</div>
+{#if phone.current}
+	{@render (first === 'left' ? left : right)()}
+{:else}
+	<div class="facing">
+		<div class="left">{@render left()}</div>
+		<div>{@render right()}</div>
+	</div>
+{/if}
 
 <style>
 	.facing {
@@ -25,24 +31,15 @@
 		align-items: start;
 	}
 
-	/* What the list was chosen from stays in sight however far down the list goes. */
-	.facing > :first-child {
+	/* What the list was chosen from stays in sight however far down the list goes, and scrolls
+	 * where it is longer than the screen. */
+	.left {
 		position: sticky;
 		top: 0;
-	}
-
-	@media (max-width: 640px) {
-		.facing {
-			display: block;
-		}
-
-		.facing > :first-child {
-			position: static;
-		}
-
-		.left > :last-child,
-		.right > :first-child {
-			display: none;
-		}
+		box-sizing: border-box;
+		max-height: 100dvh;
+		margin: 0 calc(-1 * var(--space-1));
+		padding: 0 var(--space-1) var(--space-2);
+		overflow-y: auto;
 	}
 </style>

@@ -1,11 +1,14 @@
 <script lang="ts">
 	import '../ui/tokens.css';
 
+	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import type { Snippet } from 'svelte';
 
+	import { moved } from '../ui/back';
 	import Frame from '../ui/Frame.svelte';
 	import Notice from '../ui/Notice.svelte';
+	import { scrollDownTo } from '../ui/scrolling';
 
 	let { children }: { children: Snippet } = $props();
 
@@ -18,7 +21,15 @@
 
 	// Lessons, Reviews and New are steps of the day's work, so they stay under Today.
 	const STEPS = ['/lessons', '/reviews', '/new'];
-	const current = $derived(STEPS.includes(page.url.pathname) ? '/' : page.url.pathname);
+	const place = $derived(`/${page.url.pathname.split('/')[1]}`);
+	const current = $derived(STEPS.includes(place) ? '/' : place);
+
+	// A screen opens at its top, also on a phone, where what scrolls stays when the screen changes;
+	// one gone back to finds its own place.
+	afterNavigate((navigation) => {
+		moved(navigation);
+		if (navigation.type !== 'enter') scrollDownTo(0);
+	});
 
 	// Every failed request ends here, the one place network failures are handled.
 	let failed = $state(false);

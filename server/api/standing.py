@@ -36,7 +36,7 @@ class Back(BaseModel):
     days: int
 
 
-type Next = Annotated[Coming | Back, Field(discriminator="when")]
+type WhatNext = Annotated[Coming | Back, Field(discriminator="when")]
 
 
 @dataclass(frozen=True)

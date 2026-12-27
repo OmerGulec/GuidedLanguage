@@ -1,8 +1,6 @@
-import { MARK_NAMES, type Standing } from '../../ui/Mark.svelte';
-import type { Counts, GrammarItem, ItemRow, WordItem } from './answers';
-
-/** What a list holds: everything, all that was met, or one standing. */
-export type Show = 'all' | 'learned' | Standing;
+import type { Counts, Item, ItemRow, Show, Standing } from '../../api/client';
+import { itemHref } from '../../ui/address';
+import { MARK_NAMES } from '../../ui/Mark.svelte';
 
 export const TITLES: Record<'learned' | Standing, string> = { learned: 'Learned', ...MARK_NAMES };
 
@@ -14,32 +12,41 @@ export const NOTES: Record<Show, string | null> = {
 	fading:
 		'You may have forgotten these. The top ones in each group are the likeliest. Reviews will bring them all back.',
 	missed: 'Reviews ask these again.',
-	'to come': 'You get these in Today, under New, in this order.'
+	coming: 'You get these in Today, under New, in this order.'
 };
+
+/** Of grammar the learner knew before the app had taught it, by an import or a tick (014). */
+export const CAME_ALONG =
+	'Some of this grammar came with you, so you have not had its lessons yet. They come in Today, under Lessons, three a day.';
 
 const SAID: Record<Standing, string> = {
 	held: 'You know this.',
 	fading: 'You may have forgotten this.',
 	missed: 'You missed this last time.',
-	'to come': 'Not met yet.'
+	coming: 'Not met yet.'
 };
 
-/** How many of an item's answers are kept, and so counted. */
+/** How many of an item's answers the server keeps, and so counts. */
 export const LAST_ANSWERS = 10;
 
 export const learned = (counts: Counts): number => counts.held + counts.fading + counts.missed;
 
-export function listHref(kind: 'words' | 'grammar', show: Show): string {
-	return `/dictionary/${kind}${show === 'all' ? '' : `?show=${show.replace(' ', '-')}`}`;
+const SHOWS: Show[] = ['all', 'learned', 'held', 'fading', 'missed', 'coming'];
+
+/** What the address of a list asks for. */
+export function asked(show: string | null): Show {
+	return SHOWS.find((known) => known === show) ?? 'all';
 }
 
-export const itemHref = (id: string): string => `/dictionary/${encodeURIComponent(id)}`;
+export function listHref(kind: 'words' | 'grammar', show: Show): string {
+	return `/dictionary/${kind}${show === 'all' ? '' : `?show=${show}`}`;
+}
 
 export function entry(row: ItemRow, note?: string) {
 	return {
 		id: row.id,
 		href: itemHref(row.id),
-		standing: row.status,
+		standing: row.standing,
 		written: row.written,
 		reading: row.kind === 'word' ? row.reading : null,
 		means: row.kind === 'word' ? row.means : row.name,
@@ -55,14 +62,20 @@ function dated(day: string): string {
 	});
 }
 
-function next(found: WordItem | GrammarItem): string | null {
-	switch (found.next.when) {
+function next(item: Item): string | null {
+	const { kind, row, stands } = item;
+	// A word chosen to be learned comes ahead of its turn, which its page says instead.
+	if (kind === 'word' && item.unmet === 'chosen') return null;
+
+	switch (stands.next.when) {
 		case 'new':
-			return found.kind === 'word'
+			return kind === 'word'
 				? 'You get it in Today, under New, the most common words first.'
 				: 'You get its lesson in Today, under New. You can read it here before that.';
 		case 'lesson':
-			return 'You get its lesson in Today, under Lessons, before you are asked about it.';
+			return row.standing === 'coming'
+				? 'You get its lesson in Today, under Lessons, before you are asked about it.'
+				: 'It came with you, so you have not had its lesson yet. That comes in Today, under Lessons, before you are asked about it.';
 		case 'question':
 			return 'You have seen its page. Its question comes next.';
 		case 'again':
@@ -70,7 +83,7 @@ function next(found: WordItem | GrammarItem): string | null {
 		case 'reviews':
 			return 'It is waiting in your reviews.';
 		case 'days':
-			return found.next.days === 1 ? 'Back tomorrow.' : `Back in about ${found.next.days} days.`;
+			return stands.next.days === 1 ? 'Back tomorrow.' : `Back in about ${stands.next.days} days.`;
 		case 'never':
 			return null;
 	}
@@ -85,11 +98,13 @@ function answered(missed: number, asked: number): string {
 }
 
 /** How an item stands with the learner, in a few plain sentences; none for what is never asked. */
-export function standing(found: WordItem | GrammarItem): string | null {
-	const { asked, missed, last, row } = found;
-	if (row.status === null) return null;
-	const said = [found.next.when === 'question' ? null : SAID[row.status]];
-	if (last !== null) said.push(`${answered(missed, asked)} Last asked ${dated(last)}.`);
-	said.push(next(found));
+export function standing(item: Item): string | null {
+	const { row, stands } = item;
+	if (row.standing === null) return null;
+	const said = [stands.next.when === 'question' ? null : SAID[row.standing]];
+	if (stands.last !== null) {
+		said.push(`${answered(stands.missed, stands.asked)} Last asked ${dated(stands.last)}.`);
+	}
+	said.push(next(item));
 	return said.filter((sentence) => sentence !== null).join(' ');
 }

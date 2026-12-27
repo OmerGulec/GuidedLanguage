@@ -1,13 +1,13 @@
 <script lang="ts" module>
 	/** How well something is held, as a teacher marks it: ○ right, △ half right, × wrong. */
-	export type Standing = 'held' | 'fading' | 'missed' | 'to come';
+	export type Standing = 'held' | 'fading' | 'missed' | 'coming';
 
-	const MARKS: Record<Standing, string> = { held: '○', fading: '△', missed: '×', 'to come': '' };
+	const MARKS: Record<Standing, string> = { held: '○', fading: '△', missed: '×', coming: '' };
 	export const MARK_NAMES: Record<Standing, string> = {
 		held: 'Known',
 		fading: 'Fading',
 		missed: 'Missed last time',
-		'to come': 'To come'
+		coming: 'To come'
 	};
 </script>
 
