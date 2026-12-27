@@ -268,11 +268,10 @@ wrong: 期待 = hope, expectation; 想像 = imagination, supposition; 噂 = rumo
 ## 温まる (あたたまる): to warm up, to get warm
 hook: 温かい (あたたかい) is warm; 温まる (あたたまる) is you getting there, up to the chin in the bath.
 shown 3: いっぱい[温まっ]てきてください！ | Go and get yourself nice and warm!
-asked 4: はい、温泉で[温まり]たいです！ | forms: 温め、泳ぎ、遊び
+asked 15: そうですね。スープで[あたたまり]たいです | forms: あたため、済ませ、痩せ
 wrong readings: あたたかまる、あたまる、あたかまる
-wrong: 温める = to heat (something) up; 泳ぐ = to swim; 遊ぶ = to play, to hang out, have fun
+wrong: 温める = to heat (something) up; 済ませる = to make do (with); 痩せる = to lose weight
 mixed: 温める (あたためる) to heat (something) up: You 温める the soup; then you drink it, and you 温まる.
-not 温め: That is heating something up. Here you are the one who gets warm, so 温まる.
 
 ## アルバム (アルバム): album
 shown 4: [アルバム]を見せてくれませんか。 | Will you show me your photo album?

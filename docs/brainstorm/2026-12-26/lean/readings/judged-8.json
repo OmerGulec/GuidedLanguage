@@ -1,0 +1,31 @@
+{"answers": [
+"cccbdcaccb", "ccabbabddd", "adccabcbbd", "badcadcbdd", "acaadbddac",
+"acccacdadc", "abcdcdddda", "adaccbcdaa", "aadbaadbba", "baaaaaddcd",
+"cdbbaddaaa", "bdcdacdccb", "cdabbaccab", "dcadbdccad", "ccbbdadcbb",
+"daabddccdc", "adaadbccdd", "aabdbbdadd", "cdcacdabba", "badccaddcb",
+"addcbaaccb", "cbccddbacb", "dbccadbadd", "cccdadcdaa", "bbdacbbbbb",
+"dcdaacaacd", "ccbdbbbdcd", "bddaabbaca", "babaccbdcc", "dadbcaddcd",
+"ccbdcbcccb", "cabdadbacb", "dadbdcadaa", "aaaabddcbb", "daadbdadbd",
+"ddbbacdcac", "addbdacccb", "dadabaddcb", "ccccdb"
+],
+"struck": {
+"3": {"d": "stranger: ちから is 力, strength, not a person"},
+"14": {"c": "impossible: no Japanese verb is ふうく"},
+"17": {"a": "stranger: つね is 常, always"},
+"24": {"b": "impossible: no Japanese verb is ふとうる"},
+"72": {"b": "stranger: しょうじき is 正直, honest; no kanji in common"},
+"90": {"b": "stranger: けん is no season and no sound of 春"},
+"95": {"d": "impossible: no Japanese adjective is やすうい"},
+"97": {"b": "stranger: ゆめ is 夢, dream, among animals"},
+"131": {"c": "impossible: no Japanese word or kanji sounds りゅく"},
+"172": {"d": "impossible: no Japanese verb is いのうる"},
+"174": {"a": "impossible: no Japanese verb is かくうれる"},
+"193": {"b": "stranger: くび is 首, neck, among parts of a room"},
+"239": {"b": "stranger: なみだ is 涙, tears"},
+"250": {"a": "impossible: no Japanese word is すこうし"},
+"271": {"d": "stranger: てん is 点 or 天, no sound of 山"},
+"302": {"a": "stranger: ち is 血, blood, among weapons"},
+"317": {"c": "impossible: 物 is never もうの"},
+"360": {"a": "stranger: つね is 常, always, among parts of the body"},
+"382": {"d": "stranger: つくえ is 机, desk"}
+}}

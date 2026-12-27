@@ -1154,9 +1154,9 @@ not 触れて: 触れる is the touch of a hand. Lands that share a border 接�
 ## 賭ける (かける): to bet
 hook: The shell, 貝 (かい), in kanji about money is in 賭ける (かける) too: put yours on the table and bet.
 shown 5: 彼は僕がそうしないだろうと僕を相手に２０ドル[賭け]た。 | He bet me twenty dollars that I wouldn't do it.
-asked 6: 私はあの馬に１０ドル[賭けた]。 | forms: 払った、使った、渡した
+asked 6: 私はあの馬に１０ドル[賭けた]。 | forms: 払った、使った
 wrong readings: まける、あける、とける
-wrong: 払う = to pay; 使う = to use, to spend; 渡す = to hand over, give
+wrong: 払う = to pay; 使う = to use, to spend
 
 ## 痛める (いためる): to hurt, to injure (a part of one's body)
 hook: 痛い (いたい) is what you shout, 痛める (いためる) is what you did to your back.
