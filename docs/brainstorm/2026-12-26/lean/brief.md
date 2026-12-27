@@ -65,9 +65,14 @@ two apart in use, true every time, in plain words. They go first in `wrong`, unl
 
 **wrong_means.** The meanings of wrong words come from a dictionary; `review.md`, which the check writes, shows them. Where one is not the meaning you had in mind, give it, by the word: `{"あの": "that (over there)"}`.
 
-**wrong_readings.** Only for a word marked READINGS, where the script found too few; keep those it names if they are good. Three readings a learner could take for the right one, none of them a
-real reading of it: a slip (きょうり for きょり), another reading of one of its kanji (にほんにん for 日本人), the reading of the word it is mixed up with (つよい for 弱い). Never the reading of a word that has
-nothing to do with it, which gives itself away.
+**wrong_readings.** For every word in kanji: three readings that a learner who doesn't know the word can't throw out, none of them a real reading of it. Those after READINGS a script made by rule: keep one only
+where it is good. Another agent judges them by `readings.md`. Take them from
+- the word's own kanji: their other sounds (にんしょう for 人生), or another word with one of them (でんわ for 電車);
+- words of the same kind (ふゆ for 夏), or that look or sound like it (もつ for 待つ, はたらく for 動く);
+- slips that Japanese allows: long or short, voiced or not, a small っ (じょうほ for 情報).
+
+They end in the kana written with the kanji, and they differ from each other as they differ from the right one: of じょうほう, じょうほ, じょほう and じょほ none stands out, but where all three are slips of the right one, it is the one in the
+middle. Never the reading of a word that has nothing to do with it (ころ for 夏), a vowel drawn out inside a word (くるうま), or a kanji's Chinese sound ending in ん before a verb's ending (しんる for 寝る).
 
 Everything about Japanese must be true. UTF-8 JSON. Then run the check named in your task, and correct what it names.
 
