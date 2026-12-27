@@ -44,6 +44,8 @@ LADDERS: dict[LadderKind, tuple[Rung, ...]] = {
 }
 FIRST_RUNGS = frozenset(ladder[0].name for ladder in LADDERS.values())
 RUNGS = {rung.name: rung for ladder in LADDERS.values() for rung in ladder}
+# What is asked whatever the learner's goal.
+ASKED_BY_ALL = frozenset(rung.name for rung in RUNGS.values() if rung.goals == _ALL)
 
 
 def ladder(kind: LadderKind, goal: Goal) -> tuple[Rung, ...]:

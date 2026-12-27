@@ -15,7 +15,7 @@ from core.events import (
 )
 from core.memory import recall, review
 from core.settings import Settings
-from core.state import MOST_WAITING, State, derive, waiting
+from core.state import LAST_ANSWERS, MOST_WAITING, Answers, State, derive, waiting
 from core.values import value
 from tests.history import TOKYO, at, event
 
@@ -207,3 +207,32 @@ def test_twenty_chosen_words_wait_at_most_and_a_word_already_met_is_never_chosen
 
 def passed_card(item: str, when: datetime) -> Event:
     return event(when, Reviewed(f"{item}/recognize", passed=True, method="self"))
+
+
+def test_an_items_last_ten_answers_are_kept_from_every_card_a_reader_is_asked() -> None:
+    asked = [passed(at(day, 9)) for day in range(1, 10)]
+    of_meaning = event(at(10, 9), Reviewed(GAP, passed=False, method="choice"))
+    said_so = event(at(11, 9), Missed(ITEM, "p", "分かる", ""))
+
+    answers = derive([failed(at(0, 9)), *asked, of_meaning, said_so], TOKYO).answers[ITEM]
+    assert answers.passed == (*[True] * (LAST_ANSWERS - 2), False, False)
+    assert answers.day == at(11, 9).date()
+
+
+def test_an_imports_typing_and_listening_are_no_answers_of_the_item() -> None:
+    elsewhere = [
+        event(at(day, 9), Reviewed(f"{ITEM}/{rung}", passed=False, method="import"))
+        for day, rung in enumerate(("cloze", "listen"), 1)
+    ]
+    assert ITEM not in derive(elsewhere, TOKYO).answers
+
+
+def test_a_lesson_begins_the_card_anew_and_leaves_the_answers() -> None:
+    card = "wa.topic/sentence"
+    brought = [
+        event(at(1, 9), Introduced("wa.topic", "import")),
+        event(at(1, 9), Reviewed(card, passed=False, method="import")),
+    ]
+    taught = derive([*brought, event(at(9, 9), Introduced("wa.topic", "lesson"))], TOKYO)
+    assert card not in taught.cards
+    assert taught.answers["wa.topic"] == Answers((False,), at(1, 9).date())

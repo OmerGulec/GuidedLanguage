@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
 from typing import Literal, assert_never
 
-from core.cards import FIRST_RUNGS, GAP, RECOGNIZE, RUNGS, Card, Goal
+from core.cards import ASKED_BY_ALL, FIRST_RUNGS, GAP, RECOGNIZE, RUNGS, Card, Goal
 from core.days import end_of, study_day
 from core.events import (
     Chosen,
@@ -32,6 +32,8 @@ DOUBTFUL = frozenset({"hand", "course", "lesson"})
 # Words chosen with Learn this wait at most this many at once; frequency keeps the rest of each
 # day (009).
 MOST_WAITING = 20
+# How many of an item's answers are kept, to say how often it was missed lately.
+LAST_ANSWERS = 10
 
 
 # Cards due on a study day, by rung; under None, first cards of items marked known and never asked.
@@ -76,6 +78,20 @@ class Choice:
 
 
 @dataclass(frozen=True, slots=True)
+class Answers:
+    """How an item's last answers went, here or in the app they were imported from."""
+
+    # Oldest first, at most LAST_ANSWERS.
+    passed: tuple[bool, ...]
+    # The study day of the last.
+    day: date
+
+    @property
+    def missed(self) -> int:
+        return self.passed.count(False)
+
+
+@dataclass(frozen=True, slots=True)
 class Skip:
     day: date
     reason: SkipReason
@@ -107,10 +123,13 @@ class State:
     chosen: Mapping[str, Choice]
     # Items whose page came up here, in the order they first did.
     taught: Mapping[str, Taught]
+    # Of the cards every goal asks, so an import's typing and listening do not count; a lesson,
+    # which begins the item's card anew, leaves them (014).
+    answers: Mapping[str, Answers]
 
 
 NOTHING_READ: Mapping[Modality, Mapping[str, date]] = {"reading": {}, "listening": {}}
-EMPTY = State({}, {}, {}, {}, NOTHING_READ, NOTHING_READ, {}, {}, {}, (), {}, {}, {})
+EMPTY = State({}, {}, {}, {}, NOTHING_READ, NOTHING_READ, {}, {}, {}, (), {}, {}, {}, {})
 
 
 def derive(events: Iterable[Event], settings: Settings) -> State:
@@ -140,6 +159,7 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
     due = dict(state.due)
     chosen = dict(state.chosen)
     taught = dict(state.taught)
+    answers = dict(state.answers)
 
     for event in sorted(events, key=lambda e: (e.at, e.id)):
         day = study_day(event.at, settings)
@@ -162,6 +182,8 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
             case Reviewed(card=card, passed=passed, passage=passage):
                 parsed = Card.parse(card)
                 _record_shown(shown, parsed.items, passage)
+                if parsed.rung in ASKED_BY_ALL:
+                    _record_answer(answers, parsed.items, passed, day)
                 marked = None if card in cards else _marked_item(card, marks)
                 if marked is not None and not passed:
                     # A failed first review refutes the mark: memory restarts from real reviews
@@ -182,6 +204,7 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                         made_due.pop(item, None)
             case Missed(item=item) if missed := _first_cards(item, cards):
                 # The learner says they did not know it, which a look-up alone does not say.
+                _record_answer(answers, (item,), False, day)
                 for card in missed:
                     cards[card] = _reviewed(cards[card], False, event.at, settings)
                     _carry(Card.parse(card), False, cards, event.at, settings)
@@ -231,6 +254,7 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
         due,
         chosen,
         taught,
+        answers,
     )
 
 
@@ -347,6 +371,14 @@ def _record_shown(
         return
     for item in items:
         shown[item] = (*(p for p in shown.get(item, ()) if p != passage), passage)
+
+
+def _record_answer(
+    answers: dict[str, Answers], items: Iterable[str], passed: bool, day: date
+) -> None:
+    for item in items:
+        before = answers[item].passed if item in answers else ()
+        answers[item] = Answers((*before, passed)[-LAST_ANSWERS:], day)
 
 
 def starting(item: str, mark: Mark, settings: Settings) -> CardState:
