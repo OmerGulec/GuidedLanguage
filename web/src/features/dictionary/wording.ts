@@ -1,57 +1,47 @@
-import type { Standing } from '../../ui/Mark.svelte';
+import { MARK_NAMES, type Standing } from '../../ui/Mark.svelte';
 import type { Counts, GrammarItem, ItemRow, WordItem } from './answers';
 
-export const STANDINGS: Standing[] = ['known', 'fading', 'missed', 'to come'];
+/** What a list holds: everything, all that was met, or one standing. */
+export type Show = 'all' | 'learned' | Standing;
 
-export const NAMES: Record<Standing | 'all', string> = {
-	known: 'Known',
-	fading: 'Fading',
-	missed: 'Missed last time',
-	'to come': 'To come',
-	all: 'All'
-};
+export const TITLES: Record<'learned' | Standing, string> = { learned: 'Learned', ...MARK_NAMES };
 
-/** What a list of one standing is, and what becomes of what is in it. */
-export const NOTES: Record<Standing, string> = {
-	known: 'You would remember these today.',
-	fading: 'You are starting to forget these. Reviews bring them back, the most common first.',
-	missed: 'Reviews ask these again, the most common first.',
-	'to come': 'New brings these, the most common first.'
+/** What becomes of the words in a list, where its title does not say. */
+export const NOTES: Record<Show, string | null> = {
+	all: null,
+	learned: null,
+	held: null,
+	fading: 'You may have forgotten these, the top ones most likely. Reviews will bring them all back.',
+	missed: 'Reviews ask these again.',
+	'to come': 'New brings these in this order.'
 };
 
 const SAID: Record<Standing, string> = {
-	known: 'You know this.',
-	fading: 'You are starting to forget this.',
+	held: 'You know this.',
+	fading: 'You may have forgotten this.',
 	missed: 'You missed this last time.',
 	'to come': 'Not met yet.'
 };
 
-const TO_COME = {
-	word: 'New brings it in its turn, the most common words first.',
-	grammar: 'New brings its lesson in its turn. You can read it here before that.'
-};
+export const learned = (counts: Counts): number => counts.held + counts.fading + counts.missed;
 
-export const met = (counts: Counts): number => counts.known + counts.fading + counts.missed;
-
-export function listHref(kind: 'words' | 'grammar', show: Standing | 'all'): string {
+export function listHref(kind: 'words' | 'grammar', show: Show): string {
 	return `/dictionary/${kind}${show === 'all' ? '' : `?show=${show.replace(' ', '-')}`}`;
 }
 
 export const itemHref = (id: string): string => `/dictionary/${encodeURIComponent(id)}`;
 
-export function entry(row: ItemRow, marked = true, note?: string) {
+export function entry(row: ItemRow, note?: string) {
 	return {
 		id: row.id,
 		href: itemHref(row.id),
-		standing: marked ? row.status : undefined,
+		standing: row.status,
 		written: row.written,
 		reading: row.kind === 'word' ? row.reading : null,
 		means: row.kind === 'word' ? row.means : row.name,
 		note
 	};
 }
-
-const times = (n: number): string => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
 
 function dated(day: string): string {
 	return new Date(`${day}T12:00`).toLocaleDateString('en-GB', {
@@ -61,17 +51,33 @@ function dated(day: string): string {
 	});
 }
 
-/** How an item stands with the learner, in a few plain sentences. */
-export function standing(found: WordItem | GrammarItem): string {
-	const { asked, missed, last, back, row } = found;
-	const said = [SAID[row.status]];
-	if (asked > 0 && last !== null) {
-		said.push(`Asked ${times(asked)}, missed ${times(missed)}, last on ${dated(last)}.`);
+function next(found: WordItem | GrammarItem): string | null {
+	switch (found.next.when) {
+		case 'new':
+			return found.kind === 'word'
+				? 'New brings it in its turn, the most common words first.'
+				: 'New brings its lesson in its turn. You can read it here before that.';
+		case 'lesson':
+			return 'Its lesson comes up in Lessons, before you are asked about it.';
+		case 'question':
+			return 'You have seen its page. Its question comes next.';
+		case 'again':
+			return 'Its page comes up again in Reviews.';
+		case 'reviews':
+			return 'It is waiting in your reviews.';
+		case 'days':
+			return found.next.days === 1 ? 'Back tomorrow.' : `Back in about ${found.next.days} days.`;
+		case 'never':
+			return null;
 	}
-	if (found.kind === 'grammar' && found.lesson === 'to come' && row.status !== 'to come') {
-		said.push('Its lesson has not come up yet. Lessons will bring it.');
-	} else if (back.when === 'waiting') said.push('It is waiting in your reviews.');
-	else if (back.when === 'in days') said.push(`Back in about ${back.days} days.`);
-	else said.push(TO_COME[found.kind]);
-	return said.join(' ');
+}
+
+/** How an item stands with the learner, in a few plain sentences; none for what is never asked. */
+export function standing(found: WordItem | GrammarItem): string | null {
+	const { asked, missed, last, row } = found;
+	if (row.status === null) return null;
+	const said = [found.next.when === 'question' ? null : SAID[row.status]];
+	if (last !== null) said.push(`Missed ${missed} of ${asked} times. Last asked ${dated(last)}.`);
+	said.push(next(found));
+	return said.filter((sentence) => sentence !== null).join(' ');
 }

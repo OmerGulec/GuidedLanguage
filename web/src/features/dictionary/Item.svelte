@@ -26,18 +26,29 @@
 
 	let { found, page, onback, onforgot, onlearn, onknow }: Props = $props();
 
-	const unmet = $derived(found.row.status === 'to come');
+	const said = $derived(standing(found));
+	const unmet = $derived(found.kind === 'word' ? found.unmet : null);
 </script>
 
 {#snippet stands()}
-	<Text>{#if !unmet}<Mark standing={found.row.status} />{/if}{standing(found)}</Text>
+	{#if said !== null}
+		<Text>
+			{#if found.row.status !== 'to come'}<Mark standing={found.row.status} />{/if}{said}
+		</Text>
+	{/if}
+	{#if unmet === 'chosen'}
+		<Text>You chose to learn this. It will come with your new words.</Text>
+	{:else if unmet === 'full'}
+		<Text>Twenty words you chose are waiting to be learned.</Text>
+	{/if}
 {/snippet}
 
-{#snippet related(label: string, rows: GrammarRow[])}
-	{#if rows.length > 0}
+{#snippet related(label: string, rows: GrammarRow[], more = 0)}
+	{#if rows.length + more > 0}
 		<Stack gap="tight">
 			<Label>{label}</Label>
 			<Entries set="forms" entries={rows.map((row) => entry(row))} />
+			{#if more > 0}<Text>{rows.length > 0 ? `${more} more to come.` : `${more} to come.`}</Text>{/if}
 		</Stack>
 	{/if}
 {/snippet}
@@ -48,16 +59,15 @@
 		{@render page(stands)}
 		{#if found.kind === 'grammar'}
 			{@render related('It builds on', found.after)}
-			{@render related('Other uses of this form', found.same)}
+			{@render related('Other uses of this form', found.same, found.same_to_come)}
 			{@render related('It leads to', found.before)}
 		{/if}
 	</Stack>
 	{#snippet actions()}
 		<Key shortcut="Escape" onpress={onback}>Back</Key>
-		{#if unmet}
-			{#if found.kind === 'word'}<Link onpress={onlearn}>Learn this</Link>{/if}
-			<Link onpress={onknow}>I know this</Link>
-		{:else}
+		{#if unmet === 'learnable'}<Link onpress={onlearn}>Learn this</Link>{/if}
+		{#if unmet !== null}<Link onpress={onknow}>I know this</Link>{/if}
+		{#if found.row.status === 'held' && found.next.when === 'days'}
 			<Link onpress={onforgot}>I forgot this</Link>
 		{/if}
 	{/snippet}

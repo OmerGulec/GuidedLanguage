@@ -2,6 +2,7 @@
 	import Entries from '../../ui/Entries.svelte';
 	import Japanese from '../../ui/Japanese.svelte';
 	import Label from '../../ui/Label.svelte';
+	import MarkKey from '../../ui/MarkKey.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
 	import type { ItemRow } from './answers';
@@ -23,6 +24,7 @@
 {#if rows.length === 0}
 	<Text>Nothing found for <Japanese>{typed}</Japanese>.</Text>
 {:else}
+	<MarkKey />
 	{#if parts}
 		<Stack gap="tight">
 			<Text><Japanese size="lead">{typed}</Japanese> is made of:</Text>

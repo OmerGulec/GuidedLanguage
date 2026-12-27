@@ -3,36 +3,48 @@
 	import Content from '../../ui/Content.svelte';
 	import Entries from '../../ui/Entries.svelte';
 	import Fold from '../../ui/Fold.svelte';
-	import type { Standing } from '../../ui/Mark.svelte';
+	import MarkKey from '../../ui/MarkKey.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
 	import type { Band as Common } from './answers';
-	import { entry, NAMES, NOTES } from './wording';
+	import { entry, NOTES, TITLES, type Show } from './wording';
 
 	interface Props {
-		show: Standing;
+		show: Show;
 		bands: Common[];
-		covered: boolean;
+		/** The words New brings on its next day. */
+		next: string[];
 	}
 
-	let { show, bands, covered }: Props = $props();
+	let { show, bands, next }: Props = $props();
 
 	const amount = $derived(bands.reduce((sum, band) => sum + band.rows.length, 0));
 
-	function among(band: Common): string {
-		if (band.from === 1) return `The ${band.to} most common`;
-		return `${band.from.toLocaleString('en')} to ${band.to.toLocaleString('en')}`;
+	function among({ from, to }: Common): string {
+		const first = from.toLocaleString('en');
+		if (to === null) return `Past the ${(from - 1).toLocaleString('en')} most common`;
+		return from === 1 ? `The ${to} most common` : `${first} to ${to.toLocaleString('en')}`;
 	}
 </script>
 
-<Band title={NAMES[show]} note="{amount.toLocaleString('en')} words" />
+<Band
+	title={show === 'all' ? 'Words' : TITLES[show]}
+	note="{amount.toLocaleString('en')} words"
+/>
 <Content>
 	<Stack>
-		<Text>{NOTES[show]}</Text>
+		{#if NOTES[show] !== null}<Text>{NOTES[show]}</Text>{/if}
+		{#if show === 'all' || show === 'learned'}<MarkKey />{/if}
 		<Stack gap="tight">
 			{#each bands as band, n (band.from)}
-				<Fold title={among(band)} note={String(band.rows.length)} open={n === 0}>
-					<Entries set="words" columns {covered} entries={band.rows.map((row) => entry(row, false))} />
+				<Fold title={among(band)} note={band.rows.length.toLocaleString('en')} open={n === 0}>
+					<Entries
+						set="words"
+						pairs
+						entries={band.rows.map((row) =>
+							entry(row, next.includes(row.id) ? 'next' : undefined)
+						)}
+					/>
 				</Fold>
 			{/each}
 		</Stack>
