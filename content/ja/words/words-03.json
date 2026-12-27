@@ -671,27 +671,27 @@
    "ころぬ"
   ],
   "wrong_meanings": [
-   "to live, be alive",
-   "to kill, to slay",
-   "to cry, to shed tears"
+   "to be born",
+   "to win, to gain victory",
+   "to lose, be beaten"
   ],
   "mixed": [],
   "gap": {
-   "passage": "eff1a1ad35140ccf",
-   "start": 0,
-   "end": 6,
-   "answer": "死にたかった",
+   "passage": "f422af6bce5d52a5",
+   "start": 12,
+   "end": 15,
+   "answer": "死んだ",
    "others": [
     {
-     "form": "生きたかった",
+     "form": "生まれた",
      "why": null
     },
     {
-     "form": "殺したかった",
+     "form": "勝った",
      "why": null
     },
     {
-     "form": "泣きたかった",
+     "form": "負けた",
      "why": null
     }
    ]
@@ -3781,7 +3781,7 @@
   "wrong_readings": [
    "さけぶ",
    "とぶ",
-   "よろこぶ"
+   "こぶ"
   ],
   "wrong_meanings": [
    "to wait",
