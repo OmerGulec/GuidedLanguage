@@ -1,0 +1,41 @@
+# Review of the Dictionary, before it is built
+
+27 December 2026, at the owner's word ("Review it first"). Two fresh reviewers who had not seen the reasoning behind it. The breaker read the plan, the components, the server and the decisions, and ran what it could on the test pack with made-up learners. The outsider said what it would make from the owner's words alone, then went through the seven pictures with a learner's errands. The session that drew it checked each finding. The plan as first written is in this branch's history (dd8c68d).
+
+## What held, and what was changed
+
+| Found by | What was wrong | Now |
+|---|---|---|
+| Breaker | "I know this" on grammar not met would have pulled that lesson, and up to nine it builds on, into Lessons ahead of the reviews | Not offered there |
+| Breaker, outsider | "I forgot this" did nothing for words and grammar known only by a mark, piled up when pressed again, and looked pointless on a word already in the reviews | A failed answer to the card, offered only on what stands as Known; tried on the test pack |
+| Breaker | The rule for where an item stands was wrong for nine cases, such as a word asked only in kana, or a page seen and not yet asked | A table of every case in the spec, a test for each |
+| Breaker | Misses would have counted typing and listening cards this app never asks, and the 50 most missed would hardly ever change | Only cards the app asks, and the last ten answers |
+| Breaker | The Words column would not add up with words past the 5,000 | They get a part of their own |
+| Breaker | The 9 background lessons could never stop being "to come" | In no count |
+| Outsider | They looked like headings | Underlined, and called "background" |
+| Breaker | Learn this lacked the reader's limits | The reader's own rule |
+| Breaker | Search lacked the step from an analysed word to the dictionary's | In the plan, with what the server has to do |
+| Breaker, outsider | Five of the ten numbers opened lists that were not drawn, the words to come among them | Every list has its component; the words to come and all learned are drawn |
+| Breaker | Two columns read down, not across; the menu scrolled away on a laptop; Back would lose the place on a phone | The first two mended, the third in the plan |
+| Breaker | "Next" would vanish once the day's lessons were read | Its rule is in the spec |
+| Outsider | "Next" on だ, which counts as learned, read as the course starting over | "Lesson next" |
+| Outsider | Nothing said 1,415: Known 251 looked like two years lost, and grammar was 12 in one place, 29 in another | A Learned row above the three |
+| Outsider | "You are starting to forget these" above する is a guess said as a fact | "You may have forgotten these", the likeliest first |
+| Outsider | The lists had no way back on a phone, no key to the marks, and nothing that looked as if it opened | All three |
+| Outsider | Words it is mixed up with stood below the sentences, far from "missed 6 times" | Right after its kanji, above the sentences |
+| Outsider | "copula" and "noun modifier" say nothing to a learner choosing a lesson | 13 plainer names, for the owner to judge |
+| Breaker | The other uses of a form were all listed, against 006 | The met ones, and how many are to come |
+| Breaker | Marks were missing from lists of one standing, against 005 | On every row |
+
+## Turned down
+
+- **Why each miss happened, answer by answer** (outsider). An import does not say what was picked; the app has kept it only since 26 December. The words a word is mixed up with are on its page meanwhile.
+- **A line under each key saying what it does** (outsider). The two keys that needed one are gone or offered only where they do what they say.
+- **First items on a beginner's front page** (outsider). To come opens on them.
+- **The owner's yes for a wider meaning of "I didn't get this"** (breaker). Not needed: "I forgot this" is a failed answer, which is what it says.
+
+## Held up
+
+Opening a page needs no event and changes no plan. The analyser takes a ten-thousandth of a second a query, and 手伝ってもらった comes apart as drawn. The state is rebuilt from events, so the addition to it needs no migration. Section names can stay in `seed-order.txt`. The outsider had not thought of taking a form apart in search, and found it, the sections, and the parts by commonness better than its own design.
+
+Both answered "what is missing": the breaker, nothing; the outsider, the list of words to come, drawn since.

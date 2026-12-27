@@ -18,8 +18,8 @@
 {#snippet word(stands)}
 	<WordEntry word={shown.item.item} spelling={shown.item.row.written} passage={null} marks={[]}>
 		{@render stands()}
-		<Examples examples={shown.item.examples} />
 	</WordEntry>
+	<Examples examples={shown.item.examples} />
 {/snippet}
 
 {#snippet lesson(stands)}
@@ -31,17 +31,17 @@
 	{#if part === 'item'}
 		<Item found={shown.item} page={shown.item.kind === 'word' ? word : lesson} />
 	{:else}
-		<Facing phone={part === 'front' ? 'left' : 'right'}>
+		<Facing phone={part === 'front' ? 'left' : 'right'} back={{ name: 'Dictionary', href: '/dictionary' }}>
 			{#snippet left()}
 				<Menu overview={shown.overview} typed={shown.typed ?? ''} found={shown.found ?? null} current={shown.current} />
 			{/snippet}
 			{#snippet right()}
 				{#if part === 'words'}
-					<Words show={shown.show} bands={shown.bands} covered={shown.covered ?? false} />
+					<Words show={shown.show} bands={shown.bands} next={shown.next} />
 				{:else if part === 'often'}
 					<Often rows={shown.often} />
 				{:else}
-					<Course sections={shown.course} next={shown.next} opened={phone ? (shown.opened ? (s) => s.title === shown.opened : next) : () => true} />
+					<Course show={shown.show} sections={shown.course} next={shown.next} opened={phone ? next : () => true} />
 				{/if}
 			{/snippet}
 		</Facing>

@@ -24,8 +24,6 @@ def draw(name: str, phone: bool, down: int = 0) -> Path:
     # Rows far below the edge of the picture only cost time.
     rows = iter(range(10**6))
     html = re.sub(r"<li [^>]*><(?:a|x-key) .*?</li>", lambda m: m[0] if next(rows) < (30 if phone else 80) else "", html, flags=re.S)
-    if not phone:
-        html = halves(html)
     # The renderer has no sticky keys, no scrolling and no ruby: lay those out as a browser does.
     # Boxes laid out inside one another take it exponential time, so the outer ones are plain blocks.
     extra = """ruby { position: relative; display: inline-block; line-height: 1.5 } p:has(ruby), .sentence { line-height: 2 !important }
@@ -47,16 +45,6 @@ def draw(name: str, phone: bool, down: int = 0) -> Path:
     weasyprint.HTML(string=page, base_url=str(FOLDER)).write_pdf(f"{made}.pdf")
     subprocess.run(["pdftoppm", "-r", str(96 * DOTS), "-png", "-f", "1", "-l", "1", "-x", "0", "-y", "0", "-W", str(w * DOTS), "-H", str(h * DOTS), "-singlefile", f"{made}.pdf", str(made)], check=True)
     return Path(f"{made}.png")
-
-
-def halves(html: str) -> str:
-    """Lists in two columns as two halves side by side: the renderer takes minutes over columns."""
-    def split(m: re.Match[str]) -> str:
-        rows = re.findall(r"<li .*?</li>", m[2], flags=re.S)
-        half = (len(rows) + 1) // 2
-        both = "".join(f'<div style="flex: 1; min-width: 0">{"".join(part)}</div>' for part in (rows[:half], rows[half:]))
-        return f'{m[1]} style="columns: auto; display: flex; gap: 2rem">{both}</ul>'
-    return re.sub(r'(<ul class="[^"]*columns[^"]*")>(.*?)</ul>', split, html, flags=re.S)
 
 
 def together(shots: list[Path], out: Path) -> None:

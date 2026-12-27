@@ -15,7 +15,7 @@
 		]
 	},
 	{
-		"title": "2 The grammar course, and one lesson opened from it",
+		"title": "2 All the grammar, and one lesson opened from it",
 		"shots": [
 			{
 				"name": "grammar",
@@ -30,7 +30,7 @@
 		]
 	},
 	{
-		"title": "3 The grammar course on a laptop",
+		"title": "3 The same on a laptop",
 		"shots": [
 			{
 				"name": "grammar-laptop",
@@ -40,10 +40,10 @@
 		]
 	},
 	{
-		"title": "4 What is fading, and what you keep missing",
+		"title": "4 Words you may be losing, and words you keep missing",
 		"shots": [
 			{
-				"name": "words",
+				"name": "fading",
 				"phone": true,
 				"down": 0
 			},
@@ -55,7 +55,22 @@
 		]
 	},
 	{
-		"title": "5 Search by what you saw, and by its English",
+		"title": "5 Words that come next, and all you have learned",
+		"shots": [
+			{
+				"name": "to-come",
+				"phone": true,
+				"down": 0
+			},
+			{
+				"name": "learned",
+				"phone": true,
+				"down": 0
+			}
+		]
+	},
+	{
+		"title": "6 Search by what you saw, and by its English",
 		"shots": [
 			{
 				"name": "search-form",
@@ -70,7 +85,7 @@
 		]
 	},
 	{
-		"title": "6 A word's page",
+		"title": "7 A word's page",
 		"shots": [
 			{
 				"name": "word",
@@ -81,21 +96,6 @@
 				"name": "word",
 				"phone": true,
 				"down": 560
-			}
-		]
-	},
-	{
-		"title": "7 Your choice, meanings printed or covered",
-		"shots": [
-			{
-				"name": "words",
-				"phone": true,
-				"down": 0
-			},
-			{
-				"name": "words-covered",
-				"phone": true,
-				"down": 0
 			}
 		]
 	}

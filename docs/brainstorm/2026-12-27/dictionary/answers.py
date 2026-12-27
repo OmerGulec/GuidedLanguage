@@ -35,8 +35,18 @@ NOW = datetime(2026, 12, 27, 11, tzinfo=ZONE)
 COURSE_WORDS = 5000  # 001
 MOST_FOUND = 30
 BANDS = [(1, 500), (501, 1000), (1001, 2000), (2001, 5000)]
-LEARNED = {(1, 500): 470, (501, 1000): 415, (1001, 2000): 490, (2001, 5000): 40}
+# The owner's 1,415 words are 772 of the first 993, 406 of the next thousand and 237 past them
+# (docs/words.md); how they lie within each is made up.
+LEARNED = {(1, 500): 425, (501, 1000): 347, (1001, 2000): 406, (2001, 5000): 237}
 RENAMED = {"Later, needed by the library": "A few more for reading"}
+# Names proposed in docs/dictionary.md for those that are grammarians' words.
+PLAIN = {
+    "da": "is", "desu": "is (polite)", "wa.topic": "what it's about", "no.link": "of, 's", "nai": "not",
+    "ga.subject": "who or what does it", "o.object": "what it's done to", "ga.object": "what you like, want or can do",
+    "ni.target": "to (someone)", "ni.agent": "by (whoever did it)", "to.quote": "what was said or thought",
+    "no.nominalizer": "makes a verb a noun", "koto": "makes a verb a noun",
+}
+FEWEST_MISSES, LAST_ANSWERS, NEXT_WORDS = 3, 10, 10
 
 library = load_library(Path(sys.argv[1]), SETTINGS, read_word_pages())
 pages = library.word_pages.by_word
@@ -53,12 +63,19 @@ for line in (folder / "seed-order.txt").read_text().splitlines()[1:]:
         sections.append((RENAMED.get(title, title), []))
     elif line.strip():
         sections[-1][1].append(line.split("\t")[0].strip())
-by_name = {(p.word, p.reading): id for id, p in pages.items()}
+by_name: dict[tuple[str, str], list[str]] = defaultdict(list)
+for id, p in pages.items():
+    by_name[p.word, p.reading].append(id)
 common = []
 for line in (HERE.parent.parent / "2026-12-26/lean/common.md").read_text().splitlines():
-    m = re.match(r"\d+ (\S+?)(?: (\S+?))?: ", line)
-    if m and (id := by_name.get((m[1], m[2] or m[1]))):
-        common.append(id)
+    m = re.match(r"\d+ (\S+?)(?: (\S+?))?: ([^\[]*)", line)
+    if m is None:
+        continue
+    # Two words may be written and read alike; the list's own meaning says which it has.
+    meant = set(re.findall(r"\w+", m[3])) - {"to", "a", "the", "of", "or"}
+    alike = {id: len(meant & set(re.findall(r"\w+", pages[id].means))) for id in by_name[m[1], m[2] or m[1]]}
+    if any(alike.values()):
+        common.append(max(alike, key=lambda id: alike[id]))
 known_ids = set(common)
 rest = sorted((w for w in library.ranking.teachable if w not in library.pack.grammar and w not in known_ids), key=lambda w: (-library.ranking.frequency[w], w))
 words = list(dict.fromkeys(common + rest))
@@ -100,36 +117,52 @@ def beginner(met: int) -> list[Event]:
 class Learner:
     def __init__(self, events: list[Event]):
         self.state = derive(events, SETTINGS)
-        self.asked, self.missed, self.last = Counter(), Counter(), {}
+        self.asked, self.missed, self.last, self.answers = Counter(), Counter(), {}, defaultdict(list)
         for e in sorted(events, key=lambda e: e.at):
             if isinstance(e.payload, Reviewed):
                 item = Card.parse(e.payload.card).items[0]
                 self.asked[item] += 1
                 self.missed[item] += not e.payload.passed
                 self.last[item] = (e.at, e.payload.passed)
+                self.answers[item].append(e.payload.passed)
         self.cards = {Card.parse(c).items[0]: h for c, h in self.state.cards.items() if Card.parse(c).rung in FIRST_RUNGS}
 
-    def status(self, item: str) -> str:
+    def worth(self, item: str) -> float | None:
         held, mark = self.cards.get(item), self.state.marks.get(item)
         if held is None and mark is None:
+            return None
+        return value(held if held is not None else starting(item, mark, SETTINGS), NOW, SETTINGS)
+
+    def status(self, item: str) -> str | None:
+        if item in lessons and lessons[item].header.kind == "system":
+            return None
+        worth = self.worth(item)
+        if worth is None:
             return "to come"
-        worth = value(held if held is not None else starting(item, mark, SETTINGS), NOW, SETTINGS)
-        return "known" if worth == 1 else "fading" if worth > 0 else "missed"
+        return "held" if worth == 1 else "fading" if worth > 0 else "missed"
+
+    def misses(self, item: str) -> int:
+        """Of its last ten answers."""
+        return self.answers[item][-LAST_ANSWERS:].count(False)
+
+    def most_missed(self) -> list[str]:
+        often = [i for i in self.answers if self.misses(i) >= FEWEST_MISSES]
+        return sorted(often, key=lambda i: (-self.misses(i), -self.missed[i], i))[:50]
 
     def counts(self) -> dict:
         def tally(items, total):
             n = Counter(self.status(i) for i in items)
-            met = n["known"] + n["fading"] + n["missed"]
-            return {"known": n["known"], "fading": n["fading"], "missed": n["missed"], "to come": total - met, "all": total}
-        often = [i for i, n in self.missed.items() if n >= 3]
-        return {"words": tally(words, COURSE_WORDS), "grammar": tally(order, len(order)), "often": min(50, len(often))}
+            met = n["held"] + n["fading"] + n["missed"]
+            return {"held": n["held"], "fading": n["fading"], "missed": n["missed"], "to come": total - met}
+        asked = [g for g in order if self.status(g) is not None]
+        return {"words": tally(words, COURSE_WORDS), "grammar": tally(asked, len(asked)), "often": len(self.most_missed())}
 
 
 def grammar_row(who: Learner, id: str) -> dict:
     head = lessons[id].header
     form = lessons.get(head.form) if head.form else None
     written = head.written or (form.header.written if form else None)
-    return {"kind": "grammar", "id": id, "status": who.status(id), "written": written, "name": head.name}
+    return {"kind": "grammar", "id": id, "status": who.status(id), "written": written, "name": PLAIN.get(id, head.name)}
 
 
 def word_row(who: Learner, id: str) -> dict:
@@ -141,10 +174,13 @@ def word_row(who: Learner, id: str) -> dict:
             "means": page.means if page else "; ".join(row.meaning[:2])}
 
 
-def banded(who: Learner, status: str) -> list[dict]:
+def banded(who: Learner, *shown: str) -> list[dict]:
     out = []
     for low, high in BANDS:
-        rows = [word_row(who, w) for w in words[low - 1 : high] if who.status(w) == status]
+        found = [w for w in words[low - 1 : high] if who.status(w) in shown]
+        if shown == ("fading",):
+            found.sort(key=lambda w: who.worth(w))
+        rows = [word_row(who, w) for w in found]
         out.append({"from": low, "to": high, "rows": rows})
     return [b for b in out if b["rows"]]
 
@@ -201,11 +237,12 @@ def with_kanji(who: Learner, typed: str) -> list[dict]:
     return [r for w in words if typed in (r := word_row(who, w))["written"]]
 
 
-def back(who: Learner, item: str) -> dict:
+def coming(who: Learner, item: str) -> dict:
     held = who.cards.get(item)
-    if held is None: return {"when": "to come"}
+    if item in lessons and who.status(item) != "to come" and item not in who.state.taught: return {"when": "lesson"}
+    if held is None: return {"when": "new"}
     days = (study_day(held.memory.due, SETTINGS) - study_day(NOW, SETTINGS)).days
-    return {"when": "waiting"} if days <= 0 else {"when": "in days", "days": days}
+    return {"when": "reviews"} if days <= 0 else {"when": "days", "days": days}
 
 
 def viewer(who: Learner) -> Viewer:
@@ -224,7 +261,7 @@ def sentences(who: Learner, item: str, most: int = 3) -> list[dict]:
 def word_page(who: Learner, id: str) -> dict:
     at = who.last.get(id)
     return {"kind": "word", "row": word_row(who, id), "item": word_view(library, id).model_dump(mode="json"), "asked": who.asked[id], "missed": who.missed[id],
-            "last": at and at[0].date().isoformat(), "back": back(who, id), "examples": sentences(who, id)}
+            "last": at and at[0].date().isoformat(), "next": coming(who, id), "unmet": None if who.status(id) != "to come" else "learnable", "examples": sentences(who, id)}
 
 
 def joined(tokens):
@@ -245,7 +282,7 @@ def readings(who: Learner, text: str) -> list[Ruby]:
     for start, end in japanese(text):
         for t in joined(analyser.tokens(text[start:end])):
             item = next(iter(by_spelling.get(t.base) or by_spelling.get(t.lemma) or []), None)
-            if item is None or who.status(item) not in ("known", "fading"):
+            if item is None or who.status(item) not in ("held", "fading"):
                 out += [Ruby(start=start + t.start + r.start, end=start + t.start + r.end, kana=r.kana) for r in _over(t.surface, hiragana(t.surface_reading), 0, None)]
     return out
 
@@ -255,32 +292,31 @@ def lesson(who: Learner, id: str) -> dict:
     over = lambda text: readings(who, text)
     printed = lambda text: None if text is None else {"text": text, "ruby": [r.model_dump() for r in over(text)]}
     said = lambda text: [b.model_dump() for b in taught(blocks(text, over))]
-    return {"kind": "grammar", "id": id, "grammar": head.kind, "name": printed(head.name), "written": printed(grammar_row(who, id)["written"]),
+    return {"kind": "grammar", "id": id, "grammar": head.kind, "name": printed(PLAIN.get(id, head.name)), "written": printed(grammar_row(who, id)["written"]),
             "key": printed(head.key), "lesson": said(lessons[id].text), "form": form and {"name": form.header.name, "body": said(form.text)}}
 
 
 def grammar_page(who: Learner, id: str) -> dict:
     head = lessons[id].header
     same = [g for g in order if g != id and head.form and lessons[g].header.form == head.form]
+    met = [g for g in same if who.status(g) != "to come"]
     at = who.last.get(id)
     return {"kind": "grammar", "row": grammar_row(who, id), "item": lesson(who, id), "asked": who.asked[id], "missed": who.missed[id],
-            "last": at and at[0].date().isoformat(), "back": back(who, id), "examples": sentences(who, id),
-            "lesson": "read" if id in who.state.taught else "to come",
+            "last": at and at[0].date().isoformat(), "next": coming(who, id), "examples": sentences(who, id),
             "after": [grammar_row(who, g) for g in lessons[id].prerequisites],
             "before": [grammar_row(who, g) for g in order if id in lessons[g].prerequisites],
-            "same": [grammar_row(who, g) for g in same]}
+            "same": [grammar_row(who, g) for g in met], "same_to_come": len(same) - len(met)}
 
 
 if __name__ == "__main__":
-    owner, new = Learner(history_like_the_owners(int(sys.argv[3]) if len(sys.argv) > 3 else 7)), Learner(beginner(9))
+    owner, new = Learner(history_like_the_owners(int(sys.argv[3]) if len(sys.argv) > 3 else 21)), Learner(beginner(9))
     print(owner.counts(), new.counts())
     print("next", next_lessons(owner), "reviews", sum(owner.asked.values()))
-    often = sorted((i for i, n in owner.missed.items() if n >= 3), key=lambda i: (-owner.missed[i], i))[:50]
     out = {
         "counts": owner.counts(), "beginner": new.counts(), "next": next_lessons(owner),
         "course": [{"title": t, "rows": [grammar_row(owner, i) for i in ids]} for t, ids in sections],
-        "fading": banded(owner, "fading"), "missed": banded(owner, "missed"),
-        "often": [{**(grammar_row if i in lessons else word_row)(owner, i), "asked": owner.asked[i], "missed": owner.missed[i]} for i in often],
+        "fading": banded(owner, "fading"), "to come": banded(owner, "to come"), "learned": banded(owner, "held", "fading", "missed"),
+        "often": [{**(grammar_row if i in lessons else word_row)(owner, i), "missed": owner.misses(i)} for i in owner.most_missed()],
         "search": {
             "手伝ってもらった": parts_of(owner, "手伝ってもらった"), "帰ってしまった": parts_of(owner, "帰ってしまった"),
             "eat": in_english(owner, "eat"), "want": in_english(owner, "want"), "食": with_kanji(owner, "食"),
@@ -288,16 +324,21 @@ if __name__ == "__main__":
     }
     folder_out = Path(sys.argv[2])
     by_word = {word_row(owner, w)["written"]: w for w in reversed(words)}
-    course = {"course": out["course"], "next": out["next"], "overview": out["counts"]}
+    # The test pack has fewer than 5,000 words, so the last band, drawn closed, is filled up to its number.
+    missing = COURSE_WORDS - len(words)
+    out["to come"][-1]["rows"] += [{**out["to come"][-1]["rows"][-1], "id": f"unknown-{n}"} for n in range(missing)]
+    course = {"course": out["course"], "next": out["next"], "overview": out["counts"], "show": "all"}
+    soon = [r["id"] for b in out["to come"] for r in b["rows"]][:NEXT_WORDS]
+    listed = lambda show: {**course, "part": "words", "show": show, "bands": out[show], "next": soon}
     found = lambda typed, parts: {"typed": typed, "found": {"rows": out["search"][typed][:MOST_FOUND], "parts": parts}}
     screens = [
         {"name": "front", "part": "front", **course},
         {"name": "front-beginner", "part": "front", **course, "overview": out["beginner"]},
         {"name": "grammar", "part": "grammar", **course},
         {"name": "grammar-laptop", "part": "grammar", **course, "current": "/dictionary/grammar", "phone": False},
-        {"name": "words", "part": "words", **course, "show": "fading", "bands": out["fading"]},
-        {"name": "words-covered", "part": "words", **course, "show": "fading", "bands": out["fading"], "covered": True, "uncovered": [out["fading"][0]["rows"][n]["id"] for n in (0, 1, 2)]},
-        {"name": "words-laptop", "part": "words", **course, "show": "fading", "bands": out["fading"], "current": "/dictionary/words?show=fading", "phone": False},
+        {"name": "fading", **listed("fading")},
+        {"name": "to-come", **listed("to come")},
+        {"name": "learned", **listed("learned")},
         {"name": "often", "part": "often", **course, "often": out["often"]},
         {"name": "search-form", "part": "front", **course, **found("手伝ってもらった", True)},
         {"name": "search-english", "part": "front", **course, **found("want", False)},
@@ -308,4 +349,4 @@ if __name__ == "__main__":
     ]
     (folder_out / "screens.json").write_text(json.dumps([{"phone": True, **s} for s in screens], ensure_ascii=False))
     for q, rows in out["search"].items(): print(q, len(rows), [(r["status"], r["written"], r.get("means") or r.get("name")) for r in rows][:5])
-    for s in screens[-3:-1]: print(s["name"], s["item"]["row"], [e["passage"]["text"] for e in s["item"]["examples"]], s["item"]["asked"], s["item"]["missed"], s["item"]["last"], s["item"]["back"], [r["name"] for k in ("after", "before", "same") for r in s["item"].get(k, [])])
+    for s in screens[-3:-1]: print(s["name"], s["item"]["row"], [e["passage"]["text"] for e in s["item"]["examples"]], s["item"]["asked"], s["item"]["missed"], s["item"]["last"], s["item"]["next"], [r["name"] for k in ("after", "before", "same") for r in s["item"].get(k, [])])
