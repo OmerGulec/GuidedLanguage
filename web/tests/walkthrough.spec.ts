@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 import type { Reading } from '../src/api/client';
 import { QUESTIONS } from '../src/features/study/wording';
-import { openedOn, Walk, ZONE } from './walk';
+import { loading, openedOn, Walk, ZONE } from './walk';
 
 const REVIEWS_WALKED = 8;
 // More sentences than a first day's reading holds, at three words or more each.
@@ -17,6 +17,8 @@ const DAY = 24 * 60 * 60 * 1000;
 // Words chosen with Learn this that a day teaches first (009).
 const CHOSEN_A_DAY = 3;
 const CHOSEN_IN = 'Where you chose to learn it:';
+// Grammar lessons a day (013).
+const LESSONS_A_DAY = 3;
 // How long a change on You may take to be saved, so a change never sent fails fast.
 const SAVING = 10_000;
 
@@ -78,6 +80,51 @@ for (const learner of FIRST_DAYS) {
 	});
 }
 
+test('lessons: grammar brought along is taught, then asked, before its reviews', async ({
+	browser
+}, info) => {
+	const walk = await Walk.start(browser, 'importer', info.outputPath('video'));
+	const phone = walk.phone;
+	const step = (name: string) => phone.getByRole('listitem').filter({ hasText: name });
+	const heading = () => phone.locator('main [lang=ja]').first().innerText();
+	await walk.shot('1-today');
+	await expect(step('Lessons')).toContainText(`${LESSONS_A_DAY} lessons`);
+	const reviews = await step('Reviews').innerText();
+	await walk.press('Continue');
+
+	// One already known is skipped, and the next takes its place among the day's three.
+	const skipped = await heading();
+	await walk.press('I know this');
+	expect(await heading()).not.toBe(skipped);
+
+	for (let n = 0; n < LESSONS_A_DAY; n++) {
+		expect(await walk.screen()).toBe('page');
+		expect(await walk.lines()).toContain('Grammar lesson');
+		await walk.expectPlainWords();
+		if (n === 0) await walk.shot('2-lesson');
+		await walk.press('Continue');
+	}
+
+	for (let n = 0; (await walk.screen()) === 'card'; n++) {
+		expect(await walk.lines()).toContain(QUESTIONS.marked);
+		if (n === 0) await walk.shot('3-question');
+		await walk.turn(true);
+		if (n === 0) await walk.shot('4-answer');
+		await walk.mark(true);
+	}
+	expect(await walk.screen()).toBe('done');
+	await walk.press('Continue');
+	await expect(step('Lessons')).toContainText('Done');
+	await walk.shot('5-today-after');
+
+	// New opens with every review left.
+	expect(await step('Reviews').innerText()).toBe(reviews);
+	await loading(phone, () => step('New').getByRole('link').click());
+	expect(await walk.lines()).toContain('New word');
+	await walk.shot('6-new-before-reviews');
+	await walk.end();
+});
+
 test('reviews: practice only, each card asking its question in words', async ({
 	browser
 }, info) => {
@@ -93,7 +140,11 @@ test('reviews: practice only, each card asking its question in words', async ({
 		expect(lines).not.toContain('New grammar');
 		expect(Object.values(QUESTIONS).some((asked) => lines.includes(asked))).toBe(true);
 		if (n === 0) await walk.shot('2-card');
+		// Once a grammar card has graduated, only its answer marks the form.
+		const unmarked = lines.includes(QUESTIONS.sentence);
+		if (unmarked) await expect(walk.phone.locator('main mark')).toHaveCount(0);
 		await walk.turn(n !== 2);
+		if (unmarked) await expect(walk.phone.locator('main mark')).not.toHaveCount(0);
 		if (lines.includes(QUESTIONS.word)) await walk.expectNoReadingOverTheWord();
 		if (n === 0) await walk.shot('3-card-answer');
 		await walk.mark(n !== 2);

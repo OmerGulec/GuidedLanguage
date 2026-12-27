@@ -252,7 +252,7 @@ async function signIn(page: Page, base: string): Promise<void> {
 }
 
 /** Does what leads to a new screen, then waits until the screen has drawn what the server sent. */
-async function loading(page: Page, action: () => Promise<unknown>): Promise<void> {
+export async function loading(page: Page, action: () => Promise<unknown>): Promise<void> {
 	const answered = page.waitForResponse((r) =>
 		/\/api\/(study\/next|today|reader\/next|settings)/.test(r.url())
 	);
