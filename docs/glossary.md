@@ -26,6 +26,9 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Pattern | A form made of parts, such as てもいい. |
 | Chunk | A pattern known before its parts are. |
 | Form page | A form's lesson page: the idea its uses share. A file with a header like an item's, but not an item. |
+| Lesson | The page that teaches a grammar item (010). |
+| Credited | Of grammar: known by an import or a tick, before anything here has shown it. Its lesson comes up once before its reviews (014). |
+| Lessons | The step of the day where credited grammar is taught, with what it builds on (`docs/lessons-first.md`). |
 | Lesson header | The TOML header of an item's lesson file (010); together the headers are the grammar graph. |
 | Seed order | The hand-ordered list of grammar items that the computed order is checked against (009). |
 | Placement | Finding what grammar a new learner already reads, by a starting estimate, a short reading check and a list to adjust (014). |
@@ -62,5 +65,5 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | New budget | New items per day, re-teaching included. Unlocked rungs get an equal allowance of their own. |
 | Pack | The read-only build of one language's library and items. |
 | Ranking | Each item's frequency and most common spelling, computed once from a pack. |
-| Plan | What a learner does on one study day: reviews, re-teaching, new cards and passages. |
+| Plan | What a learner does on one study day: lessons, reviews, re-teaching, new cards and passages. |
 | Settled | A grammar use in one passage when it is certain there: a rule leaves the form one use, or two models agree on the label. Never from a share (013). |

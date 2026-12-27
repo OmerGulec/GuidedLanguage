@@ -28,6 +28,8 @@ Today lists three steps. Continue runs the next one; each is one screen and ends
 2. **New.** Learning. Each new item has one page, headed "New word" or "New grammar": the Japanese large, its reading and meaning, and real sentences with translations, the new part marked. Grammar pages explain the point (see Grammar teaching below). When all of today's items are met, a check: each once, in the order met, so each has the others between it and its check. A miss comes back at the end, until passed; everything else comes back on later days.
 3. **Reading.** Three real sentences the learner understands entirely or but for one thing. The translation stays hidden until asked; any word can be tapped. Being redesigned from its purpose since 5 December 2026: real, modern text in stretches of sentences that grow with the learner (`docs/reading.md`, right in outline for the owner; the first weeks still read Tatoeba sentences).
 
+A learner who brought grammar from elsewhere has a step before these while any of it waits: **Lessons**, three points a day, each one's page and then its question (`docs/lessons-first.md`).
+
 Then: done for today, and how much of the library the learner can now read. Read more opens the Library.
 
 Listening, when it comes, is a fourth step and a sound key on every page, card and passage. Nothing else on these screens moves for it.

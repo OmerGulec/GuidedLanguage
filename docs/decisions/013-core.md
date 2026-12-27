@@ -10,7 +10,7 @@ Each event has an id made by the client (duplicates are ignored), a server seque
 
 | Event | Meaning |
 |---|---|
-| Introduced(item, reason, passage) | Met an item: new, re-taught, an explanation step, or imported; in a passage, if one was shown. |
+| Introduced(item, reason, passage) | Met an item: new, re-taught, taught in Lessons (014), an explanation step, or imported; in a passage, if one was shown. |
 | Reviewed(card, passed, method, answer, passage) | A card answered. Typed answers are kept, and the passage the card showed, if any. |
 | LookedUp(item, passage, surface, context) | Tapped in the reader. |
 | Read(passage, text, modality, seconds) | Read a passage in a text (none for a sentence read alone, as Tatoeba's), so that a sentence in thousands of texts (はい) marks only the one it was read in; and how long it was on screen, the clock stopped while the window is hidden or out of focus. Kept for study; the plan never uses it. |
@@ -18,14 +18,14 @@ Each event has an id made by the client (duplicates are ignored), a server seque
 | Chosen(item, passage) | Learn this, on a word not met yet (009). |
 | Exercised(passage, kind, passed, answer) | Dictation or a passage question. |
 | Missed(item, passage, surface, context) | "I didn't get this word here." |
-| Marked(item, status, reason) | Known, ignored or unknown; by hand, placement or import. |
+| Marked(item, status, reason) | Known, ignored or unknown; by hand, placement or import, or in Lessons in place of reading the lesson (014). |
 | Retracted(event) | Undo. |
 
 An import emits Introduced and Reviewed events for the cards it maps; reviews of cards outside the current goals are kept but unused. Settings, accounts and corrections to the shared pipeline are plain rows, not events.
 
 ## Settings
 
-One versioned input: scheduler (FSRS via py-fsrs) parameters and version, retention target (default 0.9), time zone, study-day start, and the named settings: new budget, grammar cap, kanji cap, review cap, reading words per day by words known, the step reading grows and shrinks by, due cards that halve reading, words chosen per day, effort per item kind, source cap, spacing between cards of one item, lapses before suspension, starting memory and spread for marked items, the doubtful period. Defaults live in one settings file. Derivation applies the current settings to the whole history, so changing them is deliberate. Randomness is seeded. Elapsed time is measured between instants.
+One versioned input: scheduler (FSRS via py-fsrs) parameters and version, retention target (default 0.9), time zone, study-day start, and the named settings: new budget, grammar cap, lessons per day, kanji cap, review cap, reading words per day by words known, the step reading grows and shrinks by, due cards that halve reading, words chosen per day, effort per item kind, source cap, spacing between cards of one item, lapses before suspension, starting memory and spread for marked items, the doubtful period. Defaults live in one settings file. Derivation applies the current settings to the whole history, so changing them is deliberate. Randomness is seeded. Elapsed time is measured between instants.
 
 ## Memory
 
@@ -33,6 +33,7 @@ One versioned input: scheduler (FSRS via py-fsrs) parameters and version, retent
 - A word's `gap` card starts from the memory of its spelling, the best where it has several, and every answer to `recognize`, right or wrong, counts for it too. Not the other way round: in the owner's Renshuu history, being asked from the spelling kept the meaning side alive (88% right when overdue, 68% without it), and being asked from the meaning did nothing for the spelling (64% and 61%; `docs/words.md`; 26 December 2026, by the owner).
 - A marked item's first card comes up for review from that starting memory. A mark nobody has checked (by hand, from a course table) keeps its memory but falls due within the doubtful period instead; marks from a passed placement check or an import fall due when their memory says (014).
 - A failed first review of a marked item withdraws the mark: its memory restarts from that review and the item is re-taught, as a suspended one is. Marked items that build on it fall due the next study day (014).
+- A credited grammar item's card begins anew once its lesson has come up here (014; 27 December 2026, by the owner): answers from another app stay in the events and no longer schedule it. Kept, one pass minutes after the lesson counted as recall over all the time since: a point passed three times in autumn 2024 would have come back after 702 days. A lesson skipped with I know this marks the item known as of that moment, by hand.
 - Marked unknown undoes an earlier mark; reviews are kept, and an item never introduced returns to the candidates.
 - LookedUp makes due the next study day the first rung of the item the entry shows, and nothing else. A look-up of a form with several taught uses shows them and brings none due; a look-up of an item not yet introduced changes nothing, so a learner never shies away from looking up.
 - Missed counts as a failed review of the item's first rung, so the item is re-taught: the learner has said they did not know it, which a look-up does not say.
@@ -43,7 +44,7 @@ One versioned input: scheduler (FSRS via py-fsrs) parameters and version, retent
 
 ## Cards
 
-Cards are derived, not created: items introduced or marked known × current goals × ladders (004). The first rung in the learner's goals is available when the item is introduced; each later one unlocks when the previous one in the goals graduates, then waits among the candidates (009). After any review of an item, its other cards wait the set spacing, one that just unlocked too; a due set by a lookup overrides it. A word's `gap` card also waits while its spelling is due or to be taught again, since that answer counts for both. A system is never offered and counts as known: its members' pages explain it. A formation has no card until its card can show a known verb in the form: candidates offer it by its item id, its page teaches it, and it counts as known once introduced (28 November 2026, by the owner).
+Cards are derived, not created: items introduced or marked known × current goals × ladders (004). The first rung in the learner's goals is available when the item is introduced; each later one unlocks when the previous one in the goals graduates, then waits among the candidates (009). A credited grammar item's cards wait until its lesson has come up here (014). After any review of an item, its other cards wait the set spacing, one that just unlocked too; a due set by a lookup overrides it. A word's `gap` card also waits while its spelling is due or to be taught again, since that answer counts for both. A system is never offered and counts as known: its members' pages explain it. A formation has no card until its card can show a known verb in the form: candidates offer it by its item id, its page teaches it, and it counts as known once introduced (28 November 2026, by the owner).
 
 ## Value and unknowns
 
@@ -79,11 +80,12 @@ A word's first meeting is chosen the same way, so it is the only unknown where t
 
 ## Plan
 
-1. Due cards the situation allows, up to the review cap (overflow order in 009).
-2. Explanation steps, re-teaching and candidates until the new budget is spent (009).
-3. Reading: a volume in words (each word and grammar form) over the stretches offered (009): the set words for the learner's words known, a step more after a study day they read on past it, a step less after one they left unfinished or skipped more texts than they read with Skip this chat (a text that reads wrong says nothing about how much they read; 13 December 2026, by the owner); half that on a day whose due cards pass the set number. Time on screen never sets it, since a learner who steps away would (6 December 2026, by the owner). It is the smaller of that and what is readable today, in the modalities the goals and situation allow, less what was read on the same study day, so that the day's reading ends; state keeps the study day each passage was read. Passages the shell may not show are skipped, as for cards, and the Library reads on past the day's amount in the same order (17 November 2026, by the owner). A passage may carry an exercise: dictation when typing is possible, questions where they exist (008).
+1. Lessons, for a learner who brought grammar along (014; 27 December 2026, by the owner): each credited item's page, what it builds on first, in the authored order; then the first card of each. A day holds three grammar lessons in all, or the grammar cap where that is higher: these come first, and new grammar has what they leave, within its cap. They take nothing from the new budget, and one skipped takes nothing from the three.
+2. Due cards the situation allows, up to the review cap (overflow order in 009).
+3. Explanation steps, re-teaching and candidates until the new budget is spent (009).
+4. Reading: a volume in words (each word and grammar form) over the stretches offered (009): the set words for the learner's words known, a step more after a study day they read on past it, a step less after one they left unfinished or skipped more texts than they read with Skip this chat (a text that reads wrong says nothing about how much they read; 13 December 2026, by the owner); half that on a day whose due cards pass the set number. Time on screen never sets it, since a learner who steps away would (6 December 2026, by the owner). It is the smaller of that and what is readable today, in the modalities the goals and situation allow, less what was read on the same study day, so that the day's reading ends; state keeps the study day each passage was read. Passages the shell may not show are skipped, as for cards, and the Library reads on past the day's amount in the same order (17 November 2026, by the owner). A passage may carry an exercise: dictation when typing is possible, questions where they exist (008).
 
-A new card is first asked once all of the day's new items are met, in the order met, so each has the others between its page and its question. A pass goes into review; a miss comes back after ten minutes, until passed (one learning step; 28 November 2026, by the owner: a card asked seconds after its page tests nothing). A card in its learning steps comes once its step is due, ahead of other due cards. One whose step falls later in the study day waits until everything else is done, then comes early rather than leaving the learner waiting (approved by the owner). A learning step due on the study day is never capped, so reaching the cap cannot leave a just-learned item half taught; one left from an earlier study day, such as an imported card whose last answer failed, waits with the overdue cards under the cap, so the day still ends (13 December 2026, left to us by the owner).
+A new card is first asked once all of the day's new items are met, in the order met, so each has the others between its page and its question; so is the card of an item taught in Lessons, after that day's lessons, and its misses come back among the reviews. A pass goes into review; a miss comes back after ten minutes, until passed (one learning step; 28 November 2026, by the owner: a card asked seconds after its page tests nothing). A card in its learning steps comes once its step is due, ahead of other due cards. One whose step falls later in the study day waits until everything else is done, then comes early rather than leaving the learner waiting (approved by the owner). A learning step due on the study day is never capped, so reaching the cap cannot leave a just-learned item half taught; one left from an earlier study day, such as an imported card whose last answer failed, waits with the overdue cards under the cap, so the day still ends (13 December 2026, left to us by the owner).
 
 ## Functions
 

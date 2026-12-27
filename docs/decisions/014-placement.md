@@ -13,13 +13,20 @@ Status: accepted.
 - The check first samples every stage sparsely, then tests more densely where results are mixed. It always includes the frequent uses that have look-alikes (は as contrast, the uses of に and て, both uses of ている, の as nominaliser, the clauses of 008), since they weigh most in unknowns, and the structures a learner's first language may share (009). It skips what the starting estimate already settles. Items are chosen by library frequency times how unsure the estimate is. A stage is decided by two items or more, never one, and one failure never ends the check.
 - "Finish later" turns the untested items into cards spread over the first week's sessions.
 
-**3. The result as a list,** collapsed by stage, defaults set from the check: an untested item takes its stage's result (mostly passed: marked; mostly failed: taught; mixed: marked and reviewed early). Each item shows an example sentence rather than its name. The learner adjusts the list; ticked items become Marked known, with the source in the reason (placement, a course, an import), unticked ones are taught.
+**3. The result as a list,** collapsed by stage, defaults set from the check: an untested item takes its stage's result (mostly passed: marked; mostly failed: taught; mixed: marked and reviewed early). Each item shows an example sentence rather than its name. The learner adjusts the list; ticked items become Marked known, with the source in the reason (placement, a course, an import), unticked ones are taught. Ticked ones are taught too, once, before their first review (step 5).
 
 **4. Corrections afterwards.** A lookup or miss in the reader makes a grammar item due (013); every lesson has "I already know this". Placement only needs to be roughly right, because:
 
 - First reviews of marks come in order of doubt: untested marks within about three weeks; marks passed in the check later.
 - A failed first review of a mark withdraws it, so memory restarts from real reviews, and re-teaches the item; the item's marked dependents become due the next study day.
 - How often each source's marks fail their first review is tracked; a course table's rows that fail often are revised. The same number measures placement as a whole.
+
+**5. Credited grammar is taught before it is reviewed** (27 December 2026, by the owner). Grammar is credited when an import or a tick says the learner knows it before anything here has shown it. Until then a tick or an import was never new, so its lesson never came up, and the learner was asked about grammar nobody had taught them.
+
+- Its lesson comes up once, before any review of it here, three a day (013, Plan). What counts is that the lesson never came up here, not that the card was never answered. What it builds on comes before it where the learner never met that.
+- "I know this" skips it. The item is then a mark nobody has checked: its card comes within the doubtful period, and a failed first answer brings the lesson.
+- Once the lesson is read, the item goes on as one just taught here (013, Memory).
+- While its lesson waits, a credited item counts as known in passages, as before, and not as a prerequisite: what builds on it waits.
 
 **Scope.** Grammar uses and formations are marked known; systems are introduced (009). Words come from imports and "I already know this word". Placement covers reading; production rungs come with the goals that have them. An answer in the check on an item that already has reviews (an import that has faded) is recorded as a review of its sentence card, since it is the same card under the same rule.
 
