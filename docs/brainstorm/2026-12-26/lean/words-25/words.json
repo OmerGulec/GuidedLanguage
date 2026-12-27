@@ -881,6 +881,27 @@
      "english": "He is allergic to dust.",
      "start": 2,
      "end": 5
+    },
+    {
+     "passage": "b537250e43965f7d",
+     "text": "床はほこりをかぶっていた。",
+     "english": "The floor was covered with dust.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "8530b9e9b2200389",
+     "text": "その機械はほこりをかぶっていた。",
+     "english": "The machine was coated with dust.",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "d703692878a3ee07",
+     "text": "ほこりが机を覆っている。",
+     "english": "Dust covers the desk.",
+     "start": 0,
+     "end": 3
     }
    ]
   },
@@ -977,6 +998,27 @@
      "english": "So as of today, we officially begin our investigation of this case.",
      "start": 16,
      "end": 18
+    },
+    {
+     "passage": "82a03d9e0ec6c647",
+     "text": "でもいいのか？ 捜査の方はあまり進展してないんだろ？",
+     "english": "But is this okay? The investigation isn't getting very far, is it?",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "38060cfba4f52a02",
+     "text": "警察は事件の捜査をした。",
+     "english": "The police looked into that incident.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "e7129fa787b6b32a",
+     "text": "事故の原因は警察が捜査中だった。",
+     "english": "The cause of the accident was being investigated by the police.",
+     "start": 9,
+     "end": 11
     }
    ]
   },
@@ -1021,6 +1063,27 @@
      "english": "Bury your face into the soft fur.",
      "start": 10,
      "end": 13
+    },
+    {
+     "passage": "d9a47a744cf58a8a",
+     "text": "家の犬は庭に骨を埋める。",
+     "english": "Our dog buries its bones in the garden.",
+     "start": 8,
+     "end": 11
+    },
+    {
+     "passage": "681f2df138dff9da",
+     "text": "私はこの国に骨を埋めるつもりです。",
+     "english": "I wish to be buried in this country.",
+     "start": 8,
+     "end": 11
+    },
+    {
+     "passage": "d2af427c2ab9260b",
+     "text": "私は日本に骨を埋める覚悟でやってきた。",
+     "english": "When I came to Japan, I burned my bridges.",
+     "start": 7,
+     "end": 10
     }
    ]
   },
@@ -1203,6 +1266,27 @@
      "passage": "06a5d1e28fbf15cf",
      "text": "近頃良く眠れない。",
      "english": "I haven't slept well recently.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "6133664b9a756a90",
+     "text": "彼女は近頃太ってきた。",
+     "english": "She has put on weight recently.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "cdd49bed2b9072c1",
+     "text": "近頃、弟の行動が変なのよね。",
+     "english": "My brother has been acting strange lately.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "fb91b275113b1d22",
+     "text": "近頃彼にしばしば会う。",
+     "english": "I have seen much of him lately.",
      "start": 0,
      "end": 2
     }
@@ -1615,6 +1699,27 @@
      "english": "I will answer you within three days.",
      "start": 6,
      "end": 8
+    },
+    {
+     "passage": "51bd8114cd9b7dfc",
+     "text": "全問回答できました。",
+     "english": "I could answer all the questions.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "513fcd2aac0b902a",
+     "text": "今日中に回答をくれ。",
+     "english": "I need your answer before the end of the day.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "8738bc5e9f2dbff8",
+     "text": "彼は私に迅速な回答を執拗に求めた。",
+     "english": "He pressed me for a prompt reply.",
+     "start": 7,
+     "end": 9
     }
    ]
   },
@@ -1654,6 +1759,34 @@
      "english": "Yes, and I redid my toenails, which had chipped.",
      "start": 3,
      "end": 5
+    },
+    {
+     "passage": "c785c3697673d9ea",
+     "text": "何かが欠けてます。",
+     "english": "Something is missing.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "4dcbea21ef3080ec",
+     "text": "彼は経験に欠ける。",
+     "english": "He is devoid of experience.",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "371fa3caf107b7af",
+     "text": "この机は足が一本欠けている。",
+     "english": "This desk has lost one of its legs.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "2e7fda3751352d9f",
+     "text": "彼には勇気が欠けている。",
+     "english": "He is lacking in courage.",
+     "start": 6,
+     "end": 8
     }
    ]
   },
@@ -1702,6 +1835,27 @@
      "english": "Of course, many senior citizens are happy with retirement.",
      "start": 12,
      "end": 14
+    },
+    {
+     "passage": "5a487d20474c6d79",
+     "text": "トムは退職した。",
+     "english": "Tom resigned.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "55b5e99c54e3240b",
+     "text": "彼は６５歳で退職した。",
+     "english": "He retired at the age of 65.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "475d771e92959a26",
+     "text": "父は数年前に仕事から退職した。",
+     "english": "My father retired from his job several years ago.",
+     "start": 10,
+     "end": 12
     }
    ]
   },
@@ -1841,6 +1995,27 @@
      "english": "Do they take care of the dog?",
      "start": 2,
      "end": 6
+    },
+    {
+     "passage": "c68f1dccf597bf1d",
+     "text": "僕がこの犬の面倒を見るよ。",
+     "english": "I'll take care of this dog.",
+     "start": 6,
+     "end": 11
+    },
+    {
+     "passage": "29d918d8662ce02f",
+     "text": "旅行の間、母が犬の面倒を見てくれた。",
+     "english": "Mother looked after my dog during the trip.",
+     "start": 9,
+     "end": 13
+    },
+    {
+     "passage": "cf0167faa47ef212",
+     "text": "彼女は子どもたちの面倒を見た。",
+     "english": "She took care of the children.",
+     "start": 9,
+     "end": 13
     }
    ]
   },
@@ -1936,6 +2111,27 @@
      "english": "That shadow was surely what they call a guilty conscience.",
      "start": 2,
      "end": 3
+    },
+    {
+     "passage": "09d9b8dd261ae558",
+     "text": "太陽が月のかげに隠れた。",
+     "english": "The sun was hidden in the moon's shadow.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "6d3d9398b380961b",
+     "text": "陰で人の話をしてはいけないよ。",
+     "english": "You should not speak about others behind their backs.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "4390341f68e556c3",
+     "text": "彼らは陰で彼のことを笑う。",
+     "english": "They laugh at him behind his back.",
+     "start": 3,
+     "end": 4
     }
    ]
   },
@@ -2734,6 +2930,27 @@
      "english": "We are able to deliver within a week.",
      "start": 7,
      "end": 9
+    },
+    {
+     "passage": "0288270756a238fb",
+     "text": "君に届けてほしいメッセージがあるんだ。",
+     "english": "I have a message I want you to deliver.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "40c2c692c537a46a",
+     "text": "そうですよね、割と待たずに届けてくれますしね",
+     "english": "Right, and they deliver without much of a wait.",
+     "start": 13,
+     "end": 15
+    },
+    {
+     "passage": "dad4dea6b5af1588",
+     "text": "財団を捨て、彼の絵を然るべき場所に届けると決めた。",
+     "english": "I decided to abandon the Foundation and deliver his picture to the place where it belonged.",
+     "start": 17,
+     "end": 20
     }
    ]
   },
@@ -2924,6 +3141,27 @@
      "english": "There are all sorts these days, aren't there?",
      "start": 0,
      "end": 2
+    },
+    {
+     "passage": "d7e6a05ee148abe6",
+     "text": "今時珍しい人もいたものだ。",
+     "english": "You didn't see many people like that these days.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "1b6acf923b681380",
+     "text": "しかし今時CDとは珍しいですね！",
+     "english": "But a CD is unusual these days!",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "90b46bba51559f2b",
+     "text": "今時そんな宿題があるんですか！",
+     "english": "They still have homework like that these days!",
+     "start": 0,
+     "end": 2
     }
    ]
   },
@@ -2958,6 +3196,41 @@
      "english": "Yes! I'm really looking forward to it! I want to enjoy the food to the fullest.",
      "start": 16,
      "end": 18
+    },
+    {
+     "passage": "6ff51f3d57ea2d55",
+     "text": "今を満喫したい。",
+     "english": "I want to enjoy this moment.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "c94ce9639459e410",
+     "text": "人生、結構満喫してるよね？",
+     "english": "You're fully enjoying life, right?",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "7fe87ebf60a40391",
+     "text": "久しぶりに、一人の時間を満喫している。",
+     "english": "For the first time in a long time, I'm enjoying some alone time.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "6a48ebbef0ffa84e",
+     "text": "青春を満喫してね。",
+     "english": "Enjoy your youth.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "087ac2ea5b37b602",
+     "text": "少女達は踊りを満喫した。",
+     "english": "The girls reveled in dancing.",
+     "start": 7,
+     "end": 9
     }
    ]
   },
@@ -3311,6 +3584,41 @@
      "english": "Tom immediately called an ambulance.",
      "start": 3,
      "end": 7
+    },
+    {
+     "passage": "2d71761c0aa340e0",
+     "text": "新しい薬はすぐさま効果を見せた。",
+     "english": "The new medicine demonstrated an immediate effect.",
+     "start": 5,
+     "end": 9
+    },
+    {
+     "passage": "1ef08a7fafbd6904",
+     "text": "彼は私の手紙にすぐさま返事を書いてくれた。",
+     "english": "He wrote a prompt answer to my letter.",
+     "start": 7,
+     "end": 11
+    },
+    {
+     "passage": "228191a2bce81bfe",
+     "text": "すぐさま彼の申し出にとびついた。",
+     "english": "I readily grasped at his proposal.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "45d7d8df9fa26f47",
+     "text": "子供達は新しい環境にすぐさま適応する。",
+     "english": "Children are quick to gain orientation to new circumstances.",
+     "start": 10,
+     "end": 14
+    },
+    {
+     "passage": "808b461a9ba241dd",
+     "text": "ベルが鳴るとジョンはすぐさま飛び起きた。",
+     "english": "John jumped to his feet the moment the bell rang.",
+     "start": 10,
+     "end": 14
     }
    ]
   },
@@ -3447,6 +3755,27 @@
      "passage": "39b75e84c7fd26e8",
      "text": "全体的には、賛成よ。",
      "english": "On the whole, I agree with you.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "edf045da4a988d04",
+     "text": "全体的な状況は私達に有利だ。",
+     "english": "The general situation is advantageous to us.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "9a133247c40a0bcd",
+     "text": "彼の論文は全体的にみて満足のいくものでした。",
+     "english": "His paper was, on the whole, satisfactory.",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "a7956666fb146c6b",
+     "text": "全体的には楽しかったかな。",
+     "english": "It was fun overall.",
      "start": 0,
      "end": 3
     }
@@ -3612,6 +3941,27 @@
      "english": "I believe it ended pretty recently. Reading it all in one go sounds great.",
      "start": 14,
      "end": 16
+    },
+    {
+     "passage": "b6c1bf6c380a2a67",
+     "text": "じゃ、私から提案しよう。ガリガリ君、２本一気食い！",
+     "english": "Then I'll make the first suggestion. Two Garigari-kun ice pops in one go!",
+     "start": 20,
+     "end": 22
+    },
+    {
+     "passage": "26d1dab008cba3a6",
+     "text": "トムがビールを一気飲みしたんだ。",
+     "english": "Tom chugged his beer.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "93b962e4e0d3fd54",
+     "text": "一気見しちゃいますね",
+     "english": "You do end up binge-watching, don't you?",
+     "start": 0,
+     "end": 2
     }
    ]
   },
@@ -4114,6 +4464,27 @@
      "english": "Next time bring me that book without fail!",
      "start": 0,
      "end": 2
+    },
+    {
+     "passage": "2ee038f958070e68",
+     "text": "次回はもっと早く来ていただけませんか。",
+     "english": "Would you mind coming earlier next time?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "fe1851b8f597093a",
+     "text": "次回は奈良を訪ねたいと思います。",
+     "english": "I hope to visit Nara next time.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "da273f5a79d639e1",
+     "text": "次回のお越しをお待ちしております。",
+     "english": "I look forward to your next visit.",
+     "start": 0,
+     "end": 2
     }
    ]
   },
@@ -4160,6 +4531,27 @@
      "passage": "1a5e3b1a4e2698d6",
      "text": "現状では、これ以上の値引きはいたしかねます。",
      "english": "We cannot offer a further price reduction under the current circumstances.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "5a8ffeac81a73cb6",
+     "text": "男は現状を後悔はしていない。",
+     "english": "The man did not regret his present situation.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "8e8911a8e1060d05",
+     "text": "現状:財団に勤務。",
+     "english": "Current status: Employed by the Foundation.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "02584e6237f0ecdf",
+     "text": "現状: 低温保管庫にて保存。",
+     "english": "Current Status: Preserved in a low-temperature storage locker.",
      "start": 0,
      "end": 2
     }
@@ -4319,6 +4711,27 @@
      "english": "Tom and I have nothing in common.",
      "start": 5,
      "end": 7
+    },
+    {
+     "passage": "cff775def92e2a86",
+     "text": "彼らは共通の趣味を持っている。",
+     "english": "They have a common hobby.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "a352652e3f5e67ca",
+     "text": "私の弟と私はたくさん共通した所がある。",
+     "english": "My brother has much in common with me.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "c4a7c3e5a5d0af8f",
+     "text": "君とぼくは仲がよいが、共通するものはほとんどない。",
+     "english": "You and I are good friends, but we have little in common.",
+     "start": 11,
+     "end": 13
     }
    ]
   },
@@ -4390,6 +4803,27 @@
      "english": "I fear this work will take up most of my time.",
      "start": 10,
      "end": 12
+    },
+    {
+     "passage": "5f884a1cf980289c",
+     "text": "ここの学生は大半が真面目である。",
+     "english": "The students are for the most part diligent.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "395d58a0ba21804d",
+     "text": "大半の人がバランスのとれた食事を取っていない。",
+     "english": "Most of us don't eat a balanced diet.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "cb55995695203f26",
+     "text": "世界中、大半のホテルで英語は使えるんだよ。",
+     "english": "You can use English at most hotels around the world.",
+     "start": 4,
+     "end": 6
     }
    ]
   },
@@ -4479,6 +4913,27 @@
      "english": "The art teacher paints at night.",
      "start": 0,
      "end": 2
+    },
+    {
+     "passage": "39703fa79df81ab6",
+     "text": "彼は美術が好きで外国へ出かけた。",
+     "english": "Love for art carried him abroad.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "2d9ca444ddbcb21e",
+     "text": "美術に凝っているわけでもない。",
+     "english": "I'm not much of a one for art.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "4593fda7521a85ab",
+     "text": "彼は法律をやめて美術をやることにしました。",
+     "english": "He decided to abandon law for art.",
+     "start": 8,
+     "end": 10
     }
    ]
   },
@@ -4749,6 +5204,41 @@
      "english": "This is about the new product that is scheduled for sale next month, isn't it?",
      "start": 6,
      "end": 8
+    },
+    {
+     "passage": "b51b0fb42068969d",
+     "text": "あなたの本はいつ発売されるのですか。",
+     "english": "When is your book coming out?",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "d1b86581a7d12d60",
+     "text": "新作のRPGが今週発売されるので楽しみにしている。",
+     "english": "A new RPG is coming out this week, so I'm looking forward to it.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "3a360e4825857052",
+     "text": "彼の自叙伝が今日発売され、午前中に完売した。",
+     "english": "His autobiography was released today and was sold out by noon.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "082207cf4465e590",
+     "text": "先月、僕の叔父の会社が新製品を発売しました。",
+     "english": "My uncle's company launched a new product last month.",
+     "start": 15,
+     "end": 17
+    },
+    {
+     "passage": "67d33592588ce60a",
+     "text": "昔好きだったゲームのリメイク版が発売されて嬉しい。",
+     "english": "I'm excited that a remake of a game I used to love got released.",
+     "start": 16,
+     "end": 18
     }
    ]
   },
@@ -5250,6 +5740,27 @@
      "english": "That's right! I like salty things, you see.",
      "start": 5,
      "end": 10
+    },
+    {
+     "passage": "ecd4f1dd7b8504cc",
+     "text": "しょっぱいものほどは食べられない",
+     "english": "I can't eat as much as salty things.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "d04d41c3f12de862",
+     "text": "そうですか！よかった。　それはショッパイ！！",
+     "english": "Is that so! I'm relieved. That must have been SALTY!!",
+     "start": 15,
+     "end": 20
+    },
+    {
+     "passage": "491e8563f0604754",
+     "text": "しょっぱい方が美味しいですよね！",
+     "english": "It's better salty, isn't it!",
+     "start": 0,
+     "end": 5
     }
    ]
   },
@@ -5813,6 +6324,27 @@
      "english": "Take this medicine every four hours.",
      "start": 3,
      "end": 5
+    },
+    {
+     "passage": "c18f233653ada688",
+     "text": "１日おきに買い物に行く。",
+     "english": "I go shopping every other day.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "475c96495a9cd873",
+     "text": "私は１日おきに散歩に出かける。",
+     "english": "I go for a walk every other day.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "eada0f363b2ae32c",
+     "text": "医者は１日おきに彼女をみにくる。",
+     "english": "The doctor visits her every other day.",
+     "start": 5,
+     "end": 7
     }
    ]
   },
@@ -6745,6 +7277,27 @@
      "english": "This accident was brought about by his carelessness.",
      "start": 12,
      "end": 17
+    },
+    {
+     "passage": "26658a9cf483d8a1",
+     "text": "その王の死は戦争を引き起こした。",
+     "english": "The death of the king brought about a war.",
+     "start": 9,
+     "end": 14
+    },
+    {
+     "passage": "cb138562a9001358",
+     "text": "科学は私たちの生活にたくさんの変化を引き起こした。",
+     "english": "Science has brought about many changes in our lives.",
+     "start": 18,
+     "end": 23
+    },
+    {
+     "passage": "1d8b9aae8a5373a9",
+     "text": "地震が火災を引き起こした。",
+     "english": "The earthquake brought about the fire.",
+     "start": 6,
+     "end": 11
     }
    ]
   },
@@ -6838,6 +7391,27 @@
      "english": "Is it difficult to eat with chopsticks?",
      "start": 1,
      "end": 2
+    },
+    {
+     "passage": "e1e1e41920623a0c",
+     "text": "お箸が苦手なの。",
+     "english": "I'm not very good with chopsticks.",
+     "start": 1,
+     "end": 2
+    },
+    {
+     "passage": "8ca69d3b2dbbfba2",
+     "text": "トレーシーはそのときまでお箸を使ったことが無かった。",
+     "english": "Tracy had never used chopsticks before then.",
+     "start": 13,
+     "end": 14
+    },
+    {
+     "passage": "a5beeb40aabde180",
+     "text": "誰が箸の使い方を教えてくれたの？",
+     "english": "Who taught you how to use chopsticks?",
+     "start": 2,
+     "end": 3
     }
    ]
   },
@@ -7027,6 +7601,27 @@
      "english": "There is no doubt about it.",
      "start": 13,
      "end": 15
+    },
+    {
+     "passage": "fe7b0e012128da4b",
+     "text": "だれが選ばれるかについては疑いはない。",
+     "english": "There is no doubt as to who will be elected.",
+     "start": 13,
+     "end": 15
+    },
+    {
+     "passage": "0099b3fcb1304663",
+     "text": "彼の正直には少しの疑いもない。",
+     "english": "There is not a shadow of doubt about his honesty.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "a65ef0f409432a90",
+     "text": "彼の成功は疑いない。",
+     "english": "His success is out of question.",
+     "start": 5,
+     "end": 7
     }
    ]
   },
@@ -7329,6 +7924,27 @@
      "english": "It had all mixed together and settled to the bottom.",
      "start": 2,
      "end": 5
+    },
+    {
+     "passage": "f7c1fa25c5ef023f",
+     "text": "スクランブルエッグにトマトが混ざってる感じです。",
+     "english": "It's like scrambled eggs with tomato mixed in.",
+     "start": 14,
+     "end": 17
+    },
+    {
+     "passage": "3e460398f5d045a2",
+     "text": "彼は恐怖と驚きの混ざった表情をしていた。",
+     "english": "He had a look that mingled fright with surprise.",
+     "start": 8,
+     "end": 11
+    },
+    {
+     "passage": "cb83ba3bdfd64522",
+     "text": "水と油は混ざらないよ。",
+     "english": "Water and oil don't mix.",
+     "start": 4,
+     "end": 7
     }
    ]
   },
@@ -7369,6 +7985,34 @@
      "english": "Both Canada and Mexico border on the United States.",
      "start": 19,
      "end": 21
+    },
+    {
+     "passage": "746118012b9be0a6",
+     "text": "ドイツはオランダと接している。",
+     "english": "Germany adjoins the Netherlands.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "ce80c1d8db46ff53",
+     "text": "友達として接したい。",
+     "english": "I want to be friends with you.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "fce05c35723977b2",
+     "text": "娘とどう接したらいいのか、全くわからなくて。",
+     "english": "I have no idea how to deal with my daughter.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "03743ce4030ef8d9",
+     "text": "その家は川に接している。",
+     "english": "The house verges on the river.",
+     "start": 6,
+     "end": 8
     }
    ]
   },
@@ -7461,6 +8105,27 @@
      "english": "The news caused her much pain.",
      "start": 15,
      "end": 17
+    },
+    {
+     "passage": "52082fa4f062f67b",
+     "text": "隣の家のおじさん、腰を痛めたみたい。",
+     "english": "The man at the house next door seems to have hurt his back.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "5e1237df3752e196",
+     "text": "彼は倒れたときにひざを痛めた。",
+     "english": "He hurt his knee when he fell.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "d61902329c689daa",
+     "text": "膝痛めたから、今日練習に行かないよ。",
+     "english": "I hurt my knee today, so I'm not going to practice today.",
+     "start": 1,
+     "end": 3
     }
    ]
   },
@@ -8185,6 +8850,27 @@
      "english": "The soldier lay injured on the ground.",
      "start": 5,
      "end": 8
+    },
+    {
+     "passage": "557e13bc58507760",
+     "text": "傷つき、床に倒れているフォン。",
+     "english": "フォン, wounded and lying on the floor.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "378b5fcd54e54e3c",
+     "text": "傷ついちゃった？",
+     "english": "Are you hurt?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "1dcee234b53a6b47",
+     "text": "彼は傷ついてなんかいないと思おうとした。",
+     "english": "He made believe not to be hurt.",
+     "start": 2,
+     "end": 5
     }
    ]
   },
@@ -8270,6 +8956,27 @@
      "english": "He looked down at the floor.",
      "start": 4,
      "end": 8
+    },
+    {
+     "passage": "491fa9cf6e31bd53",
+     "text": "見下ろすと、たくさんのビルが見えた。",
+     "english": "When we looked down, we saw many buildings.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "5fda55d96dda45d8",
+     "text": "床を見下ろしてごらん。",
+     "english": "Look down at the floor.",
+     "start": 2,
+     "end": 6
+    },
+    {
+     "passage": "001a3fb7ca9bf65f",
+     "text": "その建物から町全体が見下ろせる。",
+     "english": "The building looks down on the whole town.",
+     "start": 10,
+     "end": 15
     }
    ]
   },
@@ -8317,6 +9024,27 @@
      "english": "She spread a beautiful cloth on a table.",
      "start": 7,
      "end": 8
+    },
+    {
+     "passage": "1760f0406a9635b5",
+     "text": "この布はあれよりも質がいいですよ。",
+     "english": "This cloth is superior to that.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "3b3c8afe660761a8",
+     "text": "この布は肌にくっつく。",
+     "english": "This cloth adheres to the skin.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "27cb9117eace9251",
+     "text": "この手の布は、安くて丈夫だよ。",
+     "english": "This kind of cloth is both cheap and sturdy.",
+     "start": 4,
+     "end": 5
     }
    ]
   },
@@ -8435,6 +9163,27 @@
      "english": "This is true of adults as well as of children.",
      "start": 17,
      "end": 22
+    },
+    {
+     "passage": "ab31680ce90ff335",
+     "text": "このことは学生に当てはまる。",
+     "english": "This is true of students.",
+     "start": 8,
+     "end": 13
+    },
+    {
+     "passage": "fd53efb2c261a464",
+     "text": "これは多くの場合に当てはまる。",
+     "english": "This is true in a large number of cases.",
+     "start": 9,
+     "end": 14
+    },
+    {
+     "passage": "63104872a3f2a8ed",
+     "text": "この意見は貴方に当てはまらない。",
+     "english": "This remark is not applicable to you.",
+     "start": 8,
+     "end": 13
     }
    ]
   },
@@ -8575,6 +9324,27 @@
      "english": "I washed the dishes long ago.",
      "start": 2,
      "end": 5
+    },
+    {
+     "passage": "c7a1352c79d10b86",
+     "text": "無駄使いは、とっくにやめていてよいころだ。",
+     "english": "It's high time you stopped wasting your money.",
+     "start": 6,
+     "end": 9
+    },
+    {
+     "passage": "ad986beba588dfdb",
+     "text": "とっくにたべました！",
+     "english": "I had breakfast ages ago!",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "84eb99a5ac57b38e",
+     "text": "知らない人の話なのに、とっくにもう分かってた。",
+     "english": "It was the story of someone I don't know, and yet I had long since understood.",
+     "start": 11,
+     "end": 14
     }
    ]
   },
@@ -8917,6 +9687,27 @@
      "english": "Let's take an X-ray just in case.",
      "start": 0,
      "end": 4
+    },
+    {
+     "passage": "b56ee13b79ecc188",
+     "text": "念のためレントゲンを撮りましょう。",
+     "english": "Let's take an X-ray just in case.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "c1cead8ffbbe0108",
+     "text": "念のため、味を確認した方がいいかもしれません。",
+     "english": "It might be better to check the taste, just in case.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "af1b68e38f7c1304",
+     "text": "念のため、私から両方にお聞きしてみます。",
+     "english": "I'll check with both just in case.",
+     "start": 0,
+     "end": 4
     }
    ]
   },
@@ -9009,6 +9800,27 @@
      "english": "Even thinking of something tasty, nothing comes to mind.",
      "start": 11,
      "end": 16
+    },
+    {
+     "passage": "2a1b13ccc00989b5",
+     "text": "なんか買ったかもしれませんが、思い浮かばないです。",
+     "english": "I might have bought something, but nothing comes to mind.",
+     "start": 15,
+     "end": 20
+    },
+    {
+     "passage": "167bb17b3836706b",
+     "text": "その言葉、思い浮かばなかった",
+     "english": "That word didn't come to mind",
+     "start": 5,
+     "end": 10
+    },
+    {
+     "passage": "a777d819a8afdabe",
+     "text": "特に思い浮かばないです",
+     "english": "Nothing really comes to mind.",
+     "start": 2,
+     "end": 7
     }
    ]
   },

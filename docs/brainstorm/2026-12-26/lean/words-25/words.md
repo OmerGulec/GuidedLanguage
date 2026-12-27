@@ -72,7 +72,7 @@ READINGS by rule: たこやき、めたまやき.
 5 [目玉焼き]にも合うんですか？！ | It goes with fried eggs too?!
 
 ## 億劫 (おっくう): troublesome; bothersome; tiresome; annoying
-CHOOSE. READINGS by rule: おくう、おっぐう、おっく.
+SLIPPERY, with 面倒. READINGS by rule: おくう、おっぐう、おっく.
 1 嫌な事件ばかりで新聞を読むのが[おっくう]だ。 | It's annoying to always read bad news in the newspaper.
 2 [億劫]になりますよね | Everything starts to feel like a hassle, doesn't it?
 3 まあでも[億劫]です | Well, it's still a hassle, though.
@@ -170,11 +170,15 @@ READINGS by rule: めくまれる.
 5 私は子供運に[恵まれ]ている。 | I am greatly blessed in my children.
 
 ## ほこり: dust
+SLIPPERY, with ごみ、誇り.
 1 ここは[ホコリ]だらけだな。 | Everything here is covered in dust.
 2 彼の部屋は[ほこり]でいっぱいだった。 | His room was covered with dust.
 3 彼女は[ほこり]を払った。 | She brushed away the dust.
 4 机の上には[ほこり]がたまっていた。 | Dust had accumulated on the desk.
 5 彼は[ほこり]に対してアレルギーを起こす。 | He is allergic to dust.
+6 床は[ほこり]をかぶっていた。 | The floor was covered with dust.
+7 その機械は[ほこり]をかぶっていた。 | The machine was coated with dust.
+8 [ほこり]が机を覆っている。 | Dust covers the desk.
 
 ## 冷凍食品 (れいとうしょくひん): frozen food
 READINGS by rule: れいどうしょくひん、れいとしょくひん、れいとうじょくひん.
@@ -185,20 +189,26 @@ READINGS by rule: れいどうしょくひん、れいとしょくひん、れ�
 5 [冷凍食品]が多いですね | Mostly frozen food.
 
 ## 捜査 (そうさ): search (esp. in criminal investigations); investigation; inquiry; enquiry
-READINGS by rule: けんさ、そさ、そうざ.
+SLIPPERY, with 調査、操作. READINGS by rule: けんさ、そさ、そうざ.
 1 警察は[捜査]を進めている。 | The police are conducting an investigation.
 2 [捜査]を立ち消えにしてほしくない。 | I don't want the investigation to burn out.
 3 そうだ、空。明日の[捜査]なんだけどさ | Oh yeah, 空. About tomorrow's investigation.
 4 僕もこのまま[捜査]を続けよう。 | I'll carry on with the investigation too.
 5 なので本日より、正式にこの事件の[捜査]を開始する | So as of today, we officially begin our investigation of this case.
+6 でもいいのか？ [捜査]の方はあまり進展してないんだろ？ | But is this okay? The investigation isn't getting very far, is it?
+7 警察は事件の[捜査]をした。 | The police looked into that incident.
+8 事故の原因は警察が[捜査]中だった。 | The cause of the accident was being investigated by the police.
 
 ## 埋める (うめる): to bury (e.g. in the ground)
-READINGS by rule: none.
+SLIPPERY, with 埋まる. READINGS by rule: none.
 1 犬はよく骨を地面に[埋める]。 | Dogs often bury bones.
 2 フワフワしたお腹に顔を[埋める]。 | I bury my face in the fluffy belly.
 3 海賊は宝を地中に[埋め]た。 | The pirates buried their treasure in the ground.
 4 リスは木の実を[埋め]ちゃうんだ。 | Squirrels bury nuts.
 5 フワフワの毛皮に顔を[埋める]んだ。 | Bury your face into the soft fur.
+6 家の犬は庭に骨を[埋める]。 | Our dog buries its bones in the garden.
+7 私はこの国に骨を[埋める]つもりです。 | I wish to be buried in this country.
+8 私は日本に骨を[埋める]覚悟でやってきた。 | When I came to Japan, I burned my bridges.
 
 ## 一時 (いちじ): one o'clock
 CHOOSE. READINGS by rule: いっぱん、いぢじ、いちし.
@@ -224,12 +234,15 @@ READINGS by rule: none.
 2 その残酷な男は犬を[ムチ]で打った。 | The cruel man beat the dog with a whip.
 
 ## 近頃 (ちかごろ): lately; recently; nowadays
-READINGS by rule: みぢか、ちがごろ、ちかころ.
+SLIPPERY, with 最近、今頃. READINGS by rule: みぢか、ちがごろ、ちかころ.
 1 [近頃]、雨が多いね。 | It's been raining a lot lately.
 2 [近頃]は夜寝てる。１２時から９時とか。 | I've been sleeping at night lately. Like around 12 to 9.
 3 [近頃]、子供は外に遊びに出ない。 | Nowadays children do not play outdoors.
 4 [近頃]の曲にはいいものがあまりない。 | There aren't many good tunes coming out nowadays.
 5 [近頃]良く眠れない。 | I haven't slept well recently.
+6 彼女は[近頃]太ってきた。 | She has put on weight recently.
+7 [近頃]、弟の行動が変なのよね。 | My brother has been acting strange lately.
+8 [近頃]彼にしばしば会う。 | I have seen much of him lately.
 
 ## 一家 (いっか): a family; a household; a home; one's family
 READINGS by rule: いっぱん、いか、いっが.
@@ -292,27 +305,37 @@ READINGS by rule: りろん、ぶづり、ふつり.
 3 [物理]でも僕は負けそうです | Even if it's physical, I think I'd lose.
 
 ## 回答 (かいとう): reply; answer
-READINGS by rule: かいひ、かいどう、かいと.
+SLIPPERY, with 解答、返事. READINGS by rule: かいひ、かいどう、かいと.
 1 それは我々がまったく[回答]できない問題だ。 | It's a problem we do not have any answer for.
 2 これらすべての質問に[回答]しなければなりません。 | You have to answer all of these questions.
 3 申し訳ないんですけど、今すぐの[回答]は無理なんです。 | I'm sorry, but I can't answer right away.
 4 金曜日までに[回答]が必要です。 | I need to know your answer by Friday.
 5 ３日以内にご[回答]いたします。 | I will answer you within three days.
+6 全問[回答]できました。 | I could answer all the questions.
+7 今日中に[回答]をくれ。 | I need your answer before the end of the day.
+8 彼は私に迅速な[回答]を執拗に求めた。 | He pressed me for a prompt reply.
 
 ## 欠ける (かける): to chip; to be chipped; to break (off); to be damaged
-READINGS by rule: がける.
+SLIPPERY, with 欠かす、割れる. READINGS by rule: がける.
 1 歯が[欠け]ました。 | I've chipped a tooth.
 2 このお皿、[欠け]てるよ。 | This plate is chipped.
 3 奥歯が[欠け]ました。 | My back tooth has chipped.
 4 はい、[欠け]ていたフットネイルを新調しました。 | Yes, and I redid my toenails, which had chipped.
+5 何かが[欠け]てます。 | Something is missing.
+6 彼は経験に[欠ける]。 | He is devoid of experience.
+7 この机は足が一本[欠け]ている。 | This desk has lost one of its legs.
+8 彼には勇気が[欠け]ている。 | He is lacking in courage.
 
 ## 退職 (たいしょく): retirement; resignation
-READINGS by rule: しゅうしょく、たいじょく、たいしょうく.
+SLIPPERY, with 転職、辞める. READINGS by rule: しゅうしょく、たいじょく、たいしょうく.
 1 [退職]して嬉しいとはいえない。 | I can't say I'm happy about retirement.
 2 私の[退職]のとき皆は花瓶を贈ってくれた。 | They gave me a vase on my retirement.
 3 [退職]を契機に茶道を始めた。 | I took the opportunity of retirement to begin studying the tea ceremony.
 4 それでも、早期の[退職]を選択する人は多い。 | Nevertheless, many are choosing early retirement.
 5 もちろん年輩者の中には、[退職]を喜ぶ人も多い。 | Of course, many senior citizens are happy with retirement.
+6 トムは[退職]した。 | Tom resigned.
+7 彼は６５歳で[退職]した。 | He retired at the age of 65.
+8 父は数年前に仕事から[退職]した。 | My father retired from his job several years ago.
 
 ## 徒歩 (とほ): walking; going on foot
 READINGS by rule: しんぽ、とぼ、どほ.
@@ -330,12 +353,15 @@ READINGS by rule: しんぽ、とぼ、どほ.
 5 [ひげ]をそるのは気持ちがいい。 | It is pleasant to shave off my beard.
 
 ## 面倒を見る (めんどうをみる): to care for someone; to look after someone
-READINGS by rule: めんとうをみる、めんどをみる.
+SLIPPERY, with 世話をする. READINGS by rule: めんとうをみる、めんどをみる.
 1 トムの[面倒を見]てて。 | Take care of Tom.
 2 彼女は家で子供の[面倒を見]ているよ。 | She's at home taking care of the kids.
 3 子供の[面倒を見]なきゃいけないんだ。 | I need to take care of my kids.
 4 彼らはよく[面倒を見]てもらっているのです。 | They are well looked after.
 5 犬の[面倒を見]てくれるの？ | Do they take care of the dog?
+6 僕がこの犬の[面倒を見る]よ。 | I'll take care of this dog.
+7 旅行の間、母が犬の[面倒を見]てくれた。 | Mother looked after my dog during the trip.
+8 彼女は子どもたちの[面倒を見]た。 | She took care of the children.
 
 ## 叔母 (おば): aunt
 READINGS by rule: そぼ、おは、おじ.
@@ -346,12 +372,15 @@ READINGS by rule: そぼ、おは、おじ.
 5 私の[叔母]が死んでから２年になる。 | My aunt has been dead for two years.
 
 ## 陰 (かげ): shade; shadow
-READINGS by rule: かけ、がげ.
+SLIPPERY, with 影. READINGS by rule: かけ、がげ.
 1 あの木の[陰]に腰をおろしましょう。 | Let's sit down in the shade of that tree.
 2 空はどんよりとした冬の[陰]にかすんでいる。 | The sky is a hazy shade of winter.
 3 [陰]で待てないんですか？大変ですね。 | Can't you wait in the shade? That's tough.
 4 そして予想通り、蒼ちゃんの顔に[陰]が差す。 | And just as I'd expected, a shadow fell over 蒼ちゃん's face.
 5 その[陰]はきっと、うしろめたさというものなのだろう。 | That shadow was surely what they call a guilty conscience.
+6 太陽が月の[かげ]に隠れた。 | The sun was hidden in the moon's shadow.
+7 [陰]で人の話をしてはいけないよ。 | You should not speak about others behind their backs.
+8 彼らは[陰]で彼のことを笑う。 | They laugh at him behind his back.
 
 ## 言い聞かせる (いいきかせる): to tell; to (try to) persuade; to advise; to warn
 CHOOSE. READINGS by rule: いいぎかせる.
@@ -480,12 +509,15 @@ READINGS by rule: きじ、あんぎ、きろく.
 5 これらの文をすべて[暗記]するのは不可能だ。 | It is out of the question to learn all these sentences by heart.
 
 ## 届ける (とどける): to deliver; to forward; to send
-READINGS by rule: ととける、どどける.
+SLIPPERY, with 届く、送る. READINGS by rule: ととける、どどける.
 1 これを[届ける]よう頼まれたんです。 | I was asked to deliver this.
 2 家に[届け]ていただけますか。 | Can you deliver it to my house?
 3 今日の夕方にはお[届け]できます。 | We can deliver it this evening.
 4 製品は６月にお[届け]できます。 | We can deliver the product in June.
 5 1週間以内にお[届け]します。 | We are able to deliver within a week.
+6 君に[届け]てほしいメッセージがあるんだ。 | I have a message I want you to deliver.
+7 そうですよね、割と待たずに[届け]てくれますしね | Right, and they deliver without much of a wait.
+8 財団を捨て、彼の絵を然るべき場所に[届ける]と決めた。 | I decided to abandon the Foundation and deliver his picture to the place where it belonged.
 
 ## 双子 (ふたご): twins; twin
 READINGS by rule: こねこ、ふだご、ふたこ.
@@ -512,18 +544,26 @@ READINGS by rule: せんたくき、そじき、そうしき.
 5 マックは僕が[掃除機]を運ぶのを手伝ってくれた。 | Mac helped me carry the vacuum cleaner.
 
 ## 今時 (いまどき): these days; nowadays; today; present age
-READINGS by rule: じてん、いまとき、いまどぎ.
+SLIPPERY, with 今頃、近頃. READINGS by rule: じてん、いまとき、いまどぎ.
 1 [今時]の子はそんなことしないよ。 | A child today would not do that.
 2 [今時]、ああいう七三分けの髪型は珍しいよね。 | Nowadays, that side parted hairstyle is rare.
 3 [今時]の女子高生って、学校でどんな話してるのかな？ | What do high school girls talk about in school nowadays?
 4 [今時]YouTubeでも見れますしね。 | These days you can watch it on YouTube too.
 5 [今時]いろいろありますよね。 | There are all sorts these days, aren't there?
+6 [今時]珍しい人もいたものだ。 | You didn't see many people like that these days.
+7 しかし[今時]CDとは珍しいですね！ | But a CD is unusual these days!
+8 [今時]そんな宿題があるんですか！ | They still have homework like that these days!
 
 ## 満喫 (まんきつ): having one's fill (of food or drink); eating (drinking) to one's heart's content
-READINGS by rule: きっさてん、まんぎつ、まんきづ.
+SLIPPERY, with 堪能、満足. READINGS by rule: きっさてん、まんぎつ、まんきづ.
 1 料理を[満喫]しました。 | I enjoyed the food a lot.
 2 バーベキューをしながら美味しい食事も[満喫]した。 | We had our fill of delicious food at a barbecue as well.
 3 はい！とても楽しみです！グルメを[満喫]したいです。 | Yes! I'm really looking forward to it! I want to enjoy the food to the fullest.
+4 今を[満喫]したい。 | I want to enjoy this moment.
+5 人生、結構[満喫]してるよね？ | You're fully enjoying life, right?
+6 久しぶりに、一人の時間を[満喫]している。 | For the first time in a long time, I'm enjoying some alone time.
+7 青春を[満喫]してね。 | Enjoy your youth.
+8 少女達は踊りを[満喫]した。 | The girls reveled in dancing.
 
 ## 昆虫 (こんちゅう): insect; bug
 READINGS by rule: こんぢゅう、こんちゅ、ごんちゅう.
@@ -579,9 +619,15 @@ READINGS by rule: こねこ、ごいぬ、おこさま.
 5 トムはまだ[子犬]に名前を付けてないんだ。 | Tom hasn't yet named the puppy.
 
 ## すぐさま: immediately; promptly
+SLIPPERY, with すぐ、早速.
 1 トムは仕事が終わると[すぐさま]職場を後にした。 | Tom left the office immediately after work.
 2 [すぐさま]、電気を消して寝ることにした。 | I decided to switch the light off immediately and go to sleep.
 3 トムは[すぐさま]救急車を呼んだ。 | Tom immediately called an ambulance.
+4 新しい薬は[すぐさま]効果を見せた。 | The new medicine demonstrated an immediate effect.
+5 彼は私の手紙に[すぐさま]返事を書いてくれた。 | He wrote a prompt answer to my letter.
+6 [すぐさま]彼の申し出にとびついた。 | I readily grasped at his proposal.
+7 子供達は新しい環境に[すぐさま]適応する。 | Children are quick to gain orientation to new circumstances.
+8 ベルが鳴るとジョンは[すぐさま]飛び起きた。 | John jumped to his feet the moment the bell rang.
 
 ## 争い (あらそい): fight; dispute; feud; conflict
 READINGS by rule: あらぞい.
@@ -599,12 +645,15 @@ READINGS by rule: あらぞい.
 5 君のカラーには[しみ]がついている。 | Your collar has a stain on it.
 
 ## 全体的 (ぜんたいてき): overall; general; as a whole
-READINGS by rule: ていきてき、ぜんだいてき、ぜんたいでき.
+SLIPPERY, with 全体、一般的. READINGS by rule: ていきてき、ぜんだいてき、ぜんたいでき.
 1 [全体的]には予定通りです。 | Overall we are on schedule.
 2 この問題は[全体的]に考えるべきです。 | We should consider this problem as a whole.
 3 パーティーは[全体的]に成功であった。 | The party was, on the whole, successful.
 4 私の[全体的]な印象ではそれは非常によい。 | My general impression is that it is very good.
 5 [全体的]には、賛成よ。 | On the whole, I agree with you.
+6 [全体的]な状況は私達に有利だ。 | The general situation is advantageous to us.
+7 彼の論文は[全体的]にみて満足のいくものでした。 | His paper was, on the whole, satisfactory.
+8 [全体的]には楽しかったかな。 | It was fun overall.
 
 ## 慣れ (なれ): practice; experience; habituation
 READINGS by rule: none.
@@ -627,12 +676,15 @@ READINGS by rule: いきもの、のごりもの、じんぶつ.
 5 お昼ご飯は、[残り物]を食べました。 | I ate leftovers for lunch.
 
 ## 一気 (いっき): in one go (一気に)
-READINGS by rule: いっぱん、いき、いっぎ.
+SLIPPERY, with 一斉. READINGS by rule: いっぱん、いき、いっぎ.
 1 ぜひぜひ、今なら前のは[一気]見できるしね！ | Please do! And right now you can binge the earlier one in one go!
 2 そうなんですよね！それを[一気]見します！はは | They really do! And I binge them all in one go! Haha
 3 最近熱いときいて、[一気]読みしました。 | I heard it's been hot lately, so I read it all in one go.
 4 [一気]読みするタイプですか？一冊ずつ買いますか？ | Are you the type to read a series all in one go? Or do you buy one volume at a time?
 5 結構最近に終わったはずです。[一気]読みいいですねえ。 | I believe it ended pretty recently. Reading it all in one go sounds great.
+6 じゃ、私から提案しよう。ガリガリ君、２本[一気]食い！ | Then I'll make the first suggestion. Two Garigari-kun ice pops in one go!
+7 トムがビールを[一気]飲みしたんだ。 | Tom chugged his beer.
+8 [一気]見しちゃいますね | You do end up binge-watching, don't you?
 
 ## 漬物 (つけもの): tsukemono (pickled vegetables)
 READINGS by rule: いきもの、つげもの、づけもの.
@@ -688,7 +740,7 @@ READINGS by rule: ちょうじかん、ここうじだい、こうごうじだ�
 5 いえ、以前[メダカ]飼ってまして。 | No, but I used to keep medaka.
 
 ## 突く (つく): to prick; to stab
-CHOOSE. READINGS by rule: づく.
+SLIPPERY, with 刺す、押す. READINGS by rule: づく.
 1 彼がその辺りを[突い]てても何も感じなかったんだ。 | I didn't feel a thing as he was poking around in there.
 2 もうすぐ、トムの貯金が底を[突く]。 | Tom's savings will soon run out.
 3 我々の食料は底を[突い]た。 | Our supply of food is exhausted.
@@ -710,20 +762,26 @@ CHOOSE. READINGS by rule: びきずる.
 8 ポールはよく重いツールをずるずる[引きずる]。 | Paul often drags heavy tools with him.
 
 ## 次回 (じかい): next time (occasion)
-READINGS by rule: かいひ、じがい、しかい.
+SLIPPERY, with 今度、次. READINGS by rule: かいひ、じがい、しかい.
 1 「[次回]だよ」と彼は言った。 | "Next time," he said.
 2 [次回]は一人でするよ。 | I will do it by myself next time.
 3 今日は以上です。また[次回]お会いしましょう。 | That's it for today. We'll see you next time.
 4 [次回]はもっとうまくやれよ。 | Do a better job next time.
 5 [次回]は必ずその本を持ってきて下さい。 | Next time bring me that book without fail!
+6 [次回]はもっと早く来ていただけませんか。 | Would you mind coming earlier next time?
+7 [次回]は奈良を訪ねたいと思います。 | I hope to visit Nara next time.
+8 [次回]のお越しをお待ちしております。 | I look forward to your next visit.
 
 ## 現状 (げんじょう): present condition; existing state; status quo; current state
-READINGS by rule: じつげん、げんしょう、げんじょ.
+SLIPPERY, with 現実、状況. READINGS by rule: じつげん、げんしょう、げんじょ.
 1 彼は彼の[現状]に満足している。 | He is content with his present state.
 2 この規則は[現状]に合わない。 | This rule isn't suited to the present situation.
 3 一般の国民は[現状]から見て、大きな変化を望んでいる。 | The people at large are hoping for great changes in light of the present situation.
 4 [現状]の打開策を暗中模索している。 | We are groping for a way out of the present situation.
 5 [現状]では、これ以上の値引きはいたしかねます。 | We cannot offer a further price reduction under the current circumstances.
+6 男は[現状]を後悔はしていない。 | The man did not regret his present situation.
+7 [現状]:財団に勤務。 | Current status: Employed by the Foundation.
+8 [現状]: 低温保管庫にて保存。 | Current Status: Preserved in a low-temperature storage locker.
 
 ## ベル: bell
 1 その[ベル]は８時になる。 | The bell rings at eight.
@@ -744,24 +802,30 @@ CHOOSE.
 8 この薩摩芋は生焼けで[がりがり]する。 | This sweet potato is only half-baked and is still crunchy.
 
 ## 共通 (きょうつう): common; shared; mutual
-READINGS by rule: きょつう、きょうづう、きょうつ.
+SLIPPERY, with 共有、共同. READINGS by rule: きょつう、きょうづう、きょうつ.
 1 私と彼は[共通]することが多い。 | I have much in common with him.
 2 彼らは[共通]した物をもっていない。 | They have nothing in common.
 3 彼らには何か[共通]したところがある。 | They have something in common with each other.
 4 私たちは全く[共通]のところがない。 | We have absolutely nothing in common.
 5 トムと私は[共通]したところが何もない。 | Tom and I have nothing in common.
+6 彼らは[共通]の趣味を持っている。 | They have a common hobby.
+7 私の弟と私はたくさん[共通]した所がある。 | My brother has much in common with me.
+8 君とぼくは仲がよいが、[共通]するものはほとんどない。 | You and I are good friends, but we have little in common.
 
 ## どん: bang; bam; boom; thud
 1 そうなんですね、急に[ドン]！みたいなのですか？ | I see. Like the sudden "bang!" kind of thing?
 2 その上に生卵を[どん]！ | And then a raw egg on top of that, bam!
 
 ## 大半 (たいはん): majority; more than half; most (of)
-READINGS by rule: たいじゅ、たいばん、だいはん.
+SLIPPERY, with ほとんど、半分. READINGS by rule: たいじゅ、たいばん、だいはん.
 1 夏の[大半]私はロンドンにいた。 | I was in London most of the summer.
 2 友達の[大半]はもう結婚してるよ。 | Most of my friends are already married.
 3 この成功の[大半]は、あなたのおかげです。 | Most of the credit for our success goes to you.
 4 トムは人生の[大半]をボストンで過ごした。 | Tom spent most of his life in Boston.
 5 この仕事に私の時間の[大半]は食われてしまいそうだ。 | I fear this work will take up most of my time.
+6 ここの学生は[大半]が真面目である。 | The students are for the most part diligent.
+7 [大半]の人がバランスのとれた食事を取っていない。 | Most of us don't eat a balanced diet.
+8 世界中、[大半]のホテルで英語は使えるんだよ。 | You can use English at most hotels around the world.
 
 ## 何者 (なにもの): who; what kind of person
 READINGS by rule: かんじゃ、いしゃ、ゆうしゃ.
@@ -771,12 +835,15 @@ READINGS by rule: かんじゃ、いしゃ、ゆうしゃ.
 4 てめぇが[何者]だったか考える為によ！ | To figure out what you used to be!
 
 ## 美術 (びじゅつ): art; fine arts
-READINGS by rule: びじん、びしゅつ、びじゅうつ.
+SLIPPERY, with 芸術. READINGS by rule: びじん、びしゅつ、びじゅうつ.
 1 [美術]を勉強するために、彼女はパリへ行った。 | She went to Paris in order to study art.
 2 私は学校で[美術]を勉強しています。 | I'm studying art at school.
 3 彼女は学校で[美術]を学んでいる。 | She is studying fine art at school.
 4 [美術]が好きです。それと家で過ごす静かな夜が。 | I love art and quiet evenings at home.
 5 [美術]の先生は、夜に絵を描きます。 | The art teacher paints at night.
+6 彼は[美術]が好きで外国へ出かけた。 | Love for art carried him abroad.
+7 [美術]に凝っているわけでもない。 | I'm not much of a one for art.
+8 彼は法律をやめて[美術]をやることにしました。 | He decided to abandon law for art.
 
 ## お医者さん (おいしゃさん): doctor
 READINGS by rule: おいじゃさん.
@@ -819,10 +886,15 @@ READINGS by rule: とない、しゅうと、しゅど.
 5 ニュージーランドの[首都]ウエリントンからきました。 | I'm from Wellington, the capital of New Zealand.
 
 ## 発売 (はつばい): sale; offering for sale; putting on sale; putting on the market
-READINGS by rule: しょうばい、はづばい、はつはい.
+SLIPPERY, with 販売. READINGS by rule: しょうばい、はづばい、はつはい.
 1 その新型車は五月に[発売]される。 | The new car model will be brought to market in May.
 2 [発売]が昨日からで | It went on sale yesterday.
 3 これは、来月[発売]の新商品についての説明ですよね。 | This is about the new product that is scheduled for sale next month, isn't it?
+4 あなたの本はいつ[発売]されるのですか。 | When is your book coming out?
+5 新作のRPGが今週[発売]されるので楽しみにしている。 | A new RPG is coming out this week, so I'm looking forward to it.
+6 彼の自叙伝が今日[発売]され、午前中に完売した。 | His autobiography was released today and was sold out by noon.
+7 先月、僕の叔父の会社が新製品を[発売]しました。 | My uncle's company launched a new product last month.
+8 昔好きだったゲームのリメイク版が[発売]されて嬉しい。 | I'm excited that a remake of a game I used to love got released.
 
 ## 朝晩 (あさばん): morning and evening
 READINGS by rule: さくばん、あざばん、あさはん.
@@ -900,11 +972,15 @@ CHOOSE. READINGS by rule: ぐぢ、くち.
 8 お前の[愚痴]を聞くのはうんざりなんだよ。 | I'm getting sick of hearing you complain.
 
 ## しょっぱい: salty
+SLIPPERY, with 塩辛い.
 1 この料理、[しょっぱい]よ。 | This food is too salty.
 2 なんで涙って[しょっぱい]のかな？ | Why are tears salty?
 3 このスープ、[しょっぱく]て飲めないよ。 | This soup is too salty to eat.
 4 こっちは甘ったるいし、あっちは[しょっぱ]すぎる。 | This is too sweet and that is too salty.
 5 そうです！[しょっぱい]のが好きなんですよね。 | That's right! I like salty things, you see.
+6 [しょっぱい]ものほどは食べられない | I can't eat as much as salty things.
+7 そうですか！よかった。　それは[ショッパイ]！！ | Is that so! I'm relieved. That must have been SALTY!!
+8 [しょっぱい]方が美味しいですよね！ | It's better salty, isn't it!
 
 ## みなす: to regard (as); to consider (to be); to deem; to look upon (as)
 1 私は彼を敵と[みなす]。 | I regard him as an enemy.
@@ -994,11 +1070,15 @@ READINGS by rule: さえきる、ざえぎる.
 5 日差しを[遮る]ものがないですからね。 | There's nothing to block the sun, after all.
 
 ## おき: every ...; every other ...; at intervals of ...; with ... in between
+SLIPPERY, with ごと.
 1 彼は数日[おき]にここに来る。 | He comes here every few days.
 2 ３０分[おき]に出ます。 | It leaves every thirty minutes.
 3 彼は彼女に一日[おき]に電話した。 | He called her every other day.
 4 １５分[おき]のバスがあります。 | There is a bus every fifteen minutes.
 5 ４時間[おき]にこの薬をのみなさい。 | Take this medicine every four hours.
+6 １日[おき]に買い物に行く。 | I go shopping every other day.
+7 私は１日[おき]に散歩に出かける。 | I go for a walk every other day.
+8 医者は１日[おき]に彼女をみにくる。 | The doctor visits her every other day.
 
 ## ニヤリ: meaningfully (smiling, grinning, etc.); suggestively; broadly; sneeringly
 CHOOSE.
@@ -1069,7 +1149,7 @@ READINGS by rule: はいご、こはい、こうばい.
 5 [ブルーベリー]マフィン、昨日幾つ食べたの？ | How many blueberry muffins did you eat yesterday?
 
 ## なにせ: in any case; at any rate; anyhow; anyway
-CHOOSE.
+SLIPPERY, with とにかく.
 1 [なんせ]料理苦手で | I'm just bad at cooking.
 2 いや、車のほうが難しかったです。[なにせ]最初なので。 | No, the car was harder. It was my first one, after all.
 3 [なにせ]、ご飯が大変！ | The meals are such hard work, for one thing!
@@ -1148,12 +1228,15 @@ READINGS by rule: みまもる、みじる、みる.
 2 [見知ら]ぬ男が私の家の前を行ったり来たりしていた。 | A man I didn't know was walking back and forth in front of my house.
 
 ## 引き起こす (ひきおこす): to cause; to induce; to bring about; to provoke
-READINGS by rule: ひぎおこす、びきおこす.
+SLIPPERY, with 起こす. READINGS by rule: ひぎおこす、びきおこす.
 1 そのような行動が事故を[引き起こす]かもしれない。 | Such behavior may bring about an accident.
 2 同じ原因が同じ結果を[引き起こす]とは限らない。 | The same cause does not always give rise to the same effect.
 3 台風は毎年災害を[引き起こし]ている。 | Typhoons bring about damage every year.
 4 その事故は彼の注意不足によって[引き起こさ]れた。 | The accident was brought about by his carelessness.
 5 この事故は、彼の不注意で[引き起こさ]れた。 | This accident was brought about by his carelessness.
+6 その王の死は戦争を[引き起こし]た。 | The death of the king brought about a war.
+7 科学は私たちの生活にたくさんの変化を[引き起こし]た。 | Science has brought about many changes in our lives.
+8 地震が火災を[引き起こし]た。 | The earthquake brought about the fire.
 
 ## 遅れ (おくれ): delay; lag; falling behind
 READINGS by rule: おぐれ.
@@ -1164,12 +1247,15 @@ READINGS by rule: おぐれ.
 5 そのバスは十分[遅れ]で到着した。 | The bus arrived ten minutes behind time.
 
 ## 箸 (はし): chopsticks
-READINGS by rule: はじ、ばし.
+SLIPPERY, with 橋. READINGS by rule: はじ、ばし.
 1 トムは[箸]で食べれないんだ。 | Tom can't eat with chopsticks.
 2 [箸]の使い方って分かる？ | Do you know how to use chopsticks?
 3 [箸]の使い方を知ってる？ | Do you know how to use chopsticks?
 4 彼は[箸]が使えるよ。 | He can use chopsticks.
 5 お[箸]で食べるのは難しいですか？ | Is it difficult to eat with chopsticks?
+6 お[箸]が苦手なの。 | I'm not very good with chopsticks.
+7 トレーシーはそのときまでお[箸]を使ったことが無かった。 | Tracy had never used chopsticks before then.
+8 誰が[箸]の使い方を教えてくれたの？ | Who taught you how to use chopsticks?
 
 ## 解説 (かいせつ): explanation; commentary; exposition; elucidation
 READINGS by rule: えんぜつ、かいぜつ、かいせづ.
@@ -1196,12 +1282,15 @@ READINGS by rule: そうさ、さぐ、ざく.
 2 おー、ワンピースって何[作]くらい映画あるんですか？ | Ooh, about how many One Piece movies are there?
 
 ## 疑い (うたがい): doubt; question; uncertainty; skepticism
-READINGS by rule: うだがい、うたかい.
+SLIPPERY, with 疑問. READINGS by rule: うだがい、うたかい.
 1 それについては[疑い]はないようだ。 | There seems no doubt about it.
 2 それについては何の[疑い]も無い。 | There is no doubt whatever about it.
 3 それについては少しの[疑い]もありません。 | There is no doubt whatever about it.
 4 彼の言うことには[疑い]は全くない。 | There is no doubt whatever about what he says.
 5 そのことについてはまったく[疑い]がない。 | There is no doubt about it.
+6 だれが選ばれるかについては[疑い]はない。 | There is no doubt as to who will be elected.
+7 彼の正直には少しの[疑い]もない。 | There is not a shadow of doubt about his honesty.
+8 彼の成功は[疑い]ない。 | His success is out of question.
 
 ## 空腹 (くうふく): empty stomach; hunger
 READINGS by rule: くふく、くうぶく、くうふぐ.
@@ -1248,19 +1337,26 @@ READINGS by rule: ばり.
 5 私が[針]に糸を通してあげるよ。 | I'll thread the needle for you.
 
 ## 混ざる (まざる): to be mixed; to be blended with; to associate with; to mingle with
-READINGS by rule: none.
+SLIPPERY, with 混ぜる、混じる. READINGS by rule: none.
 1 [混ざっ]ちゃいますよね！ | It all gets mixed together, doesn't it!
 2 昭和と令和が[混ざっ]た感じで | It feels like Showa and Reiwa mixed together.
 3 確かに最近は[混ざっ]た種類もあって難しいですよね。 | True, these days there are mixed breeds too, so it's tricky.
 4 どんどん記憶が[混ざっ]ていく。 | The memories keep getting more and more mixed together.
 5 全部[混ざっ]て沈殿している。 | It had all mixed together and settled to the bottom.
+6 スクランブルエッグにトマトが[混ざっ]てる感じです。 | It's like scrambled eggs with tomato mixed in.
+7 彼は恐怖と驚きの[混ざっ]た表情をしていた。 | He had a look that mingled fright with surprise.
+8 水と油は[混ざら]ないよ。 | Water and oil don't mix.
 
 ## 接する (せっする): to touch; to come in contact with; to border on; to adjoin
-READINGS by rule: せする、ぜっする.
+SLIPPERY, with 触れる. READINGS by rule: せする、ぜっする.
 1 カリフォルニアとネバダは互いに[接し]ている。 | California and Nevada border on each other.
 2 カナダとメキシコは両方とも合衆国と[接し]ている。 | Both Canada and Mexico border on the United States.
 3 フランスはイタリアと国境を[接する]。 | France has a common border with Italy.
 4 カナダとメキシコは、共に合衆国と国境を[接し]ている。 | Both Canada and Mexico border on the United States.
+5 ドイツはオランダと[接し]ている。 | Germany adjoins the Netherlands.
+6 友達として[接し]たい。 | I want to be friends with you.
+7 娘とどう[接し]たらいいのか、全くわからなくて。 | I have no idea how to deal with my daughter.
+8 その家は川に[接し]ている。 | The house verges on the river.
 
 ## 賭ける (かける): to wager; to bet; to risk; to stake
 READINGS by rule: がける.
@@ -1271,12 +1367,15 @@ READINGS by rule: がける.
 5 彼は僕がそうしないだろうと僕を相手に２０ドル[賭け]た。 | He bet me twenty dollars that I wouldn't do it.
 
 ## 痛める (いためる): to hurt; to injure; to cause pain
-READINGS by rule: いだめる.
+SLIPPERY, with 痛む、傷つける. READINGS by rule: いだめる.
 1 彼女は自転車から落ちた時に足を[痛め]た。 | She hurt her foot when she fell off her bicycle.
 2 肩を[痛め]ました。 | I got hurt in the shoulder.
 3 トムね、背中を[痛め]たんだって。 | Tom says he has hurt his back.
 4 腰を[痛め]ました。 | I hurt my back.
 5 その知らせに彼女はたいへん心を[痛め]た。 | The news caused her much pain.
+6 隣の家のおじさん、腰を[痛め]たみたい。 | The man at the house next door seems to have hurt his back.
+7 彼は倒れたときにひざを[痛め]た。 | He hurt his knee when he fell.
+8 膝[痛め]たから、今日練習に行かないよ。 | I hurt my knee today, so I'm not going to practice today.
 
 ## トースター: toaster
 1 [トースター]を直さなければならなかった。 | I had to fix the toaster.
@@ -1286,7 +1385,7 @@ READINGS by rule: いだめる.
 5 お、結構いい[トースター]ですね | Oh, that's a pretty good toaster.
 
 ## 仕方 (しかた): way; method; means; resource
-CHOOSE. READINGS by rule: みかた、しがた、しかだ.
+SLIPPERY, with 方法、やり方. READINGS by rule: みかた、しがた、しかだ.
 1 その[仕方]を教えてください。 | Show me how to do it.
 2 私たちはトムのことが心配で[仕方]がありません。 | We're worried about Tom.
 3 トムは子どもの頃に、その[仕方]を習った。 | Tom learned how to do that when he was a kid.
@@ -1391,12 +1490,15 @@ READINGS by rule: たっこ.
 5 なかなかの[クオリティ]ですね！ | The quality is quite something!
 
 ## 傷つく (きずつく): to be wounded; to get injured
-READINGS by rule: きすつく、ぎずつく.
+SLIPPERY, with 傷つける. READINGS by rule: きすつく、ぎずつく.
 1 彼は[傷つい]て倒れていた。 | He lay injured on the ground.
 2 [傷つい]た鳥が地面に落ちた。 | The injured bird fell to the ground.
 3 負けて彼らの誇りが[傷つい]た。 | Losing injured their pride.
 4 我々は[傷つい]た人を草の上に横たえた。 | We laid the injured man on the grass.
 5 その兵士は[傷つい]て地面に横たわっていた。 | The soldier lay injured on the ground.
+6 [傷つき]、床に倒れているフォン。 | フォン, wounded and lying on the floor.
+7 [傷つい]ちゃった？ | Are you hurt?
+8 彼は[傷つい]てなんかいないと思おうとした。 | He made believe not to be hurt.
 
 ## 回数 (かいすう): number of times; frequency; count
 READINGS by rule: ふくすう、かいずう、かいす.
@@ -1406,20 +1508,26 @@ READINGS by rule: ふくすう、かいずう、かいす.
 4 北海道いいですよね！一番[回数]行ってる旅先です。 | Hokkaido's great, isn't it! It's the place I've traveled to the most times.
 
 ## 見下ろす (みおろす): to overlook; to command a view of; to look down on
-READINGS by rule: none.
+SLIPPERY, with 見下す. READINGS by rule: none.
 1 私は海を[見下ろし]た。 | I looked down at the sea.
 2 少年たちはみな[見下ろし]た。 | All the boys looked down.
 3 我々は美しい海を[見下ろし]た。 | We looked down at the beautiful sea.
 4 男の子は妹を[見下ろし]がちである。 | Boys tend to look down on their younger sisters.
 5 彼は床を[見下ろし]た。 | He looked down at the floor.
+6 [見下ろす]と、たくさんのビルが見えた。 | When we looked down, we saw many buildings.
+7 床を[見下ろし]てごらん。 | Look down at the floor.
+8 その建物から町全体が[見下ろせる]。 | The building looks down on the whole town.
 
 ## 布 (ぬの): cloth; fabric; material; textile
-READINGS by rule: さいふ、ふとん.
+SLIPPERY, with 生地. READINGS by rule: さいふ、ふとん.
 1 この[布]は裂けやすい。 | This cloth tears easily.
 2 私はいろいろな[布]を買った。 | I bought many types of cloth.
 3 着るものを作るのに我々は、[布]を使う。 | We use cloth to make clothes.
 4 ケイトはテーブルに[布]を広げた。 | Kate spread the cloth over the table.
 5 彼女はきれいな[布]をテーブルの上に広げた。 | She spread a beautiful cloth on a table.
+6 この[布]はあれよりも質がいいですよ。 | This cloth is superior to that.
+7 この[布]は肌にくっつく。 | This cloth adheres to the skin.
+8 この手の[布]は、安くて丈夫だよ。 | This kind of cloth is both cheap and sturdy.
 
 ## 発する (はっする): to let out; to utter; to produce; to emit
 READINGS by rule: はする、ばっする.
@@ -1435,12 +1543,15 @@ READINGS by rule: はなみ、がいげん、かいけん.
 5 彼はずいぶん[外見]が変わった。 | He's changed a lot in his looks.
 
 ## 当てはまる (あてはまる): to apply (of a rule); to be applicable (of standards, lessons, ideas, etc.); to hold true (e.g. of a description); to fit
-READINGS by rule: none.
+SLIPPERY, with 合う、当てはめる. READINGS by rule: none.
 1 これは君にも[当てはまる]。 | This is true of you, too.
 2 君の言ったことはこのことにも[当てはまる]。 | What you said is also true of this case.
 3 彼が言ったことは彼らに[当てはまる]。 | What he has said is true of them.
 4 それは今、特に[当てはまり]ます。 | That's especially true right now.
 5 このことは子どもだけでなく大人にも[当てはまる]。 | This is true of adults as well as of children.
+6 このことは学生に[当てはまる]。 | This is true of students.
+7 これは多くの場合に[当てはまる]。 | This is true in a large number of cases.
+8 この意見は貴方に[当てはまら]ない。 | This remark is not applicable to you.
 
 ## 予想外 (よそうがい): unexpected; unforeseen; strange
 READINGS by rule: あんがい、よぞうがい、よそがい.
@@ -1459,11 +1570,15 @@ READINGS by rule: もしょ、もうじょ、もうしょう.
 5 そうなのですね。そろそろ[猛暑]も疲れてきました。 | I see. I'm starting to get tired of this intense heat.
 
 ## とっく: a long time ago
+SLIPPERY, with すでに.
 1 君は[とっく]にここにいなきゃいけないはずだ。 | It's about time you got here!
 2 もう[とっく]に寝る時間だ。 | It is high time we went to bed.
 3 もう[とっく]に学校へ出かけている時間じゃないの。 | It's high time you left for school, isn't it?
 4 君はもう[とっく]に出発していなければならない時間だ。 | It's high time you got going.
 5 皿は[とっく]に洗ったよ。 | I washed the dishes long ago.
+6 無駄使いは、[とっく]にやめていてよいころだ。 | It's high time you stopped wasting your money.
+7 [とっく]にたべました！ | I had breakfast ages ago!
+8 知らない人の話なのに、[とっく]にもう分かってた。 | It was the story of someone I don't know, and yet I had long since understood.
 
 ## 食卓 (しょくたく): dining table
 READINGS by rule: わしょく、しょうくたく、しょぐたく.
@@ -1482,7 +1597,7 @@ READINGS by rule: どぐ、とく.
 5 だれかがスープの中に[毒]を入れたと彼は思った。 | He thought someone had put poison in his soup.
 
 ## ニコニコ: with a friendly grin; smilingly
-CHOOSE.
+SLIPPERY, with にっこり.
 1 トムは[ニコニコ]だったよ。 | Tom was smiling.
 2 トムとメアリーは[ニコニコ]している。 | Tom and Mary are smiling.
 3 彼女はいつも[にこにこ]している。 | She is always smiling.
@@ -1516,12 +1631,15 @@ READINGS by rule: ぎむ、しむ、きじ.
 5 そこまで大変でもないです。[事務]仕事なので。 | It's not all that tough. It's office work.
 
 ## 念のため (ねんのため): just to make sure; just to be sure; for confirmation
-READINGS by rule: none.
+SLIPPERY, with 一応. READINGS by rule: none.
 1 [念のため]、何か食べておきなさい。 | Have something to eat just in case.
 2 [念のため]に言っとくけど、友達なだけだよ。 | For the record, we're just friends.
 3 [念のため]、お金もちょっとだけ持ってます。 | I also have a bit of money, just in case.
 4 [念のため]傘持って行ったら？ | Just to be on the safe side, why don't you take an umbrella with you?
 5 [念のため]Ｘ線写真をとりましょう。 | Let's take an X-ray just in case.
+6 [念のため]レントゲンを撮りましょう。 | Let's take an X-ray just in case.
+7 [念のため]、味を確認した方がいいかもしれません。 | It might be better to check the taste, just in case.
+8 [念のため]、私から両方にお聞きしてみます。 | I'll check with both just in case.
 
 ## 家系 (かけい): family lineage
 READINGS by rule: かでん、かげい、がけい.
@@ -1532,12 +1650,15 @@ READINGS by rule: かでん、かげい、がけい.
 5 この[家系]は代々弁護士を輩出してきた。 | This family has been turning out lawyers generation after generation.
 
 ## 思い浮かぶ (おもいうかぶ): to occur to; to remind of; to come to mind
-READINGS by rule: none.
+SLIPPERY, with 思いつく、思い出す. READINGS by rule: none.
 1 歯医者の遅刻の言い訳が[思い浮かば]ないんだ。 | I can't come up with a good excuse for being late for the dentist.
 2 解決策は[思い浮かぶ]？ | Does a solution come to mind?
 3 これを言い表す適当な言葉が[思い浮かび]ません。 | The right word for this does not come to me.
 4 [思い浮かば]ないですね | Nothing comes to mind.
 5 おいしいものといっても[思い浮かば]ないですね。 | Even thinking of something tasty, nothing comes to mind.
+6 なんか買ったかもしれませんが、[思い浮かば]ないです。 | I might have bought something, but nothing comes to mind.
+7 その言葉、[思い浮かば]なかった | That word didn't come to mind
+8 特に[思い浮かば]ないです | Nothing really comes to mind.
 
 ## 辛口 (からくち): dry taste (e.g. sake, wine)
 READINGS by rule: くちょう、からぐち、からくぢ.
@@ -1547,7 +1668,7 @@ READINGS by rule: くちょう、からぐち、からくぢ.
 4 そこまで私も詳しくはないけれど、[辛口]な冷が好きです。 | I don't know all that much about it either, but I like it dry and chilled.
 
 ## よっぽど: very; greatly; much; considerably
-CHOOSE.
+SLIPPERY, with よほど、かなり.
 1 [よっぽど]印象に残る事じゃないと覚えてないんだよね。 | Unless it's something fairly impressive, I won't remember it.
 2 [よっぽど]の自信なんだなぁ。 | You have considerable confidence.
 3 掃除って下手な筋トレより[よっぽど]筋力つくよね。 | Sweeping is better than poorly-done weight training for strengthening your muscles.
