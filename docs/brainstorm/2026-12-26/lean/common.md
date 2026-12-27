@@ -3,7 +3,7 @@
 3 私 わたし: I; me [same English as あたし、俺、俺様、僕、我]
 4 なる: to become; to turn into
 5 そう: so; that way; that's right [same English as ああ、あちら、じゃ、そちら、その手、それで]
-6 いう: to say; to call [same English as おっしゃる、呼ぶ、鳴く]
+6 いう: to say; to call [same English as おっしゃる、名づける、呼ぶ、申し上げる、申す、鳴く]
 7 ない: there isn't; not to have
 8 行く いく: to go [same English as いでる、参る]
 9 それ: that; it [same English as あの、あれ、その、その方; no clear sentence]
@@ -24,7 +24,7 @@
 24 彼女 かのじょ: she; her [same English as あいつ、あの人、こいつ、そいつ]
 25 やる: to do; to give (to a pet, a plant or somebody younger) [same English as いたす、しゃる、する、なさる、行う]
 26 今 いま: now; the present time; just now [same English as いざ、さて、今回]
-27 人 ひと: person; people [same English as 人々、人たち、人物、者]
+27 人 ひと: person; people [same English as 人々、人たち、人物、方々、者]
 28 何 なに: what [same English as なん、何事]
 29 良い よい: good; fine, OK [same English as いい、よろしい]
 30 本当 ほんとう: true, real; the truth
@@ -32,7 +32,7 @@
 32 すごい: amazing; great, terrific (for something bad too) [same English as すっごい]
 33 さん: Mr; Mrs; Miss [adverb or the like]
 34 聞く きく: to hear; to listen; to ask
-35 最近 さいきん: recently; lately; these days [same English as こないだ]
+35 最近 さいきん: recently; lately; these days [same English as こないだ、近頃]
 36 何か なにか: something; somehow [same English as なぜか]
 37 はい: yes; that is correct [same English as うん、ええ、ん; adverb or the like]
 38 俺 おれ: I; me [same English as あたし、俺様、僕、我、私]
@@ -48,11 +48,11 @@
 48 今日 きょう: today; this day [same English as 本日]
 49 知る しる: to find out, get to know; to know (as 知っている)
 50 多い おおい: many; numerous; a lot
-51 ところ: place; point, part [same English as 位置、場、場所]
+51 ところ: place; point, part [same English as ざ、位置、場、場所、箇所]
 52 出る でる: to go out, leave; to come out, appear
 53 ちょっと: a little; a moment [same English as 少々、少し]
 54 作る つくる: to make; to cook [same English as なす]
-55 どう: how [same English as いかが、どうして、どうやって]
+55 どう: how [same English as いかが、いかに、どうして、どうやって]
 56 時間 じかん: time [same English as 手間、時、時期、期、際]
 57 これ: this; this one [same English as この; no clear sentence]
 58 あまり: not very, not much (with a negative); too much [same English as すぎ]
@@ -63,7 +63,7 @@
 63 あと: after, later; the rest; more (あと五分, five more minutes)
 64 なるほど: I see; that's right!; indeed [same English as ふむ; adverb or the like]
 65 家 いえ: house; home; family [same English as 住まい、家庭]
-66 ああ: ah; oh; yes (I see) [same English as あっ、いや、おお、ほう; adverb or the like]
+66 ああ: ah; oh; yes (I see) [same English as あっ、いや、おお、おっ、ほう、ほほう; adverb or the like]
 67 まだ: still; not yet (with a negative) [same English as まだまだ、今でも]
 68 前 まえ: in front; before, ago
 69 子供 こども: child; children [same English as お子さん、子、子たち、子供たち]
@@ -72,7 +72,7 @@
 72 楽しい たのしい: enjoyable; fun; pleasant
 73 大変 たいへん: hard, tough; terrible; very [same English as きつい、恐ろしい]
 74 飲む のむ: to drink; to take (medicine) [same English as 召し上がる、食らう]
-75 方 ほう: direction; side, the one (of two) [same English as 方向]
+75 方 ほう: direction; side, the one (of two) [same English as 方向、方面]
 76 少し すこし: a little; a bit; a small amount [same English as ちょっと、少々]
 77 私たち わたしたち: we; us [same English as あたしたち、俺達、僕たち、僕ら、我々]
 78 あの: that; those; the [same English as あれ、その、その方、それ、それら]
@@ -80,7 +80,7 @@
 80 ここ: here; this place [same English as こちら]
 81 なん: what; how many (before a counter) [same English as 何、何事]
 82 中 なか: inside; among [same English as うち]
-83 年 ねん: year [same English as 年]
+83 年 ねん: year [same English as 年、級]
 84 そこ: there; that place [same English as あそこ、そちら、その場]
 85 入る はいる: to go in, come in; to join; to fit
 86 笑 わら: LOL; haha [adverb or the like; no clear sentence]
@@ -92,15 +92,15 @@
 92 また: again; also [same English as もう一度、再び]
 93 色々 いろいろ: various; a variety of; all sorts of [same English as いろんな、様々]
 94 考える かんがえる: to think about; to consider
-95 とても: very [same English as ごく、めちゃ、めっちゃ、大、大いに; no clear sentence]
-96 あっ: ah; oh [same English as ああ、いや、おお、ほう; adverb or the like]
+95 とても: very [same English as ごく、めちゃ、めっちゃ、よっぽど、よほど、大、大いに; no clear sentence]
+96 あっ: ah; oh [same English as ああ、いや、おお、おっ、ほう、ほほう; adverb or the like]
 97 面白い おもしろい: interesting; funny; fun [same English as おかしい]
 98 やつ: guy; thing [same English as もの]
-99 いつも: always, usually; usual [same English as 常]
+99 いつも: always, usually; usual [same English as 常、通常]
 100 君 きみ: you [same English as あなた、あんた、貴様]
 101 話 はなし: talk; story; what somebody says [same English as おしゃべり、お話、ストーリー、会話、小説、物語、階]
 102 本 ほん: book
-103 みな: everyone [same English as 皆さん]
+103 みな: everyone [same English as 皆さん、皆様]
 104 つ: counter for things in general (一つ, 二つ) [adverb or the like]
 105 話す はなす: to talk; to speak; to converse [same English as おっしゃる、しゃべる]
 106 一番 いちばん: the most, best; number one
@@ -108,12 +108,12 @@
 108 早い はやい: early; fast [same English as 早め]
 109 夏 なつ: summer
 110 どこ: where
-111 おお: oh; wow [same English as ああ、あっ、いや、ほう; adverb or the like]
+111 おお: oh; wow [same English as ああ、あっ、いや、おっ、ほう、ほほう; adverb or the like]
 112 暑い あつい: hot; warm; sultry [same English as 暖かい]
 113 やっぱり: as I thought; after all; still [same English as やっぱ、やはり]
-114 高い たかい: high, tall; expensive
+114 高い たかい: high, tall; expensive [same English as 高価]
 115 難しい むずかしい: difficult; hard; troublesome [same English as ハード、硬い、苦しい]
-116 すぐ: immediately; at once; right away [same English as 今すぐ、早速]
+116 すぐ: immediately; at once; right away [same English as すぐさま、今すぐ、早速]
 117 一緒 いっしょ: together; the same
 118 彼ら かれら: they; them [same English as それら、奴ら]
 119 気がする きがする: to feel that, have a feeling; to feel like doing
@@ -131,12 +131,12 @@
 131 言葉 ことば: word; words; language [same English as 単語、知らせ、語]
 132 入れる いれる: to put in; to let in; to make (tea, coffee)
 133 昔 むかし: long ago; the old days
-134 車 くるま: car; automobile; vehicle [same English as 自動車]
+134 車 くるま: car; automobile; vehicle [same English as 自動車、車]
 135 日 ひ: day; sun [same English as 太陽、陽]
 136 かわいい: cute; pretty
 137 ただ: just, only; but; free (of charge) [same English as けど、けれど、しかし]
 138 度 ど: time (三度, three times); degree [same English as 程度]
-139 ゲーム: game [same English as 試合]
+139 ゲーム: game [same English as 競技、試合]
 140 こちら: this way; here; this one (polite) [same English as ここ]
 141 会う あう: to meet; to see (somebody)
 142 つく: to stick, be attached; to come with; to come on (of a light)
@@ -151,9 +151,9 @@
 151 手 て: hand
 152 一人 ひとり: one person; alone
 153 全然 ぜんぜん: not at all; totally (casual)
-154 誰 だれ: who [same English as どなた; no clear sentence]
+154 誰 だれ: who [same English as どなた、何者; no clear sentence]
 155 大好き だいすき: liking very much; loving (something or someone); adoring
-156 いや: no [same English as いいえ; adverb or the like]
+156 いや: no [same English as いいえ、いな; adverb or the like]
 157 かかる: to take (time, money); to hang; to come through (of a call) [same English as つる]
 158 さま: Mr, Ms (very polite; for customers, guests and in letters) [adverb or the like]
 159 顔 かお: face; visage; looks
@@ -165,7 +165,7 @@
 165 明日 あした: tomorrow
 166 ちゃん: suffix for familiar person [adverb or the like]
 167 頑張る がんばる: to do your best; to keep at it
-168 部屋 へや: room; chamber [same English as 室、空間]
+168 部屋 へや: room; chamber [same English as スペース、余地、室、空間]
 169 かなり: considerably; fairly; quite [same English as そこそこ]
 170 料理 りょうり: cooking; cookery; cuisine [same English as 調理]
 171 すすめる: to recommend [same English as 推す]
@@ -175,18 +175,18 @@
 175 苦手 にがて: bad at; not to like, to have trouble with [same English as 弱い]
 176 雨 あめ: rain
 177 毎日 まいにち: every day; daily [same English as 日々、日常]
-178 予定 よてい: plans; arrangement; schedule
-179 朝 あさ: morning
+178 予定 よてい: plans; arrangement; schedule [same English as 整理]
+179 朝 あさ: morning [same English as 午前]
 180 全く まったく: completely; not at all (with a negative); really! [same English as すっかり]
-181 感じる かんじる: to feel; to sense; to experience [same English as 思う、触る]
-182 先生 せんせい: teacher; doctor [same English as 医者、教師]
+181 感じる かんじる: to feel; to sense; to experience [same English as 察する、思う、触る]
+182 先生 せんせい: teacher; doctor [same English as お医者さん、医者、教師]
 183 二人 ふたり: two persons; two people; pair
-184 変わる かわる: to change; to be different, strange [same English as 変える]
+184 変わる かわる: to change; to be different, strange [same English as 変える、移す]
 185 住む すむ: to live (of humans); to reside; to inhabit
 186 気になる きになる: to be on one's mind, bother one; to be curious about
 187 何も なにも: nothing, not anything (with a negative) [adverb or the like]
 188 待つ まつ: to wait
-189 勉強 べんきょう: study [same English as 研究]
+189 勉強 べんきょう: study [same English as 学習、研究]
 190 特に とくに: particularly; especially; in particular
 191 子 こ: child; girl, boy [same English as お子さん、子供]
 192 たまに: occasionally; once in a while; now and then [same English as 時々]
@@ -195,25 +195,25 @@
 195 こんな: this sort of; this kind of; like this [same English as こういう]
 196 猫 ねこ: cat (esp. the domestic cat, Felis catus); feline
 197 問題 もんだい: problem; question (in a test)
-198 友達 ともだち: friend; companion [same English as お友達、友人、味方]
+198 友達 ともだち: friend; companion [same English as お友達、友人、味方、知人]
 199 帰る かえる: to return; to come home; to go home [same English as 戻す]
 200 時 とき: when; time [same English as いつ、手間、時期、時間、期、際]
 201 強い つよい: strong; good at [same English as 得意]
 202 普通 ふつう: normal, usual; usually [same English as 普段]
-203 大きい おおきい: big; loud [same English as おお、でかい、大、大きな]
-204 もっと: (some) more; even more; longer [same English as さらに、なおさら]
-205 教える おしえる: to teach; to tell [same English as 告げる]
+203 大きい おおきい: big; loud [same English as おお、でかい、大、大きな、派手]
+204 もっと: (some) more; even more; longer [same English as いっそう、さらに、なおさら]
+205 教える おしえる: to teach; to tell [same English as 告げる、申し上げる、言い聞かせる]
 206 いつ: when [same English as 時]
 207 夜 よる: night; evening [same English as 晩]
 208 ぜひ: please do; really (want to)
 209 体 からだ: body [same English as 身、身体]
 210 出す だす: to take out; to hand in; to send [same English as 取り出す]
 211 さすが: that's just like you, impressive; as you'd expect; even
-212 場所 ばしょ: place; location; spot [same English as ところ、位置、場]
-213 起きる おきる: to get up; to wake up; to happen [same English as 目が覚める、目覚める]
+212 場所 ばしょ: place; location; spot [same English as ざ、ところ、位置、場、箇所]
+213 起きる おきる: to get up; to wake up; to happen [same English as 目が覚める、目を覚ます、目覚める]
 214 長い ながい: long (distance, length)
 215 忘れる わすれる: to forget; to forget about; to fail to remember
-216 新しい あたらしい: new; novel; fresh [same English as 小説、新、新た、新鮮]
+216 新しい あたらしい: new; novel; fresh [same English as 初、小説、新、新た、新鮮]
 217 書く かく: to write
 218 くん: Mr (for boys, and for men younger than you) [adverb or the like]
 219 嬉しい うれしい: happy; glad; pleased [same English as 幸せ]
@@ -225,7 +225,7 @@
 225 だめ: no good; mustn't; no!
 226 犬 いぬ: dog (Canis (lupus) familiaris); canine
 227 すべて: everything, all
-228 味 あじ: flavor; flavour; taste [same English as 味付け]
+228 味 あじ: flavor; flavour; taste [same English as 味付け、風味]
 229 楽しむ たのしむ: to enjoy; to take pleasure in; to have a good time
 230 気 き: feeling; mind; care, attention [same English as 感、感じ、感情、気味、気持ち、精神]
 231 学校 がっこう: school [same English as 学園]
@@ -234,13 +234,13 @@
 234 今度 こんど: next time; this time [same English as 今回]
 235 絶対 ぜったい: definitely, absolutely; never (with a negative)
 236 今年 ことし: this year
-237 世界 せかい: the world; society; the universe [same English as 世の中、社会]
+237 世界 せかい: the world; society; the universe [same English as 世の中、世間、社会]
 238 嫌 いや: unpleasant; not to want, to hate [same English as 気持ち悪い]
-239 家族 かぞく: family
+239 家族 かぞく: family [same English as ファミリー]
 240 え: eh?, what? [adverb or the like]
-241 いいえ: no [same English as いや; adverb or the like]
+241 いいえ: no [same English as いな、いや; adverb or the like]
 242 そちら: that way; there; you (polite) [same English as あそこ、あちら、そう、そこ、その場、その手]
-243 力 ちから: strength, power; ability [same English as 才能、能力]
+243 力 ちから: strength, power; ability [same English as 性能、才能、能力]
 244 笑う わらう: to laugh; to smile [same English as 微笑む]
 245 飼う かう: to keep (a pet or other animal); to have; to own [same English as ある、持つ]
 246 上 うえ: on, on top; above, up
@@ -255,9 +255,9 @@
 255 声 こえ: voice
 256 素敵 すてき: lovely; wonderful; charming [same English as 可愛らしい、素晴らしい]
 257 テレビ: television; TV
-258 簡単 かんたん: simple; easy; uncomplicated [same English as シンプル、単純、地味、手軽、楽]
-259 中 ちゅう: during, while (勉強中, studying); medium
-260 小さい ちいさい: small; little; tiny [same English as 小さな、少ない、幼い、細かい]
+258 簡単 かんたん: simple; easy; uncomplicated [same English as ゆったり、シンプル、単純、地味、容易、手軽、楽]
+259 中 ちゅう: during, while (勉強中, studying); medium [same English as 並み]
+260 小さい ちいさい: small; little; tiny [same English as ちっちゃい、小さな、少ない、幼い、細かい]
 261 男 おとこ: man; male [same English as マン、男性]
 262 探す さがす: to look for [same English as 求める]
 263 以上 いじょう: or more, over; more than; that's all
@@ -276,18 +276,18 @@
 276 始める はじめる: to start; to begin; to commence [same English as 始まる]
 277 うまい: good at, skilful; tasty [same English as 上手]
 278 月 がつ: month (of the year)
-279 次 つぎ: next; following; subsequent
+279 次 つぎ: next; following; subsequent [same English as 次]
 280 困る こまる: to be in trouble, not know what to do; to be a problem
 281 頭 あたま: head
-282 最初 さいしょ: first; the beginning [same English as 第一]
+282 最初 さいしょ: first; the beginning [same English as 初、第一]
 283 調べる しらべる: to look up; to check, investigate
-284 ご飯 ごはん: rice; meal
+284 ご飯 ごはん: rice; meal [same English as 粉]
 285 普段 ふだん: usually; everyday [same English as 日々、日常、普通]
 286 大事 だいじ: important; precious [same English as 大切、貴重、重要]
-287 心配 しんぱい: worry; concern; anxiety
-288 全部 ぜんぶ: all; entire; whole [same English as あらゆる、すっかり、全、皆さん]
+287 心配 しんぱい: worry; concern; anxiety [same English as 関心]
+288 全部 ぜんぶ: all; entire; whole [same English as あらゆる、すっかり、そっくり、全、皆さん]
 289 多分 たぶん: probably, maybe
-290 過ごす すごす: to spend (time); to pass; to lead (a life)
+290 過ごす すごす: to spend (time); to pass; to lead (a life) [same English as 通り過ぎる]
 291 あはは: a-ha-ha (laughing loudly) [adverb or the like]
 292 円 えん: yen (currency of Japan)
 293 無理 むり: impossible; unreasonable; overdoing it [same English as 不可能、無茶]
@@ -295,25 +295,25 @@
 295 降る ふる: to fall (of rain, snow, ash, etc.); to come down [same English as 下がる]
 296 紅 くれない: deep red [same English as 真っ赤]
 297 増える ふえる: to increase; to multiply [same English as 増す、増やす]
-298 趣味 しゅみ: hobby; taste [same English as 好み]
+298 趣味 しゅみ: hobby; taste [same English as 好み、風味]
 299 安い やすい: cheap; inexpensive
 300 遊ぶ あそぶ: to play; to hang out, have fun
 301 きっと: surely, I'm sure
-302 空 そら: sky; the air; the heavens
+302 空 そら: sky; the air; the heavens [same English as スカイ、天]
 303 動画 どうが: video (esp. digital); video clip; clip
 304 うん: yes; yeah; uh huh [same English as ええ、はい、ん; adverb or the like]
 305 へぇ: oh, yes?; really? [adverb or the like]
 306 というか: or rather, I mean [adverb or the like]
-307 お店 おみせ: store; shop; establishment [same English as 屋、店]
+307 お店 おみせ: store; shop; establishment [same English as ショップ、屋、店、店舗]
 308 やはり: as I thought; after all; still [same English as やっぱ、やっぱり]
 309 我々 われわれ: we [same English as あたしたち、俺達、僕たち、僕ら、私たち]
 310 お前 おまえ: you (rough, or to somebody close)
 311 冬 ふゆ: winter
 312 音楽 おんがく: music
-313 海 うみ: sea; ocean; waters
+313 海 うみ: sea; ocean; waters [same English as シー]
 314 楽しみ たのしみ: looking forward to it; pleasure, fun
-315 漫画 まんが: cartoon; comic; comic strip
-316 涼しい すずしい: cool; refreshing
+315 漫画 まんが: cartoon; comic; comic strip [same English as お笑い]
+316 涼しい すずしい: cool; refreshing [same English as 爽やか]
 317 いっぱい: full; a lot; a cup of, a glass of [same English as がっつり]
 318 やめる: to stop, quit; to give up on
 319 日 にち: day (after a number)
@@ -324,7 +324,7 @@
 324 便利 べんり: convenient; handy; useful
 325 じゃ: well then; so; bye then [same English as ああ、そう、それで; adverb or the like]
 326 意味 いみ: meaning; significance; sense [same English as わけ]
-327 友人 ゆうじん: friend [same English as お友達、友達、味方]
+327 友人 ゆうじん: friend [same English as お友達、友達、味方、知人]
 328 人間 にんげん: human being; human; person
 329 秋 あき: autumn; fall
 330 コーヒー: coffee
@@ -336,12 +336,12 @@
 336 気をつける きをつける: to be careful, watch out
 337 決める きめる: to decide
 338 心 こころ: heart, mind
-339 水 みず: water [same English as 水分]
+339 水 みず: water [same English as お水、水分]
 340 夢 ゆめ: dream
 341 走る はしる: to run
 342 あげる: to give; to raise, lift
 343 姿 すがた: figure; form; shape [same English as 格好]
-344 最後 さいご: last; the end
+344 最後 さいご: last; the end [same English as 最終]
 345 信じる しんじる: to believe; to believe in; to place trust in
 346 合う あう: to fit, match, suit; to do to each other (after a verb)
 347 以外 いがい: excluding; except (for); apart from
@@ -357,7 +357,7 @@
 357 関係 かんけい: relation; relationship; connection [same English as 仲、親戚、関連]
 358 もし: if
 359 アニメ: animation; animated film; animated cartoon
-360 意外 いがい: unexpected; surprising; unanticipated
+360 意外 いがい: unexpected; surprising; unanticipated [same English as 予想外]
 361 上がる あがる: to go up, rise
 362 置く おく: to put; to leave (somewhere)
 363 ちょうど: exactly, just; just right [same English as まさに]
@@ -365,14 +365,14 @@
 365 父 ちち: father [same English as おやっさん、お父さま、お父さん、父親]
 366 ドラマ: (non-documentary) television series; TV drama; teledrama
 367 びっくり: to be surprised; to be amazed; to be frightened [same English as 呆れる、驚く]
-368 実際 じっさい: actually, in fact; reality [same English as 現実、真実]
-369 母 はは: mother [same English as お母さん、お母様、母様、母親]
+368 実際 じっさい: actually, in fact; reality [same English as 現実、真、真実]
+369 母 はは: mother [same English as お母さん、お母様、マザー、母さん、母様、母親]
 370 分 ぶん: part, share; amount [same English as 数、程度、量]
 371 パン: bread
 372 相手 あいて: the other person; partner; opponent [same English as もう一人]
 373 これから: from now on; after this [same English as この後、今後; adverb or the like]
 374 嫌い きらい: to dislike, hate
-375 呼ぶ よぶ: to call; to call over, invite [same English as いう、鳴く]
+375 呼ぶ よぶ: to call; to call over, invite [same English as いう、名づける、鳴く]
 376 若い わかい: young; youthful
 377 気づく きづく: to notice; to realize; to realise [same English as 気がつく、見かける]
 378 誰か だれか: someone; somebody
@@ -387,22 +387,22 @@
 387 見つける みつける: to find
 388 曲 きょく: song, piece of music
 389 驚く おどろく: to be surprised; to be taken aback; to be amazed [same English as びっくり]
-390 大きな おおきな: big; large; great [same English as おお、でかい、大、大きい]
+390 大きな おおきな: big; large; great [same English as おお、でかい、メジャー、大、大きい、大型]
 391 いくら: how much; however much (with ても)
-392 少ない すくない: few; little; small (amount) [same English as 小さい、小さな、幼い]
+392 少ない すくない: few; little; small (amount) [same English as ちっちゃい、小さい、小さな、幼い、若干]
 393 それでも: but (still); and yet; nevertheless [same English as しかも; adverb or the like]
 394 思い出す おもいだす: to remember, recall
 395 派 は: group, faction; -person (猫派, a cat person)
-396 痛い いたい: painful; sore [same English as 苦しい]
+396 痛い いたい: painful; sore [same English as 切ない、苦しい]
 397 得意 とくい: good at; proud [same English as 強い]
-398 音 おと: sound; noise
-399 めっちゃ: extremely; very; really [same English as ごく、とても、めちゃ、大、大いに、最も]
+398 音 おと: sound; noise [same English as 騒音]
+399 めっちゃ: extremely; very; really [same English as ごく、とても、めちゃ、よっぽど、よほど、大、大いに、最も]
 400 疲れる つかれる: to get tired; to tire; to get fatigued
 401 頼む たのむ: to ask (a favour); to order
 402 いろんな: various; a variety of; all sorts of [same English as 様々、色々]
 403 生きる いきる: to live, be alive
 404 続く つづく: to go on, continue; to last
-405 食べ物 たべもの: food [same English as 食]
+405 食べ物 たべもの: food [same English as 食、食品、食料]
 406 会社 かいしゃ: company; corporation; firm [same English as 社、連中]
 407 的 てき: -ic, -al, -like (makes an adjective of a noun)
 408 甘い あまい: sweet; too soft, too easy on [same English as 可愛らしい]
@@ -417,7 +417,7 @@
 417 女の子 おんなのこ: girl; young woman [same English as 女子、娘、少女]
 418 ひどい: awful, terrible; cruel
 419 国 くに: country; home country
-420 理由 りゆう: reason; grounds; pretext [same English as わけ]
+420 理由 りゆう: reason; grounds; pretext [same English as わけ、故]
 421 すぎる: to pass, go past; too (much), after a verb or an adjective
 422 いやいや: no!; no no!; no, not at all [adverb or the like]
 423 ゆっくり: slowly; without hurrying, at your leisure
@@ -429,15 +429,15 @@
 429 あれ: huh?, oh? [adverb or the like]
 430 娘 むすめ: daughter; girl [same English as 女の子、女子、娘さん、少女]
 431 そのまま: as it is, without changing anything
-432 お酒 おさけ: alcohol; sake [same English as 酒]
+432 お酒 おさけ: alcohol; sake [same English as アルコール、酒]
 433 電話 でんわ: phone; phone call
-434 服 ふく: clothes (esp. Western clothes); clothing; dress
+434 服 ふく: clothes (esp. Western clothes); clothing; dress [same English as 衣装]
 435 そうそう: oh yes, that's right; that often, that easily (with a negative)
 436 逆 ぎゃく: the opposite, the other way round
 437 済む すむ: to be finished; to do without, get away with (すみません, sorry, excuse me)
 438 大人 おとな: adult; grown-up
-439 楽 らく: easy; comfortable [same English as 手軽、気楽、簡単]
-440 しっかり: firmly; properly, well; reliable
+439 楽 らく: easy; comfortable [same English as ゆったり、容易、手軽、気楽、簡単]
+440 しっかり: firmly; properly, well; reliable [same English as 断然]
 441 なんとか: somehow, one way or another; something or other [adverb or the like]
 442 学生 がくせい: student (esp. a university student)
 443 笑顔 えがお: smiling face; smile [same English as 笑み]
@@ -447,14 +447,14 @@
 447 すみません: I'm sorry; excuse me; thank you (for your trouble) [same English as ごめんなさい、失礼; adverb or the like]
 448 結婚 けっこん: marriage
 449 まず: first, to start with
-450 わあ: wow!; oh!; eek! [same English as あら; adverb or the like]
+450 わあ: wow!; oh!; eek! [same English as あら、おや; adverb or the like]
 451 素晴らしい すばらしい: wonderful; splendid; magnificent [same English as 立派、素敵、見事]
 452 生活 せいかつ: life, living
 453 お腹 おなか: belly; abdomen; stomach
 454 もちろん: of course; certainly; naturally [same English as ぜひぜひ、まさしく、当然]
 455 今まで いままで: until now; till now; up to now
-456 どうして: why; how [same English as いかが、どう、どうやって、なぜ、なんで]
-457 種類 しゅるい: variety; kind; type [same English as 種、親切]
+456 どうして: why; how [same English as いかが、いかに、どう、どうやって、なぜ、なんで]
+457 種類 しゅるい: variety; kind; type [same English as 種、親切、類]
 458 山 やま: mountain; hill [same English as 丘]
 459 お: oh! (expression of slight surprise) [adverb or the like]
 460 向かう むかう: to head for; to face
@@ -464,9 +464,9 @@
 464 女性 じょせい: woman; female [same English as 女、女子]
 465 先 さき: ahead, further on; first, before; the tip
 466 子供たち こどもたち: children; kids [same English as 子たち、子供]
-467 情報 じょうほう: information; news [same English as ねた、ニュース、報告、知らせ、知識]
+467 情報 じょうほう: information; news [same English as ねた、ニュース、便り、報告、知らせ、知識]
 468 息子 むすこ: son [same English as 息子さん、男の子]
-469 買い物 かいもの: shopping; purchased goods
+469 買い物 かいもの: shopping; purchased goods [same English as 買い]
 470 生徒 せいと: pupil; student; schoolchild
 471 十分 じゅうぶん: enough; well, fully
 472 あたり: around, near; about [same English as 大体、約]
@@ -487,15 +487,15 @@
 487 元気 げんき: well, fine; lively, full of energy
 488 多く おおく: many, a lot; most [same English as 最も]
 489 周り まわり: around; the people around you
-490 説明 せつめい: explanation; exposition; description
+490 説明 せつめい: explanation; exposition; description [same English as 解説]
 491 で: at, in; by, with [adverb or the like; no clear sentence]
 492 以前 いぜん: before; ago; in the past
 493 風 かぜ: wind; breeze; draught
 494 手紙 てがみ: letter; note [same English as メモ、字]
-495 理解 りかい: understanding; comprehension; appreciation [same English as 了解]
-496 遅い おそい: slow; late [same English as 徐々]
-497 道 みち: road, street; way [same English as しよう、式、手段、方法、流]
-498 計画 けいかく: plan; project; schedule [same English as プロジェクト]
+495 理解 りかい: understanding; comprehension; appreciation [same English as 了解、把握]
+496 遅い おそい: slow; late [same English as 徐々、遅く]
+497 道 みち: road, street; way [same English as しよう、なり、仕方、式、手段、方法、流]
+498 計画 けいかく: plan; project; schedule [same English as プラン、プロジェクト、企画、案]
 499 スーパー: supermarket
 500 日 か: day of month
 501 ラーメン: ramen; Chinese-style noodles
@@ -512,7 +512,7 @@
 512 慣れる なれる: to get used to
 513 なし: without; none; not OK (casual)
 514 魚 さかな: fish
-515 機会 きかい: chance; opportunity; occasion [same English as きっかけ、チャンス、可能性]
+515 機会 きかい: chance; opportunity; occasion [same English as きっかけ、チャンス、可能性、機]
 516 もらう: to get, receive; to get somebody to (after て)
 517 駅 えき: railway station; train station
 518 こう: like this, this way
@@ -534,20 +534,20 @@
 534 落ちる おちる: to fall; to fail (a test)
 535 授業 じゅぎょう: lesson; class; teaching
 536 完全 かんぜん: perfect; complete [same English as 完璧]
-537 姉 あね: older sister; elder sister [same English as お姉ちゃん、姉さん]
+537 姉 あね: older sister; elder sister [same English as お姉、お姉さん、お姉ちゃん、姉さん]
 538 どれ: which (of three or more)
 539 起こる おこる: to occur; to happen
 540 取れる とれる: to come off; can get
 541 しかも: and what's more; and yet [same English as それでも; adverb or the like]
-542 経験 けいけん: experience
-543 変える かえる: to change; to alter; to transform [same English as 変わる]
+542 経験 けいけん: experience [same English as 慣れ]
+543 変える かえる: to change; to alter; to transform [same English as 変わる、移す]
 544 怒る おこる: to get angry; to get mad; to lose one's temper
 545 そろそろ: soon; before long; any time now [same English as そのうち、まもなく、もうすぐ、やがて、近い]
 546 先輩 せんぱい: senior (at school, work, etc.); superior; elder [same English as 優秀]
 547 止める とめる: to stop (a car, somebody); to park; to turn off
 548 ある: a certain, some
 549 クラス: class (group of students)
-550 店 みせ: store; shop; establishment [same English as お店、屋]
+550 店 みせ: store; shop; establishment [same English as お店、ショップ、屋、店舗]
 551 めちゃくちゃ: really, extremely (casual); a mess; makes no sense
 552 温泉 おんせん: hot spring
 553 あんな: that sort of; that kind of; like that [same English as その手、そんな]
@@ -565,43 +565,43 @@
 565 ネット: the internet; net
 566 優しい やさしい: kind, gentle
 567 準備 じゅんび: preparation; arrangements; getting ready [same English as 用意]
-568 質問 しつもん: question; inquiry; enquiry [same English as 疑問]
+568 質問 しつもん: question; inquiry; enquiry [same English as 疑い、疑問]
 569 落ち着く おちつく: to calm down; to settle down
-570 方法 ほうほう: method; way; manner [same English as しよう、式、手段、流、道]
+570 方法 ほうほう: method; way; manner [same English as しよう、なり、仕方、式、手段、流、道]
 571 減る へる: to decrease (in size or number); to diminish; to abate
 572 むしろ: rather; better; instead
 573 結果 けっか: result
-574 アイス: ice cream; iced
-575 うわ: yikes; oops; eep [same English as おっと; adverb or the like]
+574 アイス: ice cream; iced [same English as アイスクリーム]
+575 うわ: yikes; oops; eep [same English as おっ、おっと; adverb or the like]
 576 こういう: such; this sort of; like this [same English as こんな、そういう]
 577 さっき: a short while ago; a moment ago; just now [same English as 先ほど]
 578 戦う たたかう: to make war (on); to wage war (against); to go to war (with)
 579 送る おくる: to send; to take, see (somebody) home
 580 正直 しょうじき: honest; frank; candid
-581 夫 おっと: husband [same English as 主人、旦那]
+581 夫 おっと: husband [same English as 主人、婿、旦那]
 582 週間 しゅうかん: week [same English as 週]
 583 続ける つづける: to continue; to keep up; to keep on
 584 休み やすみ: holiday, day off; break, rest
 585 いらっしゃる: to be, to come, to go (respectful)
 586 喜ぶ よろこぶ: to be glad, pleased
 587 病気 びょうき: illness (usu. excluding minor ailments, e.g. common cold); disease; sickness
-588 皆さん みなさん: all; everyone; everybody [same English as あらゆる、すっかり、みな、全、全部]
-589 成功 せいこう: success; achievement
+588 皆さん みなさん: all; everyone; everybody [same English as あらゆる、すっかり、そっくり、みな、全、全部、皆様]
+589 成功 せいこう: success; achievement [same English as 達成]
 590 絵 え: picture; drawing; painting
 591 食事 しょくじ: meal (e.g. lunch, dinner)
 592 止まる とまる: to stop [same English as やむ]
 593 バス: bus
 594 大体 だいたい: mostly, roughly; about [same English as あたり、約]
-595 ニュース: news [same English as 情報、知らせ]
+595 ニュース: news [same English as 便り、情報、知らせ]
 596 自転車 じてんしゃ: bicycle; bike
-597 ばか: idiot; stupid
+597 ばか: idiot; stupid [same English as 愚か]
 598 歌う うたう: to sing
 599 気に入る きにいる: to like, be happy with
 600 生まれる うまれる: to be born
 601 軽い かるい: light (not heavy); minor
 602 泳ぐ およぐ: to swim
 603 願う ねがう: to wish; to ask (お願いします, please)
-604 約束 やくそく: promise; plans to meet
+604 約束 やくそく: promise; plans to meet [same English as 見込み]
 605 失敗 しっぱい: failure; mistake; blunder [same English as ミス、誤り、間違い]
 606 ん: yes; yeah; uh huh [same English as うん、ええ、はい; adverb or the like]
 607 後 ご: after
@@ -615,10 +615,10 @@
 615 魔力 まりょく: magical powers; supernatural powers; spell [no clear sentence]
 616 始まる はじまる: to begin; to start; to commence [same English as 始める]
 617 時々 ときどき: sometimes; occasionally; at times [same English as たまに]
-618 答える こたえる: to answer; to reply [same English as 応える]
+618 答える こたえる: to answer; to reply [same English as 応える、応じる]
 619 つい: without meaning to; just (now)
 620 攻撃 こうげき: attack; assault; raid
-621 あら: oh!; ah!; oh no [same English as わあ; adverb or the like]
+621 あら: oh!; ah!; oh no [same English as おや、わあ; adverb or the like]
 622 想像 そうぞう: imagination; supposition; guess
 623 まさか: no way, surely not; I never thought [adverb or the like]
 624 進む すすむ: to go forward; to make progress
@@ -628,7 +628,7 @@
 628 いつか: some day; once, some time ago
 629 こんにちは: hello; good day; good afternoon [adverb or the like]
 630 匂い におい: smell; scent; odour
-631 存在 そんざい: existence; being; presence
+631 存在 そんざい: existence; being; presence [same English as 生命]
 632 変 へん: strange, odd [same English as おかしい]
 633 似る にる: to resemble; to look like; to be like
 634 不思議 ふしぎ: strange, mysterious; wonder [same English as 奇跡]
@@ -638,18 +638,18 @@
 638 流行る はやる: to be popular, be in fashion; to go around (of an illness)
 639 古い ふるい: old
 640 者 もの: person [same English as 人、人物]
-641 値段 ねだん: price; cost [same English as 価格]
+641 値段 ねだん: price; cost [same English as 価格、費用]
 642 お仕事 おしごと: work; job; labor [same English as 仕事、作業、職]
 643 必ず かならず: always; without exception; necessarily [same English as しょっちゅう]
 644 確認 かくにん: confirmation; verification; validation
 645 川 かわ: river; stream [same English as 流れ]
 646 お互い おたがい: each other; one another [same English as 互い]
-647 着く つく: to arrive at; to reach [same English as 届く]
-648 よろしくお願いします よろしくおねがいします: thank you (in advance, for what you're asking); nice to meet you [same English as よろしく; adverb or the like]
+647 着く つく: to arrive at; to reach [same English as 及ぶ、届く、達する]
+648 よろしくお願いします よろしくおねがいします: thank you (in advance, for what you're asking); nice to meet you [same English as よろしく、初めまして; adverb or the like]
 649 手伝う てつだう: to help; to assist; to aid [same English as 助ける]
 650 いただける: can receive; could you (ていただけますか, very polite)
 651 途中 とちゅう: on the way; en route
-652 お母さん おかあさん: mother; mom; mum [same English as お母様、母、母様、母親]
+652 お母さん おかあさん: mother; mom; mum [same English as お母様、マザー、母、母さん、母様、母親]
 653 色 いろ: colour; color; hue
 654 きつい: hard, tough; tight; strong, harsh [same English as 大変]
 655 面倒 めんどう: a bother, a pain; care (面倒を見る, look after)
@@ -676,7 +676,7 @@
 676 安心 あんしん: peace of mind; relief; (sense of) security
 677 ふふふ: ha ha ha; hee hee hee [adverb or the like]
 678 用 よう: something to do, business; for (子供用, for children)
-679 さらに: even more; further, also [same English as なおさら、もっと]
+679 さらに: even more; further, also [same English as いっそう、なおさら、もっと]
 680 花 はな: flower; blossom; bloom
 681 一応 いちおう: just in case; more or less, for what it's worth
 682 迷う まよう: to get lost; not to be able to decide [same English as 悩む]
@@ -690,7 +690,7 @@
 690 ほぼ: almost, nearly; roughly
 691 飛ぶ とぶ: to fly; to jump
 692 離れる はなれる: to leave, move away from; to be apart, far from
-693 作品 さくひん: work (e.g. book, film, painting, composition); piece; production
+693 作品 さくひん: work (e.g. book, film, painting, composition); piece; production [same English as 作]
 694 少年 しょうねん: boy [same English as 男の子、男子]
 695 周囲 しゅうい: surroundings; environs [same English as 環境]
 696 この前 このまえ: the other day, last time
@@ -716,14 +716,14 @@
 716 助ける たすける: to help; to save [same English as 手伝う、救う]
 717 ありがとう: thank you; thanks [same English as ありがとうございました、ありがとうございます、お礼、感謝; adverb or the like]
 718 木 き: tree; wood
-719 人たち ひとたち: people [same English as 人、人々]
-720 小さな ちいさな: small; little; tiny [same English as 小さい、少ない、幼い、細かい]
+719 人たち ひとたち: people [same English as 人、人々、方々]
+720 小さな ちいさな: small; little; tiny [same English as ちっちゃい、小さい、少ない、幼い、細かい]
 721 ありがたい: grateful; that's a help [same English as 助かる]
-722 地域 ちいき: area; region; district [same English as 地方、辺]
+722 地域 ちいき: area; region; district [same English as エリア、地方、辺]
 723 捨てる すてる: to throw away; to cast away; to dump
 724 月 つき: moon; month
 725 瞬間 しゅんかん: moment, instant
-726 わけ: reason; meaning; it doesn't mean that (わけではない) [same English as 意味、理由]
+726 わけ: reason; meaning; it doesn't mean that (わけではない) [same English as 意味、故、理由]
 727 行動 こうどう: action; conduct; behaviour [same English as アクション、活動]
 728 まるで: just like, as if; completely, not at all (with a negative)
 729 卵 たまご: egg
@@ -743,12 +743,12 @@
 743 決して けっして: (not) ever; (not) by any means; (not) in the least [same English as 一度も]
 744 教室 きょうしつ: classroom; class, lessons
 745 気がつく きがつく: to notice [same English as 気づく、見かける]
-746 いや: no, well; oh [same English as ああ、あっ、おお、ほう; adverb or the like]
+746 いや: no, well; oh [same English as ああ、あっ、おお、おっ、ほう、ほほう; adverb or the like]
 747 魔王 まおう: Satan; the Devil; the Prince of Darkness
 748 注意 ちゅうい: care, being careful; telling off, warning
 749 冷たい つめたい: cold (to the touch); chilly; icy
-750 練習 れんしゅう: practice; training; drill [same English as トレーニング、訓練]
-751 人々 ひとびと: people; men and women [same English as 人、人たち]
+750 練習 れんしゅう: practice; training; drill [same English as トレーニング、慣れ、訓練]
+751 人々 ひとびと: people; men and women [same English as 人、人たち、方々、男女]
 752 許す ゆるす: to forgive; to allow
 753 状態 じょうたい: state; condition; situation [same English as 具合、条件、都合]
 754 思い出 おもいで: memories; recollections; reminiscence
@@ -767,7 +767,7 @@
 767 学ぶ まなぶ: to learn; to study; to take lessons in [same English as 覚える]
 768 お菓子 おかし: confections; sweets; candy [same English as 甘いもの]
 769 求める もとめる: to ask for, want; to look for [same English as 探す]
-770 大 だい: big; very; large (size) [same English as おお、ごく、でかい、とても、めちゃ、めっちゃ、大いに、大きい、大きな]
+770 大 だい: big; very; large (size) [same English as おお、ごく、でかい、とても、めちゃ、めっちゃ、よっぽど、よほど、大いに、大きい、大きな]
 771 回る まわる: to turn, spin; to go round
 772 自由 じゆう: free; freedom
 773 通う かよう: to go to (school, work); to go regularly
@@ -778,29 +778,29 @@
 778 意識 いしき: consciousness
 779 静か しずか: quiet [same English as おとなしい、穏やか]
 780 描く えがく: to draw; to paint; to sketch [same English as 塗る、引っ張る]
-781 試合 しあい: match; game; bout [same English as ゲーム]
+781 試合 しあい: match; game; bout [same English as ゲーム、競技]
 782 恥ずかしい はずかしい: embarrassing; embarrassed; ashamed
 783 美しい うつくしい: beautiful
-784 点 てん: point; mark (in a test)
+784 点 てん: point; mark (in a test) [same English as 箇所]
 785 内容 ないよう: contents; content; substance [same English as 中身]
 786 小説 しょうせつ: novel; story; (work of) fiction [same English as お話、ストーリー、新しい、物語、話、階]
 787 伝える つたえる: to convey; to report; to transmit
 788 気持ちいい きもちいい: feels good, nice
-789 妻 つま: wife [same English as 奥さん]
+789 妻 つま: wife [same English as 奥さん、奥様]
 790 けれど: but; however; although [same English as けど、しかし、ただ; adverb or the like]
 791 パソコン: personal computer; PC
 792 おかしい: strange, odd; funny [same English as 変、面白い]
 793 静音 せいおん: low noise (of a machine, appliance, etc.); silent (device) [no clear sentence]
 794 宿題 しゅくだい: homework; assignment
 795 量 りょう: quantity; amount; volume [same English as 分、数、程度]
-796 田舎 いなか: the countryside; hometown
+796 田舎 いなか: the countryside; hometown [same English as 故郷]
 797 まだまだ: still; still a long way to go [same English as まだ、今でも]
 798 深い ふかい: deep (hole, forest, snow, etc.)
 799 レベル: level; standard; grade
 800 空気 くうき: air; mood, atmosphere
 801 午後 ごご: afternoon; p.m.
 802 チョコ: chocolate [same English as チョコレート]
-803 数 かず: number; amount [same English as 分、番、程度、量]
+803 数 かず: number; amount [same English as 分、号、番、番号、程度、量]
 804 飛行機 ひこうき: airplane; aeroplane; plane
 805 チーズ: cheese
 806 雰囲気 ふんいき: atmosphere; mood; ambience [same English as 気分]
@@ -816,29 +816,29 @@
 816 隣 となり: next to; next door; neighbour
 817 立てる たてる: to stand (something) up; to make (a plan, a noise)
 818 育てる そだてる: to raise; to rear; to bring up
-819 雅 みやび: refinement; elegance; grace [no clear sentence]
+819 雅 みやび: refinement; elegance; grace [same English as 品; no clear sentence]
 820 一瞬 いっしゅん: an instant; for a moment [same English as あっという間]
-821 両親 りょうしん: parents; both parents [same English as 親]
+821 両親 りょうしん: parents; both parents [same English as ご両親、親]
 822 匹 ひき: counter for small animals [adverb or the like]
-823 重い おもい: heavy; serious [same English as 真剣、真面目]
+823 重い おもい: heavy; serious [same English as 深刻、真剣、真面目]
 824 向ける むける: to point, turn towards
 825 失礼 しつれい: rude; excuse me [same English as すみません]
 826 近所 きんじょ: neighbourhood; neighborhood; vicinity [same English as 近く]
-827 灯 あかり: light [same English as 光]
+827 灯 あかり: light [same English as ライト、光]
 828 愛する あいする: to love [same English as 好く]
 829 竜 りゅう: dragon (esp. a Chinese dragon)
 830 一日 いちにち: one day
 831 基本 きほん: basics; fundamentals; basis
-832 医者 いしゃ: doctor; physician [same English as 先生]
+832 医者 いしゃ: doctor; physician [same English as お医者さん、先生]
 833 利用 りよう: use; utilization; utilisation [same English as 使用]
 834 借りる かりる: to borrow; to rent
-835 見つかる みつかる: to be found; to be discovered
+835 見つかる みつかる: to be found; to be discovered [same English as 見当たる]
 836 風 ふう: style, way; -style (和風, Japanese-style)
 837 努力 どりょく: effort; exertion; endeavour
 838 腕 うで: arm
 839 チーム: team
 840 見かける みかける: to (happen to) see; to notice; to catch sight of [same English as 気がつく、気づく]
-841 可能性 かのうせい: possibility; chance; likelihood [same English as きっかけ、チャンス、機会]
+841 可能性 かのうせい: possibility; chance; likelihood [same English as きっかけ、チャンス、機、機会]
 842 元々 もともと: originally, from the start
 843 こちらこそ: no, thank you; me too (I should be the one to say it) [adverb or the like]
 844 不安 ふあん: anxiety; uneasiness; worry
@@ -851,7 +851,7 @@
 851 弱い よわい: weak; bad at [same English as 苦手]
 852 失う うしなう: to lose [same English as 落とす、逃す]
 853 事実 じじつ: fact, truth; in fact
-854 起こす おこす: to wake (somebody) up; to cause; to pick up
+854 起こす おこす: to wake (somebody) up; to cause; to pick up [same English as 引き起こす]
 855 頷く うなずく: to nod; to bow one's head in assent; to agree
 856 日本語 にほんご: Japanese (language)
 857 振る ふる: to wave, shake; to turn (somebody) down
@@ -873,14 +873,14 @@
 873 足りる たりる: to be enough
 874 急ぐ いそぐ: to hurry; to rush; to hasten [same English as 慌てる]
 875 形 かたち: shape, form
-876 目的 もくてき: purpose; goal; aim [same English as 目標]
-877 いかが: how; in what way; how about [same English as どう、どうして、どうやって]
+876 目的 もくてき: purpose; goal; aim [same English as 目標、目的地]
+877 いかが: how; in what way; how about [same English as いかに、どう、どうして、どうやって]
 878 大地 だいち: earth; ground; the solid earth [same English as 地、地球、地面]
-879 どうやって: how; in what way; by what means [same English as いかが、どう、どうして; adverb or the like]
+879 どうやって: how; in what way; by what means [same English as いかが、いかに、どう、どうして; adverb or the like]
 880 タバコ: cigarette; tobacco
 881 恐らく おそらく: probably; (most) likely; in all likelihood
-882 旦那 だんな: husband; master [same English as 主人、夫]
-883 席 せき: seat [same English as 椅子]
+882 旦那 だんな: husband; master [same English as 主人、夫、婿]
+883 席 せき: seat [same English as ざ、椅子]
 884 男の子 おとこのこ: boy; son; baby boy [same English as 少年、息子、息子さん、男子]
 885 寿司 すし: sushi; range of dishes made with vinegared rice combined with fish, vegetables, egg, etc.
 886 後ろ うしろ: back; behind; rear [same English as 背、背後、裏]
@@ -888,7 +888,7 @@
 888 野球 やきゅう: baseball
 889 登る のぼる: to go up, climb
 890 どうやら: it looks like, apparently
-891 戦争 せんそう: war [same English as 戦い]
+891 戦争 せんそう: war [same English as 戦、戦い]
 892 習う ならう: to take lessons in; to be taught; to learn (from a teacher)
 893 殺す ころす: to kill; to slay; to murder
 894 集まる あつまる: to gather; to collect; to assemble [same English as たまる、拾う、揃える、集める]
@@ -906,13 +906,13 @@
 906 今朝 けさ: this morning
 907 虫 むし: insect, bug
 908 お疲れ様 おつかれさま: thanks for your work; well done; see you [adverb or the like]
-909 届く とどく: to arrive, be delivered; to reach [same English as 着く]
+909 届く とどく: to arrive, be delivered; to reach [same English as 及ぶ、着く、達する]
 910 枚 まい: counter for flat things (paper, plates, shirts) [adverb or the like]
 911 打つ うつ: to hit; to type, send (a message) [same English as 叩く、当たる、当てる、殴る]
-912 払う はらう: to pay
-913 番 ばん: number; one's turn [same English as 数]
-914 とにかく: anyway; in any case [same English as ともかく]
-915 光 ひかり: light [same English as 灯]
+912 払う はらう: to pay [same English as 支払う]
+913 番 ばん: number; one's turn [same English as 号、数、番号]
+914 とにかく: anyway; in any case [same English as ともかく、なにせ]
+915 光 ひかり: light [same English as ライト、灯]
 916 内 ない: within, inside [adverb or the like]
 917 メニュー: menu [same English as 献立]
 918 高校 こうこう: senior high school; high school
@@ -930,7 +930,7 @@
 930 マジ: seriously, really (casual)
 931 女 おんな: woman; female [same English as 女子、女性]
 932 参加 さんか: participation; joining; entry
-933 対策 たいさく: measure; step; countermeasure [same English as 歩]
+933 対策 たいさく: measure; step; countermeasure [same English as 歩、段階]
 934 休日 きゅうじつ: holiday; day off [same English as お休み、休暇]
 935 どのくらい: how much, how long, how far [same English as どれくらい]
 936 ドル: dollar
@@ -943,9 +943,9 @@
 943 赤い あかい: red; crimson; scarlet [same English as 赤]
 944 プール: (swimming) pool
 945 パスタ: pasta
-946 それとも: or; or else [adverb or the like; no clear sentence]
+946 それとも: or; or else [same English as もしくは; adverb or the like; no clear sentence]
 947 動き うごき: movement; move; motion [same English as 移動、運動]
-948 尋ねる たずねる: to ask [same English as 伺う]
+948 尋ねる たずねる: to ask [same English as 伺う、問う、招く]
 949 小学生 しょうがくせい: elementary school student; primary school student; grade school student
 950 やってくる: to come, turn up
 951 洗う あらう: to wash; to cleanse; to rinse
@@ -954,23 +954,23 @@
 954 連絡 れんらく: getting in touch, contact
 955 一気に いっきに: in one go; suddenly [same English as いきなり、ふと、突然]
 956 ライブ: live (broadcasting, music, etc.)
-957 主人 しゅじん: husband; owner; master [same English as 夫、旦那]
+957 主人 しゅじん: husband; owner; master [same English as 夫、婿、持ち主、旦那]
 958 晴れる はれる: to clear up, be sunny
 959 陽 ひ: sun; sunshine; sunlight [same English as 太陽、日]
 960 横 よこ: side, next to; sideways
 961 先日 せんじつ: the other day; a few days ago [same English as こないだ、この間]
-962 距離 きょり: distance; range; interval
+962 距離 きょり: distance; range; interval [same English as レンジ]
 963 ごめんなさい: I'm sorry; my apologies; excuse me [same English as すみません; adverb or the like]
 964 流れる ながれる: to flow; to be played (of music)
-965 我が家 わがや: one's house; one's home; one's family [same English as 自宅]
+965 我が家 わがや: one's house; one's home; one's family [same English as うち、自宅]
 966 夕飯 ゆうはん: evening meal; dinner; supper [same English as 夕食、夜ご飯、晩御飯]
-967 命 いのち: life [same English as 生]
+967 命 いのち: life [same English as 生、生命]
 968 サッカー: soccer; (association) football
 969 あの人 あのひと: he; she; that person [same English as あいつ、こいつ、この人、そいつ、彼、彼女]
 970 箱 はこ: box; case; chest [same English as 場合]
 971 用意 ようい: preparation; arrangements; provision [same English as 準備]
 972 癒す いやす: to heal; to cure; to satisfy (e.g. hunger, thirst)
-973 年 とし: year; age [same English as 年、年齢]
+973 年 とし: year; age [same English as 年、年代、年齢、級]
 974 ペット: pet
 975 感動 かんどう: being deeply moved emotionally; excitement; passion [same English as テンション、興奮]
 976 今夜 こんや: this evening; tonight [same English as 今晩]
@@ -984,14 +984,14 @@
 984 そうめん: sōmen; fine white noodles
 985 肩 かた: shoulder
 986 庭 にわ: garden; yard; courtyard
-987 自宅 じたく: one's home; one's house [same English as 我が家]
+987 自宅 じたく: one's home; one's house [same English as うち、我が家]
 988 反応 はんのう: reaction; response
 989 もう一度 もういちど: once more; again [same English as また、再び]
 990 実 じつ: truth (実は, actually)
 991 亡くなる なくなる: to die; to pass away [same English as 死ぬ]
 992 すっごい: amazing; so, really [same English as すごい]
 993 いきなり: abruptly; suddenly; all of a sudden [same English as ふと、一気に、突然]
-994 きっかけ: chance; start; opportunity [same English as チャンス、初め、可能性、機会、開始]
+994 きっかけ: chance; start; opportunity [same English as スタート、チャンス、初め、可能性、機、機会、開始]
 995 りんご: apple (fruit)
 996 部活 ぶかつ: club activities; extracurricular activities
 997 トマト: tomato (Solanum lycopersicum)
@@ -999,30 +999,30 @@
 999 イベント: event [same English as 事件、行事]
 1000 随分 ずいぶん: very, a lot (more than you'd think)
 1001 よろしい: good; OK; all right [same English as いい、良い、ＯＫ]
-1002 屋 や: shop; the person who runs it [same English as お店、店; adverb or the like]
+1002 屋 や: shop; the person who runs it [same English as お店、ショップ、店、店舗; adverb or the like]
 1003 くださる: to give (me; respectful); please (ください)
-1004 兄 あに: older brother; elder brother [same English as あにき、にいさま]
+1004 兄 あに: older brother; elder brother [same English as あにき、お兄さん、にいさま]
 1005 身 み: body; oneself [same English as 体、自ら、自分、自分自身、自身、身体]
 1006 残す のこす: to leave (behind, for later)
 1007 お盆 おぼん: Obon (the August holiday for one's ancestors); tray
 1008 鳥 とり: bird; chicken [same English as チキン]
 1009 つまり: in other words, that is
-1010 答え こたえ: answer; reply; response [same English as 返事]
+1010 答え こたえ: answer; reply; response [same English as 回答、返事、返答]
 1011 時計 とけい: clock; watch; timepiece
 1012 激しい はげしい: violent, intense
-1013 研究 けんきゅう: research; study; investigation [same English as 勉強]
+1013 研究 けんきゅう: research; study; investigation [same English as 勉強、学習]
 1014 未来 みらい: (distant) future
 1015 感 かん: feeling; sensation; emotion [same English as 感じ、感情、感覚、気、気味、気持ち]
 1016 消す けす: to turn off; to erase; to put out
 1017 学園長 がくえんちょう: headmaster; principal; dean [same English as メイン]
-1018 新 しん: new; neo- [same English as 新しい、新た、新鮮; adverb or the like]
+1018 新 しん: new; neo- [same English as 初、新しい、新た、新鮮; adverb or the like]
 1019 ついつい: unintentionally; unconsciously; by mistake [no clear sentence]
 1020 太る ふとる: to put on weight; to gain weight; to grow fat
 1021 敵 てき: enemy; opponent
-1022 扉 とびら: door; gate; opening [same English as ドア]
+1022 扉 とびら: door; gate; opening [same English as ドア、門]
 1023 余裕 よゆう: time, money or room to spare; easy (casual)
 1024 様子 ようす: how things are; look, appearance
-1025 並ぶ ならぶ: to line up; to stand in a line
+1025 並ぶ ならぶ: to line up; to stand in a line [same English as 並べる]
 1026 余計 よけい: extra, unnecessary; all the more
 1027 苦労 くろう: trouble, hardship
 1028 あの: say; well; um [same English as えっと、さて、まあ、よく; adverb or the like]
@@ -1031,20 +1031,20 @@
 1031 せっかく: when you've gone to the trouble; a rare chance
 1032 構う かまう: to mind, care (構わない, I don't mind); to pay attention to
 1033 撮る とる: to take (a photograph)
-1034 好み このみ: liking; taste; fancy [same English as 趣味]
+1034 好み このみ: liking; taste; fancy [same English as 趣味、風味]
 1035 認める みとめる: to admit; to recognize, accept
 1036 自体 じたい: itself
 1037 集める あつめる: to gather; to collect; to assemble [same English as たまる、拾う、揃える、集まる]
-1038 アプリ: app; application [same English as 使用、活用]
+1038 アプリ: app; application [same English as 使用、活用、申請]
 1039 仲間 なかま: friend, one of us; group
 1040 香り かおり: aroma; fragrance; scent
 1041 倒す たおす: to knock down; to beat, defeat
 1042 ぜひぜひ: certainly; by all means [same English as まさしく、もちろん]
 1043 いたす: to do [same English as しゃる、する、なさる、やる、行う; no clear sentence]
 1044 ワイン: wine
-1045 親切 しんせつ: kind; gentle; considerate [same English as おとなしい、種、種類]
+1045 親切 しんせつ: kind; gentle; considerate [same English as おとなしい、種、種類、類]
 1046 噂 うわさ: rumour; rumor; report
-1047 危ない あぶない: dangerous; look out!
+1047 危ない あぶない: dangerous; look out! [same English as 危うい]
 1048 パパ: dad; daddy; papa [same English as おやっさん、お父さん]
 1049 できるだけ: as much as one can; as much as possible; if at all possible
 1050 来週 らいしゅう: next week
@@ -1066,19 +1066,19 @@
 1066 タイミング: timing
 1067 机 つくえ: desk
 1068 貸す かす: to lend; to loan
-1069 母親 ははおや: mother [same English as お母さん、お母様、母、母様]
+1069 母親 ははおや: mother [same English as お母さん、お母様、マザー、母、母さん、母様]
 1070 現れる あらわれる: to appear; to come in sight; to become visible
 1071 お弁当 おべんとう: bento; Japanese box lunch [same English as 弁当]
 1072 地元 じもと: home area; home town
 1073 週 しゅう: week [same English as 週間]
 1074 なぜか: somehow; for some reason; without knowing why [same English as 何か]
-1075 戦い たたかい: battle; war; fight [same English as 戦争、戦闘]
+1075 戦い たたかい: battle; war; fight [same English as バトル、戦、戦争、戦闘]
 1076 例えば たとえば: for example; for instance; e.g.
 1077 髪 かみ: hair (on the head) [same English as 髪の毛]
 1078 このまま: as is; as it is; as things are [adverb or the like]
 1079 番組 ばんぐみ: program (e.g. TV); programme
 1080 最も もっとも: most; extremely [same English as めちゃ、めっちゃ、多く]
-1081 よろしく: nice to meet you; please, thanks (for something you're asking); say hello to [same English as よろしくお願いします]
+1081 よろしく: nice to meet you; please, thanks (for something you're asking); say hello to [same English as よろしくお願いします、初めまして]
 1082 夕食 ゆうしょく: evening meal; dinner [same English as 夕飯、夜ご飯、晩御飯]
 1083 降りる おりる: to get off; to go down [same English as 下がる]
 1084 家事 かじ: housework; domestic chores
@@ -1088,7 +1088,7 @@
 1088 図書館 としょかん: library
 1089 かく: to scratch; to sweat (汗をかく)
 1090 クーラー: air conditioner [same English as エアコン]
-1091 すっかり: all; completely; totally [same English as あらゆる、全、全く、全部、皆さん]
+1091 すっかり: all; completely; totally [same English as あらゆる、そっくり、全、全く、全部、皆さん]
 1092 半 はん: half; half past [same English as 半分]
 1093 白鷺 しらさぎ: heron with all-white plumage (incl. egrets); white heron
 1094 納得 なっとく: being satisfied that it makes sense (納得する, to accept)
@@ -1097,7 +1097,7 @@
 1097 熱い あつい: hot (to the touch)
 1098 牛乳 ぎゅうにゅう: (cow's) milk
 1099 映画館 えいがかん: movie theatre; movie theater; cinema
-1100 壊れる こわれる: to be broken; to break; to fall apart [same English as 割れる、壊す、折る、折れる]
+1100 壊れる こわれる: to be broken; to break; to fall apart [same English as いかれる、割れる、壊す、折る、折れる]
 1101 もうすぐ: soon; shortly; before long [same English as そのうち、そろそろ、まもなく、近い]
 1102 冷凍 れいとう: freezing; cold storage; refrigeration
 1103 警察 けいさつ: police
@@ -1119,16 +1119,16 @@
 1119 過去 かこ: the past
 1120 外食 がいしょく: eating out; dining out
 1121 チェック: check (checking something); check pattern
-1122 購入 こうにゅう: purchase; buying
+1122 購入 こうにゅう: purchase; buying [same English as 買い]
 1123 星座 せいざ: constellation
 1124 付き合う つきあう: to go out with, date; to go along with (somebody)
-1125 もしかして: perhaps; possibly; maybe [same English as もしかしたら]
+1125 もしかして: perhaps; possibly; maybe [same English as ひょっと、もしかしたら]
 1126 隠す かくす: to hide; to conceal [same English as 覆う、隠れる]
-1127 常 つね: always (常に); usual [same English as いつも]
+1127 常 つね: always (常に); usual [same English as いつも、通常]
 1128 麺 めん: noodles [same English as 麺類]
 1129 皐月 さつき: fifth month of the old calendar; satsuki azalea [no clear sentence]
 1130 白い しろい: white [same English as 白]
-1131 提案 ていあん: proposal; proposition; suggestion
+1131 提案 ていあん: proposal; proposition; suggestion [same English as 申し出]
 1132 カフェ: café; cafe; coffeehouse
 1133 硬い かたい: hard; solid; tough [same English as ハード、難しい]
 1134 印象 いんしょう: impression
@@ -1140,9 +1140,9 @@
 1140 先週 せんしゅう: last week; the week before
 1141 喧嘩 けんか: quarrel; brawl; fight
 1142 おはよう: good morning [adverb or the like]
-1143 特別 とくべつ: special
+1143 特別 とくべつ: special [same English as 特殊]
 1144 平気 へいき: fine, not bothered; calm [same English as 穏やか]
-1145 成長 せいちょう: growth; development; growing up [same English as 展開、開発]
+1145 成長 せいちょう: growth; development; growing up [same English as 展開、発展、開発]
 1146 さっぱり: refreshed; light (of taste); not at all (with a negative)
 1147 朝食 ちょうしょく: breakfast [same English as 朝ごはん]
 1148 下がる さがる: to come down; to go down; to fall [same English as 降りる、降る]
@@ -1151,14 +1151,14 @@
 1151 のんびり: relaxed, taking it easy
 1152 倒れる たおれる: to fall over; to collapse [same English as 崩れる、転ぶ]
 1153 朝ごはん あさごはん: breakfast [same English as 朝食]
-1154 原因 げんいん: cause; origin; source
-1155 触れる ふれる: to touch; to touch on, mention [same English as いじる、触る]
+1154 原因 げんいん: cause; origin; source [same English as 始まり]
+1155 触れる ふれる: to touch; to touch on, mention [same English as いじる、接する、触る]
 1156 ベッド: bed
 1157 調子 ちょうし: condition, how things are going; tone
-1158 側 がわ: side (of something, or taking someone's side); part
+1158 側 がわ: side (of something, or taking someone's side); part [same English as 役割]
 1159 予約 よやく: reservation; appointment; booking
-1160 あにき: elder brother; big brother [same English as 兄]
-1161 ほう: oh; ho; exclamation of surprise, admiration, etc. [same English as ああ、あっ、いや、おお; adverb or the like]
+1160 あにき: elder brother; big brother [same English as お兄さん、兄]
+1161 ほう: oh; ho; exclamation of surprise, admiration, etc. [same English as ああ、あっ、いや、おお、おっ、ほほう; adverb or the like]
 1162 バイト: part-time job; side job [same English as アルバイト]
 1163 癖 くせ: habit; even though (くせに, a complaint) [same English as 習慣]
 1164 出身 しゅっしん: one's origin (e.g. city, country, parentage, school)
@@ -1168,10 +1168,10 @@
 1168 代 だい: cost, charge (電気代); generation; twenties, thirties... (二十代) [same English as 世代]
 1169 部 ぶ: club (at school); department; part
 1170 鍵 かぎ: key
-1171 落とす おとす: to drop; to lose [same English as 失う、逃す]
-1172 明るい あかるい: bright; cheerful
+1171 落とす おとす: to drop; to lose [same English as こぼす、失う、逃す]
+1172 明るい あかるい: bright; cheerful [same English as 頭がいい]
 1173 狙う ねらう: to aim at (with a weapon, etc.)
-1174 能力 のうりょく: ability; faculty [same English as 力、才能]
+1174 能力 のうりょく: ability; faculty [same English as 力、性能、才能]
 1175 流す ながす: to drain; to pour; to run
 1176 読書 どくしょ: reading (books)
 1177 ははあ: aha! [adverb or the like]
@@ -1184,22 +1184,22 @@
 1184 筋トレ きんトレ: strength training; resistance training; muscle-building
 1185 勝手 かって: doing as one likes, without asking
 1186 自身 じしん: (one's) self; oneself; yourself [same English as 自ら、自分、自分自身、身]
-1187 会議 かいぎ: meeting; conference; session [same English as 会、会合、出会い]
+1187 会議 かいぎ: meeting; conference; session [same English as ミーティング、会、会合、出会い]
 1188 低い ひくい: low; short (in height)
-1189 年齢 ねんれい: age; years [same English as 年]
+1189 年齢 ねんれい: age; years [same English as 年、年代]
 1190 動かす うごかす: to move; to shift; to stir [same English as 動く]
 1191 スープ: (Western) soup
-1192 めんどくさい: bothersome; tiresome; bother to do
+1192 めんどくさい: bothersome; tiresome; bother to do [same English as 億劫]
 1193 部分 ぶぶん: portion; section; part
 1194 泊まる とまる: to stay at (e.g. hotel)
 1195 これら: these
 1196 夕方 ゆうがた: early evening (usu. from 3pm to 6pm); dusk
 1197 んん: hm; um [adverb or the like; no clear sentence]
-1198 職場 しょくば: one's post; place of work; workplace
+1198 職場 しょくば: one's post; place of work; workplace [same English as 部署]
 1199 杯 はい: counter for cupfuls and bowlfuls [no clear sentence]
 1200 バイク: motorbike
 1201 桜 さくら: cherry tree; cherry blossom; sakura
-1202 触る さわる: to touch; to feel; to handle [same English as いじる、思う、感じる、触れる]
+1202 触る さわる: to touch; to feel; to handle [same English as いじる、思う、感じる、接する、触れる]
 1203 うまくいく: to go well, work out
 1204 歴史 れきし: history
 1205 ようやく: finally, at last [same English as やっと]
@@ -1216,7 +1216,7 @@
 1216 とも: both, together with (共に); including (after a noun)
 1217 都会 とかい: city [same English as 市、都市]
 1218 追う おう: to chase; to run after; to pursue [same English as 追いかける]
-1219 お姉ちゃん おねえちゃん: older sister [same English as 姉、姉さん]
+1219 お姉ちゃん おねえちゃん: older sister [same English as お姉さん、姉、姉さん]
 1220 果物 くだもの: fruit [same English as フルーツ]
 1221 餃子 ギョーザ: gyoza; pot sticker; crescent-shaped pan-fried dumplings stuffed with minced pork and vegetables
 1222 楽器 がっき: musical instrument
@@ -1226,24 +1226,24 @@
 1226 解決 かいけつ: settlement; solution; resolution
 1227 将来 しょうらい: future; (future) prospects
 1228 二人とも ふたりとも: both (people); the two of them
-1229 メンバー: member; participant; attendee
+1229 メンバー: member; participant; attendee [same English as 会員]
 1230 半分 はんぶん: half [same English as 半]
 1231 邪魔 じゃま: in the way; to visit (お邪魔します)
 1232 なくす: to lose (something)
 1233 年間 ねんかん: (period of) a year
-1234 椅子 いす: chair; seat; stool [same English as 席]
+1234 椅子 いす: chair; seat; stool [same English as ざ、席]
 1235 旅 たび: travel; trip; journey [same English as 旅行、遠出]
 1236 当時 とうじ: at that time; in those days
 1237 必死 ひっし: desperate, with all your might
 1238 価値 かち: value; worth; merit [same English as 価格、質]
 1239 傘 かさ: umbrella; parasol
 1240 森 もり: forest
-1241 船 ふね: ship; boat; watercraft
+1241 船 ふね: ship; boat; watercraft [same English as ボート]
 1242 移動 いどう: movement; transfer; migration [same English as 動き、運動]
 1243 黙る だまる: to be silent; to say nothing
 1244 血 ち: blood
 1245 運ぶ はこぶ: to carry; to transport; to move
-1246 浮かぶ うかぶ: to float; to come to mind [same English as 浮かべる]
+1246 浮かぶ うかぶ: to float; to come to mind [same English as 浮かべる、浮く]
 1247 紅茶 こうちゃ: black tea
 1248 熱 ねつ: fever; heat
 1249 地面 じめん: ground; earth's surface [same English as 地、大地]
@@ -1252,14 +1252,14 @@
 1252 キロ: kilo-; 1000 [adverb or the like]
 1253 あり: OK, acceptable (casual); there being
 1254 被害 ひがい: (suffering) damage; injury; harm [same English as 傷、怪我]
-1255 作業 さぎょう: work; operation; task [same English as お仕事、仕事、操作、職]
+1255 作業 さぎょう: work; operation; task [same English as お仕事、仕事、手術、操作、職]
 1256 適当 てきとう: suitable; careless, any old how
 1257 何より なにより: above anything else; above all; more than anything
 1258 思いつく おもいつく: to think of; to hit upon; to come into one's mind
-1259 知り合い しりあい: acquaintance
+1259 知り合い しりあい: acquaintance [same English as 知人]
 1260 他人 たにん: another person; other people; others
-1261 初め はじめ: beginning; start; outset [same English as きっかけ、開始]
-1262 風邪 かぜ: (common) cold; influenza; flu
+1261 初め はじめ: beginning; start; outset [same English as きっかけ、スタート、始まり、開始]
+1262 風邪 かぜ: (common) cold; influenza; flu [same English as インフルエンザ]
 1263 えっ: huh?; what?; eh! [same English as はあ; adverb or the like]
 1264 カメラ: camera
 1265 さあ: come on, right; well, I don't know [adverb or the like]
@@ -1280,13 +1280,13 @@
 1280 ほら: look!; see!; here! [adverb or the like]
 1281 スキー: skiing
 1282 ピザ: pizza
-1283 ついに: finally; in the end; at last [same English as やがて]
+1283 ついに: finally; in the end; at last [same English as とうとう、やがて]
 1284 食欲 しょくよく: appetite (for food)
-1285 浮かべる うかべる: to float; to set afloat; to launch [same English as 浮かぶ]
+1285 浮かべる うかべる: to float; to set afloat; to launch [same English as 浮かぶ、浮く]
 1286 サイズ: size
 1287 地震 じしん: earthquake
 1288 本人 ほんにん: the person in question; the person themselves; said person
-1289 妙 みょう: strange; weird; odd
+1289 妙 みょう: strange; weird; odd [same English as 奇妙]
 1290 ファン: fan; enthusiast; lover (of)
 1291 望む のぞむ: to desire; to want; to wish for
 1292 広がる ひろがる: to spread (out); to extend; to stretch [same English as 広げる]
@@ -1295,7 +1295,7 @@
 1295 迎える むかえる: to go and meet, pick up; to welcome
 1296 褒める ほめる: to praise; to commend; to compliment
 1297 祈る いのる: to pray; to say a prayer; to say grace
-1298 景色 けしき: scenery; scene; landscape [same English as シーン、光景、風景]
+1298 景色 けしき: scenery; scene; landscape [same English as シーン、光景、場面、風景]
 1299 遠く とおく: far away; distant place; a (great) distance [same English as はるか]
 1300 直す なおす: to fix, repair; to correct
 1301 反対 はんたい: opposition; resistance; antagonism [same English as 抵抗]
@@ -1317,11 +1317,11 @@
 1317 明らか あきらか: clear, obvious
 1318 緊張 きんちょう: tension; strain; nervousness [same English as ストレス]
 1319 その場 そのば: there; the spot; the place [same English as あそこ、そこ、そちら]
-1320 めちゃ: very; extremely; so [same English as ごく、とても、めっちゃ、大、大いに、最も; no clear sentence]
+1320 めちゃ: very; extremely; so [same English as ごく、とても、めっちゃ、よっぽど、よほど、大、大いに、最も; no clear sentence]
 1321 責任 せきにん: duty; responsibility (incl. supervision of staff) [same English as 義務]
 1322 後悔 こうかい: regret; repentance; remorse
 1323 床 ゆか: floor
-1324 耐える たえる: to bear; to stand; to endure [same English as たまる]
+1324 耐える たえる: to bear; to stand; to endure [same English as たまる、堪える、負う]
 1325 発見 はっけん: discovery; detection; finding
 1326 切れる きれる: to run out; to break, be cut; to snap, lose your temper [same English as なくなる]
 1327 紙 かみ: paper [same English as レポート]
@@ -1335,16 +1335,16 @@
 1335 かき氷 かきごおり: shaved ice (usually served with flavored simple syrup); Italian ice; snow cone
 1336 性格 せいかく: character (of a person); personality; disposition [same English as キャラクター]
 1337 ストレス: stress (mental or physical); strain [same English as 緊張]
-1338 壊す こわす: to break; to destroy; to demolish [same English as 割れる、壊れる、崩す、折る、折れる]
+1338 壊す こわす: to break; to destroy; to demolish [same English as いかれる、割れる、壊れる、崩す、折る、折れる]
 1339 在宅 ざいたく: being at home; being in
-1340 体力 たいりょく: physical strength; power; stamina [same English as 威力]
+1340 体力 たいりょく: physical strength; power; stamina [same English as パワー、力、威力]
 1341 掴む つかむ: to seize; to catch; to grasp [same English as 受け止める、捉える、捕まえる]
 1342 そば: beside, near
-1343 戦闘 せんとう: battle; fight; combat [same English as 戦い]
+1343 戦闘 せんとう: battle; fight; combat [same English as バトル、争い、戦、戦い]
 1344 検索 けんさく: looking up (e.g. a word in a dictionary); search (e.g. on the Internet); retrieval (of information)
 1345 存じる ぞんじる: to know; to be aware (of); to be acquainted (with)
 1346 抜く ぬく: to pull out; to leave out
-1347 希望 きぼう: hope; wish; aspiration [same English as 意思、願い]
+1347 希望 きぼう: hope; wish; aspiration [same English as 意思、望み、見込み、願い]
 1348 キャラ: (fictional) character
 1349 本格的 ほんかくてき: genuine; real; authentic [same English as リアル]
 1350 お家 おいえ: noble family; lord's family; master's family
@@ -1356,18 +1356,18 @@
 1356 僕ら ぼくら: we; us [same English as あたしたち、俺達、僕たち、我々、私たち]
 1357 生 なま: raw; uncooked; fresh
 1358 奥 おく: the back, the inside
-1359 痛み いたみ: pain
+1359 痛み いたみ: pain [same English as 苦痛]
 1360 帰省 きせい: homecoming; returning home [same English as 帰宅]
 1361 さ: -ness (高さ, height); you know (at the end of a sentence) [adverb or the like]
-1362 光景 こうけい: scene; spectacle; sight [same English as シーン、景色、風景]
+1362 光景 こうけい: scene; spectacle; sight [same English as シーン、場面、景色、風景]
 1363 よし: alright; all right; right on [adverb or the like]
 1364 帽子 ぼうし: hat; cap
-1365 誘う さそう: to invite; to ask (someone to do); to call (for) [same English as 声をかける]
+1365 誘う さそう: to invite; to ask (someone to do); to call (for) [same English as 声をかける、招く]
 1366 言語 げんご: language
 1367 砂糖 さとう: sugar
-1368 早速 さっそく: at once; immediately; without delay [same English as すぐ、今すぐ]
-1369 伺う うかがう: to visit; to ask; to hear (humble) [same English as 尋ねる、訪ねる、訪れる]
-1370 知識 ちしき: knowledge; information [same English as ねた、報告、情報]
+1368 早速 さっそく: at once; immediately; without delay [same English as すぐ、すぐさま、今すぐ]
+1369 伺う うかがう: to visit; to ask; to hear (humble) [same English as 問う、尋ねる、招く、訪ねる、訪れる]
+1370 知識 ちしき: knowledge; information [same English as ねた、報告、情報、承知]
 1371 今後 こんご: from now on; hereafter [same English as これから]
 1372 繋がる つながる: to be connected
 1373 あの子 あのこ: that child; that kid; that boy
@@ -1376,17 +1376,17 @@
 1376 立ち上がる たちあがる: to stand up
 1377 従う したがう: to follow, obey
 1378 わくわく: to be excited; to be nervous; to be thrilled
-1379 にいさま: older brother [same English as 兄]
+1379 にいさま: older brother [same English as お兄さん、兄]
 1380 変化 へんか: change; variation; alteration [same English as 変更、差]
 1381 必須 ひっす: indispensable; essential; requisite [same English as 重要]
-1382 愛 あい: love; affection; care
+1382 愛 あい: love; affection; care [same English as 恋愛、愛情]
 1383 選手 せんしゅ: player (of a sport); athlete; team member
 1384 早起き はやおき: getting up early; early rising
 1385 アマ: amateur
 1386 少なくとも すくなくとも: at least [same English as せめて]
 1387 定番 ていばん: standard item; usual thing; (a) classic
 1388 太陽 たいよう: Sun [same English as 日、陽]
-1389 生 せい: life; living [same English as 命]
+1389 生 せい: life; living [same English as 命、生命]
 1390 微妙 びみょう: not great, iffy (casual); subtle
 1391 叫ぶ さけぶ: to shout; to cry (out); to scream
 1392 ソース: sauce
@@ -1395,7 +1395,7 @@
 1395 ため: for, for the good of; because of
 1396 小学校 しょうがっこう: primary school; elementary school; grade school
 1397 大した たいした: considerable; great; important [same English as 偉大、最高]
-1398 外す はずす: to remove; to take off; to detach
+1398 外す はずす: to remove; to take off; to detach [same English as 除く]
 1399 幸い さいわい: luckily; lucky [same English as ラッキー]
 1400 ビル: multi-floor building; multi-storey building
 1401 腰 こし: lower back; waist; hips
@@ -1412,45 +1412,45 @@
 1412 ぎりぎり: just barely; only just; at the very limit
 1413 よる: to depend on (によって); to be due to, be based on
 1414 参考 さんこう: reference; consultation [same English as 相談]
-1415 返事 へんじ: reply; answer; response [same English as 答え]
+1415 返事 へんじ: reply; answer; response [same English as 回答、答え、返答]
 1416 けど: but; however; although [same English as けれど、しかし、ただ; adverb or the like]
 1417 しゃる: to do [same English as いたす、する、なさる、やる、行う; no clear sentence]
 1418 馬 うま: horse
 1419 死 し: death
 1420 ごと: each; every [same English as あらゆる、それぞれ、各]
-1421 対応 たいおう: dealing with; support [same English as 処理]
-1422 知らせ しらせ: news; word; tidings [same English as ニュース、単語、情報、言葉、語]
-1423 サイト: website; site
-1424 紹介 しょうかい: introduction; presentation; referral
-1425 ワンピース: dress
+1421 対応 たいおう: dealing with; support [same English as サポート、処理、対処]
+1422 知らせ しらせ: news; word; tidings [same English as ニュース、便り、単語、情報、言葉、語]
+1423 サイト: website; site [same English as 拠点]
+1424 紹介 しょうかい: introduction; presentation; referral [same English as 導入]
+1425 ワンピース: dress [same English as 服装]
 1426 武器 ぶき: weapon; arms; ordnance [same English as 兵器]
-1427 現実 げんじつ: reality; actuality; hard fact [same English as 実際、真実]
+1427 現実 げんじつ: reality; actuality; hard fact [same English as 実際、真、真実]
 1428 教師 きょうし: teacher; instructor [same English as 先生]
 1429 伸ばす のばす: to make longer, grow (hair); to stretch out
 1430 あんた: you [same English as あなた、君、貴様]
-1431 技術 ぎじゅつ: technology; skill [same English as こつ]
+1431 技術 ぎじゅつ: technology; skill [same English as こつ、スキル]
 1432 たまる: to collect; to gather; to save [same English as 拾う、揃える、集まる、集める]
 1433 ラジオ: radio
 1434 奪う うばう: to take (by force); to take away; to snatch
 1435 台 だい: counter for cars and machines; stand, platform
 1436 スイーツ: sweets (desserts, candy, etc.)
-1437 賛成 さんせい: approval; agreement; support [same English as 同意、許可]
-1438 プレゼント: present; gift
+1437 賛成 さんせい: approval; agreement; support [same English as 一致、同意、許可]
+1438 プレゼント: present; gift [same English as 贈り物]
 1439 否定 ひてい: denial; negation; repudiation
 1440 晩御飯 ばんごはん: dinner; evening meal [same English as 夕食、夕飯、夜ご飯]
-1441 食 しょく: food; foodstuff [same English as 食べ物、食材]
+1441 食 しょく: food; foodstuff [same English as 食べ物、食品、食料、食材]
 1442 機械 きかい: machine; mechanism
 1443 ウンウン: uh-huh; mm-hmm [adverb or the like]
 1444 布団 ふとん: futon; Japanese bedding consisting of a mattress and a duvet
-1445 手軽 てがる: easy; simple; informal [same English as シンプル、単純、地味、楽、簡単]
+1445 手軽 てがる: easy; simple; informal [same English as ゆったり、シンプル、単純、地味、容易、楽、簡単]
 1446 洗濯 せんたく: washing; laundry [same English as 洗濯物]
 1447 ご覧 ごらん: (please) try to [adverb or the like]
 1448 それほど: to that degree; to that extent; that much
 1449 指 ゆび: finger; toe; digit
-1450 うるさい: noisy; shut up!; annoying
+1450 うるさい: noisy; shut up!; annoying [same English as 騒がしい]
 1451 中止 ちゅうし: interruption; discontinuance; suspension [no clear sentence]
 1452 毎回 まいかい: every time; each round
-1453 健康的 けんこうてき: hygienic; healthy; healthful
+1453 健康的 けんこうてき: hygienic; healthy; healthful [same English as ヘルシー]
 1454 機能 きのう: function; facility; faculty [same English as 施設、行事]
 1455 息 いき: breath
 1456 花火 はなび: fireworks
@@ -1462,13 +1462,13 @@
 1462 高校生 こうこうせい: senior high school student
 1463 一人暮らし ひとりぐらし: living by oneself; living alone
 1464 鳴る なる: to sound; to ring; to resound
-1465 あらゆる: all; every [same English as ごと、すっかり、全、全部、各、皆さん]
+1465 あらゆる: all; every [same English as ごと、すっかり、そっくり、全、全部、各、皆さん]
 1466 驚き おどろき: surprise; astonishment; wonder
 1467 ポケモン: Pokémon
 1468 黒い くろい: black [same English as ブラック、黒]
 1469 押す おす: to push, press
 1470 大量 たいりょう: large quantity; massive (quantity); mass (e.g. mass production, mass transit, mass destruction)
-1471 青 あお: blue; azure [same English as 青い]
+1471 青 あお: blue; azure [same English as ブルー、青い]
 1472 兵器 へいき: arms; weapon; ordnance [same English as 武器]
 1473 アレルギー: allergy
 1474 ああ: like that; so [same English as じゃ、そう、そういう、それで、そんな]
@@ -1480,14 +1480,14 @@
 1480 昼ご飯 ひるごはん: lunch; midday meal [same English as お昼、ランチ、昼食]
 1481 たとえ: even if; no matter (what); if
 1482 帰宅 きたく: returning home; going home; coming home [same English as 帰省]
-1483 似合う にあう: to suit; to match; to become [same English as 向く、揃う]
+1483 似合う にあう: to suit; to match; to become [same English as かなう、向く、揃う]
 1484 襲う おそう: to attack; to assail; to make an assault
 1485 住まい すまい: dwelling; house; residence [same English as 家]
 1486 平和 へいわ: peace; harmony
 1487 まくる: to turn up; to roll up (e.g. sleeves)
 1488 オンライン: online
 1489 渡る わたる: to cross
-1490 叩く たたく: to strike; to hit; to beat [same English as 当たる、当てる、打つ、殴る]
+1490 叩く たたく: to strike; to hit; to beat [same English as ぶつける、当たる、当てる、打つ、殴る]
 1491 お風呂 おふろ: bath [same English as 風呂]
 1492 注文 ちゅうもん: order (for an item)
 1493 踊る おどる: to dance (orig. a hopping dance)
@@ -1510,14 +1510,14 @@
 1510 通勤 つうきん: commuting to work
 1511 謎 なぞ: riddle; puzzle; enigma [same English as パズル]
 1512 我が わが: my; our; one's own
-1513 シンプル: simple; plain [same English as 単純、地味、手軽、簡単]
+1513 シンプル: simple; plain [same English as 単純、地味、容易、手軽、簡単]
 1514 橋 はし: bridge
 1515 召し上がる めしあがる: to eat; to drink [same English as 食べる、食らう、飲む]
 1516 黒 くろ: black [same English as ブラック、黒い]
 1517 自炊 じすい: cooking for oneself; cooking one's own food; doing one's own cooking
 1518 づらい: difficult to ... (physically or emotionally); hard to ...
-1519 賢い かしこい: wise; clever; smart
-1520 もしかしたら: perhaps; maybe; perchance [same English as もしかして]
+1519 賢い かしこい: wise; clever; smart [same English as 賢明]
+1520 もしかしたら: perhaps; maybe; perchance [same English as ひょっと、もしかして]
 1521 喉 のど: throat
 1522 片付ける かたづける: to tidy up, put away; to finish off
 1523 文 ぶん: sentence
@@ -1529,20 +1529,20 @@
 1529 吹く ふく: to blow; to play (a wind instrument)
 1530 島 しま: island [same English as 島]
 1531 もらえる: to be able to receive; to be able to take; to be able to accept
-1532 声をかける こえをかける: to speak to, call out to; to invite [same English as 誘う]
+1532 声をかける こえをかける: to speak to, call out to; to invite [same English as 招く、誘う]
 1533 限る かぎる: to be limited to; to be best
 1534 地球 ちきゅう: Earth; the globe [same English as 地、大地]
 1535 真っ直ぐ まっすぐ: straight (ahead); direct; upright [same English as 直接]
-1536 鬼 おに: ogre; demon; oni [same English as 魔物]
+1536 鬼 おに: ogre; demon; oni [same English as 魔、魔物]
 1537 うさぎ: rabbit; hare; coney
 1538 ものすごい: terrific; staggering; tremendous
 1539 勢い いきおい: force; vigor; vigour
-1540 柔らかい やわらかい: soft; tender; supple [same English as ソフト]
+1540 柔らかい やわらかい: soft; tender; supple [same English as ソフト、提供]
 1541 見つめる みつめる: to stare (at); to gaze (at); to look hard (at)
 1542 その辺 そのへん: around there; near there
-1543 世の中 よのなか: society; the world; the times [same English as 世界、社会]
+1543 世の中 よのなか: society; the world; the times [same English as 世界、世間、社会]
 1544 毎朝 まいあさ: every morning
-1545 割 わり: rate; -ty per cent (三割, 30%); considering (わりに)
+1545 割 わり: rate; -ty per cent (三割, 30%); considering (わりに) [same English as 率]
 1546 回復 かいふく: restoration; recovery; rehabilitation [same English as 復活]
 1547 振り返る ふりかえる: to turn one's head; to look over one's shoulder; to turn around
 1548 さて: well; now; then [same English as あの、いざ、えっと、まあ、よく、今、今回; adverb or the like]
@@ -1555,7 +1555,7 @@
 1555 バター: butter
 1556 わざわざ: specially, going to the trouble of
 1557 レストラン: restaurant (esp. Western-style)
-1558 目標 もくひょう: goal; target; aim [same English as 対象、目的]
+1558 目標 もくひょう: goal; target; aim [same English as 対象、目的、目的地]
 1559 桃 もも: peach (Prunus persica)
 1560 食う くう: to eat (rough)
 1561 すく: to be hungry (お腹が空く); to get less crowded
@@ -1563,12 +1563,12 @@
 1563 グループ: group (usu. of people)
 1564 盛り上がる もりあがる: to swell; to rise; to bulge [no clear sentence]
 1565 謝る あやまる: to apologize (apologise)
-1566 同意 どうい: agreement; consent; approval [same English as 了解、賛成]
+1566 同意 どうい: agreement; consent; approval [same English as 一致、了解、賛成]
 1567 それなり: fairly, reasonably; in its own way
 1568 レシピ: recipe
 1569 財布 さいふ: wallet; purse; coin purse
 1570 全体 ぜんたい: whole; entirety [same English as 全]
-1571 おい: hey!; say!; I say! [adverb or the like]
+1571 おい: hey!; say!; I say! [same English as おいおい、こら; adverb or the like]
 1572 ふむ: hmm; I see; hrm [same English as ううん、なるほど、ふん; adverb or the like]
 1573 もはや: no longer (with a negative); by now
 1574 システム: system [same English as 系]
@@ -1577,7 +1577,7 @@
 1577 役に立つ やくにたつ: to be helpful; to be useful [same English as 役立つ]
 1578 兄弟 きょうだい: brothers and sisters; siblings
 1579 かばん: bag; satchel; briefcase [same English as バッグ、袋]
-1580 塗る ぬる: to paint; to spread; to plaster [same English as 伝わる、広げる、描く]
+1580 塗る ぬる: to paint; to spread; to plaster [same English as 伝わる、広げる、広まる、描く]
 1581 名 な: name; given name [same English as お名前、名前]
 1582 水泳 すいえい: swimming
 1583 いちご: strawberry (esp. the garden strawberry, Fragaria x ananassa)
@@ -1602,30 +1602,30 @@
 1602 二度と にどと: never again
 1603 一部 いちぶ: one part; one portion; one section
 1604 セット: set (of things); combo
-1605 神 かみ: god; deity; divinity
+1605 神 かみ: god; deity; divinity [same English as 神様]
 1606 仲良く なかよく: on good terms (with); on friendly terms (with); (getting along) well
-1607 青い あおい: blue; green (of lights and leaves); pale [same English as 青]
-1608 第一 だいいち: first; foremost; number one [same English as 最初]
+1607 青い あおい: blue; green (of lights and leaves); pale [same English as ブルー、青]
+1608 第一 だいいち: first; foremost; number one [same English as 初、最初]
 1609 晩 ばん: evening; night [same English as 夜]
 1610 歯 は: tooth; teeth
-1611 伝わる つたわる: to get across, be conveyed; to spread; to be handed down [same English as 塗る、広げる]
+1611 伝わる つたわる: to get across, be conveyed; to spread; to be handed down [same English as 塗る、広げる、広まる]
 1612 混ぜる まぜる: to mix; to stir; to blend [same English as 動く]
 1613 ギター: guitar
-1614 新た あらた: new; fresh; novel [same English as 新、新しい、新鮮]
+1614 新た あらた: new; fresh; novel [same English as 初、新、新しい、新鮮、爽やか]
 1615 育つ そだつ: to be raised (e.g. child); to be brought up; to grow (up)
-1616 揃う そろう: to be all there, get together; to match [same English as 似合う]
+1616 揃う そろう: to be all there, get together; to match [same English as かなう、似合う]
 1617 最強 さいきょう: strongest
 1618 シリーズ: series
 1619 村 むら: village
-1620 表現 ひょうげん: expression; representation; description
+1620 表現 ひょうげん: expression; representation; description [same English as 代表]
 1621 めったに: rarely; seldom
-1622 秘密 ひみつ: secret; secrecy; confidentiality
+1622 秘密 ひみつ: secret; secrecy; confidentiality [same English as 内緒]
 1623 翻訳 ほんやく: translation
 1624 一度も いちども: (not) even once; (not) ever [same English as 決して; adverb or the like]
 1625 コンサート: concert
 1626 迷宮 めいきゅう: labyrinth; maze
 1627 遅刻 ちこく: lateness; tardiness; arriving late
-1628 真面目 まじめ: serious; earnest; sober [same English as 真剣、重い]
+1628 真面目 まじめ: serious; earnest; sober [same English as 懸命、深刻、真剣、重い]
 1629 繰り返す くりかえす: to repeat; to do over again
 1630 報告 ほうこく: report; information [same English as ねた、レポート、情報、知識]
 1631 が: indicates the subject of a sentence [adverb or the like; no clear sentence]
@@ -1637,12 +1637,12 @@
 1637 ショック: shock (emotional)
 1638 中学生 ちゅうがくせい: junior high school student; middle school pupil
 1639 釣り つり: fishing; angling
-1640 流 りゅう: way; manner; style [same English as しよう、式、態度、手段、方法、道; adverb or the like; no clear sentence]
+1640 流 りゅう: way; manner; style [same English as しよう、なり、仕方、式、態度、手段、方法、道; adverb or the like; no clear sentence]
 1641 卒業 そつぎょう: graduation; completion (of a course)
 1642 チャレンジ: taking on (a challenge); attempt; try
-1643 歩 ほ: step; stride [same English as 対策]
+1643 歩 ほ: step; stride [same English as 対策、段階]
 1644 市 し: city [same English as 都会、都市]
-1645 調査 ちょうさ: investigation; examination; inquiry [same English as 検査、検討、試験]
+1645 調査 ちょうさ: investigation; examination; inquiry [same English as 捜査、検査、検討、試験]
 1646 ご存知 ごぞんじ: knowing; being aware (of) [no clear sentence]
 1647 可能 かのう: possible
 1648 助け たすけ: assistance; help; aid [same English as お世話、サービス、応援、援助]
@@ -1655,7 +1655,7 @@
 1655 放課後 ほうかご: after school (at the end of the day)
 1656 快適 かいてき: pleasant; agreeable; comfortable
 1657 映像 えいぞう: image (on a screen); picture (e.g. on a TV)
-1658 真実 しんじつ: truth; reality [same English as 実際、現実]
+1658 真実 しんじつ: truth; reality [same English as 実際、現実、真]
 1659 噛む かむ: to bite
 1660 冊 さつ: counter for books [adverb or the like]
 1661 日々 ひび: daily; everyday [same English as 日常、普段、毎日; adverb or the like]
@@ -1672,13 +1672,13 @@
 1672 可愛らしい かわいらしい: lovely; sweet; pretty [same English as 甘い、素敵]
 1673 一言 ひとこと: single word; a few words; brief comment
 1674 狭い せまい: narrow; confined; small
-1675 安全 あんぜん: safety; security
+1675 安全 あんぜん: safety; security [same English as 保証]
 1676 同士 どうし: fellow; mutual; companion [no clear sentence]
 1677 限界 げんかい: limit; bound [same English as 限定]
 1678 味噌汁 みそしる: miso soup
 1679 妖怪 ようかい: ghost; apparition; phantom [same English as 幽霊; no clear sentence]
-1680 展開 てんかい: development; evolution; progression [same English as 成長、進化、開発]
-1681 おっしゃる: to say; to speak; to tell [same English as いう、話す]
+1680 展開 てんかい: development; evolution; progression [same English as 成長、発展、進化、開発]
+1681 おっしゃる: to say; to speak; to tell [same English as いう、申し上げる、申す、話す]
 1682 洋服 ようふく: Western-style clothes (cf. traditional Japanese clothes)
 1683 おにぎり: onigiri; rice ball (often triangular, sometimes with a filling and wrapped in nori)
 1684 怒り いかり: anger; rage; fury
@@ -1687,11 +1687,11 @@
 1687 この人 このひと: this person; he; she [same English as あいつ、あの人、こいつ、そいつ、彼]
 1688 寄る よる: to approach; to draw near; to come near [same English as 迫る]
 1689 島 とう: Island [same English as 島; adverb or the like]
-1690 酒 さけ: alcohol; sake [same English as お酒]
+1690 酒 さけ: alcohol; sake [same English as お酒、アルコール]
 1691 笑み えみ: smile [same English as 笑顔]
 1692 推す おす: to recommend; to endorse (e.g. a candidate); to nominate [same English as すすめる]
 1693 教育 きょういく: education; schooling; training
-1694 睡眠 すいみん: sleep
+1694 睡眠 すいみん: sleep [same English as 眠り]
 1695 恐怖 きょうふ: fear; dread; dismay
 1696 立派 りっぱ: splendid; fine; handsome [same English as 素晴らしい、見事]
 1697 例 れい: example; instance; illustration
@@ -1702,9 +1702,9 @@
 1702 個人的 こじんてき: personal; individual; private [same English as 個人]
 1703 かん: ding; chime (sound of a bell or a small gong) [no clear sentence]
 1704 老人 ろうじん: old person; senior citizen; the aged
-1705 月曜日 げつようび: Monday
+1705 月曜日 げつようび: Monday [same English as 月曜]
 1706 ドキドキ: thump-thump; bang-bang; pit-a-pat [no clear sentence]
-1707 場 ば: place; occasion [same English as ところ、位置、場合、場所、時点、際]
+1707 場 ば: place; occasion [same English as ざ、ところ、位置、場合、場所、時点、箇所、際]
 1708 結界 けっかい: (fixing) boundaries for religious practices [no clear sentence]
 1709 微笑む ほほえむ: to smile [same English as 笑う]
 1710 進める すすめる: to advance; to move forward; to put (a clock, watch) forward
@@ -1712,17 +1712,17 @@
 1712 しんでん: new rice field; newly developed rice field [no clear sentence]
 1713 本物 ほんもの: genuine article; real thing; real deal
 1714 握る にぎる: to clasp; to grasp; to grip
-1715 新鮮 しんせん: fresh; new [same English as 新、新しい、新た]
+1715 新鮮 しんせん: fresh; new [same English as 初、新、新しい、新た、爽やか]
 1716 王様 おうさま: king [same English as 王]
 1717 信頼 しんらい: trust (in); confidence; faith [same English as 信用]
 1718 肌 はだ: skin [same English as 皮]
-1719 才能 さいのう: talent; ability [same English as 力、能力]
+1719 才能 さいのう: talent; ability [same English as 力、性能、能力]
 1720 なるべく: as (much) as possible; as (much) as one can; wherever practicable
 1721 示す しめす: to show; to point to [same English as 見せる]
-1722 デザイン: design
+1722 デザイン: design [same English as 柄]
 1723 ぴったり: tightly; closely
 1724 久々 ひさびさ: (in a) long time; long time (ago); while (ago)
-1725 干す ほす: to air; to dry; to desiccate
+1725 干す ほす: to air; to dry; to desiccate [same English as 拭く]
 1726 贅沢 ぜいたく: luxury; extravagance
 1727 帰り かえり: return; coming back
 1728 まとめる: to put together; to sum up [same English as 組む]
@@ -1731,7 +1731,7 @@
 1731 もうちょっと: a bit more; a bit longer [same English as もう少し; adverb or the like]
 1732 最悪 さいあく: the worst; awful
 1733 正確 せいかく: accurate; correct; precise
-1734 目が覚める めがさめる: to wake up; to awake; to perk up [same English as 目覚める、起きる]
+1734 目が覚める めがさめる: to wake up; to awake; to perk up [same English as 目を覚ます、目覚める、起きる]
 1735 焦る あせる: to be in a hurry; to be impatient; to be anxious (to do)
 1736 差 さ: difference; variation [same English as 変化、違い]
 1737 実験 じっけん: experiment; experimentation
@@ -1750,13 +1750,13 @@
 1750 隠れる かくれる: to hide; to conceal oneself; to take cover [same English as 覆う、隠す]
 1751 アーティスト: artist; musician
 1752 空港 くうこう: airport
-1753 真剣 しんけん: serious; earnest [same English as 真面目、重い]
+1753 真剣 しんけん: serious; earnest [same English as 懸命、深刻、真面目、重い]
 1754 直接 ちょくせつ: direct; immediate; personal [same English as 真っ直ぐ]
 1755 合格 ごうかく: passing (an exam); pass; success
 1756 扇風機 せんぷうき: electric fan
 1757 活動 かつどう: activity (of a person, organization, animal, volcano, etc.); action; operation [same English as アクション、行動]
 1758 ペン: pen
-1759 方向 ほうこう: direction; orientation; bearing [same English as 方]
+1759 方向 ほうこう: direction; orientation; bearing [same English as 方、方面]
 1760 きゃっ: yikes!; eek!; ouch! [adverb or the like]
 1761 捕まえる つかまえる: to catch; to capture; to arrest [same English as 受け止める、捉える、掴む]
 1762 独特 どくとく: peculiarity; uniqueness; characteristic
@@ -1765,27 +1765,27 @@
 1765 やむ: to cease; to stop; to be over [same English as 止まる]
 1766 閉じる とじる: to close (e.g. book, eyes, meeting, etc.); to shut [same English as 閉める]
 1767 スイッチ: switch
-1768 残り のこり: remainder; remnant; the rest
+1768 残り のこり: remainder; remnant; the rest [same English as 半端]
 1769 追いつく おいつく: to catch up (with); to draw level; to pull even
 1770 際 さい: occasion; time; circumstances [same English as 場、場合、手間、時、時期、時点、時間、期]
-1771 奥さん おくさん: wife; your wife; his wife [same English as 妻]
+1771 奥さん おくさん: wife; your wife; his wife [same English as 奥様、妻]
 1772 売れる うれる: to sell (well)
 1773 ストレッチ: stretch (of a material); stretch material
 1774 憧れ あこがれ: yearning; longing; aspiration
 1775 収まる おさまる: to fit; to calm down, be settled [same English as はまる]
-1776 お友達 おともだち: friend [same English as 友人、友達、味方]
+1776 お友達 おともだち: friend [same English as 友人、友達、味方、知人]
 1777 国内 こくない: within the country; inside the county; domestic
 1778 あっさり: easily; readily; quickly
-1779 油 あぶら: oil
+1779 油 あぶら: oil [same English as 石油]
 1780 玉ねぎ たまねぎ: onion (Allium cepa)
 1781 まもなく: soon; shortly; before long [same English as そのうち、そろそろ、もうすぐ、近い]
 1782 大会 たいかい: mass meeting; convention; rally
 1783 湖 みずうみ: lake
 1784 おじさん: uncle [same English as 叔父]
 1785 語る かたる: to talk about; to speak of; to tell
-1786 中心 ちゅうしん: center; centre; middle
+1786 中心 ちゅうしん: center; centre; middle [same English as 真ん中]
 1787 冷やす ひやす: to cool; to chill; to refrigerate
-1788 酔う よう: to get drunk; to become intoxicated
+1788 酔う よう: to get drunk; to become intoxicated [same English as 酔っ払う]
 1789 すき: gap; opening; room [same English as 狭間、穴、開催]
 1790 響く ひびく: to resound; to be heard far away
 1791 ほんの: mere; only; just [same English as たった、唯一]
@@ -1803,7 +1803,7 @@
 1803 当てる あてる: to hit; to guess right; to call on [same English as 叩く、当たる、打つ、殴る]
 1804 治る なおる: to get better; to get well; to recover (from an illness)
 1805 洗濯物 せんたくもの: laundry; the washing [same English as 洗濯]
-1806 金持ち かねもち: rich person; wealthy person
+1806 金持ち かねもち: rich person; wealthy person [same English as お金持ち]
 1807 傾げる かしげる: to tilt (esp. head); to lean; to incline
 1808 どうせ: anyway, in any case
 1809 早め はやめ: early; a little earlier than usual [same English as 早い]
@@ -1819,19 +1819,19 @@
 1819 日中 にっちゅう: daytime; during the day [same English as 昼間]
 1820 気を使う きをつかう: to be considerate, think of how others feel
 1821 昼寝 ひるね: (afternoon) nap; sleeping during the day; siesta
-1822 単純 たんじゅん: simple; plain; uncomplicated [same English as シンプル、地味、手軽、簡単]
-1823 ボール: ball
+1822 単純 たんじゅん: simple; plain; uncomplicated [same English as シンプル、地味、容易、手軽、簡単]
+1823 ボール: ball [same English as 玉]
 1824 ねた: material (for a story, article, etc.); information; news item [same English as 報告、情報、知識]
 1825 主に おもに: mainly; primarily; mostly
 1826 コート: coat [same English as 上着]
 1827 コンピュータ: computer
-1828 行為 こうい: act; deed; conduct
+1828 行為 こうい: act; deed; conduct [same English as 法]
 1829 発生 はっせい: occurrence; incidence; outbreak [same English as 出来事]
 1830 ドレス: dress (esp. a formal one); gown
 1831 魅力的 みりょくてき: charming; fascinating; attractive
 1832 きゅうり: cucumber (Cucumis sativus)
 1833 モンスター: monster; monstrosity
-1834 輝く かがやく: to shine; to sparkle; to twinkle [same English as 磨く]
+1834 輝く かがやく: to shine; to sparkle; to twinkle [same English as 光る、磨く]
 1835 赤 あか: red; crimson; scarlet [same English as 赤い]
 1836 餌 えさ: (animal) feed; fodder; pet food
 1837 せみ: cicada; locust
@@ -1840,8 +1840,8 @@
 1840 完璧 かんぺき: perfect; complete; flawless [same English as 完全]
 1841 今週 こんしゅう: this week
 1842 本来 ほんらい: originally; by rights
-1843 雑誌 ざっし: magazine; journal; periodical
-1844 運命 うんめい: fate; destiny; lot
+1843 雑誌 ざっし: magazine; journal; periodical [same English as 日記]
+1844 運命 うんめい: fate; destiny; lot [same English as 縁]
 1845 大学生 だいがくせい: university student; college student
 1846 ハンバーグ: Hamburg steak; hamburger steak
 1847 直後 ちょくご: immediately following
@@ -1859,7 +1859,7 @@
 1859 わずか: only a little, just a few
 1860 防ぐ ふせぐ: to defend against; to protect against
 1861 流れ ながれ: flow (of a fluid or gas); stream; current [same English as 川]
-1862 検討 けんとう: consideration; examination; investigation [same English as 検査、考慮、試験、調査]
+1862 検討 けんとう: consideration; examination; investigation [same English as 思考、検査、考慮、試験、調査]
 1863 お米 おこめ: (husked grains of) rice
 1864 毎週 まいしゅう: every week
 1865 テン: 10; ten
@@ -1876,15 +1876,15 @@
 1876 こだわり: obsession; fixation; hangup [no clear sentence]
 1877 歌手 かしゅ: singer
 1878 階級 かいきゅう: (social) class
-1879 空間 くうかん: space; room; airspace [same English as 室、部屋]
+1879 空間 くうかん: space; room; airspace [same English as スペース、余地、室、部屋]
 1880 何事 なにごと: what; what sort of thing [same English as なん、何]
 1881 衝撃 しょうげき: impact; shock; impulse [same English as 迫力]
 1882 刃 は: edge (of a knife or sword); blade [same English as 剣]
-1883 疑問 ぎもん: doubt; question; suspicion [same English as 質問]
+1883 疑問 ぎもん: doubt; question; suspicion [same English as 疑い、質問]
 1884 異常 いじょう: abnormal; unusual; extraordinary
 1885 氏 し: Mr, Ms (in writing) [adverb or the like]
 1886 マンション: condominium (usu. mid or high-rise); apartment building; apartment house [same English as アパート]
-1887 ウォーキング: walking
+1887 ウォーキング: walking [same English as 徒歩]
 1888 キムチ: kimchi; kimchee
 1889 幸福 こうふく: happiness; well-being; joy [same English as 幸せ]
 1890 訓練 くんれん: training; drill; practice [same English as 練習]
@@ -1892,9 +1892,9 @@
 1892 揚げ物 あげもの: deep-fried food
 1893 世代 せだい: generation [same English as 代]
 1894 カロリー: calorie
-1895 しよう: way; method; means [same English as 式、手段、方法、流、道; no clear sentence]
+1895 しよう: way; method; means [same English as なり、仕方、式、手段、方法、流、道; no clear sentence]
 1896 崩す くずす: to destroy; to demolish; to pull down [same English as 壊す]
-1897 忠告 ちゅうこく: advice; warning [same English as アドバイス、助言]
+1897 忠告 ちゅうこく: advice; warning [same English as おすすめ、アドバイス、助言]
 1898 ヒーロー: hero [same English as 勇者]
 1899 ワンちゃん: doggie; pooch; bow-wow [no clear sentence]
 1900 チケット: ticket
@@ -1911,12 +1911,12 @@
 1911 爆発 ばくはつ: explosion; detonation; blast
 1912 作り つくり: making; producing; manufacturing
 1913 そっと: softly; gently; quietly
-1914 入り いり: entering; entrance; entry [same English as 入り口、玄関; no clear sentence]
+1914 入り いり: entering; entrance; entry [same English as 入り口、入学、玄関; no clear sentence]
 1915 道具 どうぐ: tool; implement; instrument [same English as 具]
 1916 中身 なかみ: contents; interior; filling [same English as おくち、内容]
 1917 社長 しゃちょう: company president; manager; director
 1918 濡れる ぬれる: to get wet
-1919 困難 こんなん: difficulty; hardship; trouble
+1919 困難 こんなん: difficulty; hardship; trouble [same English as トラブル]
 1920 男子 だんし: boy [same English as 少年、男の子]
 1921 チョコレート: chocolate [same English as チョコ]
 1922 たっぷり: plentifully; amply; abundantly [no clear sentence]
@@ -1932,30 +1932,30 @@
 1932 来月 らいげつ: next month
 1933 好き嫌い すききらい: likes and dislikes; tastes; preferences
 1934 下げる さげる: to lower; to take away (dishes)
-1935 お祭り おまつり: festival; feast; carnival
+1935 お祭り おまつり: festival; feast; carnival [same English as 祭り]
 1936 もっとも: but then; although; though [adverb or the like]
 1937 栄養 えいよう: nutrition; nourishment
 1938 動物園 どうぶつえん: zoo; zoological gardens
 1939 上司 じょうし: (one's) superior; (one's) boss; the higher-ups
 1940 カード: card (information, filing, etc.)
-1941 範囲 はんい: extent; scope; sphere
+1941 範囲 はんい: extent; scope; sphere [same English as 規模]
 1942 午前中 ごぜんちゅう: in the morning; during the morning
 1943 バンド: band (group of musicians)
 1944 夫婦 ふうふ: married couple; husband and wife; man and wife
-1945 政府 せいふ: government; administration; ministry
+1945 政府 せいふ: government; administration; ministry [same English as 政治、経営]
 1946 いつの間にか いつのまにか: before one knows; before one becomes aware of; unnoticed
 1947 嵐 あらし: storm; tempest
 1948 管理 かんり: control; management (e.g. of a business) [same English as 監督]
 1949 若者 わかもの: young person; youngster; young people
 1950 カラオケ: karaoke
 1951 ほっと: with a feeling of relief; with a sigh of relief [same English as すっきり]
-1952 気配 けはい: indication; sign; hint
+1952 気配 けはい: indication; sign; hint [same English as 合図]
 1953 焼きそば やきそば: yakisoba; fried noodles, usu. with vegetables and meat
 1954 等 とう: etc.; and so on; class, prize (一等)
 1955 興味深い きょうみぶかい: very interesting; of great interest
 1956 タイトル: title (of a book, film, etc.); heading
 1957 それら: those; they [same English as あの、奴ら、彼ら]
-1958 痛む いたむ: to hurt; to ache; to feel a pain
+1958 痛む いたむ: to hurt; to ache; to feel a pain [same English as 痛める]
 1959 夢中 むちゅう: absorbed in; immersed in; crazy about
 1960 恐れる おそれる: to fear; to be afraid of [same English as 怖がる]
 1961 許可 きょか: permission; approval; authorization [same English as 賛成]
@@ -1968,17 +1968,17 @@
 1968 緑 みどり: green
 1969 もと: under (somebody's guidance or influence)
 1970 包む つつむ: to wrap up; to pack; to bundle
-1971 チャンス: chance; opportunity [same English as きっかけ、可能性、機会]
+1971 チャンス: chance; opportunity [same English as きっかけ、可能性、機、機会]
 1972 正面 しょうめん: front; frontage; facade
 1973 検査 けんさ: inspection (e.g. customs, factory); examination; test [same English as 検討、試験、調査]
-1974 運 うん: fortune; luck; chance [same English as 幸運]
+1974 運 うん: fortune; luck; chance [same English as 幸運、財産]
 1975 真っ赤 まっか: bright red; deep red; flushed (of face) [same English as 紅]
 1976 とむ: to be rich (in); to abound (in); to be abundant (in)
 1977 筋肉 きんにく: muscle
 1978 気候 きこう: climate
 1979 きちんと: properly; accurately; exactly [same English as ちゃんと]
 1980 開催 かいさい: holding (a conference, exhibition, etc.); opening; hosting (e.g. the Olympics) [same English as すき、穴]
-1981 食材 しょくざい: foodstuff; ingredient [same English as 食]
+1981 食材 しょくざい: foodstuff; ingredient [same English as 具材、素材、食]
 1982 加える くわえる: to add
 1983 家庭 かてい: home; household; family [same English as 家]
 1984 海外旅行 かいがいりょこう: trip abroad; overseas travel
@@ -1986,22 +1986,22 @@
 1986 かねる: to be unable to; to find difficult (unpleasant, awkward, painful) to do
 1987 こだわる: to be obsessive (about); to be overly concerned (with); to fuss (over)
 1988 無視 むし: disregarding; ignoring
-1989 地方 ちほう: district; region; area [same English as 地域]
+1989 地方 ちほう: district; region; area [same English as 地域、方面]
 1990 皮 かわ: skin; hide; pelt [same English as 肌]
 1991 休憩 きゅうけい: rest; break; recess
 1992 価格 かかく: price; value; cost [same English as 価値、値段、質]
-1993 こないだ: the other day; lately; recently [same English as この間、先日、最近]
+1993 こないだ: the other day; lately; recently [same English as この間、先日、最近、近頃]
 1994 一生 いっしょう: whole life; a lifetime; all through life
 1995 えび: prawn; shrimp; lobster
 1996 残念ながら ざんねんながら: unfortunately; regrettably
-1997 社会 しゃかい: society; public; community [same English as 世の中、世界]
-1998 シーン: scene; sight [same English as 光景、景色、風景]
+1997 社会 しゃかい: society; public; community [same English as 世の中、世界、世間]
+1998 シーン: scene; sight [same English as 光景、場面、景色、風景]
 1999 この後 このあと: after this; henceforth; henceforward [same English as これから、以来]
 2000 叔父 おじ: uncle [same English as おじさん]
 2001 去る さる: to leave, go away
 2002 字 じ: character (esp. kanji); letter; written text [same English as 手紙]
 2003 お腹が空く おなかがすく: to get hungry; to become hungry
-2004 代わり かわり: instead; substitute
+2004 代わり かわり: instead; substitute [same English as その代わり]
 2005 申し訳ない もうしわけない: I'm very sorry (polite); feeling bad about [same English as 申し訳ありません]
 2006 揃える そろえる: to collect; to gather; to get together [same English as たまる、拾う、集まる、集める]
 2007 温度 おんど: temperature
@@ -2021,12 +2021,12 @@
 2021 よろしくお願いいたします よろしくおねがいいたします: thank you (in advance); nice to meet you (very polite) [adverb or the like]
 2022 進化 しんか: evolution [same English as 展開]
 2023 人物 じんぶつ: person; character; figure [same English as キャラクター、人、文字、者]
-2024 資料 しりょう: material; materials; data [same English as 材料]
+2024 資料 しりょう: material; materials; data [same English as 具材、材料]
 2025 演奏 えんそう: musical performance
 2026 泊 はく: counter for nights of a stay [adverb or the like]
 2027 別れる わかれる: to part (usu. of people); to part from; to part with
 2028 作家 さっか: author; writer; novelist
-2029 都合 つごう: circumstances; condition; convenience [same English as 事情、具合、条件、状態]
+2029 都合 つごう: circumstances; condition; convenience [same English as 事情、具合、故、条件、状態]
 2030 鶏肉 とりにく: chicken meat
 2031 赤ん坊 あかんぼう: baby; infant [same English as 赤ちゃん]
 2032 データ: data; datum
@@ -2036,8 +2036,8 @@
 2036 含める ふくめる: to include (in a group or scope)
 2037 階段 かいだん: stairs; stairway; staircase
 2038 プレイ: play; recreation [same English as 遊び]
-2039 ジュース: juice
-2040 要求 ようきゅう: demand; firm request; requisition
+2039 ジュース: juice [same English as 汁]
+2040 要求 ようきゅう: demand; firm request; requisition [same English as 需要]
 2041 契約 けいやく: contract; compact; agreement
 2042 今晩 こんばん: tonight; this evening [same English as 今夜]
 2043 習い事 ならいごと: accomplishment; lessons (in an art, skill, etc.); practice
@@ -2049,7 +2049,7 @@
 2049 節約 せつやく: saving (e.g. time, money, resources); economising; economizing
 2050 どこも: nowhere (with a negative); everywhere [adverb or the like]
 2051 室内 しつない: indoor; inside the room [same English as インドア]
-2052 使用 しよう: use; application; employment [same English as アプリ、利用、活用]
+2052 使用 しよう: use; application; employment [same English as アプリ、利用、活用、申請]
 2053 おばあちゃん: granny; grandma; gran
 2054 解く とく: to untie; to unfasten; to unwrap [no clear sentence]
 2055 位 い: rank; place (e.g. first place) [adverb or the like]
@@ -2058,7 +2058,7 @@
 2058 主人公 しゅじんこう: protagonist; main character; hero
 2059 祖母 そぼ: grandmother
 2060 通じる つうじる: to be open (to traffic); to lead (to); to connect (to)
-2061 事情 じじょう: circumstances; conditions; situation [same English as 都合]
+2061 事情 じじょう: circumstances; conditions; situation [same English as 故、都合]
 2062 だます: to trick; to cheat; to deceive [same English as ごまかす]
 2063 変更 へんこう: change; modification; alteration [same English as 変化]
 2064 実行 じっこう: execution (e.g. of a plan); carrying out; (putting into) practice
@@ -2075,9 +2075,9 @@
 2075 姫さま ひめさま: princess; daughter of a nobleman [same English as 王女]
 2076 実力 じつりょく: (real) ability; true strength; merit
 2077 抱く いだく: to have (a feeling); to hold in your arms [same English as 抱える]
-2078 型 かた: type; style; model [same English as 式]
+2078 型 かた: type; style; model [same English as なり、式]
 2079 免許 めんきょ: license; licence; permission
-2080 手段 しゅだん: means; way; method [same English as しよう、具、式、方法、流、道]
+2080 手段 しゅだん: means; way; method [same English as しよう、なり、仕方、具、式、方法、流、道]
 2081 勝負 しょうぶ: victory or defeat [no clear sentence]
 2082 げ: seeming; giving the appearance of; giving one the feeling of [adverb or the like]
 2083 きのこ: mushroom
@@ -2090,17 +2090,17 @@
 2090 吹き飛ばす ふきとばす: to blow away; to blow off; to blow up
 2091 発言 はつげん: statement; remark; observation
 2092 水族館 すいぞくかん: aquarium (building); oceanarium
-2093 皿 さら: plate; dish; platter
+2093 皿 さら: plate; dish; platter [same English as お皿]
 2094 いまいち: not quite (right); not very good; somewhat (lacking)
 2095 格好 かっこう: shape; form; figure [same English as 姿]
 2096 立場 たちば: position; situation [same English as 事態、位置、状況]
 2097 片付け かたづけ: tidying up; cleaning up; finishing
-2098 魔物 まもの: demon; devil; evil spirit [same English as 鬼; no clear sentence]
+2098 魔物 まもの: demon; devil; evil spirit [same English as 鬼、魔; no clear sentence]
 2099 屋台 やたい: cart (esp. a food cart); stall; stand
 2100 凝る こる: to become stiff (of muscles)
 2101 ランチ: lunch [same English as お昼、昼ご飯、昼食]
-2102 おかず: small dish (usu. one of several accompanying rice); side dish [same English as 惣菜]
-2103 水分 すいぶん: water; liquid; fluid [same English as 水]
+2102 おかず: small dish (usu. one of several accompanying rice); side dish [same English as おつまみ、惣菜]
+2103 水分 すいぶん: water; liquid; fluid [same English as お水、水、液体]
 2104 年をとる としをとる: to grow old; to age
 2105 裏 うら: back, reverse side; behind [same English as 後ろ]
 2106 だらだら: in drops; dripping; trickling
@@ -2112,14 +2112,14 @@
 2112 越す こす: to cross over (e.g. mountain); to go across
 2113 あちこち: here and there; various places; all around
 2114 休暇 きゅうか: holiday; vacation; day off [same English as 休日]
-2115 処理 しょり: processing; dealing with; treatment [same English as 対応]
+2115 処理 しょり: processing; dealing with; treatment [same English as 対処、対応]
 2116 紅葉 こうよう: leaves turning red (in autumn); red leaves; autumn colours
 2117 地獄 じごく: hell realm; Naraka
 2118 黒猫 くろねこ: black cat
-2119 室 しつ: room [same English as 空間、部屋]
+2119 室 しつ: room [same English as スペース、余地、空間、部屋]
 2120 たれ: sauce (esp. soy or mirin-based dipping sauce)
 2121 膝 ひざ: knee
-2122 アイデア: idea
+2122 アイデア: idea [same English as 案、発想]
 2123 土地 とち: plot of land; lot; soil [same English as 連中]
 2124 雲 くも: cloud
 2125 現地 げんち: actual place; actual location; the spot [no clear sentence]
@@ -2132,14 +2132,14 @@
 2132 工場 こうじょう: factory; plant; mill [same English as 植物]
 2133 ふと: suddenly; casually; accidentally [same English as いきなり、一気に、突然]
 2134 揺れる ゆれる: to shake; to sway; to rock [same English as 震える]
-2135 悩み なやみ: trouble; troubles; worry [same English as 厄介、故障、迷惑]
-2136 種族 しゅぞく: race; tribe; ethnic group
+2135 悩み なやみ: trouble; troubles; worry [same English as トラブル、厄介、故障、迷惑]
+2136 種族 しゅぞく: race; tribe; ethnic group [same English as レース]
 2137 昨年 さくねん: last year [same English as 去年]
-2138 割れる われる: to break; to be smashed [same English as 壊す、壊れる、折る、折れる]
+2138 割れる われる: to break; to be smashed [same English as いかれる、壊す、壊れる、折る、折れる]
 2139 乾燥 かんそう: dryness; aridity; drying (e.g. clothes)
 2140 比較的 ひかくてき: comparatively; relatively
 2141 王女 おうじょ: princess [same English as 姫さま]
-2142 味付け あじつけ: seasoning; flavour; flavor [same English as 味]
+2142 味付け あじつけ: seasoning; flavour; flavor [same English as 味、調味料]
 2143 多め おおめ: somewhat larger (amount); quite a lot; a little more (than usual)
 2144 はるか: far away; far off; far [same English as 遠く]
 2145 舞台 ぶたい: stage (of a theatre, concert hall, etc.)
@@ -2155,11 +2155,11 @@
 2155 泥棒 どろぼう: thief; burglar; robber
 2156 遠慮 えんりょ: reserve; constraint; restraint
 2157 具 ぐ: tool; means [same English as 手段、道具; no clear sentence]
-2158 なおさら: still more; even more; all the more [same English as さらに、もっと]
+2158 なおさら: still more; even more; all the more [same English as いっそう、さらに、もっと]
 2159 胃 い: stomach
 2160 おもちゃ: toy
 2161 魔界 まかい: demon world
-2162 依頼 いらい: request; commission; entrusting (with a matter) [same English as お願い]
+2162 依頼 いらい: request; commission; entrusting (with a matter) [same English as お願い、委員会、申請]
 2163 腹 はら: stomach, belly; (腹が立つ, get angry)
 2164 通す とおす: to let through; to put through
 2165 拳 こぶし: fist
@@ -2172,24 +2172,24 @@
 2172 迫る せまる: to approach; to draw near; to be imminent [same English as 寄る]
 2173 ナイフ: knife
 2174 ため息 ためいき: sigh
-2175 パターン: pattern
+2175 パターン: pattern [same English as 柄]
 2176 茹でる ゆでる: to boil (something in hot water)
 2177 日本酒 にほんしゅ: sake (rice wine); saké
 2178 台詞 せりふ: (spoken) line (in a play, film, comic, etc.); one's lines
 2179 お土産 おみやげ: local specialty or souvenir bought as a gift while traveling (travelling)
 2180 発動 はつどう: putting into operation [no clear sentence]
 2181 こもる: to shut oneself in (e.g. one's room); to be confined in; to seclude oneself
-2182 調整 ちょうせい: adjustment; regulation; coordination [same English as 規則; no clear sentence]
+2182 調整 ちょうせい: adjustment; regulation; coordination [same English as 規制、規則; no clear sentence]
 2183 魅力 みりょく: charm; fascination; glamour
 2184 いつ頃 いつごろ: about when; about what time; how soon
 2185 夢を見る ゆめをみる: to dream (i.e. while asleep); to have a dream
 2186 付き つき: furnished with; including [no clear sentence]
-2187 一切 いっさい: (not) at all, none; everything
-2188 興奮 こうふん: excitement; stimulation; agitation [same English as テンション、感動]
+2187 一切 いっさい: (not) at all, none; everything [same English as 物事]
+2188 興奮 こうふん: excitement; stimulation; agitation [same English as テンション、刺激、感動]
 2189 招待 しょうたい: invitation
-2190 終了 しゅうりょう: end; close; conclusion [same English as きり、終わり]
+2190 終了 しゅうりょう: end; close; conclusion [same English as きり、仲がいい、終わり]
 2191 頭痛 ずつう: headache
-2192 完成 かんせい: completion; perfection; accomplishment
+2192 完成 かんせい: completion; perfection; accomplishment [same English as 完結]
 2193 速度 そくど: speed; velocity; pace [same English as スピード]
 2194 親戚 しんせき: relative; relation; kin [same English as 仲、関係、関連]
 2195 本日 ほんじつ: today; this day [same English as 今日]
@@ -2217,12 +2217,12 @@
 2217 課題 かだい: subject; theme; issue [same English as 話題]
 2218 数 すう: several; a few; a number of [adverb or the like]
 2219 疲れ つかれ: tiredness; fatigue
-2220 惣菜 そうざい: small dish (served as a part of an ordinary household meal); side dish [same English as おかず]
+2220 惣菜 そうざい: small dish (served as a part of an ordinary household meal); side dish [same English as おかず、おつまみ]
 2221 ページ: page
 2222 夏バテ なつばて: suffering from summer heat; summer heat fatigue
 2223 サブスク: subscription
 2224 取り戻す とりもどす: to take back; to get back; to regain
-2225 開始 かいし: start; commencement; beginning [same English as きっかけ、初め]
+2225 開始 かいし: start; commencement; beginning [same English as きっかけ、スタート、初め]
 2226 期間 きかん: period; term; interval [same English as 時代、期、条件、語]
 2227 マン: man [same English as 男、男性]
 2228 囲む かこむ: to surround; to encircle; to enclose
@@ -2232,7 +2232,7 @@
 2232 放送 ほうそう: broadcasting; broadcast; program [same English as 配信]
 2233 ゴロゴロ: rumbling (of thunder, one's stomach, etc.); grumbling; growling [same English as 文句]
 2234 用事 ようじ: business; things to do; engagement [same English as 事業、企業、商売、営業]
-2235 告げる つげる: to tell; to inform; to announce [same English as 教える]
+2235 告げる つげる: to tell; to inform; to announce [same English as 教える、申し上げる、言い聞かせる]
 2236 レモン: lemon
 2237 デザート: dessert
 2238 栗 くり: Japanese chestnut (Castanea crenata)
@@ -2242,7 +2242,7 @@
 2242 建てる たてる: to build; to construct [same English as 構える]
 2243 資格 しかく: qualifications; requirements; capabilities
 2244 天ぷら てんぷら: tempura; deep-fried fish and vegetables in a light batter
-2245 決心 けっしん: determination; resolution [same English as 決定]
+2245 決心 けっしん: determination; resolution [same English as 決定、決意]
 2246 笑い わらい: laugh; laughter
 2247 調理 ちょうり: cooking; food preparation [same English as 料理]
 2248 参る まいる: to go; to come [same English as いでる、来る、行く]
@@ -2251,21 +2251,21 @@
 2251 お客さん おきゃくさん: guest; visitor [same English as お客様、客]
 2252 瞳 ひとみ: pupil (of the eye)
 2253 お世話になる おせわになる: to be looked after by, get help from (お世話になりました, thank you for everything)
-2254 罪 つみ: crime; sin; wrongdoing
-2255 苦しい くるしい: painful; difficult; tough [same English as 痛い、難しい]
+2254 罪 つみ: crime; sin; wrongdoing [same English as 犯罪]
+2255 苦しい くるしい: painful; difficult; tough [same English as 切ない、痛い、難しい]
 2256 勝利 しょうり: victory; triumph; win [same English as 勝ち]
 2257 新作 しんさく: new work; new production; new composition
-2258 技 わざ: technique; art; skill
+2258 技 わざ: technique; art; skill [same English as 美術、芸術]
 2259 永遠 えいえん: eternity; perpetuity; permanence
 2260 材料 ざいりょう: materials; ingredients [same English as 資料]
 2261 画面 がめん: screen (of a TV, computer, etc.)
 2262 天才 てんさい: genius; prodigy; natural gift
 2263 手を出す てをだす: to reach out one's hand; to extend one's arm
 2264 ノート: notebook; copy-book; exercise book
-2265 販売 はんばい: sale; sales; selling
+2265 販売 はんばい: sale; sales; selling [same English as セール、売上、発売]
 2266 タオル: towel
 2267 初耳 はつみみ: something heard for the first time; hearing something for the first time
-2268 母様 かあさま: mother [same English as お母さん、お母様、母、母親]
+2268 母様 かあさま: mother [same English as お母さん、お母様、マザー、母、母さん、母親]
 2269 イライラ: to get irritated; to get annoyed; to be on edge
 2270 サンドイッチ: sandwich
 2271 入院 にゅういん: hospitalization; hospitalisation [no clear sentence]
@@ -2281,8 +2281,8 @@
 2281 城 じょう: castle (in place names) [adverb or the like]
 2282 食感 しょっかん: food texture; mouthfeel
 2283 溶ける とける: to melt; to liquefy; to soften (e.g. through heat)
-2284 追加 ついか: addition; supplement; appending [no clear sentence]
-2285 今すぐ いますぐ: at once; immediately; right now [same English as すぐ、早速]
+2284 追加 ついか: addition; supplement; appending [same English as プラス; no clear sentence]
+2285 今すぐ いますぐ: at once; immediately; right now [same English as すぐ、すぐさま、早速]
 2286 比べる くらべる: to compare; to make a comparison (between)
 2287 花火大会 はなびたいかい: fireworks display; display of fireworks
 2288 悔しい くやしい: frustrated (over a failure, humiliation or injustice); annoyed; chagrined
@@ -2290,7 +2290,7 @@
 2290 全般 ぜんぱん: (the) whole [no clear sentence]
 2291 物価 ぶっか: prices of commodities; prices (in general); cost-of-living
 2292 取り出す とりだす: to take out; to produce; to pick out [same English as 出す]
-2293 決定 けってい: decision; determination [same English as 決心]
+2293 決定 けってい: decision; determination [same English as 決心、決意]
 2294 ブランド: brand
 2295 正解 せいかい: correct answer; right solution; correct interpretation
 2296 最新 さいしん: latest; newest; late-breaking (news)
@@ -2306,11 +2306,11 @@
 2306 家 か: -ist; -er [adverb or the like; no clear sentence]
 2307 なす: to form; to make; to constitute [same English as 作る]
 2308 疑う うたがう: to doubt; to distrust; to be suspicious of
-2309 鳴く なく: to make sound (of an animal); to call; to cry [same English as いう、呼ぶ]
+2309 鳴く なく: to make sound (of an animal); to call; to cry [same English as いう、名づける、呼ぶ]
 2310 コラボ: collaboration; collab [same English as 協力]
 2311 メモ: note; memo; memorandum [same English as 手紙]
-2312 右 みぎ: right; right-hand side [same English as 権利]
-2313 位置 いち: place; position; location [same English as ところ、場、場所、立場]
+2312 右 みぎ: right; right-hand side [same English as 権利、真]
+2313 位置 いち: place; position; location [same English as ざ、ところ、場、場所、立場、箇所]
 2314 覚え おぼえ: memory; sense; experience [same English as 感じ、感覚、記憶]
 2315 廊下 ろうか: corridor; hallway; passageway
 2316 幼稚園 ようちえん: kindergarten (in Japan, non-compulsory education from age 3 until primary school); preschool
@@ -2322,29 +2322,29 @@
 2322 候補 こうほ: candidate; contender; prospect
 2323 都市 とし: town; city; municipal [same English as 市、町、都会]
 2324 翼 つばさ: wing
-2325 大いに おおいに: very; very much; greatly [same English as ごく、とても、めちゃ、めっちゃ、大]
+2325 大いに おおいに: very; very much; greatly [same English as ごく、とても、めちゃ、めっちゃ、よっぽど、よほど、大]
 2326 ご主人 ごしゅじん: your husband; her husband
-2327 辺 へん: area; vicinity; region [same English as 地域]
+2327 辺 へん: area; vicinity; region [same English as エリア、地域]
 2328 特訓 とっくん: special training; intensive training; crash course
 2329 おやっさん: father; dad [same English as お父さま、お父さん、パパ、父、父親; no clear sentence]
 2330 脱ぐ ぬぐ: to take off (clothes, shoes, etc.); to undress
 2331 つなぐ: to connect; to link together
 2332 人類 じんるい: mankind; humanity
-2333 コース: course; route; trail
+2333 コース: course; route; trail [same English as ルート]
 2334 古代 こだい: ancient times; distant past; antiquity
 2335 嫌がる いやがる: to appear uncomfortable (with); to seem to hate; to express dislike
 2336 場合 ばあい: case; occasion; situation [same English as 場、時点、箱、際]
 2337 和食 わしょく: Japanese food; Japanese dish; Japanese cuisine
 2338 翌日 よくじつ: next day
 2339 苦い にがい: bitter (taste)
-2340 会合 かいごう: meeting; assembly; gathering [same English as 会、会議、出会い]
-2341 生まれ うまれ: birth; birthplace
+2340 会合 かいごう: meeting; assembly; gathering [same English as ミーティング、会、会議、出会い]
+2341 生まれ うまれ: birth; birthplace [same English as 故郷]
 2342 リング: ring
 2343 今更 いまさら: now (when it is already much too late); at this stage
-2344 滑る すべる: to slide; to glide; to skate
+2344 滑る すべる: to slide; to glide; to skate [same English as ずれる]
 2345 事態 じたい: situation; (present) state of affairs; circumstances [same English as 状況、立場]
 2346 不足 ふそく: insufficiency; deficiency; shortage
-2347 味方 みかた: friend; ally; supporter [same English as お友達、友人、友達]
+2347 味方 みかた: friend; ally; supporter [same English as お友達、友人、友達、知人]
 2348 文句 もんく: complaint; grumbling; objection [same English as ゴロゴロ]
 2349 かに: crab
 2350 トリニティー: Trinity [no clear sentence]
@@ -2387,7 +2387,7 @@
 2387 パッ: poof [adverb or the like; no clear sentence]
 2388 至る いたる: to reach, lead to [no clear sentence]
 2389 挟む はさむ: to hold between (e.g. one's fingers, chopsticks); to grip (from both sides)
-2390 抱きしめる だきしめる: to hug (someone) tight; to embrace; to give (someone) a tight hug
+2390 抱きしめる だきしめる: to hug (someone) tight; to embrace; to give (someone) a tight hug [same English as 抱きつく]
 2391 弁当 べんとう: bento; Japanese box lunch [same English as お弁当]
 2392 あああ: aah!; ooh!; oh no! [adverb or the like]
 2393 がっつり: a lot; a great deal; plentifully [same English as いっぱい]
@@ -2402,8 +2402,8 @@
 2402 制限 せいげん: restriction; restraint; limitation [same English as 限定]
 2403 恋 こい: (romantic) love
 2404 おしゃべり: chattering; talk; idle talk [same English as お話、会話、話]
-2405 姉さん ねえさん: older sister; elder sister [same English as お姉ちゃん、姉]
-2406 権利 けんり: right; privilege [same English as 右]
+2405 姉さん ねえさん: older sister; elder sister [same English as お姉、お姉さん、お姉ちゃん、姉]
+2406 権利 けんり: right; privilege [same English as 右、真]
 2407 娘さん むすめさん: daughter [same English as 娘]
 2408 富士山 ふじさん: Mount Fuji; Mt. Fuji; Fujiyama
 2409 予感 よかん: presentiment; premonition; hunch
@@ -2416,43 +2416,43 @@
 2416 者 しゃ: person (after a noun: 医者, doctor) [adverb or the like; no clear sentence]
 2417 教会 きょうかい: church; congregation
 2418 巻 まき: roll (e.g. of cloth)
-2419 お手伝い おてつだい: maid; helper [same English as メイド]
+2419 お手伝い おてつだい: maid; helper [same English as メイド、手伝い]
 2420 まあまあ: so-so; passable; not (so) bad
-2421 厄介 やっかい: trouble; burden; nuisance [same English as 悩み、故障、迷惑]
+2421 厄介 やっかい: trouble; burden; nuisance [same English as トラブル、悩み、故障、負担、迷惑]
 2422 たこ焼き たこやき: takoyaki; octopus dumplings
 2423 美人 びじん: beautiful woman; (a) beauty; belle
-2424 応える こたえる: to respond; to answer; to meet (e.g. demands, expectations) [same English as 答える]
+2424 応える こたえる: to respond; to answer; to meet (e.g. demands, expectations) [same English as 応じる、答える]
 2425 警官 けいかん: police officer; policeman; constable
 2426 にんじん: carrot (Daucus carota)
 2427 いつまでも: forever; eternally; for good
 2428 住所 じゅうしょ: address (of a home, business, etc.); residence; domicile
 2429 回転すし かいてんずし: conveyor belt sushi; sushi-go-round; sushi train
 2430 詩 し: poem; poetry; verse
-2431 全 ぜん: all; whole; entire [same English as あらゆる、すっかり、全体、全部、皆さん; adverb or the like]
+2431 全 ぜん: all; whole; entire [same English as あらゆる、すっかり、そっくり、全体、全部、皆さん; adverb or the like]
 2432 姉妹 しまい: sisters
 2433 提出 ていしゅつ: presentation (of documents); submission (of an application, report, etc.); production (e.g. of evidence)
-2434 少しも すこしも: (not) at all; (not) a bit; (not) in the least
+2434 少しも すこしも: (not) at all; (not) a bit; (not) in the least [same English as 何ら]
 2435 貯金 ちょきん: putting money aside; savings; deposit (e.g. in a bank)
 2436 近場 ちかば: nearby place
 2437 優秀 ゆうしゅう: superior; excellent; brilliant [same English as 先輩]
 2438 同感 どうかん: same feeling; same sentiment; same opinion
-2439 たまる: to bear; to endure [same English as 耐える]
-2440 威力 いりょく: power; might; authority [same English as 体力]
+2439 たまる: to bear; to endure [same English as 堪える、耐える、負う]
+2440 威力 いりょく: power; might; authority [same English as パワー、体力、力]
 2441 飛び出す とびだす: to jump out; to leap out; to fly out
 2442 直前 ちょくぜん: just before; just prior to
 2443 飾る かざる: to decorate; to ornament; to adorn
-2444 証拠 しょうこ: evidence; proof
-2445 傷つける きずつける: to wound; to injure [no clear sentence]
-2446 目覚める めざめる: to wake up; to awake [same English as 目が覚める、起きる]
+2444 証拠 しょうこ: evidence; proof [same English as 証明]
+2445 傷つける きずつける: to wound; to injure [same English as 痛める; no clear sentence]
+2446 目覚める めざめる: to wake up; to awake [same English as 目が覚める、目を覚ます、起きる]
 2447 約 やく: approximately; about [same English as あたり、大体]
 2448 第二 だいに: second
-2449 開発 かいはつ: development; cultivation; application [same English as 展開、成長]
+2449 開発 かいはつ: development; cultivation; application [same English as 展開、成長、発展]
 2450 優れる すぐれる: to be better (than); to be superior; to surpass
-2451 重ねる かさねる: to pile up; to heap up; to stack up [same English as 積もる]
+2451 重ねる かさねる: to pile up; to heap up; to stack up [same English as 積む、積もる]
 2452 ともかく: anyhow; anyway; somehow or other [same English as とにかく]
 2453 わく: to grow hot (e.g. water); to boil
 2454 火事 かじ: fire; conflagration [same English as 火]
-2455 勘弁 かんべん: pardon; forgiveness; forbearance [no clear sentence]
+2455 勘弁 かんべん: pardon; forgiveness; forbearance [same English as 容赦; no clear sentence]
 2456 亀 かめ: tortoise; turtle
 2457 塩分 えんぶん: salt; salt content; amount of salt [same English as 塩]
 2458 ブレイブ: brave [no clear sentence]
@@ -2478,15 +2478,15 @@
 2478 人口 じんこう: population
 2479 湿度 しつど: humidity [same English as 湿気]
 2480 改善 かいぜん: betterment; improvement
-2481 精神 せいしん: mind; spirit; soul [same English as 気]
+2481 精神 せいしん: mind; spirit; soul [same English as 気、魂]
 2482 メイド: maid [same English as お手伝い]
 2483 屋根 やね: roof
 2484 細い ほそい: thin; slender; fine [same English as 薄い]
 2485 さつまいも: sweet potato (Ipomoea batatas)
 2486 大声 おおごえ: loud voice
-2487 迷惑 めいわく: trouble; bother; annoyance [same English as 厄介、悩み、故障]
+2487 迷惑 めいわく: trouble; bother; annoyance [same English as トラブル、厄介、悩み、故障]
 2488 閉まる しまる: to be shut; to close; to be closed [same English as 閉める]
-2489 会 かい: meeting; assembly; party [same English as 会合、会議、出会い]
+2489 会 かい: meeting; assembly; party [same English as ミーティング、会合、会議、出会い]
 2490 着替える きがえる: to change (one's clothes)
 2491 湿気 しっけ: moisture; humidity; dampness [same English as 湿度]
 2492 破る やぶる: to tear; to rip; to break
@@ -2496,16 +2496,16 @@
 2496 心臓 しんぞう: heart [same English as 胸]
 2497 言い切る いいきる: to declare; to assert; to state definitively
 2498 ねぎ: Welsh onion (Allium fistulosum); Japanese bunching onion; green onion
-2499 不幸 ふこう: unhappiness; sorrow; misfortune
+2499 不幸 ふこう: unhappiness; sorrow; misfortune [same English as 悲しみ]
 2500 クラブ: nightclub
-2501 生き物 いきもの: living thing; living creature; animal [same English as 動物]
+2501 生き物 いきもの: living thing; living creature; animal [same English as 動物、生物]
 2502 頻度 ひんど: frequency (of occurrence)
 2503 初心者 しょしんしゃ: beginner
-2504 いじる: to finger; to touch; to play with [same English as 触る、触れる]
+2504 いじる: to finger; to touch; to play with [same English as 接する、触る、触れる]
 2505 パン屋 パンや: bakery; baker
 2506 お高い おたかい: haughty [no clear sentence]
 2507 テント: tent
-2508 大雨 おおあめ: heavy rain; torrential rainfall; downpour
+2508 大雨 おおあめ: heavy rain; torrential rainfall; downpour [same English as 豪雨]
 2509 ステーキ: steak
 2510 その手 そのて: that kind of; that way [same English as あちら、あんな、そう、そちら、そんな]
 2511 みかん: mandarin (esp. the satsuma mandarin (Citrus unshiu)); mandarin orange; tangerine
@@ -2515,7 +2515,7 @@
 2515 飛ばす とばす: to let fly; to make fly; to send flying
 2516 優勝 ゆうしょう: overall victory; championship; winning the title
 2517 外れる はずれる: to be disconnected; to get out of place; to be off
-2518 こつ: knack; skill; trick [same English as 技術]
+2518 こつ: knack; skill; trick [same English as スキル、技術]
 2519 営業 えいぎょう: business; trade; operations [same English as 事業、企業、商売、用事]
 2520 燃える もえる: to burn; to get fired up [same English as 焼く、焼ける]
 2521 しょっちゅう: always; all the time; constantly [same English as 必ず]
@@ -2525,17 +2525,17 @@
 2525 前回 ぜんかい: previous time; last time; previous installment
 2526 バッグ: bag [same English as かばん、袋]
 2527 構える かまえる: to set up (a house, store, etc.); to build; to establish [same English as 建てる]
-2528 投げる なげる: to throw; to hurl; to fling
+2528 投げる なげる: to throw; to hurl; to fling [same English as ほうる]
 2529 大統領 だいとうりょう: president (of a country)
 2530 出勤 しゅっきん: going to work; leaving for work; attendance (at work)
 2531 お客様 おきゃくさま: guest; visitor [same English as お客さん、客]
 2532 発 はつ: departure; departing from ...; leaving at (e.g. 8:30) [same English as 出発]
 2533 登録 とうろく: registration; accession; register
-2534 法律 ほうりつ: law; legislation; act
-2535 しょうがない: it can't be helped; there's no point
+2534 法律 ほうりつ: law; legislation; act [same English as 法]
+2535 しょうがない: it can't be helped; there's no point [same English as 仕方がない]
 2536 貧しい まずしい: poor; needy [same English as かわいそう、下手]
 2537 誇り ほこり: pride; boast; credit (to)
-2538 主 ぬし: head (of a household, etc.); leader; master
+2538 主 ぬし: head (of a household, etc.); leader; master [same English as ボス、リーダー]
 2539 刀 かたな: sword (esp. Japanese single-edged); katana
 2540 解放 かいほう: release; unleashing; liberation
 2541 まとも: the front [no clear sentence]
@@ -2543,7 +2543,7 @@
 2543 やがて: before long; in the end [same English as そろそろ、ついに]
 2544 延期 えんき: postponement; deferment; adjournment
 2545 就職 しゅうしょく: finding employment; getting a job
-2546 風景 ふうけい: scenery; scene; landscape [same English as シーン、光景、景色]
+2546 風景 ふうけい: scenery; scene; landscape [same English as シーン、光景、場面、景色]
 2547 回避 かいひ: evasion; avoidance [no clear sentence]
 2548 原作 げんさく: original work
 2549 大樹 たいじゅ: large tree; big tree; huge tree
@@ -2567,8 +2567,8 @@
 2567 洋楽 ようがく: Western music; European music
 2568 闘技場 とうぎじょう: arena
 2569 じゃがいも: potato (Solanum tuberosum)
-2570 地味 じみ: plain; simple; subdued [same English as シンプル、単純、手軽、簡単]
-2571 刺す さす: to pierce; to stab; to prick [no clear sentence]
+2570 地味 じみ: plain; simple; subdued [same English as シンプル、単純、容易、手軽、簡単]
+2571 刺す さす: to pierce; to stab; to prick [same English as 突く; no clear sentence]
 2572 当たり あたり: hit
 2573 主張 しゅちょう: claim; insistence; assertion
 2574 組み合わせ くみあわせ: combination; assortment; set
@@ -2593,10 +2593,10 @@
 2593 骨 ほね: bone
 2594 ダメージ: damage
 2595 果たす はたす: to accomplish; to achieve; to carry out
-2596 種 しゅ: kind; sort; type [same English as 種類、親切]
+2596 種 しゅ: kind; sort; type [same English as 種類、親切、類]
 2597 チキン: chicken [same English as 鳥]
 2598 確かめる たしかめる: to make sure; to check; to ascertain
-2599 アドバイス: advice [same English as 助言、忠告]
+2599 アドバイス: advice [same English as おすすめ、助言、忠告]
 2600 湧く わく: to well (up); to gush out (of water); to spring out [no clear sentence]
 2601 企業 きぎょう: enterprise; business; company [same English as 事業、商売、営業、用事]
 2602 余る あまる: to remain; to be left over; to be in excess [same English as 残る]
@@ -2610,30 +2610,30 @@
 2610 騎士 きし: (medieval) knight
 2611 人混み ひとごみ: crowd of people [same English as 大勢]
 2612 社員 しゃいん: company employee
-2613 おっと: uh-oh; oops; sorry [same English as うわ; adverb or the like]
+2613 おっと: uh-oh; oops; sorry [same English as うわ、おっ; adverb or the like]
 2614 ら: and others, plural (彼ら, これら) [adverb or the like; no clear sentence]
 2615 食べ放題 たべほうだい: all-you-can-eat; eating as much as one likes
 2616 見事 みごと: splendid; magnificent; excellent [same English as 立派、素晴らしい]
 2617 レトルト: retort (vessel used for distillation)
 2618 のり: riding; ride
 2619 放置 ほうち: leaving as is; leaving alone; leaving unattended
-2620 積もる つもる: to pile up; to accumulate [same English as ためる、重ねる]
+2620 積もる つもる: to pile up; to accumulate [same English as ためる、積む、重ねる]
 2621 賑やか にぎやか: bustling; busy; crowded [same English as 忙しい]
 2622 プリン: pudding (esp. custard)
-2623 願い ねがい: desire; wish; hope [same English as 希望、意思]
+2623 願い ねがい: desire; wish; hope [same English as 希望、意思、望み]
 2624 子育て こそだて: child rearing; child raising; raising children
-2625 深夜 しんや: late at night
+2625 深夜 しんや: late at night [same English as 夜遅く]
 2626 社会人 しゃかいじん: working adult; full-fledged member of society
 2627 移る うつる: to move (to another place or state); to change (e.g. of state, affiliation, scenery, etc.); to be transferred
 2628 鉛筆 えんぴつ: (wooden) pencil
-2629 文章 ぶんしょう: writing; composition; essay
+2629 文章 ぶんしょう: writing; composition; essay [same English as 作文]
 2630 事業 じぎょう: business; enterprise; venture [same English as 企業、商売、営業、用事]
 2631 一昨日 おととい: day before yesterday
 2632 一斉 いっせい: simultaneous; all at once
 2633 消費 しょうひ: consumption; expenditure; spending
 2634 政治家 せいじか: politician; statesman
 2635 高級 こうきゅう: high-class; high-grade; high-quality
-2636 版 はん: edition; version; printing
+2636 版 はん: edition; version; printing [same English as 号]
 2637 捕まる つかまる: to be caught; to be arrested
 2638 家具 かぐ: furniture
 2639 暴走 ぼうそう: acting rashly; running wildly; behaving recklessly [no clear sentence]
@@ -2644,7 +2644,7 @@
 2644 収入 しゅうにゅう: income; earnings; revenue
 2645 苦しむ くるしむ: to suffer; to groan; to be worried
 2646 ばら: rose
-2647 さっさと: quickly; promptly; immediately
+2647 さっさと: quickly; promptly; immediately [same English as すぐさま]
 2648 詰まる つまる: to be blocked; to be packed; to be stuck [same English as 混む]
 2649 収穫 しゅうかく: harvest; crop; ingathering
 2650 波 なみ: wave; billow; ripple
@@ -2658,7 +2658,7 @@
 2658 親子 おやこ: parent and child
 2659 要素 ようそ: element; component; factor
 2660 呆れる あきれる: to be amazed; to be shocked; to be astonished [same English as びっくり]
-2661 関連 かんれん: relation; connection; relevance [same English as 仲、親戚、関係]
+2661 関連 かんれん: relation; connection; relevance [same English as 仲、繋がり、親戚、関係]
 2662 撫でる なでる: to stroke; to caress; to brush gently
 2663 計算 けいさん: calculation; computation; reckoning
 2664 受験 じゅけん: taking an examination (esp. for entrance to a school or university)
@@ -2666,8 +2666,8 @@
 2666 植える うえる: to plant; to grow; to raise [same English as 増す、生える]
 2667 ボロボロ: worn-out; ragged; tattered
 2668 惹く ひく: to draw (attention, sympathy, etc.); to attract (e.g. interest)
-2669 活用 かつよう: practical use; application; making good use of [same English as アプリ、使用]
-2670 玄関 げんかん: entrance; front door; entryway [same English as 入り、入り口]
+2669 活用 かつよう: practical use; application; making good use of [same English as アプリ、使用、申請]
+2670 玄関 げんかん: entrance; front door; entryway [same English as 入り、入り口、入学]
 2671 王道 おうどう: righteous government; just rule; kingship
 2672 うふふ: tee-hee!; hee! [adverb or the like]
 2673 いざ: now; come (now); well [same English as さて、今、今回]
@@ -2684,9 +2684,9 @@
 2684 タコ: octopus
 2685 熱心 ねっしん: zealous; enthusiastic; ardent
 2686 額 がく: (picture) frame; framed picture
-2687 規則 きそく: rule; regulation [same English as ルール、調整]
+2687 規則 きそく: rule; regulation [same English as ルール、規制、調整]
 2688 漢字 かんじ: kanji; Chinese character
-2689 故障 こしょう: fault; trouble; breakdown [same English as 厄介、悩み、欠点、迷惑]
+2689 故障 こしょう: fault; trouble; breakdown [same English as トラブル、厄介、悩み、欠点、迷惑]
 2690 期 き: period; time [same English as 手間、時、時代、時期、時間、期間、際]
 2691 背後 はいご: back; rear [same English as 後ろ、背]
 2692 訳す やくす: to translate; to interpret
@@ -2697,7 +2697,7 @@
 2697 ミス: mistake; error; blunder [same English as 失敗、誤り、間違い]
 2698 息子さん むすこさん: son [same English as 息子、男の子]
 2699 支える ささえる: to support; to prop; to sustain
-2700 無理やり むりやり: forcibly; by force; against one's will
+2700 無理やり むりやり: forcibly; by force; against one's will [same English as しいて]
 2701 皇女 みこ: Son of God
 2702 案外 あんがい: unexpectedly; surprisingly
 2703 都内 とない: within the (Tokyo) metropolitan area
@@ -2705,12 +2705,12 @@
 2705 アパート: apartment building; apartment block; apartment house [same English as マンション]
 2706 髪の毛 かみのけ: hair (on the head); (a) hair [same English as 髪]
 2707 観光地 かんこうち: tourist attraction; sight-seeing area
-2708 勘違い かんちがい: misunderstanding; mistaken idea; wrong guess
+2708 勘違い かんちがい: misunderstanding; mistaken idea; wrong guess [same English as 誤解]
 2709 芸人 げいにん: (TV) comedian
 2710 缶 かん: can; tin
 2711 魔法陣 まほうじん: magic square
 2712 マイク: mike; mic; microphone
-2713 お願い おねがい: request; favour (to ask); wish [same English as 依頼]
+2713 お願い おねがい: request; favour (to ask); wish [same English as 依頼、申請]
 2714 うんざり: tedious; boring; being fed up with [same English as つまらない、退屈]
 2715 汚い きたない: dirty; filthy; foul
 2716 数える かぞえる: to count; to enumerate
@@ -2724,16 +2724,16 @@
 2724 遠出 とおで: trip; excursion; outing [same English as 修学旅行、旅、旅行]
 2725 常備 じょうび: (always) having ready; having on hand; being provided with
 2726 丼 どんぶり: porcelain bowl
-2727 自分自身 じぶんじしん: oneself; myself [same English as 自ら、自分、自身、身]
-2728 磨く みがく: to polish; to shine; to burnish [same English as 輝く]
-2729 式 しき: way; style; fashion [same English as しよう、型、手段、方法、流、道]
+2727 自分自身 じぶんじしん: oneself; myself [same English as 私自身、自ら、自分、自身、身]
+2728 磨く みがく: to polish; to shine; to burnish [same English as 光る、輝く]
+2729 式 しき: way; style; fashion [same English as しよう、なり、仕方、型、手段、方法、流、道]
 2730 時点 じてん: point in time; occasion [same English as 場、場合、際]
 2731 生徒会 せいとかい: student council
 2732 巡る めぐる: to go around; to make a circle around
 2733 豆 まめ: legume (esp. edible legumes or their seeds, e.g. beans, peas, pulses); bean; pea
 2734 次々 つぎつぎ: in succession; one by one
 2735 手放す てばなす: to let go of; to release; to drop
-2736 入り口 いりぐち: entrance; entry; gate [same English as 入り、玄関]
+2736 入り口 いりぐち: entrance; entry; gate [same English as 入り、入学、玄関]
 2737 復活 ふっかつ: revival (of an old system, custom, fashion, etc.); restoration; return [same English as 回復]
 2738 お子様 おこさま: (another's) child
 2739 理論 りろん: theory
@@ -2757,27 +2757,27 @@
 2757 その上 そのうえ: in addition; furthermore [same English as それに]
 2758 花見 はなみ: cherry blossom viewing; flower viewing
 2759 くすのき: camphor tree (Cinnamomum camphora); camphorwood; camphor laurel [no clear sentence]
-2760 どなた: who [same English as 誰; no clear sentence]
+2760 どなた: who [same English as 何者、誰; no clear sentence]
 2761 演説 えんぜつ: speech; address
 2762 穏やか おだやか: calm; quiet; gentle [same English as おとなしい、平気、静か]
 2763 いんこ: true parrot (esp. small parrots such as the parakeet, lory and conure)
 2764 役立つ やくだつ: to be useful; to be helpful; to serve the purpose [same English as 役に立つ]
-2765 間 かん: interval; period of time
-2766 折れる おれる: to break; to be broken; to snap [same English as 割れる、壊す、壊れる、折る]
+2765 間 かん: interval; period of time [same English as 時間帯、間合い]
+2766 折れる おれる: to break; to be broken; to snap [same English as いかれる、割れる、壊す、壊れる、折る]
 2767 銃 じゅう: gun; firearm; small arms (e.g. rifle, pistol, etc)
 2768 スーツ: suit (clothing)
 2769 犯す おかす: to commit (e.g. crime); to perpetrate; to make (e.g. mistake)
 2770 申し訳ありません もうしわけありません: I'm very sorry (polite) [same English as 申し訳ない; adverb or the like]
 2771 地位 ちい: (social) position; status; standing
 2772 アルバイト: part-time job; side job [same English as バイト]
-2773 意思 いし: intention; wish; purpose [same English as 希望、願い; no clear sentence]
+2773 意思 いし: intention; wish; purpose [same English as 希望、望み、願い; no clear sentence]
 2774 お腹いっぱい おなかいっぱい: full stomach; bellyful; (eat) heartily
 2775 フィット: fit
 2776 抹茶 まっちゃ: matcha (powder); powdered green tea
 2777 転ぶ ころぶ: to fall down; to fall over [same English as 倒れる]
 2778 ケース: case (container)
-2779 操作 そうさ: operation; management; handling [same English as 作業]
-2780 吐く はく: to throw up; to breathe out
+2779 操作 そうさ: operation; management; handling [same English as 作業、手術、経営]
+2780 吐く はく: to throw up; to breathe out [same English as つく]
 2781 注目 ちゅうもく: notice; attention; observation
 2782 炭酸 たんさん: carbonic acid [no clear sentence]
 2783 家電 かでん: household (electrical) appliances; home appliances; consumer electronics
@@ -2787,15 +2787,15 @@
 2787 暮らし くらし: (way of) life; lifestyle; living
 2788 プロジェクト: project [same English as 計画]
 2789 蒸し暑い むしあつい: humid; sultry
-2790 広げる ひろげる: to spread; to extend; to expand [same English as 伝わる、塗る、広がる]
-2791 世話 せわ: care; looking after; help
+2790 広げる ひろげる: to spread; to extend; to expand [same English as 伝わる、塗る、広がる、広まる]
+2791 世話 せわ: care; looking after; help [same English as 治療]
 2792 対 たい: versus; against; vs.
 2793 行事 ぎょうじ: event; function [same English as イベント、事件、機能]
 2794 生える はえる: to grow; to spring up; to sprout [same English as 増す、植える]
 2795 クラスメイト: classmate
 2796 曇る くもる: to get cloudy; to cloud over; to become overcast
 2797 リラックス: relaxing; relaxation
-2798 お母様 おかあさま: mother [same English as お母さん、母、母様、母親]
+2798 お母様 おかあさま: mother [same English as お母さん、マザー、母、母さん、母様、母親]
 2799 断捨離 だんしゃり: decluttering; clearing out past accumulation; minimalism
 2800 昴 すばる: Chinese "Hairy Head" constellation (one of the 28 mansions); Pleiades; Seven Sisters [no clear sentence]
 2801 天候 てんこう: weather [same English as お天気、天気]
@@ -2826,14 +2826,14 @@
 2826 賞 しょう: prize; award [same English as ご褒美]
 2827 なめる: to lick; to lap; to suck
 2828 次第 しだい: depending on; as soon as [adverb or the like]
-2829 一般 いっぱん: general; universal [same English as 一般的]
+2829 一般 いっぱん: general; universal [same English as 一般的、全体的]
 2830 現場 げんば: actual spot; scene (of a crime, accident, etc.)
 2831 飲み込む のみこむ: to swallow; to gulp down
 2832 もう一人 もうひとり: another (person); the other person; one more (person) [same English as 相手]
 2833 ふん: hmm; well ...; humph [same English as ううん、ふむ; adverb or the like]
 2834 恋人 こいびと: lover; sweetheart; boyfriend
 2835 温める あたためる: to warm (up); to heat (up)
-2836 認識 にんしき: recognition; awareness; perception
+2836 認識 にんしき: recognition; awareness; perception [same English as 承知]
 2837 おとなしい: gentle; quiet; mild [same English as 穏やか、親切、静か]
 2838 徐々 じょじょ: slow; gradual; steady [same English as 遅い]
 2839 お世話 おせわ: help; aid; assistance [same English as サービス、助け、応援、援助]
@@ -2842,7 +2842,7 @@
 2842 アウトドア: outdoors
 2843 腐る くさる: to rot; to go bad; to decay
 2844 カウンター: counter; counting device
-2845 見逃す みのがす: to miss; to overlook; to fail to notice
+2845 見逃す みのがす: to miss; to overlook; to fail to notice [same English as 見下ろす]
 2846 県 けん: prefecture (of Japan); county (of China, Taiwan, Norway, etc.); department (of France)
 2847 継続 けいぞく: continuation; continuance; maintenance [same English as 続き、連続]
 2848 そらす: to turn away (one's eyes, face, etc.); to avert; to divert (e.g. one's attention)
@@ -2850,17 +2850,17 @@
 2850 酸っぱい すっぱい: sour; acid
 2851 当日 とうじつ: day in question; appointed day; that very day
 2852 麦茶 むぎちゃ: barley tea
-2853 記事 きじ: article; news story; report
+2853 記事 きじ: article; news story; report [same English as 品]
 2854 ふりをする: to pretend; to act (as if)
 2855 末 まつ: the end (of)
 2856 喫茶店 きっさてん: coffee shop; tearoom; coffee lounge
-2857 コーナー: corner; bend; turn
+2857 コーナー: corner; bend; turn [same English as 角、隅]
 2858 米 べい: (United States of) America; USA
 2859 好く すく: to like; to love; to be fond of [same English as 好き、好む、愛する]
 2860 述べる のべる: to state; to express; to say
-2861 一般的 いっぱんてき: general; popular; common [same English as 一般]
+2861 一般的 いっぱんてき: general; popular; common [same English as 一般、全体的]
 2862 勝ち かち: win; victory [same English as 勝利]
-2863 幸運 こううん: good luck; fortune [same English as 運]
+2863 幸運 こううん: good luck; fortune [same English as 財産、運]
 2864 熊 くま: bear (any mammal of family Ursidae)
 2865 ピン: pin (e.g. hairpin, safety pin)
 2866 ぼーっと: in a daze; absent-mindedly; vacantly
@@ -2871,9 +2871,9 @@
 2871 新幹線 しんかんせん: Shinkansen; bullet train
 2872 街中 まちなか: downtown
 2873 市場 しじょう: market (financial, stock, domestic, etc.); marketplace; exchange
-2874 考慮 こうりょ: consideration; taking into account [same English as 検討]
+2874 考慮 こうりょ: consideration; taking into account [same English as 思考、検討]
 2875 結論 けつろん: conclusion (of an argument, discussion, study, etc.)
-2876 訪問 ほうもん: call; visit
+2876 訪問 ほうもん: call; visit [same English as 鳴き声]
 2877 国民 こくみん: people (of a country); nation; citizen
 2878 洗濯機 せんたくき: washing machine; (clothes) washer
 2879 ピーマン: bell pepper (esp. green); green pepper; sweet pepper
@@ -2881,27 +2881,27 @@
 2881 シャワー: shower
 2882 潰す つぶす: to smash; to crush; to flatten
 2883 女優 じょゆう: actress; female actor [same English as 俳優]
-2884 分野 ぶんや: field; sphere; realm
+2884 分野 ぶんや: field; sphere; realm [same English as 玉]
 2885 いい加減 いいかげん: careless, sloppy; that's enough
 2886 活躍 かつやく: activity (esp. energetic or successful); great efforts; active participation
 2887 まさしく: certainly; surely; undoubtedly [same English as ぜひぜひ、もちろん; no clear sentence]
 2888 制御 せいぎょ: control (of a machine, device, etc.)
-2889 出会い であい: meeting; rendezvous; encounter [same English as 会、会合、会議]
+2889 出会い であい: meeting; rendezvous; encounter [same English as ミーティング、会、会合、会議]
 2890 金額 きんがく: amount of money; sum
 2891 複数 ふくすう: plural; multiple
 2892 言い訳 いいわけ: excuse
-2893 気楽 きらく: carefree; comfortable; at ease [same English as 楽、気軽]
+2893 気楽 きらく: carefree; comfortable; at ease [same English as ゆったり、楽、気軽]
 2894 メダル: medal
 2895 代行者 だいこうしゃ: agent; proxy
 2896 腹を立てる はらをたてる: to take offense; to take offence; to get angry
 2897 脳 のう: brain
 2898 詰める つめる: to stuff into; to jam; to cram
 2899 抵抗 ていこう: resistance; opposition; standing up to [same English as 反対]
-2900 質 しつ: quality; value [same English as 価値、価格]
+2900 質 しつ: quality; value [same English as クオリティ、価値、価格]
 2901 施設 しせつ: facility; facilities; institution [same English as 機能]
 2902 違和感 いわかん: uncomfortable feeling; feeling out of place; sense of discomfort
 2903 効率 こうりつ: efficiency
-2904 アイテム: item
+2904 アイテム: item [same English as 品]
 2905 幽霊 ゆうれい: ghost; specter; spectre [same English as 妖怪]
 2906 口調 くちょう: tone (of voice); manner of talking
 2907 レア: rare; uncommon; unusual
@@ -2932,19 +2932,19 @@
 2932 乗り遅れる のりおくれる: to miss (a train, bus, etc.)
 2933 主婦 しゅふ: housewife; mistress (of the house); homemaker
 2934 渋滞 じゅうたい: (traffic) congestion; traffic jam; gridlock
-2935 進歩 しんぽ: progress; advance; improvement
+2935 進歩 しんぽ: progress; advance; improvement [same English as 上達]
 2936 実現 じつげん: implementation (e.g. of a system); materialization; materialisation
 2937 奴ら やつら: they; those guys [same English as それら、彼ら]
 2938 子猫 こねこ: kitten
 2939 踏む ふむ: to step on; to tread on; to trample on
-2940 君たち きみたち: you (plural); all of you; you all
+2940 君たち きみたち: you (plural); all of you; you all [same English as あなたたち、お前ら、お前達]
 2941 かわす: to exchange (messages, greetings, arguments, etc.)
 2942 ついでに: while you're at it, on the way
-2943 殴る なぐる: to strike; to hit; to beat [same English as 叩く、当たる、当てる、打つ]
+2943 殴る なぐる: to strike; to hit; to beat [same English as ぶつける、叩く、当たる、当てる、打つ]
 2944 丸い まるい: round; circular; spherical
-2945 幼い おさない: very young; little [same English as 小さい、小さな、少ない]
-2946 周辺 しゅうへん: circumference; outskirts; environs
-2947 青春 せいしゅん: youth; adolescence; springtime of life
+2945 幼い おさない: very young; little [same English as ちっちゃい、小さい、小さな、少ない]
+2946 周辺 しゅうへん: circumference; outskirts; environs [same English as 巡り]
+2947 青春 せいしゅん: youth; adolescence; springtime of life [same English as 青年]
 2948 味覚 みかく: (sense of) taste; palate
 2949 長時間 ちょうじかん: long time; several hours; long spell
 2950 逃す のがす: to miss (e.g. a chance); to lose; to let get away [same English as 失う、落とす]
@@ -2977,17 +2977,17 @@
 2977 切符 きっぷ: ticket (for travel, admission, etc.)
 2978 トラック: truck; lorry
 2979 なつく: to become attached (to); to take (to); to become affectionate (with)
-2980 インスタント: instant
+2980 インスタント: instant [same English as 咄嗟]
 2981 テレワーク: telework; telecommuting; remote work
 2982 組 くみ: class (of students)
 2983 渋い しぶい: astringent; bitter; puckery
-2984 助言 じょげん: advice; counsel; suggestion [same English as アドバイス、忠告]
+2984 助言 じょげん: advice; counsel; suggestion [same English as おすすめ、アドバイス、忠告]
 2985 いでる: to go; to come [same English as 参る、来る、行く]
 2986 やり取り やりとり: giving and taking; exchange (of letters); arguing back and forth
 2987 ごまかす: to deceive; to cheat; to swindle [same English as だます]
-2988 トレーニング: training (for a skill, job, sport, etc.); practice [same English as 練習]
-2989 おお: large; big; great [same English as でかい、大、大きい、大きな; adverb or the like]
-2990 ごく: quite; very [same English as とても、めちゃ、めっちゃ、大、大いに]
+2988 トレーニング: training (for a skill, job, sport, etc.); practice [same English as 慣れ、練習]
+2989 おお: large; big; great [same English as でかい、メジャー、大、大きい、大きな、大型; adverb or the like]
+2990 ごく: quite; very [same English as とても、めちゃ、めっちゃ、よっぽど、よほど、大、大いに]
 2991 陣 じん: battle formation
 2992 ランニング: running
 2993 殿 どの: Mr.; Mrs.; Miss [adverb or the like; no clear sentence]
@@ -2995,6 +2995,1006 @@
 2995 義務 ぎむ: duty; obligation; responsibility [same English as 責任]
 2996 地 ち: earth; ground; land [same English as 地球、地面、大地]
 2997 本屋 ほんや: bookstore; bookshop
-2998 折る おる: to break; to fracture; to break off [same English as 割れる、壊す、壊れる、折れる]
+2998 折る おる: to break; to fracture; to break off [same English as いかれる、割れる、壊す、壊れる、折れる]
 2999 宝くじ たからくじ: lottery
 3000 整える ととのえる: to put in order; to arrange; to tidy up
+3001 センス: taste (in fashion, music, etc.); sense (e.g. of humour); flair
+3002 ネクタイ: tie; necktie
+3003 牡蠣 かき: oyster; oyster shell
+3004 こっそり: stealthily; secretly; in secret
+3005 明後日 あさって: day after tomorrow
+3006 財産 ざいさん: property; fortune; assets [same English as 幸運、運]
+3007 狂う くるう: to go mad; to lose one's mind; to go crazy
+3008 豚肉 ぶたにく: pork
+3009 マグロ: tuna (Thunnus spp.; esp. the Pacific bluefin)
+3010 ベスト: best
+3011 提供 ていきょう: offer; tender; providing [same English as 柔らかい、申し出]
+3012 撃つ うつ: to shoot (a gun, person, etc.); to fire
+3013 今頃 いまごろ: about this time; about now
+3014 叶う かなう: to come true (of a dream, wish, etc.); to be realized; to be fulfilled
+3015 銀 ぎん: silver (Ag)
+3016 機嫌 きげん: humour; humor; temper
+3017 イヤホン: earphones; earphone
+3018 じっくり: (slowly and) carefully; without haste; thoroughly
+3019 長生き ながいき: longevity; long life
+3020 責める せめる: to condemn; to blame; to criticize
+3021 半袖 はんそで: short sleeves
+3022 支払う しはらう: to pay [same English as 払う]
+3023 結ぶ むすぶ: to tie; to bind; to link
+3024 なお: still, even more; also (in writing)
+3025 通常 つうじょう: usual; ordinary; normal [same English as いつも、常]
+3026 梅雨 つゆ: (East Asian) rainy season (in Japan, usu. from early June to mid-July)
+3027 招く まねく: to invite; to ask [same English as 伺う、問う、声をかける、尋ねる、誘う]
+3028 ピクニック: picnic
+3029 誘惑 ゆうわく: temptation; allurement; lure
+3030 生地 きじ: cloth; fabric; material [same English as 布]
+3031 品 ひん: elegance; grace; refinement [same English as 雅; no clear sentence]
+3032 豪雨 ごうう: torrential rain; heavy rain; cloudburst [same English as 大雨]
+3033 戦 せん: war; battle [same English as バトル、戦い、戦争、戦闘; adverb or the like]
+3034 ファミリー: family [same English as 家族]
+3035 プラス: plus; addition [same English as 追加]
+3036 フェス: festival (esp. music, film, etc.)
+3037 目を覚ます めをさます: to wake up [same English as 目が覚める、目覚める、起きる]
+3038 問う とう: to ask; to inquire [same English as 伺う、尋ねる、招く]
+3039 以下 いか: or less, under; the following
+3040 以内 いない: within; inside of; less than
+3041 浅い あさい: shallow; superficial
+3042 職業 しょくぎょう: occupation; profession; job
+3043 制服 せいふく: uniform
+3044 差し出す さしだす: to hold out; to extend (e.g. a hand)
+3045 詩人 しじん: poet
+3046 アルコール: alcohol [same English as お酒、酒]
+3047 恋愛 れんあい: love; romance; tender passion [same English as 愛、愛情]
+3048 蚊 か: mosquito
+3049 単位 たんい: unit (e.g. meters, grams, etc.); denomination
+3050 反省 はんせい: reflection; reconsideration; introspection [no clear sentence]
+3051 ほどほど: moderate [same English as 控えめ、程よい]
+3052 いかれる: to break; to break down; to go wrong [same English as 割れる、壊す、壊れる、折る、折れる]
+3053 指摘 してき: pointing out; identification
+3054 外国語 がいこくご: foreign language
+3055 仲良し なかよし: close friendship; close friend; good friend [same English as 親友]
+3056 スタイル: (one's) figure; build; physique
+3057 教科書 きょうかしょ: textbook; coursebook; schoolbook
+3058 押さえる おさえる: to hold down
+3059 宣言 せんげん: declaration; proclamation; announcement
+3060 ゴルフ: golf
+3061 解ける とける: to be solved; to be worked out
+3062 セーター: sweater; jumper
+3063 恐竜 きょうりゅう: dinosaur
+3064 セール: sale [same English as 発売、販売]
+3065 おすすめ: recommendation; advice; suggestion [same English as アドバイス、助言、忠告]
+3066 感触 かんしょく: feel (of something); touch; texture
+3067 調味料 ちょうみりょう: seasoning; flavoring; flavouring [same English as 味付け]
+3068 お好み焼き おこのみやき: okonomiyaki; savoury pancake fried on an iron griddle with vegetables, meat and/or seafood and topped with various sauces and condiments
+3069 えへへ: heh heh heh; tee-hee; giggle [adverb or the like; no clear sentence]
+3070 ミステリー: mystery
+3071 対処 たいしょ: dealing with; coping with [same English as 処理、対応]
+3072 玉 たま: ball; sphere; globe [same English as ボール、分野]
+3073 堪える こらえる: to bear; to stand; to endure [same English as たまる、耐える、負う]
+3074 左 ひだり: left; left-hand side
+3075 店舗 てんぽ: shop; store; establishment [same English as お店、ショップ、屋、店]
+3076 人前 ひとまえ: presence of other people; (in) public; (in) front of others
+3077 入学 にゅうがく: admission (to a school or university); entrance; enrolment [same English as 入り、入り口、玄関]
+3078 お姉さん おねえさん: older sister; elder sister [same English as お姉、お姉ちゃん、姉、姉さん]
+3079 劣る おとる: to be inferior to; to be less good at; to fall behind
+3080 葉 は: leaf; blade (of grass); (pine) needle
+3081 交通事故 こうつうじこ: traffic accident
+3082 詳細 しょうさい: details; particulars; specifics
+3083 貯める ためる: to save up (money)
+3084 日差し ひざし: sunlight; rays of the Sun
+3085 お兄さん おにいさん: older brother; elder brother [same English as あにき、にいさま、兄]
+3086 靴下 くつした: socks; sock; stockings
+3087 ツリー: tree (esp. a Christmas tree)
+3088 課金 かきん: charging (a fee); billing; charge [no clear sentence]
+3089 カーテン: curtain; curtains
+3090 観察 かんさつ: observation; survey; watching
+3091 雇う やとう: to employ; to hire; to take on
+3092 ぶつける: to hit (e.g. one's head); to strike; to knock [same English as 叩く、殴る]
+3093 手伝い てつだい: helper; assistant [same English as お手伝い]
+3094 絞る しぼる: to wring (towel, rag); to squeeze
+3095 保険 ほけん: insurance
+3096 達する たっする: to reach; to get to; to arrive at [same English as 及ぶ、届く、着く]
+3097 時間帯 じかんたい: period of time; time slot [same English as 間]
+3098 おじいちゃん: grandpa; granddad
+3099 バニラ: vanilla
+3100 チェッ: tsk; tut; shoot [adverb or the like; no clear sentence]
+3101 ちょうだい: receiving; getting; accepting [no clear sentence]
+3102 がたい: very difficult to ...; nearly impossible to ...
+3103 ぐっすり: soundly (sleeping); fast (asleep)
+3104 生かす いかす: to make (the best) use of; to put to good use; to leverage (skills, attributes, experience, etc.)
+3105 ガラス: glass; pane
+3106 政治 せいじ: politics; government [same English as 政府]
+3107 暖房 だんぼう: (indoor) heating
+3108 丁寧 ていねい: polite; courteous; civil
+3109 あて: aim; object; purpose [no clear sentence]
+3110 振るう ふるう: to swing; to wield (physically); to exert
+3111 食料 しょくりょう: food [same English as 食、食べ物、食品]
+3112 トースト: toast
+3113 筋肉痛 きんにくつう: muscular pain; myalgia; aching muscles
+3114 エリア: area [same English as 地域、辺]
+3115 ゴーヤ: bitter melon (Momordica charantia); bitter gourd; goya
+3116 選択肢 せんたくし: choices; alternatives; options
+3117 オリジナル: original
+3118 及ぶ およぶ: to reach; to amount to; to befall [same English as 届く、着く、達する]
+3119 故郷 こきょう: hometown; birthplace; native place [same English as 生まれ、田舎]
+3120 門 もん: gate [same English as 扉]
+3121 召喚 しょうかん: summons; subpoena; citation [no clear sentence]
+3122 感心 かんしん: admiration; being impressed
+3123 毛 け: hair
+3124 奇妙 きみょう: strange; odd; peculiar [same English as 妙]
+3125 化する かする: to change (into); to turn (into); to transform (into)
+3126 梅 うめ: Japanese apricot (Prunus mume); Japanese plum; ume
+3127 年々 ねんねん: year by year; annually; every year
+3128 あなたたち: you (plural) [same English as お前ら、お前達、君たち]
+3129 お前達 おまえたち: you (plural) [same English as あなたたち、お前ら、君たち]
+3130 いけめん: good-looking guy; handsome man; hunk
+3131 具材 ぐざい: material; ingredient [same English as 素材、資料、食材; no clear sentence]
+3132 拒否 きょひ: refusal; rejection; denial [no clear sentence]
+3133 もしくは: or; otherwise [same English as それとも; adverb or the like; no clear sentence]
+3134 治療 ちりょう: (medical) treatment; care; therapy [same English as 世話]
+3135 男女 だんじょ: men and women; man and woman; both sexes [same English as 人々]
+3136 晴れ はれ: clear weather; fine weather
+3137 方々 かたがた: people; (all) persons; everyone [same English as 人、人々、人たち]
+3138 裏切る うらぎる: to betray; to turn traitor (to); to double-cross
+3139 行き いき: the way there; outbound leg; outbound trip
+3140 天気予報 てんきよほう: weather forecast; weather report
+3141 把握 はあく: grasp (of the situation, meaning, etc.); understanding; control [same English as 理解]
+3142 発音 はつおん: pronunciation
+3143 ずるい: sly; cunning; sneaky
+3144 甘える あまえる: to behave like a spoiled child; to fawn on
+3145 専門店 せんもんてん: specialist shop; shop specializing in a particular type of product
+3146 メルカリ: Mercari, Inc.
+3147 混乱 こんらん: disorder; chaos; confusion
+3148 負担 ふたん: burden; load; responsibility [same English as 厄介]
+3149 区別 くべつ: distinction; differentiation; discrimination
+3150 満ちる みちる: to fill; to become full (of); to be filled (with)
+3151 縁 えん: fate; destiny (esp. as a mysterious force that binds two people together) [same English as 運命]
+3152 麻雀 マージャン: mahjong; mah-jongg
+3153 放題 ほうだい: (doing) as one pleases; to one's heart's content; letting (something) go unchecked [same English as 思いっきり、思い切り; adverb or the like]
+3154 おつまみ: snack (to have with a drink); side dish [same English as おかず、惣菜]
+3155 挙げる あげる: to give (an example); to list; to enumerate
+3156 カット: cut; cutting
+3157 投資 とうし: investment
+3158 枕 まくら: pillow; bolster
+3159 拭く ふく: to wipe; to dry [same English as 干す]
+3160 整理 せいり: sorting; arrangement; organization [same English as 予定]
+3161 刻む きざむ: to mince; to cut fine; to chop up
+3162 西 にし: west
+3163 本心 ほんしん: true feelings; real intention; one's heart
+3164 麻婆豆腐 マーボーどうふ: mapo tofu (spicy Sichuan dish of tofu and minced meat); mabo tofu
+3165 エルフ: elf
+3166 完結 かんけつ: conclusion; completion [same English as 完成]
+3167 贈り物 おくりもの: present; gift [same English as プレゼント]
+3168 費用 ひよう: cost; expense [same English as 値段]
+3169 特殊 とくしゅ: special; particular; peculiar [same English as 特別、特定]
+3170 身につける みにつける: to learn, pick up (a skill); to wear, have on
+3171 競技 きょうぎ: game; match; contest [same English as ゲーム、試合]
+3172 料金 りょうきん: fee; charge; fare [same English as つっこみ]
+3173 炊く たく: to cook (grains, e.g. rice)
+3174 全国 ぜんこく: the whole country
+3175 ひょっと: possibly; perhaps; perchance [same English as もしかしたら、もしかして]
+3176 申し出 もうしで: proposal; offer; request [same English as 提供、提案]
+3177 鎌 かま: sickle
+3178 くっ: tch; ugh; damn [adverb or the like; no clear sentence]
+3179 ラーメン屋 ラーメンや: ramen restaurant; noodle restaurant
+3180 スペイン語 スペインご: Spanish (language)
+3181 素早い すばやい: quick; swift; nimble
+3182 にんにく: garlic (Allium sativum)
+3183 列 れつ: row; line; file [same English as ライン、線]
+3184 いっそう: even more; still more; all the more [same English as さらに、なおさら、もっと]
+3185 科学 かがく: science
+3186 案 あん: idea; plan; proposal [same English as アイデア、プラン、企画、発想、計画]
+3187 ゆるい: loose
+3188 ビビる: to feel nervous; to feel afraid; to feel self-conscious
+3189 １０分 じゅっぷん: ten minutes
+3190 証明 しょうめい: proof; testimony; demonstration [same English as 証拠]
+3191 お姉 おねえ: elder sister [same English as お姉さん、姉、姉さん]
+3192 一致 いっち: agreement; accord; correspondence [same English as 同意、賛成]
+3193 水着 みずぎ: bathing suit; swimsuit; swimmers
+3194 留守 るす: absence; being away from home [same English as 欠席]
+3195 憂鬱 ゆううつ: depression; melancholy; dejection
+3196 エネルギー: energy
+3197 足元 あしもと: at one's feet; underfoot; one's step (as in "watch your step")
+3198 決意 けつい: decision; determination; resolution [same English as 決定、決心]
+3199 貧乏 びんぼう: poverty-stricken; destitute; poor
+3200 バラバラ: scattered; disperse; loose
+3201 爽やか さわやか: fresh; refreshing; invigorating [same English as 新た、新鮮、涼しい]
+3202 タブレット: tablet; pill
+3203 激辛 げきから: extremely spicy; fiery hot
+3204 誤解 ごかい: misunderstanding [same English as 勘違い]
+3205 ほうる: to throw; to fling; to hurl [same English as 投げる]
+3206 適度 てきど: moderate (degree); proper (amount); temperate
+3207 わ: indicates emotion or admiration [adverb or the like; no clear sentence]
+3208 鋭い するどい: sharp (knife, claws, etc.); pointed
+3209 立ち止まる たちどまる: to stop (in one's tracks); to come to a stop; to halt [no clear sentence]
+3210 箇所 かしょ: place; point; part [same English as ざ、ところ、位置、場、場所、点]
+3211 スペース: space; room [same English as 余地、室、空間、部屋]
+3212 類 るい: kind; sort; type [same English as 種、種類、親切]
+3213 青年 せいねん: youth; young man [same English as 青春]
+3214 鱗 うろこ: scale (of fish, snake, etc.) [no clear sentence]
+3215 コップ: glass (drinking vessel); tumbler
+3216 魔 ま: demon; devil; evil spirit [same English as 鬼、魔物]
+3217 お水 おみず: water; (drinking) water; (glass of) water [same English as 水、水分]
+3218 スプラトゥーン: Splatoon (2015 video game)
+3219 真 しん: truth; reality; genuineness [same English as 実際、現実、真実]
+3220 公開 こうかい: opening to the public; making available to the public; exhibiting
+3221 教授 きょうじゅ: professor
+3222 ゴール: goal (in soccer, hockey, etc.); basket (in basketball)
+3223 午前 ごぜん: morning; a.m. [same English as 朝]
+3224 月曜 げつよう: Monday [same English as 月曜日]
+3225 角 かど: corner; edge [same English as コーナー、隅]
+3226 申す もうす: to say; to be called [same English as いう、おっしゃる、申し上げる]
+3227 にっこり: sweetly (smiling); broadly (grinning)
+3228 譲る ゆずる: to hand over; to transfer; to turn over
+3229 カップ: cup (drinking vessel, measure, brassiere, prize, etc.)
+3230 影 かげ: shadow; silhouette; figure [same English as 陰]
+3231 毎月 まいつき: every month; each month; monthly
+3232 整う ととのう: to be ready; to be prepared; to be arranged
+3233 勤勉 きんべん: diligent; hard-working; industrious
+3234 収める おさめる: to put (into); to put away (in); to put back (in)
+3235 劇場 げきじょう: theatre; theater; playhouse
+3236 オーブン: oven
+3237 圧倒的 あっとうてき: overwhelming
+3238 コーラ: cola (carbonated soft drink)
+3239 ご自身 ごじしん: yourself; himself; herself
+3240 パック: pack; packet; carton
+3241 大嫌い だいきらい: hating; strongly disliking
+3242 お電話 おでんわ: telephone call
+3243 トップ: top
+3244 預ける あずける: to leave (in someone's keeping); to put (in someone's care); to place (in someone's custody)
+3245 池 いけ: pond
+3246 電話をかける でんわをかける: to telephone; to make a phone call
+3247 企画 きかく: planning; plan; project [same English as プラン、案、計画]
+3248 瓶 びん: bottle; jar; decanter
+3249 悲しみ かなしみ: sadness; sorrow; grief [same English as 不幸]
+3250 最善 さいぜん: the very best; utmost
+3251 汁 しる: juice; sap [same English as ジュース]
+3252 年末 ねんまつ: end-of-year; year-end
+3253 イカ: cuttlefish; squid
+3254 あんま: (not) very; (not) much
+3255 冷やし中華 ひやしちゅうか: chilled Chinese noodles
+3256 断然 だんぜん: firmly; flatly; resolutely [same English as しっかり]
+3257 番号 ばんごう: number; series of digits [same English as 号、数、番]
+3258 保存 ほぞん: preservation; conservation; storage [same English as 維持]
+3259 積極的 せっきょくてき: positive; assertive; active
+3260 関心 かんしん: concern; interest [same English as 心配]
+3261 うち: one's house; one's home; one's family [same English as 我が家、自宅]
+3262 級 きゅう: (school) grade; year; class [same English as 年]
+3263 経済 けいざい: economy; economics
+3264 ルート: route; path [same English as コース]
+3265 落ち込む おちこむ: to feel down; to feel sad; to be depressed
+3266 代わる かわる: to succeed; to relieve; to replace
+3267 祭り まつり: festival; feast; matsuri [same English as お祭り]
+3268 線 せん: line; stripe; stria [same English as ライン、列]
+3269 背負う せおう: to carry on one's back [same English as 負う]
+3270 バッチリ: perfectly; right on the mark; spot on
+3271 塾 じゅく: cram school; private tutoring school; juku
+3272 動揺 どうよう: shaking; trembling; pitching [no clear sentence]
+3273 タルト: tart [same English as パイ]
+3274 間合い まあい: pause; interval [same English as 間; no clear sentence]
+3275 思いっきり おもいっきり: to one's heart's content; as much as one wants; as hard as one can [same English as 思い切り、放題]
+3276 羽 はね: feather; plume; down
+3277 乗り切る のりきる: to weather (a storm, rough seas); to ride across; to sail across
+3278 借金 しゃっきん: debt; loan; liabilities
+3279 独身 どくしん: unmarried; single
+3280 一旦 いったん: once
+3281 丸 まる: circle
+3282 毛布 もうふ: blanket
+3283 委員会 いいんかい: committee; commission; board [same English as 依頼]
+3284 浮く うく: to float [same English as 浮かぶ、浮かべる]
+3285 怯える おびえる: to become frightened; to be frightened (of); to be scared (of)
+3286 思い切る おもいきる: to give up (all thoughts of); to abandon; to despair of
+3287 身長 しんちょう: height (of a person); stature
+3288 お花 おはな: ikebana; Japanese art of flower arrangement
+3289 対戦 たいせん: fighting (against); taking on (an opponent); facing
+3290 うなぎ: eel (esp. the Japanese eel, Anguilla japonica)
+3291 ランド: land
+3292 癒し いやし: healing; soothing; therapy
+3293 振る舞う ふるまう: to behave; to conduct oneself; to act
+3294 おめでとうございます: congratulations [same English as お祝い; adverb or the like]
+3295 大事にする だいじにする: to take good care of; to treasure; to value [same English as 大切にする]
+3296 スケジュール: schedule; program; calendar
+3297 光る ひかる: to shine; to glitter; to be bright [same English as 磨く、輝く]
+3298 刺激 しげき: stimulus; stimulation; irritation (esp. of the body, e.g. skin, eyes) [same English as 興奮]
+3299 兵士 へいし: soldier [same English as 戦士]
+3300 性 せい: nature (of a person)
+3301 サポート: support [same English as 対応]
+3302 モデル: model; dummy; mock-up
+3303 マザー: mother [same English as お母さん、お母様、母、母さん、母様、母親]
+3304 若干 じゃっかん: some; few; a number of [same English as 少ない; adverb or the like]
+3305 モード: mode (e.g. of a machine); setting; way [same English as 場面]
+3306 からかう: to tease; to make fun of; to poke fun at
+3307 必ずしも かならずしも: not always, not necessarily (with a negative)
+3308 はちみつ: honey
+3309 郵便局 ゆうびんきょく: post office
+3310 店員 てんいん: employee (of a store); shop assistant; clerk
+3311 キャベツ: cabbage (Brassica oleracea)
+3312 さす: to put up (an umbrella); to shine in
+3313 並べる ならべる: to line up; to set up; to arrange in a line [same English as 並ぶ]
+3314 さば: mackerel (esp. the chub mackerel, Scomber japonicus)
+3315 体質 たいしつ: constitution (physical); physical make-up; predisposition (to disease)
+3316 躊躇 ちゅうちょ: hesitation; indecision; vacillation
+3317 非難 ひなん: criticism; blame; censure
+3318 ドラム: drum; drums; drum kit
+3319 売上 うりあげ: amount sold; sales; proceeds [same English as 販売]
+3320 よほど: very; greatly; much [same English as ごく、とても、めちゃ、めっちゃ、よっぽど、大、大いに]
+3321 真ん中 まんなか: middle; centre; center [same English as 中心]
+3322 トッピング: topping
+3323 妄想 もうそう: delusion; wild idea; (wild) fancy
+3324 異世界 いせかい: another world (esp. in fiction); otherworld; parallel universe
+3325 愛情 あいじょう: love; affection [same English as 恋愛、愛]
+3326 足す たす: to add (numbers)
+3327 口にする くちにする: to eat, taste; to mention
+3328 発明 はつめい: invention
+3329 大切にする たいせつにする: to cherish; to treasure; to prize [same English as 大事にする]
+3330 絶望 ぜつぼう: despair; hopelessness
+3331 なり: style; way; shape [same English as しよう、仕方、型、式、手段、方法、流、道; no clear sentence]
+3332 バーベキュー: barbecue; barbeque; BBQ
+3333 数字 すうじ: numeral; digit; numeric character
+3334 特徴 とくちょう: feature; trait; characteristic
+3335 芋 いも: tuber; taro; potato
+3336 比較 ひかく: comparison
+3337 引っかかる ひっかかる: to be caught in; to be stuck in
+3338 日記 にっき: diary; journal [same English as 雑誌]
+3339 電話番号 でんわばんごう: telephone number; phone number
+3340 離婚 りこん: divorce
+3341 観光客 かんこうきゃく: tourist
+3342 冒険 ぼうけん: adventure; venture
+3343 粉 こな: flour; meal; powder [same English as ご飯]
+3344 抱きつく だきつく: to cling to; to embrace; to throw one's arms around [same English as 抱きしめる]
+3345 真 ま: just; right; due (east) [same English as 右、権利; adverb or the like]
+3346 金魚 きんぎょ: goldfish (Carassius auratus)
+3347 実況 じっきょう: actual state (of things); actual conditions; actual scene [no clear sentence]
+3348 トラウマ: (psychological) trauma
+3349 ゲーム実況 ゲームじっきょう: video game commentary; Let's Play
+3350 遅く おそく: late [same English as 遅い]
+3351 メロン: melon (esp. a muskmelon, Cucumis melo)
+3352 つく: to breathe out; to breathe [same English as 吐く; no clear sentence]
+3353 面接 めんせつ: interview (e.g. for a job)
+3354 重視 じゅうし: regarding as important; attaching importance to; taking a serious view of
+3355 衣装 いしょう: clothing; costume; outfit [same English as 服]
+3356 負う おう: to carry on one's back; to bear; to shoulder [same English as たまる、堪える、耐える、背負う]
+3357 停電 ていでん: power outage; power failure; power cut
+3358 達成 たっせい: achievement; attainment; accomplishment [same English as 成功]
+3359 持ち歩く もちあるく: to carry around; to carry on one's person
+3360 挫折 ざせつ: setback; failure (e.g. plans, business); frustration
+3361 初 はつ: first; new [same English as 新、新しい、新た、新鮮、最初、第一]
+3362 歌詞 かし: song lyrics; words of a song; libretto
+3363 意志 いし: will; volition; intention
+3364 満たす みたす: to satisfy (conditions, one's appetite, etc.); to meet (e.g. demands); to fulfill
+3365 学者 がくしゃ: scholar; academic; scientist
+3366 天 てん: sky [same English as スカイ、空]
+3367 手術 しゅじゅつ: surgery; operation; procedure [same English as 作業、操作]
+3368 遊園地 ゆうえんち: amusement park
+3369 眠り ねむり: sleep; sleeping [same English as 睡眠]
+3370 通学 つうがく: commuting to school; school commute
+3371 次 じ: next [same English as 次; adverb or the like]
+3372 叶える かなえる: to grant (request, wish); to answer (prayer); to make come true (e.g. a dream)
+3373 缶詰 かんづめ: canned food; tinned food
+3374 長女 ちょうじょ: eldest daughter; first-born daughter
+3375 つっこみ: thrust; charge; penetration [same English as 料金; no clear sentence]
+3376 オムライス: omurice; fried rice wrapped in or topped with omelette
+3377 派手 はで: showy; loud; flashy [same English as 大きい]
+3378 移す うつす: to transfer (to a different place, group, etc.); to change; to move (something) [same English as 変える、変わる]
+3379 利益 りえき: profit; gains
+3380 かなう: to match; to be a match for; to rival [same English as 似合う、揃う]
+3381 積む つむ: to pile up; to stack [same English as 積もる、重ねる; no clear sentence]
+3382 きつね: fox (esp. the red fox, Vulpes vulpes)
+3383 仲がいい なかがいい: close; intimate; on good terms [same English as 終了]
+3384 上達 じょうたつ: improvement (e.g. in skill, ability); advance; progress [same English as 進歩]
+3385 今週末 こんしゅうまつ: this weekend
+3386 柄 がら: pattern; design [same English as デザイン、パターン]
+3387 苦痛 くつう: pain; agony; suffering [same English as 痛み]
+3388 むく: to peel; to skin; to pare
+3389 知人 ちじん: friend; acquaintance [same English as お友達、友人、友達、味方、知り合い]
+3390 雪かき ゆきかき: snow shoveling (shovelling); snow clearing; snow removal
+3391 オリンピック: Olympics; Olympic Games
+3392 片手 かたて: one hand
+3393 理系 りけい: the sciences; STEM (science, technology, engineering and mathematics)
+3394 転がる ころがる: to roll; to tumble
+3395 登場 とうじょう: entrance (on the stage); appearance (in a book, film, etc.)
+3396 除く のぞく: to remove; to get rid of; to take away [same English as 外す; no clear sentence]
+3397 深刻 しんこく: serious; severe; grave [same English as 真剣、真面目、重い]
+3398 バスケ: basketball
+3399 容易 ようい: easy; simple; plain [same English as ゆったり、シンプル、単純、地味、手軽、楽、簡単]
+3400 場面 ばめん: scene; setting; place (where something happens) [same English as シーン、モード、光景、景色、風景]
+3401 専攻 せんこう: major subject; special study
+3402 再現 さいげん: reappearance; reemergence; return [no clear sentence]
+3403 半端 はんぱ: remnant; fragment; incomplete set [same English as 残り; no clear sentence]
+3404 持ち もち: having; holding; possessing [same English as 抱っこ]
+3405 パフェ: parfait (esp. layered)
+3406 洋画 ようが: Western painting
+3407 くだらない: stupid, worthless
+3408 便 びん: flight (e.g. airline flight); trip (e.g. train trip); sailing (e.g. ferry voyage)
+3409 高速 こうそく: high-speed; rapid; express
+3410 ネズミ: mouse; rat
+3411 付き合い つきあい: association; socializing; socialising
+3412 抜き ぬき: leaving out; omitting; skipping
+3413 科学者 かがくしゃ: scientist
+3414 規模 きぼ: scale; scope; plan [same English as 範囲]
+3415 配る くばる: to distribute; to hand out; to deliver
+3416 作文 さくぶん: writing (an essay, prose, etc.); composition [same English as 文章]
+3417 察する さっする: to guess; to sense; to presume [same English as 感じる]
+3418 お金持ち おかねもち: rich person; wealthy person [same English as 金持ち]
+3419 響き ひびき: echo; reverberation [no clear sentence]
+3420 お時間 おじかん: (your) time
+3421 咄嗟 とっさ: moment; instant [same English as インスタント; no clear sentence]
+3422 シー: sea [same English as 海]
+3423 モンブラン: Mont Blanc (chestnut and cream dessert)
+3424 ハンター: hunter
+3425 手抜き てぬき: omitting crucial steps; cutting corners; skimping
+3426 うに: sea urchin
+3427 犬種 けんしゅ: dog breed
+3428 服装 ふくそう: attire; dress; clothes [same English as ワンピース]
+3429 フォーティー: forty
+3430 そうそう: attending a funeral procession; seeing off the deceased; burial of someone's remains [no clear sentence]
+3431 猿 さる: monkey (esp. the Japanese macaque, Macaca fuscata); ape; non-human primate
+3432 生物 せいぶつ: living thing; organism; creature [same English as 生き物]
+3433 予報 よほう: forecast; prediction
+3434 温まる あたたまる: to warm oneself; to sun oneself; to warm up
+3435 アルバム: album (for photographs, stamps, etc.)
+3436 騒がしい さわがしい: noisy; boisterous [same English as うるさい]
+3437 トラブル: trouble; difficulty; problem [same English as 厄介、困難、悩み、故障、迷惑]
+3438 韓国料理 かんこくりょうり: (South) Korean cooking; (South) Korean food
+3439 グルメ: fine food; high-quality food
+3440 白子 しらこ: soft roe; milt [no clear sentence]
+3441 不満 ふまん: dissatisfaction; discontent; displeasure
+3442 騒音 そうおん: noise; din [same English as 音]
+3443 サイン: autograph; signature
+3444 ライオン: lion (Panthera leo)
+3445 草 くさ: grass; weed; herb
+3446 こら: hey! [same English as おい、おいおい; adverb or the like]
+3447 買い かい: buying; shopping [same English as 買い物、購入]
+3448 魂 たましい: soul; spirit; mind [same English as 精神]
+3449 市内 しない: in the city; within the city
+3450 酔い よい: drunkenness; intoxication
+3451 ご両親 ごりょうしん: (someone else's) parents; both parents [same English as 両親]
+3452 申請 しんせい: application; request; petition [same English as お願い、アプリ、使用、依頼、活用]
+3453 登校 とうこう: attendance (at school); going to school
+3454 残業 ざんぎょう: overtime (work)
+3455 いかに: how; in what way [same English as いかが、どう、どうして、どうやって]
+3456 転職 てんしょく: change of job; change of occupation; career change
+3457 芸能人 げいのうじん: entertainer; performer; celebrity
+3458 家庭菜園 かていさいえん: kitchen garden
+3459 自殺 じさつ: suicide
+3460 種 たね: seed (e.g. of a plant); pip; kernel
+3461 冷める さめる: to cool down; to get cold
+3462 優先 ゆうせん: preference; priority; precedence
+3463 漏れる もれる: to leak out; to escape; to come through
+3464 順調 じゅんちょう: favourable; favorable; doing well [same English as 有利]
+3465 センチ: centimeter; centimetre [no clear sentence]
+3466 ツアー: tour
+3467 疎い うとい: distant (from someone); aloof; estranged [no clear sentence]
+3468 ノック: knock; knocking
+3469 授業中 じゅぎょうちゅう: while in class
+3470 思い切り おもいきり: to one's heart's content; as much as one wants; as hard as one can [same English as 思いっきり、放題]
+3471 自己紹介 じこしょうかい: self-introduction
+3472 代表 だいひょう: representation; representative; delegate [same English as 表現]
+3473 もういい: skip it; drop it [adverb or the like; no clear sentence]
+3474 スカイ: sky [same English as 天、空]
+3475 あんこ: red bean paste; red bean jam; anko
+3476 リモート: remote (work, device, etc.) [adverb or the like]
+3477 無限 むげん: infinity; infinitude; eternity [no clear sentence]
+3478 役割 やくわり: part; assigning (allotment of) parts; role [same English as 側]
+3479 海岸 かいがん: seashore; coast; seaside
+3480 この世 このよ: this world; this life; world of the living
+3481 後半 こうはん: second half; latter half
+3482 特定 とくてい: specific; particular; designated [same English as 特殊; adverb or the like]
+3483 リスク: risk
+3484 作成 さくせい: making (a report, plan, contract, etc.); drawing up; writing out
+3485 鏡 かがみ: mirror; looking-glass
+3486 リズム: rhythm
+3487 ざ: seat; place [same English as ところ、位置、場、場所、席、椅子、箇所; no clear sentence]
+3488 精神的 せいしんてき: mental; spiritual; emotional
+3489 持ち主 もちぬし: owner; proprietor; possessor (e.g. of talent, beauty, etc.) [same English as 主人]
+3490 染まる そまる: to be dyed
+3491 欲しがる ほしがる: to appear to want to have (something); to obviously want; to seem to want
+3492 乗り越える のりこえる: to climb over; to get over; to cross (a mountain)
+3493 お皿 おさら: plate; dish [same English as 皿]
+3494 部署 ぶしょ: one's post; one's station; department [same English as 職場]
+3495 申し上げる もうしあげる: to say; to tell; to state [same English as いう、おっしゃる、告げる、教える、申す、言い聞かせる]
+3496 気分転換 きぶんてんかん: change of pace; change of mood; (mental) break (e.g. going for a walk)
+3497 消滅 しょうめつ: extinction; extinguishment; disappearance
+3498 最終 さいしゅう: last; final; closing [same English as 最後、最終的]
+3499 尻尾 しっぽ: tail (of an animal)
+3500 ヘルシー: healthy [same English as 健康的]
+3501 奇遇 きぐう: unexpected meeting; meeting by coincidence
+3502 意味ない いみない: meaningless; pointless
+3503 便り たより: news; tidings; information [same English as ニュース、情報、知らせ]
+3504 睨む にらむ: to glare at; to scowl at; to glower at
+3505 ベース: base; basis; theme
+3506 こぼす: to spill; to drop; to shed (tears) [same English as こぼれる、落とす]
+3507 染める そめる: to dye; to colour; to color
+3508 毎晩 まいばん: every night
+3509 贈る おくる: to give (as a gift); to present
+3510 処分 しょぶん: disposal; throwing away; selling off
+3511 長袖 ながそで: long sleeves
+3512 ペットボトル: plastic bottle (made of polyethylene terephthalate); PET bottle
+3513 切ない せつない: painful; heartrending; trying [same English as 痛い、苦しい; no clear sentence]
+3514 汗だく あせだく: dripping with sweat; bathed in perspiration
+3515 モンハン: Monster Hunter (video game series and media franchise) (abbr)
+3516 私自身 わたしじしん: myself [same English as 自分自身]
+3517 世紀 せいき: century
+3518 機 き: chance; opportunity [same English as きっかけ、チャンス、可能性、機会]
+3519 吠える ほえる: to bark; to howl; to bay
+3520 共有 きょうゆう: joint ownership; co-ownership; sharing (e.g. a viewpoint)
+3521 つまみ: knob; handle; button
+3522 世間 せけん: world; society; people [same English as 世の中、世界、社会]
+3523 せいぜい: at the most; at best
+3524 喫煙 きつえん: smoking (tobacco)
+3525 高価 こうか: highly priced; expensive; valuable [same English as 高い]
+3526 容赦 ようしゃ: pardon; forgiveness; tolerance [same English as 勘弁; no clear sentence]
+3527 デパート: department store
+3528 幅広い はばひろい: extensive; wide; broad
+3529 揚げる あげる: to deep-fry; to make deep-fried food
+3530 鑑賞 かんしょう: appreciation (of art, music, poetry, etc.)
+3531 研究室 けんきゅうしつ: laboratory
+3532 通販 つうはん: online shopping; e-commerce; mail order
+3533 楽天 らくてん: optimism [no clear sentence]
+3534 親友 しんゆう: close friend; bosom friend; buddy [same English as 仲良し]
+3535 ボート: boat [same English as 船]
+3536 ズボン: trousers; pants
+3537 物事 ものごと: things; everything [same English as 一切]
+3538 法 ほう: law; act; principle [same English as 法律、行為]
+3539 芸術 げいじゅつ: art; the arts [same English as 技、美術]
+3540 応じる おうじる: to respond; to answer; to reply [same English as 応える、答える]
+3541 うっかり: carelessly; thoughtlessly; inadvertently
+3542 体育 たいいく: physical education; PE; gym (class)
+3543 神様 かみさま: God; god; deity [same English as 神]
+3544 名づける なづける: to name; to call; to christen [same English as いう、呼ぶ、鳴く]
+3545 力 りょく: strength; power; proficiency [same English as パワー、体力、威力; adverb or the like]
+3546 支払い しはらい: payment
+3547 見送る みおくる: to see (someone) off; to escort
+3548 演技 えんぎ: acting; performance [same English as ショー、性能]
+3549 最低 さいてい: least; lowest; minimum
+3550 アップ: rise; increase; raising [same English as 増加]
+3551 維持 いじ: maintenance; preservation; improvement [same English as 保存]
+3552 がん: cancer
+3553 そっくり: all; altogether; entirely [same English as あらゆる、すっかり、全、全部、皆さん]
+3554 潰れる つぶれる: to be crushed; to be squashed; to be smashed
+3555 負け まけ: defeat; loss; losing (a game)
+3556 ライン: line [same English as 列、線]
+3557 導入 どうにゅう: introduction; bringing in; installation [same English as 紹介]
+3558 オクラ: okra (Abelmoschus esculentus)
+3559 指輪 ゆびわ: (finger) ring
+3560 昼休み ひるやすみ: lunch break; noon recess; noon rest period
+3561 いたずら: mischief; prank; trick
+3562 ただいま: I'm home!; I'm back!; it's me! [adverb or the like]
+3563 一種 いっしゅ: a kind; a sort; a variety
+3564 レース: race [same English as 種族]
+3565 立ち寄る たちよる: to drop by; to stop by; to drop in
+3566 現代 げんだい: present age; present day; contemporary
+3567 会場 かいじょう: assembly hall; meeting place; venue
+3568 混雑 こんざつ: congestion; crush; crowding
+3569 通り過ぎる とおりすぎる: to go past; to pass; to pass by [same English as 過ごす]
+3570 同僚 どうりょう: coworker; co-worker; colleague
+3571 命令 めいれい: order; command; decree [same English as 順番]
+3572 高齢 こうれい: advanced age; old age
+3573 半額 はんがく: half the amount (of money); half price; half fare
+3574 暴れる あばれる: to act violently; to rage; to struggle [no clear sentence]
+3575 鮭 さけ: salmon (Salmonidae spp.)
+3576 現象 げんしょう: phenomenon
+3577 ブルー: blue [same English as 青、青い]
+3578 地下 ちか: underground; below the ground
+3579 注ぐ そそぐ: to pour (into)
+3580 順番 じゅんばん: order; turn [same English as 命令]
+3581 愚か おろか: foolish; stupid; silly [same English as ばか]
+3582 罠 わな: trap (for catching animals); snare
+3583 号 ごう: number; edition; make [same English as 数、版、番、番号]
+3584 出産 しゅっさん: childbirth; (giving) birth; delivery
+3585 歓迎 かんげい: welcome; (warm) reception
+3586 右手 みぎて: right hand
+3587 欠席 けっせき: absence; non-attendance [same English as 留守]
+3588 釣る つる: to fish; to angle; to catch
+3589 迷子 まいご: lost child; lost person; stray child
+3590 広まる ひろまる: to spread; to be propagated [same English as 伝わる、塗る、広げる]
+3591 エレベーター: elevator; lift
+3592 最終的 さいしゅうてき: final; eventual; ultimate [same English as 最終]
+3593 出社 しゅっしゃ: going to work (e.g. in the morning); coming to work
+3594 婿 むこ: husband; groom [same English as 主人、夫、旦那; no clear sentence]
+3595 和菓子 わがし: wagashi; traditional Japanese confectionery
+3596 牛丼 ぎゅうどん: gyudon; rice covered with sliced beef, usu. with fried onion
+3597 学習 がくしゅう: learning; study [same English as 勉強、研究、習得]
+3598 呼び出す よびだす: to call (someone) to (the door, phone, etc.); to tell (someone) to come; to call up (on the phone)
+3599 塊 かたまり: lump; mass; bundle
+3600 ベランダ: balcony
+3601 酔っ払う よっぱらう: to get drunk [same English as 酔う]
+3602 おいおい: hey!; wait a minute!; whoa! [same English as おい、こら; adverb or the like]
+3603 プラン: plan; scheme [same English as 企画、案、計画]
+3604 とうとう: finally; at last; in the end [same English as ついに]
+3605 懸命 けんめい: eager; earnest; strenuous [same English as 真剣、真面目; no clear sentence]
+3606 ブーム: boom; craze; fad
+3607 競争 きょうそう: competition; contest; rivalry
+3608 こぼれる: to spill; to fall out of; to overflow [same English as こぼす]
+3609 奥様 おくさま: wife; your wife; his wife [same English as 奥さん、妻]
+3610 叩きつける たたきつける: to throw violently against; to slam against; to strike
+3611 ショッピングモール: shopping mall
+3612 墓参り はかまいり: visit to a grave
+3613 レンタル: rental
+3614 繋がり つながり: connection; link; relationship [same English as 関連]
+3615 サークル: group with a common interest (e.g. students); club (e.g. company sports club); circle
+3616 バトル: battle [same English as 戦、戦い、戦闘]
+3617 声優 せいゆう: voice actor or actress (radio, animation, etc.)
+3618 ロボット: robot
+3619 乗客 じょうきゃく: passenger
+3620 締める しめる: to tie, fasten
+3621 業界 ぎょうかい: business world; business circles; (the) industry
+3622 インターネット: Internet
+3623 その間 そのあいだ: in the meanwhile; during the time
+3624 見直す みなおす: to look at again
+3625 タイム: time (for, to do)
+3626 内緒 ないしょ: secrecy; confidentiality; privacy [same English as 秘密]
+3627 自覚 じかく: self-awareness; awareness (of one's position, abilities, duty, etc.); consciousness
+3628 ゆったり: comfortable; easy; calm [same English as 容易、手軽、楽、気楽、簡単]
+3629 生き残る いきのこる: to survive
+3630 回転 かいてん: rotation; revolution; turn
+3631 万一 まんいち: (unlikely event of) emergency; the worst(-case scenario); 10000 to 1
+3632 発展 はってん: development; growth; expansion [same English as 展開、成長、開発]
+3633 夢見る ゆめみる: to dream (of)
+3634 かご: basket (shopping, etc.); hamper; cage
+3635 咳 せき: cough; coughing; tussis
+3636 茶色 ちゃいろ: brown; light brown; tawny
+3637 秘書 ひしょ: (private) secretary
+3638 恋しい こいしい: yearned for; longed for; missed
+3639 堪能 たんのう: proficient; skilled; skillful
+3640 荒れる あれる: to become stormy; to become rough (of the sea)
+3641 方面 ほうめん: direction; district; area [same English as 地方、方、方向]
+3642 カップ麺 カップめん: instant noodles sold in a cup; cup noodles
+3643 大きめ おおきめ: largish; biggish; on the large side
+3644 トラップ: trap
+3645 パスポート: passport
+3646 犯罪 はんざい: crime; offence; offense [same English as 罪]
+3647 宗教 しゅうきょう: religion; religious affiliation; belief
+3648 砂 すな: sand; grit; fine gravel
+3649 投稿 とうこう: contribution (to a newspaper, magazine, etc.); submission; post (on a blog, social media, etc.)
+3650 解消 かいしょう: cancellation; liquidation; resolution
+3651 思考 しこう: thought; consideration; thinking [same English as 検討、考慮]
+3652 押し付ける おしつける: to press against; to push against; to force against
+3653 吹き出す ふきだす: to spout out; to spurt out; to gush out [no clear sentence]
+3654 嫁 よめ: bride [no clear sentence]
+3655 エンジン: engine
+3656 供給 きょうきゅう: supply; provision; service
+3657 規制 きせい: regulation; (traffic) policing; control [same English as 規則、調整]
+3658 ためらう: to hesitate to; to waver; to be hesitant about
+3659 仕方がない しかたがない: it can't be helped; there's no point [same English as しょうがない]
+3660 カバー: cover; covering; dust jacket
+3661 はいはい: crawling (of a baby)
+3662 焼酎 しょうちゅう: shōchū; Japanese spirit distilled from sweet potatoes, rice, etc. [no clear sentence]
+3663 コミュニケーション: communication
+3664 同情 どうじょう: sympathy; compassion; pity
+3665 農家 のうか: farmer; farming family
+3666 む: unh; oof [same English as うっ; adverb or the like; no clear sentence]
+3667 リーダー: leader [same English as ボス、主]
+3668 皆様 みなさま: everyone [same English as みな、皆さん]
+3669 上昇 じょうしょう: rising; ascending; climbing
+3670 素材 そざい: ingredient; (raw) material; resource [same English as 具材、食材]
+3671 早朝 そうちょう: early morning
+3672 いかにも: just like, every bit; indeed
+3673 有効 ゆうこう: valid; effective
+3674 さらす: to expose (to the sun, public, danger, etc.)
+3675 増加 ぞうか: increase; rise; growth [same English as アップ]
+3676 染みる しみる: to soak (into); to permeate; to seep (in)
+3677 接近 せっきん: getting closer; drawing nearer; approaching
+3678 予算 よさん: estimate (of costs); budget
+3679 アイスクリーム: ice cream [same English as アイス]
+3680 インフルエンザ: influenza; flu [same English as 風邪]
+3681 返答 へんとう: reply; answer [same English as 回答、答え、返事]
+3682 ふざける: to joke; to jest; to kid [no clear sentence]
+3683 大好物 だいこうぶつ: (one's) favourite food; (one's) favorite food
+3684 白米 はくまい: polished rice; (uncooked) white rice
+3685 梅干し うめぼし: umeboshi; pickled dried ume; pickled dried plum
+3686 経営 けいえい: management; administration; operation [same English as 操作、政府]
+3687 体温 たいおん: body temperature
+3688 いな: no; nay [same English as いいえ、いや; adverb or the like]
+3689 立ち去る たちさる: to leave; to depart; to take one's leave
+3690 講義 こうぎ: lecture
+3691 握りしめる にぎりしめる: to grasp tightly
+3692 切手 きって: postage stamp
+3693 習得 しゅうとく: learning; acquisition (of a skill, knowledge, etc.) [same English as 学習]
+3694 心がける こころがける: to keep in mind; to bear in mind; to try
+3695 頭がいい あたまがいい: bright; intelligent; clever [same English as 明るい]
+3696 運転手 うんてんしゅ: driver; chauffeur
+3697 摂る とる: to have (e.g. lunch); to take (e.g. vitamins)
+3698 程よい ほどよい: moderate [same English as ほどほど、控えめ]
+3699 ずれる: to slide; to slip off; to get dislocated [same English as 滑る]
+3700 メイク: make-up; makeup
+3701 スキル: skill [same English as こつ、技術]
+3702 プロテイン: protein
+3703 始まり はじまり: origin; beginning; start [same English as スタート、初め、原因]
+3704 替える かえる: to replace; to convert; to change
+3705 羽 わ: counter for birds or rabbits [adverb or the like]
+3706 保証 ほしょう: guarantee; security; assurance [same English as 安全]
+3707 煙 けむり: smoke; fumes
+3708 新車 しんしゃ: new car
+3709 科目 かもく: (school) subject; curriculum; course
+3710 鳴き声 なきごえ: cry (of an animal); call; chirp [same English as 訪問]
+3711 お祝い おいわい: congratulation; congratulations; celebration [same English as おめでとうございます]
+3712 バタバタ: flapping; rattling; fluttering
+3713 避難 ひなん: taking refuge; finding shelter; evacuation
+3714 幅 はば: width; breadth
+3715 控えめ ひかえめ: moderate; reserved; modest [same English as ほどほど、程よい]
+3716 器用 きよう: skillful; skilful; adroit
+3717 捧げる ささげる: to lift up; to hold up; to hold above eye level [no clear sentence]
+3718 悪口 わるぐち: (verbal) abuse; speaking ill of people; bad-mouthing
+3719 寝坊 ねぼう: sleeping in late; oversleeping
+3720 事前 じぜん: prior; beforehand; in advance [adverb or the like]
+3721 被害者 ひがいしゃ: victim; injured party; sufferer
+3722 ハンバーガー: hamburger (in a bun); burger
+3723 並み なみ: average; medium; common [same English as 中]
+3724 マイナス: minus; subtraction; taking away
+3725 もしも: if (by any chance)
+3726 率 りつ: rate; ratio; proportion [same English as 割]
+3727 真夏 まなつ: middle of summer; height of summer; midsummer
+3728 寝不足 ねぶそく: lack of sleep; insufficient sleep
+3729 おや: oh!; oh?; my! [same English as あら、わあ; adverb or the like]
+3730 生姜 しょうが: ginger (Zingiber officinale)
+3731 ユーチューブ: YouTube
+3732 幼なじみ おさななじみ: childhood friend; friend from infancy; old playmate
+3733 呼吸 こきゅう: breathing; respiration
+3734 組織 そしき: organization; organisation; formation
+3735 有利 ゆうり: advantageous; favourable; better [same English as 順調]
+3736 何もかも なにもかも: anything and everything; just about everything
+3737 勤める つとめる: to work (for, at, in); to be employed (at); to serve (as)
+3738 余地 よち: space; room; unused land [same English as スペース、室、空間、部屋]
+3739 坊主 ぼうず: Buddhist priest; bonze [no clear sentence]
+3740 パワー: power [same English as 体力、力、威力]
+3741 風味 ふうみ: taste; flavor; flavour [same English as 味、好み、趣味]
+3742 初めまして はじめまして: nice to meet you; I'm glad to make your acquaintance; how do you do? [same English as よろしく、よろしくお願いします; adverb or the like]
+3743 しいて: by force [same English as 無理やり; no clear sentence]
+3744 お前ら おまえら: you (plural) [same English as あなたたち、お前達、君たち]
+3745 レンジ: range; stove; cooker [same English as 距離; no clear sentence]
+3746 ストレス発散 ストレスはっさん: stress relief; stress release; blowing off steam
+3747 ドラクエ: Dragon Quest (video game; media franchise) (abbr)
+3748 従業員 じゅうぎょういん: employee; worker
+3749 品 しな: article; item; thing [same English as アイテム、記事]
+3750 性能 せいのう: ability; performance; efficiency [same English as ショー、力、才能、演技、能力]
+3751 チーズケーキ: cheese cake
+3752 羊 ひつじ: sheep (Ovis aries)
+3753 報告書 ほうこくしょ: (written) report
+3754 一口 ひとくち: mouthful; morsel; bite
+3755 段階 だんかい: stage; step; phase [same English as 対策、歩]
+3756 地下鉄 ちかてつ: subway; metro; underground (railway)
+3757 広場 ひろば: public square; square; plaza
+3758 紛れ まぎれ: confusion; complications [no clear sentence]
+3759 ゼリー: jello; jelly; gelatin dessert
+3760 バドミントン: badminton
+3761 シチュー: stew (esp. Japanese cream stew)
+3762 旬 しゅん: season (for fruit, seafood, etc.); best time of the year (for)
+3763 メリット: advantage; benefit; merit
+3764 ポン酢 ポンず: juice pressed from a bitter orange [no clear sentence]
+3765 待ち遠しい まちどおしい: longed-for; anxiously awaited [no clear sentence]
+3766 危機 きき: crisis; critical situation; emergency
+3767 友情 ゆうじょう: friendship; fellowship; camaraderie
+3768 隅 すみ: corner; nook; recess [same English as コーナー、角]
+3769 曖昧 あいまい: vague; ambiguous; unclear
+3770 フォロー: follow
+3771 長年 ながねん: many years; a long time
+3772 需要 じゅよう: demand; need [same English as 要求]
+3773 夜遅く よるおそく: late at night; at a late hour [same English as 深夜]
+3774 目的地 もくてきち: destination (one is heading towards); goal [same English as 目標、目的]
+3775 精一杯 せいいっぱい: the best one can do; one's best effort
+3776 今にも いまにも: at any moment (now); at any minute; on the verge of (doing)
+3777 夜空 よぞら: night sky
+3778 所属 しょぞく: belonging to (a group, organization, etc.); affiliation (with); being attached to
+3779 望み のぞみ: wish; desire; hope [same English as 希望、意思、願い]
+3780 パイ: pie; tart [same English as タルト]
+3781 くっつく: to adhere to; to stick to; to cling to
+3782 外 がい: outside ...; beyond ...; not included in ... [adverb or the like]
+3783 ストップ: stop
+3784 冷凍庫 れいとうこ: freezer
+3785 拠点 きょてん: base (of operations); site; location [same English as サイト; no clear sentence]
+3786 発想 はっそう: idea; conception [same English as アイデア、案]
+3787 飴 あめ: (hard) candy; toffee
+3788 逮捕 たいほ: arrest; apprehension; capture
+3789 賢明 けんめい: wise; sensible; well-advised [same English as 賢い]
+3790 車 しゃ: car; vehicle; van [same English as 自動車、車; adverb or the like]
+3791 危うい あやうい: dangerous; in danger; facing imminent danger [same English as 危ない]
+3792 くそ: damn; damn it; shit [adverb or the like]
+3793 明確 めいかく: clear; precise; definite [same English as クリア]
+3794 見渡す みわたす: to look out over; to survey (scene); to take an extensive view of
+3795 暗闇 くらやみ: darkness; the dark [same English as 闇]
+3796 承知 しょうち: knowledge; awareness [same English as 知識、認識; no clear sentence]
+3797 甘口 あまくち: sweet flavour; sweet flavor; mildness
+3798 爪 つめ: nail (e.g. fingernail, toenail); claw; talon
+3799 食品 しょくひん: food; food products; foodstuffs [same English as 食、食べ物、食料]
+3800 真っ白 まっしろ: pure white
+3801 スーツケース: suitcase
+3802 睡眠時間 すいみんじかん: (one's) sleeping hours; hours of sleep
+3803 おっ: oh; oops [same English as ああ、あっ、いや、うわ、おお、おっと、ほう、ほほう; adverb or the like]
+3804 目玉焼き めだまやき: fried egg; sunny-side up fried egg
+3805 億劫 おっくう: troublesome; bothersome; tiresome [same English as めんどくさい]
+3806 スポット: spot; dot; mark [same English as しみ]
+3807 特技 とくぎ: special skill
+3808 お菓子作り おかしづくり: confectionery making
+3809 何ら なんら: (not) in any way; (not) at all; (none) whatsoever [same English as 少しも]
+3810 手のひら てのひら: palm (of the hand)
+3811 何色 なにいろ: what color
+3812 手がかり てがかり: clue; lead; key
+3813 石油 せきゆ: oil; petroleum [same English as 油]
+3814 狙い ねらい: aim (of a gun, bow, etc.)
+3815 学園祭 がくえんさい: school festival; campus festival
+3816 恵まれる めぐまれる: to be blessed with; to be rich in; to abound in
+3817 ほこり: dust
+3818 冷凍食品 れいとうしょくひん: frozen food
+3819 捜査 そうさ: search (esp. in criminal investigations); investigation; inquiry [same English as 調査]
+3820 埋める うめる: to bury (e.g. in the ground)
+3821 闇 やみ: darkness; the dark [same English as 暗闇]
+3822 一時 いちじ: one o'clock
+3823 ボス: boss; leader; head [same English as リーダー、主]
+3824 鞭 ムチ: whip; lash; scourge
+3825 近頃 ちかごろ: lately; recently; nowadays [same English as こないだ、最近]
+3826 一家 いっか: a family; a household; a home
+3827 年代 ねんだい: age; era; period [same English as 年、年齢]
+3828 健康診断 けんこうしんだん: health checkup; (general) medical examination; physical examination
+3829 プログラミング: programming; programing
+3830 全開 ぜんかい: opening fully [no clear sentence]
+3831 ちっちゃい: tiny; little; wee [same English as 小さい、小さな、少ない、幼い]
+3832 感染者 かんせんしゃ: infected person; carrier (e.g. of a virus)
+3833 物理 ぶつり: laws of nature; physical laws
+3834 回答 かいとう: reply; answer [same English as 答え、返事、返答]
+3835 欠ける かける: to chip; to be chipped; to break (off)
+3836 退職 たいしょく: retirement; resignation
+3837 徒歩 とほ: walking; going on foot [same English as ウォーキング]
+3838 ひげ: moustache; mustache; beard
+3839 面倒を見る めんどうをみる: to care for someone; to look after someone
+3840 叔母 おば: aunt
+3841 陰 かげ: shade; shadow [same English as 影]
+3842 言い聞かせる いいきかせる: to tell; to (try to) persuade; to advise [same English as 告げる、教える、申し上げる]
+3843 片方 かたほう: one side; one party; the other side
+3844 ライト: light [same English as 光、灯]
+3845 振り向く ふりむく: to turn one's face; to turn around; to look over one's shoulder
+3846 会員 かいいん: member; the membership [same English as メンバー]
+3847 突破 とっぱ: breaking through; breakthrough; penetration
+3848 削る けずる: to shave (wood, leather, etc.); to sharpen (e.g. pencil); to plane
+3849 戦士 せんし: soldier; combatant; warrior [same English as 兵士]
+3850 サメ: shark
+3851 充電 じゅうでん: charging (electrically)
+3852 ハム: ham (cured pig meat)
+3853 うっ: oof; ough; ulp [same English as む; adverb or the like; no clear sentence]
+3854 腹筋 ふっきん: abdominal muscles; abs
+3855 お笑い おわらい: comical (story, song); comic [same English as 漫画; no clear sentence]
+3856 コロッケ: croquette [no clear sentence]
+3857 メジャー: major; large; important [same English as おお、大きな、大型]
+3858 暗記 あんき: memorization; memorisation; learning by heart
+3859 届ける とどける: to deliver; to forward; to send
+3860 双子 ふたご: twins; twin
+3861 お願いいたします おねがいいたします: please (when you ask for something, very polite) [adverb or the like]
+3862 掃除機 そうじき: vacuum cleaner; vacuum; hoover
+3863 今時 いまどき: these days; nowadays; today
+3864 満喫 まんきつ: having one's fill (of food or drink); eating (drinking) to one's heart's content
+3865 昆虫 こんちゅう: insect; bug
+3866 誓う ちかう: to swear; to vow; to take an oath
+3867 スタート: start; beginning [same English as きっかけ、初め、始まり、開始]
+3868 ショー: show; performance [same English as 性能、演技]
+3869 生命 せいめい: life; existence [same English as 命、存在、生]
+3870 わがまま: selfish; egoist
+3871 子犬 こいぬ: puppy
+3872 すぐさま: immediately; promptly [same English as さっさと、すぐ、今すぐ、早速]
+3873 争い あらそい: fight; dispute; feud [same English as 戦闘]
+3874 しみ: stain; spot; smudge [same English as スポット]
+3875 全体的 ぜんたいてき: overall; general; as a whole [same English as 一般、一般的]
+3876 慣れ なれ: practice; experience; habituation [same English as トレーニング、経験、練習]
+3877 わさび: wasabi (Wasabia japonica); Japanese horseradish
+3878 残り物 のこりもの: leftovers (esp. food); remnants
+3879 一気 いっき: in one go (一気に)
+3880 漬物 つけもの: tsukemono (pickled vegetables)
+3881 旅行先 りょこうさき: destination (in travel); place where one is staying
+3882 卵焼き たまごやき: rolled egg; rolled omelette (omelet)
+3883 鹿 しか: deer (esp. the sika deer, Cervus nippon); cervid
+3884 くも: spider
+3885 高校時代 こうこうじだい: one's high school days
+3886 めだか: Japanese rice fish (Oryzias latipes); killifish; Japanese medaka
+3887 突く つく: to prick; to stab [same English as 刺す; no clear sentence]
+3888 引きずる ひきずる: to drag; to trail; to pull along the ground
+3889 次回 じかい: next time (occasion)
+3890 現状 げんじょう: present condition; existing state; status quo
+3891 ベル: bell
+3892 がりがり: crunching; chewing or crushing something hard; scraping
+3893 共通 きょうつう: common; shared; mutual
+3894 どん: bang; bam; boom
+3895 大半 たいはん: majority; more than half; most (of)
+3896 何者 なにもの: who; what kind of person [same English as どなた、誰]
+3897 美術 びじゅつ: art; fine arts [same English as 技、芸術]
+3898 お医者さん おいしゃさん: doctor [same English as 先生、医者]
+3899 合図 あいず: sign; signal; cue [same English as 気配]
+3900 正体 しょうたい: true character; true form; true colors
+3901 巡り めぐり: circumference; girth [same English as 周辺; no clear sentence]
+3902 首都 しゅと: (national) capital (city); metropolis
+3903 発売 はつばい: sale; offering for sale; putting on sale [same English as セール、販売]
+3904 朝晩 あさばん: morning and evening
+3905 だるい: sluggish; languid; listless
+3906 水槽 すいそう: water tank; cistern
+3907 甲子園 こうしえん: Koshien Stadium (baseball park in Nishinomiya, Hyōgo Prefecture)
+3908 ちょこちょこ: toddling; with small, quick steps
+3909 ググる: to google; to do an online search (for)
+3910 おでん: oden; dish of various ingredients, e.g. egg, daikon, potato, chikuwa, konnyaku stewed in soy-flavored dashi
+3911 防災 ぼうさい: disaster preparedness; prevention of damage resulting from a natural disaster; protection against disaster
+3912 愚痴 ぐち: idle complaint; grumble [no clear sentence]
+3913 しょっぱい: salty
+3914 みなす: to regard (as); to consider (to be); to deem
+3915 世界一 せかいいち: best in the world
+3916 母さん かあさん: mother [same English as お母さん、お母様、マザー、母、母様、母親]
+3917 見当たる みあたる: to be found [same English as 見つかる]
+3918 集中力 しゅうちゅうりょく: (powers of) concentration; ability to concentrate
+3919 現金 げんきん: cash; ready money; money on hand
+3920 打ち込む うちこむ: to drive in (a nail, stake, etc.); to hammer in
+3921 クリア: clear; transparent [same English as 明確]
+3922 弾ける はじける: to burst open; to split open; to pop
+3923 見込み みこみ: hope; promise; possibility [same English as 希望、約束]
+3924 遮る さえぎる: to interrupt; to obstruct (a view, someone's way, etc.); to block (light, wind, etc.)
+3925 おき: every ...; every other ...; at intervals of ... [adverb or the like]
+3926 ニヤリ: meaningfully (smiling, grinning, etc.); suggestively; broadly [no clear sentence]
+3927 配達 はいたつ: delivery
+3928 液体 えきたい: liquid [same English as 水分]
+3929 はしご: ladder
+3930 溺れる おぼれる: to struggle in the water; to be drowning; to sink below the surface and become unable to breathe
+3931 その代わり そのかわり: instead; but (on the other hand) [same English as 代わり; adverb or the like]
+3932 新入生 しんにゅうせい: new student; freshman; first-year student
+3933 後輩 こうはい: junior (at work, school, etc.); younger people; younger student
+3934 ブルーベリー: blueberry
+3935 なにせ: in any case; at any rate; anyhow [same English as とにかく; no clear sentence]
+3936 イタリアン: Italian [adverb or the like]
+3937 ショップ: shop [same English as お店、屋、店、店舗]
+3938 ファンタジー: fantasy
+3939 飲食店 いんしょくてん: restaurant
+3940 めんつゆ: mentsuyu; noodle soup base; mixture of dashi, soy sauce, mirin and sugar
+3941 ほほう: huh!; oh; wow [same English as ああ、あっ、いや、おお、おっ、ほう; adverb or the like]
+3942 ばかげる: to be foolish; to be stupid; to be ridiculous
+3943 タイマー: timer; time switch
+3944 断念 だんねん: abandoning (hope, plans); giving up
+3945 見知る みしる: to recognise; to recognize; to know by sight
+3946 引き起こす ひきおこす: to cause; to induce; to bring about [same English as 起こす]
+3947 遅れ おくれ: delay; lag; falling behind
+3948 箸 はし: chopsticks
+3949 解説 かいせつ: explanation; commentary; exposition [same English as 説明]
+3950 故 ゆえ: reason; circumstances; grounds [same English as わけ、事情、理由、都合]
+3951 作 さく: work (e.g. of art); piece; production [same English as 作品]
+3952 疑い うたがい: doubt; question; uncertainty [same English as 疑問、質問]
+3953 空腹 くうふく: empty stomach; hunger
+3954 成果 せいか: (good) result; outcome; fruits (of one's labors)
+3955 墓 はか: grave; gravesite; tomb
+3956 霧 きり: fog; mist
+3957 ミーティング: meeting [same English as 会、会合、会議、出会い]
+3958 針 はり: needle; pin
+3959 混ざる まざる: to be mixed; to be blended with; to associate with
+3960 接する せっする: to touch; to come in contact with; to border on [same English as いじる、触る、触れる]
+3961 賭ける かける: to wager; to bet; to risk
+3962 痛める いためる: to hurt; to injure; to cause pain [same English as 傷つける、痛む]
+3963 トースター: toaster
+3964 仕方 しかた: way; method; means [same English as しよう、なり、式、手段、方法、流、道; no clear sentence]
+3965 州 しゅう: state (of the US, Australia, India, Germany, etc.); province (e.g. of Canada); county (e.g. of the UK)
+3966 牛肉 ぎゅうにく: beef
+3967 チャット: chat
+3968 無印 むじるし: unlabeled; unbranded [adverb or the like; no clear sentence]
+3969 ホロスコープ: horoscope
+3970 選挙 せんきょ: election
+3971 敏感 びんかん: sensitive; alert; aware
+3972 大型 おおがた: large; large-sized; large-scale [same English as おお、メジャー、大きな]
+3973 コメント: comment
+3974 禁煙 きんえん: abstaining from smoking; quitting smoking
+3975 夏祭り なつまつり: summer festival; summer matsuri
+3976 抱っこ だっこ: carrying in one's arms (a baby, pet, doll, etc.); holding [same English as 持ち]
+3977 クオリティ: quality [same English as 質]
+3978 傷つく きずつく: to be wounded; to get injured
+3979 回数 かいすう: number of times; frequency; count
+3980 見下ろす みおろす: to overlook; to command a view of; to look down on [same English as 見逃す]
+3981 布 ぬの: cloth; fabric; material [same English as 生地]
+3982 発する はっする: to let out; to utter; to produce
+3983 外見 がいけん: outward appearance; looks
+3984 当てはまる あてはまる: to apply (of a rule); to be applicable (of standards, lessons, ideas, etc.); to hold true (e.g. of a description)
+3985 対する たいする: to be aimed at (に対して, towards, against; in contrast to)
+3986 予想外 よそうがい: unexpected; unforeseen; strange [same English as 意外]
+3987 猛暑 もうしょ: heat wave; fierce heat
+3988 とっく: a long time ago
+3989 食卓 しょくたく: dining table
+3990 毒 どく: poison; toxicant; venom
+3991 ニコニコ: with a friendly grin; smilingly [no clear sentence]
+3992 ガス: gas (as a fuel)
+3993 お寺 おてら: temple
+3994 事務 じむ: office work; clerical work; administration
+3995 念のため ねんのため: just to make sure; just to be sure; for confirmation
+3996 家系 かけい: family lineage
+3997 思い浮かぶ おもいうかぶ: to occur to; to remind of; to come to mind
+3998 辛口 からくち: dry taste (e.g. sake, wine)
+3999 よっぽど: very; greatly; much [same English as ごく、とても、めちゃ、めっちゃ、よほど、大、大いに; no clear sentence]
+4000 美容 びよう: beauty; good figure; (beautiful) appearance
