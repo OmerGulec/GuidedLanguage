@@ -1,0 +1,10 @@
+{"words": [
+{"word": "表面", "asked": 10, "answer": "表面", "wrong": ["裏側", "内側", "底"], "forms": ["裏側", "内側", "底"]},
+{"word": "鐘", "asked": 7, "answer": "鐘", "wrong": ["太鼓", "笛", "琴"], "forms": ["太鼓", "笛", "琴"]},
+{"word": "日光", "asked": 6, "answer": "日光", "wrong": ["雨", "風", "水"], "forms": ["雨", "風", "水"]},
+{"word": "製", "asked": 3, "answer": "製", "wrong": ["風", "式", "用"], "forms": ["風", "式", "用"], "wrong_means": {"風": "in the style of …", "式": "… way, … system (洋式, Western-type)", "用": "for …, for use in …"}},
+{"word": "食物", "wrong_readings": ["しょくぶつ", "しきもつ", "しきぶつ"]},
+{"word": "印", "wrong_readings": ["きざし", "あかし", "きざみ"]},
+{"word": "乾かす", "wrong_readings": ["わかす", "とかす", "ふかす"]},
+{"word": "省く", "wrong_readings": ["のぞく", "ぬく", "ひく"]}
+]}

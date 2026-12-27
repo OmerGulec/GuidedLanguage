@@ -1,0 +1,14 @@
+{"words": [
+{"word": "裁く", "asked": 1, "answer": "裁く", "wrong": ["調べる", "伝える", "忘れる"], "forms": ["調べる", "伝える", "忘れる"]},
+{"word": "特長", "asked": 1, "answer": "特長", "wrong": ["課題", "目的", "目標"], "forms": ["課題", "目的", "目標"], "wrong_means": {"目標": "target, aim"}},
+{"word": "人工", "wrong_readings": ["にんこう", "じんぞう", "にんぞう"]},
+{"word": "四角", "asked": null},
+{"word": "助詞", "asked": null},
+{"word": "精巧", "asked": null},
+{"word": "綴じる", "asked": null},
+{"word": "さかり", "asked": 1, "answer": "さかり", "wrong": ["終わり", "始まり", "最後"], "forms": ["終わり", "始まり", "最後"], "wrong_means": {"最後": "the last (one, time)"}},
+{"word": "迎え", "wrong_readings": ["おさえ", "つかえ", "さかえ"]},
+{"word": "臨む", "wrong_readings": ["いどむ", "はげむ", "いさむ"]},
+{"word": "表れ", "wrong_readings": ["あわれ", "あふれ", "ひょうれ"]},
+{"word": "暮れ", "wrong_readings": ["かれ", "はれ", "ぼれ"]}
+]}

@@ -2541,6 +2541,62 @@
      "english": "The surface of a planet is composed mostly of water.",
      "start": 3,
      "end": 5
+    },
+    {
+     "passage": "e491c04054d21d66",
+     "text": "地球表面の４分の３は水でおおわれている。",
+     "english": "Three-fourths of the earth's surface is covered with water.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "6a029a119e4539ff",
+     "text": "地球の表面の３分の１は砂漠である。",
+     "english": "One third of the earth's surface is desert.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "339748d72ec4e25d",
+     "text": "その砂漠は月の表面のように見える。",
+     "english": "That desert looks like the surface of the moon.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "0dc3bef13c6927a0",
+     "text": "月の表面はでこぼこだ。",
+     "english": "The surface of the moon is irregular.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "6cf578014c5dd9cb",
+     "text": "その物体の表面はかなり粗い。",
+     "english": "The surface of the object is fairly rough.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "94f8b0be87c17e45",
+     "text": "突然の風で池の表面が波立った。",
+     "english": "A sudden wind agitated the surface of the pond.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "a831ebc11743b758",
+     "text": "このテーブルの表面は滑らかだ。",
+     "english": "This table has a smooth surface.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "ccf15282551b0f3a",
+     "text": "陸と水で地球の表面は出来ている。",
+     "english": "Land and water make up the earth's surface.",
+     "start": 7,
+     "end": 9
     }
    ]
   },
@@ -7348,6 +7404,55 @@
      "english": "The bell chimed them to meals.",
      "start": 0,
      "end": 1
+    },
+    {
+     "passage": "739cf6a146fc248e",
+     "text": "鐘はもう鳴ったのか。",
+     "english": "Has the bell rung yet?",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "341160364e38f4c2",
+     "text": "トムは遠くにあるお寺の鐘の音を聞いた。",
+     "english": "Tom heard the temple bell in the distance.",
+     "start": 11,
+     "end": 12
+    },
+    {
+     "passage": "f21135910d863422",
+     "text": "鐘が鳴るとすぐ我々は起き上がった。",
+     "english": "Directly the bell rang, we got up.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "9e889ab16f5fb130",
+     "text": "これがビッグベンと呼ばれる鐘です。",
+     "english": "This is the bell called Big Ben.",
+     "start": 13,
+     "end": 14
+    },
+    {
+     "passage": "8f10cf7090196954",
+     "text": "大きな振り子時計の鐘の音を聞くのが大好きなんです。",
+     "english": "I love to hear a grandfather clock chime.",
+     "start": 9,
+     "end": 10
+    },
+    {
+     "passage": "07cc8aaf1692f6f9",
+     "text": "名前通り、鐘を叩くような音で鳴きます。",
+     "english": "True to its name, it chirps with a sound like a bell being struck.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "71a229288a66fae9",
+     "text": "鐘の音と共に実技教師の声が闘技場に響く。",
+     "english": "Along with the sound of the bell, the practical skills teacher's voice rang through the arena.",
+     "start": 0,
+     "end": 1
     }
    ]
   },
@@ -7646,6 +7751,62 @@
      "english": "Open the curtains and let the sunshine in.",
      "start": 8,
      "end": 10
+    },
+    {
+     "passage": "11975a2045a9ce93",
+     "text": "日光は植物に有益である。",
+     "english": "Sunshine is beneficial to plants.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "42ddb9c6a8577fd6",
+     "text": "日光が窓から部屋の中に降りそそぐ。",
+     "english": "Sunlight pours into the room through the window.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "2a29b552e8167898",
+     "text": "その部屋には日光がさんさんと注いでいた。",
+     "english": "The room was bathed in sunshine.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "fe787b6c5348ecb7",
+     "text": "この薬品は日光に当てないようにしなさい。",
+     "english": "Don't expose this chemical to direct sunlight.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "f90871c4b96c6e81",
+     "text": "凍結した道路が日光を浴びてまばゆく光った。",
+     "english": "The icy road sparkled in the sunlight.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "4ab9fa6d8e0f5b8f",
+     "text": "こんもりと茂った木々の葉を通して日光が差し込んだ。",
+     "english": "The sunshine penetrated the thick leaves of the trees.",
+     "start": 16,
+     "end": 18
+    },
+    {
+     "passage": "4950e33253f162c7",
+     "text": "良さそうですね。日光も浴びられますし",
+     "english": "That does sound good. You get some sunlight, too.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "70943d1bae5a58f3",
+     "text": "ですよね！朝イチの日光がとても体にいいと！",
+     "english": "Right! They say sunlight first thing in the morning is really good for you!",
+     "start": 9,
+     "end": 11
     }
    ]
   },
@@ -8330,6 +8491,62 @@
      "english": "This camera was made in Germany.",
      "start": 9,
      "end": 10
+    },
+    {
+     "passage": "93afc56a75a78a98",
+     "text": "これはスイス製ですか。",
+     "english": "Is this made in Switzerland?",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "passage": "7b64bcfcd1ac2c6b",
+     "text": "この製品はイタリア製だ。",
+     "english": "This product is made in Italy.",
+     "start": 9,
+     "end": 10
+    },
+    {
+     "passage": "2d21cd7c05226662",
+     "text": "このビンはガラス製です。",
+     "english": "The bottle is made of glass.",
+     "start": 8,
+     "end": 9
+    },
+    {
+     "passage": "df2364e9f97820df",
+     "text": "僕の父さんの車、イタリア製なんだよ。",
+     "english": "My father's car is made in Italy.",
+     "start": 12,
+     "end": 13
+    },
+    {
+     "passage": "1f2b57b2b678a1ac",
+     "text": "こちらのブーツはイタリア製です。",
+     "english": "These boots were made in Italy.",
+     "start": 12,
+     "end": 13
+    },
+    {
+     "passage": "d324379ee1139e78",
+     "text": "私は綿製のブラウスの方が好きだ。",
+     "english": "I prefer blouses made from cotton.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "dde79bfc7cf5bcdf",
+     "text": "何社製のコンピューターをお使いですか。",
+     "english": "What make of computer do you use?",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "51b280295dca8b6a",
+     "text": "この手作りのイタリア製チタン自転車は、恐ろしく軽い。",
+     "english": "This handmade Italian-made titanium bicycle is terribly light.",
+     "start": 10,
+     "end": 11
     }
    ]
   },

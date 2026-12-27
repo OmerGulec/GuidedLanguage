@@ -113,7 +113,7 @@ mixed: 輸入 (ゆにゅう) import: Out of the country 輸出, into it 輸入.
 hook: The one who is 次 (つぎ), next in line, is the one who 継ぐ (つぐ), takes over.
 shown 5: 大統領として誰がレーガンのあとを[継ぐ]だろうか。 | Who will succeed Reagan as President?
 asked 7: トムは父親の事業を[継ぐ]ため、ボストンに戻った。 | forms: 次ぐ、手伝う、売る
-wrong readings: つなぐ、かぐ、かせぐ
+wrong readings: つなぐ、つむぐ、つづぐ
 wrong: 次ぐ = to rank next after; 手伝う = to help, to assist; 売る = to sell
 mixed: 次ぐ (つぐ) to rank next after: To come right after something in rank is 次ぐ, with に; to take over a job or a shop is 継ぐ, with を.
 
@@ -320,7 +320,7 @@ wrong: 不可 = not allowed; 禁止 = forbidden, banned; 必須 = required, a mu
 hook: Jump into somebody's 写真 (しゃしん), photo, at the last second, and you 写る (うつる), are in it.
 shown 7: 写真に[写っ]ている人は皆にこにこしている。 | Everybody in the picture is smiling.
 asked: null
-wrong readings: うまる、とまる、のこる
+wrong readings: うまる、とる、しゃる
 wrong: 映る = to be reflected (in a mirror), to show (on a screen); 写す = to copy, to photograph; 隠れる = to hide, to conceal oneself
 mixed: 映る (うつる) to be reflected, to show (on a screen): In a photo you 写る; in a mirror or on a screen you 映る.
 mixed: 写す (うつす) to copy, to photograph: You 写す a thing (を); what then is in the picture 写る (が).
@@ -541,7 +541,7 @@ wrong: 目的 = purpose, goal; 理由 = reason, grounds; 一部 = a part
 hook: 勤める (つとめる) is to work for a company: 勤め (つとめ) is the job you go in to every day.
 shown 6: 母は[勤め]の帰りに買い物をします。 | My mother does her usual shopping on her way home from work.
 asked 7: 万一[勤め]をやめたら、どうしますか。 | forms: 学校、部活、習い事
-wrong readings: まとめ、もとめ、はじめ
+wrong readings: まとめ、もとめ、ひとめ
 wrong: 学校 = school; 部活 = club activities; 習い事 = lessons outside school (piano, say)
 mixed: 務め (つとめ) duty: Same sound: 務め is a duty, as a parent's; 勤め is the job you are paid for.
 
@@ -830,9 +830,9 @@ mixed: 住人 (じゅうにん) resident, occupant: 住民 are the people of a t
 ## 進行 (しんこう): progress, going on
 hook: 進む (すすむ) is to move ahead, 行 (こう) to go: 進行 (しんこう), it is moving along.
 shown 1: その計画はゆっくりと[進行]している。 | That project is proceeding slowly.
-asked 4: 競技は予定どおりに[進行]した。 | forms: 開始、終了、中止
+asked 4: 競技は予定どおりに[進行]した。 | forms: 開始、終了、再開
 wrong readings: しんごう、しんぎょう、しんぎょ
-wrong: 開始 = start; 終了 = end; 中止 = cancellation
+wrong: 開始 = start; 終了 = end; 再開 = reopening, resumption
 mixed: 前進 (ぜんしん) moving forward: 前進 is people or cars moving forward; 進行 is mostly a plan, an event or an illness going on.
 
 ## 貿易 (ぼうえき): (foreign) trade
@@ -855,7 +855,7 @@ not 優しい: That やさしい is kind or gentle. English that is easy to read
 hook: 大 (だい) is big and 莫 (ばく) says there is none: 莫大 (ばくだい), there is none bigger.
 shown 4: 暴力団はその金持ちから[莫大]な金をゆすり取った。 | The gangsters extorted a vast sum of money from the rich man.
 asked 1: 彼は子供に[莫大]な財産を残した。 | forms: わずか、貴重、余計
-wrong readings: ぼだい、ばくたい、ぼたい
+wrong readings: まくだい、ぼだい、ぼたい
 wrong: わずか = very small, slight; 貴重 = precious, valuable; 余計 = unnecessary, too much
 
 ## 泡 (あわ): foam, bubble
@@ -897,8 +897,8 @@ mixed: 発売 (はつばい) putting on sale: 発行 is putting it out, 発売 i
 ## 建て (だて): -story (after a number of floors)
 hook: 建てる (たてる) is to build. After a number of floors it is だて: 二階建て (にかいだて), two stories.
 shown 3: 居住施設は４階[建て]のマンションを２０棟建設します。 | For residential, we are building twenty four-story condominium buildings.
-asked 2: ビルは20階[建て]です。 | forms: 以上、以下、未満
-wrong readings: けて、あて、すて
+asked: null
+wrong readings: すて、あて、したて
 wrong: 以上 = or more; 以下 = or less; 未満 = less than
 
 ## 深まる (ふかまる): to deepen, to grow deeper
@@ -1097,7 +1097,7 @@ mixed: 議論 (ぎろん) discussion, argument: 議論 can be calm, to find an a
 hook: 反 (はん) is against. The years when a teenager says no to everything are the 反抗期 (はんこうき): 反抗 (はんこう).
 shown 7: 人々は王に[反抗]しました。 | The people rebelled against the king.
 asked 4: 生徒たちは教師に[反抗]した。 | forms: 質問、感謝、相談
-wrong readings: ていこう、はんたい、ていたい
+wrong readings: ていこう、たいこう、たんこう
 wrong: 質問 = question, inquiry; 感謝 = thanks, gratitude; 相談 = asking for advice
 mixed: 抵抗 (ていこう) resistance: 反抗 is not obeying those above you; 抵抗 is holding out against any force.
 mixed: 反対 (はんたい) opposition, being against: 反対 is being against a plan or an idea; 反抗 is not obeying a person.

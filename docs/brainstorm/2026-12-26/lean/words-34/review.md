@@ -178,7 +178,7 @@ not 移動: That is getting from one place to another. A new post in the company
 hook: 望む (のぞむ), you want the race. 臨む (のぞむ), you're on the starting line, facing it.
 shown 3: 彼はレースに[のぞん]で精神統一した。 | He psyched himself up for the race.
 asked 2: 勉強したことを必ず復習して授業に[臨んで]ください。 | forms: 望んで、備えて、戻って
-wrong readings: いどむ、はげむ、たのむ
+wrong readings: いどむ、はげむ、いさむ
 wrong: 望む = to hope for, to wish; 備える = to prepare for; 戻る = to go back
 mixed: 望む (のぞむ) to hope for, to wish: Same sound: 望む (のぞむ) takes を and wants something; 臨む (のぞむ) takes に and goes to face it.
 not 望んで: That is to wish for something. Going to face the class is the other のぞむ, 臨む.
@@ -606,7 +606,7 @@ wrong: 例外 = exception; 特徴 = feature; 目標 = goal
 hook: People make it, 人, as in a factory, 工場 (こうじょう): 人工知能 (じんこうちのう) is AI.
 shown 1: [人工]干潟を造成する試みが全国的に展開されている。 | Artificial tidelands are being developed on a country-wide basis.
 asked: null
-wrong readings: にんこう、じんく、じんぞう
+wrong readings: にんこう、じんぞう、にんぞう
 wrong: 人口 = population; 自然 = nature, natural; 機械 = machine
 mixed: 人口 (じんこう) population: Same sound: 工 is work, so 人工 (じんこう) is man-made; 口 is mouths to feed, so 人口 (じんこう) is population.
 
@@ -650,7 +650,7 @@ wrong: 弁護士 = lawyer; 警官 = police officer; 社長 = company president
 hook: What you feel inside 表れる (あらわれる), shows on the outside; what shows is the 表れ (あらわれ).
 shown 1: それは彼女の期待の[現れ]です。 | It is a manifestation of her expectations.
 asked: null
-wrong readings: あわれ、わかれ、ながれ
+wrong readings: あわれ、あふれ、ひょうれ
 wrong: 原因 = cause; 結果 = result; 秘密 = secret
 
 ## 外交 (がいこう): diplomacy
@@ -762,7 +762,7 @@ mixed: 個人 (こじん) individual: Same sound: 個人 is one single person, a
 hook: Five o'clock at the 保育園 (ほいくえん), nursery: every child waits for the お迎え (おむかえ), someone to fetch them.
 shown 1: [迎え]が来たよ。 | Your ride's here.
 asked 3: 空港まで[迎え]の車を出すように手配した。 | forms: 見送り、案内、警備
-wrong readings: つかえ、おさえ、そなえ
+wrong readings: おさえ、つかえ、さかえ
 wrong: 見送り = seeing someone off; 案内 = guidance, leading (the way); 警備 = security, guarding
 
 ## 酸性 (さんせい): acidic, acidity
@@ -831,9 +831,9 @@ wrong: 民謡 = folk song, popular song; 国歌 = national anthem; 演歌 = sent
 ## 裁く (さばく): to judge, to try (in court)
 hook: In the 砂漠 (さばく), the desert, nobody can 裁く (さばく) you: no judge for miles.
 shown 3: 日本に住む外国人も、日本の法律に準じて[裁か]れる。 | Foreigners who live in Japan are judged according to Japanese laws.
-asked 1: 誰がこの事件を[裁く]のでしょうか。 | forms: 調べる、起こす、伝える
+asked 1: 誰がこの事件を[裁く]のでしょうか。 | forms: 調べる、伝える、忘れる
 wrong readings: さいく、さだく、さはく
-wrong: 調べる = to look up, to check, investigate; 起こす = to cause; 伝える = to report, to tell
+wrong: 調べる = to look up, to check, investigate; 伝える = to report, to tell; 忘れる = to forget, to forget about
 
 ## 郡 (ぐん): district, county
 hook: A 県 (けん), prefecture, has its cities and, out in the country, its 郡 (ぐん): districts of small towns.
@@ -930,16 +930,16 @@ not 弱まって: 弱まる is what the cold air does by itself. You ask someone
 ## 特長 (とくちょう): strong point, advantage
 hook: The 特 (とく) of 特別 (とくべつ), special, and the 長 (ちょう) of 長所 (ちょうしょ), strong point: 特長 (とくちょう), what it does best.
 shown 2: おお！なんか[特長]があるんですか？ | Ooh! Is there something special about it?
-asked 1: 燃料の節約がこの自動車の大きな[特長]だ。 | forms: 課題、目的、秘密
+asked 1: 燃料の節約がこの自動車の大きな[特長]だ。 | forms: 課題、目的、目標
 wrong readings: とくしょう、どくちょう、どくしょう
-wrong: 課題 = issue, problem to solve; 目的 = purpose, goal; 秘密 = secret, secrecy
+wrong: 課題 = subject, theme; 目的 = purpose, goal; 目標 = target, aim
 mixed: 特徴 (とくちょう) feature, characteristic: Same sound: 特徴 is any feature, good or bad; 特長 is a good one, a strength.
 mixed: 長所 (ちょうしょ) strong point: 長所 is a good side, often a person's; 特長 is what makes a product or a method better than others.
 
 ## 四角 (しかく): quadrilateral, square
 hook: 四 (し), four, and 角 (かく), corner: 四角 (しかく), a square, as 三角 (さんかく) is a triangle.
 shown 2: [四角]で、上に三角ってことですか？ | You mean a square with a triangle on top?
-asked 1: 箱の形は普通[四角]です。 | forms: 三角、円形、平ら
+asked: null
 wrong readings: しかど、よんかく、よんかど
 wrong: 三角 = triangle, triangular shape; 円形 = round shape, circle; 平ら = flat, level
 
@@ -977,7 +977,7 @@ not 装飾: That is decorating a room or a dress. A word that modifies another �
 ## 助詞 (じょし): particle (は, が, を and the like)
 hook: The 助 (じょ) of 助手 (じょしゅ), assistant: the 助詞 (じょし), は and が, are the little helpers of the other words.
 shown 1: 日本語の[助詞]の「は」と「が」は一生使いこなせそうにないわ。 | I don't think I will ever be able to master the Japanese particles "wa'' and "ga.''
-asked 2: 元々古語の話し言葉には、[助詞]が抜けやすいらしいんですよね。その影響とか。 | forms: 主語、動詞、副詞
+asked: null
 wrong readings: じょうし、じょご、じょうご
 wrong: 主語 = subject; 動詞 = verb; 副詞 = adverb
 
@@ -1000,7 +1000,7 @@ not 機関: Same sound, but 機関 is an institution, such as a bank. A part of 
 ## 精巧 (せいこう): finely made, elaborate, delicate
 hook: 精巧 (せいこう) work is a 成功 (せいこう), a success: every tiny part fits.
 shown 2: 彼はその恐竜の[精巧]な縮小模型をじっと見つめた。 | He stared at the faithful miniature of the dinosaur.
-asked 1: その機械は[精巧]に出来ているので、すぐ壊れる。 | forms: 複雑、単純、適当
+asked: null
 wrong readings: せいきゅう、しょうこう、しょうきゅう
 wrong: 複雑 = complex, complicated; 単純 = simple, plain; 適当 = careless, haphazard
 
@@ -1040,8 +1040,8 @@ mixed: 発行 (はっこう) issue, publication: 発行 is issuing anything, tic
 ## さかり (さかり): peak, best time (of a flower, a season, an age)
 hook: Up the 坂 (さか), the slope, to the top: さかり, the peak, before it all goes downhill.
 shown 2: かわいい[さかり]ー！！ | Such a cute age!!
-asked 1: 梅、今が[さかり]ですかね！ | forms: 終わり、始まり、途中
-wrong: 終わり = end, ending; 始まり = beginning; 途中 = midway, halfway
+asked 1: 梅、今が[さかり]ですかね！ | forms: 終わり、始まり、最後
+wrong: 終わり = end, ending; 始まり = origin, beginning; 最後 = the last (one, time)
 
 ## 選考 (せんこう): selection, screening (of applicants)
 hook: A 選挙 (せんきょ), election, picks by votes; 選考 (せんこう) picks by thinking it over.
@@ -1186,7 +1186,7 @@ mixed: きっかけ (きっかけ) trigger, start: きっかけ is the everyday 
 ## 綴じる (とじる): to bind, to staple (pages together)
 hook: 閉じる (とじる) shuts a book; 綴じる (とじる), with 糸 (いと), thread, in it, holds its pages together.
 shown 2: 紙を[綴じる]のにホチキスはとても便利です。 | A stapler is very useful for attaching papers together.
-asked 1: 生徒会で使うらしくて、プリント[綴じる]のを少し手伝っていました。 | forms: 閉じる、配る、運ぶ
+asked: null
 wrong readings: てつじる、つづじる、まじる
 wrong: 閉じる = to close; 配る = to distribute, to hand out; 運ぶ = to carry, to transport
 mixed: 閉じる (とじる) to close: Same sound: 閉じる closes a book or your eyes; 綴じる fastens pages together.
@@ -1225,7 +1225,7 @@ wrong: 伝統 = tradition, convention; 国際 = international; 巨大 = huge, gi
 hook: 夕暮れ (ゆうぐれ) is the end of a day, 年の暮れ (としのくれ) the end of the year: 暮れ (くれ).
 shown 1: 私は去年の[暮れ]に | For me, at the end of last year
 asked: null
-wrong readings: はれ、かれ、ながれ
+wrong readings: かれ、はれ、ぼれ
 wrong: 正月 = New Year; 夜明け = dawn, daybreak; 昼間 = daytime, during the day
 
 ## 刷る (する): to print

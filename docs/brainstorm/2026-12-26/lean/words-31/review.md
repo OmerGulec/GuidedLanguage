@@ -332,7 +332,7 @@ wrong: 歩く = to walk; 走る = to run; 戻る = to go back, return
 hook: 省エネ (しょうエネ), energy saving, has the same kanji: 省く (はぶく) is to cut what you can do without.
 shown 2: 細かい所は[省い]て構わない。 | You may leave out the details.
 asked 3: この単語を[省き]なさい。 | forms: 加え、覚え、訳し
-wrong readings: のぞく、ぬく、かく
+wrong readings: のぞく、ぬく、ひく
 wrong: 加える = to add; 覚える = to remember, memorize; 訳す = to translate, to interpret
 mixed: 除く (のぞく) to remove; to exclude: 省く leaves out what you can do without; 除く takes something out of the count: 日曜を除く, except Sundays.
 
@@ -369,9 +369,9 @@ not 協調: Read the same, but 協調 is working together with someone. A point 
 ## 表面 (ひょうめん): surface, face
 hook: The outer, 表 (ひょう), face, 面 (めん), of a thing: 表面 (ひょうめん), its surface.
 shown 2: 地球の[表面]の４分の３は水です。 | Three-fourths of the earth's surface is water.
-asked 1: 彼は月の[表面]に立った。 | forms: 裏側、端、中心
+asked 10: その物体の[表面]はかなり粗い。 | forms: 裏側、内側、底
 wrong readings: びょうめん、ひょうもん、びょうもん
-wrong: 裏側 = the other side, the back; 端 = edge; 中心 = center, centre
+wrong: 裏側 = the other side, the back; 内側 = inside, interior; 底 = bottom, sole
 
 ## 愉快 (ゆかい): pleasant, delightful
 hook: 快 (かい) is feeling good, as in 快適 (かいてき), comfortable. 愉快 (ゆかい) is feeling good and laughing about it.
@@ -434,7 +434,7 @@ wrong: 有利 = advantageous, favourable; 不便 = inconvenience, inexpediency; 
 hook: It dries by itself, 乾く (かわく). Put in かす and you're holding the hairdryer: 乾かす (かわかす).
 shown 2: 髪[乾かし]なよ。風邪ひくよ。 | Dry your hair! You will catch a cold.
 asked 4: 君のＴシャツを[乾かして]あげましょう。 | forms: 乾いて、洗って、たたんで
-wrong readings: わかす、とかす、うごかす
+wrong readings: わかす、とかす、ふかす
 wrong: 乾く = to get dry; 洗う = to wash, to cleanse; たたむ = to fold
 mixed: 乾く (かわく) to get dry: You 乾かす your hair; then it 乾く, gets dry.
 mixed: 干す (ほす) to hang out to dry: 干す hangs it out in the air or sun; 乾かす gets it dry by any means, a hairdryer too.
@@ -513,7 +513,7 @@ wrong: 広場 = public square, square; 図書館 = library; 会議室 = conferen
 hook: 植物 (しょくぶつ) is a plant, 食物 (しょくもつ) is food: a small step from the garden to the plate.
 shown 7: [食物]が無くて多くの動物が死んだ。 | A lot of wild animals died for lack of food.
 asked 5: [食物]は生きるために必要だ。 | forms: 植物、水、空気
-wrong readings: しょくぶつ、しょくひん、しょくもの
+wrong readings: しょくぶつ、しきもつ、しきぶつ
 wrong: 植物 = plant, vegetation; 水 = water; 空気 = air, mood, atmosphere
 mixed: 食べ物 (たべもの) food: 食べ物 is what people say; 食物 is for books, schools and doctors: 食物アレルギー.
 
@@ -949,7 +949,7 @@ wrong: スパイ = spy, spying; 運転手 = driver, chauffeur; 少年 = boy
 hook: Put a 印 (しるし) next to it, so that you'll know, 知る (しる), where it was.
 shown 2: この[印]はどういうものですか。 | What does this mark mean?
 asked 1: 分からない言葉に[印]を付けなさい。 | forms: 番号、説明、ふりがな
-wrong readings: あかし、きざし、ためし
+wrong readings: きざし、あかし、きざみ
 wrong: 番号 = number, series of digits; 説明 = explanation, exposition; ふりがな = furigana
 
 ## すれ違う (すれちがう): to pass each other (going opposite ways)
@@ -1045,9 +1045,9 @@ mixed: 時 (とき) time, when: 時 is 'when', as in 子供の時; 時刻 is wha
 ## 鐘 (かね): bell (a big one, in a temple or church)
 hook: 金 (かね), metal, is right there in the kanji, and in the sound: 鐘 (かね), a big metal bell.
 shown 4: 教会の[鐘]は３時に鳴ったものです。 | The church bell used to ring at three.
-asked 3: 僕が学校に着いてすぐに[鐘]が鳴った。 | forms: 電話、雷、笛
+asked 7: トムは遠くにあるお寺の[鐘]の音を聞いた。 | forms: 太鼓、笛、琴
 wrong readings: すず、ふえ、かぎ
-wrong: 電話 = phone, phone call; 雷 = thunder; 笛 = whistle, flute
+wrong: 太鼓 = drum; 笛 = whistle, flute; 琴 = koto
 
 ## 女王 (じょおう): queen
 hook: 女 (じょ) is woman, 王 (おう) is king: a woman who rules like a king.
@@ -1088,9 +1088,9 @@ wrong: 演奏 = musical performance; 発見 = discovery, detection; 紹介 = int
 ## 日光 (にっこう): sunlight, sunshine
 hook: 日 (にっ) is sun, 光 (こう) is light. The town of 日光 (にっこう), with its famous shrine, is written the same.
 shown 5: カーテンを開けて[日光]を入れなさい。 | Open the curtains and let the sunshine in.
-asked 3: 私の目は強い[日光]を浴びて細くなった。 | forms: 風、雨、照明
+asked 6: [日光]は植物に有益である。 | forms: 雨、風、水
 wrong readings: じっこう、ひこう、かんこう
-wrong: 風 = wind, breeze; 雨 = rain; 照明 = illumination, lighting
+wrong: 雨 = rain; 風 = wind, breeze; 水 = water
 
 ## ラケット (ラケット): racket; (table-tennis) paddle
 hook: Tennis, badminton, even ping-pong: in Japanese the little paddle is a ラケット too.
@@ -1188,9 +1188,9 @@ wrong: 章 = chapter, section; 単語 = word, vocabulary; 規則 = rule, regulat
 ## 製 (せい): made in …, made of … (after a noun: イタリア製)
 hook: Turn it over and read the bottom: 日本製 (にほんせい), made in Japan.
 shown 4: 彼女はイギリス[製]の古いテーブルを愛しています。 | She loves an old table made in England.
-asked 5: このカメラはドイツ[製]です。 | forms: 式、用、語
+asked 3: この靴はイタリア[製]です。 | forms: 風、式、用
 wrong readings: さん、しき、さく
-wrong: 式 = -style, -type; 用 = for use in …; 語 = language
+wrong: 風 = in the style of …; 式 = … way, … system (洋式, Western-type); 用 = for …, for use in …
 
 ## 金属 (きんぞく): metal
 hook: 属 (ぞく) is belong: all that belongs with gold, 金 (きん), such as silver, iron and copper.

@@ -1,0 +1,13 @@
+{"words": [
+{"word": "電報", "asked": 8, "answer": "電報", "wrong": ["手紙", "荷物", "伝言"], "forms": ["手紙", "荷物", "伝言"]},
+{"word": "茶碗", "asked": 8, "answer": "茶碗", "wrong": ["皿", "鍋", "弁当"], "forms": ["皿", "鍋", "弁当"]},
+{"word": "畳", "asked": null},
+{"word": "写す", "wrong_readings": ["なおす", "けす", "しゃす"]},
+{"word": "発車", "wrong_readings": ["はっちゃく", "ていしゃ", "とうちゃく"]},
+{"word": "平ら", "wrong_readings": ["へいら", "ひらら", "びょうら"]},
+{"word": "国会", "wrong_readings": ["がっかい", "がくかい", "こくかい"]},
+{"word": "映す", "wrong_readings": ["しめす", "てらす", "えいす"]},
+{"word": "余分", "wrong_readings": ["よけい", "よふん", "あまふん"]},
+{"word": "批評", "wrong_readings": ["びひょう", "ひへい", "びへい"]},
+{"word": "発射", "wrong_readings": ["はっしん", "はんしゃ", "はんしん"]}
+]}

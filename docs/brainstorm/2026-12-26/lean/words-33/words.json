@@ -3970,6 +3970,62 @@
      "english": "If there is an accident, please send me a telegram right away.",
      "start": 15,
      "end": 17
+    },
+    {
+     "passage": "77df78c73eda16c1",
+     "text": "電報を送りたいんですが。",
+     "english": "I want to send a telegram.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "4699ea0e4466a8b7",
+     "text": "到着したらこちらへ電報を打ってください。",
+     "english": "Send us a telegram when you arrive.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "4494f2c54895ff64",
+     "text": "私は、彼女から電報を受け取った。",
+     "english": "I received a telegram from her.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "f92400cfd73c7883",
+     "text": "あなたはその電報をいつ受け取りましたか。",
+     "english": "When did you receive the telegram?",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "04ea4c804959749e",
+     "text": "電報でご返事下さい。",
+     "english": "Please answer me by telegram.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "a506ed7e9bd0095e",
+     "text": "私はおじが到着したという電報をうけとった。",
+     "english": "I received a telegram saying that my uncle had arrived.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "82c257dc66e67923",
+     "text": "彼は母親が死亡したという電報を受け取った。",
+     "english": "He received a telegram saying that his mother had died.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "909a8a649cd0d100",
+     "text": "彼は私の電報にすぐ返事をよこした。",
+     "english": "He sent an immediate reply to my telegram.",
+     "start": 4,
+     "end": 6
     }
    ]
   },
@@ -4132,6 +4188,41 @@
      "english": "The cup has a crack.",
      "start": 2,
      "end": 4
+    },
+    {
+     "passage": "94f2d4abfbff96ff",
+     "text": "テーブルの上に小さな茶碗と卵がある。",
+     "english": "There is a small teacup and an egg on the table.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "8bdcbf4c4214d360",
+     "text": "彼は茶碗のふちを欠いた。",
+     "english": "He chipped the edge of the tea cup.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "6261eefb00daa4f4",
+     "text": "湯飲みにはお茶を入れてお茶碗にはご飯をよそいます。",
+     "english": "We pour tea in a teacup and serve rice in a rice bowl.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "ad21d3f149fd12ea",
+     "text": "せっかくだしメルの茶碗も買おうか",
+     "english": "let's also get your cup!",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "7dfd6f2bcec6f47a",
+     "text": "この茶わんはなんとすばらしいのでしょう。",
+     "english": "How nice this cup is!",
+     "start": 2,
+     "end": 5
     }
    ]
   },
@@ -6616,6 +6707,13 @@
      "english": "Do you have a tatami room for ten people?",
      "start": 5,
      "end": 6
+    },
+    {
+     "passage": "6993fb90b6e8768c",
+     "text": "もう畳の上に座るのには慣れました。",
+     "english": "I am already accustomed to sitting on tatami.",
+     "start": 2,
+     "end": 3
     }
    ]
   },

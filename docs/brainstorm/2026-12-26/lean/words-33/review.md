@@ -34,7 +34,7 @@
 hook: A film, 映画 (えいが), is pictures thrown on a screen: 映す (うつす).
 shown 2: 山が湖に影を[映し]ている。 | The mountains are reflected in the lake.
 asked 4: 授業によりますね、顔[映せ]っていう授業もあります | forms: 隠せ、洗え、描け
-wrong readings: てらす、しめす、ためす
+wrong readings: しめす、てらす、えいす
 wrong: 隠す = to hide, to conceal; 洗う = to wash, to cleanse; 描く = to draw
 mixed: 写す (うつす) to copy: 映す puts a picture on a screen, a mirror or water; 写す makes a copy or a photo that stays.
 mixed: 移す (うつす) to move (to another place): 移す moves the thing itself somewhere else; 映す only sends its picture there.
@@ -103,7 +103,7 @@ wrong: 学者 = scholar, academic; 作家 = author, writer; 医者 = doctor, phy
 hook: A camera copies your face into a 写真 (しゃしん), a pen copies the blackboard: both 写す (うつす).
 shown 5: 黒板に書いてあることをノートに[写し]なさい。 | Copy what's on the blackboard into your notebook.
 asked 1: 答え、[写して]もいい？ | forms: 映して、消して、直して
-wrong readings: ためす、かえす、なおす
+wrong readings: なおす、けす、しゃす
 wrong: 映す = to show (on a screen); to reflect; 消す = to erase; 直す = to correct
 mixed: 映す (うつす) to show (on a screen); to reflect: 写す makes a copy or a photo that stays; 映す puts a picture on a screen, a mirror or water.
 mixed: 移す (うつす) to move (to another place): 移す moves the thing itself, 写す leaves it there and makes a second one.
@@ -216,7 +216,7 @@ wrong: 辞書 = dictionary, lexicon; 新聞 = newspaper; ノート = notebook, c
 hook: The share (分, ぶん) that is left over (余る, あまる): 余分 (よぶん).
 shown 5: いつも冬には[余分]な毛布が必要だ。 | I always need an extra blanket in the wintertime.
 asked 2: 私たちは[余分]に１０ドル必要だ。 | forms: 本当、絶対、急
-wrong readings: よけい、はんぶん、はんけい
+wrong readings: よけい、よふん、あまふん
 wrong: 本当 = real, true; 絶対 = absolute; 急 = sudden
 mixed: 余計 (よけい) unneeded, too much: 余計 is more than anybody wants, and a bother; 余分 is simply extra, and may come in handy.
 mixed: 余裕 (よゆう) room to spare: 余裕 is the room you have to spare, in time, money or nerves; 余分 is the extra amount itself.
@@ -279,14 +279,14 @@ wrong: 砂 = sand, grit; 煙 = smoke, fumes; ごみ = rubbish, trash
 hook: The whole country (国, くに) in one meeting (会議, かいぎ): 国会 (こっかい).
 shown 2: 彼は[国会]の中に大勢の友人を持っている。 | He has numerous friends in the Diet.
 asked 4: [国会]は来週月曜に開かれる。 | forms: 会議、大会、裁判
-wrong readings: こっこう、がっかい、がっこう
+wrong readings: がっかい、がくかい、こくかい
 wrong: 会議 = meeting, conference; 大会 = convention, rally; 裁判 = trial (in court)
 
 ## 発車 (はっしゃ): departure (of a train, a bus)
 hook: Off (発, はつ) goes the vehicle (車, しゃ), doors closing: 発車 (はっしゃ).
 shown 2: 電車は時間通りに[発車]した。 | The train pulled out on time.
 asked 3: 私が駅に着くと、ちょうど電車が[発車]するところだった。 | forms: 停車、到着、通過
-wrong readings: はっちゃく、ていしゃ、ていちゃく
+wrong readings: はっちゃく、ていしゃ、とうちゃく
 wrong: 停車 = stopping (of a train); 到着 = arrival; 通過 = passing through
 mixed: 発射 (はっしゃ) launch; firing: 発射, with 射, to shoot, is for rockets and guns; 発車, with 車, is for trains, buses and cars.
 mixed: 出発 (しゅっぱつ) departure: Anyone can 出発, a person or a plane too; only a train, a bus or a car can 発車.
@@ -486,7 +486,7 @@ wrong: 葉 = leaf, blade (of grass); 枝 = branch, bough; 根 = root (of a plant
 hook: An injection, 注射 (ちゅうしゃ), is a small shot; a rocket is a big one: 発射 (はっしゃ).
 shown 2: 遠くで銃の[発射]される音が聞こえた。 | They heard a gun go off in the distance.
 asked 5: ロケットの[発射]は予定通り行なわれた。 | forms: 発車、実験、点検
-wrong readings: はっしん、ちゅうしゃ、ちゅうしん
+wrong readings: はっしん、はんしゃ、はんしん
 wrong: 発車 = departure (of a train, a bus); 実験 = experiment, experimentation; 点検 = detailed inspection
 mixed: 発車 (はっしゃ) departure (of a train, a bus): 発射, with 射, to shoot, is for rockets and guns; 発車, with 車, is for trains, buses and cars.
 not 発車: 発車 is a train or a bus pulling out. A rocket going up is 発射.
@@ -574,7 +574,7 @@ wrong: 暴力 = violence; 差別 = discrimination; 戦争 = war
 hook: ひひ, laughs the critic, and writes the review: 批評 (ひひょう).
 shown 8: その映画はとても好意的な[批評]を受けた。 | The film received favourable criticism.
 asked 2: その監督は[批評]を気にする。 | forms: 噂、流行、予算
-wrong readings: ひはん、こうひょう、こうはん
+wrong readings: びひょう、ひへい、びへい
 wrong: 噂 = rumour, rumor; 流行 = fashion, trend; 予算 = budget
 mixed: 批判 (ひはん) criticism, finding fault: 批判 says what is wrong; 批評 weighs the good and the bad, as a reviewer does.
 mixed: 評価 (ひょうか) evaluation, rating: 評価 is how much something is found to be worth; 批評 is what a critic says about it.
@@ -589,9 +589,9 @@ wrong: 新 = new; 本 = main; 仮 = temporary
 ## 電報 (でんぽう): telegram (today only for weddings and funerals)
 hook: News (情報, じょうほう) down an electric (電, でん) wire: 電報 (でんぽう).
 shown 3: 君に電話をしようとしたら、丁度君の[電報]が届いた。 | Your telegram arrived just as I was about to telephone you.
-asked 5: 何か事故でもあった場合にはすぐ[電報]をください。 | forms: 電話、連絡、手紙
+asked 8: 私は、彼女から[電報]を受け取った。 | forms: 手紙、荷物、伝言
 wrong readings: でんぼう、てんぽう、てんぼう
-wrong: 電話 = phone, phone call; 連絡 = getting in touch; 手紙 = letter, note
+wrong: 手紙 = letter, note; 荷物 = luggage, baggage; 伝言 = (verbal) message
 
 ## 依然 (いぜん): still, as before (formal)
 hook: Just as it was before (以前, いぜん), and it hasn't stopped: 依然 (いぜん), still.
@@ -612,9 +612,9 @@ wrong: 折れる = to break, to be broken; 凍る = to freeze, to become frozen;
 ## 茶碗 (ちゃわん): rice bowl; teacup (without a handle)
 hook: It says a bowl (碗, わん) for tea (茶, ちゃ), but mostly there's rice in it: 茶碗 (ちゃわん).
 shown 3: お[茶碗]一杯のご飯は約、１８０ｇです。 | A bowl of rice is about 180 grams.
-asked 2: 誰がその[茶碗]をわったのか。 | forms: 皿、花瓶、鏡
+asked 8: 湯飲みにはお茶を入れてお[茶碗]にはご飯をよそいます。 | forms: 皿、鍋、弁当
 wrong readings: さわん、ちゃえん、さえん
-wrong: 皿 = plate, dish; 花瓶 = (flower) vase; 鏡 = mirror, looking-glass
+wrong: 皿 = plate, dish; 鍋 = pan, pot; 弁当 = bento, Japanese box lunch
 
 ## タイプライター (タイプライター): typewriter (a thing of the past)
 hook: タイプ, then ライター: type and writer, clattering away before anyone had a ワープロ.
@@ -641,7 +641,7 @@ mixed: 空気 (くうき) air: 空気 is the air in a room or a tyre; 大気 is 
 hook: A weekday, 平日 (へいじつ), is the flat part of the week, no peaks: 平ら (たいら).
 shown 2: 地球は[平ら]だと信じられていた。 | It was believed that the earth was flat.
 asked: null
-wrong readings: へいら、ひらら、きよら
+wrong readings: へいら、ひらら、びょうら
 wrong: 斜め = slanting, tilted; 四角 = square; 丸 = circle
 
 ## 至急 (しきゅう): urgent; right away
@@ -988,7 +988,7 @@ wrong: 花 = flower, blossom; 時計 = clock, watch; 鏡 = mirror, looking-glass
 ## 畳 (たたみ): tatami mat
 hook: From 畳む (たたむ), to fold: long before they covered whole floors, 畳 (たたみ) were mats you could fold away.
 shown 2: [畳]に座っていたので足が痛い。 | My legs ache from sitting on tatami.
-asked 4: 彼は[畳]の上に大の字になった。 | forms: 床、芝生、砂
+asked: null
 wrong readings: かたみ、たがみ、かがみ
 wrong: 床 = floor; 芝生 = lawn, grass; 砂 = sand, grit
 
