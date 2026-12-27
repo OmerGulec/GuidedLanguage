@@ -145,7 +145,7 @@ export class Walk {
 
 	async screen(page: Page = this.phone): Promise<Screen> {
 		const keys = await page.getByRole('button').allInnerTexts();
-		if (keys.some((key) => key.startsWith('Show'))) return 'card';
+		if (keys.some((key) => key.startsWith('Show') || key.startsWith('Check'))) return 'card';
 		if (keys.some((key) => key.startsWith('Pass'))) return 'answer';
 		if ((await page.getByRole('status').count()) > 0) return 'answer';
 		const text = await page.locator('main').innerText();
@@ -173,9 +173,32 @@ export class Walk {
 		await loading(this.phone, () => key.click());
 	}
 
-	/** Turns a card over in place: shows its answer, or opens its choices and picks each question's
-	 * right one, or its first wrong one. Nothing may be picked before the choices are opened. */
+	/** The word the phone's card asks to be typed, as its sentence has it; none for any other step. */
+	wanted(): string | undefined {
+		if (this.step?.kind !== 'card' || this.step.rung !== 'cloze') return undefined;
+		const { gap, passage } = this.step;
+		return gap === null ? undefined : passage?.text.slice(gap.start, gap.end);
+	}
+
+	/** Types into the phone's field, a letter at a time as a keyboard does, and presses Enter. */
+	async type(text: string): Promise<void> {
+		await this.phone.waitForTimeout(LOOK);
+		await this.phone.locator('main input').pressSequentially(text);
+		await loading(this.phone, () => this.phone.keyboard.press('Enter'));
+	}
+
+	/** Turns a card over in place: shows its answer, types the word asked for or says it is not
+	 * known, or opens its choices and picks each question's right one, or its first wrong one.
+	 * Nothing may be picked before the choices are opened. */
 	async turn(right: boolean): Promise<void> {
+		const wanted = this.wanted();
+		if (wanted !== undefined) {
+			if (right) await this.type(wanted);
+			else await this.phone.getByRole('button', { name: "I don't know" }).click();
+			await expect(this.phone.getByRole('status')).toContainText(right ? 'Right.' : "isn't a fail");
+			return;
+		}
+
 		await this.phone.waitForTimeout(LOOK);
 		const picks = this.step?.kind === 'card' ? this.step.picks : [];
 		await expect(this.phone.locator('main .picker')).toHaveCount(0);
@@ -254,13 +277,14 @@ async function signIn(page: Page, base: string): Promise<void> {
 /** Does what leads to a new screen, then waits until the screen has drawn what the server sent. */
 export async function loading(page: Page, action: () => Promise<unknown>): Promise<void> {
 	const answered = page.waitForResponse((r) =>
-		/\/api\/(study\/next|today|reader\/next|dictionary|settings)/.test(r.url())
+		/\/api\/(study\/(next|typed)|today|reader\/next|dictionary|settings)/.test(r.url())
 	);
 	await action();
 	await answered;
 	await page.waitForFunction(() => {
-		const keys = [...document.querySelectorAll('main button')];
-		return keys.every((key) => !(key as HTMLButtonElement).disabled);
+		const keys = [...document.querySelectorAll<HTMLButtonElement>('main button')];
+		// Check stays off until something is typed.
+		return keys.every((key) => !key.disabled || key.innerText.startsWith('Check'));
 	});
 	await page.evaluate(() => new Promise((drawn) => requestAnimationFrame(drawn)));
 	await page.evaluate(() => document.fonts.ready);

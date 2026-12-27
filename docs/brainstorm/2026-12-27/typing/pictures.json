@@ -1,0 +1,6 @@
+[
+	{ "title": "phone", "shots": [{ "name": "1-question", "phone": true }, { "name": "2-not-that-one", "phone": true }, { "name": "3-another-one", "phone": true }] },
+	{ "title": "phone-answers", "shots": [{ "name": "4-right", "phone": true }, { "name": "5-another-form", "phone": true }, { "name": "6-missed", "phone": true }] },
+	{ "title": "laptop", "shots": [{ "name": "2-not-that-one", "phone": false }] },
+	{ "title": "laptop-answer", "shots": [{ "name": "6-missed", "phone": false }] }
+]

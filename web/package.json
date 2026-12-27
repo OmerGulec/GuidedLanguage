@@ -19,6 +19,9 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"walkthrough": "vite build && playwright test"
 	},
+	"dependencies": {
+		"wanakana": "^5.3.1"
+	},
 	"devDependencies": {
 		"@playwright/test": "1.63.0",
 		"@sveltejs/adapter-static": "^4.0.1",

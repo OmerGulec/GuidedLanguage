@@ -26,6 +26,9 @@
 	import NewWord from './NewWord.svelte';
 	import Outcome from './Outcome.svelte';
 	import { allRight, type Asked, shuffled } from './picking';
+	import TypedOutcome from './TypedOutcome.svelte';
+	import { Typing } from './typing.svelte';
+	import TypingQuestion from './TypingQuestion.svelte';
 	import WordEntry from './WordEntry.svelte';
 	import WordQuestion from './WordQuestion.svelte';
 	import { DONE, TITLES } from './wording';
@@ -42,6 +45,8 @@
 	let asked = $state<Asked[]>([]);
 	let choosing = $state(false);
 	let picked = $state<string[]>([]);
+	// The word being typed into its sentence; null for any other card.
+	let typing = $state.raw<Typing | null>(null);
 	let busy = $state(false);
 	let clockAhead = $state(false);
 	// The last answer's event, which Undo retracts.
@@ -55,7 +60,9 @@
 		}
 		next = found;
 		shown = false;
-		asked = found.step.kind === 'card' ? shuffled(found.step.picks) : [];
+		const card = found.step.kind === 'card' ? found.step : null;
+		asked = card === null ? [] : shuffled(card.picks);
+		typing = card?.rung === 'cloze' ? new Typing(card.card) : null;
 		choosing = false;
 		picked = [];
 	}
@@ -79,15 +86,28 @@
 	}
 
 	function mark(card: Card, passed: boolean): Promise<void> {
+		// What was picked, a line for each question, so the words mixed up can be asked again; or
+		// what was typed, a line for each try.
+		const given = typing?.tries ?? picked;
 		return answer({
 			kind: 'reviewed',
 			card: card.card,
 			passed,
-			method: asked.length > 0 ? 'choice' : 'self',
-			// What was picked, a line for each question, so the words mixed up can be asked again.
-			answer: picked.length > 0 ? picked.join('\n') : null,
+			method: typing !== null ? 'typed' : asked.length > 0 ? 'choice' : 'self',
+			answer: given.length > 0 ? given.join('\n') : null,
 			passage: card.passage?.id ?? null
 		});
+	}
+
+	async function check(): Promise<void> {
+		if (typing === null || busy) return;
+		busy = true;
+		if ((await typing.check()) === SIGNED_OUT) {
+			await goto('/sign-in');
+			return;
+		}
+		if (typing.over) reveal();
+		busy = false;
 	}
 
 	function pick(choice: string): void {
@@ -130,18 +150,22 @@
 
 {#if next !== null}
 	{@const step = next.step}
-	{@const picking = step.kind === 'card' && asked.length > 0 ? step : null}
-	{@const right = allRight(asked, picked)}
+	{@const marked = step.kind === 'card' && (typing !== null || asked.length > 0) ? step : null}
+	{@const right = typing?.right ?? allRight(asked, picked)}
 	{#snippet outcome()}
-		{#if picking !== null}<Outcome card={picking} {asked} {picked} {right} />{/if}
+		{#if marked !== null && typing !== null}
+			<TypedOutcome card={marked} {typing} />
+		{:else if marked !== null}
+			<Outcome card={marked} {asked} {picked} {right} />
+		{/if}
 	{/snippet}
-	<Content heading={picking !== null && shown ? outcome : undefined}>
+	<Content heading={marked !== null && shown ? outcome : undefined}>
 		<Stack gap="loose">
 			{#if clockAhead}
 				<Notice>This device's clock is ahead of the server's, so the answer was not kept.</Notice>
 			{/if}
 
-			{#if step.kind === 'card' && picking === null}
+			{#if step.kind === 'card' && marked === null}
 				<CardFace card={step} {shown} />
 			{:else if step.kind === 'card' && step.item.kind === 'word' && shown}
 				<WordEntry
@@ -154,6 +178,8 @@
 							? []
 							: marks(step.passage, step.item.id)}
 				/>
+			{:else if step.kind === 'card' && typing !== null}
+				<TypingQuestion card={step} {typing} oncheck={check} />
 			{:else if step.kind === 'card'}
 				<WordQuestion card={step} {asked} {picked} open={choosing} onpick={pick} />
 			{:else if step.kind === 'meeting'}
@@ -172,12 +198,15 @@
 
 		{#snippet actions()}
 			{#if step.kind === 'card'}
-				{#if picking !== null && shown}
+				{#if marked !== null && shown}
 					<Key shortcut="Enter" disabled={busy} onpress={() => mark(step, right)}>Continue</Key>
-					{#if right}
+					{#if right && typing === null}
 						<Key quiet shortcut="g" disabled={busy} onpress={() => mark(step, false)}>I guessed</Key>
 					{/if}
-				{:else if picking !== null}
+				{:else if typing !== null}
+					<Key shortcut="Enter" disabled={busy || typing.text === ''} onpress={check}>Check</Key>
+					<Key quiet disabled={busy} onpress={reveal}>I don't know</Key>
+				{:else if marked !== null}
 					{#if !choosing}
 						<Key shortcut="Enter" onpress={() => (choosing = true)}>Show choices</Key>
 					{/if}

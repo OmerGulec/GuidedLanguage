@@ -19,6 +19,8 @@ export type Example = Schemas['Example'];
 export type Span = Schemas['Span'];
 export type Part = 'lessons' | 'reviews' | 'new';
 export type Payload = Schemas['Event']['payload'];
+/** What the server says of a word typed into a sentence. */
+export type Judged = Schemas['Right'] | Schemas['Another'];
 export type Settings = Schemas['LearnerSettings'];
 export type Overview = Schemas['Overview'];
 export type Counts = Schemas['Counts'];
@@ -74,6 +76,15 @@ export function today(): Promise<Today | SignedOut> {
 
 export function nextStep(part: Part): Promise<Next | SignedOut> {
 	return read<Next>(`/api/study/next?part=${part}`);
+}
+
+export async function judge(card: string, typed: string): Promise<Judged | SignedOut> {
+	const response = await call('/api/study/typed', {
+		method: 'POST',
+		headers: JSON_HEADERS,
+		body: JSON.stringify({ card, typed })
+	});
+	return response === SIGNED_OUT ? response : ((await response.json()) as Judged);
 }
 
 export function nextReading(): Promise<Reading | SignedOut> {

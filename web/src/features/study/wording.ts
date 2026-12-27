@@ -1,6 +1,6 @@
 /** What each step says to the learner: the question a card asks, and when to pass it. */
 
-import type { Part, Step } from '../../api/client';
+import type { Judged, Part, Step } from '../../api/client';
 
 type Card = Extract<Step, { kind: 'card' }>;
 type Page = Extract<Step, { kind: 'page' }>;
@@ -19,12 +19,36 @@ export const QUESTIONS = {
 	readAndMeaning: 'How is this read, and what does it mean?',
 	meaning: 'What does this word mean?',
 	gap: 'Which word goes in the gap?',
+	typed: 'Which word goes in the gap? Type it.',
 	marked: 'What does the marked part do here?',
 	sentence: 'What does this sentence say?'
 };
 
 /** What each list of choices offers. */
 export const PICKS: Record<Asks, string> = { reading: 'Read', meaning: 'Means', word: 'The word' };
+
+export const YOUR_ANSWER = 'The word';
+export const TYPE_AS_IT_SOUNDS = 'As it sounds: yoi turns into よい.';
+
+/** What is said of another word, which is not said to fit or not unless its page says why. */
+export function tryAgain(typed: string, judged: Extract<Judged, { kind: 'another' }>): string {
+	const after = judged.starts === null ? '' : `: ${judged.starts}…`;
+	const said = judged.why === null ? `I'm after another one${after}` : `Not that one. ${judged.why}`;
+	return `You typed ${typed}. ${said}${/[.…!?]$/.test(said) ? '' : '.'}`;
+}
+
+/** The form the sentence takes, where another form of the word was typed. */
+export function hereItIs(form: string): string {
+	return `Here it is ${form}.`;
+}
+
+export function readIn(days: number): string {
+	return `You'll read it in about ${days} days.`;
+}
+
+export function typedAgain(days: number): string {
+	return `This isn't a fail. You'll read it in about ${days} days, and type it again in about two months.`;
+}
 
 export const FIRST_IN_YOUR_HEAD = 'Answer in your head first.';
 export const COMES_BACK = 'It comes back before you finish today.';
@@ -40,6 +64,8 @@ export function question(card: Card): string {
 			return card.picks.length === 1 ? QUESTIONS.meaning : QUESTIONS.readAndMeaning;
 		case 'gap':
 			return QUESTIONS.gap;
+		case 'cloze':
+			return QUESTIONS.typed;
 		case 'sentence':
 			return card.marked ? QUESTIONS.marked : QUESTIONS.sentence;
 	}
@@ -50,6 +76,7 @@ export function passWhen(card: Card): string {
 	switch (card.rung) {
 		case 'recognize':
 		case 'gap':
+		case 'cloze':
 			return 'Pass if you had both the reading and the main meaning.';
 		case 'sentence':
 			return 'Pass if you knew what the marked part does.';

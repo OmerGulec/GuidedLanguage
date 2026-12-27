@@ -1,11 +1,10 @@
 <script lang="ts">
 	import type { Step } from '../../api/client';
 	import Japanese from '../../ui/Japanese.svelte';
-	import Passage from '../../ui/Passage.svelte';
 	import Picker from '../../ui/Picker.svelte';
 	import Row from '../../ui/Row.svelte';
-	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
+	import GapSentence from './GapSentence.svelte';
 	import type { Asked } from './picking';
 	import { FIRST_IN_YOUR_HEAD, PICKS, question } from './wording';
 
@@ -23,13 +22,8 @@
 </script>
 
 <Text>{question(card)}</Text>
-{#if card.gap !== null && card.passage !== null}
-	<Stack gap="tight">
-		<Passage text={card.passage.text} ruby={card.passage.ruby} marks={[card.gap]} blank />
-		{#if card.passage.translation !== null}
-			<Text italic size="lead">{card.passage.translation}</Text>
-		{/if}
-	</Stack>
+{#if card.gap !== null}
+	<GapSentence {card} />
 {:else}
 	<Japanese size="word">{card.spelling}</Japanese>
 {/if}
