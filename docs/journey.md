@@ -76,7 +76,7 @@ What the path still lacks to reach it:
 2. Grammar teaching: only ている has a lesson. Every other point has a one-line summary.
 3. Formations (the verb forms) have no practice card that works. Until they do, their page teaches them, and the grammar built on them practises them.
 4. Reading: the Library was built on 5 December as one Tatoeba sentence at a time, the shortest known ones first, and the owner reopened it the same day: reading is meant to be the core of the app. Measured since: a simulated learner reads real chats in stretches of five to seven messages from the first month, ten or more from the second, and a page by about month six (`docs/status.md`, Findings).
-5. First run, Dictionary and You: not built.
+5. First run: not built. The Dictionary was, on 27 December 2026 (`docs/dictionary.md`); of You, the settings.
 6. Grammar and texts beyond N4.
 
 ## Open

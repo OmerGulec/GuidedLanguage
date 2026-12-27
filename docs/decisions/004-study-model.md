@@ -39,6 +39,6 @@ Status: accepted
 
 **Kanji.** Optional. "Through words only" shows information but never drills. Ranking is in 009. Kanji readings are offered only when a known word uses them. Readings that belong to a whole word (大人 おとな) don't count; sound changes group under the base reading.
 
-**Upkeep.** Suspension and re-teaching follow 013. Anything can be marked known or ignored.
+**Upkeep.** Suspension and re-teaching follow 013. Anything can be marked known or ignored; the app has no way to ignore yet, the Dictionary included (27 December 2026, by the owner).
 
 **Not in v1.** Speaking, handwriting, stand-ins.

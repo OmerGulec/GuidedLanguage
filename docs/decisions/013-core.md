@@ -64,7 +64,9 @@ Unknowns are computed per modality, at the next study-day boundary.
 
 A pattern is a chunk while it is known but its parts aren't; its explanation step comes once its parts are known.
 
-**Mastery** is a card's stability, shown per card on item pages and as a distribution on progress screens.
+**Mastery** is a card's stability, shown as a distribution on progress screens. An item's page says in words how its last answers went and when it comes back, not a number of days per card (27 December 2026, by the owner).
+
+**Last answers.** State keeps each item's last ten answers and the study day of the last, so that the Dictionary can say how often it was missed lately and list what is missed most (27 December 2026, by the owner). An answer counts when every goal asks its card, so an import's typing and listening do not, and so does Missed on an item with a first card. They are kept when a lesson begins the item's card anew. Nothing is scheduled by them.
 
 ## Passages
 

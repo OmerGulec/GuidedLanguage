@@ -1,5 +1,7 @@
 # The Dictionary, drawn
 
+The components have been built on since (`docs/dictionary.md`, As built), so these scripts run at the commit of the drawing, 864a748.
+
 The pictures the owner judged on 27 December 2026 are made here from the app's components and made-up answers, since Playwright's browser cannot be downloaded on the machine they were drawn on. The spec is `docs/dictionary.md`; `review.md` is what two fresh reviewers found in the first drawing, and what became of it.
 
 `ln -s ../../../../web/node_modules node_modules`, then `./draw.sh ../../../../server/tests/fixtures/pack.sqlite OUT`, with WeasyPrint, Pillow, poppler and Noto Serif CJK installed.

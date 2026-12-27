@@ -2,7 +2,7 @@
 
 Status: accepted
 
-**Two halves.** An offline pipeline builds a *pack*: a folder with one read-only SQLite file (items, passages, occurrences, translations, language facts such as which spellings write the sound) and the occurrence matrices as `.npy` files the server memory-maps. The server loads a pack and keeps users' data in a separate SQLite database. Everything a user sees is derived from the pack and the user's events.
+**Two halves.** An offline pipeline builds a *pack*: a folder with one read-only SQLite file (items, passages, occurrences, translations, language facts such as which spellings write the sound) and the occurrence matrices as `.npy` files the server memory-maps. The server loads a pack and keeps users' data in a separate SQLite database. Everything a user sees is derived from the pack and the user's events, but for what the server reads from `content/` when it starts, so that it needs no new pack: the word pages, the questions on texts, and the titles of the grammar's sections.
 
 **Stable IDs.** Words are JMdict entry numbers; kanji and kana their characters; grammar items authored IDs. Passages are a hash of source and normalised text. Reader events carry the item ID plus surface form and context, never offsets alone. A lesson header's `replaces:` and the pack's `id_map` say where history goes when an item is split, merged or renamed. The server refuses a pack in which any ID referenced by an event fails to resolve.
 

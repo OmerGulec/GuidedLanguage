@@ -125,6 +125,46 @@ test('lessons: grammar brought along is taught, then asked, before its reviews',
 	await walk.end();
 });
 
+test('the dictionary: a lesson from its list and back to the same place, and a search', async ({
+	browser
+}, info) => {
+	const walk = await Walk.start(browser, 'importer', info.outputPath('video'));
+	const phone = walk.phone;
+	const main = phone.locator('main');
+	const scrolled = () => main.evaluate((m) => m.scrollTop);
+
+	await walk.open('/dictionary');
+	await walk.shot('7-dictionary');
+	await loading(phone, () => phone.getByRole('link', { name: 'Grammar' }).click());
+	await walk.expectPlainWords();
+	await walk.shot('8-grammar');
+
+	// Back leads to the same place in the list, with the part that was opened still open.
+	const verbs = phone.getByRole('button', { name: 'Verbs' });
+	await verbs.click();
+	const lesson = main.locator('li a').filter({ hasText: 'action in progress' });
+	await lesson.scrollIntoViewIfNeeded();
+	const left = await scrolled();
+	expect(left).toBeGreaterThan(0);
+	await loading(phone, () => lesson.click());
+	expect(await scrolled()).toBe(0);
+	await walk.expectPlainWords();
+	await walk.shot('9-lesson');
+	await walk.press('Back');
+	await expect(verbs).toHaveAttribute('aria-expanded', 'true');
+	await expect.poll(scrolled).toBe(left);
+
+	await walk.press('Back');
+	await loading(phone, () => phone.getByRole('searchbox').fill('手伝ってもらった'));
+	await expect(main).toContainText('is made of:');
+	await expect(main.getByRole('listitem')).toHaveCount(3);
+	await loading(phone, () => main.getByRole('link', { name: '手伝う' }).click());
+	await walk.shot('10-word');
+	await walk.press('Back');
+	await expect(phone.getByRole('searchbox')).toHaveValue('手伝ってもらった');
+	await walk.end();
+});
+
 test('reviews: practice only, each card asking its question in words', async ({
 	browser
 }, info) => {

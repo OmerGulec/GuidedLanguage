@@ -15,7 +15,7 @@ Status: accepted.
 
 **3. The result as a list,** collapsed by stage, defaults set from the check: an untested item takes its stage's result (mostly passed: marked; mostly failed: taught; mixed: marked and reviewed early). Each item shows an example sentence rather than its name. The learner adjusts the list; ticked items become Marked known, with the source in the reason (placement, a course, an import), unticked ones are taught. Ticked ones are taught too, once, before their first review (step 5).
 
-**4. Corrections afterwards.** A lookup or miss in the reader makes a grammar item due (013); every lesson has "I already know this". Placement only needs to be roughly right, because:
+**4. Corrections afterwards.** A lookup or miss in the reader makes a grammar item due (013); every lesson that comes up in Lessons has "I know this". A lesson only read in the Dictionary does not: pressed to say "I have read it", it would bring the lesson, and what it builds on, ahead of the reviews (27 December 2026, by the owner). Placement only needs to be roughly right, because:
 
 - First reviews of marks come in order of doubt: untested marks within about three weeks; marks passed in the check later.
 - A failed first review of a mark withdraws it, so memory restarts from real reviews, and re-teaches the item; the item's marked dependents become due the next study day.

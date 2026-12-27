@@ -30,7 +30,7 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Credited | Of grammar: known by an import or a tick, before anything here has shown it. Its lesson comes up once before its reviews (014). |
 | Lessons | The step of the day where credited grammar is taught, with what it builds on (`docs/lessons-first.md`). |
 | Lesson header | The TOML header of an item's lesson file (010); together the headers are the grammar graph. |
-| Seed order | The hand-ordered list of grammar items that the computed order is checked against (009). |
+| Seed order | The hand-ordered list of grammar items that the computed order is checked against (009), in sections whose titles the Dictionary shows. |
 | Placement | Finding what grammar a new learner already reads, by a starting estimate, a short reading check and a list to adjust (014). |
 | Explanation step | The short "why it means this" shown once a chunk's parts are known. |
 | Source | Where passages come from, with license and display policy. |
@@ -55,7 +55,9 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Learned | First reviewed. |
 | Graduated | Passed on a study day after the one it was learned, or given a starting memory by Marked known. |
 | Lapse | A failed review of a graduated card that was not overdue. |
-| Known | An item whose first rung has graduated and whose last review did not fail. |
+| Known | An item whose first rung has graduated and whose last review did not fail. To the learner, "Known" is the standing held, below; this one, which takes in fading items too, stays the code's word for prerequisites. |
+| Standing | Where the Dictionary lists an item: held (Known ○), fading (△), missed when last asked (×) or coming (To come), by its value when the day ends (`docs/dictionary.md`). |
+| Last answers | An item's last ten answers to the cards every goal asks, wherever they were given (013). |
 | Re-teaching | Showing a suspended item's lesson again, then resuming its cards. |
 | Value | How well a card is held at an instant, from 0 to 1 (013). |
 | Unknowns | A passage's expected number of unknown items, per modality (013). |
