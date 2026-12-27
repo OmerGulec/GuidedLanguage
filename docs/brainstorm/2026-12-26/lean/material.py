@@ -1,9 +1,9 @@
 """What a script can do for the word pages, so that Claude writes only what needs a person.
 
 From `server/`, with this file's path:
-`... material.py list` writes common.md, the 2,000 commonest words, for the sorting;
+`... material.py list` writes common.md, the 3,000 commonest words, for the sorting;
 `... material.py cut BATCH NUMBER` reads the sorting (slippery.tsv) and writes words.md and words.json
-in the folder BATCH: the next words of the 2,000 without a page, with sentences and wrong readings
+in the folder BATCH: the next words of those without a page, with sentences and wrong readings
 chosen by rule. Batches may be cut ahead: a word or a kanji in one is left out of the next.
 `... material.py more BATCH WORD...` adds further sentences for those words, where none of theirs
 makes a fair question;
@@ -24,7 +24,7 @@ DATA = HERE.parents[3] / "data"
 CONTENT = HERE.parents[3] / "content" / "ja"
 PACK = DATA / "packs" / "ja" / "pack.sqlite"
 KEPT = DATA / "dev" / "lean-library.pickle"
-LISTED = 2000
+LISTED = 3000
 # Words that wrong answers and kanji examples may come from.
 COMMON = 6000
 # Sentences to choose from: where the script's own choice should do, and where it may not.
@@ -308,10 +308,11 @@ def refiled(library: Library) -> set[str]:
     have lost most of those sentences now, or are taught in another spelling or meaning; but for
     those that a batch has taken up since."""
     found, held = set(), set()
-    for path in HERE.glob("*/corrections.json"):
-        corrections = json.loads(path.read_text(encoding="utf-8"))["words"]
-        left_out = {word["word"] for word in corrections if "left_out" in word}
-        for word in json.loads((path.parent / "words.json").read_text(encoding="utf-8"))["words"]:
+    for path in HERE.glob("*/words.json"):
+        checked = path.with_name("corrections.json")
+        corrections = json.loads(checked.read_text(encoding="utf-8")) if checked.exists() else {}
+        left_out = {word["word"] for word in corrections.get("words", []) if "left_out" in word}
+        for word in json.loads(path.read_text(encoding="utf-8"))["words"]:
             if word["word"] not in left_out:
                 held.add(word["id"])
                 continue
