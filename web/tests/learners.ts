@@ -4,7 +4,8 @@ export const LEARNERS = {
 	'second-day': 8103,
 	'third-day': 8104,
 	'three-months': 8102,
-	importer: 8105
+	importer: 8105,
+	'back-after-months': 8106
 } as const;
 
 export type Learner = keyof typeof LEARNERS;

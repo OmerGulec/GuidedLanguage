@@ -5,6 +5,8 @@ import { QUESTIONS } from '../src/features/study/wording';
 import { loading, openedOn, Walk, ZONE } from './walk';
 
 const REVIEWS_WALKED = 8;
+// More reviews than come before the first word to be typed.
+const MOST_BEFORE_TYPING = 60;
 // More sentences than a first day's reading holds, at three words or more each.
 const SENTENCES_TO_READ = 50;
 // More presses of Done than a three-month learner's day of reading takes.
@@ -193,6 +195,38 @@ test('reviews: practice only, each card asking its question in words', async ({
 
 	await walk.phone.getByRole('link', { name: 'Today' }).first().click();
 	await walk.shot('4-today-after');
+	await walk.end();
+});
+
+test('typing: a word typed into its sentence, with one more try after another word', async ({
+	browser
+}, info) => {
+	const walk = await Walk.start(browser, 'back-after-months', info.outputPath('video'));
+	const phone = walk.phone;
+	await walk.press('Continue');
+	for (let n = 0; walk.wanted() === undefined; n++) {
+		expect(n).toBeLessThan(MOST_BEFORE_TYPING);
+		await walk.turn(true);
+		await walk.mark(true);
+	}
+	await walk.expectPlainWords();
+	expect(await walk.lines()).toContain(QUESTIONS.typed);
+	await walk.shot('1-question');
+
+	// Latin letters are kana as they are typed, and the field takes the next try at once.
+	const field = phone.locator('main input');
+	await field.pressSequentially('neko');
+	await expect(field).toHaveValue('ねこ');
+	await field.press('Enter');
+	await expect(phone.getByRole('status')).toContainText('You typed ねこ.');
+	await expect(field).toHaveValue('');
+	await expect(field).toBeFocused();
+	await phone.screenshot({ path: 'screenshots/back-after-months/2-another-word-phone.png' });
+
+	await walk.type(walk.wanted() ?? '');
+	await expect(phone.getByRole('status')).toContainText("Right. You'll read it in about 3 days.");
+	await phone.screenshot({ path: 'screenshots/back-after-months/3-right-phone.png' });
+	await walk.press('Continue');
 	await walk.end();
 });
 
