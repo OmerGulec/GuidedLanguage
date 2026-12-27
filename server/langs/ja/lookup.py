@@ -186,9 +186,7 @@ class Lookup:
         forms = set(map(filed, (*word.spellings, *word.readings)))
         for end in range(len(tokens), 0, -1):
             *head, last = tokens[:end]
-            begins = filed("".join(token.surface for token in head) + last.base) in forms
-            # し is 匹 to nobody, though the analyser knows it as an old form of き.
-            if begins and (last.is_word or last.surface == last.base):
+            if filed("".join(token.surface for token in head) + last.base) in forms:
                 return tokens[end - 1 :]
         return tokens if tokens and id in self._words_of(tokens[0]) else None
 
