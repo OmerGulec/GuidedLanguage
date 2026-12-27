@@ -9,10 +9,12 @@
 		external?: boolean;
 		onpress?: () => void;
 		shortcut?: string;
+		/** What pressing it does, where the screen would not show it. */
+		note?: string;
 		children: Snippet;
 	}
 
-	let { href, external = false, onpress, shortcut, children }: Props = $props();
+	let { href, external = false, onpress, shortcut, note, children }: Props = $props();
 </script>
 
 <svelte:window
@@ -24,9 +26,10 @@
 		>{@render children()}</a
 	>
 {:else}
-	<button type="button" onclick={onpress}>
-		{@render children()}
+	<button type="button" class:noted={note !== undefined} onclick={onpress}>
+		<span>{@render children()}</span>
 		{#if shortcut !== undefined}<kbd>{keyName(shortcut)}</kbd>{/if}
+		{#if note !== undefined}<small>{note}</small>{/if}
 	</button>
 {/if}
 
@@ -45,14 +48,35 @@
 		font-size: var(--type-label);
 		font-variant-caps: all-small-caps;
 		letter-spacing: var(--tracking-label);
+		cursor: pointer;
+	}
+
+	a,
+	span,
+	kbd {
 		text-decoration: underline;
 		text-underline-offset: 4px;
-		cursor: pointer;
 	}
 
 	a:hover,
 	button:hover {
 		color: var(--ink-hover);
+	}
+
+	/* The note goes under the name, and pressing it presses the button. */
+	.noted {
+		display: inline-grid;
+		grid-template-columns: auto 1fr;
+		align-content: center;
+		gap: 0 var(--space-2);
+		text-align: left;
+	}
+
+	small {
+		grid-column: 1 / -1;
+		font-size: var(--type-small);
+		font-variant-caps: normal;
+		letter-spacing: normal;
 	}
 
 	kbd {

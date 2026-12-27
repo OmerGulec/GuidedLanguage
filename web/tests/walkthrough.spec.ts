@@ -164,6 +164,17 @@ test('the dictionary: a lesson from its list and back to the same place, and a s
 	await walk.shot('10-word');
 	await walk.press('Back');
 	await expect(phone.getByRole('searchbox')).toHaveValue('手伝ってもらった');
+
+	// A button says what it does before it is pressed, and what came of it in its place.
+	await walk.open('/dictionary/words?show=held');
+	await loading(phone, () => main.locator('li a').first().click());
+	const forgot = main.getByRole('button', { name: 'I forgot this' });
+	await expect(forgot).toContainText("comes back in today's reviews");
+	await walk.shot('11-known-word');
+	await forgot.click();
+	await expect(main).toContainText('Noted.');
+	await expect(main).toContainText(/in (your )?reviews\./i);
+	await expect(forgot).toHaveCount(0);
 	await walk.end();
 });
 
