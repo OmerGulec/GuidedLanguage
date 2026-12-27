@@ -941,9 +941,9 @@ wrong: 久しぶり = for the first time in a long while; 初めて = for the fi
 ## 試し (ためし): a try; a trial
 hook: 試験 (しけん), an exam, tries you. 試し (ためし) is you trying the thing.
 shown 3: [試し]に料理をしてみようかな。 | I'll try my hand at cooking.
-asked 2: わかった、[試し]にやってみよう。 | forms: 一緒、最後、本気
+asked 6: この靴を[試し]に履いて、あうかどうかみてください。 | forms: 最後、先、代わり
 wrong readings: こころし、ただし、さがし
-wrong: 一緒 = together; 最後 = the end; last; 本気 = seriousness, being in earnest
+wrong: 最後 = last; 先 = first, ahead; 代わり = instead, substitute
 
 ## ポケット (ポケット): pocket
 shown 5: この本は大きすぎて私の[ポケット]に入らない。 | This book is too large to go in my pocket.

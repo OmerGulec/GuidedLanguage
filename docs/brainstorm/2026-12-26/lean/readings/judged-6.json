@@ -1,0 +1,13 @@
+{"answers": ["cbcdabbacc", "bbbacbcbdd", "bbbacada"], "struck": {
+"2": {"c": "impossible: no word has ぶうん for a kanji's sound"},
+"4": {"a": "impossible: ばつ is the sound used in compounds, no verb is ばつける", "c": "impossible: no verb sounds like ぬうける"},
+"6": {"a": "stranger: けい is no weather word and no sound of 雨"},
+"7": {"a": "impossible: no word has ふうく for 服"},
+"10": {"b": "stranger: とめる is 止める, to stop, nothing to do with cooking"},
+"12": {"a": "impossible: no verb sounds like ふうく"},
+"17": {"a": "stranger: ふう is 風, a manner or wind, no sound of 闇 and nothing like it"},
+"19": {"c": "impossible: no kanji sounds じゅうん"},
+"21": {"a": "impossible: バテ is written in kana, so it can't end in はて", "c": "impossible: バテ is written in kana, so it can't end in はて"},
+"22": {"a": "impossible: the written い after 買 is missing before かえる", "d": "impossible: the written い after 買 is missing before かえる"},
+"24": {"d": "stranger: あね is 姉, an older sister"}
+}}

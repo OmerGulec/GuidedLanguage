@@ -1307,7 +1307,7 @@ wrong: 知らせる = to notify, to advise; 隠れる = to hide, to conceal ones
 hook: 火, fire, beside 少, a little: a little oil on the fire, and keep it moving.
 shown 4: 一緒に[炒め]たらすぐできそうですね | It sounds like you just stir-fry it all together and it's done in no time.
 asked 8: 野菜は[炒めちゃ]いましょう | forms: 焼いちゃ、揚げちゃ、煮ちゃ
-wrong readings: あたためる、とめる、さめる
+wrong readings: ためる、さめる、あたためる
 wrong: 焼く = to grill; to bake; 揚げる = to deep-fry; 煮る = to simmer
 mixed: 焼く (やく) to grill; to bake: 炒める keeps small pieces moving in an oiled pan; 焼く grills, roasts or bakes, with no stirring about.
 mixed: 揚げる (あげる) to deep-fry: 揚げる drowns it in hot oil; 炒める needs only a spoonful.

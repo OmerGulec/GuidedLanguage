@@ -197,7 +197,7 @@ wrong: 本 = book; 紙 = paper; 表紙 = cover, binding
 hook: 夏 (なつ), summer, and バテる, to be worn out: 夏バテ (なつばて), beaten by the heat.
 shown 4: そうですね。[夏バテ]しそうです、 | It is. I feel like the summer heat's going to wear me out.
 asked 2: [夏バテ]してませんか？ | forms: 日焼け、寝不足、緊張
-wrong readings: なづばて、なつはて、なづはて
+wrong readings: なづばて、かばて、げばて
 wrong: 日焼け = sunburn, suntan; 寝不足 = lack of sleep, insufficient sleep; 緊張 = tension, strain
 
 ## サブスク (サブスク): subscription (service)

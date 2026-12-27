@@ -123,9 +123,9 @@ wrong: 建物 = building; 森 = forest; 市場 = market, marketplace
 ## 社員 (しゃいん): company employee
 hook: The 社 of 会社 (かいしゃ), company, and 員, a member: a member of the company.
 shown 8: [社員]４人の小さな会社ですからね、いいと思いますよ。 | We're a small company with 4 employees so I think it's okay.
-asked 10: [社員]の権利なんだし。 | forms: 学生、国民、客
+asked 4: 仕事のペースは[社員]各人に任されている。 | forms: 作家、職人、学生
 wrong readings: しゃじん、かいいん、かいじん
-wrong: 学生 = student; 国民 = people (of a country); 客 = customer
+wrong: 作家 = author, writer; 職人 = craftsman, artisan; 学生 = student
 mixed: 会社員 (かいしゃいん) office worker: 会社員 is what you do for a living; 社員 is the staff of one company.
 
 ## おっと (おっと): oops; whoa
@@ -641,7 +641,7 @@ wrong: 許す = to forgive, to allow; 褒める = to praise, to commend; 見守�
 hook: 買う (かう), to buy, and 替える (かえる), to change: out with the old one, in with a new one.
 shown 5: 私だったら、車のタイヤ、新しいのに[買い替える]けどね。 | I'd buy new tires for your car if I were you.
 asked 1: 本当に車を[買い替えた]方がいい。 | forms: 売った、洗った、直した
-wrong readings: とりかえる、ばいかえる、いれかえる
+wrong readings: ばいかえる、ばいたえる、かいたえる
 wrong: 売る = to sell; 洗う = to wash, to cleanse; 直す = to fix, repair
 
 ## タコ (タコ): octopus

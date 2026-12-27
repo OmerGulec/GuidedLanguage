@@ -218,7 +218,7 @@ wrong: 落ちる = to fall, to fail (a test); 触る = to touch, to feel; 浮く
 ## よろしくお願いいたします (よろしくおねがいいたします): thank you (in advance); nice to meet you (very polite)
 hook: よろしく in its best suit: said before the favour is done, and to someone you have just met.
 shown 3: ご協力のほど、[よろしくお願いいたします]。 | Thank you in advance for your cooperation.
-asked 10: 今日は[宜しくお願いいたします]。 | forms: 失礼いたします、おめでとうございます、ありがとうございました
+asked 11: どうも、[宜しくお願いいたします]！ | forms: 失礼いたします、おめでとうございます、ありがとうございました
 wrong readings: よろしくおつかいいたします、よろしくおてつだいいたします、よろしくおあつかいいたします
 wrong: 失礼いたします = excuse me; goodbye (very polite); おめでとうございます = congratulations; ありがとうございました = thank you
 
