@@ -55,3 +55,27 @@ A third fresh reader went through the mended pictures as a learner would. One su
 | A list's way back was a small label, a word page's a Back key; a search could not be cleared | Lists have the same Back key, held at the bottom on a phone; Clear under the search box |
 
 Turned down: the word underlined in example sentences, which is how the study screens show it. Still open from the first round: why each miss happened, which an import does not say.
+
+## A fourth reader, on the code
+
+One fresh reader went through the finished code against the spec, on the full pack with two made-up learners. All 15 findings held and are mended.
+
+| What was wrong | Now |
+|---|---|
+| "Its page" in the reader opened a blank screen for the words of a text that the dictionary lacks | No link on those; an address with a slash in it is answered |
+| Only the list of all grammar said that some came with the learner and had no lesson yet. The front, the other lists and a point's own page called it learned or missed and left it there | Every list that holds some says it, the front says how many, and the page says it first |
+| That line could be missing while such lessons waited, because the next three were of what they build on | The server says whether a list holds any |
+| Plain words in kana were "a form of" unrelated ones (がくせい: 額, せい), 230 of the 1,500 most common | 16, each a form that is really said so (いたい: 居たい) |
+| "A form of" was said of words side by side (東京駅), and a name in it was dropped in silence | "Made of"; nothing where a part is not listed |
+| Everyday forms in kana missed their verb: のみます found nothing, おきました only 置く | See As built, Search |
+| 3,000 letters pasted held the server for four minutes | 100 letters at most, in the box and on the server |
+| Tシャツ, don’t and tōkyō were not found as typed | Either width of letter, either apostrophe, accents or none |
+| After a reload on an item's page, Back went to the front and not to the list | It goes to the list |
+| "I forgot this" on a word with a kana and a kanji card counted as two misses | One (013) |
+| Words to come "in this order", which a chosen word is not in, and one chosen past the 5,000 in no list | "Words you chose, then the most common"; it is in the last part |
+| Search results on a laptop had marks and no key | The key stands with them |
+| "1 grammar points" | "1 grammar point" |
+| "Waiting in your reviews" for up to three days of a word just typed in the other app | Its day, as the plan has it |
+| Five rules that no test held | Each has one |
+
+Drawing the finished screens found two more. On a phone the front marked Grammar as the list open beside it, where nothing is; and on a laptop the table was wider than its column, in the pictures the owner saw too, which a browser would have made scroll sideways. The column is wider now.
