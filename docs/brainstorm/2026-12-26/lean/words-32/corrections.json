@@ -1,0 +1,7 @@
+{"kanji": {}, "words": [
+{"word": "占める", "fault": "'to account for' by itself reads as 'to explain'", "means": "to take up, to make up (a share, a space)"},
+{"word": "勤め", "fault": "習い事 is not 'accomplishment' but lessons taken outside school", "wrong_means": {"部活": "club activities", "習い事": "lessons outside school (piano, say)"}},
+{"word": "予習", "fault": "nobody would say 'I don't do much study ahead for the English classes'", "asked": 7, "answer": "予習", "wrong": ["復習", "宿題", "発表"], "forms": ["復習", "宿題", "発表"]},
+{"word": "地区", "fault": "a 地区 is not always part of a town: 関東地区", "mixed": [{"word": "地域", "reading": "ちいき", "means": "area, region", "apart": "A 地区 is an area with set limits, mostly a part of a town; 地域 is any area, small or very large."}]},
+{"word": "柵", "fault": "the right half pictures strips of bamboo tied together, not a fence: a made-up origin told as fact", "hook": "The right half of 柵 (さく) looks like a row of stakes, and beside it stands 木 (き), wood: a fence."}
+]}

@@ -98,7 +98,7 @@ asked 3: [東洋]の陶器に興味があります。 | forms: 西洋、南米�
 wrong readings: せいよう、たいよう、なんよう
 wrong: 西洋 = the West; 南米 = South America; 北欧 = Northern Europe
 
-## 岸 (きし): bank, coast
+## 岸 (きし): shore, bank (of a river or lake)
 hook: At the foot of 岸 (きし) is 干, as in 干す (ほす), to dry: out of the water, onto dry land.
 shown 4: 私たちは湖の[岸]に沿って歩いた。 | We walked along the shore of the lake.
 asked 3: さあ、ボートから降りて[岸]まで泳ぎなさい。 | forms: 島、港、橋
@@ -606,7 +606,7 @@ wrong: 例外 = exception; 特徴 = feature; 目標 = goal
 hook: People make it, 人, as in a factory, 工場 (こうじょう): 人工知能 (じんこうちのう) is AI.
 shown 1: [人工]干潟を造成する試みが全国的に展開されている。 | Artificial tidelands are being developed on a country-wide basis.
 asked: null
-wrong readings: にんこう、じんく、にんく
+wrong readings: にんこう、じんく、じんぞう
 wrong: 人口 = population; 自然 = nature, natural; 機械 = machine
 mixed: 人口 (じんこう) population: Same sound: 工 is work, so 人工 (じんこう) is man-made; 口 is mouths to feed, so 人口 (じんこう) is population.
 
@@ -675,7 +675,7 @@ hook: NATO's name in Japanese ends in 機構 (きこう): a body put together li
 shown 3: 賄賂は、権力[機構]の成立に付随して出現する。 | Bribes are something that arises in conjunction with power organizations.
 asked: null
 wrong readings: ぎこう、きぞう、ぎぞう
-wrong: 機能 = function, facility; 機械 = machine, mechanism; 政策 = political measures
+wrong: 機能 = function; 機械 = machine; 政策 = policy
 
 ## 帯 (おび): obi (kimono sash)
 hook: Oh, be sure to tie it, or the kimono falls open: 帯 (おび), the sash.
@@ -710,7 +710,7 @@ hook: The 自動車 (じどうしゃ), cars, all stop: 児童 (じどう), child
 shown 2: 私ね、運動会の「[児童]代表のあいさつ」に選ばれたの！ | Me, I was selected to do the "children's representative speech" at sports day.
 asked 1: [児童]はみんなその新しい先生が好きになった。 | forms: 大人、親、若者
 wrong readings: じとう、にどう、にとう
-wrong: 大人 = adult, grown-up; 親 = parent, parents; 若者 = young person, youngster
+wrong: 大人 = adult, grown-up; 親 = parent, parents; 若者 = young man or woman
 
 ## 万年筆 (まんねんひつ): fountain pen
 hook: A 鉛筆 (えんぴつ) wears down; a 万年筆 (まんねんひつ) is the pen for ten thousand years: just fill it up.
@@ -888,7 +888,7 @@ asked 1: [近視]なんですか？ | forms: 老眼、花粉症、貧血
 wrong readings: きんけん、こんし、こんけん
 wrong: 老眼 = farsightedness that comes with age; 花粉症 = hay fever, pollinosis; 貧血 = anemia, anaemia
 
-## 都 (みやこ): capital (of old, or of a thing: the capital of fashion)
+## 都 (みやこ): old capital; city known for something (the capital of fashion)
 hook: 京都 (きょうと) was the 都 (みやこ), the capital, for a thousand years.
 shown 3: 奈良はとても古い[都]です。 | Nara is a very old city.
 asked 1: パリはファッションの[都]だ。 | forms: 故郷、舞台、天国

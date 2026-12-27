@@ -1,0 +1,9 @@
+{"kanji": {}, "words": [
+{"word": "高める", "fault": "prices don't 高まる (they 上がる)", "mixed": [{"word": "高まる", "reading": "たかまる", "means": "to rise", "apart": "Hopes or tension 高まる by themselves; what you raise on purpose, you 高める."}]},
+{"word": "食物", "fault": "じきもつ is an old reading of the word itself", "wrong_readings": ["しょくぶつ", "しょくひん", "しょくもの"]},
+{"word": "作物", "fault": "さくもの is a real reading of 作物 (a master's work)", "wrong_readings": ["さもつ", "さくひん", "さもの"]},
+{"word": "市民", "fault": "not only of a country: mostly the people of a city, as the hook says", "means": "citizen; resident of a city", "shown": 1},
+{"word": "模様", "fault": "the joke もう one teaches a long もう for the short も", "hook": "Dots are 水玉模様 (みずたまもよう), stripes are しま模様 (しまもよう): the 模様 (もよう) is the pattern."},
+{"word": "問い", "fault": "not only in writing or on a test, and the gap's question is neither", "means": "question (formal; also on a test)"},
+{"word": "象", "fault": "'cattle (Bos taurus)' gives itself away as a wrong choice", "wrong_means": {"牛": "cow"}}
+]}

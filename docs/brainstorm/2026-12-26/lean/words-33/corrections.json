@@ -1,0 +1,6 @@
+{"kanji": {}, "words": [
+{"word": "年月", "fault": "ねんげつ is at least as usual a reading, in these very sentences too, and the page doesn't say so", "hook": "Years (年, とし) and months (月, つき) roll by: 年月 (としつき). It is just as often read ねんげつ."},
+{"word": "酸化", "fault": "every sentence has 二酸化炭素, carbon dioxide", "left_out": "All its sentences hold 二酸化炭素, carbon dioxide; none holds 酸化, oxidation."},
+{"word": "票", "fault": "every sentence has 一票, read いっぴょう, and the page only gives ひょう", "hook": "To vote, 投票 (とうひょう), is to throw in (投げる, なげる) your 票 (ひょう). One vote is 一票 (いっぴょう)."},
+{"word": "建つ", "fault": "建つ is not only for buildings: a statue or a monument 建つ too", "mixed": [{"word": "建てる", "reading": "たてる", "means": "to build", "apart": "The builder 建てる the house (を); the house 建つ (が)."}, {"word": "立つ", "reading": "たつ", "means": "to stand", "apart": "Same sound: 建つ is only for what people build, a house or a monument; 立つ is for people and most other things."}]}
+]}

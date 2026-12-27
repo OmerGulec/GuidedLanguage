@@ -94,7 +94,7 @@ shown 8: 社長は従業員に生産性を[高める]ように命じた。 | The
 asked 4: その小説は彼の名声を[高めた]。 | forms: 高まった、傷つけた、守った
 wrong readings: つよめる、ふかめる、ひろめる
 wrong: 高まる = to rise; 傷つける = to wound, to injure; 守る = to protect, to keep
-mixed: 高まる (たかまる) to rise: Hopes or prices 高まる by themselves; what you raise on purpose, you 高める.
+mixed: 高まる (たかまる) to rise: Hopes or tension 高まる by themselves; what you raise on purpose, you 高める.
 not 高まった: A reputation 高まる by itself. Here the novel does it to the reputation, with を: 高める.
 
 ## 解釈 (かいしゃく): interpretation, how you read something
@@ -513,7 +513,7 @@ wrong: 広場 = public square, square; 図書館 = library; 会議室 = conferen
 hook: 植物 (しょくぶつ) is a plant, 食物 (しょくもつ) is food: a small step from the garden to the plate.
 shown 7: [食物]が無くて多くの動物が死んだ。 | A lot of wild animals died for lack of food.
 asked 5: [食物]は生きるために必要だ。 | forms: 植物、水、空気
-wrong readings: しょくぶつ、じきもつ、じきぶつ
+wrong readings: しょくぶつ、しょくひん、しょくもの
 wrong: 植物 = plant, vegetation; 水 = water; 空気 = air, mood, atmosphere
 mixed: 食べ物 (たべもの) food: 食べ物 is what people say; 食物 is for books, schools and doctors: 食物アレルギー.
 
@@ -583,9 +583,9 @@ wrong: 寄る = to come closer; to drop by; 離す = to move away, to separate; 
 mixed: 寄る (よる) to come closer; to drop by: You yourself 寄る, come closer; a chair you 寄せる, pull closer.
 not 寄った: Tom himself can 寄る. The chair, with を, he has to 寄せる.
 
-## 市民 (しみん): citizen (of a country)
+## 市民 (しみん): citizen; resident of a city
 hook: The people, 民 (みん), of the city, 市 (し): 市民 (しみん), its citizens.
-shown 2: 彼は英国[市民]だが、インドに住んでいる。 | He's a British citizen, but he lives in India.
+shown 1: 私は札幌[市民]です。 | I am a citizen of Sapporo.
 asked 4: すべての[市民]は彼らを援助すべきです。 | forms: 会員、労働者、学生
 wrong readings: いちみん、したみ、いちたみ
 wrong: 会員 = member, the membership; 労働者 = worker; 学生 = student
@@ -777,7 +777,7 @@ mixed: 性格 (せいかく) personality: 性格 is for people and animals; 性�
 mixed: 品質 (ひんしつ) quality (of goods): 品質 is how good a product is; 性質 is what something is like by nature.
 
 ## 模様 (もよう): pattern, design
-hook: One flower, then もう one, and もう one, all over the plate: 模様 (もよう), a pattern.
+hook: Dots are 水玉模様 (みずたまもよう), stripes are しま模様 (しまもよう): the 模様 (もよう) is the pattern.
 shown 3: 墨を染料として使うと面白い[模様]ができます。 | India ink produces an interesting pattern when used as a dye.
 asked 1: 彼女はその皿の[模様]が気に入っている。 | forms: 色、形、大きさ
 wrong readings: ぼよう、もさま、ぼさま
@@ -811,7 +811,7 @@ hook: The kanji began as a picture of one: trunk at the top, legs below. And 象
 shown 1: [象]はとても大きな動物です。 | An elephant is a very large animal.
 asked 5: トムはメアリーに[象]の絵を描いてあげた。 | forms: 馬、牛、猿
 wrong readings: さい、くま、とら
-wrong: 馬 = horse; 牛 = cattle (Bos taurus); 猿 = monkey, ape
+wrong: 馬 = horse; 牛 = cow; 猿 = monkey, ape
 
 ## 損害 (そんがい): damage, loss (often in money)
 hook: 損 (そん) is losing out, 害 (がい) is harm: harm that costs you money.
@@ -1098,7 +1098,7 @@ shown 4: 好きな[ラケット]を選びなさい。 | Choose your favorite rac
 asked: null
 wrong: 網 = net; 球 = ball; 棒 = stick
 
-## 問い (とい): question (in writing, on a test)
+## 問い (とい): question (formal; also on a test)
 hook: The kanji is a mouth, 口 (くち), at a gate: somebody stands there with a 問い (とい), a question.
 shown 3: どの[問い]も答えは1つだけです。 | Each question has only one correct answer.
 asked 2: 誰もその[問い]にどう答えたら良いかわからなかった。 | forms: 手紙、挨拶、提案
@@ -1219,7 +1219,7 @@ wrong: 列 = line, row; 組 = group; ペア = pair
 hook: 作 (さく) is make, 物 (もつ) is thing, as in 荷物 (にもつ): the things a farmer makes, crops.
 shown 3: 彼はいろいろな[作物]を育てていた。 | He grew a variety of crops.
 asked 1: この天気は[作物]によくない。 | forms: 動物、果物、建物
-wrong readings: さもつ、さくもの、さもの
+wrong readings: さもつ、さくひん、さもの
 wrong: 動物 = animal, living creature; 果物 = fruit; 建物 = building
 
 ## 産業 (さんぎょう): industry (of any kind: farming, tourism, cars)

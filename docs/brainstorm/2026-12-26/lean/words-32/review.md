@@ -58,7 +58,7 @@ wrong: 予習 = preparing a lesson beforehand; 練習 = practice; 暗記 = learn
 mixed: 予習 (よしゅう) preparing a lesson: Before the lesson 予習, after it 復習.
 mixed: 練習 (れんしゅう) practice: Going back over what you were taught is 復習; doing a thing again and again to get good at it is 練習.
 
-## 占める (しめる): to account for
+## 占める (しめる): to take up, to make up (a share, a space)
 hook: They 占める (しめる), take up, all the seats, then 閉める (しめる) the door: no room for you.
 shown 5: 時には読書が彼の時間の半分を[占め]た。 | Sometimes reading took up half his time.
 asked 2: 輸入車は８％未満しか[占めて]いない。 | forms: 閉めて、増えて、減って
@@ -542,7 +542,7 @@ hook: 勤める (つとめる) is to work for a company: 勤め (つとめ) is t
 shown 6: 母は[勤め]の帰りに買い物をします。 | My mother does her usual shopping on her way home from work.
 asked 7: 万一[勤め]をやめたら、どうしますか。 | forms: 学校、部活、習い事
 wrong readings: まとめ、もとめ、はじめ
-wrong: 学校 = school; 部活 = club activities; 習い事 = accomplishment
+wrong: 学校 = school; 部活 = club activities; 習い事 = lessons outside school (piano, say)
 mixed: 務め (つとめ) duty: Same sound: 務め is a duty, as a parent's; 勤め is the job you are paid for.
 
 ## 汚染 (おせん): pollution, contamination
@@ -664,7 +664,7 @@ wrong: 選手 = player (of a sport); 先生 = teacher, doctor; 観客 = spectato
 ## 予習 (よしゅう): preparation for a lesson
 hook: 予定 (よてい) is a plan ahead, 練習 (れんしゅう) is practice: 予習 (よしゅう), you study ahead of the lesson.
 shown 2: 私はなんとか明日の授業の[予習]を終えた。 | I managed to finish preparing for tomorrow's lesson.
-asked 8: 私は英語の授業の[予習]にあまり時間をかけない。 | forms: 復習、宿題、発表
+asked 7: 子供たちは授業の[予習]で忙しかった。 | forms: 復習、宿題、発表
 wrong readings: ふくしゅう、よじゅう、よじゅ
 wrong: 復習 = review of a lesson; 宿題 = homework, assignment; 発表 = presentation
 mixed: 復習 (ふくしゅう) review of a lesson: 予習 comes before the lesson, 復習 after it.
@@ -683,7 +683,7 @@ shown 4: 彼はロンドンの貧しい[地区]に住んでいる。 | He lives 
 asked 5: この[地区]は高齢者が多い。 | forms: 都市、村、国
 wrong readings: じく、ちぐ、じぐ
 wrong: 都市 = town, city; 村 = village; 国 = country, home country
-mixed: 地域 (ちいき) area, region: 地区 is a marked-off part of a town; 地域 is any area, small or very large.
+mixed: 地域 (ちいき) area, region: A 地区 is an area with set limits, mostly a part of a town; 地域 is any area, small or very large.
 
 ## 前者 (ぜんしゃ): the former, the first of two
 hook: 前 (まえ) is before, 後 (あと) after: of two just named, 前者 (ぜんしゃ) came before, 後者 (こうしゃ) after.
@@ -1004,7 +1004,7 @@ mixed: 区別 (くべつ) distinction, telling apart: 区別 is telling two thin
 not 区別: That is only telling people apart. Treating some of them worse is 差別.
 
 ## 柵 (さく): fence, railing
-hook: The right half of 柵 (さく) is a picture of a fence, and beside it stands 木 (き), wood.
+hook: The right half of 柵 (さく) looks like a row of stakes, and beside it stands 木 (き), wood: a fence.
 shown 3: 彼の馬は[柵]を飛び越えた。 | His horse jumped over the fence.
 asked 2: 私は[柵]を緑に塗った。 | forms: 壁、門、屋根
 wrong readings: さつ、ざつ、へい

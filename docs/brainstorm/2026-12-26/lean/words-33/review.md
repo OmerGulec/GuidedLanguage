@@ -40,7 +40,7 @@ mixed: 写す (うつす) to copy: 映す puts a picture on a screen, a mirror o
 mixed: 移す (うつす) to move (to another place): 移す moves the thing itself somewhere else; 映す only sends its picture there.
 
 ## 年月 (としつき): the years; time (that goes by)
-hook: Years (年, とし) and months (月, つき) roll by: 年月 (としつき).
+hook: Years (年, とし) and months (月, つき) roll by: 年月 (としつき). It is just as often read ねんげつ.
 shown 1: ２０年とは長い[年月]だ。 | Twenty years is a long time.
 asked 3: [年月]が過ぎるのは早い。 | forms: 季節、年末、夏休み
 wrong readings: ねんがつ、さいげつ、としづき
@@ -550,7 +550,7 @@ mixed: 書く (かく) to write: You 書く a letter; you 欠く something you o
 not 欠けて: The feeling 欠ける, with が: 感情が欠けている. He 欠く the feeling, with を.
 
 ## 票 (ひょう): vote, ballot
-hook: To vote, 投票 (とうひょう), is to throw in (投げる, なげる) your 票 (ひょう).
+hook: To vote, 投票 (とうひょう), is to throw in (投げる, なげる) your 票 (ひょう). One vote is 一票 (いっぴょう).
 shown 2: 各人が１[票]ずつを投じなければならない。 | Each man must cast a vote.
 asked: null
 wrong readings: びょう、しょう、じょう
@@ -809,7 +809,7 @@ asked 1: うちの家の隣に高いビルが[建った]んだよ。 | forms: �
 wrong readings: かつ、もつ、うつ
 wrong: 建てる = to build; 残る = to remain, be left; 見える = to be seen
 mixed: 建てる (たてる) to build: The builder 建てる the house (を); the house 建つ (が).
-mixed: 立つ (たつ) to stand: Same sound: 建つ is only for buildings, 立つ is for people and most other things.
+mixed: 立つ (たつ) to stand: Same sound: 建つ is only for what people build, a house or a monument; 立つ is for people and most other things.
 not 建てた: 建てる is what the builder does, with を. The building itself, with が, 建つ.
 
 ## 束 (たば): bundle, bunch

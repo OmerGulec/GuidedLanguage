@@ -1,0 +1,10 @@
+{"kanji": {}, "words": [
+{"word": "岸", "fault": "both sentences say 'shore', which the meaning leaves out, and 'bank' alone can be the one with money", "means": "shore, bank (of a river or lake)"},
+{"word": "私用", "left_out": "In both sentences 私用 is 私 + 用, わたしよう, 'for me' (an umbrella for me, a translation for me), not しよう, private business or use."},
+{"word": "人工", "fault": "にんく is a real reading of 人工 (a day's labour, in building work)", "wrong_readings": ["にんこう", "じんく", "じんぞう"]},
+{"word": "機構", "fault": "'mechanism', given for 機械, is a fair translation of 機構", "wrong_means": {"機能": "function", "機械": "machine", "政策": "policy"}},
+{"word": "児童", "fault": "'youngster', given for 若者, can be said of a child", "wrong_means": {"大人": "adult, grown-up", "親": "parent, parents", "若者": "young man or woman"}},
+{"word": "都", "fault": "the sentence shown says only 'city', which the meaning doesn't give", "means": "old capital; city known for something (the capital of fashion)"},
+{"word": "銅貨", "left_out": "its only sentence, ここの数枚の銅貨がある, is wrong Japanese"},
+{"word": "管", "left_out": "its only sentence, 管から水が吹き出した, can as well be read くだ; as かん it stands in 血管, which has a page"}
+]}
