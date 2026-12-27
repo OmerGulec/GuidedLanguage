@@ -24,9 +24,11 @@ from core.events import (
 )
 from store.database import transaction
 
-# The shape events are written in; older shapes are upgraded when read. Those of version 1 are from
-# before a word had to be typed ahead of a long interval, and keep the dates they set (013).
+# The shape events are written in; older shapes are upgraded when read.
 VERSION = 2
+# Answers of earlier versions are from before a word had to be typed ahead of a long interval, and
+# keep the dates they set (013).
+FIRST_TO_LIMIT_INTERVALS = 2
 _KINDS: tuple[type[Payload], ...] = (
     Introduced,
     Reviewed,
@@ -83,7 +85,7 @@ def history(db: sqlite3.Connection, account: int, after: int = 0) -> list[tuple[
                 datetime.fromisoformat(at),
                 origin,
                 _ADAPTERS[kind].validate_json(payload),
-                limits_intervals=version >= VERSION,
+                limits_intervals=version >= FIRST_TO_LIMIT_INTERVALS,
             ),
         )
         for sequence, id, at, origin, version, kind, payload in rows

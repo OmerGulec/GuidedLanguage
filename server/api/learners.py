@@ -23,7 +23,7 @@ class _Held:
 
 
 class Learners:
-    def __init__(self, db: Callable[[], sqlite3.Connection], gaps: Set[str] = frozenset()) -> None:
+    def __init__(self, db: Callable[[], sqlite3.Connection], gaps: Set[str]) -> None:
         """`gaps` names the words that have a sentence to be typed into."""
         self._db = db
         self._gaps = gaps

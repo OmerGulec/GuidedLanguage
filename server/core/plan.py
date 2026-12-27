@@ -20,7 +20,7 @@ from core.events import Modality
 from core.pack import Pack
 from core.reading import words_left
 from core.settings import Settings
-from core.state import State, begun_by_lesson, starting, waiting, waiting_for_typing
+from core.state import State, begun_by_lesson, starting, typed_first, waiting
 
 LISTENING_GOALS: frozenset[Goal] = frozenset({"listener", "complete"})
 
@@ -278,9 +278,6 @@ def _reviews(
     end_of_day = next_boundary(now, settings)
     rested = _rested(state, today, settings)
     carrying = _carrying(state, now, settings)
-    waiting = waiting_for_typing(
-        state.cards, state.made_due, state.typed, ranking.gaps, today, settings
-    )
     typed_today = sum(study_day(typed.at, settings) == today for typed in state.typed.values())
 
     # The cap limits reviews of learned cards. Same-day learning steps are never capped, or
@@ -292,21 +289,27 @@ def _reviews(
     )
     steps: list[tuple[datetime, str]] = []
     due: list[tuple[bool, float, str]] = []
+    to_type: set[str] = set()
     for card_id, held in state.cards.items():
         card = Card.parse(card_id)
         # Cards outside the goal, such as imported ones, are kept but not reviewed (013). Cards
-        # the situation rules out, with nothing to show, that the first card answers for, whose
-        # word is to be typed first, or whose lesson has yet to come, wait.
+        # the situation rules out, with nothing to show, that the first card answers for, or whose
+        # lesson has yet to come, wait.
         if (
             held.suspended
             or goal not in RUNGS[card.rung].goals
             or not _possible(card_id, situation)
             or not showable(card, ranking)
             or (card.rung == GAP and not carrying.isdisjoint(card.items))
-            or card_id in waiting
             or any(lesson_waits(item, state, ranking) for item in card.items)
         ):
             continue
+        if held.due < end_of_day and typed_first(
+            card, held, state.made_due, state.typed, ranking.gaps, today, settings
+        ):
+            to_type.update(card.items)
+            continue
+
         made_due = card.rung in FIRST_RUNGS and any(
             state.made_due.get(item, date.max) <= today for item in card.items
         )
@@ -319,8 +322,8 @@ def _reviews(
             due.append((not made_due, -frequency, card_id))
 
     # Every device the app runs on can type, so no situation rules a typing question out.
-    to_type = sorted((-ranking.frequency.get(item, 0), item) for item in set(waiting.values()))
-    asked = ((place, item, Card((item,), None, CLOZE).id) for place, item in to_type)
+    by_place = sorted((-ranking.frequency.get(item, 0), item) for item in to_type)
+    asked = ((place, item, Card((item,), None, CLOZE).id) for place, item in by_place)
     ready = [(True, place, card_id) for place, item, card_id in asked if rested(item, card_id)]
     due += ready[: max(0, settings.typed_per_day - typed_today)]
 

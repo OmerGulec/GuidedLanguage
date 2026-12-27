@@ -305,31 +305,24 @@ def begun_by_lesson(card: Card, state: State) -> bool:
     return any(lesson is not None and lesson.reason == "lesson" for lesson in lessons)
 
 
-def waiting_for_typing(
-    cards: Mapping[str, CardState],
+def typed_first(
+    card: Card,
+    held: CardState,
     made_due: Mapping[str, date],
     typed: Mapping[str, Typed],
     gaps: Set[str],
     day: date,
     settings: Settings,
-) -> Mapping[str, str]:
-    """The due cards that wait until their word is typed into its sentence, each with the word. A
-    look-up brings a card at once."""
-    end = end_of(day, settings)
-    waiting: dict[str, str] = {}
-    for id, held in cards.items():
-        if held.suspended or held.due >= end:
-            continue
-        card = Card.parse(id)
-        item = card.items[0]
-        if (
-            card.rung == RECOGNIZE
-            and item in gaps
-            and made_due.get(item, date.max) > day
-            and waits_for_typing(held, typed.get(item), day, settings)
-        ):
-            waiting[id] = item
-    return waiting
+) -> bool:
+    """Whether a due card waits until its word is typed into its sentence. A look-up brings a card
+    at once."""
+    item = card.items[0]
+    return (
+        card.rung == RECOGNIZE
+        and item in gaps
+        and made_due.get(item, date.max) > day
+        and waits_for_typing(held, typed.get(item), day, settings)
+    )
 
 
 def due_cards(
@@ -344,20 +337,24 @@ def due_cards(
     """The cards due on a study day as things stand: those scheduled for it and not suspended,
     first cards a lookup made due, and first cards of items marked known whose starting memory
     falls due (013). Cards every goal rules out, such as imported ones, are among them. Of the
-    cards that wait for their word to be typed, as many count as a day has typed."""
+    words to be typed before their cards, as many count as a day has typed."""
     end = end_of(day, settings)
-    waiting = waiting_for_typing(cards, made_due, typed, gaps, day, settings)
     held_first: set[str] = set()
+    to_type: set[str] = set()
     due: Counter[str | None] = Counter()
-    due[RECOGNIZE] += min(len(set(waiting.values())), settings.typed_per_day)
-    for card, held in cards.items():
-        parsed = Card.parse(card)
-        first = parsed.rung in FIRST_RUNGS
+    for id, held in cards.items():
+        card = Card.parse(id)
+        first = card.rung in FIRST_RUNGS
         if first:
-            held_first.update(parsed.items)
-        looked_up = first and any(made_due.get(item, date.max) <= day for item in parsed.items)
-        if not held.suspended and card not in waiting and (held.due < end or looked_up):
-            due[parsed.rung] += 1
+            held_first.update(card.items)
+        looked_up = first and any(made_due.get(item, date.max) <= day for item in card.items)
+        if held.suspended or not (held.due < end or looked_up):
+            continue
+        if typed_first(card, held, made_due, typed, gaps, day, settings):
+            to_type.update(card.items)
+        else:
+            due[card.rung] += 1
+    due[RECOGNIZE] += min(len(to_type), settings.typed_per_day)
 
     for item, mark in marks.items():
         if mark.status == "known" and item not in held_first:

@@ -27,6 +27,8 @@ SOUND_CHANGES = {"促音便": "うつる", "撥音便": "むぶぬ"}
 ENDINGS_OF_IKU = {"い": "うつるく", "行": "うく"}
 # What a verb's or an adjective's dictionary form ends in, and what is said in its place.
 DICTIONARY_ENDINGS = frozenset("うくぐすつぬぶむるい")
+# The two verbs whose stem changes its sound, with all it may be: こない is 来ない.
+IRREGULAR_STEMS = {"する": ("す", "し", "さ", "せ"), "くる": ("く", "き", "こ")}
 # What is said after each changed ending, by what the analyser files it under. It also reads what
 # nobody says: うんてん, 運転, with the kanji of 売る as 売んてん.
 AFTER_SOUND_CHANGE = frozenset({"て", "た", "たり", "てる", "ちゃう"})
@@ -140,16 +142,24 @@ class Lookup:
         確認して is 確認."""
         first, *rest = [part.items for part in self.parts(typed) if part.is_word] or [()]
         alone = all(self._words[id].spellings[:1] == (SURU,) for items in rest for id in items)
-        found = [*self.written_so(typed), *(first if alone else ())]
-        return frozenset(id for id in found if self._place.get(id, self._used) < MEANT_BY_LEARNERS)
+        return self._meant([*self.written_so(typed), *(first if alone else ())])
+
+    def _meant(self, words: Iterable[str]) -> frozenset[str]:
+        return frozenset(id for id in words if self._place.get(id, self._used) < MEANT_BY_LEARNERS)
 
     def is_form_of(self, typed: str, id: str) -> bool:
         """Whether it is a form of this word, also where the analyser would rather read another in
-        it (あいた as 会った beside 空いた)."""
-        read = self._starting_with(id, self._tokens(typed))
-        return (read is not None and all(map(_leans, read[1:]))) or any(
-            read is not None and _is_inflected(read) for read in self._in_kanji_of(id, typed)
-        )
+        it (あいた as 会った beside 空いた). What the dictionary lists as another word is that word,
+        such as もしかして beside もし, unless it is as plainly a form of this one."""
+        written_so = self.written_so(typed)
+        if id in written_so:
+            return True
+
+        as_typed = self._starting_with(id, self._tokens(typed))
+        inflects = any(map(_is_inflected, filter(None, (as_typed, *self._in_kanji_of(id, typed)))))
+        if self._meant(written_so):
+            return inflects and id in self.may_be(typed)
+        return inflects or (as_typed is not None and all(map(_leans, as_typed[1:])))
 
     def is_wrong_form_of(self, typed: str, id: str) -> bool:
         """Whether it is this word with an ending nobody gives it: まちて, 食べりたい."""
@@ -317,13 +327,14 @@ def _leans(token: Token) -> bool:
 
 
 def _with_kanji(typed: str, word: Word) -> Iterator[str]:
-    """What was typed in kana with the start of a word as the word is written: まちて as 待ちて."""
+    """What was typed in kana with the stem of a word as the word is written: まちて as 待ちて."""
     sound = filed(typed)
     for spelling, reading in product(word.spellings, map(filed, word.readings)):
-        for kana in range(1, min(len(spelling), len(reading))):
-            stem = reading[:-kana]
-            if filed(spelling[-kana:]) == reading[-kana:] and sound.startswith(stem):
-                yield spelling[:-kana] + sound[len(stem) :]
+        if len(spelling) == 1 or filed(spelling[-1]) != reading[-1]:
+            continue
+        for stem in IRREGULAR_STEMS.get(reading, (reading[:-1],)):
+            if stem != "" and sound.startswith(stem):
+                yield spelling[:-1] + sound[len(stem) :]
 
 
 def _is_plainly_inflected(tokens: Sequence[Token]) -> bool:

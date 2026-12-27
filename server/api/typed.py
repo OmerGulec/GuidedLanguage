@@ -21,13 +21,13 @@ NOT_FOUND = 404
 LONGEST_TYPED = 100
 # The kana a word ends in after its kanji.
 OKURIGANA = re.compile(r"(?<=[^ぁ-ゖ])[ぁ-ゖ]+$")
-SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+SENTENCE_END = re.compile(r"(?<=[.!?])(?<!Mr\.)(?<!Mrs\.)(?<!Ms\.)\s+")
 # One kana is in too much else to say that a line names a word.
 SHORTEST_NAMED = 2
 
 
 class Try(BaseModel):
-    card: str
+    word: str
     typed: Annotated[str, Field(min_length=1, max_length=LONGEST_TYPED)]
 
 
@@ -55,9 +55,9 @@ def routes(library: Library, lookup: Lookup, signed_in: Callable[..., int]) -> A
 
     @router.post("/typed")
     def typed(sent: Try) -> Judged:
-        page = library.word_pages.by_word.get(Card.parse(sent.card).items[0])
+        page = library.word_pages.by_word.get(sent.word)
         if page is None or page.gap is None:
-            raise HTTPException(NOT_FOUND, f"{sent.card} has no sentence to be typed into")
+            raise HTTPException(NOT_FOUND, f"{sent.word} has no sentence to be typed into")
         match judge(sent.typed, _wanted(page, page.gap, library), lookup):
             case SameWord(as_asked=as_asked):
                 return Right(as_asked=as_asked)

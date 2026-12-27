@@ -62,7 +62,7 @@
 		shown = false;
 		const card = found.step.kind === 'card' ? found.step : null;
 		asked = card === null ? [] : shuffled(card.picks);
-		typing = card?.rung === 'cloze' ? new Typing(card.card) : null;
+		typing = card?.rung === 'cloze' ? new Typing(card.item.id) : null;
 		choosing = false;
 		picked = [];
 	}
@@ -100,13 +100,14 @@
 	}
 
 	async function check(): Promise<void> {
-		if (typing === null || busy) return;
+		const checked = typing;
+		if (checked === null || busy) return;
 		busy = true;
-		if ((await typing.check()) === SIGNED_OUT) {
+		if ((await checked.check()) === SIGNED_OUT) {
 			await goto('/sign-in');
 			return;
 		}
-		if (typing.over) reveal();
+		if (checked.over) reveal();
 		busy = false;
 	}
 

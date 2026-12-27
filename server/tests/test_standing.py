@@ -95,6 +95,12 @@ def test_an_answer_typed_elsewhere_puts_off_its_question_here_too() -> None:
     assert standings([*known, typed], 30).next(WORD) == Back(days=TOKYO.spacing_days)
 
 
+def test_a_word_just_typed_is_read_once_it_has_rested() -> None:
+    known = [*MET, answered(IN_KANA, 2), answered(IN_KANA, 5)]
+    typed = event(at(30, 9), Reviewed("w:1/cloze", passed=False, method="typed"))
+    assert standings([*known, typed], 30).next(WORD) == Back(days=TOKYO.spacing_days)
+
+
 def test_a_word_missed_last_time_waits_in_the_reviews() -> None:
     assert stands([*MET, answered(IN_KANA, 9, passed=False)], 9) == ("missed", REVIEWS)
 

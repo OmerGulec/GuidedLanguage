@@ -25,9 +25,11 @@
 			value = typed.value;
 			return;
 		}
-		const after = typed.value.length - (typed.selectionStart ?? typed.value.length);
-		typed.value = convert(typed.value);
-		typed.setSelectionRange(typed.value.length - after, typed.value.length - after);
+		// Only up to the cursor, where a letter may still wait for the next.
+		const cursor = typed.selectionStart ?? typed.value.length;
+		const before = convert(typed.value.slice(0, cursor));
+		typed.value = before + typed.value.slice(cursor);
+		typed.setSelectionRange(before.length, before.length);
 		value = typed.value;
 	}
 

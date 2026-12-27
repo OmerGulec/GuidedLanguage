@@ -28,7 +28,18 @@ WORDS = [
     ("歯", "は"),
     ("葉", "は"),
     ("木", "き"),
-    ("匹", "ひき"),
+    ("匹", "ひき", "疋"),
+    ("来る", "くる"),
+    ("或る", "ある"),
+    ("私", "あたし"),
+    ("先ず", "まず"),
+    ("開ける", "あける"),
+    ("もし", "もし", "若し"),
+    ("鶏肉", "とりにく"),
+    ("もしかして", "もしかして"),
+    ("皆", "みんな"),
+    ("本屋", "ほんや"),
+    ("続き", "つづき"),
     ("町", "まち"),
     ("確認", "かくにん"),
     ("全員", "ぜんいん"),
@@ -74,6 +85,10 @@ def test_the_word_is_right_in_any_spelling(typed: str) -> None:
         ("逢った", "会う", "会う", "あう"),
         ("あいた", "空く", "空く", "あく"),
         ("確認した", "確認", "確認", "かくにん"),
+        # The two irregular verbs, and a spelling or reading the sentence does not have.
+        ("しよう", "する", "した", "した"),
+        ("きたい", "来る", "来", "き"),
+        ("とりにく", "鶏肉", "鶏肉", "けいにく"),
         # Endings nobody gives these words.
         ("まちて", "待つ", "待って", "まって"),
         ("たべりたい", "食べる", "食べたい", "たべたい"),
@@ -92,6 +107,9 @@ def test_the_word_with_another_ending_is_right_and_told_apart(
         ("zenin", "全員", "ぜんいん"),
         ("こおひい", "コーヒー", "コーヒー"),
         ("こんにちわ", "今日は", "こんにちは"),
+        # minna and honnya, each typed for the other kind of keyboard.
+        ("みんあ", "皆", "みんな"),
+        ("ほんにゃ", "本屋", "ほんや"),
     ],
 )
 def test_letters_and_ears_that_do_not_tell_kana_apart_are_not_held_against_it(
@@ -130,6 +148,10 @@ def test_another_word_is_told_by_the_page_that_warns_of_it_and_a_start_not_yet_t
         # Its stem alone is another word, as is what only sounds like the start of it.
         ("まち", "待つ", "待って", "まって"),
         ("し", "匹", "匹", "ひき"),
+        ("ある", "開ける", "開けて", "あけて"),
+        ("あたし", "開ける", "開けて", "あけて"),
+        ("まず", "待つ", "待って", "まって"),
+        ("もしかして", "もし", "もし", "もし"),
         ("じゅんび", "用意", "用意", "ようい"),
         ("わ", "歯", "歯", "は"),
     ],
@@ -143,6 +165,8 @@ def test_a_word_that_only_looks_like_it_is_another(
 def test_the_whole_word_is_never_its_own_hint() -> None:
     assert judged("葉っぱ", "木", "木", "き") == AnotherWord(None, None)
     assert judged("よんい", "用意", "用意", "ようい") == AnotherWord(None, "よう")
+    assert judged("つづ", "続き", "続き", "つづき") == AnotherWord(None, None)
+    assert judged("こ", "コーヒー", "コーヒー", "コーヒー") == AnotherWord(None, "コー")
 
 
 def page(word: str, reading: str, answer: str, form: str, why: str | None) -> tuple[WordPage, Gap]:
@@ -189,10 +213,12 @@ def test_only_words_right_at_the_first_of_their_tries_count() -> None:
         typed(1, True, "よい"),
         typed(3, False, "いい\nわるい"),
         typed(2, True, "いい\nよい"),
+        # One try, and then "I don't know".
+        typed(5, False, "いい"),
         undone,
         event(undone.at + timedelta(minutes=1), Retracted(undone.id)),
         # Typed in another app, and an answer to another question.
         event(at(6, 9), Reviewed("w:1/cloze", True, "import")),
         event(at(6, 9), Reviewed("w:1/gap", True, "choice", "よい")),
     ]
-    assert at_first_try(history) == [True, False, False, False]
+    assert at_first_try(history) == [True, False, False, False, False]

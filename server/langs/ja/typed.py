@@ -3,7 +3,7 @@
 
 import re
 import unicodedata
-from collections.abc import Sequence, Set
+from collections.abc import Iterator, Sequence, Set
 from dataclasses import dataclass
 
 from langs.ja.lookup import Lookup, filed
@@ -18,6 +18,14 @@ N_BEFORE_VOWEL = {
     f"ん{vowel}": said
     for vowel, said in zip(
         "あいうえおやゆよ", ("な", "に", "ぬ", "ね", "の", "にゃ", "にゅ", "にょ"), strict=True
+    )
+}
+# What nn comes out as where it was typed for the other kind of keyboard: a Japanese one takes it
+# for ん alone and writes minna as みんあ, and honnya, typed for that, is ほんにゃ elsewhere.
+NN = {
+    f"ん{written}": f"ん{meant}"
+    for written, meant in zip(
+        ("あ", "い", "う", "え", "お", "にゃ", "にゅ", "にょ"), "なにぬねのやゆよ", strict=True
     )
 }
 VOWELS = {
@@ -64,7 +72,7 @@ def judge(typed: str, wanted: Wanted, lookup: Lookup) -> SameWord | AnotherWord:
     """Told a word that may not be the one wanted, a learner tries again, so in doubt it is another:
     a wrong form of the word (取りて) counts only where it is no form of a different one."""
     form = _japanese(typed)
-    if filed(form) == filed(wanted.written) or _said(form) == _said(wanted.read):
+    if filed(form) == filed(wanted.written) or _said(wanted.read) in map(_said, _meant(form)):
         return SameWord(as_asked=True)
 
     warned_of = _written_among(form, wanted.others, lookup)
@@ -99,7 +107,15 @@ def _start(form: str, read: str, lookup: Lookup) -> str | None:
     """The first of what is read, or as much more as sets it apart from what was typed."""
     given, morae = lookup.reading(form), MORA.findall(read)
     starts = ("".join(morae[:n]) for n in range(1, len(morae)))
-    return next((start for start in starts if not given.startswith(start)), None)
+    return next((start for start in starts if not given.startswith(filed(start))), None)
+
+
+def _meant(form: str) -> Iterator[str]:
+    """The kana typed, and what they may stand for."""
+    yield form
+    for written, meant in NN.items():
+        if written in form:
+            yield form.replace(written, meant)
 
 
 def _said(form: str) -> str:

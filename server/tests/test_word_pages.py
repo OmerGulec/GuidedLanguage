@@ -11,7 +11,7 @@ from api.library import word_page_view
 from api.study import CardStep, DoneStep, MeetingStep, PageStep, picks
 from api.word_pages import Gap, Kanji, MixedUp, OtherWord, SeenIn, WordPage, WordPages
 from api.word_pages import read_word_pages as read
-from core.cards import CLOZE, Card
+from core.cards import Card
 from core.settings import Settings
 from tests.server import NOW, OWNER, app_client, owner_database
 from tests.test_study import answer, next_step, session
@@ -262,10 +262,9 @@ def test_a_word_to_be_typed_shows_its_sentence_without_it_and_nothing_to_pick(
 
 def test_what_is_typed_is_the_word_or_another_and_why(typist: TestClient, pages: WordPages) -> None:
     (page,) = pages.by_word.values()
-    card = Card((page.id,), None, CLOZE).id
 
     def said(typed: str) -> object:
-        return typist.post("/api/study/typed", json={"card": card, "typed": typed}).json()
+        return typist.post("/api/study/typed", json={"word": page.id, "typed": typed}).json()
 
     assert said(page.reading) == {"kind": "right", "as_asked": True}
     starts = MORA.findall(page.reading)[0]
@@ -274,5 +273,5 @@ def test_what_is_typed_is_the_word_or_another_and_why(typist: TestClient, pages:
 
 
 def test_a_word_without_a_sentence_cannot_be_typed(typist: TestClient) -> None:
-    sent = {"card": Card(("w:1",), None, CLOZE).id, "typed": "ねこ"}
+    sent = {"word": "w:1", "typed": "ねこ"}
     assert typist.post("/api/study/typed", json=sent).status_code == 404

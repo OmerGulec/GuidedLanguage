@@ -15,12 +15,12 @@ export class Typing {
 	readonly right = $derived(this.judged?.kind === 'right');
 	readonly over = $derived(this.right || this.tries.length === MOST_TRIES);
 
-	constructor(private readonly card: string) {}
+	constructor(private readonly word: string) {}
 
 	async check(): Promise<void | SignedOut> {
 		const typed = finished(this.text);
 		if (typed === '') return;
-		const judged = await judge(this.card, typed);
+		const judged = await judge(this.word, typed);
 		if (judged === SIGNED_OUT) return judged;
 
 		this.judged = judged;
