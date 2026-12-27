@@ -11,12 +11,12 @@ import unicodedata
 from collections import defaultdict
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
-from itertools import chain
+from itertools import chain, product
 
 from core.pack import Word
-from langs.ja.analyser import Analyser, hiragana, is_kana
+from langs.ja.analyser import SURU, Analyser, hiragana, is_kana
 from langs.ja.grammar import Grammar
-from langs.ja.tokens import Token
+from langs.ja.tokens import SUFFIX, Token
 
 GODAN = "五段"
 UNINFLECTED = "*"
@@ -45,8 +45,18 @@ AFTER_ENDING = {
 PLAINLY_AFTER = frozenset({"て", "た", "ます", "たい", "ない"})
 # The endings that stand alone: 飲もう, 飲め, 飲める.
 STANDS_ALONE = frozenset({"意志推量形", "命令形", "終止形-一般"})
+# The analyser's marks of what leans on the word before it: the いる of 降っている, the そう of
+# 降りそう.
+LEANING = frozenset({"非自立可能", "助動詞語幹"})
 # What stands around a form in how a lesson writes it: V-て, clause + N.
 FRAME = re.compile(r"[A-Za-z+\s-]+")
+
+# The place among the library's words past which nobody typing a wrong form of a common word means
+# one: うごって is 動く, not 雨後 and って.
+MEANT_BY_LEARNERS = 10_000
+# Kana that a word must start with, but for its last, for a wrong ending to be told from another
+# word.
+SHORTEST_STEM = 2
 
 # Two pairs of kana sound alike, so that who heard つづく may write つずく.
 SAID_ALIKE = str.maketrans("ぢづ", "じず")
@@ -112,6 +122,8 @@ class Lookup:
         """What an inflected word, or a few words together, is made of, in the order it stands:
         手伝ってもらった is 手伝う, てもらう and た. Nothing where something in it is no word or
         form listed here, such as a name or a word half typed."""
+        if typed == "":
+            return []
         if is_kana(typed):
             if inflected := self._inflected(typed):
                 return inflected
@@ -119,6 +131,56 @@ class Lookup:
             if any(self.holding(typed)):
                 return []
         return self._parts(self._tokens(typed))
+
+    def reading(self, typed: str) -> str:
+        return filed("".join(token.surface_reading for token in self._tokens(typed)))
+
+    def may_be(self, typed: str) -> frozenset[str]:
+        """The words it is, or is one form of, that a learner may mean: 割った and わった are 割る,
+        確認して is 確認."""
+        first, *rest = [part.items for part in self.parts(typed) if part.is_word] or [()]
+        alone = all(self._words[id].spellings[:1] == (SURU,) for items in rest for id in items)
+        found = [*self.written_so(typed), *(first if alone else ())]
+        return frozenset(id for id in found if self._place.get(id, self._used) < MEANT_BY_LEARNERS)
+
+    def is_form_of(self, typed: str, id: str) -> bool:
+        """Whether it is a form of this word, also where the analyser would rather read another in
+        it (あいた as 会った beside 空いた)."""
+        read = self._starting_with(id, self._tokens(typed))
+        return (read is not None and all(map(_leans, read[1:]))) or any(
+            read is not None and _is_inflected(read) for read in self._in_kanji_of(id, typed)
+        )
+
+    def is_wrong_form_of(self, typed: str, id: str) -> bool:
+        """Whether it is this word with an ending nobody gives it: まちて, 食べりたい."""
+        if any(read and all(map(_leans, read[1:])) for read in self._in_kanji_of(id, typed)):
+            return True
+        word, form = self._words[id], filed(typed)
+        stems = [
+            filed(written)[:-1]
+            for written in (*word.spellings, *word.readings)
+            if written[-1] in DICTIONARY_ENDINGS
+        ]
+        return any(
+            form.startswith(stem) and (len(stem) >= SHORTEST_STEM or not is_kana(stem))
+            for stem in stems
+        )
+
+    def _in_kanji_of(self, id: str, typed: str) -> Iterator[list[Token] | None]:
+        written = _with_kanji(typed, self._words[id])
+        return (self._starting_with(id, self._tokens(text)) for text in written)
+
+    def _starting_with(self, id: str, tokens: list[Token]) -> list[Token] | None:
+        """The tokens from the last of the word on, where they start with this word."""
+        word = self._words[id]
+        forms = set(map(filed, (*word.spellings, *word.readings)))
+        for end in range(len(tokens), 0, -1):
+            *head, last = tokens[:end]
+            begins = filed("".join(token.surface for token in head) + last.base) in forms
+            # し is 匹 to nobody, though the analyser knows it as an old form of き.
+            if begins and (last.is_word or last.surface == last.base):
+                return tokens[end - 1 :]
+        return tokens if tokens and id in self._words_of(tokens[0]) else None
 
     def _inflected(self, typed: str) -> list[Part]:
         """Kana as one inflected word, any it may be. The analyser settles on one reading, and
@@ -247,6 +309,21 @@ def _is_inflected(tokens: Sequence[Token]) -> bool:
     if first.inflection == "連用形-撥音便" and after.surface[0] not in "でだじ":
         return False
     return after.lemma in AFTER_ENDING.get(first.inflection, ())
+
+
+def _leans(token: Token) -> bool:
+    """Whether it is no word of its own after another."""
+    return not token.is_word or token.part_of_speech == SUFFIX or token.subtype in LEANING
+
+
+def _with_kanji(typed: str, word: Word) -> Iterator[str]:
+    """What was typed in kana with the start of a word as the word is written: まちて as 待ちて."""
+    sound = filed(typed)
+    for spelling, reading in product(word.spellings, map(filed, word.readings)):
+        for kana in range(1, min(len(spelling), len(reading))):
+            stem = reading[:-kana]
+            if filed(spelling[-kana:]) == reading[-kana:] and sound.startswith(stem):
+                yield spelling[:-kana] + sound[len(stem) :]
 
 
 def _is_plainly_inflected(tokens: Sequence[Token]) -> bool:
