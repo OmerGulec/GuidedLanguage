@@ -1,7 +1,7 @@
 """What a script can do for the word pages, so that Claude writes only what needs a person.
 
 From `server/`, with this file's path:
-`... material.py list` writes common.md, the 4,000 commonest words, for the sorting;
+`... material.py list` writes common.md, the 5,000 commonest words, for the sorting;
 `... material.py cut BATCH NUMBER` reads the sorting (slippery.tsv) and writes words.md and words.json
 in the folder BATCH: the next words of those without a page, with sentences and wrong readings
 chosen by rule. Batches may be cut ahead: a word or a kanji in one is left out of the next.
@@ -24,7 +24,7 @@ DATA = HERE.parents[3] / "data"
 CONTENT = HERE.parents[3] / "content" / "ja"
 PACK = DATA / "packs" / "ja" / "pack.sqlite"
 KEPT = DATA / "dev" / "lean-library.pickle"
-LISTED = 4000
+LISTED = 5000
 # Words that wrong answers and kanji examples may come from.
 COMMON = 6000
 # Sentences to choose from: where the script's own choice should do, and where it may not.
