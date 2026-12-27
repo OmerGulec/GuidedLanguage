@@ -37,11 +37,11 @@ from langs.ja.tokens import Token
 from pipeline import grammar as grammar_rules
 from pipeline import library as sources
 from pipeline.labels import SAMPLES, Place, read_agreed
-from pipeline.lessons import GRAMMAR, Lesson, read_lessons, read_seed_order
+from pipeline.lessons import Lesson, read_lessons, read_seed_order
 from pipeline.scripts import Script, misaligned, named
 from pipeline.splits import SPLITS, read_splits, split
 from store.pack import write_pack
-from store.paths import CONTENT, DATA, PACK
+from store.paths import CONTENT, DATA, GRAMMAR, GRAMMAR_RULES, PACK, SEED_ORDER
 from store.texts import Name, Page, Ruby, write_texts
 
 JMDICT_URL = "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz"
@@ -174,7 +174,7 @@ def build() -> None:
     analyser = Analyser()
     phrases = read_phrases(CONTENT / "phrases.tsv")
     lessons = read_lessons(GRAMMAR).values()
-    position = {item: n for n, item in enumerate(read_seed_order(GRAMMAR))}
+    position = {item: n for n, item in enumerate(read_seed_order(SEED_ORDER))}
     graph = [
         GrammarItem(
             i.id, i.header.kind, tuple(i.prerequisites), i.header.nuance, position.get(i.id)
@@ -186,7 +186,7 @@ def build() -> None:
         analyser,
         lexicon,
         Grammar(
-            [*read_rules(grammar_rules.RULES), *phrase_rules(phrases, by_id, analyser)],
+            [*read_rules(GRAMMAR_RULES), *phrase_rules(phrases, by_id, analyser)],
         ),
         read_splits(SPLITS),
         read_agreed(SAMPLES),

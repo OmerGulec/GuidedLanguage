@@ -11,8 +11,8 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
-from pipeline.lessons import GRAMMAR
 from pipeline.splits import Labels, read_labels
+from store.paths import GRAMMAR
 
 SAMPLES = GRAMMAR / "samples"
 LABELLINGS_PER_SET = 2

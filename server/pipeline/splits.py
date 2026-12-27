@@ -13,7 +13,7 @@ from pydantic import BaseModel, ConfigDict
 
 import console
 from langs.ja.content import rows
-from pipeline.lessons import GRAMMAR
+from store.paths import GRAMMAR
 
 SPLITS = GRAMMAR / "splits.tsv"
 # Half an observation added to every use, so one the sample rarely met keeps a modest share.

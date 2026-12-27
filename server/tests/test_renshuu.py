@@ -17,10 +17,11 @@ from integrations.renshuu import (
     replay_dump,
     replay_grammar,
 )
-from pipeline.lessons import GRAMMAR, read_lessons
+from pipeline.lessons import read_lessons
 from store.accounts import create_account
 from store.database import open_database
 from store.events import history
+from store.paths import GRAMMAR
 
 AU = Word("w:1198180", ("会う", "逢う"), ("あう",), ("to meet",), common=True, role="action")
 STUDY = Word("w:1403020", ("勉強",), ("べんきょう",), ("study",), common=True, role="thing")

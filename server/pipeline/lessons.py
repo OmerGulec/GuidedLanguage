@@ -16,11 +16,9 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict
 
 import console
-from langs.ja.content import rows
-from store.paths import CONTENT
+from langs.ja.content import read_sections
+from store.paths import GRAMMAR, SEED_ORDER
 
-GRAMMAR = CONTENT / "grammar"
-SEED_ORDER = "seed-order.txt"
 NOTES = ".notes.md"
 FENCE = "+++\n"
 # Lowercase words joined by hyphens; a use adds its own name to its form's after a dot.
@@ -102,8 +100,8 @@ def read_lessons(folder: Path) -> dict[str, Lesson]:
     return lessons
 
 
-def read_seed_order(folder: Path) -> list[str]:
-    return [row[0] for row in rows(folder / SEED_ORDER)]
+def read_seed_order(path: Path) -> list[str]:
+    return [item for section in read_sections(path) for item in section.items]
 
 
 def check(lessons: dict[str, Lesson], seed_order: list[str]) -> list[str]:
@@ -157,9 +155,9 @@ def _seed_order_problems(graph: dict[str, list[str]], seed_order: list[str]) -> 
     return [f"seed order: {problem}" for problem in problems]
 
 
-def report(folder: Path) -> None:
-    lessons = read_lessons(folder)
-    problems = check(lessons, read_seed_order(folder))
+def report() -> None:
+    lessons = read_lessons(GRAMMAR)
+    problems = check(lessons, read_seed_order(SEED_ORDER))
     for problem in problems:
         print(problem)
     kinds = Counter(lesson.header.kind for lesson in lessons.values())
@@ -174,6 +172,6 @@ if __name__ == "__main__":
     console.use_utf8()
     match sys.argv[1:]:
         case []:
-            report(GRAMMAR)
+            report()
         case _:
             sys.exit("usage: python -m pipeline.lessons")

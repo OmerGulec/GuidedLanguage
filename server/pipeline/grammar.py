@@ -6,11 +6,10 @@ from collections import Counter
 import console
 from langs.ja.analyser import Analyser
 from langs.ja.grammar import Grammar, check_grammar, read_rules
-from pipeline.lessons import GRAMMAR, read_lessons
+from pipeline.lessons import read_lessons
 from store.pack import read_passages
-from store.paths import PACK
+from store.paths import GRAMMAR, GRAMMAR_RULES, PACK
 
-RULES = GRAMMAR / "rules.tsv"
 CHECKS = GRAMMAR / "checks.tsv"
 # Particles and endings are grammar; when no rule takes one, a rule is missing.
 MARKERS = ("助詞", "助動詞")
@@ -20,7 +19,7 @@ SHOWN = 30
 def check() -> list[str]:
     """Rules that name no use, and checks that fail."""
     uses = {i for i, lesson in read_lessons(GRAMMAR).items() if lesson.header.kind == "use"}
-    rules = read_rules(RULES)
+    rules = read_rules(GRAMMAR_RULES)
     named = {use for rule in rules for use in rule.uses}
     problems = [f"rules name {use}, which is not a use" for use in sorted(named - uses)]
     return problems + check_grammar(Analyser(), Grammar(rules), CHECKS)
@@ -32,7 +31,7 @@ def report() -> None:
         print(problem)
 
     uses = {i for i, lesson in read_lessons(GRAMMAR).items() if lesson.header.kind == "use"}
-    analyser, grammar = Analyser(), Grammar(read_rules(RULES))
+    analyser, grammar = Analyser(), Grammar(read_rules(GRAMMAR_RULES))
     passages = read_passages(PACK)
     forms: Counter[tuple[str, ...]] = Counter()
     missed: Counter[str] = Counter()

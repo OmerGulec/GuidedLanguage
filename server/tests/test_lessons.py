@@ -2,14 +2,13 @@ import json
 from pathlib import Path
 
 from pipeline.lessons import (
-    GRAMMAR,
-    SEED_ORDER,
     Header,
     Lesson,
     check,
     read_lessons,
     read_seed_order,
 )
+from store.paths import GRAMMAR, SEED_ORDER
 
 type Value = str | bool | list[str]
 
@@ -26,8 +25,7 @@ def write(folder: Path, lesson_id: str, **header: Value) -> None:
 
 
 def problems(folder: Path, seed_order: list[str]) -> list[str]:
-    (folder / SEED_ORDER).write_text("\n".join(seed_order) + "\n", encoding="utf-8")
-    return check(read_lessons(folder), read_seed_order(folder))
+    return check(read_lessons(folder), seed_order)
 
 
 def te_iru(folder: Path) -> None:
@@ -39,7 +37,7 @@ def te_iru(folder: Path) -> None:
 
 
 def test_the_grammar_content_holds() -> None:
-    assert check(read_lessons(GRAMMAR), read_seed_order(GRAMMAR)) == []
+    assert check(read_lessons(GRAMMAR), read_seed_order(SEED_ORDER)) == []
 
 
 def test_a_small_graph_holds(tmp_path: Path) -> None:

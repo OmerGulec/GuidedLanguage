@@ -17,8 +17,8 @@ from pipeline.build import (
     translations,
     words_outside,
 )
-from pipeline.grammar import RULES
-from pipeline.lessons import GRAMMAR, read_lessons
+from pipeline.lessons import read_lessons
+from store.paths import GRAMMAR, GRAMMAR_RULES
 
 FIXTURES = Path(__file__).parent / "fixtures"
 READINGS = Path(__file__).parents[2] / "content" / "ja" / "readings.tsv"
@@ -36,7 +36,7 @@ def lexicon() -> Lexicon:
 
 @pytest.fixture(scope="module")
 def grammar() -> Grammar:
-    return Grammar(read_rules(RULES))
+    return Grammar(read_rules(GRAMMAR_RULES))
 
 
 def words(text: str, analyser: Analyser, lexicon: Lexicon, grammar: Grammar) -> list[str]:
@@ -142,7 +142,10 @@ def test_a_set_phrase_is_one_word_however_it_is_inflected(
     feel = Entry(
         1, ("気がする",), ("きがする",), (("to feel",),), frozenset({"exp"}), False, "action"
     )
-    rules = [*read_rules(RULES), *phrase_rules([Phrase("気がする", 1)], {1: feel}, analyser)]
+    rules = [
+        *read_rules(GRAMMAR_RULES),
+        *phrase_rules([Phrase("気がする", 1)], {1: feel}, analyser),
+    ]
     library = Library(analyser, lexicon, Grammar(rules), {}, {}, {}, {"w:1": feel})
 
     text = "行く気がしない。"
@@ -164,7 +167,7 @@ def test_a_phrase_that_needs_a_mark_after_it_is_its_parts_without_one(
     library = Library(
         analyser,
         lexicon,
-        Grammar([*read_rules(RULES), *phrase_rules([phrase], {1: besides}, analyser)]),
+        Grammar([*read_rules(GRAMMAR_RULES), *phrase_rules([phrase], {1: besides}, analyser)]),
         {},
         {},
         {},

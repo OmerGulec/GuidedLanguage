@@ -24,9 +24,9 @@ from core.pack import Pack, Passage
 from core.passages import SETTLED
 from core.settings import Settings
 from pipeline.labels import SAMPLES
-from pipeline.lessons import GRAMMAR, read_lessons
+from pipeline.lessons import read_lessons
 from store.pack import UnsettledForm, read_eligible, read_pack, read_passages, read_unsettled_forms
-from store.paths import DATA, PACK
+from store.paths import DATA, GRAMMAR, PACK
 
 # A use stays a target until this many eligible passages settle it, about what 006 asks for.
 WANTED = 50
