@@ -6,7 +6,7 @@ Where things stand, for whoever picks up the work next. Decisions are in `docs/d
 
 **Built on 27 December: lessons before reviews** (`docs/lessons-first.md`; the talk, the plan and its review in `docs/brainstorm/2026-12-27/`). The owner had been asked about て without ever seeing its lesson: grammar an import or a tick credits was never new, and New opened only after up to 200 reviews. Now Today has Lessons ahead of Reviews while any of it waits, three a day, on the owner's account for ten days; any step opens from Today; and a grammar card is passed on the key point, its form marked on the answer. The owner's account needs no import and no new pack for it, only the web app built again.
 - **To watch in use:** whether a lesson teaches (the first review on a day after it), and whether three a day is too many. The simulator can't tell.
-- **Waiting for the owner:** the day's reading is still halved for good on their account, since the count that halves it holds some 1,490 cards for typing and listening that the app never asks. The mend is written, on the branch `claude/lessons-before-reviews-mxey7c`, and goes to `main` once they have seen what it adds to a day (Findings, The day's length).
+- **The day's reading is halved only by cards the app asks** (013, Plan). On the owner's account some 1,490 cards for typing and listening had halved it for good. What it adds to a day: Findings, The day's length.
 
 **Where each thread stands:**
 - **Words.** 1,978 words have a page, 1,710 of them two questions: the 2,000 commonest but for a few, each batch written by one agent and checked blind by another (`docs/words.md`: As built, The run). A word is met on its page; it is asked from its spelling, reading and meaning both picked, and some days later from its meaning, the word picked for a gap in a real sentence; the app marks the answer, and "I guessed" is a miss. Every other word is as it was, marked by the learner. This came first because the owner said "our vocab learning system is plainly inferior to renshuu. so i dont even want to use our app currently"; they have judged samples in tables, not yet the screens in use.
@@ -203,8 +203,8 @@ From `server/`:
 
   | | Week 1 | Week 4 | Week 12 |
   |---|---|---|---|
-  | Reading halved for good, as now | 78, 79 | 64, 61 (257, 242) | 75, 70 (402, 335) |
-  | Only cards the app asks halve it | 78, 79 | 70, 81 (325, 429) | 93, 88 (578, 521) |
+  | Reading halved for good, as before | 78, 79 | 64, 61 (257, 242) | 75, 70 (402, 335) |
+  | Only cards the app asks halve it, as built | 78, 79 | 70, 81 (325, 429) | 93, 88 (578, 521) |
 
   The first week is the same, since the real pile halves the reading then too. The simulator learns nothing from reading, so it can't say what the longer reading is worth.
 - **How long the translated texts last** (25 December, the regular learner, seed 3, a year of days read in full, the 2,646 texts with English that morning). Offered once, as before: every day read from texts until day 268, then Tatoeba's sentences; 7% of the words with English read by then. Coming back once three new lines can be read, as built: every day of the year from texts, once they open in the first week; texts that come back are 26% of those shown in the second month, half by the sixth and about 60% from the ninth; a text shows 17 words in the first month, 61 in the sixth and 73 in the eleventh; 1% to 5% of the words shown were read before. More English under the old rule, by replaying the same year: 120 more batches of stories and scenes last to day 294, 240 to day 314, 480 to day 353; 120 of chats, past the year. One learner, who reads all that is asked every day; one who reads less runs out later.

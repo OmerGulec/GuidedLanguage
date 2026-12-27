@@ -5,7 +5,7 @@ from datetime import date, timedelta
 import numpy as np
 
 from core.candidates import ranking
-from core.cards import Card
+from core.cards import Card, Goal
 from core.days import study_day
 from core.events import Event, Introduced, LookedUp, Marked, Read, Reviewed, Skipped
 from core.pack import Column, Pack
@@ -143,10 +143,12 @@ LINES_RANKING = ranking(LINES, TOKYO, everywhere(LINES))
 READING = replace(TOKYO, reading_start=30, reading_per_word=2.0, reading_step=0.5)
 
 
-def left(history: list[Event], day: int, settings: Settings = READING) -> int:
+def left(
+    history: list[Event], day: int, settings: Settings = READING, goal: Goal = "reader"
+) -> int:
     today = study_day(at(day, 20), settings)
     state = derive(history, settings)
-    return words_left(state, LINES, LINES_RANKING, "reading", today, settings)
+    return words_left(state, LINES, LINES_RANKING, goal, "reading", today, settings)
 
 
 def texts_read(day: int, *texts: Sequence[int]) -> list[Event]:
@@ -239,3 +241,20 @@ def test_a_day_whose_due_cards_pass_the_set_number_reads_half_even_once_they_are
     assert left(reviewed, day + 1, none_due) == unhalved
     # A halved day is judged by its halved amount: twenty words of sixteen finished it.
     assert left([*reviewed, *texts_read(day, [0, 1])], day + 1, none_due) == unhalved
+
+
+def test_only_due_cards_the_goal_asks_halve_the_days_reading() -> None:
+    """An import brings cards for typing and listening, which a reader is never asked."""
+    typed = Card(("w:0-0",), None, "cloze").id
+    history = [
+        event(at(1, 8), Introduced("w:0-0", "import")),
+        event(at(1, 9), Reviewed(typed, passed=True, method="import")),
+    ]
+    later = 100
+    any_due = replace(READING, halving_due=0)
+    unhalved = 30 + 2
+    assert left(history, later, any_due) == unhalved
+    assert left(history, later, any_due, goal="complete") == unhalved // 2
+
+    marked = [*history, event(at(1, 10), Marked("w:0-1", "known", "hand"))]
+    assert left(marked, later, any_due) == (30 + 2 * 2) // 2

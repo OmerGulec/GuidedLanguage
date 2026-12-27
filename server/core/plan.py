@@ -64,7 +64,7 @@ def plan(
     if goal in LISTENING_GOALS and situation.sound:
         modalities.append("listening")
     reading: dict[Modality, int] = {
-        m: words_left(state, pack, ranking, m, today, settings) for m in modalities
+        m: words_left(state, pack, ranking, goal, m, today, settings) for m in modalities
     }
 
     return Plan(

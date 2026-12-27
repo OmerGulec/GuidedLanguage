@@ -9,11 +9,12 @@ import numpy as np
 from numpy.typing import NDArray
 
 from core.candidates import Ranking
+from core.cards import Goal
 from core.days import study_day
 from core.events import Modality
 from core.pack import Pack
 from core.settings import Settings
-from core.state import State, due_cards
+from core.state import State, asked, due_cards
 from core.stretches import FEWEST_WORDS, Stretch
 
 # A text counts as one the learner can read once it holds a stretch this long.
@@ -91,6 +92,7 @@ def words_left(
     state: State,
     pack: Pack,
     ranking: Ranking,
+    goal: Goal,
     modality: Modality,
     today: date,
     settings: Settings,
@@ -109,17 +111,17 @@ def words_left(
         due = state.due.get(day)
         if due is None:
             due = due_cards(state.cards, state.marks, state.made_due, day, settings)
-        return round(words * factor / (2 if due > settings.halving_due else 1))
+        return round(words * factor / (2 if asked(due, goal) > settings.halving_due else 1))
 
     factor = 1.0
     for day in sorted(texts.keys() | skipped.keys()):
         if day >= today:
             break
         read = texts.get(day, [])
-        asked = amount(day, factor)
-        if sum(read) < asked or skipped[day] > len(read):
+        full = amount(day, factor)
+        if sum(read) < full or skipped[day] > len(read):
             factor *= 1 - settings.reading_step
-        elif sum(read[:-1]) >= asked:
+        elif sum(read[:-1]) >= full:
             factor *= 1 + settings.reading_step
     return max(0, amount(today, factor) - sum(texts.get(today, [])))
 

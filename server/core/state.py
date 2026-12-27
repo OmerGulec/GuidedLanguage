@@ -1,10 +1,11 @@
 import hashlib
+from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
 from typing import Literal, assert_never
 
-from core.cards import FIRST_RUNGS, GAP, RECOGNIZE, Card
+from core.cards import FIRST_RUNGS, GAP, RECOGNIZE, RUNGS, Card, Goal
 from core.days import end_of, study_day
 from core.events import (
     Chosen,
@@ -31,6 +32,10 @@ DOUBTFUL = frozenset({"hand", "course", "lesson"})
 # Words chosen with Learn this wait at most this many at once; frequency keeps the rest of each
 # day (009).
 MOST_WAITING = 20
+
+
+# Cards due on a study day, by rung; under None, first cards of items marked known and never asked.
+type Due = Mapping[str | None, int]
 
 
 @dataclass(frozen=True, slots=True)
@@ -95,9 +100,9 @@ class State:
     shown: Mapping[str, tuple[str, ...]]
     # Every passage read, in order, with its study day: the day's reading counts them (013).
     reads: tuple[tuple[date, Read], ...]
-    # The cards due as each study day began, among days with events; past a set number they
-    # halve the day's reading (013).
-    due: Mapping[date, int]
+    # The cards due as each study day began, among days with events: those a goal asks halve the
+    # day's reading past a set number (013).
+    due: Mapping[date, Due]
     # Words chosen with Learn this, in the order chosen (009).
     chosen: Mapping[str, Choice]
     # Items whose page came up here, in the order they first did.
@@ -255,26 +260,33 @@ def due_cards(
     made_due: Mapping[str, date],
     day: date,
     settings: Settings,
-) -> int:
+) -> Due:
     """The cards due on a study day as things stand: those scheduled for it and not suspended,
     first cards a lookup made due, and first cards of items marked known whose starting memory
-    falls due (013). Cards the goal or the situation rule out count too."""
+    falls due (013). Cards every goal rules out, such as imported ones, are among them."""
     end = end_of(day, settings)
     held_first: set[str] = set()
-    count = 0
+    due: Counter[str | None] = Counter()
     for card, held in cards.items():
         parsed = Card.parse(card)
         first = parsed.rung in FIRST_RUNGS
         if first:
             held_first.update(parsed.items)
         looked_up = first and any(made_due.get(item, date.max) <= day for item in parsed.items)
-        count += not held.suspended and (held.memory.due < end or looked_up)
+        if not held.suspended and (held.memory.due < end or looked_up):
+            due[parsed.rung] += 1
 
     for item, mark in marks.items():
         if mark.status == "known" and item not in held_first:
             looked_up = made_due.get(item, date.max) <= day
-            count += looked_up or starting(item, mark, settings).memory.due < end
-    return count
+            if looked_up or starting(item, mark, settings).memory.due < end:
+                due[None] += 1
+    return due
+
+
+def asked(due: Due, goal: Goal) -> int:
+    """How many due cards the goal asks. Every goal has the first rung of what can be marked."""
+    return sum(n for rung, n in due.items() if rung is None or goal in RUNGS[rung].goals)
 
 
 def _begin_anew(
