@@ -2,59 +2,44 @@
 
 A plan of 27 December 2026. Nothing is built.
 
-**Is typing the word the right test? No, not to decide whether you know it.** You're learning to read, and not being able to type 用意 says little about whether you'll understand it on a page. A new sentence tests that: you say what the word means there before you see any answer. Typing the word answers your other doubt, "unsure if i could output it", so it stays as a second question that can't hold a word back.
+**You answer, you read, and you say "I didn't get this". The app handles the rest.** Nothing asks how sure you are, or when a word should come back.
 
-**The trouble.** You know 用意 when you see it, and say so. That's honest. After five of those it goes away for 16 months, always asked alone and with choices, and from its English only once, around day five.
+**Is typing the word the right test? Not for whether you understand it.** Not being able to type 用意 says little about reading it on a page. A new sentence tests that: you say what the word means there before you see any answer. Typing the word shows whether you can produce it, so it's asked apart. Today five right answers send a word away for 16 months, asked alone and with choices each time, and from its English only once.
 
 ## The rules
 
-1. **A long wait is earned.** A word that would go away for more than two months comes back after two, with the check. Pass it, and it gets the full wait, a year at most. From then on, every review after two months or more is the check.
-2. **The check.** A real sentence you haven't had, with everything else in it known and no English. You type what the word means there. Its reading is asked as now.
-   - One of the dictionary's English words for it: right.
-   - Anything else: you see the English, and "Same idea?" You decide.
-   - No, or "I don't know": a fail.
-   - "The sentence lost me": no mark, another sentence.
-3. **Not sure.** You can press it after a right answer when a long wait comes next. It's still a pass. The word comes back in a month, with the check.
-4. **What fails a word.** Missing it in a review, the check included, and "I didn't get this" while reading, due or not. It's back within days and has to earn the long wait again. Reading past a word counts for nothing.
-5. **Several meanings.** Each one you'd often meet is learned like a word of its own, in sentences that use it. It starts once the one before has passed its check, or when you press **Not this meaning** while reading, which fails nothing. Two a day at most, out of the day's new words.
-6. **Can you output it?** A month after a passed check you type the word itself into another sentence, from its English. This never fails a word and never moves its date.
-   - Any spelling is fine, and so is a wrong ending. But 割れた (it broke) for 割った (I broke it) is another word.
-   - Any other word gets one more try: "That works too, I'm after another one: よ…"
-7. **Mix-ups.** When you give one word you know for another, both are asked a week later, each where only that one fits. Three tries at most, and nothing is failed.
-8. **What the app knows about you.** On the You page: what you can read, what you can also type, your doubts, your mix-ups, and "Of 100 words I said you'd know, you knew 88". A reset beside each.
+1. **A long wait is earned.** A word that would go away for more than two months comes back after two, with the check. Pass it, and it gets the full wait, a year at most. Every review after two months or more is the check.
+2. **The check.** A real sentence you haven't had, the rest of it known, no English. You type what the word means there. Its reading is asked as now.
+   - **On the list:** right. The list is written ahead for each meaning: the dictionary's words, how translations put it ("ready"), and words close to them. Typos don't matter.
+   - **Another word's meaning, or nothing:** a fail.
+   - **An answer the app can't place:** only then it shows the English and asks "Same idea?" It remembers what you said and never asks that twice.
+3. **What fails a word.** Missing it in a review, and "I didn't get this" while reading, due or not. It's back within days and has to earn the long wait again. Reading past a word counts for nothing.
+4. **Several meanings.** Each one you'd often meet is learned like a word of its own, in sentences marked for it, once the one before has passed its check. When you press "I didn't get this" on such a word:
+   - **The line is marked:** that meaning fails, or starts if it's new. The others keep their dates.
+   - **It isn't marked:** the app doesn't guess. A week later it asks each meaning you've learned, in its own sentence. What you miss fails, and the rest is checked again after two months. If you know them all, the next meaning starts.
+5. **Can you produce it?** A month after a passed check you type the word into another sentence, from its English. It fails nothing and moves no date. A wrong ending is fine, but 割れた (it broke) for 割った (I broke it) is another word. Another word gets one more try: "That works too, I'm after another one: よ…"
+6. **Mix-ups.** When you give one word you know for another, both are asked a week later, each where only that one fits. Three times at most, and nothing is failed.
+7. **The app corrects itself.** Every miss already shortens that word's own wait. Each month the app also compares what you knew in the checks with what it expected. If the words that waited longest fall short most, all waits shrink, to half at the least, and grow back when you do better. If all fall short alike, the waits aren't the cause, so they stay. In the simulation this step gained two points at most.
+8. **The You page** shows what the app knows about you, like "Of 100 words I said you'd know, you knew 88". Nothing there needs doing, and each line can be reset.
 
 Words you already hold keep their dates and get the check when they come up. Those away for more than a year move up, a few a day.
 
-## 用意, preparation
+## Two words
 
-Day 59: right for the fourth time. Today it would wait 163 days. Now it comes back on day 119:
+**用意, preparation.** Day 59: right for the fourth time. Today it would wait 163 days. Now it's back on day 119: 行く**用意**はいいか？ "Preparation" and "ready" are both right, and it waits 315 days. If nothing comes, it's back in 4. A month after a right answer: "The car is ready." 車は＿＿してあります。 You type ようい.
 
-> 行く**用意**はいいか？ What does 用意 mean here?
+**甘い, sweet, and soft on someone.** *Sweet* is checked with 甘くないものが食べたい。 Then *soft on someone* takes a new word's place, and later has its own check: 子供に甘くするな！ Type "sweet" there and only *soft on someone* fails.
 
-- **"preparation":** right. Next in 315 days.
-- **"ready":** you see "Are you ready to go?" and say it's the same idea. Right.
-- **Nothing comes:** a fail. Back in 4 days.
-- **Not sure on day 59:** the check comes on day 89 instead.
+## Fitting it to your memory
 
-A month after the check: "The car is ready." 車は＿＿してあります。 You type ようい. For じゅんび you get "That works too" and a second try.
-
-## 甘い, sweet, and soft on someone
-
-*Sweet* is checked with 甘くないものが食べたい。 Then *soft on someone* takes a new word's place, and later has its own check: 子供に甘くするな！ Type "sweet" and you see "Don't be soft with kids." That's a miss for this meaning only. *Sweet* keeps its date.
+The scheduler runs on standard settings, made from other people's answers. Fitting it to your 27,529 old ones would do part of rule 7, from the first day. It can't do all of it, since none of those answers came from the check. It needs three more packages, with your OK, and doesn't run while you study.
 
 ## What it adds
 
-1,400 words and 8 new a day come to 70 to 165 reviews a day over two years, once your pile is gone. The check adds up to 15, typing the word another 10 to 25. (The app's own scheduler, a simulated learner.)
-
-## Where the readers did better than us
-
-- **The inventor:** Not sure, a year at most, each meaning on its own, the record in rule 8. We dropped aiming above 90% for common words, since reading brings those back.
-- **The breaker:** the second try, 割れた, and held words keeping their dates (read another way, our page put hundreds of questions on one day).
-- **The sceptic:** a new sentence decides, not typing the word. The inventor doubted that too.
+1,400 words and 8 new a day come to 70 to 165 reviews a day over two years, once your pile is gone. The check adds up to 12, typing the word 4 to 21. If the check is much harder than today's cards (80 of 100 right), it's up to 55 together. (The app's own scheduler, a simulated learner.)
 
 ## Still open
 
-- **Yours:** whether typing the word stays at all. Our pick: yes, as in rule 6.
-- The breaker hasn't tried the check, which came last. In about 6 of 30 real sentences the rest gave the word away, and "Same idea?" trusts you.
-- Two months, one month and a year are guesses. No study tested this for Japanese.
-- To make ahead of time: which meanings are common, and sentences marked for them.
+- **Yours:** is a word known once you understand it, or only once you can also produce it? Our pick is understanding. Otherwise rule 5 decides the long wait too.
+- The breaker hasn't tried the check yet. In about 6 of 30 real sentences the rest gave the word away, and nobody knows yet how often "Same idea?" comes up.
+- Two months, a month and a week are guesses. The lists, the common meanings and the marked sentences are still to be made.
