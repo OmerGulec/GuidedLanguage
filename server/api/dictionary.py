@@ -6,7 +6,7 @@ from datetime import date
 from itertools import islice
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 
 from api.entries import COURSE_WORDS, GrammarRow, ItemRow, Shelf, WordRow, index
@@ -18,7 +18,7 @@ from api.standing import Standing, Standings, WhatNext
 from api.study import GOAL, Day, Example, planned, shown_examples
 from core.candidates import offered_item, offers
 from core.cards import FIRST_RUNGS, Card
-from core.days import next_boundary
+from core.days import next_boundary, study_day
 from core.pack import Word
 from core.plan import Plan, Situation, plan
 
@@ -30,6 +30,8 @@ FEWEST_MISSES = 3
 MOST_MISSED = 50
 # Words found that are shown at once, and grammar points.
 MOST_FOUND = 30
+# Longer than any word, and as long a sentence as is read at once.
+LONGEST_TYPED = 100
 # A tap and a glance need neither sound nor a keyboard.
 SITUATION = Situation(sound=False, keyboard=False)
 
@@ -40,13 +42,15 @@ class Counts(BaseModel):
     held: int
     fading: int
     missed: int
-    # Of words, those of the course.
+    # Of words, those of the course and those chosen past it.
     coming: int
 
 
 class Overview(BaseModel):
     words: Counts
     grammar: Counts
+    # How much of the grammar counted as learned has yet to have its lesson.
+    came_along: int
     # How many items have been missed often enough to list.
     often: int
 
@@ -75,6 +79,8 @@ class GrammarList(BaseModel):
     sections: list[GrammarSection]
     # Those whose lesson comes next.
     next: list[str]
+    # Whether it holds learned grammar that has yet to have its lesson.
+    came_along: bool
 
 
 class OftenMissed(BaseModel):
@@ -86,7 +92,9 @@ class OftenMissed(BaseModel):
 class Found(BaseModel):
     # Written, read or meaning exactly what was typed.
     whole: list[ItemRow]
-    # What an inflected form is made of, in the order it stands.
+    # The words it may be a form of, where kana fits several.
+    may_be: list[ItemRow]
+    # What it is made of, in the order it stands, but for the word it may be.
     made_of: list[ItemRow]
     # What it is a part of.
     within: list[ItemRow]
@@ -151,6 +159,7 @@ def routes(
         return Overview(
             words=_counts(shelf, shelf.words()),
             grammar=_counts(shelf, shelf.grammar()),
+            came_along=len(shelf.standings.came_along),
             often=len(_often_missed(shelf)),
         )
 
@@ -166,7 +175,13 @@ def routes(
     @router.get("/grammar")
     def grammar_list(shelf: Annotated[Shelf, Depends(seen_by)], show: Show = "all") -> GrammarList:
         coming = _next_lessons(shelf)
-        return GrammarList(sections=_sections(shelf, show, coming), next=coming)
+        sections = _sections(shelf, show, coming)
+        shown = (row.id for section in sections for row in section.rows)
+        return GrammarList(
+            sections=sections,
+            next=coming,
+            came_along=not shelf.standings.came_along.isdisjoint(shown),
+        )
 
     @router.get("/often-missed")
     def often_missed(shelf: Annotated[Shelf, Depends(seen_by)]) -> list[OftenMissed]:
@@ -177,10 +192,14 @@ def routes(
         ]
 
     @router.get("/search")
-    def search(typed: str, shelf: Annotated[Shelf, Depends(seen_by)]) -> Found:
+    def search(
+        typed: Annotated[str, Query(max_length=LONGEST_TYPED)],
+        shelf: Annotated[Shelf, Depends(seen_by)],
+    ) -> Found:
         return _found(typed, shelf)
 
-    @router.get("/items/{id}")
+    # The id of a word that is only in a text may hold a slash.
+    @router.get("/items/{id:path}")
     def item(
         id: str,
         account: Annotated[int, Depends(signed_in)],
@@ -286,20 +305,22 @@ def _often_missed(shelf: Shelf) -> list[str]:
         for item, given in answers.items()
         if given.missed >= FEWEST_MISSES and shelf.lists(item)
     ]
-    often.sort(key=lambda item: (answers[item].missed, answers[item].day, item), reverse=True)
+    often.sort(key=lambda item: (answers[item].missed, answers[item].at, item), reverse=True)
     return often[:MOST_MISSED]
 
 
 def _found(typed: str, shelf: Shelf) -> Found:
     hits = shelf.index.search.find(typed)
-    whole, made_of, within = (
-        list(filter(shelf.lists, found)) for found in (hits.whole, hits.made_of, hits.within)
+    whole, may_be, made_of, within = (
+        list(filter(shelf.lists, found))
+        for found in (hits.whole, hits.may_be, hits.made_of, hits.within)
     )
     words = [item for item in (*whole, *within) if item in shelf.index.words]
     grammar = [item for item in (*whole, *within) if item in shelf.index.grammar]
     shown = {*words[:MOST_FOUND], *grammar[:MOST_FOUND]}
     return Found(
         whole=[shelf.row(item) for item in whole if item in shown],
+        may_be=[shelf.row(item) for item in may_be],
         made_of=[shelf.row(item) for item in made_of],
         within=[shelf.row(item) for item in within if item in shown],
         more=len(words) + len(grammar) - len(shown),
@@ -346,7 +367,7 @@ def _stands(item: str, standings: Standings) -> Stands:
     return Stands(
         asked=0 if answers is None else len(answers.passed),
         missed=0 if answers is None else answers.missed,
-        last=None if answers is None else answers.day,
+        last=None if answers is None else study_day(answers.at, standings.settings),
         next=standings.next(item),
         forgotten_by=standings.forgotten_by(item),
     )

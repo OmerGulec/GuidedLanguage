@@ -105,6 +105,11 @@ class Standings:
         """Grammar whose lesson Lessons will bring, in the order it does."""
         return lessons_waiting(self.state, self.ranking)
 
+    @cached_property
+    def came_along(self) -> frozenset[str]:
+        """Learned grammar that the learner has yet to have a lesson on here."""
+        return frozenset(item for item in self.lessons if item in self.learned)
+
     def next(self, item: str) -> Coming | Back:
         grammar = self.ranking.grammar.get(item)
         if grammar is not None and grammar.kind == "system":
@@ -125,13 +130,15 @@ class Standings:
     def _due(self, item: str) -> date | None:
         """The study day one of its cards is next asked; none where none is waiting to be."""
         state, settings = self.state, self.settings
+        every = self._cards.get(item, ())
         cards = [
             (card, held)
-            for card, held in self._cards.get(item, ())
+            for card, held in every
             if GOAL in RUNGS[card.rung].goals and showable(card, self.ranking)
         ]
-        # After any answer on an item, its other cards wait the set spacing (013).
-        latest = max((held.asked for _, held in cards), default=self.now)
+        # After any answer on an item, one typed elsewhere too, its other cards wait the set
+        # spacing (013).
+        latest = max((held.asked for _, held in every), default=self.now)
         rested = study_day(latest, settings) + timedelta(days=settings.spacing_days)
         days: list[date] = []
         for _, held in cards:

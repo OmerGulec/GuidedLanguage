@@ -83,8 +83,8 @@ class Answers:
 
     # Oldest first, at most LAST_ANSWERS.
     passed: tuple[bool, ...]
-    # The study day of the last.
-    day: date
+    # When the last was given.
+    at: datetime
 
     @property
     def missed(self) -> int:
@@ -183,7 +183,7 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                 parsed = Card.parse(card)
                 _record_shown(shown, parsed.items, passage)
                 if parsed.rung in ASKED_BY_ALL:
-                    _record_answer(answers, parsed.items, passed, day)
+                    _record_answer(answers, parsed.items, passed, event.at)
                 marked = None if card in cards else _marked_item(card, marks)
                 if marked is not None and not passed:
                     # A failed first review refutes the mark: memory restarts from real reviews
@@ -204,7 +204,7 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                         made_due.pop(item, None)
             case Missed(item=item) if missed := _first_cards(item, cards):
                 # The learner says they did not know it, which a look-up alone does not say.
-                _record_answer(answers, (item,), False, day)
+                _record_answer(answers, (item,), False, event.at)
                 for card in missed:
                     cards[card] = _reviewed(cards[card], False, event.at, settings)
                     _carry(Card.parse(card), False, cards, event.at, settings)
@@ -374,11 +374,19 @@ def _record_shown(
 
 
 def _record_answer(
-    answers: dict[str, Answers], items: Iterable[str], passed: bool, day: date
+    answers: dict[str, Answers], items: Iterable[str], passed: bool, at: datetime
 ) -> None:
+    """Answers to several cards of an item at one moment are one answer to it, right if all were:
+    the learner said once that they forgot it, or an import knows only the day."""
     for item in items:
-        before = answers[item].passed if item in answers else ()
-        answers[item] = Answers((*before, passed)[-LAST_ANSWERS:], day)
+        last = answers.get(item)
+        if last is None:
+            given = (passed,)
+        elif last.at == at:
+            given = (*last.passed[:-1], last.passed[-1] and passed)
+        else:
+            given = (*last.passed, passed)
+        answers[item] = Answers(given[-LAST_ANSWERS:], at)
 
 
 def starting(item: str, mark: Mark, settings: Settings) -> CardState:

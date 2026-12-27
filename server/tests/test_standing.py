@@ -88,6 +88,13 @@ def test_after_one_of_its_questions_the_other_waits_its_turn() -> None:
     assert stands(asked, back.days) == ("held", Back(days=TOKYO.spacing_days))
 
 
+def test_an_answer_typed_elsewhere_puts_off_its_question_here_too() -> None:
+    known = [*MET, answered(IN_KANA, 2), answered(IN_KANA, 5)]
+    typed = event(at(30, 9), Reviewed("w:1/cloze", passed=True, method="import"))
+    assert standings(known, 30).next(WORD) == REVIEWS
+    assert standings([*known, typed], 30).next(WORD) == Back(days=TOKYO.spacing_days)
+
+
 def test_a_word_missed_last_time_waits_in_the_reviews() -> None:
     assert stands([*MET, answered(IN_KANA, 9, passed=False)], 9) == ("missed", REVIEWS)
 
@@ -186,6 +193,17 @@ def test_saying_a_word_is_forgotten_fails_every_spelling_that_held_it() -> None:
     assert found.forgotten_by(WORD) == []
     # What waits in the reviews already has nothing to say.
     assert standings(both, 60).forgotten_by(WORD) == []
+
+
+def test_only_what_held_a_word_fails_when_it_is_forgotten() -> None:
+    missed_in_kanji = [answered(SPELLED, 5, passed=False, hour=9), answered(IN_KANA, 5, hour=10)]
+    half = standings([*MET, answered(IN_KANA, 2), *missed_in_kanji], 5)
+    assert (half.standing(WORD), half.next(WORD)) == ("held", Back(days=TOKYO.spacing_days))
+    assert half.forgotten_by(WORD) == [IN_KANA]
+
+    never_asked_itself = standings([MET[0], answered(GAP, 4), answered(GAP, 5)], 5)
+    assert never_asked_itself.standing(WORD) == "coming"
+    assert never_asked_itself.forgotten_by(WORD) == []
 
 
 @cache

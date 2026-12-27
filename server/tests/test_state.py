@@ -216,7 +216,20 @@ def test_an_items_last_ten_answers_are_kept_from_every_card_a_reader_is_asked() 
 
     answers = derive([failed(at(0, 9)), *asked, of_meaning, said_so], TOKYO).answers[ITEM]
     assert answers.passed == (*[True] * (LAST_ANSWERS - 2), False, False)
-    assert answers.day == at(11, 9).date()
+    assert answers.at == at(11, 9)
+
+
+def test_answers_to_two_cards_of_an_item_at_one_moment_are_one() -> None:
+    kana, kanji = f"{ITEM}/recognize", f"{ITEM}@分かる/recognize"
+
+    def answer(card: str, day: int, passed: bool) -> Event:
+        return event(at(day, 9), Reviewed(card, passed, "self"))
+
+    said_once = [answer(kana, 3, False), answer(kanji, 3, False)]
+    half_right = [answer(kana, 4, False), answer(kanji, 4, True)]
+    right = [answer(kana, 5, True), answer(kanji, 5, True)]
+    answers = derive([answer(kana, 1, True), *said_once, *half_right, *right], TOKYO).answers
+    assert answers[ITEM] == Answers((True, False, False, True), at(5, 9))
 
 
 def test_an_imports_typing_and_listening_are_no_answers_of_the_item() -> None:
@@ -235,4 +248,4 @@ def test_a_lesson_begins_the_card_anew_and_leaves_the_answers() -> None:
     ]
     taught = derive([*brought, event(at(9, 9), Introduced("wa.topic", "lesson"))], TOKYO)
     assert card not in taught.cards
-    assert taught.answers["wa.topic"] == Answers((False,), at(1, 9).date())
+    assert taught.answers["wa.topic"] == Answers((False,), at(1, 9))

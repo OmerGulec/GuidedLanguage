@@ -11,7 +11,7 @@ from pydantic import TypeAdapter
 
 from api.app import create_app
 from api.dictionary import (
-    FEWEST_MISSES,
+    LONGEST_TYPED,
     MOST_FOUND,
     Found,
     GrammarItem,
@@ -35,6 +35,7 @@ from tests.test_study import session
 EAT, HELP, WANT, COME_BACK = "w:1358280", "w:1328190", "w:1547330", "w:1512150"
 ITEM = TypeAdapter[WordItem | GrammarItem](Item)
 OFTEN = TypeAdapter(list[OftenMissed])
+SHOWS: tuple[Show, ...] = get_args(Show.__value__)
 
 
 @pytest.fixture(scope="module")
@@ -121,10 +122,8 @@ def test_every_number_of_the_front_is_the_length_of_its_list(
 ) -> None:
     client = client_of(name, folder, pages)
     counts = overview(client)
-    word_rows = {
-        s: [r for p in words(client, s).parts for r in p.rows] for s in get_args(Show.__value__)
-    }
-    points = {s: [r for p in grammar(client, s).sections for r in p.rows] for s in word_rows}
+    word_rows = {s: [r for p in words(client, s).parts for r in p.rows] for s in SHOWS}
+    points = {s: [r for p in grammar(client, s).sections for r in p.rows] for s in SHOWS}
 
     for listed, counted in ((word_rows, counts.words), (points, counts.grammar)):
         lengths = {show: len(rows) for show, rows in listed.items()}
@@ -194,6 +193,23 @@ def test_fading_words_start_with_those_most_likely_forgotten(
     assert ids(words(later, "fading").parts[0].rows)[-1] == likeliest
 
 
+def test_learned_grammar_that_came_without_a_lesson_is_told_wherever_it_is_listed(
+    importer: TestClient, beginner: TestClient
+) -> None:
+    lists = {show: grammar(importer, show) for show in SHOWS}
+    listed = {show: {row.id for s in lists[show].sections for row in s.rows} for show in SHOWS}
+    waiting = {
+        id for id in listed["all"] if item(importer, id).stands.next == Coming(when="lesson")
+    }
+    came_along = waiting & listed["learned"]
+    assert overview(importer).came_along == len(came_along) > 0
+    for show in SHOWS:
+        assert lists[show].came_along != came_along.isdisjoint(listed[show])
+    # What such a lesson builds on, never met, waits for a lesson too and did not come along.
+    assert waiting & listed["coming"]
+    assert (overview(beginner).came_along, grammar(beginner).came_along) == (0, False)
+
+
 def test_the_lessons_next_are_those_lessons_holds_and_without_any_those_of_new(
     importer: TestClient, beginner: TestClient
 ) -> None:
@@ -234,7 +250,7 @@ def test_an_older_pack_keeps_its_grammar_under_the_titles_there_are_now() -> Non
 
 def test_looking_changes_nothing_of_the_days_work(importer: TestClient) -> None:
     before = plans(importer)
-    for show in get_args(Show.__value__):
+    for show in SHOWS:
         words(importer, show)
         grammar(importer, show)
     importer.get("/api/dictionary/often-missed")
@@ -282,6 +298,7 @@ def test_what_is_left_out_of_a_long_answer_is_counted(importer: TestClient) -> N
     assert len(shown) == MOST_FOUND
     assert found.more > 0
     nothing = search(importer, "zzz")
+    assert nothing.may_be == []
     assert (nothing.whole, nothing.made_of, nothing.within, nothing.more) == ([], [], [], 0)
     assert search(importer, "  ") == nothing
 
@@ -327,14 +344,34 @@ def test_a_word_not_met_offers_what_the_reader_does(beginner: TestClient) -> Non
     assert isinstance(met, WordItem) and met.unmet is None
 
 
-def test_what_is_missed_most_is_what_was_missed_of_the_last_ten(importer: TestClient) -> None:
-    often = OFTEN.validate_json(importer.get("/api/dictionary/often-missed").content)
-    assert len(often) == overview(importer).often > 0
-    assert [one.missed for one in often] == sorted((one.missed for one in often), reverse=True)
-    assert often[-1].missed >= FEWEST_MISSES
-    for one in often[:5]:
-        stands = item(importer, one.row.id).stands
-        assert (stands.missed, stands.asked >= stands.missed) == (one.missed, True)
+def often_missed(client: TestClient) -> list[OftenMissed]:
+    return OFTEN.validate_json(client.get("/api/dictionary/often-missed").content)
+
+
+def test_what_is_missed_most_is_told_by_its_last_answers(beginner: TestClient) -> None:
+    rows = [row for part in words(beginner, "learned").parts for row in part.rows]
+    never_missed = [row.id for row in rows if item(beginner, row.id).stands.missed == 0]
+    most, first, last, twice = never_missed[:4]
+
+    def miss(id: str, times: int, hours_ago: int) -> None:
+        answer = {"kind": "reviewed", "card": f"{id}/recognize", "passed": False, "method": "self"}
+        record(beginner, *[answer] * times, last=NOW - timedelta(hours=hours_ago))
+
+    for id, times, hours_ago in ((most, 4, 4), (first, 3, 3), (last, 3, 2), (twice, 2, 1)):
+        miss(id, times, hours_ago)
+    often = [(one.row.id, one.missed) for one in often_missed(beginner)]
+    assert [one for one in often if one[0] in never_missed] == [(most, 4), (last, 3), (first, 3)]
+    assert overview(beginner).often == len(often)
+
+
+def test_the_list_of_what_is_missed_most_ends_somewhere(importer: TestClient) -> None:
+    rows = [row for part in words(importer).parts for row in part.rows][:60]
+    failed = [
+        {"kind": "reviewed", "card": f"{row.id}/recognize", "passed": False, "method": "self"}
+        for row in rows
+    ]
+    record(importer, *failed * 3)
+    assert len(often_missed(importer)) == overview(importer).often == 50
 
 
 def test_a_lesson_shows_what_it_builds_on_and_the_uses_of_its_form_that_were_met(
@@ -351,6 +388,32 @@ def test_a_lesson_shows_what_it_builds_on_and_the_uses_of_its_form_that_were_met
     assert (ids(after.other_uses), after.other_uses_coming) == (["wa.contrast"], 0)
     contrast = item(beginner, "wa.contrast")
     assert isinstance(contrast, GrammarItem) and "wa.topic" in ids(contrast.builds_on)
+
+
+def test_a_word_chosen_past_the_course_is_listed(
+    beginner: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    before = ids(row for part in words(beginner, "coming").parts for row in part.rows)
+    found = (item(beginner, id) for id in reversed(before))
+    chosen = next(f for f in found if isinstance(f, WordItem) and f.unmet == "learnable")
+
+    monkeypatch.setattr("api.entries.COURSE_WORDS", 1)
+    assert chosen.row.id not in ids(r for p in words(beginner, "coming").parts for r in p.rows)
+    line = chosen.examples[0].passage.id
+    record(beginner, {"kind": "chosen", "item": chosen.row.id, "passage": line})
+    assert chosen.row.id in ids(r for p in words(beginner, "coming").parts for r in p.rows)
+
+
+def test_a_word_that_is_only_in_a_text_has_no_page_and_too_long_a_text_no_answer(
+    importer: TestClient,
+) -> None:
+    answer = importer.get("/api/dictionary/items/u:CM/CM")
+    assert (answer.status_code, answer.json()) == (200, None)
+
+    def status(typed: str) -> int:
+        return importer.get("/api/dictionary/search", params={"typed": typed}).status_code
+
+    assert (status("食" * LONGEST_TYPED), status("食" * (LONGEST_TYPED + 1))) == (200, 422)
 
 
 def test_an_unknown_or_ignored_item_has_no_page(importer: TestClient) -> None:

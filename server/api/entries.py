@@ -166,9 +166,10 @@ class Shelf:
         return self.grammar_row(item) if item in self.index.grammar else self.word_row(item)
 
     def words(self) -> list[str]:
-        """The course's words, and those learned past them, the most common first."""
+        """The course's words, and those learned or chosen past them, the most common first."""
         course = [id for id, place in self.index.place.items() if place <= COURSE_WORDS]
-        past = self.standings.learned.keys() - set(course)
+        standings = self.standings
+        past = {*standings.learned, *standings.state.chosen} - set(course)
         return [
             id for id in (*course, *(w for w in self.index.words if w in past)) if self.lists(id)
         ]
