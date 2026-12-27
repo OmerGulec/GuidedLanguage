@@ -158,9 +158,15 @@ What changed in `material.py`: a word's sentences differ from one another (two t
 - 430 pages had a reading of a word with no kanji, meaning or shape in common, by a script that counts a few fair ones too (待つ: もつ); 169 had a vowel drawn out as in no word (車: くるうま). 513 had one or the other.
 - In 455 of the 753 the right reading was the one most like the others, since the wrong ones were slips of it: to pick the one in the middle was enough. Now it is so in 67.
 - So nearly all were written anew, by the rule that stands in `brief.md`, and held against JMdict: 752 pages changed, only choices, no id and no card.
-- One agent judged all 753 blind, with 40 known bad ones and 60 of the later pages hidden among them (`lean/readings/`). It answered every one as meant, no wrong reading was a right one but もうひとたび for もう一度, and it sent back 22: 10 for a word with nothing in common, 11 for a sound no word has (しんる for 寝る), and that one. It found 33 of the 40; most of the seven it passed are weak rather than absurd (僕たち: ひとたち). The 22 were given other choices, held against the dictionary and read here, but not judged again. It took 186,000 tokens.
-- **The later 985 pages** (716 ask a reading) have the unrelated words no longer, but the rest: of the 60 judged 28 were sent back, 18 of them for a drawn-out vowel, and in 555 of the 716 the right one is in the middle. Not mended.
+- One agent judged all 753 blind, with 40 known bad ones and 60 of the later pages hidden among them (`lean/readings/`). It answered every one as meant, no wrong reading was a right one but もうひとたび for もう一度, and it sent back 22: 10 for a word with nothing in common, 11 for a sound no word has (しんる for 寝る), and that one. It found 33 of the 40; most of the seven it passed are weak rather than absurd (僕たち: ひとたち). The 22 were given other choices, held against the dictionary and read here; 20 of them passed when they were judged with the later pages, and 呼ぶ and 眠る have others since. It took 186,000 tokens.
+- Of the 60 later pages 28 were sent back, 18 of them for a drawn-out vowel, so those were mended next.
 - 描く stays えがく. JMdict gives that first, and the app prints it over every sentence, so to teach かく the app would contradict itself until its pack is built with another reading. Its sentence is now 彼はよく風景を描く, where えがく is natural; its gap question, 円を描いてくれ, was so already; and the page says that 描く is often read かく too, above all in 絵を描く. かく is never offered as wrong.
+
+**Those of the later 985 pages** (27 December, the owner: "Fix those too"). 716 of the pages ask a reading; all have new wrong ones, by the same rule and held against JMdict.
+- The right reading was in the middle in 555 of the 716. Now it is so in 85, in six of them by more than a kana.
+- One agent judged all 716 blind, with 40 known bad ones and the 22 replaced before hidden among them. It answered every one as meant, found 38 of the 40, and sent back 22, and two of the 22 from before (呼ぶ, 眠る): 20 for a word with nothing in common, two for a reading that is real too (我が: われが; 捕まえる: とらまえる), two for what the four show together. It took 180,000 tokens.
+- A fresh agent judged the 24 replacements, with eight known bad ones: it found all eight and passed 23. It wavered over 我が (three pronouns with が beside it), which has others again; those alone nobody has judged. It took 130,000 tokens.
+- **死ぬ** asks 死にたかったんです, "I wanted to die", and its batch lists no neutral sentence. Tatoeba has one: リンカーンは１８６５年に死んだ, beside 生まれた, 勝った and 負けた, was answered blind as meant and found fair by one judge (`lean/words-03/`, round 5). A page needs two, so it keeps the old one until a second has judged it.
 
 ## Where the rest could come from
 
@@ -172,6 +178,6 @@ What changed in `material.py`: a word's sentences differ from one another (two t
 
 ## Next
 
-In `docs/status.md`. For the words themselves: a gap question for the 71 the first run left without one; the wrong readings of the later 985 pages.
+In `docs/status.md`. For the words themselves: a gap question for the 71 the first run left without one; the second judge for the new sentence of 死ぬ.
 
 Still open: sound; pictures; asking again the pairs a learner mixes up.

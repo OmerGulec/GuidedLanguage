@@ -25,9 +25,9 @@
   "hook": "Go that way (方), have a chat (言): 訪ねる (たずねる), to visit.",
   "passage": "5f5bac44365e0561",
   "wrong_readings": [
-   "たすねる",
-   "だずねる",
-   "たずうねる"
+   "ほうねる",
+   "おとねる",
+   "かさねる"
   ],
   "wrong_meanings": [
    "to ask",
@@ -95,9 +95,9 @@
   "hook": "What paper, ice and bad coffee share: 薄い (うすい), thin.",
   "passage": "201f1983e81aff85",
   "wrong_readings": [
-   "うずい",
+   "あつい",
    "はくい",
-   "あつい"
+   "こい"
   ],
   "wrong_meanings": [
    "thick, deep",
@@ -135,9 +135,9 @@
   "hook": "The time (間) your hands (手) are tied up: 手間 (てま), time and trouble.",
   "passage": "c9eedced9b4b739f",
   "wrong_readings": [
-   "かしゅ",
-   "でま",
-   "きかん"
+   "しゅま",
+   "しゅかん",
+   "てあい"
   ],
   "wrong_meanings": [
    "money",
@@ -175,9 +175,9 @@
   "hook": "来 is come: everything that has come since then, 以来 (いらい).",
   "passage": "5af8b981e0d75d62",
   "wrong_readings": [
-   "らいげつ",
-   "らいねん",
-   "みらい"
+   "しょうらい",
+   "みらい",
+   "ほんらい"
   ],
   "wrong_meanings": [
    "before, ago",
@@ -222,9 +222,9 @@
   "hook": "名 is name: at a restaurant they count names on the list, ３名 (さんめい), three people.",
   "passage": "378a3800482c716e",
   "wrong_readings": [
-   "みょう",
-   "めん",
-   "にん"
+   "にん",
+   "さい",
+   "だい"
   ],
   "wrong_meanings": [
    "counter for times",
@@ -279,9 +279,9 @@
   "hook": "Hide-and-seek is 隠れんぼ (かくれんぼ): 隠れる (かくれる), to hide.",
   "passage": "669d37e00b414b3c",
   "wrong_readings": [
-   "かぐれる",
-   "がくれる",
-   "かくうれる"
+   "はなれる",
+   "おくれる",
+   "いんれる"
   ],
   "wrong_meanings": [
    "to hide (something)",
@@ -344,8 +344,8 @@
   "passage": "52f082add572d785",
   "wrong_readings": [
    "くうかん",
-   "くこう",
-   "くうごう"
+   "くうせき",
+   "くうふく"
   ],
   "wrong_meanings": [
    "harbour, harbor",
@@ -384,8 +384,8 @@
   "passage": "6fc53bf87cad514a",
   "wrong_readings": [
    "しんじつ",
-   "しんげん",
-   "じんけん"
+   "しんくう",
+   "しんり"
   ],
   "wrong_meanings": [
    "anxiety, uneasiness",
@@ -430,9 +430,9 @@
   "hook": "直 is straight, 接 is contact: straight to the person, 直接 (ちょくせつ).",
   "passage": "ffb2a959deb6ccfe",
   "wrong_readings": [
-   "しょうじき",
-   "ちょうくせつ",
-   "ちょくうせつ"
+   "かんせつ",
+   "めんせつ",
+   "みっせつ"
   ],
   "wrong_meanings": [
    "tomorrow",
@@ -470,9 +470,9 @@
   "hook": "合 is to fit: you fit the grade. 合格 (ごうかく), a pass!",
   "passage": "a2d34266b7cd76b1",
   "wrong_readings": [
-   "かかく",
-   "ごかく",
-   "ごうがく"
+   "しっかく",
+   "しかく",
+   "せいかく"
   ],
   "wrong_meanings": [
    "failure, mistake",
@@ -510,9 +510,9 @@
   "hook": "A machine (機) that fans (扇) wind (風): 扇風機 (せんぷうき).",
   "passage": "1c0b198cfd8b870b",
   "wrong_readings": [
-   "ひこうき",
-   "せんぷき",
-   "せんぷうぎ"
+   "せんたくき",
+   "せんかぜき",
+   "そうじき"
   ],
   "wrong_meanings": [
    "refrigerator, fridge",
@@ -551,8 +551,8 @@
   "passage": "4fbb5ffee8d7adce",
   "wrong_readings": [
    "いどう",
-   "かつうどう",
-   "かづどう"
+   "うんどう",
+   "こうどう"
   ],
   "wrong_meanings": [
    "education, schooling",
@@ -607,9 +607,9 @@
   "hook": "The way (方) you are facing (向): 方向 (ほうこう), direction.",
   "passage": "51768668adebe582",
   "wrong_readings": [
-   "ちほう",
-   "ほこう",
-   "ほうごう"
+   "ほうほう",
+   "ほうめん",
+   "ほうげん"
   ],
   "wrong_meanings": [
    "place, location",
@@ -683,9 +683,9 @@
   "hook": "The police 捕まえる (つかまえる) the thief, they catch him; the thief 捕まる (つかまる), gets caught.",
   "passage": "4f718fd5dce16b37",
   "wrong_readings": [
-   "つがまえる",
-   "づかまえる",
-   "つかまる"
+   "ほまえる",
+   "とまえる",
+   "かまえる"
   ],
   "wrong_meanings": [
    "to be caught",
@@ -736,9 +736,9 @@
   "hook": "独 is on its own, 特 is special: special in a way nothing else is. 独特 (どくとく).",
   "passage": "5ac3ea250061e97a",
   "wrong_readings": [
-   "とくべつ",
-   "どくうとく",
-   "どぐとく"
+   "どくじ",
+   "どくしん",
+   "どくりつ"
   ],
   "wrong_meanings": [
    "normal, usual, usually",
@@ -776,9 +776,9 @@
   "hook": "Telling (語) of things (物): 物語 (ものがたり), a story.",
   "passage": "72cf51a2f3d0046a",
   "wrong_readings": [
-   "ほんもの",
-   "ものうがたり",
-   "ものかたり"
+   "ぶつがたり",
+   "ものご",
+   "ぶつご"
   ],
   "wrong_meanings": [
    "movie, film",
@@ -816,9 +816,9 @@
   "hook": "染 is dye soaking into cloth; an illness soaks into you: 感染 (かんせん), infection.",
   "passage": "61267dcb2c05dcb1",
   "wrong_readings": [
-   "じっかん",
-   "かんぜん",
-   "がんせん"
+   "かんそう",
+   "かんしん",
+   "かんかく"
   ],
   "wrong_meanings": [
    "restoration, recovery",
@@ -905,8 +905,8 @@
   "hook": "Eyes, books, umbrellas: things that fold shut on themselves 閉じる (とじる).",
   "passage": "e8345fa0a9042230",
   "wrong_readings": [
-   "どじる",
-   "しめる",
+   "しじる",
+   "まじる",
    "へいじる"
   ],
   "wrong_meanings": [
@@ -969,8 +969,8 @@
   "hook": "残る (のこる) is to stay behind; what stayed behind is the 残り (のこり).",
   "passage": "6b37db07a265fb3d",
   "wrong_readings": [
-   "のごり",
-   "のこうり",
+   "あまり",
+   "おわり",
    "ざんり"
   ],
   "wrong_meanings": [
@@ -1009,9 +1009,9 @@
   "hook": "追う (おう) is to chase, つく is to arrive: the chase arrives. 追いつく (おいつく), you've caught up.",
   "passage": "82b86eacd801a09c",
   "wrong_readings": [
-   "おいづく",
-   "おうつく",
-   "ついつく"
+   "ついいつく",
+   "おもいつく",
+   "くいつく"
   ],
   "wrong_meanings": [
    "to win, to gain victory",
@@ -1049,9 +1049,9 @@
   "hook": "The 時 (とき) of notices and polite staff: お困りの際 (さい), when you are in trouble.",
   "passage": "84ae49d7c3d218a9",
   "wrong_readings": [
-   "ざい",
-   "せい",
-   "さえ"
+   "とき",
+   "ころ",
+   "あと"
   ],
   "wrong_meanings": [
    "before",
@@ -1084,9 +1084,9 @@
   "hook": "奥 (おく) is deep inside the house, where the lady of an old mansion had her rooms: 奥さん, wife.",
   "passage": "0d2c9852a80bed09",
   "wrong_readings": [
-   "おぐさん",
-   "おくうさん",
-   "おうさん"
+   "むすめさん",
+   "おうさん",
+   "おばさん"
   ],
   "wrong_meanings": [
    "mother, mom",
@@ -1124,9 +1124,9 @@
   "hook": "The shop 売る (うる), sells; the book 売れる (うれる), flies off the shelf.",
   "passage": "c00f6c427ae86f4b",
   "wrong_readings": [
-   "うられる",
-   "うりれる",
-   "ばいれる"
+   "ばいれる",
+   "とれる",
+   "きれる"
   ],
   "wrong_meanings": [
    "to sell (something)",
@@ -1188,9 +1188,9 @@
   "hook": "A child (童) in the heart (忄), nose to the shop window: 憧れ (あこがれ), longing.",
   "passage": "b15019c4e1ed8c9c",
   "wrong_readings": [
-   "あこうがれ",
-   "あごがれ",
-   "あこかれ"
+   "どうれ",
+   "わかれ",
+   "つかれ"
   ],
   "wrong_meanings": [
    "anxiety, uneasiness",
@@ -1228,9 +1228,9 @@
   "hook": "Sit on the suitcase: it all 収まる (おさまる), fits in. Then your temper 収まる too, calms down.",
   "passage": "ac8edd0ad31a2a32",
   "wrong_readings": [
-   "おざまる",
    "しゅうまる",
-   "あさまる"
+   "あつまる",
+   "しまる"
   ],
   "wrong_meanings": [
    "to get strong, to gain strength",
@@ -1268,9 +1268,9 @@
   "hook": "友達 (ともだち) with its polite お on: someone else's friend, or how you talk to small children.",
   "passage": "a6c12cc9b8881bf0",
   "wrong_readings": [
-   "おれたち",
-   "おとうもだち",
-   "おどもだち"
+   "おゆうだち",
+   "おともたつ",
+   "おゆうたつ"
   ],
   "wrong_meanings": [
    "mother, mom",
@@ -1308,9 +1308,9 @@
   "hook": "Inside (内) the country (国): 国内 (こくない), domestic.",
   "passage": "49036ef4ae6b9ce8",
   "wrong_readings": [
-   "あんない",
-   "こくうない",
-   "こぐない"
+   "こくさい",
+   "こくみん",
+   "こくがい"
   ],
   "wrong_meanings": [
    "economy, economics",
@@ -1384,9 +1384,9 @@
   "hook": "The oil in the tempura pan: 油 (あぶら). It has water (氵) in its kanji, but never mix them.",
   "passage": "86a4021d3a6f8a4b",
   "wrong_readings": [
-   "しょうゆ",
-   "あぶうら",
-   "あふら"
+   "しお",
+   "しる",
+   "みそ"
   ],
   "wrong_meanings": [
    "ice",
@@ -1424,9 +1424,9 @@
   "hook": "ねぎ is the long green onion; the one shaped like a ball (玉) is 玉ねぎ (たまねぎ).",
   "passage": "1dbbcdc0fec8ad6b",
   "wrong_readings": [
-   "だまねぎ",
-   "たまぬぎ",
-   "ぎょくねぎ"
+   "ながねぎ",
+   "ぎょくねぎ",
+   "おうねぎ"
   ],
   "wrong_meanings": [
    "potato",
@@ -1501,8 +1501,8 @@
   "passage": "aa2dcd2b580a933f",
   "wrong_readings": [
    "しゃかい",
-   "たいがい",
-   "だいかい"
+   "きょうかい",
+   "おおかい"
   ],
   "wrong_meanings": [
    "marriage ceremony",
@@ -1540,9 +1540,9 @@
   "hook": "水 (みず), water, and 海 (うみ), sea: a sea of fresh water is a 湖 (みずうみ), lake.",
   "passage": "281dd8e041e31e31",
   "wrong_readings": [
-   "みすうみ",
-   "みずみ",
-   "うみ"
+   "かわ",
+   "うみ",
+   "いけ"
   ],
   "wrong_meanings": [
    "river, stream",
@@ -1623,9 +1623,9 @@
   "hook": "物語 (ものがたり), a story, has it inside: 語る (かたる), to tell at length.",
   "passage": "502b5ac7cc2eb4e8",
   "wrong_readings": [
-   "かだる",
-   "がたる",
-   "ごる"
+   "しゃべる",
+   "ごる",
+   "さとる"
   ],
   "wrong_meanings": [
    "to think about",
@@ -1663,9 +1663,9 @@
   "hook": "The heart (心) in the middle (中): 中心 (ちゅうしん), centre.",
   "passage": "7de9090aeb8410ee",
   "wrong_readings": [
-   "にっちゅう",
-   "ちゅしん",
-   "ちゅうじん"
+   "あんしん",
+   "かんしん",
+   "けっしん"
   ],
   "wrong_meanings": [
    "north",
@@ -1703,9 +1703,9 @@
   "hook": "冷たい (つめたい) is cold; put the beer in the fridge and you 冷やす (ひやす) it.",
   "passage": "819f8ff1c918f851",
   "wrong_readings": [
-   "びやす",
-   "れいやす",
-   "ひえす"
+   "さやす",
+   "もやす",
+   "れいやす"
   ],
   "wrong_meanings": [
    "to get cold",
@@ -1750,9 +1750,9 @@
   "hook": "\"Yo!\" says the man hugging the lamppost: 酔う (よう), to get drunk.",
   "passage": "82b15b9692e00729",
   "wrong_readings": [
-   "ゆう",
    "すう",
-   "こう"
+   "くう",
+   "ぬう"
   ],
   "wrong_meanings": [
    "to put on weight",
@@ -1898,9 +1898,9 @@
   "hook": "修 is to put right: 修理 (しゅうり) puts the broken thing right.",
   "passage": "00bcb569d4af3912",
   "wrong_readings": [
-   "かんり",
-   "じゅうり",
-   "しょり"
+   "しょり",
+   "りょうり",
+   "かんり"
   ],
   "wrong_meanings": [
    "cleaning, sweeping",
@@ -1938,9 +1938,9 @@
   "hook": "Flower (花) powder (粉) illness (症): 花粉症 (かふんしょう), hay fever.",
   "passage": "0f2db87448d0324d",
   "wrong_readings": [
-   "はなびたいかい",
-   "かふうんしょう",
-   "かぶんしょう"
+   "はなふんしょう",
+   "かこなしょう",
+   "はなこなしょう"
   ],
   "wrong_meanings": [
    "headache",
@@ -2027,9 +2027,9 @@
   "hook": "Smell the 花 (はな), flower, with your 鼻 (はな), nose: one sound, two ends of a sniff.",
   "passage": "4808eab32da5b1b6",
   "wrong_readings": [
-   "ばな",
-   "はら",
-   "はね"
+   "みみ",
+   "くち",
+   "め"
   ],
   "wrong_meanings": [
    "flower",
@@ -2111,8 +2111,8 @@
   "passage": "d2a629ca7bfac0a3",
   "wrong_readings": [
    "てがる",
-   "きかる",
-   "ぎがる"
+   "みがる",
+   "あしがる"
   ],
   "wrong_meanings": [
    "polite, courteous",
@@ -2150,9 +2150,9 @@
   "hook": "禍 (か) is a disaster: the コロナ one kept us all at home.",
   "passage": "166595a10183a1b5",
   "wrong_readings": [
-   "コロナが",
-   "コロナまが",
-   "コロナわ"
+   "コロナうず",
+   "コロナがい",
+   "コロナご"
   ],
   "wrong_meanings": [
    "hay fever, pollinosis",
@@ -2171,9 +2171,9 @@
   "hook": "神 (かみ) is a god, 鳴り (なり) is sounding: 雷 (かみなり), the gods making a racket.",
   "passage": "655188a769d6fcd6",
   "wrong_readings": [
-   "がみなり",
-   "かみあり",
-   "かみなぎ"
+   "あらし",
+   "いなずま",
+   "あられ"
   ],
   "wrong_meanings": [
    "earthquake",
@@ -2211,9 +2211,9 @@
   "hook": "The 電 of 電車 (でんしゃ), train, and 電話 (でんわ), telephone: 電気 (でんき) runs them both.",
   "passage": "4900f7ea12d8e4f2",
   "wrong_readings": [
-   "けはい",
-   "でんぎ",
-   "てんき"
+   "てんき",
+   "げんき",
+   "くうき"
   ],
   "wrong_meanings": [
    "water supply, water service",
@@ -2251,9 +2251,9 @@
   "hook": "協 has three 力 (ちから) in it, three people's strength, and 協力 (きょうりょく) adds one more.",
   "passage": "a5222dca8b2bcc0c",
   "wrong_readings": [
+   "どりょく",
    "じつりょく",
-   "きょりょく",
-   "きょうりょうく"
+   "ぜんりょく"
   ],
   "wrong_meanings": [
    "success, achievement",
@@ -2292,8 +2292,8 @@
   "passage": "7d7f35c988861369",
   "wrong_readings": [
    "とうてる",
-   "あだてる",
-   "あでる"
+   "すてる",
+   "たてる"
   ],
   "wrong_meanings": [
    "to lower, to take away (dishes)",
@@ -2338,9 +2338,9 @@
   "hook": "Same なおる as the mended clock, 直る; with the 治 of 治療 (ちりょう), treatment, it's you that is mended.",
   "passage": "8724643db69198ac",
   "wrong_readings": [
-   "なおうる",
    "ちる",
-   "じる"
+   "うつる",
+   "もどる"
   ],
   "wrong_meanings": [
    "to cure",
@@ -2391,9 +2391,9 @@
   "hook": "The things (物) of the wash (洗濯): 洗濯物 (せんたくもの), shirts, socks and all.",
   "passage": "2e02655657fbc623",
   "wrong_readings": [
-   "どうぶつえん",
-   "せんだくもの",
-   "せんたくうもの"
+   "せんたくぶつ",
+   "あらたくもの",
+   "あらたくぶつ"
   ],
   "wrong_meanings": [
    "washing clothes (the job)",
@@ -2438,9 +2438,9 @@
   "hook": "お金 (おかね), money, plus 持つ (もつ), to have: 金持ち (かねもち) has it.",
   "passage": "276951f25eab04bf",
   "wrong_readings": [
-   "きもち",
-   "がねもち",
-   "かねもうち"
+   "きんもち",
+   "かねまち",
+   "きんまち"
   ],
   "wrong_meanings": [
    "student",
@@ -2478,9 +2478,9 @@
   "hook": "早い (はやい) is early; め nudges it: 早め (はやめ), a little on the early side.",
   "passage": "e7affbc153f5a84f",
   "wrong_readings": [
-   "ばやめ",
-   "そうめ",
-   "はやみ"
+   "おおめ",
+   "ながめ",
+   "おそめ"
   ],
   "wrong_meanings": [
    "a little late, somewhat late",
@@ -2554,9 +2554,9 @@
   "hook": "There's a knife (刂) in 割る (わる): one becomes two, be it an apple, a window or a six.",
   "passage": "04392bb54d5375df",
   "wrong_readings": [
-   "かつる",
-   "かる",
-   "わつる"
+   "きる",
+   "おる",
+   "ほる"
   ],
   "wrong_meanings": [
    "to break (by itself)",
@@ -2601,9 +2601,9 @@
   "hook": "似る (にる) is to look alike, 真 is true: a true likeness, 真似 (まね), an imitation.",
   "passage": "fbd3283591388eaf",
   "wrong_readings": [
-   "しんじ",
    "まに",
-   "まにせ"
+   "まじ",
+   "しんに"
   ],
   "wrong_meanings": [
    "picture, drawing",
@@ -2641,9 +2641,9 @@
   "hook": "優 is the actor in 女優 (じょゆう), actress, too: 俳優 (はいゆう), \"Hi, you!\" says the star.",
   "passage": "d314e6eabb7f319d",
   "wrong_readings": [
-   "ゆうしょう",
-   "はいゆ",
-   "ばいゆう"
+   "じょゆう",
+   "せいゆう",
+   "だんゆう"
   ],
   "wrong_meanings": [
    "singer",
@@ -2730,9 +2730,9 @@
   "hook": "味 (あじ) is taste: 味わう (あじわう), let it stay on your tongue a while.",
   "passage": "3671d424b765ffd3",
   "wrong_readings": [
-   "あしわう",
    "みわう",
-   "あじあう"
+   "にぎわう",
+   "いわう"
   ],
   "wrong_meanings": [
    "to protect, to keep",
@@ -2806,9 +2806,9 @@
   "hook": "Laundry 乾く (かわく), your throat 渇く (かわく): the one with water (氵) in it wants a drink.",
   "passage": "ad4f4ac843df08cd",
   "wrong_readings": [
-   "がわく",
-   "かんく",
-   "かばく"
+   "わく",
+   "たく",
+   "やく"
   ],
   "wrong_meanings": [
    "to be thirsty",
@@ -2895,9 +2895,9 @@
   "hook": "The middle (中) of the day (日), while the sun is up: 日中 (にっちゅう).",
   "passage": "2c741c3c42548303",
   "wrong_readings": [
-   "ちゅうしん",
-   "にちゅう",
-   "にっぢゅう"
+   "にちちゅう",
+   "ひちゅう",
+   "よなか"
   ],
   "wrong_meanings": [
    "middle of the night",
@@ -2916,9 +2916,9 @@
   "hook": "You use up (使う) your spirit (気) on others: tea? cushion? too cold? 気を使う (きをつかう).",
   "passage": "affabbd3a74f1cd1",
   "wrong_readings": [
-   "きをつうかう",
-   "きをづかう",
-   "きをつがう"
+   "てをつかう",
+   "みをつかう",
+   "めをつかう"
   ],
   "wrong_meanings": [
    "to notice",
@@ -2956,9 +2956,9 @@
   "hook": "昼 (ひる) is midday, 寝る (ねる) is to sleep: 昼寝 (ひるね), a nap.",
   "passage": "3932984ff2316d5d",
   "wrong_readings": [
-   "ひる",
-   "ひるうね",
-   "びるね"
+   "あさね",
+   "ひるしん",
+   "あさしん"
   ],
   "wrong_meanings": [
    "meal",
@@ -2996,9 +2996,9 @@
   "hook": "単 is single, 純 is pure: one thing, nothing mixed in. 単純 (たんじゅん), simple.",
   "passage": "632233be061aabcc",
   "wrong_readings": [
-   "じゅんすい",
-   "たんしゅん",
-   "たんじゅうん"
+   "たんい",
+   "たんちょう",
+   "たんどく"
   ],
   "wrong_meanings": [
    "complex, complicated",
@@ -3089,9 +3089,9 @@
   "hook": "主 is the master, the main one: 主に (おもに), mainly.",
   "passage": "a420870c841956e8",
   "wrong_readings": [
-   "おもうに",
    "しゅに",
-   "ぬしに"
+   "ぬしに",
+   "つねに"
   ],
   "wrong_meanings": [
    "every day, daily",
@@ -3163,9 +3163,9 @@
   "hook": "行う (おこなう) is to carry out: what is carried out is a 行為 (こうい), an act.",
   "passage": "351efd1897afc7b2",
   "wrong_readings": [
-   "ぎんこう",
-   "こい",
-   "ごうい"
+   "ぎょうい",
+   "こうため",
+   "ぎょうため"
   ],
   "wrong_meanings": [
    "success, achievement",
@@ -3220,9 +3220,9 @@
   "hook": "魅 has a demon (鬼) in it: a power (力) that bewitches. 魅力的 (みりょくてき), charming.",
   "passage": "55b87436fea0ff41",
   "wrong_readings": [
-   "こじんてき",
-   "みりょうくてき",
-   "みりょくうてき"
+   "せいりょくてき",
+   "みりきてき",
+   "せいりきてき"
   ],
   "wrong_meanings": [
    "positive, assertive",
@@ -3313,9 +3313,9 @@
   "hook": "Light (光) on the left of 輝く (かがやく), and in 鏡 (かがみ), a mirror, it gleams back at you.",
   "passage": "98c422377066b568",
   "wrong_readings": [
-   "かかやく",
-   "ががやく",
-   "かがなく"
+   "またたく",
+   "ひらめく",
+   "ささやく"
   ],
   "wrong_meanings": [
    "can be seen, to look, seem",
@@ -3353,9 +3353,9 @@
   "hook": "赤い (あかい) without its い is the colour itself: 赤 (あか), and a baby, 赤ちゃん (あかちゃん), is born that red.",
   "passage": "6e4ef066389cb60d",
   "wrong_readings": [
-   "あが",
    "くろ",
-   "あお"
+   "あお",
+   "しろ"
   ],
   "wrong_meanings": [
    "blue, azure",
@@ -3393,9 +3393,9 @@
   "hook": "Food (食) for the dog, the fish, the hook: 餌 (えさ). Never for your guests!",
   "passage": "7f879cc9acda6890",
   "wrong_readings": [
-   "えざ",
-   "えじ",
-   "いさ"
+   "めし",
+   "くさ",
+   "まめ"
   ],
   "wrong_meanings": [
    "medicine",
@@ -3450,9 +3450,9 @@
   "hook": "お父さん (おとうさん) in his best suit: さま for さん.",
   "passage": "f4441244c7d882a3",
   "wrong_readings": [
-   "おどうさま",
-   "おとさま",
-   "おちちさま"
+   "おかあさま",
+   "おにいさま",
+   "おじいさま"
   ],
   "wrong_meanings": [
    "mother (very polite)",
@@ -3490,9 +3490,9 @@
   "hook": "語 is language, 単 is single: one single piece of it, 単語 (たんご), a word.",
   "passage": "3a84d08f35875373",
   "wrong_readings": [
-   "げんご",
-   "たんこ",
-   "だんご"
+   "けいご",
+   "えいご",
+   "ようご"
   ],
   "wrong_meanings": [
    "kanji, Chinese character",
@@ -3530,9 +3530,9 @@
   "hook": "璧 has a jewel (玉) at its foot: whole and without a scratch, 完璧 (かんぺき), perfect.",
   "passage": "fdd8ab13d57a378c",
   "wrong_readings": [
-   "かんべき",
-   "がんぺき",
-   "かんぺぎ"
+   "かんぜん",
+   "かんせい",
+   "かんりょう"
   ],
   "wrong_meanings": [
    "kind, gentle",
@@ -3570,9 +3570,9 @@
   "hook": "今 is now, 週 is week: 今週 (こんしゅう), this week.",
   "passage": "bdfe339f0b574b61",
   "wrong_readings": [
-   "こんばん",
-   "こんじゅう",
-   "こんしゅ"
+   "らいしゅう",
+   "せんしゅう",
+   "まいしゅう"
   ],
   "wrong_meanings": [
    "next week",
@@ -3610,9 +3610,9 @@
   "hook": "本 is the root, 来 is come: how it came from the root. 本来 (ほんらい), originally.",
   "passage": "c61a46336a38073e",
   "wrong_readings": [
-   "ほんき",
-   "ぼんらい",
-   "ほんとう"
+   "みらい",
+   "しょうらい",
+   "いらい"
   ],
   "wrong_meanings": [
    "all, entire",
@@ -3650,9 +3650,9 @@
   "hook": "雑 is a jumble, 誌 is written pages: a jumble of pages, 雑誌 (ざっし), a magazine.",
   "passage": "86036654dd5a2afb",
   "wrong_readings": [
-   "ざし",
-   "ざっじ",
-   "さっし"
+   "にっし",
+   "ざっか",
+   "にっか"
   ],
   "wrong_meanings": [
    "newspaper",
@@ -3690,9 +3690,9 @@
   "hook": "Where life (命) is carried (運): 運命 (うんめい), fate.",
   "passage": "93249af1c580f5b2",
   "wrong_readings": [
-   "うんてん",
-   "うんどう",
-   "いのち"
+   "せいめい",
+   "しめい",
+   "じんめい"
   ],
   "wrong_meanings": [
    "ghost, specter",
@@ -3730,9 +3730,9 @@
   "hook": "大学 (だいがく) is university; add the 生 of 学生 (がくせい): 大学生 (だいがくせい).",
   "passage": "69b1fc600b70835c",
   "wrong_readings": [
-   "しょうがっこう",
-   "だいかくせい",
-   "だいがくうせい"
+   "ちゅうがくせい",
+   "しょうがくせい",
+   "こうこうせい"
   ],
   "wrong_meanings": [
    "senior high school student",
@@ -3787,9 +3787,9 @@
   "hook": "後 is after, 直 is straight: straight after, 直後 (ちょくご).",
   "passage": "09427add5e5e995c",
   "wrong_readings": [
-   "こんご",
-   "ちょうくご",
-   "ちょくうご"
+   "じきご",
+   "ちょくあと",
+   "じきあと"
   ],
   "wrong_meanings": [
    "just before, just prior to",
@@ -3827,9 +3827,9 @@
   "hook": "Food (食) supplied (給) to the whole class: 給食 (きゅうしょく), school lunch.",
   "passage": "96b40b1f244bd886",
   "wrong_readings": [
-   "きゅうりょう",
-   "きゅしょく",
-   "きゅうじょく"
+   "ちゅうしょく",
+   "がいしょく",
+   "ゆうしょく"
   ],
   "wrong_meanings": [
    "homework, assignment",
@@ -3867,9 +3867,9 @@
   "hook": "The middle (中) of the night (夜): 夜中 (よなか).",
   "passage": "89a130fece5608dc",
   "wrong_readings": [
-   "なかみ",
-   "よなが",
-   "よのなか"
+   "よるなか",
+   "よちゅう",
+   "よるちゅう"
   ],
   "wrong_meanings": [
    "daytime, during the day",
@@ -3908,8 +3908,8 @@
   "passage": "33829daaf48e9128",
   "wrong_readings": [
    "なかみ",
-   "さじみ",
-   "ざしみ"
+   "あかみ",
+   "しろみ"
   ],
   "wrong_meanings": [
    "sushi",
@@ -3929,8 +3929,8 @@
   "passage": "f3c49e012d17e0ae",
   "wrong_readings": [
    "いぜん",
-   "いごう",
-   "いこ"
+   "いない",
+   "いがい"
   ],
   "wrong_meanings": [
    "ever since",
@@ -3976,8 +3976,8 @@
   "passage": "40ea32cd6c59cac7",
   "wrong_readings": [
    "ちゅうし",
-   "きんじ",
-   "ぎんし"
+   "ていし",
+   "はいし"
   ],
   "wrong_meanings": [
    "calling off",
@@ -4039,9 +4039,9 @@
   "hook": "遊ぶ (あそぶ) is to play; the playing itself is 遊び (あそび).",
   "passage": "118fa8bdf33a5aa6",
   "wrong_readings": [
-   "あぞび",
-   "あそうび",
-   "ゆうび"
+   "ゆうび",
+   "まなび",
+   "よろこび"
   ],
   "wrong_meanings": [
    "work, job",
@@ -4096,9 +4096,9 @@
   "hook": "少し (すこし) in a uniform: 少々 (しょうしょう) お待ちください, one moment, please.",
   "passage": "027715bed29eb90d",
   "wrong_readings": [
-   "しょしょう",
-   "しょうじょう",
-   "しょうしょ"
+   "すくすく",
+   "すこすこ",
+   "そうそう"
   ],
   "wrong_meanings": [
    "considerably, fairly",
@@ -4136,9 +4136,9 @@
   "hook": "A hand (扌) on the lid: 抑える (おさえる), you hold your anger, your tears, your spending down.",
   "passage": "16669f9dfb74cbc2",
   "wrong_readings": [
-   "おざえる",
+   "むかえる",
    "よくえる",
-   "おそえる"
+   "かかえる"
   ],
   "wrong_meanings": [
    "to hide, to conceal",
@@ -4212,9 +4212,9 @@
   "hook": "方 with a wall (阝) before it: nothing gets past. 防ぐ (ふせぐ), to prevent.",
   "passage": "e0f3edf6c1dc62af",
   "wrong_readings": [
-   "ふぜぐ",
-   "ぶせぐ",
-   "ぼうぐ"
+   "ぼうぐ",
+   "かせぐ",
+   "ふさぐ"
   ],
   "wrong_meanings": [
    "to help, to assist",
@@ -4252,9 +4252,9 @@
   "hook": "流れる (ながれる) is to flow; the flow itself is the 流れ (ながれ).",
   "passage": "4a5f429e8f3946c9",
   "wrong_readings": [
-   "なかれ",
    "りゅうれ",
-   "ながえ"
+   "よごれ",
+   "わかれ"
   ],
   "wrong_meanings": [
    "car, automobile",
@@ -4292,9 +4292,9 @@
   "hook": "\"We will give it 検討 (けんとう)\": consideration, and in business often a polite no.",
   "passage": "41d1930bf845e98d",
   "wrong_readings": [
+   "けんさ",
    "けんさく",
-   "けんどう",
-   "けんと"
+   "けんてい"
   ],
   "wrong_meanings": [
    "cooperation, collaboration",
@@ -4313,9 +4313,9 @@
   "hook": "お米 (おこめ) is in the bag, ご飯 (ごはん) is in the bowl.",
   "passage": "40be956cd023f652",
   "wrong_readings": [
-   "べい",
-   "おこうめ",
-   "おごめ"
+   "おべい",
+   "おまい",
+   "おもち"
   ],
   "wrong_meanings": [
    "cooked rice; a meal",
@@ -4360,9 +4360,9 @@
   "hook": "毎 is every, 週 is week: 毎週 (まいしゅう).",
   "passage": "d7c94871163aa21b",
   "wrong_readings": [
-   "まいじゅう",
-   "まいしゅ",
-   "ごとしゅう"
+   "まいにち",
+   "まいつき",
+   "まいとし"
   ],
   "wrong_meanings": [
    "every day, daily",
@@ -4400,9 +4400,9 @@
   "hook": "閉める (しめる) the shop, the window, the door: the 門, a gate, is right there in the kanji.",
   "passage": "936f17af284edbc4",
   "wrong_readings": [
-   "じめる",
    "とめる",
-   "へいめる"
+   "へいめる",
+   "ためる"
   ],
   "wrong_meanings": [
    "to close (by itself)",
@@ -4453,9 +4453,9 @@
   "hook": "Down to the last drop: 全力 (ぜんりょく), all your strength, you 尽くす (つくす).",
   "passage": "da730c84d03c49bf",
   "wrong_readings": [
-   "づくす",
-   "じんくす",
-   "つぐす"
+   "なくす",
+   "かくす",
+   "じんくす"
   ],
   "wrong_meanings": [
    "to teach, to tell",
@@ -4493,9 +4493,9 @@
   "hook": "A hand (扌) that stops over the cake: 控える (ひかえる), to hold back.",
   "passage": "581074e9b3495f75",
   "wrong_readings": [
-   "ひがえる",
-   "びかえる",
-   "こうえる"
+   "ささえる",
+   "かかえる",
+   "おさえる"
   ],
   "wrong_meanings": [
    "to put in, to let in",
@@ -4550,9 +4550,9 @@
   "hook": "桜 (さくら), the cherry tree, is what 咲く (さく) best.",
   "passage": "cb60b3c4d0670fb4",
   "wrong_readings": [
-   "ざく",
-   "しょうく",
-   "さぐ"
+   "なく",
+   "ふく",
+   "ひらく"
   ],
   "wrong_meanings": [
    "to fall, to fail (a test)",
@@ -4607,9 +4607,9 @@
   "hook": "A real (実) feeling (感): you knew it, and now you feel it. 実感 (じっかん).",
   "passage": "16fe5471792035ca",
   "wrong_readings": [
-   "かんせん",
-   "じかん",
-   "じっがん"
+   "よかん",
+   "きょうかん",
+   "ちょっかん"
   ],
   "wrong_meanings": [
    "thanks, gratitude",
@@ -4700,9 +4700,9 @@
   "hook": "The 手 of 選手 (せんしゅ), athlete, is a person who does it: 歌手 (かしゅ) does songs (歌).",
   "passage": "aac86d88554d0f1b",
   "wrong_readings": [
-   "てま",
-   "かじゅ",
-   "がしゅ"
+   "せんしゅ",
+   "じょしゅ",
+   "うたて"
   ],
   "wrong_meanings": [
    "author, writer",
@@ -4740,9 +4740,9 @@
   "hook": "空 is empty, 間 is between: the emptiness between things, 空間 (くうかん), space.",
   "passage": "2107c76631e8e396",
   "wrong_readings": [
-   "くうこう",
-   "くかん",
-   "くうがん"
+   "じかん",
+   "しゅんかん",
+   "しゅうかん"
   ],
   "wrong_meanings": [
    "time",
@@ -4780,9 +4780,9 @@
   "hook": "何 (なに) is what, 事 (こと) is matter: 何事 (なにごと), what's the matter here?",
   "passage": "40853bd18f0e7409",
   "wrong_readings": [
-   "ならいごと",
-   "なにごうと",
-   "なにこと"
+   "なにじ",
+   "なんごと",
+   "なんじ"
   ],
   "wrong_meanings": [
    "who",
@@ -4820,9 +4820,9 @@
   "hook": "衝 is to collide, 撃 is to strike: 衝撃 (しょうげき), a crash, or news that hits like one.",
   "passage": "3f6a02905fdc3b13",
   "wrong_readings": [
-   "ちょくげき",
-   "しょげき",
-   "しょうけき"
+   "こうげき",
+   "しゅうげき",
+   "もくげき"
   ],
   "wrong_meanings": [
    "problem, question (in a test)",
@@ -4860,9 +4860,9 @@
   "hook": "刀 (かたな), a sword, with a little mark right where it cuts: 刃 (は), the edge.",
   "passage": "cdfa8b04ba2614e0",
   "wrong_readings": [
-   "ば",
-   "とう",
-   "かたな"
+   "かたな",
+   "ちから",
+   "ゆみ"
   ],
   "wrong_meanings": [
    "shadow, silhouette",
@@ -4900,9 +4900,9 @@
   "hook": "A question (問) with doubt (疑) in it: 疑問 (ぎもん). You have it before you ask it.",
   "passage": "ce4cfd9221b58bb5",
   "wrong_readings": [
-   "きもん",
-   "ぎもうん",
-   "ぎとい"
+   "しつもん",
+   "がくもん",
+   "なんもん"
   ],
   "wrong_meanings": [
    "question (put to someone)",
@@ -4947,8 +4947,8 @@
   "hook": "The さん of newspapers: ホワイト氏 (し) in print, ホワイトさん to his face.",
   "passage": "b5a5f70b4d483290",
   "wrong_readings": [
-   "じ",
-   "せい",
+   "みん",
+   "くん",
    "さま"
   ],
   "wrong_meanings": [
@@ -5057,9 +5057,9 @@
   "hook": "幸 is the 幸せ (しあわせ) you say, 福 the luck in 福袋 (ふくぶくろ), lucky bags: 幸福 (こうふく), happiness.",
   "passage": "1ac2bcd7290ee7ec",
   "wrong_readings": [
-   "ふこう",
-   "こふく",
-   "こうふうく"
+   "しゅくふく",
+   "ゆうふく",
+   "こううん"
   ],
   "wrong_meanings": [
    "health",
@@ -5097,9 +5097,9 @@
   "hook": "練 is the 練 of 練習 (れんしゅう), practice; with 訓, someone is shouting orders: 訓練 (くんれん), training.",
   "passage": "551ac55a293c82bb",
   "wrong_readings": [
-   "ぐんれん",
-   "くれん",
-   "くんねん"
+   "せんれん",
+   "しれん",
+   "じゅくれん"
   ],
   "wrong_meanings": [
    "examination, exam",
@@ -5154,9 +5154,9 @@
   "hook": "揚げる (あげる), to deep-fry, plus 物 (もの), things: 揚げ物 (あげもの), tempura and all its friends.",
   "passage": "203b1307a8fbe6ff",
   "wrong_readings": [
-   "しょくぶつ",
-   "あけもの",
-   "あげもうの"
+   "あげぶつ",
+   "ようげもの",
+   "ようげぶつ"
   ],
   "wrong_meanings": [
    "fruit",
@@ -5194,9 +5194,9 @@
   "hook": "世 is the world, 代 is taking turns: each lot has its turn in the world. 世代 (せだい), generation.",
   "passage": "719f8592f662aadc",
   "wrong_readings": [
-   "よのなか",
-   "せたい",
-   "ぜだい"
+   "じだい",
+   "こだい",
+   "げんだい"
   ],
   "wrong_meanings": [
    "family",
@@ -5268,9 +5268,9 @@
   "hook": "A mountain (山) coming down: 崩す (くずす) a wall, your balance, your health, and it all slides.",
   "passage": "d15afbae40fb138a",
   "wrong_readings": [
-   "くすす",
-   "ぐずす",
-   "くずうす"
+   "ほうす",
+   "こわす",
+   "たおす"
   ],
   "wrong_meanings": [
    "to build, to construct",
@@ -5290,8 +5290,8 @@
   "passage": "31e8eca117222b76",
   "wrong_readings": [
    "ほうこく",
-   "ちゅこく",
-   "ちゅうこうく"
+   "こうこく",
+   "けいこく"
   ],
   "wrong_meanings": [
    "explanation, exposition",
@@ -5399,9 +5399,9 @@
   "hook": "超 is to go beyond: 超 (ちょう) かわいい is beyond cute.",
   "passage": "0ef3ef0c041a0861",
   "wrong_readings": [
-   "ちょ",
-   "ちゅう",
-   "しょう"
+   "さい",
+   "だい",
+   "もう"
   ],
   "wrong_meanings": [
    "a little, a bit",
@@ -5439,9 +5439,9 @@
   "hook": "個 counts single things, 人 is a person: one single person, 個人 (こじん).",
   "passage": "be8372c1f19be937",
   "wrong_readings": [
-   "はんにん",
-   "こしん",
-   "ごじん"
+   "こにん",
+   "しじん",
+   "ろうじん"
   ],
   "wrong_meanings": [
    "woman, female",
@@ -5496,9 +5496,9 @@
   "hook": "見る (みる), look, and 上げる (あげる), raise: raise your eyes, 見上げる (みあげる).",
   "passage": "b7f8ec54a645feb5",
   "wrong_readings": [
-   "みあける",
+   "みさげる",
    "みうえげる",
-   "けんあげる"
+   "もちあげる"
   ],
   "wrong_meanings": [
    "to fly, to jump",
@@ -5536,9 +5536,9 @@
   "hook": "信じる (しんじる) is to believe, 用 is use: belief you can use, even at the bank. 信用 (しんよう).",
   "passage": "4389ea963cbfe2c3",
   "wrong_readings": [
-   "しよう",
-   "しんよ",
-   "じんよう"
+   "しんらい",
+   "しんごう",
+   "しんねん"
   ],
   "wrong_meanings": [
    "understanding, comprehension",
@@ -5600,9 +5600,9 @@
   "hook": "確か (たしか) is certain, 信 is belief: 確信 (かくしん), when you're dead sure.",
   "passage": "1e76d1bdd6eda782",
   "wrong_readings": [
-   "はいしん",
-   "かくうしん",
-   "かぐしん"
+   "かくにん",
+   "かくじつ",
+   "かくてい"
   ],
   "wrong_meanings": [
    "confidence in oneself",
@@ -5647,8 +5647,8 @@
   "hook": "表 (おもて) is the front, the side you see: 表す (あらわす) puts a meaning where it shows.",
   "passage": "19b3a335492196c2",
   "wrong_readings": [
-   "あわらす",
-   "おもわす",
+   "しめす",
+   "うつす",
    "おもてす"
   ],
   "wrong_meanings": [
@@ -5694,9 +5694,9 @@
   "hook": "The big building (館) for beautiful (美) skills (術): 美術館 (びじゅつかん), art museum.",
   "passage": "1140457ce40f14a1",
   "wrong_readings": [
-   "すいぞくかん",
-   "びしゅつかん",
-   "びじゅうつかん"
+   "としょかん",
+   "えいがかん",
+   "はくぶつかん"
   ],
   "wrong_meanings": [
    "library",
@@ -5734,9 +5734,9 @@
   "hook": "犯 is crime, 人 is person: every detective cartoon ends with 犯人 (はんにん) は… you!",
   "passage": "266e900c4d01a484",
   "wrong_readings": [
-   "こじん",
-   "ばんにん",
-   "じんぶつ"
+   "ほんにん",
+   "たにん",
+   "しょうにん"
   ],
   "wrong_meanings": [
    "victim, injured party",
@@ -5774,9 +5774,9 @@
   "hook": "There's a fire (火) in 爆: 爆発 (ばくはつ), and it all goes off.",
   "passage": "85b074ece2dd57c0",
   "wrong_readings": [
-   "はっせい",
-   "ばくうはつ",
-   "ばぐはつ"
+   "かいはつ",
+   "かっぱつ",
+   "しゅっぱつ"
   ],
   "wrong_meanings": [
    "earthquake",
@@ -5814,9 +5814,9 @@
   "hook": "作る (つくる) is to make: 人形作り (にんぎょうづくり) is doll making. After another word it's often づくり.",
   "passage": "b77d6a8ef6d9c5af",
   "wrong_readings": [
-   "つぐり",
    "さくり",
-   "つくうり"
+   "かざり",
+   "おくり"
   ],
   "wrong_meanings": [
    "playing (with)",
@@ -5897,7 +5897,7 @@
   "hook": "What's in it goes in front: 砂糖入り (さとういり), sugar in it.",
   "passage": "4c411fd225f77ec6",
   "wrong_readings": [
-   "いいり",
+   "まじり",
    "にゅうり",
    "いれり"
   ],
@@ -5937,9 +5937,9 @@
   "hook": "Doraemon's pocket is full of ひみつ道具 (ひみつどうぐ), secret tools: 道具 (どうぐ).",
   "passage": "28fa26e598f2fe5c",
   "wrong_readings": [
-   "どうろ",
-   "どぐ",
-   "どうく"
+   "かぐ",
+   "ようぐ",
+   "きぐ"
   ],
   "wrong_meanings": [
    "dictionary, lexicon",
@@ -5977,9 +5977,9 @@
   "hook": "中 (なか) is inside, 身 (み) is the body: what's in the box, 中身 (なかみ).",
   "passage": "6e1358d59f46e4ba",
   "wrong_readings": [
-   "さしみ",
-   "ながみ",
-   "よなか"
+   "ちゅうみ",
+   "なかしん",
+   "ちゅうしん"
   ],
   "wrong_meanings": [
    "wallet, purse",
@@ -6017,9 +6017,9 @@
   "hook": "The head (長) of the company, 会社 (かいしゃ): 社長 (しゃちょう).",
   "passage": "7ff432a5f44b41f2",
   "wrong_readings": [
-   "しゃかい",
-   "しゃぢょう",
-   "しゃちょ"
+   "ぶちょう",
+   "かちょう",
+   "こうちょう"
   ],
   "wrong_meanings": [
    "professor",
@@ -6057,9 +6057,9 @@
   "hook": "Rain (雨) and water (氵), all in one kanji, and no umbrella: 濡れる (ぬれる).",
   "passage": "334f8326b7c88904",
   "wrong_readings": [
-   "ぬるれる",
-   "じゅれる",
-   "ねれる"
+   "ながれる",
+   "よごれる",
+   "ゆれる"
   ],
   "wrong_meanings": [
    "to get dirty, to become dirty",
@@ -6097,9 +6097,9 @@
   "hook": "困る (こまる) is to be in trouble, 難しい (むずかしい) is hard: 困難 (こんなん), both at once.",
   "passage": "390dd86721b28fe9",
   "wrong_readings": [
-   "ごんなん",
-   "こなん",
-   "こまなん"
+   "さいなん",
+   "ひなん",
+   "そうなん"
   ],
   "wrong_meanings": [
    "danger, peril",
@@ -6138,8 +6138,8 @@
   "passage": "74309f964ddcb185",
   "wrong_readings": [
    "じょし",
-   "だんじ",
-   "たんし"
+   "だんこ",
+   "なんし"
   ],
   "wrong_meanings": [
    "girl",
@@ -6230,9 +6230,9 @@
   "hook": "植える (うえる) is to plant, 物 is thing; 動物 (どうぶつ) moves, 植物 (しょくぶつ) stays put.",
   "passage": "bea038606c5e2fa7",
   "wrong_readings": [
-   "あげもの",
-   "しょうくぶつ",
-   "しょくうぶつ"
+   "どうぶつ",
+   "こうぶつ",
+   "しょくもつ"
   ],
   "wrong_meanings": [
    "vegetable",
@@ -6270,9 +6270,9 @@
   "hook": "唯 is only, 一 is one: the only one, 唯一 (ゆいいつ).",
   "passage": "0f06e8135111e3fd",
   "wrong_readings": [
-   "いっしょう",
-   "ゆいいづ",
-   "ゆいいつう"
+   "とういつ",
+   "たんいつ",
+   "どういつ"
   ],
   "wrong_meanings": [
    "the best, great",
@@ -6311,8 +6311,8 @@
   "passage": "ca5b6ceb097be7b5",
   "wrong_readings": [
    "げんざい",
-   "たいさい",
-   "だいざい"
+   "そんざい",
+   "けんざい"
   ],
   "wrong_meanings": [
    "meeting, conference",
@@ -6401,9 +6401,9 @@
   "hook": "What is in the middle (中) between two people (亻): 仲 (なか), how they get on.",
   "passage": "71c2bb9b04896863",
   "wrong_readings": [
-   "なが",
-   "ちゅう",
-   "なかま"
+   "おき",
+   "きずな",
+   "えん"
   ],
   "wrong_meanings": [
    "head",
@@ -6441,9 +6441,9 @@
   "hook": "文化の日 (ぶんかのひ), November 3, is Culture Day, and a day off: 文化 (ぶんか).",
   "passage": "ed1561fc89aa219c",
   "wrong_readings": [
+   "へんか",
    "しんか",
-   "ぶんが",
-   "ふんか"
+   "ぶんがく"
   ],
   "wrong_meanings": [
    "history",
@@ -6481,9 +6481,9 @@
   "hook": "給 is to supply, 料 is a fee: what the company supplies you with, 給料 (きゅうりょう), pay.",
   "passage": "aa9b06ac73e92f7b",
   "wrong_readings": [
-   "きゅうしょく",
-   "きゅりょう",
-   "きゅうりょ"
+   "むりょう",
+   "ざいりょう",
+   "しりょう"
   ],
   "wrong_meanings": [
    "time",
@@ -6521,9 +6521,9 @@
   "hook": "The month (月) to come (来): 来月 (らいげつ).",
   "passage": "56b823c2435d3dc0",
   "wrong_readings": [
-   "いらい",
-   "らいけつ",
-   "らいげづ"
+   "こんげつ",
+   "せんげつ",
+   "まいつき"
   ],
   "wrong_meanings": [
    "next week",
@@ -6561,9 +6561,9 @@
   "hook": "好き (すき), like it, 嫌い (きらい), hate it: 好き嫌い (すききらい), a child and a plate of vegetables.",
   "passage": "ca679cbacdecabcc",
   "wrong_readings": [
-   "すぎきらい",
-   "すききれい",
-   "ずききらい"
+   "すきいやい",
+   "このききらい",
+   "このきいやい"
   ],
   "wrong_meanings": [
    "reserve, constraint",
@@ -6601,9 +6601,9 @@
   "hook": "下 is down: 下げる (さげる) the price, your head, or the plates off the table.",
   "passage": "7fb4db05880f7c56",
   "wrong_readings": [
-   "ざげる",
-   "かげる",
-   "したげる"
+   "なげる",
+   "にげる",
+   "あげる"
   ],
   "wrong_meanings": [
    "to go down",
@@ -6648,9 +6648,9 @@
   "hook": "Drums, lanterns, goldfish in plastic bags: お祭り (おまつり)!",
   "passage": "da1161ef94a8e216",
   "wrong_readings": [
-   "おまづり",
-   "おまつうり",
-   "おさいり"
+   "おまいり",
+   "おさいり",
+   "おいのり"
   ],
   "wrong_meanings": [
    "match, game",
@@ -6724,9 +6724,9 @@
   "hook": "栄 is to flourish, 養 has food (食) in it: 栄養 (えいよう), what makes you grow.",
   "passage": "de27871a3299b8ec",
   "wrong_readings": [
-   "えいよ",
-   "えよう",
-   "えいりょう"
+   "きゅうよう",
+   "きょうよう",
+   "ほよう"
   ],
   "wrong_meanings": [
    "price, cost",
@@ -6764,9 +6764,9 @@
   "hook": "動物 (どうぶつ) are animals, 園 is a garden: 動物園 (どうぶつえん), the zoo.",
   "passage": "ef7944e8c9af5b9c",
   "wrong_readings": [
-   "せんたくもの",
-   "どぶつえん",
-   "どうぶうつえん"
+   "しょくぶつえん",
+   "どうもつえん",
+   "しょくもつえん"
   ],
   "wrong_meanings": [
    "botanical garden",
@@ -6804,9 +6804,9 @@
   "hook": "上 is above: your 上司 (じょうし) is above you, your 部下 (ぶか) is below (下).",
   "passage": "a567deffa4ea170d",
   "wrong_readings": [
-   "としうえ",
-   "じょし",
-   "じょうじ"
+   "じょうい",
+   "じょうげ",
+   "じょうひん"
   ],
   "wrong_meanings": [
    "subordinate person",
@@ -6862,8 +6862,8 @@
   "passage": "0fc086ffc11234e6",
   "wrong_readings": [
    "しゅうい",
-   "ばんい",
-   "ふんいき"
+   "ほうい",
+   "きょうい"
   ],
   "wrong_meanings": [
    "venue",
@@ -6896,9 +6896,9 @@
   "hook": "午前 (ごぜん) is a.m.; with 中 it's any time before noon strikes: 午前中 (ごぜんちゅう).",
   "passage": "ca3e4bd61f970ded",
   "wrong_readings": [
-   "ちゅうがくせい",
-   "ごせんちゅう",
-   "ごぜんぢゅう"
+   "ごぜんなか",
+   "ごまえちゅう",
+   "ごまえなか"
   ],
   "wrong_meanings": [
    "all day long, all the day",
@@ -6953,9 +6953,9 @@
   "hook": "夫 (おっと), husband, and 婦, wife, side by side: 夫婦 (ふうふ).",
   "passage": "54855fa73aee6aa2",
   "wrong_readings": [
-   "くふう",
-   "ふふ",
-   "ふうぶ"
+   "ふじん",
+   "ふさい",
+   "しゅふ"
   ],
   "wrong_meanings": [
    "brothers and sisters",
@@ -6993,9 +6993,9 @@
   "hook": "政 is the 政 of 政治 (せいじ), politics, 府 an office: 政府 (せいふ), the government.",
   "passage": "6dbe1deee531d368",
   "wrong_readings": [
-   "せいじか",
-   "せいぶ",
-   "ぜいふ"
+   "せいじ",
+   "せいさく",
+   "せいとう"
   ],
   "wrong_meanings": [
    "company, corporation",
@@ -7033,9 +7033,9 @@
   "hook": "いつ, when, 間 (ま), a gap in time: when did that happen? いつの間にか (いつのまにか) it's dark outside.",
   "passage": "cc3dc845e0f5cfda",
   "wrong_readings": [
-   "いつうのまにか",
-   "いづのまにか",
-   "いつのうまにか"
+   "いつのかんにか",
+   "いつのあいにか",
+   "いつのけんにか"
   ],
   "wrong_meanings": [
    "since the morning",
@@ -7073,9 +7073,9 @@
   "hook": "Wind (風) coming down off the mountain (山): 嵐 (あらし), a storm.",
   "passage": "7156de64d9ce65d7",
   "wrong_readings": [
-   "あらじ",
-   "あろし",
-   "おろし"
+   "かぜ",
+   "ふぶき",
+   "きり"
   ],
   "wrong_meanings": [
    "snow, snowfall",
@@ -7114,8 +7114,8 @@
   "passage": "d4ebb996a7c2f679",
   "wrong_readings": [
    "しゅうり",
-   "がんり",
-   "しょり"
+   "しょり",
+   "りょうり"
   ],
   "wrong_meanings": [
    "explanation, exposition",
@@ -7153,9 +7153,9 @@
   "hook": "若い (わかい) is young, 者 (もの) is a person: 若者 (わかもの).",
   "passage": "4462c7683c843eea",
   "wrong_readings": [
-   "かんじゃ",
-   "わがもの",
-   "わかもうの"
+   "わかしゃ",
+   "じゃくしゃ",
+   "じゃくもの"
   ],
   "wrong_meanings": [
    "old person, senior citizen",
@@ -7246,9 +7246,9 @@
   "hook": "気 is in the air: nobody there, yet you feel somebody. 気配 (けはい).",
   "passage": "00f0b93976539627",
   "wrong_readings": [
-   "きこう",
-   "けばい",
-   "げはい"
+   "しはい",
+   "しんぱい",
+   "きくばり"
   ],
   "wrong_meanings": [
    "coldness",
@@ -7286,9 +7286,9 @@
   "hook": "焼く (やく) is to fry or grill, そば is noodles: 焼きそば (やきそば).",
   "passage": "8b81af0cd8dde481",
   "wrong_readings": [
-   "やぎそば",
-   "やきぞば",
-   "しょうきそば"
+   "たきそば",
+   "しょうきそば",
+   "ひきそば"
   ],
   "wrong_meanings": [
    "yakitori",
@@ -7307,9 +7307,9 @@
   "hook": "The school race, ribbons for １等 (いっとう), ２等 (にとう), ３等 (さんとう): first, second, third.",
   "passage": "a9220f1f22c1a61e",
   "wrong_readings": [
-   "と",
-   "どう",
-   "とん"
+   "い",
+   "きゅう",
+   "だん"
   ],
   "wrong_meanings": [
    "point, mark (in a test)",
@@ -7342,8 +7342,8 @@
   "hook": "興味 (きょうみ) is interest, 深い (ふかい) is deep: 興味深い (きょうみぶかい), and the ふ turns to ぶ.",
   "passage": "928d43b94990003f",
   "wrong_readings": [
-   "きょみぶかい",
-   "きょうみぶうかい",
+   "しゅみぶかい",
+   "いみぶかい",
    "こうみぶかい"
   ],
   "wrong_meanings": [
@@ -7435,9 +7435,9 @@
   "hook": "痛い! (いたい) you shout; for days after, it 痛む (いたむ).",
   "passage": "88c64cd4d1911f61",
   "wrong_readings": [
-   "いだむ",
+   "なやむ",
    "つうむ",
-   "いたいむ"
+   "くるしむ"
   ],
   "wrong_meanings": [
    "to move, to stir",
@@ -7482,9 +7482,9 @@
   "hook": "In the middle (中) of a dream (夢): 夢中 (むちゅう), you don't hear your name being called.",
   "passage": "0c32451f2583f87d",
   "wrong_readings": [
-   "むじゅう",
-   "むちゅ",
-   "ゆめなか"
+   "ねっちゅう",
+   "しゅうちゅう",
+   "とちゅう"
   ],
   "wrong_meanings": [
    "opposition, resistance",
@@ -7522,9 +7522,9 @@
   "hook": "恐い (こわい), scary, in one kanji with a heart (心) under it: 恐れる (おそれる), to fear.",
   "passage": "f89d824e54710d04",
   "wrong_readings": [
-   "おぞれる",
    "こわれる",
-   "きょうれる"
+   "きょうれる",
+   "おぼれる"
   ],
   "wrong_meanings": [
    "to forget, to forget about",
@@ -7562,9 +7562,9 @@
   "hook": "許す (ゆるす) is to allow, 可 is the \"OK\" stamp: 許可 (きょか), permission.",
   "passage": "4b14b9fbeb8e67b8",
   "wrong_readings": [
-   "きょうか",
-   "きょが",
-   "ぎょか"
+   "ふか",
+   "にんか",
+   "ごか"
   ],
   "wrong_meanings": [
    "reservation, appointment",
@@ -7603,8 +7603,8 @@
   "passage": "ed26ecd5656e8399",
   "wrong_readings": [
    "しんちょう",
-   "きぢょう",
-   "きちょ"
+   "そんちょう",
+   "きじゅう"
   ],
   "wrong_meanings": [
    "famous, well-known",
@@ -7642,9 +7642,9 @@
   "hook": "Where the silver (銀) goes (行): 銀行 (ぎんこう), the bank.",
   "passage": "a5ef6dd5ced3df63",
   "wrong_readings": [
-   "じっこう",
-   "ぎんごう",
-   "ぎんこ"
+   "りょこう",
+   "ひこう",
+   "じっこう"
   ],
   "wrong_meanings": [
    "hospital, clinic",
@@ -7682,9 +7682,9 @@
   "hook": "In the time (間) it takes to say あっ: あっという間に (あっというまに), gone.",
   "passage": "9c26f3fd8f23d70c",
   "wrong_readings": [
-   "あというまに",
-   "あっとういうまに",
-   "あっどいうまに"
+   "あっというかんに",
+   "あっというけんに",
+   "あっというあいだに"
   ],
   "wrong_meanings": [
    "first, ahead of the others",
@@ -7739,9 +7739,9 @@
   "hook": "The grain (禾) goes into the house (家): 稼ぐ (かせぐ), to earn.",
   "passage": "d21f8d33b8122715",
   "wrong_readings": [
-   "かぜぐ",
-   "がせぐ",
-   "かさぐ"
+   "かぐ",
+   "ふせぐ",
+   "かしぐ"
   ],
   "wrong_meanings": [
    "to borrow, to rent",
@@ -7780,8 +7780,8 @@
   "passage": "34ba87734507a254",
   "wrong_readings": [
    "メカガミ",
-   "メカネ",
-   "マガネ"
+   "メグスリ",
+   "テカガミ"
   ],
   "wrong_meanings": [
    "hat, cap",
@@ -7819,9 +7819,9 @@
   "hook": "Midori, the melon liqueur, is as green as its name: 緑 (みどり).",
   "passage": "3533f33ed03b79ab",
   "wrong_readings": [
-   "みどうり",
-   "みとり",
-   "りょく"
+   "あお",
+   "むらさき",
+   "べに"
   ],
   "wrong_meanings": [
    "blue, azure",
@@ -7895,9 +7895,9 @@
   "hook": "The つつ of つつむ goes round and round, like the paper: 包む (つつむ), to wrap.",
   "passage": "9ef60dbed08461c9",
   "wrong_readings": [
-   "つづむ",
-   "づつむ",
-   "つつうむ"
+   "つかむ",
+   "たたむ",
+   "ほうむ"
   ],
   "wrong_meanings": [
    "to carry, to transport",
@@ -7952,9 +7952,9 @@
   "hook": "At the airport it's your bag, at the clinic it's you: 検査 (けんさ), someone checks.",
   "passage": "1aa489166b451514",
   "wrong_readings": [
-   "けんざ",
-   "げんさ",
-   "けんしゃ"
+   "ちょうさ",
+   "そうさ",
+   "しんさ"
   ],
   "wrong_meanings": [
    "(medical) treatment",
@@ -7992,9 +7992,9 @@
   "hook": "運ぶ (はこぶ) is to carry: 運 (うん) is what life carries to your door, good or bad.",
   "passage": "bc97fa1818fb5be9",
   "wrong_readings": [
-   "ゆん",
-   "おん",
-   "はこ"
+   "えん",
+   "ふく",
+   "めい"
   ],
   "wrong_meanings": [
    "head",
@@ -8032,9 +8032,9 @@
   "hook": "真っ (まっ) turns a colour all the way up: 真っ赤 (まっか), as red as red gets.",
   "passage": "7e6d735641fab426",
   "wrong_readings": [
-   "しんけん",
-   "まか",
-   "まっが"
+   "まっさお",
+   "まっくろ",
+   "まっしろ"
   ],
   "wrong_meanings": [
    "deep blue, bright blue",
@@ -8108,9 +8108,9 @@
   "hook": "肉 (にく) is meat: 筋肉 (きんにく), the meat you build at the gym.",
   "passage": "6dbad61fd7c8c140",
   "wrong_readings": [
-   "とりにく",
-   "きんにぐ",
-   "ぎんにく"
+   "ぎゅうにく",
+   "ぶたにく",
+   "ひにく"
   ],
   "wrong_meanings": [
    "self-confidence",
@@ -8148,9 +8148,9 @@
   "hook": "天気 (てんき) is what you check in the morning; 気候 (きこう) is what you check before you move there.",
   "passage": "300e20cacefae5f8",
   "wrong_readings": [
-   "けはい",
-   "きごう",
-   "きこ"
+   "きおん",
+   "きしょう",
+   "きあつ"
   ],
   "wrong_meanings": [
    "weather",
@@ -8232,8 +8232,8 @@
   "passage": "fd9f76973b3cebbc",
   "wrong_readings": [
    "かいし",
-   "かいざい",
-   "がいさい"
+   "かいかい",
+   "かいてん"
   ],
   "wrong_meanings": [
    "putting off to later",
@@ -8271,9 +8271,9 @@
   "hook": "食 is food, 材 is material: what the meal is built from, 食材 (しょくざい).",
   "passage": "41ca8d558a44bab6",
   "wrong_readings": [
-   "きゅうしょく",
-   "しょうくざい",
-   "しょくうざい"
+   "しょくひん",
+   "しょくどう",
+   "しょくよく"
   ],
   "wrong_meanings": [
    "dish, cooking",
@@ -8311,9 +8311,9 @@
   "hook": "Strength (力) and a mouth (口): one more helper to feed. 加える (くわえる), to add.",
   "passage": "03c6d6b3a90d159c",
   "wrong_readings": [
-   "ぐわえる",
    "かえる",
-   "くばえる"
+   "ふえる",
+   "あたえる"
   ],
   "wrong_meanings": [
    "to join, to be added",
@@ -8358,9 +8358,9 @@
   "hook": "House (家) and garden (庭): 家庭 (かてい), home and the life in it.",
   "passage": "9f0ada65125c603e",
   "wrong_readings": [
-   "さっか",
-   "かでい",
-   "がてい"
+   "かぞく",
+   "かじ",
+   "かぐ"
   ],
   "wrong_meanings": [
    "health",
@@ -8411,9 +8411,9 @@
   "hook": "Outside (外) the sea (海) that is all around Japan: a trip, 旅行 (りょこう), there is 海外旅行 (かいがいりょこう).",
   "passage": "73c0209fa3572cc7",
   "wrong_readings": [
-   "かいかいりょこう",
-   "かいがいりょうこう",
-   "かいがいりょごう"
+   "かいがいりょぎょう",
+   "かいそとりょこう",
+   "かいそとりょぎょう"
   ],
   "wrong_meanings": [
    "trip within the country",
@@ -8451,9 +8451,9 @@
   "hook": "Beer up to the brim, and then one drop more: 溢れる (あふれる).",
   "passage": "db4ac4b45fec5ccb",
   "wrong_readings": [
-   "あふうれる",
    "いつれる",
-   "おふれる"
+   "ながれる",
+   "あばれる"
   ],
   "wrong_meanings": [
    "to fall over, to collapse",
@@ -8563,9 +8563,9 @@
   "hook": "無 is not, 視 is look: they won't even look at you. 無視 (むし), ignoring.",
   "passage": "3e65672d3fff6180",
   "wrong_readings": [
-   "しかい",
-   "むじ",
-   "しせん"
+   "むり",
+   "むだ",
+   "むけん"
   ],
   "wrong_meanings": [
    "worry, concern",
@@ -8603,9 +8603,9 @@
   "hook": "地 is land, 方 is side: over on that side of the land, 地方 (ちほう), a region.",
   "passage": "7c356b3b7cea3bb8",
   "wrong_readings": [
-   "じごく",
-   "ちぼう",
-   "ちほ"
+   "じほう",
+   "ちがた",
+   "じがた"
   ],
   "wrong_meanings": [
    "island",
@@ -8643,9 +8643,9 @@
   "hook": "Apples, chickens and crocodiles all have one: 皮 (かわ), skin.",
   "passage": "93a6c5e31b37a816",
   "wrong_readings": [
-   "がわ",
-   "ひ",
-   "はだ"
+   "ほね",
+   "はだ",
+   "にく"
   ],
   "wrong_meanings": [
    "foot, leg",
@@ -8683,9 +8683,9 @@
   "hook": "休む (やすむ) is to rest: 休憩 (きゅうけい) is the ten minutes of it you get at work.",
   "passage": "47e5fc5908a1a56d",
   "wrong_readings": [
+   "きゅうじつ",
    "きゅうか",
-   "きゅけい",
-   "きゅうげい"
+   "きゅうそく"
   ],
   "wrong_meanings": [
    "distance, range",
@@ -8723,9 +8723,9 @@
   "hook": "The 値段 (ねだん) on its best behaviour, in catalogues and on the news: 価格 (かかく), price.",
   "passage": "f118fcd4972fa7eb",
   "wrong_readings": [
-   "ひょうか",
-   "かがく",
-   "かかぐ"
+   "せいかく",
+   "ごうかく",
+   "しかく"
   ],
   "wrong_meanings": [
    "worth",
@@ -8812,9 +8812,9 @@
   "hook": "一 is one, 生 is life: you get one, 一生 (いっしょう).",
   "passage": "c20f0f0553404765",
   "wrong_readings": [
-   "ゆいいつ",
-   "いしょう",
-   "いっじょう"
+   "いちせい",
+   "いっしゅん",
+   "いっしゅう"
   ],
   "wrong_meanings": [
    "every day, daily",
@@ -8888,9 +8888,9 @@
   "hook": "残念 (ざんねん), too bad! With ながら it opens the bad news: 残念ながら (ざんねんながら), unfortunately.",
   "passage": "2cae8cbb235e8a5a",
   "wrong_readings": [
+   "だんねんながら",
    "さんねんながら",
-   "ざんねんなから",
-   "ざんねながら"
+   "しんねんながら"
   ],
   "wrong_meanings": [
    "in the end, after all",
@@ -8928,9 +8928,9 @@
   "hook": "会社 (かいしゃ), a company, turned round: 社会 (しゃかい), the whole of society.",
   "passage": "0f50daac3a4360c7",
   "wrong_readings": [
-   "じんじゃ",
-   "しゃがい",
-   "じゃかい"
+   "かいしゃ",
+   "きょうかい",
+   "しゃがい"
   ],
   "wrong_meanings": [
    "company",
@@ -8998,9 +8998,9 @@
   "hook": "この is this, 後 (あと) is after: この後 (このあと), what's next?",
   "passage": "39544da586356439",
   "wrong_readings": [
-   "ちょくご",
-   "このうあと",
-   "このあど"
+   "このまえ",
+   "このうしろ",
+   "このさき"
   ],
   "wrong_meanings": [
    "the other day, last time",
@@ -9039,8 +9039,8 @@
   "passage": "9d87dd64e2683f5b",
   "wrong_readings": [
    "そふ",
-   "おし",
-   "ちち"
+   "おば",
+   "いとこ"
   ],
   "wrong_meanings": [
    "aunt",

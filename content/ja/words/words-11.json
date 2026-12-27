@@ -9,8 +9,8 @@
   "passage": "29a85c031f90c3fe",
   "wrong_readings": [
    "しんじる",
-   "がんじる",
-   "ぞんじる"
+   "えんじる",
+   "とじる"
   ],
   "wrong_meanings": [
    "to believe, to believe in",
@@ -55,9 +55,9 @@
   "hook": "かえる is also a frog, so people carry a little frog charm to get home safe: 帰る (かえる).",
   "passage": "5f69d6f311cdc083",
   "wrong_readings": [
-   "がえる",
    "もどる",
-   "かわる"
+   "とまる",
+   "まわる"
   ],
   "wrong_meanings": [
    "to be given back (of a thing)",
@@ -175,8 +175,8 @@
   "passage": "9f7102bb643bbdf8",
   "wrong_readings": [
    "かんじる",
-   "じんじる",
-   "ぞんじる"
+   "えんじる",
+   "つうじる"
   ],
   "wrong_meanings": [
    "to doubt, to distrust",
@@ -214,9 +214,9 @@
   "hook": "Count from two days to ten, ふつか, みっか, よっか… とおか: each one ends in 日 (か).",
   "passage": "5536a14b9b407605",
   "wrong_readings": [
-   "がつ",
-   "しゅう",
-   "かん"
+   "じ",
+   "ど",
+   "わ"
   ],
   "wrong_meanings": [
    "week",
@@ -269,7 +269,7 @@
   "wrong_readings": [
    "ひらく",
    "からく",
-   "つく"
+   "うく"
   ],
   "wrong_meanings": [
    "to open (of a door, a shop)",
@@ -356,9 +356,9 @@
   "hook": "毎日 (まいにち) is every day. Change the day for a year, 年 (とし): 毎年 (まいとし).",
   "passage": "38a4906071ebabfe",
   "wrong_readings": [
-   "まいどし",
-   "まいどき",
-   "まいにち"
+   "まいにち",
+   "まいつき",
+   "まいしゅう"
   ],
   "wrong_meanings": [
    "every day, daily",
@@ -396,9 +396,9 @@
   "hook": "去 is to go away, as in 過去 (かこ), the past: the year that has gone, 去年 (きょねん).",
   "passage": "765199fa20f7d971",
   "wrong_readings": [
-   "きょうねん",
-   "ぎょねん",
-   "さくねん"
+   "らいねん",
+   "さくねん",
+   "まいねん"
   ],
   "wrong_meanings": [
    "this year",
@@ -438,7 +438,7 @@
   "wrong_readings": [
    "しょせつ",
    "しょうぜつ",
-   "こせつ"
+   "しょぜつ"
   ],
   "wrong_meanings": [
    "diary, journal",
@@ -476,8 +476,9 @@
   "hook": "気持ち (きもち) feeling + いい good: the first minute in a hot bath, 気持ちいい (きもちいい).",
   "passage": "8161d83186cf364e",
   "wrong_readings": [
-   "ぎもちいい",
-   "きもうちいい"
+   "けもちいい",
+   "きまちいい",
+   "けまちいい"
   ],
   "wrong_meanings": [
    "attractive, good-looking",
@@ -516,8 +517,8 @@
   "passage": "159590945770524c",
   "wrong_readings": [
    "もんだい",
-   "しゅうくだい",
-   "しゅくうだい"
+   "わだい",
+   "かだい"
   ],
   "wrong_meanings": [
    "work, job",
@@ -555,9 +556,9 @@
   "hook": "A rice field 田 and a hut 舎, and not much else: 田舎 (いなか), the countryside.",
   "passage": "a7715ea9ff036925",
   "wrong_readings": [
-   "いなが",
-   "いなや",
-   "たしゃ"
+   "たしゃ",
+   "たなか",
+   "こきょう"
   ],
   "wrong_meanings": [
    "city",
@@ -612,9 +613,9 @@
   "hook": "飛 fly + 行 go + 機 machine: the machine that goes flying, 飛行機 (ひこうき).",
   "passage": "2b58af7390e73b5b",
   "wrong_readings": [
-   "ひごうき",
-   "ひこき",
-   "ひぎょうき"
+   "ひぎょうき",
+   "とこうき",
+   "とぎょうき"
   ],
   "wrong_meanings": [
    "train, electric train",
@@ -686,9 +687,9 @@
   "hook": "おに is an ogre. Hold the に longer and it's your big brother: お兄ちゃん (おにいちゃん).",
   "passage": "a0386dffef088f58",
   "wrong_readings": [
-   "おにちゃん",
    "おねえちゃん",
-   "おあにちゃん"
+   "おとうちゃん",
+   "おばあちゃん"
   ],
   "wrong_meanings": [
    "older sister",
@@ -726,9 +727,9 @@
   "hook": "子 child + 育て raising: 子育て (こそだて) is what parents do all day. The verb is 育てる (そだてる).",
   "passage": "b62221673b1e170b",
   "wrong_readings": [
-   "たてる",
-   "そたてる",
-   "ぞだてる"
+   "あわてる",
+   "すてる",
+   "いくてる"
   ],
   "wrong_meanings": [
    "to grow up",
@@ -773,9 +774,9 @@
   "hook": "近 near + 所 place, as in 場所 (ばしょ): the places near home, 近所 (きんじょ).",
   "passage": "0f1609c638d041e7",
   "wrong_readings": [
+   "ちかじょ",
    "きんしょ",
-   "ぎんじょ",
-   "ちかじょ"
+   "ちかしょ"
   ],
   "wrong_meanings": [
    "the countryside",
@@ -821,8 +822,8 @@
   "passage": "6475252336e408ab",
   "wrong_readings": [
    "いちび",
-   "いにち",
-   "いちにぢ"
+   "いちか",
+   "ひとか"
   ],
   "wrong_meanings": [
    "one week",
@@ -867,9 +868,9 @@
   "hook": "本 is a tree 木 with a line across its root, 基 is a base. Start down there: 基本 (きほん), the basics.",
   "passage": "44492494ebaa4d40",
   "wrong_readings": [
+   "きもと",
    "もとほん",
-   "きぼん",
-   "ぎほん"
+   "もともと"
   ],
   "wrong_meanings": [
    "(practical) application",
@@ -907,9 +908,9 @@
   "hook": "医 medicine + 者 person: 医者 (いしゃ). With a tooth in front, 歯医者 (はいしゃ), it's the dentist.",
   "passage": "2d862819de56d16b",
   "wrong_readings": [
-   "いじゃ",
-   "いもの",
-   "いっしゃ"
+   "きしゃ",
+   "がくしゃ",
+   "かんじゃ"
   ],
   "wrong_meanings": [
    "patient (in a hospital)",
@@ -948,8 +949,8 @@
   "passage": "aecfe0024ff86c9a",
   "wrong_readings": [
    "たりる",
-   "がりる",
-   "おりる"
+   "おりる",
+   "しゃくりる"
   ],
   "wrong_meanings": [
    "to lend",
@@ -994,9 +995,9 @@
   "hook": "努 has 力, strength, at the bottom, and then comes 力 again: strength twice over, 努力 (どりょく), effort.",
   "passage": "abf4549ec8341fa3",
   "wrong_readings": [
-   "ぜんりょく",
-   "どりょうく",
-   "どりょぐ"
+   "のうりょく",
+   "きょうりょく",
+   "ぜんりょく"
   ],
   "wrong_meanings": [
    "cooperation, collaboration",
@@ -1034,9 +1035,9 @@
   "hook": "A face in the crowd, there and gone: 見かける (みかける), you happened to see it.",
   "passage": "d79f628f4bfc3da7",
   "wrong_readings": [
-   "めかける",
-   "みがける",
-   "けんかける"
+   "でかける",
+   "けんかける",
+   "めかける"
   ],
   "wrong_meanings": [
    "to find",
@@ -1123,9 +1124,9 @@
   "hook": "間 (ま) a gap + 違う (ちがう) to differ: a gap between you and the right answer, 間違う (まちがう).",
   "passage": "35361cb626f54bf7",
   "wrong_readings": [
-   "まにあう",
-   "まぢがう",
-   "まちかう"
+   "かんちがう",
+   "あいちがう",
+   "けんちがう"
   ],
   "wrong_meanings": [
    "to match, to be a fit",
@@ -1172,7 +1173,7 @@
   "wrong_readings": [
    "つよい",
    "わかい",
-   "ゆるい"
+   "じゃくい"
   ],
   "wrong_meanings": [
    "strong, good at",
@@ -1210,9 +1211,9 @@
   "hook": "日本 (にほん) Japan + 語 (ご) language: 日本語 (にほんご). 中国 (ちゅうごく) + 語 is Chinese.",
   "passage": "714be93e5e3648e6",
   "wrong_readings": [
+   "にちほんご",
    "にほんこ",
-   "にぼんご",
-   "にちほんご"
+   "にちほんこ"
   ],
   "wrong_meanings": [
    "English (language)",
@@ -1267,9 +1268,9 @@
   "hook": "In a timetable 発 marks when the train leaves. 出 out + 発: 出発 (しゅっぱつ), off we go!",
   "passage": "e17803f839537e24",
   "wrong_readings": [
-   "しゅぱつ",
-   "しゅつはつ",
-   "でぱつ"
+   "しゅっぱん",
+   "しゅっちょう",
+   "しゅつはつ"
   ],
   "wrong_meanings": [
    "arrival",
@@ -1307,9 +1308,9 @@
   "hook": "敬語 (けいご) is the polite language you keep for people you respect: 尊敬 (そんけい).",
   "passage": "72c331bf76a3d91d",
   "wrong_readings": [
-   "そんげい",
-   "ぞんけい",
-   "そうけい"
+   "そんきょう",
+   "そんちょう",
+   "そんだい"
   ],
   "wrong_meanings": [
    "trust",
@@ -1480,8 +1481,8 @@
   "passage": "b28ac9b9909421fa",
   "wrong_readings": [
    "たんな",
-   "だな",
-   "だんなん"
+   "だんだ",
+   "たんだ"
   ],
   "wrong_meanings": [
    "wife",
@@ -1532,9 +1533,9 @@
   "hook": "男 (おとこ) man + の + 子 (こ) child: 男の子 (おとこのこ), a boy. With 女 (おんな) it's a girl.",
   "passage": "42fee287a4b0071a",
   "wrong_readings": [
-   "おとこのし",
-   "おどこのこ",
-   "おとうこのこ"
+   "おんなのこ",
+   "だんのこ",
+   "おとこのし"
   ],
   "wrong_meanings": [
    "girl",
@@ -1572,9 +1573,9 @@
   "hook": "休み (やすみ) is rest: a day of it, or the night's rest you wish somebody at bedtime, お休み (おやすみ).",
   "passage": "9adb72323e4f4681",
   "wrong_readings": [
-   "なつやすみ",
-   "おやずみ",
-   "おやすうみ"
+   "おなやみ",
+   "おきゅうみ",
+   "おたのしみ"
   ],
   "wrong_meanings": [
    "work, job",
@@ -1612,9 +1613,9 @@
   "hook": "野 field + 球 ball: the ball game out in the field, 野球 (やきゅう).",
   "passage": "1b456c64769f2fa4",
   "wrong_readings": [
-   "やぎゅう",
-   "やきゅ",
-   "のきゅう"
+   "のきゅう",
+   "ちきゅう",
+   "でんきゅう"
   ],
   "wrong_meanings": [
    "table tennis, ping-pong",
@@ -1652,9 +1653,9 @@
   "hook": "戦う (たたかう) to fight + 争う (あらそう) to compete: fighting twice over, 戦争 (せんそう), war.",
   "passage": "3bc4e73e97dcb09a",
   "wrong_readings": [
-   "せんぞう",
-   "せんそ",
-   "せんしょう"
+   "せんとう",
+   "きょうそう",
+   "ろんそう"
   ],
   "wrong_meanings": [
    "competition, contest",
@@ -1692,9 +1693,9 @@
   "hook": "習 has wings, 羽, for its upper half: a young bird having flying lessons, 習う (ならう).",
   "passage": "786b3e6c12106110",
   "wrong_readings": [
-   "みならう",
-   "はらう",
-   "うしなう"
+   "わらう",
+   "あらう",
+   "しゅうう"
   ],
   "wrong_meanings": [
    "to teach",
@@ -1745,9 +1746,9 @@
   "hook": "New 靴 (くつ), sore heels: the left one cuts, the right one cuts.",
   "passage": "9e67bed99f39cdba",
   "wrong_readings": [
-   "くず",
-   "ぐつ",
-   "かわ"
+   "かばん",
+   "かさ",
+   "ふく"
   ],
   "wrong_meanings": [
    "socks",
@@ -1846,8 +1847,8 @@
   "passage": "c9022b5672f12b0c",
   "wrong_readings": [
    "おかあさん",
-   "おどうさん",
-   "おとさん"
+   "おにいさん",
+   "おじいさん"
   ],
   "wrong_meanings": [
    "mother, mom",
@@ -1886,8 +1887,8 @@
   "passage": "a9dac12f39c0e2b6",
   "wrong_readings": [
    "こんや",
-   "けざ",
-   "げさ"
+   "まいあさ",
+   "いまあさ"
   ],
   "wrong_meanings": [
    "yesterday",
@@ -1925,9 +1926,9 @@
   "hook": "疲れ (つかれ) is tiredness, politely wrapped in お and 様 (さま): you must be tired, so thank you.",
   "passage": "60f9821eb55323ee",
   "wrong_readings": [
-   "おつうかれさま",
-   "おづかれさま",
-   "おつがれさま"
+   "おひれさま",
+   "おつかれよう",
+   "おひれよう"
   ],
   "wrong_meanings": [
    "thank you (for the meal)",
@@ -1965,9 +1966,9 @@
   "hook": "First fill your 腹 (はら), your belly; then 払う (はらう), pay.",
   "passage": "44502b9a61810ae4",
   "wrong_readings": [
-   "ならう",
-   "ばらう",
-   "あらう"
+   "ひろう",
+   "あらう",
+   "わらう"
   ],
   "wrong_meanings": [
    "to wash, to cleanse",
@@ -2022,9 +2023,9 @@
   "hook": "高 high + 校 school, and both of them say こう: 高校 (こうこう).",
   "passage": "3dc3dcb120c06d64",
   "wrong_readings": [
-   "こうか",
-   "ここう",
-   "こうごう"
+   "がっこう",
+   "とうこう",
+   "てんこう"
   ],
   "wrong_meanings": [
    "junior high school",
@@ -2062,9 +2063,9 @@
   "hook": "全 all + 力 strength, the りょく of 努力 (どりょく): nothing held back, 全力 (ぜんりょく).",
   "passage": "7e92fa2b583bc484",
   "wrong_readings": [
+   "のうりょく",
    "どりょく",
-   "ぜんりょうく",
-   "ぜんりょぐ"
+   "たいりょく"
   ],
   "wrong_meanings": [
    "both hands, both arms",
@@ -2102,9 +2103,9 @@
   "hook": "With enough 暇 (ひま) you could walk right across the ヒマラヤ, the Himalayas.",
   "passage": "3ce0d4702b0d2096",
   "wrong_readings": [
-   "びま",
-   "ひめ",
-   "いま"
+   "ひる",
+   "よか",
+   "あき"
   ],
   "wrong_meanings": [
    "place, location",
@@ -2227,8 +2228,8 @@
   "hook": "外 outside + 出 go out: shoes on and out of the door, 外出 (がいしゅつ).",
   "passage": "5f2dbe9d9a8966e9",
   "wrong_readings": [
-   "がいじゅつ",
-   "がいしゅうつ",
+   "がいしょく",
+   "がいこく",
    "げしゅつ"
   ],
   "wrong_meanings": [
@@ -2303,9 +2304,9 @@
   "hook": "対 against + 策 a plan: what you do against the heat is 暑さ対策 (あつさたいさく).",
   "passage": "4712ce1fc6831229",
   "wrong_readings": [
-   "たいおう",
-   "たいざく",
-   "たいさぐ"
+   "せいさく",
+   "ついさく",
+   "しさく"
   ],
   "wrong_meanings": [
    "problem, question (in a test)",
@@ -2324,9 +2325,9 @@
   "hook": "休 rest + 日 day, and the day is じつ here: 休日 (きゅうじつ), a day for resting.",
   "passage": "7d8c01924044b8be",
   "wrong_readings": [
-   "れんきゅう",
-   "きゅじつ",
-   "きゅうしつ"
+   "へいじつ",
+   "さいじつ",
+   "しゅくじつ"
   ],
   "wrong_meanings": [
    "weekday",
@@ -2431,8 +2432,8 @@
   "passage": "ecb625344b777cfd",
   "wrong_readings": [
    "ふそく",
-   "まんぞうく",
-   "まんそく"
+   "えんそく",
+   "ほそく"
   ],
   "wrong_meanings": [
    "thanks, gratitude",
@@ -2471,8 +2472,8 @@
   "passage": "197d4618ed452550",
   "wrong_readings": [
    "さむい",
-   "ねるい",
-   "ぬるい"
+   "みんい",
+   "だるい"
   ],
   "wrong_meanings": [
    "cold (of weather)",
@@ -2511,8 +2512,8 @@
   "passage": "b3fa1ef5bb7a03c6",
   "wrong_readings": [
    "にほんにん",
-   "にぼんじん",
-   "にほうんじん"
+   "にちほんじん",
+   "にちほんにん"
   ],
   "wrong_meanings": [
    "Japanese (language)",
@@ -2531,9 +2532,9 @@
   "hook": "話 talk + 題 topic, the だい of 宿題 (しゅくだい): what the talk is about, 話題 (わだい).",
   "passage": "6ded2ee3c9d0c925",
   "wrong_readings": [
-   "わたい",
-   "わだん",
-   "はなだい"
+   "かだい",
+   "しゅくだい",
+   "もんだい"
   ],
   "wrong_meanings": [
    "plan, project",
@@ -2588,9 +2589,9 @@
   "hook": "The ちゃ of お茶 (おちゃ) is the 'cha' of chai: the same word, but no milk in this one.",
   "passage": "72b1675fe1d302e5",
   "wrong_readings": [
-   "おぢゃ",
+   "おさ",
    "おゆ",
-   "おちょ"
+   "おす"
   ],
   "wrong_meanings": [
    "water",
@@ -2662,8 +2663,8 @@
   "hook": "小 small + 学生 (がくせい) student: 小学生 (しょうがくせい), the small ones with the big school bags.",
   "passage": "5a2785ddaa474494",
   "wrong_readings": [
-   "しょがくせい",
-   "しょうかくせい",
+   "ちゅうがくせい",
+   "だいがくせい",
    "こがくせい"
   ],
   "wrong_meanings": [
@@ -2703,8 +2704,8 @@
   "passage": "52c42e073a5e28e0",
   "wrong_readings": [
    "はらう",
-   "ならう",
-   "わらう"
+   "ひろう",
+   "ぬう"
   ],
   "wrong_meanings": [
    "to give, to raise, lift",
@@ -2743,8 +2744,8 @@
   "passage": "d9128950e3c80b69",
   "wrong_readings": [
    "かんどう",
-   "かんじゃ",
-   "がんしゃ"
+   "かんしん",
+   "かんそう"
   ],
   "wrong_meanings": [
    "apology",
@@ -2782,9 +2783,9 @@
   "hook": "'イッキ! イッキ!' they shout, and the glass is emptied in one go: 一気に (いっきに).",
   "passage": "71028d61bf6ca198",
   "wrong_readings": [
-   "いきに",
-   "いっぎに",
-   "いちきに"
+   "ひときに",
+   "いっけに",
+   "ひとけに"
   ],
   "wrong_meanings": [
    "together (with)",
@@ -2839,8 +2840,8 @@
   "hook": "主 master + 人 person: master of the house, or of the dog. A wife may say it of her husband: 主人 (しゅじん).",
   "passage": "ddc8d33a4becfcee",
   "wrong_readings": [
-   "しゅうじん",
-   "しゅしん",
+   "ゆうじん",
+   "ろうじん",
    "しゅにん"
   ],
   "wrong_meanings": [
@@ -2892,9 +2893,9 @@
   "hook": "The sun 日 beside the blue 青 makes 晴: 晴れる (はれる), the sky clears.",
   "passage": "68553832db49dafc",
   "wrong_readings": [
-   "ばれる",
-   "はなれる",
-   "あれる"
+   "ぬれる",
+   "せいれる",
+   "かれる"
   ],
   "wrong_meanings": [
    "to get cloudy, to cloud over",
@@ -2932,9 +2933,9 @@
   "hook": "先 earlier + 日 day, read じつ as in 休日 (きゅうじつ): a day a little earlier, 先日 (せんじつ).",
   "passage": "8572f435ae1ca6eb",
   "wrong_readings": [
-   "せんしゅう",
-   "せんしつ",
-   "せんじづ"
+   "ぜんじつ",
+   "せんにち",
+   "ぜんにち"
   ],
   "wrong_meanings": [
    "yesterday",
@@ -2985,9 +2986,9 @@
   "hook": "離 is in 離れる (はなれる), to get away: 距離 (きょり) is how far away you are.",
   "passage": "b27e6d181051ae47",
   "wrong_readings": [
-   "きょうり",
-   "ぎょり",
-   "きり"
+   "ぶんり",
+   "かくり",
+   "きょひ"
   ],
   "wrong_meanings": [
    "weight",
@@ -3061,9 +3062,9 @@
   "hook": "我が (わが), 'my' the way a king says it, + 家 (や) house: 我が家 (わがや), where I'm the king.",
   "passage": "0817dec699e65e79",
   "wrong_readings": [
-   "わかや",
-   "わがか",
-   "われがや"
+   "われがや",
+   "わがけ",
+   "われがけ"
   ],
   "wrong_meanings": [
    "school",
@@ -3101,9 +3102,9 @@
   "hook": "夕 evening, as in 夕方 (ゆうがた), + 飯 meal: 夕飯 (ゆうはん), dinner.",
   "passage": "ef9c1724a758d884",
   "wrong_readings": [
-   "ゆはん",
-   "ゆうばん",
-   "よはん"
+   "せきはん",
+   "あさはん",
+   "ばんはん"
   ],
   "wrong_meanings": [
    "breakfast",
@@ -3158,9 +3159,9 @@
   "hook": "あの that, over there, + 人 (ひと) person: not beside me, not beside you, あの人 (あのひと).",
   "passage": "7084e7a1d5e8c212",
   "wrong_readings": [
-   "あのにん",
    "あのじん",
-   "あのびと"
+   "あのにん",
+   "あのこ"
   ],
   "wrong_meanings": [
    "this person",
@@ -3180,8 +3181,8 @@
   "passage": "7267633e2c049225",
   "wrong_readings": [
    "なおす",
-   "いたす",
-   "ゆす"
+   "ゆす",
+   "ひやす"
   ],
   "wrong_meanings": [
    "to change, to alter",
@@ -3219,9 +3220,9 @@
   "hook": "今年 (ことし) is this year. Take away the こ and you have 年 (とし).",
   "passage": "fece3d0369950421",
   "wrong_readings": [
-   "とじ",
-   "どし",
-   "とき"
+   "つき",
+   "しゅう",
+   "ひ"
   ],
   "wrong_meanings": [
    "name",
@@ -3276,9 +3277,9 @@
   "hook": "感 feel + 動 move: what you feel when something moves you, 感動 (かんどう).",
   "passage": "cc26448a9ea57ffc",
   "wrong_readings": [
-   "かんしゃ",
-   "かんとう",
-   "かんど"
+   "うんどう",
+   "いどう",
+   "かつどう"
   ],
   "wrong_meanings": [
    "worry, concern",
@@ -3316,9 +3317,9 @@
   "hook": "Noodles tonight: 今夜 (こんや), ラーメン屋 (ラーメンや). It rhymes.",
   "passage": "e05d42b737ab6288",
   "wrong_readings": [
-   "けさ",
-   "ごんや",
-   "こんご"
+   "こんばん",
+   "こんしゅう",
+   "こんど"
   ],
   "wrong_meanings": [
    "tomorrow",
@@ -3369,8 +3370,8 @@
   "hook": "当 is in 当たる (あたる), to hit. 相当 (そうとう): that's quite a hit.",
   "passage": "ac62204042dd83db",
   "wrong_readings": [
-   "そとう",
-   "そうどう",
+   "てきとう",
+   "ほんとう",
    "あいとう"
   ],
   "wrong_meanings": [
@@ -3422,9 +3423,9 @@
   "hook": "Drop a keg on your foot: 怪我 (けが), an injury.",
   "passage": "cd50c9cd17d83971",
   "wrong_readings": [
-   "けか",
-   "げが",
-   "かいが"
+   "かいが",
+   "かいわれ",
+   "けわれ"
   ],
   "wrong_meanings": [
    "illness, disease",
@@ -3479,9 +3480,9 @@
   "hook": "A chicken is a にわとり: にわ, garden, + とり, bird. There it is, scratching about in your 庭 (にわ).",
   "passage": "f28363ce526631a0",
   "wrong_readings": [
-   "いわ",
-   "にば",
-   "うら"
+   "みせ",
+   "いけ",
+   "まど"
   ],
   "wrong_meanings": [
    "kitchen",
@@ -3519,9 +3520,9 @@
   "hook": "自 one's own + 宅 home, as in 帰宅 (きたく), going home: 自宅 (じたく).",
   "passage": "d1cbc94243305092",
   "wrong_readings": [
-   "じたい",
-   "じだく",
-   "じたぐ"
+   "きたく",
+   "じゅうたく",
+   "しゃたく"
   ],
   "wrong_meanings": [
    "university, college",
@@ -3559,8 +3560,8 @@
   "hook": "実は (じつは), 'actually…', is how a confession starts: 実 (じつ) is the truth.",
   "passage": "a779ad6456312632",
   "wrong_readings": [
-   "じっか",
-   "じづ",
+   "うそ",
+   "ゆめ",
    "しつ"
   ],
   "wrong_meanings": [
@@ -3580,9 +3581,9 @@
   "hook": "Not 'dead', only 'gone': 亡くなる (なくなる) is the gentle way to say it.",
   "passage": "4133039166372494",
   "wrong_readings": [
-   "ぼうくなる",
-   "しくなる",
-   "ぼくなる"
+   "よくなる",
+   "わるくなる",
+   "ぼうくなる"
   ],
   "wrong_meanings": [
    "to get lost, to run out",
@@ -3803,9 +3804,9 @@
   "hook": "部活動 (ぶかつどう), club activities, with the end cut off so you get there sooner: 部活 (ぶかつ).",
   "passage": "46be34a48db0bf2c",
   "wrong_readings": [
-   "ぶぶん",
-   "ぶがつ",
-   "ぶかづ"
+   "せいかつ",
+   "ふっかつ",
+   "しゅうかつ"
   ],
   "wrong_meanings": [
    "school",
