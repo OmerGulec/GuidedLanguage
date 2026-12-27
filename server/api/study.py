@@ -264,7 +264,7 @@ def _step(
             return PageStep(
                 reason=reason,
                 item=_view(library, item, day),
-                examples=_examples(item, day, library),
+                examples=shown_examples(item, day, library),
             )
         case Meet(offer=offer):
             card = Card.parse(offer)
@@ -389,7 +389,8 @@ def _form(passage: PassageView, word: WordView) -> str | None:
     return next((w for w in written if w not in listed), None)
 
 
-def _examples(item: str, day: Day, library: Library) -> list[Example]:
+def shown_examples(item: str, day: Day, library: Library) -> list[Example]:
+    """The sentences an item's page shows, those its lesson cites first."""
     pack = library.pack
     columns = columns_showing(item, pack)
     page = read_page(library.db(), item)

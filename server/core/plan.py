@@ -107,12 +107,12 @@ def _lessons_left(state: State, ranking: Ranking, today: date, settings: Setting
 def _checks(state: State, lessons: list[str], ranking: Ranking) -> tuple[str, ...]:
     """The questions that follow the lessons; a formation has none."""
     read = [
-        _first_card(item, ranking)
+        first_card(item, ranking)
         for item, lesson in state.taught.items()
         if lesson.reason == "lesson" and item not in state.marks
     ]
     unasked = [card for card in read if card not in state.cards]
-    to_read = [_first_card(item, ranking) for item in lessons]
+    to_read = [first_card(item, ranking) for item in lessons]
     return tuple(card for card in (*unasked, *to_read) if card is not None)
 
 
@@ -206,7 +206,8 @@ def _formation(offer: str, ranking: Ranking) -> bool:
     return item is not None and item.kind == "formation"
 
 
-def _first_card(item: str, ranking: Ranking) -> str | None:
+def first_card(item: str, ranking: Ranking) -> str | None:
+    """The card an item is first asked by; a formation or a system has none."""
     grammar = ranking.grammar.get(item)
     if grammar is None:
         return Card((item,), ranking.spellings.get(item), LADDERS["word"][0].name).id
@@ -316,7 +317,7 @@ def _reviews(
         for item in card.items
     }
     for item, mark in state.marks.items():
-        card_id = _first_card(item, ranking)
+        card_id = first_card(item, ranking)
         if (
             mark.status != "known"
             or card_id is None

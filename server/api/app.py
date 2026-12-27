@@ -6,7 +6,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 
-from api import events, reader, session, settings, study, today, web
+from api import dictionary, events, reader, session, settings, study, today, web
 from api.learners import Learners
 from api.library import Library, load_library
 from api.questions import Questions, read_questions
@@ -14,6 +14,7 @@ from api.server import Server
 from api.word_pages import NO_WORD_PAGES, WordPages
 from core.settings import Settings
 from store.database import connect, open_database, per_thread
+from store.pack import read_words
 from store.paths import QUESTIONS
 
 EVERY_ADDRESS = "0.0.0.0"
@@ -49,6 +50,7 @@ def create_app(
     app.include_router(study.routes(server, library, signed_in))
     app.include_router(today.routes(server, library, signed_in))
     app.include_router(reader.routes(server, library, signed_in, asked))
+    app.include_router(dictionary.routes(server, library, read_words(pack), signed_in))
     if built_web is not None:
         app.include_router(web.routes(built_web))
     return app

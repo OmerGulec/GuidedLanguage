@@ -88,7 +88,7 @@ def routes(
         day = planned(server, library, account, Situation(sound, keyboard))
         offer = _offer(day, library, questions)
         return Reading(
-            offer=offer, left=day.plan.reading["reading"], unmet=_unmet(_items(offer), day, library)
+            offer=offer, left=day.plan.reading["reading"], unmet=unmet(_items(offer), day, library)
         )
 
     return router
@@ -127,11 +127,12 @@ def _items(offer: TextOffer | SentenceOffer | None) -> Mapping[str, WordView | G
             return {}
 
 
-def _unmet(
+def unmet(
     items: Mapping[str, WordView | GrammarView], day: Day, library: Library
 ) -> dict[str, Unmet]:
+    """What each item the learner has not met offers."""
     state = day.state
-    unmet = {
+    views = {
         id: view
         for id, view in items.items()
         if id not in state.introduced and id not in state.marks
@@ -139,7 +140,7 @@ def _unmet(
     # A word is taught in its most common spelling, so that is the one a sentence must show.
     columns = {
         id: library.columns.get(Column(id, library.ranking.spellings.get(id)))
-        for id, view in unmet.items()
+        for id, view in views.items()
         if isinstance(view, WordView) and id in library.ranking.teachable
     }
     shown = [column for column in columns.values() if column is not None]
@@ -155,4 +156,4 @@ def _unmet(
             return "unteachable"
         return "full" if full else "learnable"
 
-    return {id: offered(id, view) for id, view in unmet.items()}
+    return {id: offered(id, view) for id, view in views.items()}
