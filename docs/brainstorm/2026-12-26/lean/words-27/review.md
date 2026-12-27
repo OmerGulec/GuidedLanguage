@@ -126,7 +126,7 @@ wrong readings: ひるがえる、くつがえる、いきかえる
 wrong: 広がる = to spread; 伝わる = to be passed on; to come across; 薄れる = to fade
 
 ## 警告 (けいこく): warning, caution
-hook: The 警 (けい) of 警察 (けいさつ), police, and the 告 (こく) of 広告 (こうこく), notice: 警告 (けいこく), a warning.
+hook: The 警 (けい) of 警察 (けいさつ), police, and the 告 (こく) of 報告 (ほうこく), a report: 警告 (けいこく), a warning.
 shown 3: 私は彼に[警告]したが、彼は聞かなかった。 | I gave him a warning, to which he paid no attention.
 asked 7: [警告]ありがとう。 | forms: 連絡、説明、招待
 wrong readings: けいほう、こうこく、こうほう
@@ -182,7 +182,7 @@ asked: null
 wrong: 飴 = hard candy; せんべい = rice cracker; 餅 = rice cake
 
 ## バラエティ (バラエティ): variety show
-hook: Not variety in general: on Japanese TV, バラエティ is the variety show.
+hook: Variety, sounded out; on TV it's バラエティ番組 (バラエティばんぐみ), a variety show, cut short.
 shown 3: [バラエティ]をよく見るんですね。何を見てますか？ | So you watch a lot of variety shows. What do you watch?
 asked: null
 wrong: 天気予報 = weather forecast; 映画 = film; ニュース = news
@@ -360,7 +360,7 @@ wrong: 本物 = real; genuine; 人気 = popular; 大型 = large
 hook: The よ of 世の中 (よのなか), the world we live in: 世 (よ).
 shown 1: こういう人は結婚しないほうが[世]のためです。 | The world is better off when someone like that doesn't get married.
 asked 3: [世]を騙したいなら、真実を言え。 | forms: 国、敵、親
-wrong readings: せ、か、ち
+wrong readings: ち、せ、ゆ
 wrong: 国 = country; 敵 = enemy; 親 = parents
 mixed: 世の中 (よのなか) the world; society: 世の中 is the everyday word; 世 by itself is bookish, and lives in phrases like 世のため (よのため), for the good of the world.
 mixed: 世界 (せかい) the world: 世界 is the globe with all its countries; 世 is society, people at large.
@@ -614,10 +614,10 @@ wrong: 牛丼 = beef rice bowl; 天丼 = tempura rice bowl; 親子丼 = chicken-
 
 ## 目線 (めせん): one's gaze; point of view
 hook: A 線 (せん), line, from your 目 (め), eye, to what you see: 目線 (めせん), your gaze.
-shown 1: 子供の[目線]で問題を考えたほうがいいですね。 | We should consider the problem from a child's point of view.
-asked 3: ジェーンは私達に[目線]を投げかけた。 | forms: 笑顔、質問、言葉
+shown 8: あはは。でも女性[目線]で選んでもらうのもおすすめです。 | Ahaha. But I do recommend having them chosen from a woman's point of view.
+asked 2: この文は子供[目線]で書いてみたよ。 | forms: 言葉、部屋、同士
 wrong readings: もくせん、しせん、ぼくせん
-wrong: 笑顔 = smile; 質問 = question; 言葉 = words
+wrong: 言葉 = words; way of speaking; 部屋 = room, chamber; 同士 = among themselves
 mixed: 視線 (しせん) gaze; look: 視線 is the look itself, that you feel or avoid; 目線 is also the level you see from: 子供の目線 (こどものめせん), a child's-eye view.
 mixed: 視点 (してん) viewpoint: 視点 is the standpoint of an argument or a story; 目線 puts you at someone's eye level, in their shoes.
 
@@ -771,7 +771,7 @@ wrong: 最新 = latest, newest; 普通 = normal, usual, usually; 最小 = smalle
 hook: 実 as in 実際 (じっさい), real, and 写 as in 写真 (しゃしん), photo: filmed with real people, 実写 (じっしゃ).
 shown 5: 漫画と[実写]ちがいますか？ | Are the manga and the live action different?
 asked 1: [実写]じゃないですよね | forms: 生放送、吹き替え、原作
-wrong readings: じしゃ、じっしん、じしん
+wrong readings: じつしゃ、じっしょ、じつしょ
 wrong: 生放送 = live broadcast; 吹き替え = dubbed version; 原作 = original work
 
 ## おめでたい (おめでたい): worth celebrating; happy (news)
@@ -791,9 +791,9 @@ wrong: か月 = … months (counter); か所 = … places (counter); 週間 = �
 ## 費やす (ついやす): to spend, to expend
 hook: The 費 is the one in 費用 (ひよう), costs: 費やす (ついやす), you spend time or money, and ついに, at last, it's all gone.
 shown 3: 出来る限りの時間は読書に[費やす]。 | I spend what time I can spare reading.
-asked 2: 彼らはその話題に多くの時間を[費やし]たくなかった。 | forms: 残し、失い、求め
+asked 2: 彼らはその話題に多くの時間を[費やし]たくなかった。 | forms: 残し、譲り、足し
 wrong readings: ひやす、ふやす、つやす
-wrong: 残す = to leave; to keep for later; 失う = to lose; 求める = to ask for
+wrong: 残す = to leave; to save for later; 譲る = to give up (to somebody); 足す = to add
 
 ## 労働者 (ろうどうしゃ): worker
 hook: The 働 is the one in 働く (はたらく), to work, and 者 (しゃ) a person: 労働者 (ろうどうしゃ), a worker.
@@ -834,7 +834,7 @@ wrong: 泊まり = overnight stay; 一人旅 = trip alone; 里帰り = visit to 
 ## フッ (フッ): heh; hah (a short, cool laugh)
 hook: A villain lets a little air out of his nose: フッ, heh.
 shown 8: [ふっ]、いいぜ。もっと褒めてくれ | Heh, that's it. Praise me more.
-asked 4: [ふっ]、まぁお前がそう思うならそれでもいいがな | forms: いや、ああ、うん
+asked: null
 wrong: いや = no; ああ = ah; yes; うん = yeah
 
 ## 寺 (てら): temple (Buddhist)
@@ -1091,9 +1091,9 @@ wrong: かなり = quite; considerably; やっぱり = as I thought; after all; 
 ## 想定 (そうてい): assumption; what one expects
 hook: 想像 (そうぞう), imagining, until you settle on one case, as in 決定 (けってい), decision: 想定 (そうてい).
 shown 1: 彼のいうことは、私の[想定]の裏付けとなる。 | What he said bears out my assumption.
-asked 5: プロジェクトは[想定]通りに進行してる。 | forms: 計画、指示、契約
+asked 5: プロジェクトは[想定]通りに進行してる。 | forms: 希望、指示、契約
 wrong readings: そうじょう、そてい、そじょう
-wrong: 計画 = plan; 指示 = instructions; 契約 = contract
+wrong: 希望 = hope; wish; 指示 = instructions; 契約 = contract
 mixed: 予想 (よそう) prediction: 予想 is a guess at what will happen; 想定 is a case you assume and plan for.
 mixed: 想像 (そうぞう) imagination: 想像 is free to picture anything; 想定 is a case you plan by.
 
@@ -1262,7 +1262,7 @@ wrong: 推薦 = recommendation; 紹介 = introduction; 用意 = getting ready
 mixed: 指示 (しじ) instructions: 指示 tells somebody what to do; 指定 names which one, the day, the seat or the book.
 mixed: 特定 (とくてい) identifying: 特定 finds out which one it is; 指定 decides which one it is to be.
 
-## 演じる (えんじる): to act (a part)
+## 演じる (えんじる): to act (a part); to play (a role)
 hook: Enter (えん) the actor, stage left: 演じる (えんじる), to play a part.
 shown 5: 彼女はこの企画で重要な役割を[演じ]た。 | She played an important part in this project.
 asked 2: 彼はハムレットの役を[演じた]。 | forms: 断った、譲った、もらった
@@ -1291,7 +1291,7 @@ wrong: 湖 = lake; 島 = island; 港 = harbour
 ## 寝 (ね): sleep
 hook: 寝る (ねる), to sleep, without its る: 寝 (ね), the sleep itself.
 shown 2: 二度[寝]ができなかったよ。 | I couldn't fall back to sleep.
-asked 4: 僕は[寝]が足りない。 | forms: 金、水、力
+asked: null
 wrong readings: とこ、ゆめ、みん
 wrong: 金 = money; 水 = water; 力 = strength
 
@@ -1371,7 +1371,7 @@ mixed: 噛む (かむ) to bite; to chew: かじる takes a bit off with the fron
 ## バレー (バレー): volleyball
 hook: It sounds like ballet, but a ball flies: バレー is volley, cut from バレーボール.
 shown 3: ネットがなくても[バレー]はできるよ。 | We can play volleyball even without a net.
-asked 5: 私たち毎週月曜日に[バレー]してるんだ。 | forms: バレエ、野球、卓球
+asked: null
 wrong: バレエ = ballet; 野球 = baseball; 卓球 = table tennis
 mixed: バレエ (バレエ) ballet: Dancers dance バレエ, with エ at the end; players play バレー, with the long line.
 not バレエ: With エ at the end it is ballet, which nobody plays.

@@ -1,0 +1,23 @@
+{"kanji": {}, "words": [
+{"word": "体", "left_out": "every sentence has 体 by itself, read からだ (体全体, 体が辛い, 体に悪い), never たい"},
+{"word": "ので", "left_out": "no sentence has ので: they are the opener んで (so, and then) and pieces of 飲んで, 死んで and 混んで"},
+{"word": "クック", "left_out": "it stands only in names (Captain Cook, the sauce Cook Do, the channel きまぐれクック); a cook is コック"},
+{"word": "重", "left_out": "no sentence has the food box: they are 二重 (double) and 重い (heavy)"},
+{"word": "汗かき", "left_out": "every sentence has the verb, 汗かきます and 汗かきながら (to sweat), never the noun for a person who sweats easily"},
+{"word": "やけ", "left_out": "every sentence has やけに, awfully, unusually; none has やけ, despair"},
+{"word": "何時", "left_out": "every sentence reads it なんじ, what time, not なんどき"},
+{"word": "殿", "left_out": "every sentence reads it どの, a title after a name (魔王殿, 鎌倉殿), not でん, a hall"},
+{"word": "ひえ", "left_out": "no sentence has the millet: they are the cry ひえー, yikes, and ひえひえ, icy"},
+{"word": "こ", "left_out": "no sentence has the っこ of 慣れっこ: they are っこない (no chance of), the counter 個, and the ends of names"},
+{"word": "試みる", "fault": "進めて could stand in the gap too: 二つの計画を進めてはいけない", "asked": 8, "answer": "試みた", "wrong": ["諦める", "続ける", "頼む"], "forms": ["諦めた", "続けた", "頼んだ"], "wrong_means": {"諦める": "to give up", "続ける": "to continue", "頼む": "to ask for; to request"}},
+{"word": "忠実", "fault": "誠実 could be accepted in the gap too, and dictionaries give faithful for it", "wrong": ["危険", "親切", "元気"], "wrong_means": {"危険": "dangerous", "親切": "kind; helpful", "元気": "lively; healthy"}},
+{"word": "分間", "fault": "the sentence asked has 3分間, read さんぷんかん, and the page gives only ふんかん; every sentence but the one shown has ぷんかん", "hook": "分 (ふん), minutes, and 間 (かん), a stretch of time. The number bends the sound: 5分間 (ごふんかん), but 3分間 (さんぷんかん)."},
+{"word": "賑わう", "fault": "not only for places: a festival or an event 賑わう too", "mixed": [{"word": "賑やか", "reading": "にぎやか", "means": "lively; bustling", "apart": "賑わう is the verb, for a place or an event: 市場が賑わう. 賑やか describes, people too: 賑やかな人."}]},
+{"word": "合間", "fault": "合間 is not always a gap in time: 雲の合間, 木々の合間", "mixed": [{"word": "隙間", "reading": "すきま", "means": "gap; crack", "apart": "隙間 is mostly a gap you can see, in a door or a wall; 合間 is mostly a gap in time."}, {"word": "間", "reading": "あいだ", "means": "while; between", "apart": "間 is the whole stretch, 勉強の間, while studying; 合間 is a short break in it."}]},
+{"word": "大げさ", "fault": "the ges of gesture is said with a j, not げ; and the sentence shown has 大袈裟, which the page doesn't explain", "hook": "In full it is written 大袈裟: a big 袈裟 (けさ), a monk's robe, with far more cloth than anyone needs. Overdone."},
+{"word": "レパートリー", "fault": "予算 is a budget, not an estimate", "wrong_means": {"予算": "budget", "材料": "ingredients; materials", "道具": "tool"}},
+{"word": "鉄", "fault": "かね is an old reading of 鉄", "wrong_readings": ["ぎん", "しつ", "どう"]},
+{"word": "泥", "fault": "でい is a real reading of 泥", "wrong_readings": ["すな", "つち", "ぬま"]},
+{"word": "雑談", "fault": "ぞうだん and ぞうたん are old readings of 雑談", "wrong_readings": ["そうだん", "じょうだん", "さつだん"]},
+{"word": "別物", "fault": "べつぶつ may be given as a reading of 別物 too", "wrong_readings": ["べつもつ", "べつごと", "わけもの"]}
+]}

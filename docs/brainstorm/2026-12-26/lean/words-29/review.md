@@ -68,7 +68,7 @@ mixed: 準備 (じゅんび) preparation: 支度 is for daily things: a meal, cl
 hook: 有 (ゆう) there is, 料 (りょう) a fee: 有料 (ゆうりょう), have your coins ready.
 shown 7: 配達は[有料]ですか。 | Do you charge for delivery?
 asked 6: この道路は[有料]です。 | forms: 無料、有名、安全
-wrong readings: ゆうか、うりょう、うか
+wrong readings: うりょう、ゆうりょ、うりょ
 wrong: 無料 = free of charge; 有名 = famous, well-known; 安全 = safety, security
 mixed: 無料 (むりょう) free of charge: 有 says there is a fee, 無 says there is none.
 
@@ -147,7 +147,7 @@ not 逃げて: That tells you to run away yourself. You open the cage for the bi
 
 ## 主演 (しゅえん): playing the lead (in a film, a play)
 hook: 主 (しゅ) main, 演 (えん) acting: 主演 (しゅえん), the biggest name on the poster.
-shown 1: 私は昨日チャーリーチャップリン[主演]の古い映画を見た。 | I saw an old film featuring Charlie Chaplin yesterday.
+shown 4: 阿部サダヲ[主演]の怖い映画でした。 | It was a scary movie starring Abe Sadawo.
 asked 7: [主演]は誰ですか。 | forms: 出演、監督、脚本
 wrong readings: しゅうえん、しゅいん、しゅういん
 wrong: 出演 = appearing (in a film, on stage); 監督 = director; 脚本 = script, screenplay
@@ -206,10 +206,10 @@ wrong: 弁護士 = lawyer, attorney; 裁判官 = judge; 看護師 = nurse
 
 ## 第 (だい): number …, the …th (before a number)
 hook: 第一 (だいいち) is number one: 第 (だい) before a number gives it a rank.
-shown 1: [第]2話って、見た？ | Have you seen the second episode?
-asked 6: この問題は[第]3章で扱います。 | forms: 全、約、前
+shown 5: [第]5課まで勉強すると 、電車に乗れるようになります。 | If you study up to Chapter 5, you will be able to ride the train.
+asked 4: 『ハリー・ポッター』の[第]6作が見たい。 | forms: 全、前、計
 wrong readings: てい、たい、とう
-wrong: 全 = all; whole; 約 = about; 前 = the last …; the previous …
+wrong: 全 = all (… of them); 前 = the previous (…); 計 = (…) in total
 
 ## 女神 (めがみ): goddess
 hook: め for she, as in めす (female), and 神 (かみ), god: 女神 (めがみ).
@@ -243,7 +243,7 @@ wrong: すみません = I'm sorry, excuse me; おはようございます = goo
 hook: You 治す (なおす) people and 直す (なおす) things: the robot's doctor can't decide.
 shown 4: チキンスープがかぜを[治す]というのは本当ですか。 | Is it true that chicken soup will cure a cold?
 asked 5: この病気を[治す]ことは今のところ医学的に不可能だ。 | forms: 治る、防ぐ、見つける
-wrong readings: たおす、いやす、ふやす
+wrong readings: いやす、たおす、たやす
 wrong: 治る = to get better; to heal; 防ぐ = to prevent; 見つける = to find
 mixed: 直す (なおす) to fix; to correct: The same sound: 治す is for illness and wounds, 直す for things and mistakes.
 mixed: 治る (なおる) to get better; to heal: The cold 治る; the medicine 治す it.
@@ -354,7 +354,7 @@ wrong: 冷たい = cold (to the touch); 甘い = sweet; 苦い = bitter (taste)
 ## 祝福 (しゅくふく): blessing; giving one's blessing
 hook: 祝う (いわう) to celebrate, 福 (ふく) good fortune: 祝福 (しゅくふく), wishing them every happiness.
 shown 2: そう言って、[祝福]してくれた。 | ...said that, and gave us their blessing.
-asked 1: 司祭は私に彼の[祝福]を与えた。 | forms: 助言、警告、指示
+asked: null
 wrong readings: しゅくふ、しゅうふく、しゅうふ
 wrong: 助言 = advice, counsel; 警告 = warning, caution; 指示 = instructions
 
@@ -824,7 +824,7 @@ shown 3: ええ。[未知]のものは怖いです。 | Yes. The unknown is scar
 asked 5: [未知]の世界なんだろうなあ。 | forms: 無知、理想、秘密
 wrong readings: むち、きち、まち
 wrong: 無知 = ignorance; 理想 = ideal, ideals; 秘密 = secret, secrecy
-mixed: 無知 (むち) ignorance: 未知 is a thing not known yet; 無知 is a person who doesn't know.
+mixed: 無知 (むち) ignorance: 未知 is said of a thing that isn't known yet; 無知 of a person who doesn't know things.
 
 ## 交代 (こうたい): taking turns; change of shift
 hook: 交 (こう) as in 交通 (こうつう), traffic: one goes off, another comes on instead, 代わり (かわり).
@@ -858,7 +858,7 @@ wrong: 日記 = diary, journal; 手紙 = letter, note; 小説 = novel, story
 
 ## かえって (かえって): on the contrary; all the more (against what you'd expect)
 hook: かえる, to turn back: you sleep till noon and it turns on you, かえって more tired.
-shown 1: 話が合いすぎるので、[かえって]何か怪しいと思った。 | The story was too pat and I got rather suspicious.
+shown 5: 彼のまじめさが[かえって]マイナスになった。 | His diligence turned out a disadvantage after all.
 asked 7: 彼は恥ずかしがりやだから、[かえって]好きです。 | forms: 本当に、とても、少し
 wrong: 本当に = really, truly; とても = very; 少し = a little, a bit
 mixed: むしろ (むしろ) rather: かえって: the result goes against what you'd expect. むしろ: this, rather than that.
@@ -918,11 +918,10 @@ mixed: 列車 (れっしゃ) train (a row of coaches): 列車 is any train, the 
 ## 一通り (ひととおり): all the main parts, from start to end; in outline
 hook: 通り (とおり) is a street: walk down it once, 一 (ひと), and you've seen all the main shops.
 shown 4: そうですねえ。観光地を[一通り]巡った記憶があります。 | Yes, I suppose so. I remember going around all the main sightseeing spots.
-asked 6: 僕は彼に事件のいきさつを[一通り]話した。 | forms: 一応、直接、早速
+asked 6: 僕は彼に事件のいきさつを[一通り]話した。 | forms: 直接、早速、何度も
 wrong readings: いちとおり、ひとどおり、いちどおり
-wrong: 一応 = just in case; for now; 直接 = directly; in person; 早速 = at once
+wrong: 直接 = directly; in person; 早速 = at once; 何度も = many times
 mixed: 一応 (いちおう) just in case; for now: 一通り goes over the whole of it, if lightly; 一応 says it's done, but don't expect too much.
-not 一応: That is telling him just in case. An outline of it all is 一通り.
 
 ## スルー (スルー): ignoring; letting it pass
 hook: English through: in one ear, through, and out the other.
@@ -969,7 +968,7 @@ wrong: 握手 = handshake; 喧嘩 = quarrel, brawl; 結婚 = marriage
 hook: 離れる (はなれる), to leave, and 陸 (りく), land: the wheels leave the land.
 shown 1: [離陸]する時に、耳がキーンとなります。 | During takeoff, one's ears pop.
 asked 3: その飛行機は補助ロケットを使って[離陸]した。 | forms: 着陸、加速、上昇
-wrong readings: りろく、きりく、きろく
+wrong readings: りろく、はなりく、はなろく
 wrong: 着陸 = landing, alighting; 加速 = acceleration, speeding up; 上昇 = rising, ascending
 
 ## 砂漠 (さばく): desert
@@ -1231,7 +1230,7 @@ hook: Tie him, oh, tie him up! ひも is the string you do it with.
 shown 2: 彼は衣服を[紐]で束ねた。 | He bound the clothes together with a string.
 asked 4: 彼女はその小包にしっかりと[紐]をかけた。 | forms: 布、網、縄
 wrong readings: いと、なわ、おび
-wrong: 布 = cloth, fabric; 網 = net, netting; 縄 = rope, cord
+wrong: 布 = cloth, fabric; 網 = net, netting; 縄 = rope
 
 ## 顔を出す (かおをだす): to drop in; to put in an appearance
 hook: Your 顔 (かお), face, comes round the door: 顔を出す (かおをだす), you drop in.
@@ -1242,8 +1241,8 @@ wrong: 手紙を出す = to send a letter; 電話をかける = to phone; 迷惑
 
 ## 点数 (てんすう): score; marks; points
 hook: 100点 (ひゃくてん) is full marks: 点 (てん) are points, and 数 (すう) is their number.
-shown 2: 彼は私たちよりよい[点数]を取った。 | He got a better score than us.
-asked 1: あなたはよい[点数]をとりましたか。 | forms: 順位、賞、席
+shown 3: 彼女は英語の[点数]がよい。 | She gets good marks in English.
+asked 2: 彼は私たちよりよい[点数]を取った。 | forms: 順位、賞、席
 wrong readings: ぶんすう、けんすう、かいすう
 wrong: 順位 = rank; place; 賞 = prize, award; 席 = seat
 
@@ -1394,9 +1393,9 @@ wrong: 緊張 = tension, strain; 責任 = duty, responsibility; 期待 = hope, e
 ## 消耗 (しょうもう): wearing out; using up (strength)
 hook: 消す (けす) is to put out, 耗 (もう) to wear away: you, after a day with the kids.
 shown 1: 簡単そうに見えるけど、結構体力[消耗]するなぁ。 | It looks easy, but it's pretty exhausting.
-asked 3: なんとかみんなが[消耗]しないうちに終わらせないと。 | forms: 退屈、混乱、心配
+asked 5: 子供の体力[消耗]のために行ってます | forms: 回復、向上、維持
 wrong readings: しょうめつ、しょうどく、しょうぼう
-wrong: 退屈 = boredom; 混乱 = confusion; 心配 = worry
+wrong: 回復 = recovery; 向上 = improvement; 維持 = keeping up
 mixed: 消費 (しょうひ) consumption: 消費 is using goods, money or power; 消耗 is being worn down by use, like brakes, or you.
 
 ## 酸味 (さんみ): sourness; acidity
@@ -1419,7 +1418,7 @@ asked 8: 昔は[脂]の多い肉も食べれたのですが。 | forms: 骨、�
 wrong readings: あばた、まぶた、あばら
 wrong: 骨 = bone; 筋 = sinew; gristle; 皮 = skin, hide
 mixed: 油 (あぶら) oil: Same sound: 油 is the liquid you fry in, 脂 the fat in meat and fish.
-mixed: 脂肪 (しぼう) fat; body fat: 脂肪 is the doctor's word, for the fat on your body; 脂 is the fat you taste in meat and fish.
+mixed: 脂肪 (しぼう) fat; body fat: 脂肪 is the word of doctors and food labels, for fat on a body or in milk; 脂 is the fat you see and taste in meat and fish.
 
 ## アボカド (アボカド): avocado
 hook: English avocado, with a b for the v. Many people say アボガド, but it's アボカド.

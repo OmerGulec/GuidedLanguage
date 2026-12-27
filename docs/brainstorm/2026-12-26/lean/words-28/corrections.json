@@ -1,0 +1,16 @@
+{"kanji": {}, "words": [
+{"word": "このご", "left_out": "the sentences hold この + ご時世 (このごじせい), not このご; ご時世 has its own page"},
+{"word": "さみ", "left_out": "every sentence has the name サミ (Sami), not the three-stringed instrument"},
+{"word": "解除", "fault": "contracts are 解除 too (契約解除), so the line that tells them apart isn't always true", "mixed": [{"word": "解約", "reading": "かいやく", "means": "cancellation of a contract", "apart": "解約 is only for contracts, like the one for your phone; 解除 is also for a lock, a warning or a ban, whatever holds you back."}]},
+{"word": "小麦", "fault": "しょうばく is a real reading of 小麦, as a herbal medicine", "wrong_readings": ["こばく", "しょうむぎ", "おばく"]},
+{"word": "夜景", "fault": "景 in 景色 is read け, not けい", "hook": "夜 (よる), night, and the 景 (けい) of 風景 (ふうけい), scenery: the city lights from up on the hill."},
+{"word": "極めて", "fault": "極 in 北極 is read きょく, not きわ", "hook": "極 is the end of the earth in 北極 (ほっきょく), the North Pole: 極めて (きわめて), as far as you can go."},
+{"word": "寿命", "fault": "寿 in 寿司 is read す, not じゅ", "hook": "The 寿 of 寿司 (すし) means long life, and here it is read じゅ. With 命 (いのち), life: how long one lives."},
+{"word": "大して", "fault": "大 in 大きい is read おお, not たい", "hook": "The 大 (たい) of 大切 (たいせつ), important, always with a 'not': 大して (たいして) is no big deal."},
+{"word": "チン", "fault": "the English shown makes チン look like going to the microwave together", "shown": 2},
+{"word": "恥", "fault": "'It is a shame not to' reads as 'it is a pity', not as shame", "shown": 1, "asked": 3},
+{"word": "ハラハラ", "fault": "the note writes はらはら where the page and the choices have ハラハラ", "why": {"わくわく": "That is waiting for something good, full of joy. Waiting with anxiety is ハラハラ."}},
+{"word": "満面", "fault": "'surface, face' for 表面 looks like a face, and so like the right meaning", "wrong_means": {"表面": "surface"}},
+{"word": "味", "left_out": "Listed as み, but most of its sentences have 味 read あじ"},
+{"word": "プライム", "left_out": "Every sentence has the name Amazon Prime"}
+]}

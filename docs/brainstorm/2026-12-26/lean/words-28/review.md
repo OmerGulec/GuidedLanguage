@@ -40,7 +40,7 @@ wrong: ごめん = sorry; おめでとう = congratulations; 頑張って = do y
 ## 親子丼 (おやこどん): rice bowl with chicken and egg
 hook: 親子 (おやこ), parent and child, on rice: the chicken and its egg in one bowl.
 shown 2: [親子丼]は食べられますか？ | Can you eat oyakodon?
-asked 1: いいですねー[親子丼]ですか？ | forms: 牛丼、天丼、カツ丼
+asked: null
 wrong readings: おやしどん、しんこどん、しんしどん
 wrong: 牛丼 = rice bowl with beef; 天丼 = rice bowl with tempura; カツ丼 = rice bowl with pork cutlet
 
@@ -124,7 +124,7 @@ shown 4: 政府は物価の統制を[解除]した。 | The government lifted pr
 asked 3: 津波警報は[解除]された。 | forms: 解約、発表、無視
 wrong readings: かいしょ、かいじょう、かいしょう
 wrong: 解約 = cancellation of a contract; 発表 = announcement; 無視 = ignoring
-mixed: 解約 (かいやく) cancellation of a contract: 解約 is only for contracts, like the one for your phone; 解除 is for what holds you back: a lock, a warning, a ban.
+mixed: 解約 (かいやく) cancellation of a contract: 解約 is only for contracts, like the one for your phone; 解除 is also for a lock, a warning or a ban, whatever holds you back.
 not 解約: That ends a contract, like the one for a phone. A warning is lifted: 解除.
 
 ## ふさわしい (ふさわしい): suitable; fitting
@@ -151,8 +151,8 @@ wrong: 電話をかける = to telephone, to make a phone call; 声をかける 
 ## だからといって (だからといって): just because
 hook: だから, because, and といって, saying that: you say 'because', but it doesn't follow.
 shown 4: 彼が善良[だからといって]、賢いということにはならない。 | Because he is good, it does not follow that he is wise.
-asked 3: 貧乏[だからといって]他人を軽蔑するな。 | forms: だからこそ、なのに、だけど
-wrong: だからこそ = precisely because; なのに = even though; だけど = but
+asked 3: 貧乏[だからといって]他人を軽蔑するな。 | forms: だからこそ、でも、なら
+wrong: だからこそ = that is exactly why; でも = even if; なら = if
 not だからこそ: That gives a real reason: exactly because they are poor, don't. だからといって says that being poor is no reason.
 
 ## 不器用 (ぶきよう): clumsy; awkward
@@ -197,7 +197,7 @@ wrong: 怪我 = injury; 骨折 = broken bone; 失敗 = failure; mistake
 hook: 小 (こ), small, and 麦 (むぎ), wheat or barley: ground up, it is 小麦粉 (こむぎこ), flour.
 shown 2: パンは[小麦]から作られます。 | Bread is made from wheat.
 asked 1: ここで[小麦]を作る。 | forms: 米、大豆、野菜
-wrong readings: こばく、しょうむぎ、しょうばく
+wrong readings: こばく、しょうむぎ、おばく
 wrong: 米 = rice; 大豆 = soybean; 野菜 = vegetable
 
 ## 燃やす (もやす): to burn (something)
@@ -268,7 +268,7 @@ wrong: 教室 = classroom; 会議室 = conference room; 食堂 = canteen; dining
 mixed: 図書館 (としょかん) library (a building): A 図書館 is a building of its own; a 図書室 is a room of books inside a school or an office.
 
 ## 夜景 (やけい): night view
-hook: 夜 (よる), night, and the 景 (けい) of 景色 (けしき), scenery: the city lights from up on the hill.
+hook: 夜 (よる), night, and the 景 (けい) of 風景 (ふうけい), scenery: the city lights from up on the hill.
 shown 5: [夜景]見れるといいですね | I hope you get to see the night view.
 asked 2: 東京の[夜景]はすばらしい。 | forms: 夜空、夕日、景色
 wrong readings: やけ、よけい、よけ
@@ -333,7 +333,7 @@ wrong readings: ごじせ、ごしせい、ごしせ
 wrong: 問題 = problem, question (in a test); 立場 = position; situation; 年頃 = age (of a person)
 
 ## 極めて (きわめて): extremely
-hook: The 極 (きわ) of 北極 (ほっきょく), the North Pole: as far as you can go.
+hook: 極 is the end of the earth in 北極 (ほっきょく), the North Pole: 極めて (きわめて), as far as you can go.
 shown 2: コンピューターは[極めて]複雑な仕事をすることが出来る。 | Computers are capable of doing extremely complicated work.
 asked 1: 彼女の態度は[極めて]自然である。 | forms: いつも、意外と、比較的
 wrong readings: あらためて、つとめて、たかめて
@@ -371,7 +371,7 @@ wrong: 弁護士 = lawyer, attorney; 教師 = teacher, instructor; 看護師 = n
 mixed: 医者 (いしゃ) doctor: The same person: 医者 is the everyday word, 医師 the formal one, on forms and in the news.
 
 ## 寿命 (じゅみょう): lifespan
-hook: The 寿 (じゅ) of 寿司 (すし) stands for long life; with 命 (いのち), life, it is how long one lives.
+hook: The 寿 of 寿司 (すし) means long life, and here it is read じゅ. With 命 (いのち), life: how long one lives.
 shown 3: 蝶の[寿命]は三日です。 | The lifetime of a butterfly is three days.
 asked 4: 海がめは[寿命]が長い。 | forms: 歴史、冬眠、首
 wrong readings: しゅみょう、じゅめい、しゅめい
@@ -409,7 +409,7 @@ wrong: ネズミ = mouse; rat; 蜘蛛 = spider; 蚊 = mosquito
 
 ## チン (チン): heating in the microwave
 hook: The microwave goes チン, ding, when it is done: チンする is to microwave.
-shown 1: 一緒に[チン]してよ。 | Let's go to the microwave together and heat these up.
+shown 2: 30秒、レンジで[チン]して。 | Zap it in the microwave for thirty seconds.
 asked 7: そうです、２分ほど[チン]するだけです | forms: 冷凍、洗濯、消毒
 wrong: 冷凍 = freezing; 洗濯 = washing (clothes); 消毒 = disinfecting
 
@@ -659,7 +659,7 @@ wrong readings: まどい、ねがい、うたがい
 wrong: 問題 = problem; 休み = rest; break; 間違い = mistake
 
 ## 大して (たいして): (not) very; (not) much
-hook: The 大 (たい) of 大きい (おおきい), big, always with a 'not': 大して (たいして) is no big deal.
+hook: The 大 (たい) of 大切 (たいせつ), important, always with a 'not': 大して (たいして) is no big deal.
 shown 8: 私は[たいして]お金を持っていません。 | I don't have much money.
 asked 3: 私は彼の能力を[大して]信頼していない。 | forms: 全然、まだ、実は
 wrong readings: だいして、おおして、おうして
@@ -669,9 +669,9 @@ mixed: あまり (あまり) (not) very; (not) much: Both need a 'not'. あま�
 ## 礼 (れい): thanks
 hook: 失礼 (しつれい), rude, is to lose your 礼 (れい), your manners; and good manners say thanks.
 shown 5: 彼女はそのプレゼントのことで私に[礼]を言った。 | She thanked me for the present.
-asked 1: ぶつぶつと[礼]を言った。 | forms: 文句、冗談、名前
+asked 8: 行ってじきじきに彼女に[礼]を言いなさい。 | forms: 文句、意見、本音
 wrong readings: さつ、らん、しゃ
-wrong: 文句 = complaint; 冗談 = joke; 名前 = name
+wrong: 文句 = complaint; 意見 = opinion, view; 本音 = what one really thinks
 
 ## 見失う (みうしなう): to lose sight of
 hook: 見る (みる), to see, and 失う (うしなう), to lose: you see them, you blink, they're gone.
@@ -816,7 +816,7 @@ mixed: 片方 (かたほう) one of a pair: Both are one of two. 片方 is the e
 hook: You twist the tap. ひっ, cold! ねる, back to bed: 捻る (ひねる).
 shown 3: 「ふむ」 武田先生は口ひげを[捻り]ながらうなった。 | "Hrmm," mumbled Professor Takeda as he twisted his moustache.
 asked 2: 体を[捻って]から下までしゃがみます。 | forms: 伸ばして、温めて、起こして
-wrong readings: つねる、ひめる、つめる
+wrong readings: ひめる、くねる、くめる
 wrong: 伸ばす = to stretch; 温める = to warm up; 起こす = to raise; to sit up
 mixed: ねじる (ねじる) to twist (hard): ひねる is a light turn, of the fingers or the waist; ねじる is harder, round and round, as with a rope or a screw.
 
@@ -870,8 +870,8 @@ wrong: 円 = circle; 曲線 = curve; 模様 = pattern
 
 ## 恥 (はじ): shame, embarrassment
 hook: 恥 (はじ) is a 耳 (みみ), an ear, beside a 心 (こころ), a heart: when the heart is ashamed, the ears go red.
-shown 3: 私は質問することを[恥]とはしていない。 | I find no shame in asking questions.
-asked 4: 約束を守らないのは[恥]だ。 | forms: 罪、損、失礼
+shown 1: [恥]を知りなさい！ | Shame on you!
+asked 3: 私は質問することを[恥]とはしていない。 | forms: 罪、損、失礼
 wrong readings: はし、はち、はり
 wrong: 罪 = crime; sin; 損 = loss; a bad deal; 失礼 = bad manners
 
@@ -1285,7 +1285,7 @@ asked 8: 私は[ハラハラ]しながら結果を待っていました。 | for
 wrong: わくわく = excited; looking forward; いらいら = irritated; のんびり = relaxed; unhurried
 mixed: ドキドキ (ドキドキ) heart pounding: ドキドキ is your heart beating fast, for love or for fear; ハラハラ is worry that something will go wrong.
 mixed: わくわく (わくわく) excited: わくわく looks forward to something good; ハラハラ is afraid of something bad.
-not わくわく: That is waiting for something good, full of joy. Waiting with anxiety is はらはら.
+not わくわく: That is waiting for something good, full of joy. Waiting with anxiety is ハラハラ.
 
 ## 屋内 (おくない): indoors
 hook: 屋 (おく) is a building: 屋上 (おくじょう) is its rooftop, 屋内 (おくない) its inside.
@@ -1325,10 +1325,10 @@ wrong: 鉄分 = iron (in food); 野菜 = vegetable; 水分 = water; fluid
 
 ## 風呂上がり (ふろあがり): just after a bath
 hook: 風呂 (ふろ) is the bath, 上がる (あがる) to come up out of it: pink, steaming, cold milk in hand.
-shown 4: わかります、お[風呂上がり]とか特に | I get that, especially after a bath
-asked 2: お[風呂上がり]にジュースを飲みました。 | forms: 昼休み、仕事帰り、目覚め
+shown 7: なるほど！お[風呂上がり]のビール、最高ですねー！ | I see! Beer after a bath is the best, isn't it!
+asked 6: 起きてすぐと[お風呂上がり]にやるって決めています。 | forms: 昼休み、仕事帰り、食後
 wrong readings: ふろさがり、ゆあがり、ゆさがり
-wrong: 昼休み = lunch break; 仕事帰り = on the way home from work; 目覚め = waking up
+wrong: 昼休み = lunch break; 仕事帰り = on the way home from work; 食後 = after a meal
 
 ## ナイス (ナイス): nice!; well done
 hook: ナイス is a cheer: ナイスショット! A nice person is 優しい (やさしい).
@@ -1428,4 +1428,4 @@ hook: 満 (まん) is full, 面 (めん) a face: a face full of smile, 満面の
 shown 1: [満面]の笑みだったよ。 | He had a big smile on his face.
 asked: null
 wrong readings: まんつら、がんめん、がんつら
-wrong: 正面 = front, frontage; 表面 = surface, face; 地面 = ground, earth's surface
+wrong: 正面 = front, frontage; 表面 = surface; 地面 = ground, earth's surface

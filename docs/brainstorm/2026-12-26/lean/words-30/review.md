@@ -111,7 +111,7 @@ wrong: 封筒 = envelope; 手紙 = letter, note; 写真 = photograph, photo
 hook: 仮 (かり) sounds like 借りる (かりる), to borrow: a temporary thing is only on loan.
 shown 1: [仮]のブリッジをいれます。 | You'll need a temporary bridge.
 asked 2: [仮]の議事内容を送付しました。 | forms: 別、元、最新
-wrong readings: かん、はん、ばん
+wrong readings: さか、いた、そり
 wrong: 別 = different; another; 元 = original; former; 最新 = latest; newest
 
 ## 回収 (かいしゅう): getting back (what was out); retrieval
@@ -137,7 +137,7 @@ mixed: 不満 (ふまん) dissatisfaction: 不満 is the feeling that it isn't g
 hook: 地下鉄 (ちかてつ), the subway, is underground iron: the 鉄 (てつ) is in the rails.
 shown 2: 金は[鉄]より重い。 | Gold is heavier than iron.
 asked 1: それは[鉄]でできているんですか？ | forms: 銀、木、石
-wrong readings: ぎん、しつ、かね
+wrong readings: ぎん、しつ、どう
 wrong: 銀 = silver; 木 = wood; tree; 石 = stone
 
 ## 体 (たい): body, physique
@@ -246,9 +246,9 @@ mixed: 同様 (どうよう) the same; similar: 同様 says two things are alike
 ## 試みる (こころみる): to try; to attempt
 hook: Hear 心 (こころ), heart, and 見る (みる), see: put your heart in and see how it goes.
 shown 5: 彼はその川を泳いで渡ろうと[試み]たが失敗した。 | He failed in his attempt to swim across the river.
-asked 1: 一度に二つの計画を[試みて]はいけない。 | forms: 立てて、進めて、変えて
+asked 8: トムは一緒に教会に行くようメアリーへの説得を[試みた]。 | forms: 諦めた、続けた、頼んだ
 wrong readings: ためみる、しみる、かえりみる
-wrong: 立てる = to set up; to make (a plan); 進める = to go ahead with; 変える = to change
+wrong: 諦める = to give up; 続ける = to continue; 頼む = to ask for; to request
 mixed: 試す (ためす) to try out; to test: 試す tries a thing out to see how good it is; 試みる makes an attempt, often at something hard.
 
 ## 結末 (けつまつ): ending (of a story); how it ends
@@ -335,7 +335,7 @@ shown 8: 温泉街も[賑わっ]ていて最高でした。 | The hot spring tow
 asked 1: 市場は[賑わって]いる。 | forms: 閉まって、燃えて、静まって
 wrong readings: にきわう、あじわう、さきわう
 wrong: 閉まる = to close; to be shut; 燃える = to burn; 静まる = to go quiet; to calm down
-mixed: 賑やか (にぎやか) lively; bustling: 賑わう is the verb, only for places: 市場が賑わう. 賑やか describes, people too: 賑やかな人.
+mixed: 賑やか (にぎやか) lively; bustling: 賑わう is the verb, for a place or an event: 市場が賑わう. 賑やか describes, people too: 賑やかな人.
 
 ## 長期 (ちょうき): long-term; a long period
 hook: 長い (ながい), long, and 期 (き), period, as in 学期 (がっき), a school term: the long term.
@@ -404,7 +404,7 @@ asked: null
 wrong: 買い物 = shopping, purchased goods; 外食 = eating out, dining out; 旅行 = travel, trip
 
 ## 分間 (ふんかん): (for so many) minutes
-hook: 分 (ふん), minutes, and 間 (かん), a stretch of time, as in 時間 (じかん): for so many minutes.
+hook: 分 (ふん), minutes, and 間 (かん), a stretch of time. The number bends the sound: 5分間 (ごふんかん), but 3分間 (さんぷんかん).
 shown 5: トムは5[分間]息を止められます。 | Tom can hold his breath for five minutes.
 asked 2: 3[分間]だけ待ってやる。 | forms: 時間、日間、週間
 wrong readings: ぶんかん、ふんま、ぶんま
@@ -482,7 +482,7 @@ mixed: 耐える (たえる) to bear; to endure: Both are たえる: what 絶え
 hook: 別 (べつ), separate, and 物 (もの), thing: another thing altogether.
 shown 2: 話すことと書くことは[別物]だ。 | To speak is one thing and to write is another.
 asked: null
-wrong readings: べつぶつ、べつもつ、べつごと
+wrong readings: べつごと、わけもの、わけごと
 wrong: 本物 = the real thing; 宝物 = treasure; 基本 = the basics
 
 ## 逆らう (さからう): to go against; to disobey
@@ -513,7 +513,7 @@ mixed: もしも (もしも) if; supposing: もしも only makes もし stronger
 hook: 泥棒 (どろぼう), a thief, starts with 泥 (どろ), mud, and leaves it all over your carpet.
 shown 5: [泥]が私の靴にくっつく。 | Mud clings to my shoes.
 asked 3: 彼は膝まで[泥]に浸かっていた。 | forms: 水、海、川
-wrong readings: すな、つち、でい
+wrong readings: すな、つち、ぬま
 wrong: 水 = water; 海 = sea; 川 = river
 
 ## 合間 (あいま): a break in between; spare moment
@@ -522,7 +522,7 @@ shown 7: 彼は[合間]に釣りに行った。 | He went fishing in between.
 asked 1: 勉強の[合間]に私はテレビをみた。 | forms: 前、後、代わり
 wrong readings: すきま、ひるま、なかま
 wrong: 前 = before; 後 = after; 代わり = instead
-mixed: 隙間 (すきま) gap; crack: 隙間 is mostly a gap you can see, in a door or a wall; 合間 is always a gap in time.
+mixed: 隙間 (すきま) gap; crack: 隙間 is mostly a gap you can see, in a door or a wall; 合間 is mostly a gap in time.
 mixed: 間 (あいだ) while; between: 間 is the whole stretch, 勉強の間, while studying; 合間 is a short break in it.
 
 ## 品物 (しなもの): article; item; goods
@@ -542,10 +542,10 @@ wrong: 火曜 = Tuesday; 木曜 = Thursday; 土曜 = Saturday
 
 ## 名乗る (なのる): to give one's name
 hook: 名 (な), name, and 乗る (のる), get on: up on your horse, you call out your name.
-shown 2: せめて、名前くらいは[名乗っ]てもらえるとありがたい | I'd appreciate it if you'd at least give me your name.
-asked 1: 少なくとも僕は、この人の前で[名乗った]ことはない。 | forms: 泣いた、歌った、笑った
+shown 1: 少なくとも僕は、この人の前で[名乗っ]たことはない。 | At the very least, I had never given my name in front of him.
+asked 2: せめて、名前くらいは[名乗って]もらえるとありがたい | forms: 書いて、覚えて、呼んで
 wrong readings: めいのる、なじょうる、めいじょうる
-wrong: 泣く = to cry, to shed tears; 歌う = to sing; 笑う = to laugh, to smile
+wrong: 書く = to write; 覚える = to remember, memorize; 呼ぶ = to call, to call over, invite
 
 ## サーフィン (サーフィン): surfing
 hook: Surfing, sounded out; the g at the end washes away: サーフィン.
@@ -647,8 +647,8 @@ not 漏れて: 漏れる is what a secret does by itself. Tom does it to the sec
 ## および (および): and; as well as (formal)
 hook: The と of contracts and notices: A および B, both of them.
 shown 6: 試験中は、全てのドア[及び]窓を開放してください。 | Please keep all windows and doors open during an exam.
-asked 1: 仕様[および]価格は変更される場合があります。 | forms: または、すなわち
-wrong: または = or; すなわち = that is; namely
+asked 2: 私は妹と性格[および]習慣が大きく異なる。 | forms: または、もしくは、より
+wrong: または = or; もしくは = or (formal); より = rather than
 mixed: または (または) or: および takes both, A and B; または is one or the other, A or B.
 
 ## 将棋 (しょうぎ): shogi; Japanese chess
@@ -689,11 +689,11 @@ wrong readings: しばせい、しばなま、しばき
 wrong: 砂浜 = sandy beach; 公園 = park; 道路 = road
 
 ## 大げさ (おおげさ): exaggerated; overdone
-hook: One 大 (おお), big, ges-ture too many: 大げさ (おおげさ), overdone.
+hook: In full it is written 大袈裟: a big 袈裟 (けさ), a monk's robe, with far more cloth than anyone needs. Overdone.
 shown 3: 全てが[大袈裟]な芝居のようだ。 | It all seemed like an overblown play.
-asked 2: 漁師は釣り上げた魚の大きさを[大げさ]にいった。 | forms: 正直、正確、控えめ
+asked 2: 漁師は釣り上げた魚の大きさを[大げさ]にいった。 | forms: 大まか、正確、控えめ
 wrong readings: だいげさ、たいげさ、おげさ
-wrong: 正直 = honest; 正確 = exact; accurate; 控えめ = modest; moderate
+wrong: 大まか = rough; approximate; 正確 = accurate, correct; 控えめ = moderate, reserved
 
 ## 視点 (してん): point of view; perspective
 hook: 視 (し), sight, as in 視力 (しりょく), eyesight, and 点 (てん), point: the point you see it from.
@@ -714,15 +714,15 @@ wrong: 怒り = anger, rage; 喜び = joy, delight; 悲しみ = sadness, sorrow
 ## 見とれる (みとれる): to gaze in admiration (at); to be captivated (by)
 hook: You 見る (みる), look, and can't get your eyes back: 見とれる (みとれる), to gaze in admiration.
 shown 3: 彼女の顔の美しさに、僕はただ[見とれ]ていた。 | I was simply entranced by the beauty of her face.
-asked 8: トムとメアリーは手をつないで景色に[見とれて]いた。 | forms: 驚いて、飽きて、気づいて
-wrong readings: めとれる、みいとれる、めいとれる
-wrong: 驚く = to be surprised; 飽きる = to get tired of; 気づく = to notice
+asked 8: トムとメアリーは手をつないで景色に[見とれて]いた。 | forms: 驚いて、飽きて、慣れて
+wrong readings: めとれる、きとれる、もとれる
+wrong: 驚く = to be surprised; 飽きる = to get tired of; 慣れる = to get used to
 
 ## レパートリー (レパートリー): repertoire (dishes, songs)
 hook: Repertory, sounded out: the songs you can sing or, most days, the dishes you can cook.
 shown 2: 私は、なかなか[レパートリー]が増えなくて困っています。 | I have trouble expanding my repertoire.
 asked: null
-wrong: 予算 = estimate (of costs); 材料 = materials, ingredients; 道具 = tool, implement
+wrong: 予算 = budget; 材料 = ingredients; materials; 道具 = tool
 
 ## 泊まり (とまり): overnight stay
 hook: 泊まる (とまる), stay the night, sounds like 止まる (とまる), stop: you stop for the night.
@@ -734,9 +734,9 @@ wrong: 食事 = meal; 予約 = booking; reservation; 買い物 = shopping
 ## 忠実 (ちゅうじつ): faithful; loyal
 hook: 忠犬 (ちゅうけん) ハチ公 (ハチこう), Hachikō, waited years for his master: 忠実 (ちゅうじつ), faithful.
 shown 8: トムは妻に[忠実]です。 | Tom is loyal to his wife.
-asked 4: 犬は[忠実]な動物です。 | forms: 誠実、危険、親切
+asked 4: 犬は[忠実]な動物です。 | forms: 危険、親切、元気
 wrong readings: ちゅうしつ、じゅうじつ、じゅうしつ
-wrong: 誠実 = sincere; honest; 危険 = dangerous; 親切 = kind; helpful
+wrong: 危険 = dangerous; 親切 = kind; helpful; 元気 = lively; healthy
 mixed: 誠実 (せいじつ) sincere; honest: 忠実 is true to someone or something, a master or the facts; 誠実 is being sincere and honest with people.
 
 ## 伝言 (でんごん): message (passed on for someone)
@@ -853,7 +853,7 @@ wrong: 慎重 = careful; 自由 = free; 勝手 = just as one likes
 hook: 雑 (ざつ) is a jumble, 談 (だん) is talk: the weather, the cat, the weather again.
 shown 7: ぜひ[雑談]でもしにいらしてください。 | You must come and have a chat with us.
 asked 8: [雑談]するときにうってつけの場所だ。 | forms: 冗談、相談、食事
-wrong readings: ぞうだん、ざつたん、ぞうたん
+wrong readings: そうだん、じょうだん、さつだん
 wrong: 冗談 = joke; 相談 = consultation, discussion; 食事 = meal
 mixed: 冗談 (じょうだん) joke: 冗談 is meant to make you laugh; 雑談 only passes the time.
 mixed: 会話 (かいわ) conversation: 会話 is any talk between people; 雑談 is talk about nothing much.
@@ -884,10 +884,10 @@ wrong: 皆さん = all, everyone; どなた = who (polite); 自分 = oneself, my
 
 ## 戦略 (せんりゃく): strategy
 hook: 戦 (せん) is war, as in 戦争 (せんそう); 略 (りゃく) is the plan that wins it.
-shown 6: それもありですね！いい[戦略]です | That works too! It's a good strategy.
-asked 4: 革命評議委員会は[戦略]の計画を立てるために集まった。 | forms: 戦争、攻撃、選挙
+shown 8: 勝ちの[戦略]って立ててするんですか？ | Do you plan out a strategy to win?
+asked 5: それが[戦略]ですね | forms: 目的、理由、問題
 wrong readings: せんらく、ぜんりゃく、ぜんらく
-wrong: 戦争 = war; 攻撃 = attack, assault; 選挙 = election
+wrong: 目的 = purpose, goal; 理由 = reason, grounds; 問題 = problem, question (in a test)
 mixed: 作戦 (さくせん) plan of action; operation: 戦略 is the long plan for the whole war; 作戦 is the plan for this one fight or game.
 
 ## 汗かき (あせかき): someone who sweats easily
@@ -900,7 +900,7 @@ wrong: 寒がり = ; 泣き虫 = ; 早起き = getting up early
 ## リュック (リュック): backpack
 hook: Short for リュックサック: a rucksack without the sack.
 shown 3: 彼女は[リュック]を背負っている。 | She is carrying a backpack on her back.
-asked 1: これは[リュック]の中に入れといて。 | forms: スーツケース、財布、引き出し
+asked: null
 wrong: スーツケース = suitcase; 財布 = wallet, purse; 引き出し = drawer
 
 ## 遅め (おそめ): on the late side; a little late
@@ -989,10 +989,10 @@ wrong: 題名 = title, caption; 結末 = end, conclusion; 場面 = scene, settin
 
 ## 入手 (にゅうしゅ): getting; obtaining
 hook: 入る (はいる), to come in, and 手 (て), hand: it comes into your hands.
-shown 2: ピンときたものを[入手]する、というかんじです | For me it's a matter of getting whatever speaks to me.
-asked 1: ビザを[入手]する手続きはどうしたらいいですか。 | forms: 更新、延長、変更
+shown 1: ビザを[入手]する手続きはどうしたらいいですか。 | What is the procedure for getting a visa?
+asked 2: ピンときたものを[入手]する、というかんじです | forms: 紹介、保存、撮影
 wrong readings: にゅうて、いりしゅ、いりて
-wrong: 更新 = renewal, update; 延長 = extension, elongation; 変更 = change, modification
+wrong: 紹介 = introduction, presentation; 保存 = preservation, conservation; 撮影 = photography, photographing
 
 ## やけ (やけ): despair; not caring any more
 hook: やけ酒 (やけざけ) is what you drink when nothing matters any more.
@@ -1236,8 +1236,8 @@ wrong: 広場 = square; plaza; 駅 = railway station; 庭 = garden, yard
 ## やれやれ (やれやれ): oh dear; good grief
 hook: A long sigh, shoulders down: やれ… やれ… Somebody has done it again.
 shown 5: はは、そうだな。まったく[やれやれ]だ | Haha, true. Good grief, honestly.
-asked 2: [やれやれ]、またやっちゃったな。 | forms: なるほど、ごめん、もちろん
-wrong: なるほど = I see; ごめん = sorry; もちろん = of course
+asked 2: [やれやれ]、またやっちゃったな。 | forms: ごめん、やっぱり、ほら
+wrong: ごめん = sorry; やっぱり = just as I thought; ほら = look!
 
 ## スパゲティ (スパゲティ): spaghetti
 shown 3: [スパゲティ]をたべました！ | I had spaghetti!

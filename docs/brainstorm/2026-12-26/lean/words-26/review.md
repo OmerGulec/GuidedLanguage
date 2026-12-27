@@ -669,7 +669,7 @@ wrong readings: びょう、ひょ、びょ
 wrong: 図 = drawing, diagram; 写真 = photo; 地図 = map
 
 ## 紳士 (しんし): gentleman
-hook: A 武士 (ぶし), a samurai, swaps the sword for shiny (しん) shoes: 紳士 (しんし), a gentleman.
+hook: Kick him in the shin (しん) and he says sorry to you: 紳士 (しんし), a gentleman.
 shown 3: [紳士]ならそんなことはしません。 | A gentleman wouldn't do such a thing.
 asked 2: 彼は本当の[紳士]だ。 | forms: 天才、武士、兵士
 wrong readings: しんじ、じんし、じんじ
@@ -868,7 +868,7 @@ mixed: ガラス (ガラス) glass (the material): ガラス is what windows are
 mixed: コップ (コップ) cup; tumbler: コップ is any plain cup for water or milk; グラス is glass, and often for wine or beer.
 
 ## 化粧 (けしょう): make-up, makeup
-hook: お化け (おばけ), a ghost, has the same 化 (け), to change: 化粧 (けしょう), make-up, changes your face.
+hook: お化け (おばけ), a ghost, is written with the same 化, to change: 化粧 (けしょう), make-up, changes your face.
 shown 3: 彼女は少しお[化粧]をすればもっと美しく見えるだろうに。 | She might look more attractive with a little make-up.
 asked 5: 男の子が[化粧]をして悪いことはない。 | forms: おしゃれ、裁縫、料理
 wrong readings: けじょう、かしょう、かじょう
@@ -1216,7 +1216,7 @@ wrong: 面倒 = troublesome; 贅沢 = luxurious; 危険 = dangerous
 ## 拘束 (こうそく): binding; restraint
 hook: 束 (たば) is a bundle with a string round it: 拘束 (こうそく) ties you down, like handcuffs or an endless meeting.
 shown 2: 黙って聞いている出席者を無駄に[拘束]する事となります。 | You'd be binding the other attendees uselessly while they're sitting there just listening.
-asked 1: この決定は諸君全部を[拘束]するものではない。 | forms: 保護、解放、非難
+asked: null
 wrong readings: こうぞく、きょうそく、きょうぞく
 wrong: 保護 = protection; 解放 = setting free; 非難 = blame
 
@@ -1241,9 +1241,9 @@ wrong: 原子 = atom; 電子 = electron; 分子 = molecule
 ## 初期 (しょき): early period; early stage
 hook: 初めて (はじめて), for the first time, and 時期 (じき), a period: 初期 (しょき), the early days.
 shown 2: 現代の車は[初期]の車と多くの点で異なる。 | Modern cars differ from the early ones in many ways.
-asked 3: このホールではピカソの[初期]の作品が展示されている。 | forms: 最初、晩年、最近
+asked 3: このホールではピカソの[初期]の作品が展示されている。 | forms: 最初、晩年、後期
 wrong readings: はつき、しょご、はつご
-wrong: 最初 = the very first; 晩年 = last years of one's life; 最近 = recent; lately
+wrong: 最初 = the very first; 晩年 = last years of one's life; 後期 = latter period, second half
 mixed: 最初 (さいしょ) the very first; the beginning: 最初 is the very first moment or thing; 初期 is a stretch of time near the start.
 mixed: 当初 (とうしょ) at first: 当初 is 'at first', before things changed; 初期 is the early part of an age, an illness or a life's work.
 not 最初: 最初の作品 is the very first work. Those from the early years are 初期の作品.
@@ -1331,7 +1331,7 @@ wrong: 息子 = son; 娘 = daughter; 甥 = nephew
 ## たやすい (たやすい): easy (to do)
 hook: The やすい of 分かりやすい (わかりやすい), easy to understand, stands by itself with a た: たやすい, easy.
 shown 8: 友人を作るのは[たやすい]が友情を保つのは難しい。 | It is easy to make a man one's friend, but hard to keep him so.
-asked 3: 手紙を書くことは、[たやすい]ことではない。 | forms: 楽しい、つまらない、珍しい
+asked: null
 wrong: 楽しい = fun; enjoyable; つまらない = boring; trifling; 珍しい = rare; unusual
 mixed: 簡単 (かんたん) easy; simple: 簡単 is what people say every day; たやすい is more for books and speeches.
 mixed: 易しい (やさしい) easy; plain: 易しい is easy to understand, like a book for beginners; たやすい is easy to do.
@@ -1443,7 +1443,7 @@ wrong readings: やく、えき、しゃく
 wrong: 個 = (counts small things); 回 = (counts times); 票 = (counts votes)
 
 ## 買い出し (かいだし): going out to buy food, supplies
-hook: 買う (かう), to buy, and 出る (でる), to go out: 買い出し (かいだし), off with the biggest bag you have.
+hook: 買う (かう), to buy, and 出す (だす), out: 買い出し (かいだし), out you go with the biggest bag you have.
 shown 4: わらいました。でも今から[買い出し]は大変ですもんね。 | That made me laugh. But going out for groceries now would be a pain, right?
 asked 1: [買い出し]に行かないと。 | forms: 散歩、釣り、お見舞い
 wrong readings: かいでし、かいたし、かいてし

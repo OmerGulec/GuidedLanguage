@@ -1,0 +1,12 @@
+{"kanji": {}, "words": [
+{"word": "パッド", "left_out": "every sentence has it only as the end of the name Cookpad (クックパッド), never as a pad"},
+{"word": "一通り", "fault": "一応 could stand in the gap too: 一応話した, told him more or less", "wrong": ["直接", "早速", "何度も"], "forms": ["直接", "早速", "何度も"], "why": {}, "wrong_means": {"直接": "directly; in person", "早速": "at once", "何度も": "many times"}},
+{"word": "点数", "fault": "the sentence shown and the one asked were nearly the same, both よい点数を取る", "shown": 3, "asked": 2},
+{"word": "紐", "fault": "the meaning given for 縄, 'rope, cord', shares 'cord' with 紐", "wrong_means": {"縄": "rope"}},
+{"word": "主演", "fault": "the English of the sentence shown says 'featuring', which is 出演, the very word the page tells it apart from", "shown": 4},
+{"word": "かえって", "fault": "the English of the sentence shown, 'rather suspicious', reads as 'quite' and hides the word", "shown": 5},
+{"word": "未知", "fault": "無知 is not a person but the not knowing", "mixed": [{"word": "無知", "reading": "むち", "means": "ignorance", "apart": "未知 is said of a thing that isn't known yet; 無知 of a person who doesn't know things."}]},
+{"word": "脂", "fault": "脂肪 is not only the fat on a body: milk and food have it too", "mixed": [{"word": "油", "reading": "あぶら", "means": "oil", "apart": "Same sound: 油 is the liquid you fry in, 脂 the fat in meat and fish."}, {"word": "脂肪", "reading": "しぼう", "means": "fat; body fat", "apart": "脂肪 is the word of doctors and food labels, for fat on a body or in milk; 脂 is the fat you see and taste in meat and fish."}]},
+{"word": "コーン", "left_out": "Its sentences have the コーン that is corn, a word of its own, and none the cone"},
+{"word": "がる", "left_out": "Taught as grammar; only one of its sentences has it"}
+]}

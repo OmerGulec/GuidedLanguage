@@ -1,0 +1,8 @@
+{"words": [
+{"word": "第", "asked": 4, "wrong": ["全", "前", "計"], "forms": ["全", "前", "計"], "shown": 5, "wrong_means": {"全": "all (… of them)", "前": "the previous (…)", "計": "(…) in total"}},
+{"word": "祝福", "asked": null},
+{"word": "消耗", "asked": 5, "wrong": ["回復", "向上", "維持"], "forms": ["回復", "向上", "維持"], "wrong_means": {"回復": "recovery", "向上": "improvement", "維持": "keeping up"}},
+{"word": "有料", "wrong_readings": ["うりょう", "ゆうりょ", "うりょ"]},
+{"word": "離陸", "wrong_readings": ["りろく", "はなりく", "はなろく"]},
+{"word": "治す", "wrong_readings": ["いやす", "たおす", "たやす"]}
+]}

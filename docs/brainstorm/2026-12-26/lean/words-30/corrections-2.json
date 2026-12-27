@@ -1,0 +1,12 @@
+{"words": [
+{"word": "名乗る", "asked": 2, "wrong": ["書く", "覚える", "呼ぶ"], "forms": ["書いて", "覚えて", "呼んで"], "shown": 1, "answer": "名乗って"},
+{"word": "および", "asked": 2, "wrong": ["または", "もしくは", "より"], "forms": ["または", "もしくは", "より"], "shown": 6, "wrong_means": {"または": "or", "もしくは": "or (formal)", "より": "rather than"}},
+{"word": "大げさ", "asked": 2, "wrong": ["大まか", "正確", "控えめ"], "forms": ["大まか", "正確", "控えめ"], "wrong_means": {"大まか": "rough; approximate"}},
+{"word": "見とれる", "asked": 8, "wrong": ["驚く", "飽きる", "慣れる"], "forms": ["驚いて", "飽きて", "慣れて"], "answer": "見とれて", "wrong_readings": ["めとれる", "きとれる", "もとれる"]},
+{"word": "戦略", "asked": 5, "wrong": ["目的", "理由", "問題"], "forms": ["目的", "理由", "問題"], "shown": 8},
+{"word": "リュック", "asked": null},
+{"word": "入手", "asked": 2, "wrong": ["紹介", "保存", "撮影"], "forms": ["紹介", "保存", "撮影"], "shown": 1},
+{"word": "やれやれ", "asked": 2, "wrong": ["ごめん", "やっぱり", "ほら"], "forms": ["ごめん", "やっぱり", "ほら"], "wrong_means": {"やっぱり": "just as I thought", "ほら": "look!"}},
+{"word": "別物", "wrong_readings": ["べつごと", "わけもの", "わけごと"]},
+{"word": "仮", "wrong_readings": ["さか", "いた", "そり"]}
+]}

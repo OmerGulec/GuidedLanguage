@@ -1,0 +1,7 @@
+{"words": [
+{"word": "親子丼", "asked": null},
+{"word": "だからといって", "asked": 3, "wrong": ["だからこそ", "でも", "なら"], "forms": ["だからこそ", "でも", "なら"], "wrong_means": {"だからこそ": "that is exactly why", "でも": "even if", "なら": "if"}},
+{"word": "礼", "asked": 8, "wrong": ["文句", "意見", "本音"], "forms": ["文句", "意見", "本音"], "wrong_means": {"文句": "complaint", "本音": "what one really thinks"}},
+{"word": "風呂上がり", "asked": 6, "wrong": ["昼休み", "仕事帰り", "食後"], "forms": ["昼休み", "仕事帰り", "食後"], "shown": 7, "answer": "お風呂上がり"},
+{"word": "捻る", "wrong_readings": ["ひめる", "くねる", "くめる"]}
+]}

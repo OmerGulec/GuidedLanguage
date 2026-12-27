@@ -1,0 +1,12 @@
+{"kanji": {}, "words": [
+{"word": "警告", "fault": "広告 is an advertisement, not a notice", "hook": "The 警 (けい) of 警察 (けいさつ), police, and the 告 (こく) of 報告 (ほうこく), a report: 警告 (けいこく), a warning."},
+{"word": "バラエティ", "fault": "the hook says it is not variety in general, but it is that too (バラエティ豊か)", "hook": "Variety, sounded out; on TV it's バラエティ番組 (バラエティばんぐみ), a variety show, cut short."},
+{"word": "想定", "fault": "計画通り, as planned, comes close enough to 'as expected' to be accepted", "wrong": ["希望", "指示", "契約"], "forms": ["希望", "指示", "契約"], "wrong_means": {"指示": "instructions", "契約": "contract", "希望": "hope; wish"}},
+{"word": "演じる", "fault": "the sentence shown is a role played in a project, not acting, which the meaning leaves out", "means": "to act (a part); to play (a role)"},
+{"word": "おめでたい", "left_out": "every sentence holds the greeting おめでとう, none おめでたい"},
+{"word": "ウルトラ", "left_out": "every sentence holds the name of an event, Ultra, none the word ultra"},
+{"word": "キングダム", "left_out": "every sentence holds the title Kingdom; a kingdom is 王国"},
+{"word": "ワン", "left_out": "Most of its sentences have the dog's ワン, a word of its own, or a surname"},
+{"word": "すっ", "left_out": "every sentence has すっと (smoothly, in one quick move), a word of its own, or a drawn-out すごい; none has すっ in the meaning listed"},
+{"word": "グリーン", "left_out": "Nearly every sentence has the surname Green"}
+]}

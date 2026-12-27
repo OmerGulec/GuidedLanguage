@@ -1,0 +1,9 @@
+{"words": [
+{"word": "目線", "asked": 2, "wrong": ["言葉", "部屋", "同士"], "forms": ["言葉", "部屋", "同士"], "shown": 8, "wrong_means": {"言葉": "words; way of speaking", "同士": "among themselves"}},
+{"word": "費やす", "asked": 2, "wrong": ["残す", "譲る", "足す"], "forms": ["残し", "譲り", "足し"], "answer": "費やし", "wrong_means": {"残す": "to leave; to save for later", "譲る": "to give up (to somebody)", "足す": "to add"}},
+{"word": "フッ", "asked": null},
+{"word": "寝", "asked": null},
+{"word": "バレー", "asked": null},
+{"word": "実写", "wrong_readings": ["じつしゃ", "じっしょ", "じつしょ"]},
+{"word": "世", "wrong_readings": ["ち", "せ", "ゆ"]}
+]}
