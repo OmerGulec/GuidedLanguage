@@ -4,10 +4,11 @@
 	interface Entry {
 		id: string;
 		href: string;
-		/** Left out in a list of one standing. */
-		standing?: Standing | undefined;
+		/** Null where nothing is ever asked. */
+		standing: Standing | null;
+		/** Null where no one form writes it; what it means then stands alone. */
 		written: string | null;
-		reading?: string | null;
+		reading: string | null;
 		means: string;
 		note?: string | undefined;
 	}
@@ -17,40 +18,31 @@
 		/** Words in a column of their own, with what they mean beside them; or a form with its
 		 * name after it. */
 		set: 'words' | 'forms';
-		/** Whether what words mean waits for a tap. */
-		covered?: boolean;
-		/** In two columns where the screen is wide. */
-		columns?: boolean;
+		/** Two to a line where the screen is wide, read across. */
+		pairs?: boolean;
 	}
 
-	let { entries, set, covered = false, columns = false }: Props = $props();
-
-	let uncovered = $state<string[]>([]);
-	const hidden = (id: string): boolean => covered && !uncovered.includes(id);
+	let { entries, set, pairs = false }: Props = $props();
 </script>
 
-{#snippet row(entry: Entry)}
-	{#if entry.standing !== undefined}<Mark standing={entry.standing} />{/if}
-	<span class="entry">
-		{#if entry.written !== null}<span class="written" lang="ja">{entry.written}</span>{/if}
-		<span class="said" class:cover={hidden(entry.id)}>
-			{#if !hidden(entry.id)}
-				{#if entry.reading}<span class="reading" lang="ja">{entry.reading}</span>{/if}
-				{entry.means}
-			{/if}
-		</span>
-	</span>
-	{#if entry.note !== undefined}<span class="note">{entry.note}</span>{/if}
-{/snippet}
-
-<ul class={set} class:columns>
+<ul class={set} class:pairs>
 	{#each entries as entry (entry.id)}
 		<li>
-			{#if hidden(entry.id)}
-				<button type="button" onclick={() => uncovered.push(entry.id)}>{@render row(entry)}</button>
-			{:else}
-				<a href={entry.href}>{@render row(entry)}</a>
-			{/if}
+			<a href={entry.href}>
+				<Mark standing={entry.standing} />
+				<span class="entry">
+					{#if entry.written === null}
+						<span class="opens">{entry.means}</span>
+					{:else}
+						<span class="written opens" lang="ja">{entry.written}</span>
+						<span class="said">
+							{#if entry.reading !== null}<span class="reading" lang="ja">{entry.reading}</span>{/if}
+							{entry.means}
+						</span>
+					{/if}
+				</span>
+				{#if entry.note !== undefined}<span class="note">{entry.note}</span>{/if}
+			</a>
 		</li>
 	{/each}
 </ul>
@@ -63,17 +55,13 @@
 		list-style: none;
 	}
 
-	.columns {
-		columns: 2;
+	.pairs {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		column-gap: var(--space-5);
 	}
 
-	li {
-		break-inside: avoid;
-	}
-
-	a,
-	button {
+	a {
 		display: flex;
 		align-items: baseline;
 		gap: var(--space-2);
@@ -81,24 +69,18 @@
 		width: 100%;
 		min-height: var(--tap-height);
 		padding: var(--space-2) 0;
-		border: 0;
-		background: none;
 		color: var(--ink);
 		font-family: var(--serif);
 		font-size: var(--type-body);
 		line-height: 1.3;
-		text-align: left;
 		text-decoration: none;
-		cursor: pointer;
 	}
 
-	a:hover,
-	button:hover {
+	a:hover {
 		background: var(--paper-hover);
 	}
 
-	a:focus-visible,
-	button:focus-visible {
+	a:focus-visible {
 		outline: 2px solid var(--ink);
 		outline-offset: 2px;
 	}
@@ -136,10 +118,10 @@
 		font-size: var(--type-small);
 	}
 
-	/* A line left blank, as on a page to fill in. */
-	.cover {
-		align-self: stretch;
-		border-bottom: var(--rule-hair) solid var(--ink-boundary);
+	.opens {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
 	}
 
 	.note {
@@ -150,8 +132,8 @@
 	}
 
 	@media (max-width: 640px) {
-		.columns {
-			columns: auto;
+		.pairs {
+			display: block;
 		}
 	}
 </style>

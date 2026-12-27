@@ -1,23 +1,28 @@
 <script lang="ts" module>
 	/** How well something is held, as a teacher marks it: ○ right, △ half right, × wrong. */
-	export type Standing = 'known' | 'fading' | 'missed' | 'to come';
-</script>
+	export type Standing = 'held' | 'fading' | 'missed' | 'to come';
 
-<script lang="ts">
-	let { standing }: { standing: Standing } = $props();
-
-	const MARKS: Record<Standing, string> = { known: '○', fading: '△', missed: '×', 'to come': '' };
-	const NAMES: Record<Standing, string> = {
-		known: 'Known',
+	const MARKS: Record<Standing, string> = { held: '○', fading: '△', missed: '×', 'to come': '' };
+	export const MARK_NAMES: Record<Standing, string> = {
+		held: 'Known',
 		fading: 'Fading',
 		missed: 'Missed last time',
 		'to come': 'To come'
 	};
 </script>
 
-<span class:missed={standing === 'missed'} role="img" aria-label={NAMES[standing]}
-	>{MARKS[standing]}</span
->
+<script lang="ts">
+	/** Null keeps the mark's place empty. */
+	let { standing }: { standing: Standing | null } = $props();
+</script>
+
+{#if standing === null}
+	<span></span>
+{:else}
+	<span class:missed={standing === 'missed'} role="img" aria-label={MARK_NAMES[standing]}
+		>{MARKS[standing]}</span
+	>
+{/if}
 
 <style>
 	span {
