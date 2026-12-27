@@ -4,7 +4,9 @@ From `server/`, with this file's path:
 `... material.py list` writes common.md, the 5,000 commonest words, for the sorting;
 `... material.py cut BATCH NUMBER` reads the sorting (slippery.tsv) and writes words.md and words.json
 in the folder BATCH: the next words of those without a page, with sentences and wrong readings
-chosen by rule. Batches may be cut ahead: a word or a kanji in one is left out of the next.
+chosen by rule. Batches may be cut ahead: a word or a kanji in one is left out of the next;
+`... material.py cut BATCH NUMBER LIST` takes them from a list instead, however common they are: a
+file with a word's id first on each line;
 `... material.py more BATCH WORD...` adds further sentences for those words, where none of theirs
 makes a fair question;
 `... material.py stale` names the pages whose sentences no longer hold their word in this pack."""
@@ -29,6 +31,9 @@ LISTED = 5000
 COMMON = 6000
 # Sentences to choose from: where the script's own choice should do, and where it may not.
 FEW, CHOICES = 5, 8
+# How long a sentence may be, and how long for a word that has fewer than two of those.
+SHORTEST, LONGEST, LONGEST_FOR_RARE = 7, 26, 45
+ENOUGH = 2
 READINGS = 3
 # Where a sentence stands by itself, taken before a line out of a chat or a story.
 SENTENCES = "tatoeba"
@@ -115,7 +120,8 @@ class Library:
         self.sources: dict[str, str] = {}
         for passage, source, text, english in pack.execute(
             "select p.id, p.source, p.text, t.text from passages p"
-            " join translations t on t.passage = p.id where length(p.text) between 7 and 26"
+            " join translations t on t.passage = p.id where length(p.text) between ? and ?",
+            (SHORTEST, LONGEST_FOR_RARE),
         ):
             if source == SENTENCES or not OUT_OF_PLACE.search(text):
                 self.texts[passage] = (text, english)
@@ -143,7 +149,7 @@ class Library:
             key=lambda item: -counts[item].total(),
         )
         self.words: dict[str, Word] = {}
-        for rank, item in enumerate(found[:COMMON]):
+        for rank, item in enumerate(found):
             spellings, readings, glosses, role = entries[item]
             known = [s for s, _ in counts[item].most_common() if s in {*spellings, *readings}]
             spelling = known[0] if known else (spellings or readings)[0]
@@ -151,16 +157,15 @@ class Library:
             if spelling not in spellings:
                 spelling = readings[0]
             share = told[item] / counts[item].total()
-            self.words[item] = Word(
-                item, spelling, readings, glosses, role, rank, share, places[item]
-            )
-        self.common = list(self.words.values())
+            short = [p for p in places[item] if len(self.texts[p.passage][0]) <= LONGEST]
+            sentences = short if len(short) >= ENOUGH else places[item]
+            self.words[item] = Word(item, spelling, readings, glosses, role, rank, share, sentences)
+        self.common = [*self.words.values()][:COMMON]
 
     def difficulty(self, passage: str, word: Word) -> tuple[int, int]:
         others = self.holds[passage] - {word.id}
-        hardest = max(
-            (self.words[o].rank if o in self.words else COMMON for o in others), default=0
-        )
+        ranks = (self.words[o].rank if o in self.words else COMMON for o in others)
+        hardest = min(max(ranks, default=0), COMMON)
         return hardest, len(self.texts[passage][0])
 
     def by_rule(self, word: Word, had: frozenset[str] = frozenset()) -> list[Place]:
@@ -263,14 +268,15 @@ def wrong_readings(word: Word, near: list[Word], right_too: set[str]) -> list[st
     return chosen[:READINGS]
 
 
-def write_list(library: Library) -> None:
-    listed = library.common[:LISTED]
+def described(library: Library, words: list[Word]) -> list[str]:
+    """A line for each word: its place, its meanings, and signs that it may be slippery."""
     first_gloss = collections.defaultdict(list)
-    for word in listed:
+    among = {word.id: word for word in (*library.common[:LISTED], *words)}
+    for word in among.values():
         for gloss in word.glosses[:2]:
             first_gloss[gloss.lower()].append(word)
     lines = []
-    for number, word in enumerate(listed, 1):
+    for word in words:
         twins = {
             o.spelling
             for gloss in word.glosses[:2]
@@ -284,9 +290,14 @@ def write_list(library: Library) -> None:
             signs.append("no clear sentence")
         reading = "" if word.spelling == word.readings[0] else f" {word.readings[0]}"
         lines.append(
-            f"{number} {word.spelling}{reading}: {'; '.join(word.glosses[:3])}"
+            f"{word.rank + 1} {word.spelling}{reading}: {'; '.join(word.glosses[:3])}"
             + (f" [{'; '.join(signs)}]" if signs else "")
         )
+    return lines
+
+
+def write_list(library: Library) -> None:
+    lines = described(library, library.common[:LISTED])
     (HERE / "common.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(
         len(lines),
@@ -303,16 +314,38 @@ def batches(name: str) -> list[Any]:
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob(f"*/{name}"))]
 
 
+def asked_for(library: Library, path: Path) -> list[Word]:
+    """The words of a list that have no page and are in no batch that keeps them, the commonest
+    first. Whoever made the list has chosen them, so no other rule holds one back."""
+    ids = [line.split("\t")[0] for line in path.read_text(encoding="utf-8").splitlines()]
+    if unknown := [id for id in ids if id not in library.words]:
+        sys.exit(f"not in the library: {'、'.join(unknown)}")
+    held = {page["id"] for path in (CONTENT / "words").glob("*.json") for page in parsed(path)}
+    for path in HERE.glob("*/words.json"):
+        left_out = left_out_of(path.parent)
+        held |= {word["id"] for word in parsed(path)["words"] if word["word"] not in left_out}
+    words = [library.words[id] for id in dict.fromkeys(ids) if id not in held]
+    return sorted(words, key=lambda word: word.rank)
+
+
+def parsed(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def left_out_of(folder: Path) -> set[str]:
+    checked = folder / "corrections.json"
+    corrections = parsed(checked) if checked.exists() else {}
+    return {word["word"] for word in corrections.get("words", []) if "left_out" in word}
+
+
 def refiled(library: Library) -> set[str]:
     """Words left out of a batch, since the library had another word's sentences under them, that
     have lost most of those sentences now, or are taught in another spelling or meaning; but for
     those that a batch has taken up since."""
     found, held = set(), set()
     for path in HERE.glob("*/words.json"):
-        checked = path.with_name("corrections.json")
-        corrections = json.loads(checked.read_text(encoding="utf-8")) if checked.exists() else {}
-        left_out = {word["word"] for word in corrections.get("words", []) if "left_out" in word}
-        for word in json.loads(path.read_text(encoding="utf-8"))["words"]:
+        left_out = left_out_of(path.parent)
+        for word in parsed(path)["words"]:
             if word["word"] not in left_out:
                 held.add(word["id"])
                 continue
@@ -369,16 +402,12 @@ def more(library: Library, folder: Path, spellings: list[str]) -> None:
             print(as_line(n, sentence))
 
 
-def cut(library: Library, folder: Path, number: int) -> None:
-    slippery = {}
-    for line in (HERE / "slippery.tsv").read_text(encoding="utf-8").splitlines():
-        _, spelling, twins = line.split("\t")
-        slippery[spelling] = twins
-    earlier = batches("words.json")
-    pages = [json.loads(p.read_text(encoding="utf-8")) for p in (CONTENT / "words").glob("*.json")]
-    cut_before = {word["id"] for batch in earlier for word in batch["words"]}
+def uncut(library: Library) -> list[Word]:
+    """The words among the commonest that are still to be cut."""
+    pages = [parsed(path) for path in (CONTENT / "words").glob("*.json")]
+    cut_before = {word["id"] for batch in batches("words.json") for word in batch["words"]}
     taken = {page["id"] for batch in pages for page in batch} | cut_before - refiled(library)
-    left = [
+    return [
         word
         for word in library.common[:LISTED]
         if word.id not in taken
@@ -386,8 +415,15 @@ def cut(library: Library, folder: Path, number: int) -> None:
         and word.told < NEARLY_ONLY
         and word.spelling not in NOT_TAUGHT
     ]
-    carded = {*json.loads((CONTENT / "kanji.json").read_text(encoding="utf-8"))}
-    carded |= {kanji for batch in earlier for kanji in batch["kanji"]}
+
+
+def cut(library: Library, folder: Path, left: list[Word], number: int) -> None:
+    slippery = {}
+    for line in (HERE / "slippery.tsv").read_text(encoding="utf-8").splitlines():
+        _, spelling, twins = line.split("\t")
+        slippery[spelling] = twins
+    carded = {*parsed(CONTENT / "kanji.json")}
+    carded |= {kanji for batch in batches("words.json") for kanji in batch["kanji"]}
 
     words, page = [], []
     for word in left[:number]:
@@ -492,13 +528,19 @@ def main() -> None:
         case ["list"]:
             write_list(library())
         case ["cut", batch, number] if number.isdigit():
-            cut(library(), HERE / batch, int(number))
+            words = library()
+            cut(words, HERE / batch, uncut(words), int(number))
+        case ["cut", batch, number, names] if number.isdigit():
+            words = library()
+            cut(words, HERE / batch, asked_for(words, Path(names)), int(number))
         case ["more", batch, *spellings] if spellings:
             more(library(), HERE / batch, spellings)
         case ["stale"]:
             stale(library())
         case _:
-            sys.exit("usage: material.py list | cut BATCH NUMBER | more BATCH WORD... | stale")
+            sys.exit(
+                "usage: material.py list | cut BATCH NUMBER [LIST] | more BATCH WORD... | stale"
+            )
 
 
 if __name__ == "__main__":

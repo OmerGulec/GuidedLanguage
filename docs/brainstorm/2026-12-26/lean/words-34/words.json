@@ -1,0 +1,6135 @@
+{
+ "kanji": [
+  "稲",
+  "沖",
+  "粗",
+  "掲",
+  "典",
+  "臨",
+  "綿",
+  "恩",
+  "融",
+  "伏",
+  "徳",
+  "八",
+  "百",
+  "裂",
+  "墨",
+  "享",
+  "渇",
+  "姓",
+  "湾",
+  "償",
+  "童",
+  "核",
+  "碁",
+  "挿",
+  "謡",
+  "郡",
+  "股",
+  "巧",
+  "膜",
+  "刊",
+  "磁",
+  "陵",
+  "僧",
+  "堀",
+  "綴",
+  "禅",
+  "銅"
+ ],
+ "words": [
+  {
+   "id": "w:1167820",
+   "word": "稲",
+   "reading": "いね",
+   "means": "rice plant",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "5c3dad5e6e4a46dd",
+     "text": "稲は雨の多い地域で作られる。",
+     "english": "Rice is grown in rainy regions.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "808024f9c1f7985e",
+     "text": "彼は稲を育てている。",
+     "english": "He grows rice.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "30b145e71c909618",
+     "text": "若い稲はひどい被害を受けるだろう。",
+     "english": "Young rice plants will be badly harmed.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "3aa6dba8409f1219",
+     "text": "今年は稲の育ちがいい。",
+     "english": "The rice is coming well this year.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "cacb2dba8b4b5b8d",
+     "text": "農夫達は稲を植えていた。",
+     "english": "The peasants were planting rice.",
+     "start": 4,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1413880",
+   "word": "大使",
+   "reading": "たいし",
+   "means": "ambassador",
+   "wrong_readings": [
+    "たいじゅ",
+    "たいじ",
+    "だいし"
+   ],
+   "sentences": [
+    {
+     "passage": "6ace1e07e63bcb14",
+     "text": "大使は戻りました。",
+     "english": "The ambassador returned.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "7d5fcf9a5a9fb9e4",
+     "text": "大使は今夜日本をたつ予定です。",
+     "english": "The ambassador is leaving Japan tonight.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "c8aae1c9334b1e34",
+     "text": "ブラウン氏は大使の資格で行動していた。",
+     "english": "Mr Brown was acting in the capacity of ambassador.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "b22a5f6c2a1307e0",
+     "text": "大使はその任務に対して責任がある。",
+     "english": "The ambassador is responsible for the assignment.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "776d6d9fb7f4d486",
+     "text": "アメリカ大使がその集まりに招待された。",
+     "english": "The American Ambassador was invited to the gathering.",
+     "start": 4,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1309140",
+   "word": "志望",
+   "reading": "しぼう",
+   "means": "wish, desire",
+   "wrong_readings": [
+    "しほう",
+    "しぼ",
+    "じぼう"
+   ],
+   "sentences": [
+    {
+     "passage": "fc14267c583f8d91",
+     "text": "あの大学は私の第１志望だった。",
+     "english": "That university was my first choice.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "9edadb8f114df0f6",
+     "text": "彼女はデザイナー志望だ。",
+     "english": "She wants to be a designer.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "9e0f76eb07a5e79d",
+     "text": "本学を志望する理由は何ですか。",
+     "english": "What is the reason you want to enter this college?",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "31f18d56cdee21d5",
+     "text": "銀行とか証券会社を志望しています！",
+     "english": "I'm aiming for banks or securities firms!",
+     "start": 9,
+     "end": 11
+    }
+   ]
+  },
+  {
+   "id": "w:1379410",
+   "word": "生年月日",
+   "reading": "せいねんがっぴ",
+   "means": "birth date, date of birth",
+   "wrong_readings": [
+    "がくせいじだい",
+    "せいねんかっぴ",
+    "せいねんがぴ"
+   ],
+   "sentences": [
+    {
+     "passage": "6efc56ba4b1f0abd",
+     "text": "生年月日を教えてくださいますか？",
+     "english": "May I have your birth date?",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "00d36ce4f44bbefd",
+     "text": "生年月日はいつ？",
+     "english": "What is your date of birth?",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "f58369a61dd6a186",
+     "text": "あなたの生年月日を書きなさい。",
+     "english": "Write the date of your birth.",
+     "start": 4,
+     "end": 8
+    },
+    {
+     "passage": "f50c07cf88805486",
+     "text": "ここに生年月日を書いてください。",
+     "english": "Write down your date of birth here.",
+     "start": 3,
+     "end": 7
+    },
+    {
+     "passage": "87da1f1af2c1a485",
+     "text": "生年月日をご記入ください。",
+     "english": "Please write down your date of your birth.",
+     "start": 0,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1164570",
+   "word": "一帯",
+   "reading": "いったい",
+   "means": "whole area, whole region",
+   "wrong_readings": [
+    "もうひとり",
+    "いたい",
+    "いっだい"
+   ],
+   "sentences": [
+    {
+     "passage": "4789dc612997dedb",
+     "text": "この辺り一帯は遊泳禁止です。",
+     "english": "No swimming in this area.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "3043f302c8ea02c2",
+     "text": "ここを中心とする一帯が爆撃された。",
+     "english": "The area the center of which is here was bombed.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "e43c978a90448bdd",
+     "text": "この付近一帯は、喫煙制限区域です。",
+     "english": "This whole area is a smoking restricted area.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "8062738cb6fcc37f",
+     "text": "同時に、このテーブル一帯を包んでいた空気が軽くなる。",
+     "english": "At the same time, the air that had enveloped this whole table grew lighter.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "45c50964760d88c7",
+     "text": "ここら一帯の人間は",
+     "english": "the humans in this area ...",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1182500",
+   "word": "沖",
+   "reading": "おき",
+   "means": "open sea",
+   "wrong_readings": [
+    "おぎ"
+   ],
+   "sentences": [
+    {
+     "passage": "3ae2083601cae2ba",
+     "text": "風がやんだら沖まで船を出そう。",
+     "english": "After the wind has stopped, let's sail the boat off to the open sea.",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "passage": "2316f3fd0bf062fc",
+     "text": "見渡すと、既に船はかなり沖の方にいた。",
+     "english": "Looking around the boat was already quite far out in the open sea.",
+     "start": 12,
+     "end": 13
+    },
+    {
+     "passage": "e13ade2821217e30",
+     "text": "彼は岸から沖へと波にさらわれていった。",
+     "english": "He was carried by the waves away from the shore and out to sea.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "9e562b48696a48dd",
+     "text": "目が覚めると、私たちは沖を漂流していた。",
+     "english": "When we awoke, we were adrift on the open sea.",
+     "start": 11,
+     "end": 12
+    }
+   ]
+  },
+  {
+   "id": "w:1378760",
+   "word": "生やす",
+   "reading": "はやす",
+   "means": "to grow, to cultivate",
+   "wrong_readings": [
+    "ばやす"
+   ],
+   "sentences": [
+    {
+     "passage": "73a9c4a84bf0a599",
+     "text": "彼は顎鬚を生やしている。",
+     "english": "He has a beard.",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "c7e2a8006218bb77",
+     "text": "トムは口ひげを生やした。",
+     "english": "Tom grew a mustache.",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "passage": "5dd313175e8cc056",
+     "text": "男性たちは口髭を生やしている。",
+     "english": "The men have mustaches.",
+     "start": 8,
+     "end": 11
+    },
+    {
+     "passage": "e9181d485e034fa7",
+     "text": "彼はもっと大人に見えるようにひげをはやした。",
+     "english": "He grew a beard to look more mature.",
+     "start": 17,
+     "end": 20
+    }
+   ]
+  },
+  {
+   "id": "w:1448230",
+   "word": "東洋",
+   "reading": "とうよう",
+   "means": "the East, the Orient",
+   "wrong_readings": [
+    "ようがく",
+    "とよう",
+    "とうよ"
+   ],
+   "sentences": [
+    {
+     "passage": "a1df51697f54207b",
+     "text": "彼は東洋の神秘に興味を持っていた。",
+     "english": "He was interested in the mysteries of the Orient.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "1fcb1546a07b7de8",
+     "text": "彼は東洋芸術のかなりの専門家だ。",
+     "english": "He is something of an expert on oriental art.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "1adaa45305d389b3",
+     "text": "東洋の陶器に興味があります。",
+     "english": "I have an interest in oriental ceramics.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "b9a9785ad1b4445f",
+     "text": "彼は東洋の国々の文化を研究していた。",
+     "english": "He has studied the cultures of Eastern Countries.",
+     "start": 2,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1217040",
+   "word": "岸",
+   "reading": "きし",
+   "means": "bank, coast",
+   "wrong_readings": [
+    "きじ",
+    "ぎし"
+   ],
+   "sentences": [
+    {
+     "passage": "8d969d1797631e22",
+     "text": "彼は岸に着こうと必死の努力をした。",
+     "english": "He made desperate efforts to reach the shore.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "688058ac67f38974",
+     "text": "波は激しく岸にぶつかった。",
+     "english": "The waves dashed the shore.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "b6de0243fc3cc1f9",
+     "text": "さあ、ボートから降りて岸まで泳ぎなさい。",
+     "english": "Now, get off the boat and swim to shore.",
+     "start": 11,
+     "end": 12
+    },
+    {
+     "passage": "d3922dac8055dc26",
+     "text": "私たちは湖の岸に沿って歩いた。",
+     "english": "We walked along the shore of the lake.",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "passage": "d4d9fd34ac65b164",
+     "text": "彼らはボートを漕いで岸までやってきた。",
+     "english": "They came rowing towards shore in a rowboat.",
+     "start": 10,
+     "end": 11
+    }
+   ]
+  },
+  {
+   "id": "w:1207200",
+   "word": "学歴",
+   "reading": "がくれき",
+   "means": "academic background",
+   "wrong_readings": [
+    "りゅうがく",
+    "がぐれき",
+    "がくれぎ"
+   ],
+   "sentences": [
+    {
+     "passage": "5bb7b8e19ef97f33",
+     "text": "彼女はいつも自分の学歴を自慢している。",
+     "english": "She always prides herself on her academic background.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "2c73f2a30b1f29f5",
+     "text": "給料は、経験と学歴に基づいて決まります。",
+     "english": "Pay will be based on experience and educational background.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "1547278b8d085b77",
+     "text": "貧しい学歴が彼の出世の妨げとはならなかった。",
+     "english": "His poor educational background was not a bar to his advancement.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "98c973f603ae8e43",
+     "text": "学歴や職務経験について尋ねることは承知しています。",
+     "english": "I understand you will be asking about academic background and job history.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1212650",
+   "word": "慣らす",
+   "reading": "ならす",
+   "means": "to accustom, to train",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "992f95f4ac4ef7c8",
+     "text": "彼女は子供を早起きに慣らす必要を感じた。",
+     "english": "She found it necessary to accustom her child to getting up early.",
+     "start": 10,
+     "end": 13
+    },
+    {
+     "passage": "4f54bb3ee07b1f43",
+     "text": "先生は子供らを学校に慣らすように努力した。",
+     "english": "The teacher tried to accustom the children to school.",
+     "start": 10,
+     "end": 13
+    },
+    {
+     "passage": "930da2c61190d335",
+     "text": "今肩慣らししているところです。",
+     "english": "I am just warming up now.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "842faa6033ae6bfd",
+     "text": "新しい靴を履き慣らしている。",
+     "english": "I'm breaking in my new shoes.",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "passage": "9b39c865457aa27b",
+     "text": "この靴を履き慣らすには数日かかるだろう。",
+     "english": "It'll take a few days to break in these shoes.",
+     "start": 6,
+     "end": 9
+    },
+    {
+     "passage": "8f0158e7b0d88806",
+     "text": "この犬は見知らぬ人に吠えるよう慣らされている。",
+     "english": "This dog is conditioned to bark at strangers.",
+     "start": 15,
+     "end": 18
+    },
+    {
+     "passage": "8e8de7a7098ccc64",
+     "text": "彼はピューマを慣らすのに大いに骨を折った。",
+     "english": "He took great pains in taming a puma.",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "passage": "7b2dd6a293d472a0",
+     "text": "じゃあまず軽い作品から慣らしてみることにします！",
+     "english": "Then I'll try starting with light books to get myself used to it!",
+     "start": 11,
+     "end": 14
+    }
+   ]
+  },
+  {
+   "id": "w:1349410",
+   "word": "床屋",
+   "reading": "とこや",
+   "means": "barbershop, barber shop",
+   "wrong_readings": [
+    "ほんや",
+    "とごや",
+    "どこや"
+   ],
+   "sentences": [
+    {
+     "passage": "91896cea48298fa1",
+     "text": "床屋に行きなさい。",
+     "english": "Go to the barber.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "c366d245eb8bb903",
+     "text": "１ヶ月に１回床屋に行くよ。",
+     "english": "I usually go to the barber once a month.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "2488ccb6d8db048c",
+     "text": "昨日床屋で髪を切ってもらったんだ。",
+     "english": "I had my hair cut at the barber shop yesterday.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "d48cb0007032b163",
+     "text": "床屋さんがあなたの髪をとても短く切りましたね。",
+     "english": "The barber has cut your hair very short.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1017330",
+   "word": "アナウンサー",
+   "reading": "アナウンサー",
+   "means": "announcer, presenter",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "bbaa6a382c458721",
+     "text": "アナウンサーは英語を話した。",
+     "english": "The announcer spoke English.",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "passage": "a43898a47d5ed1b4",
+     "text": "トムはテレビのアナウンサーをしている。",
+     "english": "Tom works as an announcer on television.",
+     "start": 7,
+     "end": 13
+    },
+    {
+     "passage": "8853e35e76b155f7",
+     "text": "その子の母親はアナウンサーなんです。",
+     "english": "The mother of that child is an announcer.",
+     "start": 7,
+     "end": 13
+    },
+    {
+     "passage": "af7f1c5f74059616",
+     "text": "私は将来テレビのアナウンサーになりたい。",
+     "english": "I want to become a TV announcer in the future.",
+     "start": 8,
+     "end": 14
+    },
+    {
+     "passage": "d4500150f0887f0e",
+     "text": "あの子のお母さんはアナウンサーです。",
+     "english": "The mother of that child is an announcer.",
+     "start": 9,
+     "end": 15
+    }
+   ]
+  },
+  {
+   "id": "w:1397100",
+   "word": "粗末",
+   "reading": "そまつ",
+   "means": "crude, rough",
+   "wrong_readings": [
+    "そまづ",
+    "ぞまつ"
+   ],
+   "sentences": [
+    {
+     "passage": "cb88c64d28d7d1b5",
+     "text": "どんなに粗末でも、我が家は我が家である。",
+     "english": "Be it ever so humble, home is home.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "c996084b60dd9597",
+     "text": "どんなに粗末でも、我が家ほどよいところはない。",
+     "english": "However humble it is, there is no place like home.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "c8dc8e48fe103652",
+     "text": "いかに粗末であろうとも我が家に勝る所はない。",
+     "english": "Be it ever so humble, there's no place like home.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "d5c1e7e787475094",
+     "text": "どんなに粗末なものでも、我が家に勝るものはない。",
+     "english": "No matter how humble it is, there's no place like home.",
+     "start": 4,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1593190",
+   "word": "個々",
+   "reading": "ここ",
+   "means": "individual, one by one",
+   "wrong_readings": [
+    "こご",
+    "ごこ"
+   ],
+   "sentences": [
+    {
+     "passage": "dff78b9db530bec3",
+     "text": "個々の木を見分けるのが困難になってはじめて森が見えるようになるのである。",
+     "english": "You get to see the wood only when it becomes too difficult to distinguish individual trees.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "23634b33f343e15a",
+     "text": "相補的分布に関する重要な点は、個々の音が起こる環境を明確に述べることである。",
+     "english": "The important point concerning the complementary distribution is to specify the environment where the individual sounds occur.",
+     "start": 15,
+     "end": 17
+    },
+    {
+     "passage": "7e9cbbf1c7180212",
+     "text": "それでいて個々の味や臭いも分かるからいつだってゲロ吐きそうな具合だったさ。",
+     "english": "And on top of that I could make out each individual taste and smell, so I always felt about ready to puke.",
+     "start": 5,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1250620",
+   "word": "掲示",
+   "reading": "けいじ",
+   "means": "notice, bulletin",
+   "wrong_readings": [
+    "しじ",
+    "けいし",
+    "げいじ"
+   ],
+   "sentences": [
+    {
+     "passage": "20ddf3a8fc1f8f1a",
+     "text": "掲示の前に何人かの人が立っていました。",
+     "english": "Several people were standing in front of the notice.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "ee7c3dc3c162d032",
+     "text": "掲示文は学生にはわからなかった。",
+     "english": "The notice could not be made out by the students.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "f2255ecc46995ddf",
+     "text": "公園の掲示には「芝生に入るな」と書かれていた。",
+     "english": "The notice in the park said \"Keep off the grass\".",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "24371d5f5c37c798",
+     "text": "次の会議の通知がドアに掲示されていた。",
+     "english": "A notice about the next meeting was posted on the door.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "eeb456bcd5ad47a8",
+     "text": "この掲示をドアにはってください。",
+     "english": "Please stick this notice to the door.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "04bb79f1752bb94d",
+     "text": "ボードに掲示を張ってください。",
+     "english": "Stick a notice on the board.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "70ebc2dbe4dbec3e",
+     "text": "掲示には「全席予約済み」とあった。",
+     "english": "\"Fully booked\" was on the notice.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "ea2ebbd9a85a5c59",
+     "text": "全従業員ラウンジに発表を掲示します。",
+     "english": "We will post the announcement in all the staff lounges.",
+     "start": 12,
+     "end": 14
+    }
+   ]
+  },
+  {
+   "id": "w:1595270",
+   "word": "辞典",
+   "reading": "じてん",
+   "means": "dictionary, lexicon",
+   "wrong_readings": [
+    "じでん",
+    "してん"
+   ],
+   "sentences": [
+    {
+     "passage": "f61721d1759df4b1",
+     "text": "Tatoebaは辞典じゃないからね。",
+     "english": "Tatoeba isn't a dictionary.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "46c0864b15570354",
+     "text": "トムは日中辞典を買った。",
+     "english": "Tom bought a Japanese-Chinese dictionary.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "5184322d0ff7deb6",
+     "text": "この辞典は全１２巻です。",
+     "english": "This dictionary has 12 volumes.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "dcf7d18a1d390618",
+     "text": "トムは仏英辞典をメアリーに渡した。",
+     "english": "Tom gave a French-English dictionary to Mary.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "b9feea48349ae07b",
+     "text": "初学者にお勧めの西英辞典はありますか。",
+     "english": "Which Spanish-English dictionary would you recommend for beginners?",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "29cec027a6aa6001",
+     "text": "トムは仏仏辞典を2冊持っている。",
+     "english": "Tom has two French dictionaries.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "060dbd6b3177ff67",
+     "text": "私はいつも辞典を３冊手元に置いています。",
+     "english": "I always keep three dictionaries at hand.",
+     "start": 5,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1157970",
+   "word": "異動",
+   "reading": "いどう",
+   "means": "(personnel) change",
+   "wrong_readings": [
+    "はつどう",
+    "いとう",
+    "いど"
+   ],
+   "sentences": [
+    {
+     "passage": "fdb28215b88c96d9",
+     "text": "異動の希望があったようで、話を伺いたいのですが。",
+     "english": "So it seems you wanted to request a transfer?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "30083bd11e00837a",
+     "text": "うちからは山田さんが異動になったね。",
+     "english": "Mr. Yamada from our department will be moving.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "411900cec39dd720",
+     "text": "いえ、最近異動して。ただ、在宅もできるのが救いです。",
+     "english": "No, I was transferred recently. But being able to work from home too is a saving grace.",
+     "start": 5,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1555560",
+   "word": "臨む",
+   "reading": "のぞむ",
+   "means": "to look out on",
+   "wrong_readings": [
+    "のそむ"
+   ],
+   "sentences": [
+    {
+     "passage": "10319c85800571e1",
+     "text": "台風一過には、万全の態勢で臨みたいものです。",
+     "english": "For when the typhoon comes by, I want to prepare for it as best as I can.",
+     "start": 13,
+     "end": 15
+    },
+    {
+     "passage": "a208e2a1ff66fe75",
+     "text": "勉強したことを必ず復習して授業に臨んでください。",
+     "english": "Please come to class having reviewed the materials beforehand.",
+     "start": 16,
+     "end": 18
+    },
+    {
+     "passage": "13a16af0a2724465",
+     "text": "彼はレースにのぞんで精神統一した。",
+     "english": "He psyched himself up for the race.",
+     "start": 6,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1236130",
+   "word": "強まる",
+   "reading": "つよまる",
+   "means": "to get strong, to gain strength",
+   "wrong_readings": [
+    "づよまる"
+   ],
+   "sentences": [
+    {
+     "passage": "9a392277b5309d6f",
+     "text": "強い冬型の気圧配置となり、雪が強まるおそれがある。",
+     "english": "There's a fear that the snow will strengthen amid the strong winter pressure pattern.",
+     "start": 15,
+     "end": 18
+    },
+    {
+     "passage": "5e3916f1ebc55791",
+     "text": "お昼ごろには、雨脚が強まる見込みです。",
+     "english": "Around noon, the chance of passing rain showers gets stronger.",
+     "start": 10,
+     "end": 13
+    },
+    {
+     "passage": "1066620d861a0581",
+     "text": "その言葉で彼に対する疑惑はさらに強まった。",
+     "english": "The words confirmed him in his suspicions.",
+     "start": 16,
+     "end": 19
+    },
+    {
+     "passage": "ee92022b6b8fde08",
+     "text": "それは良いですね。また憧れが強まりました",
+     "english": "That's nice. Now I'm even more drawn to it",
+     "start": 14,
+     "end": 17
+    }
+   ]
+  },
+  {
+   "id": "w:1371610",
+   "word": "水準",
+   "reading": "すいじゅん",
+   "means": "level, standard",
+   "wrong_readings": [
+    "すいぶん",
+    "すいしゅん",
+    "すいじゅうん"
+   ],
+   "sentences": [
+    {
+     "passage": "625f71ad25d6cbef",
+     "text": "彼の仕事は水準に達した。",
+     "english": "His work has come up to the standard.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "5b4945d3788b52e1",
+     "text": "君の仕事は期待している水準に達していない。",
+     "english": "Your work comes short of the expected standard.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "45cbf4195b40eab8",
+     "text": "川は水準が高まっていた。",
+     "english": "The river's water level has risen.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "a225e75f80f01b56",
+     "text": "昨年の石炭生産高は水準に達しなかった。",
+     "english": "Last year's output of coal fell short of the standard.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "b37c1e327b35529d",
+     "text": "生産高は昨年の水準よりはるかに落ちこんでいる。",
+     "english": "The output is way below last year's level.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "e2f74bf4658fe31f",
+     "text": "彼は水準を満たしていなかった。",
+     "english": "He didn't meet the standards.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "11f0aacc32de2f71",
+     "text": "この学校は生徒達に高度な道徳水準を課する。",
+     "english": "This school sets high moral standards for pupils.",
+     "start": 14,
+     "end": 16
+    },
+    {
+     "passage": "37c2c65f41ecee97",
+     "text": "彼は教育の水準の低下についてくどくどしゃべり続ける。",
+     "english": "He keeps harping on about declining standards in education.",
+     "start": 5,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1531680",
+   "word": "名人",
+   "reading": "めいじん",
+   "means": "master, expert",
+   "wrong_readings": [
+    "こいびと",
+    "めいしん",
+    "もうひとり"
+   ],
+   "sentences": [
+    {
+     "passage": "6b04220a5c14889d",
+     "text": "料理にかけては、彼女は名人だ。",
+     "english": "She is an expert when it comes to cooking.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "861304951c4c2b12",
+     "text": "何でもこなす者は名人にはなれない。",
+     "english": "A jack of all trades is a master of none.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "bd35f8d08dc24bdd",
+     "text": "彼はその種の問題を解決する名人だ。",
+     "english": "He is an expert at solving such problems.",
+     "start": 13,
+     "end": 15
+    },
+    {
+     "passage": "f5f48d0d8df3d1f0",
+     "text": "うちのおばあちゃん、漬物名人なのよ。",
+     "english": "Our granny is an expert at pickling foods.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "06570680bf19e899",
+     "text": "友達が僕のこと「徹夜の名人」って言ってた。",
+     "english": "My friend called me the \"All-Nighter Master\".",
+     "start": 11,
+     "end": 13
+    }
+   ]
+  },
+  {
+   "id": "w:1533330",
+   "word": "綿",
+   "reading": "めん",
+   "means": "cotton",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "77da1c6463e61505",
+     "text": "この綿のシャツは洗濯がよく効く。",
+     "english": "This cotton shirt washes well.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "4c642152fd1af17f",
+     "text": "この綿の靴下は洗濯がきく。",
+     "english": "These cotton socks bear washing well.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "28922ee3f46273a1",
+     "text": "綿は水を吸収する。",
+     "english": "Cotton absorbs water.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "fe9570d29738148d",
+     "text": "綿は水を吸い込む。",
+     "english": "Cotton sucks up water.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "dc549b8971334839",
+     "text": "このブラウスは綿100%です。",
+     "english": "This blouse is cotton.",
+     "start": 7,
+     "end": 8
+    }
+   ]
+  },
+  {
+   "id": "w:1401090",
+   "word": "相続",
+   "reading": "そうぞく",
+   "means": "succession",
+   "wrong_readings": [
+    "けいぞく",
+    "そぞく",
+    "そうそく"
+   ],
+   "sentences": [
+    {
+     "passage": "588123905e8f277d",
+     "text": "彼は父親の大きな土地を相続した。",
+     "english": "He succeeded to his father's large property.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "d4b94e81c83e21ea",
+     "text": "祖父から相続されたお金で家を買いました。",
+     "english": "I bought a house with the money that I inherited from my grandfather.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "4d306d56def948ac",
+     "text": "財産を相続する。",
+     "english": "I succeed to a fortune.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "d5f06556f77aa64d",
+     "text": "私は莫大な遺産を相続した。",
+     "english": "I came into a huge fortune.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "dfae3cac25b2eef9",
+     "text": "彼女は父親の全財産を相続した。",
+     "english": "She succeeded to her father's whole estate.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "27f0c9c3c02e99b4",
+     "text": "彼の一人息子が、彼の全財産を相続した。",
+     "english": "His only son succeeded to all his wealth.",
+     "start": 14,
+     "end": 16
+    },
+    {
+     "passage": "6372471153db8b16",
+     "text": "私の６０歳の叔母は莫大な財産を相続した。",
+     "english": "My sixty-year-old aunt inherited the huge estate.",
+     "start": 15,
+     "end": 17
+    }
+   ]
+  },
+  {
+   "id": "w:1274120",
+   "word": "公正",
+   "reading": "こうせい",
+   "means": "justice, fairness",
+   "wrong_readings": [
+    "せいかく",
+    "こせい",
+    "こうぜい"
+   ],
+   "sentences": [
+    {
+     "passage": "13b45c3ab615b118",
+     "text": "私たちはすべての人を公正に扱うようにすべきだ。",
+     "english": "We should try to treat everybody with justice.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "d491832aef442950",
+     "text": "公正に見れば彼は勤勉で親切だ。",
+     "english": "To do him justice, he is diligent and kind.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "25fe58c28f6ac2d4",
+     "text": "きみは彼らに公正であらねばならない。",
+     "english": "You must be just to them.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "a05e949ef8918591",
+     "text": "君はその問題を公正に判断しなければならない。",
+     "english": "You have to judge the case without bias.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "46b5401512e9ae88",
+     "text": "私に公正に振る舞った。",
+     "english": "He acted fairly towards me.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "318bbdcb79e111db",
+     "text": "彼は人に公正に振る舞う。",
+     "english": "He deals fairly with people.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "a011c18f692ff652",
+     "text": "王は自分の王国を公正に治めた。",
+     "english": "The king ruled his kingdom justly.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "deddb5ca09116f19",
+     "text": "その判断は双方に対して大変公正なものである。",
+     "english": "The judgement is very fair to both parties.",
+     "start": 13,
+     "end": 15
+    }
+   ]
+  },
+  {
+   "id": "w:1183090",
+   "word": "恩",
+   "reading": "おん",
+   "means": "favour, favor",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "b9a74c4950214166",
+     "text": "私は彼に恩がある。",
+     "english": "I am indebted to him.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "7613973b24bac106",
+     "text": "恩に着る、スコット。",
+     "english": "I owe you one, Scott.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "562693f878d2b5e0",
+     "text": "このご恩は一生忘れません。",
+     "english": "I'll never forget your kindness as long as I live.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "ef74b7c25b183011",
+     "text": "恩を仇で返すな。",
+     "english": "Don't bite the hand that feeds you.",
+     "start": 0,
+     "end": 1
+    }
+   ]
+  },
+  {
+   "id": "w:1243290",
+   "word": "金融",
+   "reading": "きんゆう",
+   "means": "finance, financing",
+   "wrong_readings": [
+    "きんようび",
+    "きんゆ",
+    "ぎんゆう"
+   ],
+   "sentences": [
+    {
+     "passage": "4c97b082fabe500e",
+     "text": "工業よりも金融に関心のある学生のほうが多い。",
+     "english": "More students are interested in finance than in industry.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "b1fd835c92613814",
+     "text": "これからは金融、電機、医療が我が社の柱になる。",
+     "english": "From now on, finance, electronics, and healthcare will be the mainstays of our company.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "b304870fdddd795c",
+     "text": "現代の金融は一段と複雑かつ高度になってきている。",
+     "english": "Modern finance is becoming increasingly complicated and sophisticated.",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1457320",
+   "word": "トン",
+   "reading": "トン",
+   "means": "ton, tonne",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "a0b9d99981ec7b7d",
+     "text": "この石は５トンの重さがある。",
+     "english": "This stone weighs five tons.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "920956fef450dd28",
+     "text": "この橋は重さ１０トンしか支えられません。",
+     "english": "This bridge bears only ten tons.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "dac42e2c85a7f1e2",
+     "text": "この車は４トン車だ。",
+     "english": "This car can carry a load of 4 tons.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "f46f8b6a889d932d",
+     "text": "彼は茶の販売予定は十トンです。",
+     "english": "His tea sales estimate is 10 tons.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "dbb7f321d2fe0497",
+     "text": "15トンの油が、海に流出しました。",
+     "english": "Fifteen tons of oil were spilled into the sea.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "3242cd065e999e7a",
+     "text": "昨年の鉄鋼生産は推定億トンに達した。",
+     "english": "Steel production reached an estimated 100 million tons last year.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "281de4d3a8e655e4",
+     "text": "うちでは去年の冬、石炭を数トン使った。",
+     "english": "We used a couple of tons of coal last winter.",
+     "start": 13,
+     "end": 15
+    },
+    {
+     "passage": "745263441f6fe75a",
+     "text": "そのトラックの積み荷は三トンを超えていた。",
+     "english": "The load of the truck was in excess of three tons.",
+     "start": 12,
+     "end": 14
+    }
+   ]
+  },
+  {
+   "id": "w:1643510",
+   "word": "老い",
+   "reading": "おい",
+   "means": "old age, ageing",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "f534623f76e86e3e",
+     "text": "すぐに忘れるようになって老いを感じる。",
+     "english": "I feel old whenever I find myself forgetting things so easily.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "268a1e89ab788d08",
+     "text": "老いも若きも戦争にいった。",
+     "english": "Young and old went to battle.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "0379b80736ddeb90",
+     "text": "何人も老いから逃れることはできない。",
+     "english": "No one can escape growing old.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "60fd14fc87449fc2",
+     "text": "日本では老いも若きも正月を祝います。",
+     "english": "Young and old in Japan celebrate New Year's Day.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "e9c3b954fbe38582",
+     "text": "顔に老いを感じるときですかね",
+     "english": "When I notice my face aging, I guess.",
+     "start": 2,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1380540",
+   "word": "声明",
+   "reading": "せいめい",
+   "means": "declaration, statement",
+   "wrong_readings": [
+    "おおごえ",
+    "ぜいめい",
+    "せつめい"
+   ],
+   "sentences": [
+    {
+     "passage": "57bcb988bf45ef71",
+     "text": "それはとても強い声明です。",
+     "english": "That's a pretty strong statement.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "3b493ae596283d56",
+     "text": "その声明はときを得ていなかった。",
+     "english": "The statement was not timely.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "c48bd2bc5ec7bdc1",
+     "text": "政府は次のような声明を出した。",
+     "english": "The government issued the following statement.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "a18f0c55499edca3",
+     "text": "大統領はその件について声明を発表した。",
+     "english": "The president made a statement on the issue.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "8e7d21bdc65fc20c",
+     "text": "大統領は明日、声明を発表する予定である。",
+     "english": "The President is to make a statement tomorrow.",
+     "start": 7,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1282940",
+   "word": "降伏",
+   "reading": "こうふく",
+   "means": "surrender, capitulation",
+   "wrong_readings": [
+    "いこう",
+    "こふく",
+    "こうぶく"
+   ],
+   "sentences": [
+    {
+     "passage": "94fb02df73f47bbe",
+     "text": "降伏しないとすれば死ぬしかない。",
+     "english": "The alternative to surrender is death.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "266a8122e28c32d3",
+     "text": "降伏に変わるものは戦いのみ。",
+     "english": "The alternative to surrender is fighting.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "fde0afebb0390e50",
+     "text": "降伏するくらいなら死を選びます。",
+     "english": "If I had to surrender, I'd rather choose death.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "6b3600bb3b00a746",
+     "text": "我々には死か降伏かのどちらかしかない。",
+     "english": "We have the alternative of death and submission.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "140db1670f5f12f9",
+     "text": "兵士たちは決して降伏しないように言われた。",
+     "english": "The soldiers were told never to surrender.",
+     "start": 8,
+     "end": 10
+    }
+   ]
+  },
+  {
+   "id": "w:1552750",
+   "word": "留学生",
+   "reading": "りゅうがくせい",
+   "means": "overseas student",
+   "wrong_readings": [
+    "しょうがっこう",
+    "りゅがくせい",
+    "りゅうかくせい"
+   ],
+   "sentences": [
+    {
+     "passage": "5ede19591c0f68e9",
+     "text": "留学生の方ですか？",
+     "english": "Are you an exchange student?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "3552107697f80284",
+     "text": "この学校は留学生が多いです。",
+     "english": "There are many exchange students in this school.",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "1f5429ce316db1ba",
+     "text": "トムは中国からの留学生と付き合っている。",
+     "english": "Tom is dating an exchange student from China.",
+     "start": 8,
+     "end": 11
+    },
+    {
+     "passage": "cbd64e75426baf77",
+     "text": "来月中国から留学生が来ます。",
+     "english": "We have a foreign student coming from China next month.",
+     "start": 6,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1187870",
+   "word": "仮定",
+   "reading": "かてい",
+   "means": "assumption, supposition",
+   "wrong_readings": [
+    "あんてい",
+    "かでい",
+    "がてい"
+   ],
+   "sentences": [
+    {
+     "passage": "b462a51d22457d22",
+     "text": "私がアメリカに行っていると仮定してください。",
+     "english": "Suppose I had gone to America.",
+     "start": 13,
+     "end": 15
+    },
+    {
+     "passage": "9a4d65a8a1c09c6e",
+     "text": "彼がここにいると仮定してみよう。",
+     "english": "Let's suppose that he is here.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "fe8de98c30016701",
+     "text": "それが真実であると仮定しよう。",
+     "english": "Let's suppose it's true.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "efac6d7637dc640c",
+     "text": "奥さんがいると仮定してごらん。",
+     "english": "Imagine that you have a wife.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "b323ebadebc76b56",
+     "text": "そのニュースが仮に正しいものと仮定してみよう。",
+     "english": "Let us suppose that the news is true.",
+     "start": 15,
+     "end": 17
+    },
+    {
+     "passage": "c28c8c841af6235d",
+     "text": "ところで海棠部長、販売計画を立てると仮定します。",
+     "english": "By the way, Kiichi, let's say you're building a sales strategy.",
+     "start": 18,
+     "end": 20
+    }
+   ]
+  },
+  {
+   "id": "w:1454240",
+   "word": "道徳",
+   "reading": "どうとく",
+   "means": "morals, morality",
+   "wrong_readings": [
+    "おうどう",
+    "どとく",
+    "どうどく"
+   ],
+   "sentences": [
+    {
+     "passage": "5ca5eca120ecfebd",
+     "text": "あらゆる道徳の基礎は同情である。",
+     "english": "Compassion is the basis of all morality.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "95753240a97a5167",
+     "text": "それは道徳に反する。",
+     "english": "It is contrary to the morals.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "6909077768e80c09",
+     "text": "わが国の政治家の道徳は腐敗した。",
+     "english": "The morals of our politicians have been corrupted.",
+     "start": 8,
+     "end": 10
+    }
+   ]
+  },
+  {
+   "id": "w:1322490",
+   "word": "煮える",
+   "reading": "にえる",
+   "means": "to be boiled, to be cooked",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "327070bc6c69dcc6",
+     "text": "煮え加減がちょうどよい。",
+     "english": "It is boiled just enough.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "0d4a34f1c58dbfd0",
+     "text": "この野菜はなかなか煮えない。",
+     "english": "These vegetables cook slowly.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "5a9100879811a8fa",
+     "text": "彼は結婚に対して煮えきらない態度を取るの。",
+     "english": "He is pussyfooting around on our marriage.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "0816fecb5a345dfa",
+     "text": "彼の煮え切らない態度にいらいらした。",
+     "english": "I was vexed at his irresolute attitude.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "fea30424c74b9277",
+     "text": "タマネギはジャガイモよりはやく煮える。",
+     "english": "Onions cook more quickly than potatoes.",
+     "start": 15,
+     "end": 18
+    },
+    {
+     "passage": "e1b8e424901e8dfd",
+     "text": "スープがなべでぐつぐつ煮えている。",
+     "english": "The soup is bubbling in the pot.",
+     "start": 11,
+     "end": 13
+    }
+   ]
+  },
+  {
+   "id": "w:1286780",
+   "word": "国籍",
+   "reading": "こくせき",
+   "means": "nationality, citizenship",
+   "wrong_readings": [
+    "こくみん",
+    "こぐせき",
+    "こくぜき"
+   ],
+   "sentences": [
+    {
+     "passage": "87b8be37afa35140",
+     "text": "彼の国籍はどこですか。",
+     "english": "What is his nationality?",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "45981b831a754909",
+     "text": "私はフランス国籍ですが、出身はベトナムです。",
+     "english": "I have the French nationality, but I'm from Vietnam.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "7eca900705b4129e",
+     "text": "国籍に関係なく誰でも受け入れる。",
+     "english": "We accept anybody, irrespective of nationality.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "41844361da5ad71b",
+     "text": "国籍に関係なくすべての人に資格がある。",
+     "english": "Everyone is eligible regardless of nationality.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "21c7776300305e33",
+     "text": "我々の真の国籍は人類である。",
+     "english": "Our true nationality is mankind.",
+     "start": 5,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1476960",
+   "word": "八百屋",
+   "reading": "やおや",
+   "means": "greengrocer",
+   "wrong_readings": [
+    "いざかや",
+    "ほんや",
+    "パンや"
+   ],
+   "sentences": [
+    {
+     "passage": "97d9ce0a22b0c86f",
+     "text": "私は時々この八百屋で買い物をします。",
+     "english": "I sometimes shop at this produce store.",
+     "start": 6,
+     "end": 9
+    },
+    {
+     "passage": "bb5a4af9b06ab946",
+     "text": "その八百屋は客にとても親切だ。",
+     "english": "The greengrocer is very kind to his customers.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "19e4f2c95dafddb2",
+     "text": "米屋や、八百屋に借金が出来て行った。",
+     "english": "I built up some debts at the rice seller and at the greengrocer.",
+     "start": 4,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1351120",
+   "word": "省略",
+   "reading": "しょうりゃく",
+   "means": "omission, leaving out",
+   "wrong_readings": [
+    "しょりゃく",
+    "しょうりゃぐ",
+    "じょうりゃく"
+   ],
+   "sentences": [
+    {
+     "passage": "50351d309176a1ff",
+     "text": "その文からこの言葉を省略すべきです。",
+     "english": "You should omit this word from the sentence.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "bc754620e694f4d6",
+     "text": "レポートのこの部分は省略できますよ。",
+     "english": "This part of the report may be left out.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "2f47b4899f0ba743",
+     "text": "その本の最終章は省略してよい。",
+     "english": "You can omit the last chapter of the book.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "d5ddbee831e30abd",
+     "text": "この句では前置詞を省略できる。",
+     "english": "You can omit the preposition in this phrase.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "269a8c6e611b5cad",
+     "text": "最後の２節を省略して歌いましょうか。",
+     "english": "We'll sing that song, omitting the last two verses.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "e7d994ee1acb26df",
+     "text": "今は省略させていただきますが。",
+     "english": "Though I will skip over it for now.",
+     "start": 2,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1558610",
+   "word": "裂ける",
+   "reading": "さける",
+   "means": "to split, to tear",
+   "wrong_readings": [
+    "ざける"
+   ],
+   "sentences": [
+    {
+     "passage": "223fd519e2a1e40a",
+     "text": "眦が裂けるほど目を見張る。",
+     "english": "He opens his eyes so widely they tear at the corners.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "0dbbcd3dab210d37",
+     "text": "裂けそうな体をひきずって必死に前へ進む。",
+     "english": "Dragging a body that felt ready to tear apart, she pressed desperately forward.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "705f6b8e8ec0753c",
+     "text": "彼女の服は裂けていた。",
+     "english": "Her dress was torn.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "96113b822e817f19",
+     "text": "この口が裂けても言えません！",
+     "english": "I will never tell!",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "0f0fd22eb4cdbf32",
+     "text": "釘で彼の上着が裂けた。",
+     "english": "The nail tore his jacket.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "4321baf43f29835e",
+     "text": "口が裂けてもそのことは口外しません。",
+     "english": "Whatever happens, I'll not tell anybody about it.",
+     "start": 2,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1235570",
+   "word": "協議",
+   "reading": "きょうぎ",
+   "means": "conference, consultation",
+   "wrong_readings": [
+    "きょぎ",
+    "きょうき",
+    "ぎょうぎ"
+   ],
+   "sentences": [
+    {
+     "passage": "5315b397a235cfba",
+     "text": "私たちはその問題を彼らと協議した。",
+     "english": "We consulted them about the problem.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "c2cbd56fa2fb03b7",
+     "text": "この計画については現在協議中です。",
+     "english": "This plan is currently under consideration.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "ec9702ecc6badd10",
+     "text": "役員評議会が組織されて新提案を協議した。",
+     "english": "An executive council was formed to discuss the new proposal.",
+     "start": 15,
+     "end": 17
+    },
+    {
+     "passage": "f1b6374da6e0f705",
+     "text": "彼はその問題について幹部の何人かと協議した。",
+     "english": "He consulted with some of the staff on the matter.",
+     "start": 17,
+     "end": 19
+    },
+    {
+     "passage": "86b8ec550a04e374",
+     "text": "貿易赤字について慎重に協議しなければならない。",
+     "english": "We must deliberate seriously on trade deficit.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "79f7f5255fb1c64f",
+     "text": "長々と協議した末に、売り手と買い手は結局折り合った。",
+     "english": "After considerable argument, the buyer and the seller finally came to terms.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "0ad7707e6c1f8515",
+     "text": "さて、新人研修プログラム改善について協議します。",
+     "english": "Now, we'll discuss how we're going to improve our new hire training program.",
+     "start": 18,
+     "end": 20
+    }
+   ]
+  },
+  {
+   "id": "w:1254250",
+   "word": "決行",
+   "reading": "けっこう",
+   "means": "doing (with resolve)",
+   "wrong_readings": [
+    "ぎょうじ",
+    "けこう",
+    "けっごう"
+   ],
+   "sentences": [
+    {
+     "passage": "3c472ca6f898c95f",
+     "text": "雨でもイベントは決行します。",
+     "english": "The event will be held even if it rains.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "bd50cde2e52aa4ac",
+     "text": "その会社の労働者はストを決行した。",
+     "english": "Workers at the company went on a strike.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "0543857e83db7cca",
+     "text": "少年たちは「万難を排して決行しましょう」と言った。",
+     "english": "The young men said that they would do it despite all of the difficulties.",
+     "start": 12,
+     "end": 14
+    }
+   ]
+  },
+  {
+   "id": "w:1521510",
+   "word": "墨",
+   "reading": "すみ",
+   "means": "sumi, India ink",
+   "wrong_readings": [
+    "ずみ"
+   ],
+   "sentences": [
+    {
+     "passage": "845c3f00af99c1d2",
+     "text": "墨を染料として使うと面白い模様ができます。",
+     "english": "India ink produces an interesting pattern when used as a dye.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "b0b23f4ad8d27445",
+     "text": "アナログです。墨で描くやつみたいです。",
+     "english": "Traditional. Apparently it's the kind you do in ink.",
+     "start": 7,
+     "end": 8
+    }
+   ]
+  },
+  {
+   "id": "w:1312780",
+   "word": "資本",
+   "reading": "しほん",
+   "means": "funds, capital",
+   "wrong_readings": [
+    "ほんや",
+    "しぼん",
+    "じほん"
+   ],
+   "sentences": [
+    {
+     "passage": "cae0c126e881685f",
+     "text": "健康が彼の資本だ。",
+     "english": "Good health is his capital.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "c5d1861544014d78",
+     "text": "その計画に必要な資本を準備しなければならない。",
+     "english": "We have to get the necessary capital ready for the plan.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "072943aad0bbe18f",
+     "text": "健康が私の唯一の資本です。",
+     "english": "My health is my only capital.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "d906a317ace1dd08",
+     "text": "彼は新しい事業を始めるために資本を必要としていた。",
+     "english": "He needed capital to start a new business.",
+     "start": 14,
+     "end": 16
+    },
+    {
+     "passage": "4ee972e56f375355",
+     "text": "彼らには次の工場を建設するだけの資本がある。",
+     "english": "They have enough capital to build a second factory.",
+     "start": 16,
+     "end": 18
+    },
+    {
+     "passage": "38d086c0675820b2",
+     "text": "資本、土地、労働は生産の三大要素である。",
+     "english": "Capital, land and labor are the three key factors of production.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "474933a3831f0de8",
+     "text": "その会社はアメリカ資本が５１％保有している。",
+     "english": "The company is 51% owned by American capital.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "6c2d0923e7a753ca",
+     "text": "ですよね。体が資本です",
+     "english": "It is. Your health is your greatest asset",
+     "start": 7,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1363100",
+   "word": "申告",
+   "reading": "しんこく",
+   "means": "report, return (e.g. tax)",
+   "wrong_readings": [
+    "こうこく",
+    "しんごく",
+    "しんこぐ"
+   ],
+   "sentences": [
+    {
+     "passage": "e8ddf3a88994b19d",
+     "text": "彼の税金の申告は細かく調べられても大丈夫なのかしら。",
+     "english": "I wonder if his tax returns will stand close examination.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "2095b118f289ddfc",
+     "text": "彼の申告は偽りであることがわかった。",
+     "english": "His report proved to be false.",
+     "start": 2,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1233280",
+   "word": "享受",
+   "reading": "きょうじゅ",
+   "means": "enjoyment, reception",
+   "wrong_readings": [
+    "じゅけん",
+    "きょじゅ",
+    "きょうしゅ"
+   ],
+   "sentences": [
+    {
+     "passage": "25216ed24a865a28",
+     "text": "我々は40年以上も平和を享受している。",
+     "english": "We have enjoyed peace for more than 40 years.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "072675f88bb4b031",
+     "text": "わが国はずっと何年にもわたって平和を享受してきた。",
+     "english": "Our country has enjoyed many years of unbroken peace.",
+     "start": 18,
+     "end": 20
+    },
+    {
+     "passage": "f99498e52ed5fd55",
+     "text": "われわれがそれらを享受することは出来ないはずだ。",
+     "english": "It should not be possible for us to enjoy them.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "2c142345cbf32e54",
+     "text": "日本は戦後繁栄を享受している。",
+     "english": "Japan has enjoyed prosperity since the war.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "fac8e6fac75ac8ae",
+     "text": "資金の貸し手は高利益の時期を享受している。",
+     "english": "Money lenders are enjoying a profitable period.",
+     "start": 14,
+     "end": 16
+    },
+    {
+     "passage": "99b8a5abbcb100fc",
+     "text": "食が一番の幸せな気がします。誰でも享受できる。",
+     "english": "I feel like food is the greatest happiness. Anyone can enjoy it.",
+     "start": 17,
+     "end": 19
+    },
+    {
+     "passage": "972e994cc54edb56",
+     "text": "享受できなかったほうを惜しみますよね",
+     "english": "You'd always miss the one you didn't get to enjoy, wouldn't you?",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1208520",
+   "word": "渇く",
+   "reading": "かわく",
+   "means": "to be thirsty, to feel thirsty",
+   "wrong_readings": [
+    "がわく"
+   ],
+   "sentences": [
+    {
+     "passage": "3e1caf49ff32e9a5",
+     "text": "のど渇いてないの？",
+     "english": "Aren't you thirsty?",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "22ee9625ef10cfa0",
+     "text": "今はそれほど喉は渇いてません。",
+     "english": "I'm not particularly thirsty right now.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "cae2432f5fcc758f",
+     "text": "喉渇いたよ。冷たい飲み物ちょうだい。",
+     "english": "I'm thirsty. Please give me a cold drink.",
+     "start": 1,
+     "end": 3
+    },
+    {
+     "passage": "56d693247d584edf",
+     "text": "こいつ、のど渇いてんのか、ごくごく飲んでるね。",
+     "english": "This guy must be thirsty, he's gulping it down like crazy.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "afdd45b9289df94e",
+     "text": "結構長い話だし、喉渇くと思うので。",
+     "english": "It's a pretty long story, so I think I'll get thirsty.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "b88ff498523b663a",
+     "text": "空気が乾くと、喉も渇いて咳が出る。",
+     "english": "When air dries, the throat dries, and cough comes out.",
+     "start": 9,
+     "end": 11
+    }
+   ]
+  },
+  {
+   "id": "w:1184370",
+   "word": "下り",
+   "reading": "くだり",
+   "means": "down-train",
+   "wrong_readings": [
+    "くたり",
+    "ぐだり"
+   ],
+   "sentences": [
+    {
+     "passage": "946903105f81403e",
+     "text": "ここの下りも手掛かりがないので危険だ。",
+     "english": "The downclimb here is also dangerous as there are no handholds.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "c3bccf39cc6e957f",
+     "text": "ライン下りとやらでお城をみながらビールを飲みたい",
+     "english": "I want to drink beer while looking at castles on one of those Rhine cruises.",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1272500",
+   "word": "交番",
+   "reading": "こうばん",
+   "means": "police box, koban",
+   "wrong_readings": [
+    "こうかん",
+    "こばん",
+    "こうはん"
+   ],
+   "sentences": [
+    {
+     "passage": "d5bd9749dfa5d412",
+     "text": "交番はどこにあるかわかりますか。",
+     "english": "Do you know where the police station is?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "c94b4db6847f8d44",
+     "text": "交番が近くにある。",
+     "english": "A police station is close at hand.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "29957cce4784b99a",
+     "text": "交番の周りに人がたくさんいた。",
+     "english": "I saw a number of people around the police box.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "03fe38c2d90418c4",
+     "text": "向こうの交番で聞いてください。",
+     "english": "Ask at the police box over there.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "0e3d80d55f89e531",
+     "text": "迷子の子が交番でしくしく泣いていた。",
+     "english": "A lost child was sobbing at the police box.",
+     "start": 5,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1375190",
+   "word": "姓",
+   "reading": "せい",
+   "means": "surname, family name",
+   "wrong_readings": [
+    "ぜい"
+   ],
+   "sentences": [
+    {
+     "passage": "e5e61f047ad071f8",
+     "text": "渡辺は、私の姓です。",
+     "english": "Watanabe is my family name.",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "passage": "288849b2948a0817",
+     "text": "姓をどうやって発音する？",
+     "english": "How is your surname pronounced?",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "9490f6e5755eb065",
+     "text": "あなたの姓はどう発音するのですか。",
+     "english": "How do you pronounce your last name?",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "462491a8c0510a6d",
+     "text": "あなたの姓が聞き取れなかった。",
+     "english": "I didn't get your last name.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "c1504b0a644616f0",
+     "text": "姓は池田、名は和子。",
+     "english": "Ikeda is my last name, and Kazuko is my first name.",
+     "start": 0,
+     "end": 1
+    }
+   ]
+  },
+  {
+   "id": "w:1413890",
+   "word": "大使館",
+   "reading": "たいしかん",
+   "means": "embassy",
+   "wrong_readings": [
+    "はくぶつかん",
+    "たいじかん",
+    "たいしがん"
+   ],
+   "sentences": [
+    {
+     "passage": "b43a9cc4a15757cf",
+     "text": "オランダ大使館はどこですか？",
+     "english": "Where is the Dutch embassy?",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "fc53887db5d717b5",
+     "text": "私は明日大使館へ行きます。",
+     "english": "I'm going to the embassy tomorrow.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "539e5a20036539e8",
+     "text": "姉はロンドンの合衆国大使館で働いています。",
+     "english": "My sister works at the United States Embassy in London.",
+     "start": 10,
+     "end": 13
+    },
+    {
+     "passage": "a9953b887b4ed058",
+     "text": "彼はアメリカ大使館の外交官です。",
+     "english": "He is a diplomat at the American Embassy.",
+     "start": 6,
+     "end": 9
+    },
+    {
+     "passage": "bb1049a23792057e",
+     "text": "大使館は最高裁判所に隣接している。",
+     "english": "The embassy is located next to the Supreme Court.",
+     "start": 0,
+     "end": 3
+    }
+   ]
+  },
+  {
+   "id": "w:1311410",
+   "word": "私用",
+   "reading": "しよう",
+   "means": "personal use, private use",
+   "wrong_readings": [
+    "ようじ",
+    "しよ",
+    "じよう"
+   ],
+   "sentences": [
+    {
+     "passage": "36de713fce7b5a98",
+     "text": "私用の新しい傘を買おっと。",
+     "english": "I'm buying myself a new umbrella.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "c0272cd776b5ce53",
+     "text": "これ、私用にフランス語に訳してくださいますか？",
+     "english": "Could you translate this into French for me?",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1220870",
+   "word": "機関",
+   "reading": "きかん",
+   "means": "engine",
+   "wrong_readings": [
+    "げんかん",
+    "きがん",
+    "ぎかん"
+   ],
+   "sentences": [
+    {
+     "passage": "952d0896ed1dbecc",
+     "text": "その機関は１９６０年代後半に設立された。",
+     "english": "The institution was established in the late 1960s.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "29b8efb24990a20f",
+     "text": "まあ、さすがの星座機関ってとこだな",
+     "english": "Well, that's 星座機関 for you.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "8e29820210f2d952",
+     "text": "結局症状でないまま隔離機関がおわったようです。",
+     "english": "It seems they got to the end of their isolation period without ever having symptoms.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "3551a4af67de3ce9",
+     "text": "機関決裁が必要？",
+     "english": "Approval is necessary?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "5838d951f4f1ea5f",
+     "text": "確定時には機関決裁されますか。",
+     "english": "If it gets confirmed, will an approval be needed?",
+     "start": 5,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1531570",
+   "word": "名詞",
+   "reading": "めいし",
+   "means": "noun",
+   "wrong_readings": [
+    "おなまえ",
+    "めいじ",
+    "せりふ"
+   ],
+   "sentences": [
+    {
+     "passage": "3a1e73b76e90135e",
+     "text": "エスペラントの名詞は、必ず「o」で終わります。",
+     "english": "In Esperanto, nouns always end with \"o\".",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "1aa8a8f1b62615e8",
+     "text": "名詞を修飾するもの（形容詞、または形容詞相当語句）。",
+     "english": "Things that modify nouns (adjective, or adjectival equivalent).",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1562800",
+   "word": "湾",
+   "reading": "わん",
+   "means": "bay, gulf",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "1e514f525be59b46",
+     "text": "私たちの家からは下に湾が見える。",
+     "english": "We overlook the bay from our house.",
+     "start": 10,
+     "end": 11
+    },
+    {
+     "passage": "5c832cb228ae1d5a",
+     "text": "その空港は大阪湾にあります。",
+     "english": "The airport is in Osaka Bay.",
+     "start": 7,
+     "end": 8
+    },
+    {
+     "passage": "249ee74c6a3cb9e4",
+     "text": "駿河湾から見た富士山は美しい。",
+     "english": "Mt. Fuji as seen from Suruga Bay is beautiful.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "f029924531d6d1e3",
+     "text": "湾にはたくさんのボートと人がいる。",
+     "english": "The bay is full of boats and people.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "514a5646f4ea595a",
+     "text": "川は山から下って湾に注いでいる。",
+     "english": "The river descends from the mountains to the bay below.",
+     "start": 8,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1181500",
+   "word": "王子",
+   "reading": "おうじ",
+   "means": "prince",
+   "wrong_readings": [
+    "こねこ",
+    "おじ",
+    "おうし"
+   ],
+   "sentences": [
+    {
+     "passage": "e98ab5f94e2c61bb",
+     "text": "国王が王子をとらえたことがまた戦争をひきおこした。",
+     "english": "The capture of the prince by the king led to another war.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "9a5a12154f1c1be3",
+     "text": "チャールズ王子は次のイギリスの国王になるでしょう。",
+     "english": "Prince Charles will be the next king of England.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "b4f5756ce01b5e19",
+     "text": "王子が王位を継承した。",
+     "english": "The prince succeeded to the throne.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "fc79b2a53b60caf6",
+     "text": "妖精は王子を猫に変えた。",
+     "english": "The fairy changed the prince into a cat.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "136ce2b41255bb42",
+     "text": "どちらの王子が正統な王位継承者か。",
+     "english": "Which prince is the legitimate heir to the throne?",
+     "start": 4,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1534870",
+   "word": "木綿",
+   "reading": "もめん",
+   "means": "cotton (material)",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "1b78a419fcacaa69",
+     "text": "私は木綿のシャツを２枚買った。",
+     "english": "I bought two cotton shirts.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "c0604939204d0de5",
+     "text": "このブラウスは木綿製です。",
+     "english": "This blouse is cotton.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "9296ff9e7fdd2be4",
+     "text": "彼らの主たる輸出品は織物であり、特に絹と木綿である。",
+     "english": "Their main exports are textiles, especially silk and cotton.",
+     "start": 20,
+     "end": 22
+    },
+    {
+     "passage": "0f5e29fb4163d70d",
+     "text": "この布はもめんでできている。",
+     "english": "This cloth is made of cotton.",
+     "start": 4,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1515510",
+   "word": "包装",
+   "reading": "ほうそう",
+   "means": "packing, wrapping",
+   "wrong_readings": [
+    "ほそう",
+    "ほうぞう",
+    "ほうそ"
+   ],
+   "sentences": [
+    {
+     "passage": "0ee7257a75762c2f",
+     "text": "クリスマスプレゼント用に包装してください。",
+     "english": "Could you wrap it in Christmas wrapping?",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "a7d627841070afb9",
+     "text": "あ、簡易包装でいいです。",
+     "english": "Oh, regular wrapping is fine.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "b5bc0d59e92a0812",
+     "text": "ギフト用じゃなければ簡易包装もあったとおもいます。",
+     "english": "I think they have regular wrapping if it's not for a gift.",
+     "start": 12,
+     "end": 14
+    }
+   ]
+  },
+  {
+   "id": "w:1297980",
+   "word": "作法",
+   "reading": "さほう",
+   "means": "manners, etiquette",
+   "wrong_readings": [
+    "そうさ",
+    "さぼう",
+    "さほ"
+   ],
+   "sentences": [
+    {
+     "passage": "1cf93c11d8893f38",
+     "text": "彼らは君の悪い作法に腹をたてている。",
+     "english": "They are angry at your ill manners.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "d994764c6e4f5b7c",
+     "text": "彼は作法がぎこちない。",
+     "english": "He is awkward in his manners.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "0ac24cc97546c269",
+     "text": "彼は全く作法を心得ていない。",
+     "english": "He has entirely no understanding of manners.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "cc17c0e3d9f7c670",
+     "text": "彼の貴族的な作法には感心する。",
+     "english": "I admire his aristocratic manners.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "db5a69bdf867d117",
+     "text": "「お茶会」は茶道の伝統の作法に則って行われます。",
+     "english": "The 'tea ceremony' is held in accordance to traditional etiquette of tea making.",
+     "start": 12,
+     "end": 14
+    }
+   ]
+  },
+  {
+   "id": "w:1379930",
+   "word": "精算",
+   "reading": "せいさん",
+   "means": "exact calculation",
+   "wrong_readings": [
+    "せいしん",
+    "せいざん",
+    "ぜいさん"
+   ],
+   "sentences": [
+    {
+     "passage": "c99bc96fce942580",
+     "text": "前の扉で紅ちゃんがしたことを精算しましょう",
+     "english": "Let's settle accounts for what you did in the previous door, 紅ちゃん.",
+     "start": 14,
+     "end": 16
+    },
+    {
+     "passage": "10c38ad9203f6078",
+     "text": "彼は精算をしてホテルを出た。",
+     "english": "He checked out of the hotel.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "05c3ada1b4f8ad7a",
+     "text": "二人はレジへ行き精算した。",
+     "english": "Those two went to the register to pay.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "cc7eedfebd820a37",
+     "text": "1年の精算ができて嫌なことは水に流せる気がします",
+     "english": "I feel like I can settle up the year and let the bad things be water under the bridge",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "f90f1ddb424af648",
+     "text": "だから、それを精算しないと先に進めないんだ。",
+     "english": "That was why she couldn't move forward without settling it.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "33b80f9582ab391e",
+     "text": "駐車代も精算できましたよね?",
+     "english": "I can also expense the parking, right?",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "f7dbade1ad4e9ed4",
+     "text": "旅費精算もするから。",
+     "english": "You will need to submit your travel expense.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "64f12487fd34d2c8",
+     "text": "旅費精算の書類持ってきました。",
+     "english": "Here are all the documents for the travel expenses.",
+     "start": 2,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1454750",
+   "word": "特急",
+   "reading": "とっきゅう",
+   "means": "limited express",
+   "wrong_readings": [
+    "とっくん",
+    "ときゅう",
+    "とっぎゅう"
+   ],
+   "sentences": [
+    {
+     "passage": "aff8680dd2157d2a",
+     "text": "最近、特急に乗りましたか。",
+     "english": "Have you ridden on an express train lately?",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "673b6ff6750769c5",
+     "text": "特急のホームは何番ですか。",
+     "english": "What's the track for the limited express?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "246510c53981d301",
+     "text": "時計がおくれていたので、私は特急にのりそこねた。",
+     "english": "As my watch was slow, I missed the special express.",
+     "start": 14,
+     "end": 16
+    },
+    {
+     "passage": "db8e534318c8e456",
+     "text": "今は特急で寝てます",
+     "english": "Now I sleep on the limited express.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "a9665454ea9309b7",
+     "text": "そうです！岡山から特急なので、瀬戸大橋ですかね？",
+     "english": "Yes! It was a limited express from Okayama, so I guess the Great Seto Bridge?",
+     "start": 9,
+     "end": 11
+    }
+   ]
+  },
+  {
+   "id": "w:1206060",
+   "word": "覚ます",
+   "reading": "さます",
+   "means": "to awaken, to arouse from sleep",
+   "wrong_readings": [
+    "ざます"
+   ],
+   "sentences": [
+    {
+     "passage": "cc8b83560a9bdefb",
+     "text": "その物音が私を眠りから覚まさせた。",
+     "english": "The noise awoke me from my sleep.",
+     "start": 11,
+     "end": 14
+    },
+    {
+     "passage": "dc7d170a355ab520",
+     "text": "酔いを覚ますために散歩に出かけた。",
+     "english": "I went for a walk to try to sober up.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "e6c02e47893739e4",
+     "text": "もうごちそうさましなさい。",
+     "english": "Now, say thank you for the meal.",
+     "start": 6,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1312010",
+   "word": "視覚",
+   "reading": "しかく",
+   "means": "(sense of) sight",
+   "wrong_readings": [
+    "むし",
+    "しがく",
+    "しかぐ"
+   ],
+   "sentences": [
+    {
+     "passage": "79f9e45cea22b24e",
+     "text": "視覚は五感の１つである。",
+     "english": "Sight is one of the five senses.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "4abd2d86198f499d",
+     "text": "視覚、聴覚、触覚、味覚、嗅覚。",
+     "english": "Sight, hearing, touch, taste, smell.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1362400",
+   "word": "新聞社",
+   "reading": "しんぶんしゃ",
+   "means": "newspaper company",
+   "wrong_readings": [
+    "しんかんせん",
+    "しんふんしゃ",
+    "しんぶんじゃ"
+   ],
+   "sentences": [
+    {
+     "passage": "24bf19ea6d81c677",
+     "text": "私はこの新聞社に勤めて４年になります。",
+     "english": "I have been working for this newspaper for 4 years.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "d6fc04cf7f601f18",
+     "text": "どちらの新聞社にお勤めですか。",
+     "english": "Which newspaper do you work for?",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "98185b89fb9ef5d1",
+     "text": "その新聞社は航空機を１０機待っている。",
+     "english": "The newspaper company has ten aircraft.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "e075d95adf401d28",
+     "text": "その新聞社は特派員を東京本社に呼び戻した。",
+     "english": "The newspaper recalled the special correspondent to the main office in Tokyo.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "758e797718aaf172",
+     "text": "その記事はその新聞社に対する大衆の抗議を誘った。",
+     "english": "The article was an invitation for public protest against the newspaper.",
+     "start": 7,
+     "end": 10
+    }
+   ]
+  },
+  {
+   "id": "w:1303460",
+   "word": "散らす",
+   "reading": "ちらす",
+   "means": "to scatter, to cause a shower of",
+   "wrong_readings": [
+    "ぢらす"
+   ],
+   "sentences": [
+    {
+     "passage": "9fa4c3c4d7d33245",
+     "text": "両替人の金を散らし、その台を倒した。",
+     "english": "He scattered the coins of the money-changers and overturned their table.",
+     "start": 6,
+     "end": 9
+    },
+    {
+     "passage": "1f570ad98ee23440",
+     "text": "星雲は宇宙全体に散らされ、それらは全くバラバラの大きさです。",
+     "english": "Galaxies are scattered throughout the universe and they vary greatly in size.",
+     "start": 8,
+     "end": 11
+    }
+   ]
+  },
+  {
+   "id": "w:1375830",
+   "word": "成年",
+   "reading": "せいねん",
+   "means": "adult age, majority",
+   "wrong_readings": [
+    "せいせき",
+    "ぜいねん",
+    "としうえ"
+   ],
+   "sentences": [
+    {
+     "passage": "59cc7597bb6cb39f",
+     "text": "娘は今年成年になる。",
+     "english": "My daughter will come of age this year.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "e9862b3277373ee8",
+     "text": "彼女が成年になったら、二人は結婚することにしている。",
+     "english": "When she comes of age, they are going to get married.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "1f3f3cd6ddd96ea6",
+     "text": "娘は来年成年に達します。",
+     "english": "My daughter will come of age next year.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "263f40fb83da318f",
+     "text": "彼はまだ成年に達していない。",
+     "english": "He hasn't come of age yet.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "99c8af7cec1644ef",
+     "text": "あなたの娘さんはいつ成年に達したのですか。",
+     "english": "When did your daughter come of age?",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "2012333b4fe79f9b",
+     "text": "私たちは成年に達すると選挙権を手にする。",
+     "english": "We have the right to vote when we come of age.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "f29ad0fab7c10359",
+     "text": "君も成年に達したからには、自活の道を求めねばならぬ。",
+     "english": "Now you have come of age, you should seek a living for yourself.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "783c05c49e5f5ee3",
+     "text": "周りが成年のなか1人だけソフトドリンクを飲むのです",
+     "english": "I'll be the only one drinking soft drinks among people who are of age.",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1078810",
+   "word": "テープレコーダー",
+   "reading": "テープレコーダー",
+   "means": "tape recorder",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "efbcdeb5d647706c",
+     "text": "これは君のテープレコーダーですか。",
+     "english": "Is this your tape recorder?",
+     "start": 5,
+     "end": 13
+    },
+    {
+     "passage": "48cbd947b3438a45",
+     "text": "このテープレコーダーは新しくない。",
+     "english": "This tape recorder is not new.",
+     "start": 2,
+     "end": 10
+    },
+    {
+     "passage": "7811b0f187694f93",
+     "text": "このテープレコーダーは４万円しました。",
+     "english": "I paid 40,000 yen for this tape recorder.",
+     "start": 2,
+     "end": 10
+    },
+    {
+     "passage": "a98942316500fcd3",
+     "text": "テープレコーダーはテーブルの上に置いてあった。",
+     "english": "The tape recorder was lying on the table.",
+     "start": 0,
+     "end": 8
+    },
+    {
+     "passage": "55ce613d8dcd229c",
+     "text": "このテープレコーダーは修理が必要だ。",
+     "english": "This tape recorder wants repairing.",
+     "start": 2,
+     "end": 10
+    }
+   ]
+  },
+  {
+   "id": "w:1514650",
+   "word": "補償",
+   "reading": "ほしょう",
+   "means": "compensation, reparation",
+   "wrong_readings": [
+    "こうほ",
+    "ほじょう",
+    "ほしょ"
+   ],
+   "sentences": [
+    {
+     "passage": "9248cfa07c010431",
+     "text": "被害者たちにはけがの補償を受ける権利がある。",
+     "english": "The victims are entitled to compensation for their injuries.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "ddd0e5790bd8ecac",
+     "text": "彼はお金でその事故の補償をした。",
+     "english": "He compensated me for the accident with money.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "d925cac65c5b0566",
+     "text": "誰がその損害を補償するの？",
+     "english": "Who will compensate for the loss?",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "5a76444aa6b74196",
+     "text": "政府は損害を補償しなければならなかった。",
+     "english": "The government had to make up for the loss.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "8c8a3c2d5f45680b",
+     "text": "保険会社は彼女の損失を補償するだろう。",
+     "english": "The insurance company will compensate her for the loss.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "035f5c2816d515ff",
+     "text": "政府は作物が受けた被害に対して農民に補償した。",
+     "english": "The government compensated the farmers for the damage to the crops.",
+     "start": 18,
+     "end": 20
+    }
+   ]
+  },
+  {
+   "id": "w:1478010",
+   "word": "討つ",
+   "reading": "うつ",
+   "means": "to attack, to destroy",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "75177aae96e54d1f",
+     "text": "彼は死んだ父のかたきを討った。",
+     "english": "He avenged his dead father.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "d0ed1ac966611ec1",
+     "text": "不意を討たれて私は何も言う事を思い付かなかった。",
+     "english": "Taken by surprise, I couldn't think of anything to say.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "e1aca07edf84de5c",
+     "text": "彼は父親のあだを討った。",
+     "english": "He avenged his father.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "75f823fc33930d4d",
+     "text": "彼らはおじを殺して父の仇を討とうと決心した。",
+     "english": "They determined to avenge their father's death on their uncle.",
+     "start": 13,
+     "end": 16
+    },
+    {
+     "passage": "7550543c7ddc9667",
+     "text": "彼は迫害者を懲らしめて人民たちのあだを討つだろう。",
+     "english": "He will avenge the people on their oppressor.",
+     "start": 19,
+     "end": 21
+    },
+    {
+     "passage": "3e2036a02433b97e",
+     "text": "悪鬼を討つたびに",
+     "english": "every demon you slay,",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "97f3df59cf57397c",
+     "text": "華鏡丸を討ったときには見栄を張ったが",
+     "english": "i was ostentatious today, facing kakyomaru,",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "549aa1667d9362bf",
+     "text": "アンタは親の仇を討っただけじゃないか!",
+     "english": "all you did was avenge your family!",
+     "start": 8,
+     "end": 10
+    }
+   ]
+  },
+  {
+   "id": "w:1386420",
+   "word": "説く",
+   "reading": "とく",
+   "means": "to explain, to preach",
+   "wrong_readings": [
+    "どく"
+   ],
+   "sentences": [
+    {
+     "passage": "20238e933a0a2137",
+     "text": "睡眠の大切さを説くしかありませんね。",
+     "english": "All you can do is preach the importance of sleep to him.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "825b6765474fb5a4",
+     "text": "彼を説いてその計画をやめさせようとしたが無駄だった。",
+     "english": "I tried to talk him out of the project, but in vain.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "a10a7e29ec30d25b",
+     "text": "彼は説いて同意させた。",
+     "english": "I argued him into consent.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "027ea08d032d9916",
+     "text": "彼は私達に健康の重要性を説いた。",
+     "english": "He preached to us about the importance of good health.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "3196f80ea8b3734a",
+     "text": "彼はそのことについて自分の子供に道理を説いた。",
+     "english": "He reasoned with his child about the matter.",
+     "start": 19,
+     "end": 21
+    }
+   ]
+  },
+  {
+   "id": "w:1414360",
+   "word": "大戦",
+   "reading": "たいせん",
+   "means": "great war, great battle",
+   "wrong_readings": [
+    "さくせん",
+    "たいぜん",
+    "だいせん"
+   ],
+   "sentences": [
+    {
+     "passage": "a0a1d7cc8b3015bf",
+     "text": "この本は第二次大戦までしか扱っていない。",
+     "english": "This book only goes down to World War II.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "342f9fb4785178f1",
+     "text": "我々は第二次大戦が１９３９年に起こったと教えられた。",
+     "english": "We were taught that World War II broke out in 1939.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "4f6e4c2506bf3518",
+     "text": "彼は第２次大戦でアフリカ作戦の英雄だった。",
+     "english": "He was a hero of the African campaign in World War II.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "a152af78ffbb600d",
+     "text": "あの家の繁栄は大戦中からのことだ。",
+     "english": "The prosperity of the family dates from the Great War.",
+     "start": 7,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1070650",
+   "word": "ステレオ",
+   "reading": "ステレオ",
+   "means": "stereo (sound)",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "58fadff20d02d5f4",
+     "text": "自分のステレオを持っています。",
+     "english": "I have my own stereo set.",
+     "start": 3,
+     "end": 7
+    },
+    {
+     "passage": "5105da56a086d5f9",
+     "text": "ステレオの音、小さくしてよ。",
+     "english": "Turn down the stereo.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "c8d8dc07d1686c14",
+     "text": "ステレオの音が大きすぎますよ。",
+     "english": "Turn down the stereo.",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "fa1586c903f2b0b8",
+     "text": "私はあの店で新しいステレオを買った。",
+     "english": "I got a new stereo at that store.",
+     "start": 9,
+     "end": 13
+    },
+    {
+     "passage": "9ccf5f5bf63a45e8",
+     "text": "彼はそのような値段でステレオを買う事はできなかった。",
+     "english": "He could not buy the stereo set at such a price.",
+     "start": 10,
+     "end": 14
+    }
+   ]
+  },
+  {
+   "id": "w:1335440",
+   "word": "柔道",
+   "reading": "じゅうどう",
+   "means": "judo",
+   "wrong_readings": [
+    "おうどう",
+    "じゅどう",
+    "じゅうとう"
+   ],
+   "sentences": [
+    {
+     "passage": "095b365b28e359e6",
+     "text": "私に柔道を教えてください。",
+     "english": "Teach judo to me.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "512d8ee72f63c606",
+     "text": "柔道を練習しています。",
+     "english": "I'm practising judo.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "496a075abdd4e3f6",
+     "text": "柔道では力より技のほうが大切である。",
+     "english": "In judo, technique is more important than strength.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1242420",
+   "word": "近代",
+   "reading": "きんだい",
+   "means": "present day, modern times",
+   "wrong_readings": [
+    "ちかば",
+    "きんたい",
+    "ぎんだい"
+   ],
+   "sentences": [
+    {
+     "passage": "990aed84844118ca",
+     "text": "近代技術は多くの物を与えてくれる。",
+     "english": "Modern technology gives us many things.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "e1fab3379e6540c1",
+     "text": "それは近代スキーの技術への正しい接近法である。",
+     "english": "It is the correct approach to modern ski technique.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "9797cfb61b07d917",
+     "text": "トムには近代絵画の鑑賞能力がある。",
+     "english": "Tom appreciates modern art.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "d1340d33096cc5bf",
+     "text": "近代小説の中でこれが最高傑作だ。",
+     "english": "Among modern novels, this is the best.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "a28e83ebbe3485fb",
+     "text": "近代医学の進歩は長い道程を歩んだ。",
+     "english": "The advancement of modern medicine was a long process.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1579210",
+   "word": "最中",
+   "reading": "さいちゅう",
+   "means": "(in) the middle of",
+   "wrong_readings": [
+    "まちなか",
+    "さいぢゅう",
+    "さいちゅ"
+   ],
+   "sentences": [
+    {
+     "passage": "e00ed696b283fe66",
+     "text": "いま、まさにその最中ですね、物が増えすぎて。",
+     "english": "I'm right in the middle of one now, actually. I have way too much stuff.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "7f57560203a62ab9",
+     "text": "今のところそういう感じはないですが、最中は結構辛かったですね。",
+     "english": "So far I don't seem to have anything like that, but it was pretty rough while I had it.",
+     "start": 18,
+     "end": 20
+    },
+    {
+     "passage": "f4fa7690ea78fc7d",
+     "text": "私にはあまり違いがわからないんですが、朝7時売りだして、11時には完売という最中でした。",
+     "english": "I can't really tell the difference, but they were monaka that go on sale at 7 a.m. and sell out by 11.",
+     "start": 38,
+     "end": 40
+    }
+   ]
+  },
+  {
+   "id": "w:1438080",
+   "word": "典型",
+   "reading": "てんけい",
+   "means": "type, pattern",
+   "wrong_readings": [
+    "てんげい",
+    "でんけい"
+   ],
+   "sentences": [
+    {
+     "passage": "d2bd34b1dfd43442",
+     "text": "彼はまさに英国紳士の典型だ。",
+     "english": "He is certainly a model English gentleman.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "3a1f171d6addc044",
+     "text": "彼は積極的なセールスマンの典型だ。",
+     "english": "He's the very model of an aggressive salesman.",
+     "start": 13,
+     "end": 15
+    }
+   ]
+  },
+  {
+   "id": "w:1367380",
+   "word": "人工",
+   "reading": "じんこう",
+   "means": "artificial, man-made",
+   "wrong_readings": [
+    "こいびと",
+    "じんごう",
+    "じんこ"
+   ],
+   "sentences": [
+    {
+     "passage": "7b489cd691412a0a",
+     "text": "人工干潟を造成する試みが全国的に展開されている。",
+     "english": "Artificial tidelands are being developed on a country-wide basis.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "c95c5e6ba6c65525",
+     "text": "この庭の美しさは自然より人工のおかげだ。",
+     "english": "This beautiful garden owes more to art than to nature.",
+     "start": 12,
+     "end": 14
+    }
+   ]
+  },
+  {
+   "id": "w:1493860",
+   "word": "不通",
+   "reading": "ふつう",
+   "means": "suspension, interruption",
+   "wrong_readings": [
+    "つうきん",
+    "ふづう",
+    "ふつ"
+   ],
+   "sentences": [
+    {
+     "passage": "9877bb7dfd20dbe9",
+     "text": "電話は不通なの。",
+     "english": "The phones aren't working.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "30a242d50fc79455",
+     "text": "交通が全く不通になっている。",
+     "english": "Traffic is all tied up.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "12d07fabc1caf613",
+     "text": "霧のために、交通は一時不通になっている。",
+     "english": "Due to the fog, traffic is temporarily suspended.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "f7724fcf04bbe084",
+     "text": "大雪のために鉄道は不通になっている。",
+     "english": "Because of the heavy snow, the railroad traffic has been interrupted.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "a7bdcd83ff8b67b2",
+     "text": "地震で鉄道の運行が不通になった。",
+     "english": "The train service was suspended by the earthquake.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "b55f8f12a6327288",
+     "text": "不通区間の開通の見込みはまだない。",
+     "english": "There's no hope at this moment that the closed section will be reopened.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "096421ff39c9e1d0",
+     "text": "貨車が脱線したため中央線は不通になった。",
+     "english": "After some freight cars were derailed, services were suspended on the Chuo Line.",
+     "start": 13,
+     "end": 15
+    }
+   ]
+  },
+  {
+   "id": "w:1126190",
+   "word": "マーケット",
+   "reading": "マーケット",
+   "means": "market",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "189d8c71f5833bd3",
+     "text": "母はマーケットへ買い物に行きました。",
+     "english": "Mother has gone to the market.",
+     "start": 2,
+     "end": 7
+    },
+    {
+     "passage": "23444d7b31c7ccf9",
+     "text": "マーケットが開いたとたんに火事がおきた。",
+     "english": "Scarcely had the market opened when the fire broke out.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "b1439f57646127d8",
+     "text": "妻は食品を買いに毎日村のマーケットに出かける。",
+     "english": "My wife goes to the village market to buy foods every day.",
+     "start": 12,
+     "end": 17
+    },
+    {
+     "passage": "da58e34681b31fbe",
+     "text": "彼のワゴンがマーケットの入り口で止まった。",
+     "english": "His wagon drew up at the entrance to the market.",
+     "start": 6,
+     "end": 11
+    },
+    {
+     "passage": "b60dd5191dd07fea",
+     "text": "クリスマス・マーケットは、人で溢れかえっていた。",
+     "english": "The Christmas market was heaving.",
+     "start": 6,
+     "end": 11
+    }
+   ]
+  },
+  {
+   "id": "w:1399760",
+   "word": "掃く",
+   "reading": "はく",
+   "means": "to sweep, to brush",
+   "wrong_readings": [
+    "ばく"
+   ],
+   "sentences": [
+    {
+     "passage": "b8adc42e1084f57e",
+     "text": "お前は床を掃きさえすればよい。",
+     "english": "You have only to sweep the floor.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "15da16cdca6e914a",
+     "text": "彼女はいつも床を綺麗に掃いています。",
+     "english": "She always sweeps the floor clean.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "343aa82c74cd42a2",
+     "text": "台所をきれいに掃くのを忘れないように。",
+     "english": "Don't forget to sweep the kitchen clean.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "c7f847bbe723b88b",
+     "text": "一人一人が戸口を掃けば、町はきれいになる。",
+     "english": "If each would sweep before the door, we should have a clean city.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "b2376b3a8d4aef2a",
+     "text": "海の家で働いていると、砂を掃く仕事がやたら多い。",
+     "english": "When you work at a beach snack shack, there's an awful lot of sand to sweep.",
+     "start": 13,
+     "end": 15
+    },
+    {
+     "passage": "7925fdfb0b333aae",
+     "text": "トムは掃いて捨てるほど金持ってるからな。",
+     "english": "Tom is filthy rich.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "8a9ebc986c2592c3",
+     "text": "その日、少女が帰ったあと俺は店の前を掃いていた。",
+     "english": "That day, after the girl went home, I was sweeping in front of the shop.",
+     "start": 18,
+     "end": 20
+    }
+   ]
+  },
+  {
+   "id": "w:1559260",
+   "word": "連れ",
+   "reading": "つれ",
+   "means": "companion, company",
+   "wrong_readings": [
+    "づれ"
+   ],
+   "sentences": [
+    {
+     "passage": "31d7b1d83f50eee1",
+     "text": "私はこの子の連れだ。",
+     "english": "I am this kid's companion.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "c28229e96e41214a",
+     "text": "彼は犬一匹だけを連れとして旅をした。",
+     "english": "He traveled with only a dog for company.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "73107d02aa77b4ca",
+     "text": "彼とその連れはいっしょに来ないかと私を誘った。",
+     "english": "He and his companion asked me to come along with them.",
+     "start": 4,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1211860",
+   "word": "官僚",
+   "reading": "かんりょう",
+   "means": "bureaucrat, government official",
+   "wrong_readings": [
+    "けいかん",
+    "かんりょ",
+    "がんりょう"
+   ],
+   "sentences": [
+    {
+     "passage": "c4ed25b102d0b1a9",
+     "text": "その官僚は匿名を条件として記者に話をした。",
+     "english": "The government official spoke to the reporter on condition of anonymity.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "aa25c47ec201a057",
+     "text": "彼の辞職で官僚の席に空きができた。",
+     "english": "His resignation left a vacancy in the cabinet.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "2d5678e41016a2db",
+     "text": "官僚達は大企業との強固な関係を維持している。",
+     "english": "The bureaucrats maintain solid ties with the gigantic corporations.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "bc5eb4aa3bd728c8",
+     "text": "実際のところ、これは官僚支配の有力な手段なのである。",
+     "english": "In fact, this is a major means of bureaucratic control.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "f10b62e02d66c18f",
+     "text": "あんなに頑張ってきたのに官僚という仕事は報われない。",
+     "english": "Despite your best efforts, your bureaucratic work was not rewarded.",
+     "start": 12,
+     "end": 14
+    }
+   ]
+  },
+  {
+   "id": "w:1610550",
+   "word": "表れ",
+   "reading": "あらわれ",
+   "means": "embodiment, manifestation",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "ba047c3f40b3236e",
+     "text": "それは彼女の期待の現れです。",
+     "english": "It is a manifestation of her expectations.",
+     "start": 9,
+     "end": 11
+    }
+   ]
+  },
+  {
+   "id": "w:1203540",
+   "word": "外交",
+   "reading": "がいこう",
+   "means": "diplomacy",
+   "wrong_readings": [
+    "こうかん",
+    "がいごう",
+    "がいこ"
+   ],
+   "sentences": [
+    {
+     "passage": "8bf203a77d8cb671",
+     "text": "英語は外交や観光事業に有効である。",
+     "english": "English is useful in diplomacy and tourism.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "64a4c50b78c6aecf",
+     "text": "巧みな外交は戦争を避ける助けとなる。",
+     "english": "Skillful diplomacy helps to avert war.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "1d81d238a3ef9ef8",
+     "text": "我々の外交と戦略はあきらかに矛盾していた。",
+     "english": "Our diplomacy and strategy ran in clear contradiction to each other.",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1535490",
+   "word": "目上",
+   "reading": "めうえ",
+   "means": "superior, superiors",
+   "wrong_readings": [
+    "うわぎ",
+    "もくてき",
+    "いじょう"
+   ],
+   "sentences": [
+    {
+     "passage": "28e181dd2645285a",
+     "text": "彼は目上の人に対して丁重である。",
+     "english": "He behaves respectfully toward his superiors.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "7a6906a31e50f3a0",
+     "text": "最近、目上の人に敬語を使わない若者が多い。",
+     "english": "Recently there are a lot of young people who don't use respectful language to their superiors.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "80b66f7bb38c5cbd",
+     "text": "目上の人に対して帽子をとって挨拶するべきです。",
+     "english": "You should greet your betters by tipping your hat.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "2201fb9f6f8c58c3",
+     "text": "ソレが年上や目上の者に対する態度か！",
+     "english": "Is that any way to speak to your elders and betters?",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "abe2b4bf0f937606",
+     "text": "目上の人には礼儀正しくしなければならない。",
+     "english": "You must be polite to your elders.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "15d6957243470883",
+     "text": "目上の人のすることについて話す時、尊敬語を使います。",
+     "english": "When speaking about your superiors' actions, you use respectful language.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1220940",
+   "word": "機構",
+   "reading": "きこう",
+   "means": "mechanism, machinery",
+   "wrong_readings": [
+    "きのう",
+    "きごう",
+    "きこ"
+   ],
+   "sentences": [
+    {
+     "passage": "159e055060fe452d",
+     "text": "どこか機構が悪いに違いない。",
+     "english": "Something must be wrong with the machinery.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "c7a2868cb40720b0",
+     "text": "ＷＨＯとは世界保健機構を表す。",
+     "english": "WHO stands for World Health Organization.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "800b31f4b049c8d6",
+     "text": "賄賂は、権力機構の成立に付随して出現する。",
+     "english": "Bribes are something that arises in conjunction with power organizations.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "a123d4266ae14762",
+     "text": "えっと、A貿易機構は遠いのですか？",
+     "english": "Um, how far is A Trade Organization?",
+     "start": 7,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1410410",
+   "word": "帯",
+   "reading": "おび",
+   "means": "obi (kimono sash)",
+   "wrong_readings": [
+    "おひ"
+   ],
+   "sentences": [
+    {
+     "passage": "108f491ad15355c6",
+     "text": "彼女の着物と帯の取り合わせはおつだね。",
+     "english": "Her kimono and obi combination is smart, isn't it?",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "passage": "793ffdbaff8f4ced",
+     "text": "帯に短し、襷に長し。",
+     "english": "Too much spoils, too little is nothing.",
+     "start": 0,
+     "end": 1
+    }
+   ]
+  },
+  {
+   "id": "w:1271060",
+   "word": "語句",
+   "reading": "ごく",
+   "means": "words and phrases",
+   "wrong_readings": [
+    "もんく",
+    "ごぐ",
+    "こく"
+   ],
+   "sentences": [
+    {
+     "passage": "754902fcffe25948",
+     "text": "法律文書では難しい言葉や語句がよく使用される。",
+     "english": "In legal documents, difficult words and phrases are often used.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "e4014dbca7f26496",
+     "text": "最重要語句は太字になっています。",
+     "english": "The most important words are in bold.",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1274820",
+   "word": "公務員",
+   "reading": "こうむいん",
+   "means": "public employee",
+   "wrong_readings": [
+    "じむしょ",
+    "こむいん",
+    "ごうむいん"
+   ],
+   "sentences": [
+    {
+     "passage": "1675a4f0f76a49a1",
+     "text": "私は公務員です。",
+     "english": "I'm a government worker.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "f9fd2f7ab2350691",
+     "text": "公務員が秘密を漏らして、秘密漏洩罪として罰せられた。",
+     "english": "The public servant leaked the secret and he was prosecuted for revealing a state secret.",
+     "start": 0,
+     "end": 3
+    }
+   ]
+  },
+  {
+   "id": "w:1293660",
+   "word": "再来年",
+   "reading": "さらいねん",
+   "means": "year after next",
+   "wrong_readings": [
+    "できごと",
+    "ざらいねん",
+    "さいかい"
+   ],
+   "sentences": [
+    {
+     "passage": "02e191fd651b5800",
+     "text": "再来年、国へ帰ります。",
+     "english": "I'm returning to my home country the year after next.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "637b95f85adee5d5",
+     "text": "トムは再来年退職予定です。",
+     "english": "Tom is planning to leave the year after next.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "aa0ac2713075099c",
+     "text": "新校舎は、再来年の夏に完成予定です。",
+     "english": "The new school building is expected to be completed in summer the year after next.",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "1f6683b4510f97a3",
+     "text": "祖父は、再来年引退する予定です。",
+     "english": "My grandfather is planning to retire the year after next.",
+     "start": 4,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1315060",
+   "word": "児童",
+   "reading": "じどう",
+   "means": "children, juvenile",
+   "wrong_readings": [
+    "じとう",
+    "じど",
+    "しどう"
+   ],
+   "sentences": [
+    {
+     "passage": "902c74dc14361440",
+     "text": "児童はみんなその新しい先生が好きになった。",
+     "english": "Every child took to the new teacher.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "b6a78ad00cc69f17",
+     "text": "私ね、運動会の「児童代表のあいさつ」に選ばれたの！",
+     "english": "Me, I was selected to do the \"children's representative speech\" at sports day.",
+     "start": 8,
+     "end": 10
+    }
+   ]
+  },
+  {
+   "id": "w:1526360",
+   "word": "万年筆",
+   "reading": "まんねんひつ",
+   "means": "fountain pen",
+   "wrong_readings": [
+    "しょうねん",
+    "まんねんびつ",
+    "まんねんひづ"
+   ],
+   "sentences": [
+    {
+     "passage": "a6fbe71f55346bbb",
+     "text": "私の万年筆、新しんだよ。",
+     "english": "My fountain pen is new.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "99b7017074618644",
+     "text": "トムは万年筆で書くよ。",
+     "english": "Tom writes with a fountain pen.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "865380d91e78d713",
+     "text": "彼は万年筆で手紙を書きました。",
+     "english": "He wrote the letter with a fountain pen.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "36af85037c08d4a4",
+     "text": "彼は自分の万年筆を取り出しました。",
+     "english": "He took out his fountain pen.",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "db81b04aefd16787",
+     "text": "素敵なゴールドの万年筆を持ってるよ。",
+     "english": "I have a nice golden fountain pen.",
+     "start": 8,
+     "end": 11
+    }
+   ]
+  },
+  {
+   "id": "w:1376850",
+   "word": "正規",
+   "reading": "せいき",
+   "means": "regular, normal",
+   "wrong_readings": [
+    "せいかく",
+    "せいぎ",
+    "ぜいき"
+   ],
+   "sentences": [
+    {
+     "passage": "10973172734db22b",
+     "text": "おー。めちゃ大きなお買い物！正規で？",
+     "english": "Ooh. That's a super big purchase! At the regular price?",
+     "start": 14,
+     "end": 16
+    },
+    {
+     "passage": "312f5a68787c4ecf",
+     "text": "そうですよ、正規社員ですから。",
+     "english": "Yes, now you're a regular employee.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "e7817fb38206e16e",
+     "text": "正規の料金でいったら、倍はかかりますよ",
+     "english": "If you go at the regular fare, it costs at least double.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1205510",
+   "word": "核",
+   "reading": "かく",
+   "means": "stone (of a fruit)",
+   "wrong_readings": [
+    "かぐ",
+    "がく"
+   ],
+   "sentences": [
+    {
+     "passage": "b596796963a2a8ac",
+     "text": "日本で核の危機が起きたのは大変です。",
+     "english": "It is dreadful that a nuclear crisis has hit Japan.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "4d6cd0dcc714e1b3",
+     "text": "緑の党は核に対して大きな声を上げている。",
+     "english": "The Green party is protesting loudly against nuclear power.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "29420e015df9be9b",
+     "text": "核の悲劇が起きる危険は非常に高そうです。",
+     "english": "There's a strong probability of a nuclear tragedy.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "bfb967c95a4bd33e",
+     "text": "国際社会が日本での核の危険に関して警告を発している。",
+     "english": "The international community is issuing warnings regarding the nuclear threat in Japan.",
+     "start": 9,
+     "end": 10
+    }
+   ]
+  },
+  {
+   "id": "w:1316830",
+   "word": "治める",
+   "reading": "おさめる",
+   "means": "to rule, to govern",
+   "wrong_readings": [
+    "おざめる"
+   ],
+   "sentences": [
+    {
+     "passage": "8da662305e3105ff",
+     "text": "その王は島を治めた。",
+     "english": "The king reigned over the island.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "d212999c462b2b83",
+     "text": "誰がこの国を治めていたんですか？",
+     "english": "Who ruled this country?",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "75fa86e9eaa32dde",
+     "text": "彼は30年間この国を平和に治めた。",
+     "english": "He governed this country peacefully for 30 years.",
+     "start": 13,
+     "end": 15
+    },
+    {
+     "passage": "a011c18f692ff652",
+     "text": "王は自分の王国を公正に治めた。",
+     "english": "The king ruled his kingdom justly.",
+     "start": 11,
+     "end": 13
+    }
+   ]
+  },
+  {
+   "id": "w:1501020",
+   "word": "福",
+   "reading": "ふく",
+   "means": "good fortune, happiness",
+   "wrong_readings": [
+    "ふぐ",
+    "ぶく"
+   ],
+   "sentences": [
+    {
+     "passage": "22deda0edfe589cf",
+     "text": "笑う門には福来る。",
+     "english": "Fortune comes in by a merry gate.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "6bb9a0a584247d78",
+     "text": "災い転じて福となる。",
+     "english": "Good comes out of evil.",
+     "start": 5,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1267190",
+   "word": "故人",
+   "reading": "こじん",
+   "means": "the deceased, the departed",
+   "wrong_readings": [
+    "こいびと",
+    "こしん",
+    "ごじん"
+   ],
+   "sentences": [
+    {
+     "passage": "055af9479ce409dd",
+     "text": "故人は８０歳であった。",
+     "english": "The deceased was eighty years old.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "1f4c609143af7951",
+     "text": "故人をしのんで、記念碑が建てられた。",
+     "english": "A monument has been erected to the memory of the deceased.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "5e7719240954faee",
+     "text": "彼はひざをついて故人の霊に祈りを捧げた。",
+     "english": "He got down on his knees and prayed for the souls of the deceased.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "fbb1bed89c74787e",
+     "text": "故人に最期のお別れを",
+     "english": "The last farewell to the deceased",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "d15821e60f5855aa",
+     "text": "故人を記念する記念碑を建設するために基金を開始した。",
+     "english": "A fund was launched to set up a monument in memory of the dead man.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1253180",
+   "word": "迎え",
+   "reading": "むかえ",
+   "means": "meeting, greeting",
+   "wrong_readings": [
+    "むがえ"
+   ],
+   "sentences": [
+    {
+     "passage": "bfa478757f0e2f18",
+     "text": "迎えが来たよ。",
+     "english": "Your ride's here.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "ac6c517f1de0bf63",
+     "text": "迎えの車を待っています。",
+     "english": "I'm being picked up.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "230b29ca6f681d66",
+     "text": "空港まで迎えの車を出すように手配した。",
+     "english": "I arranged for a car to meet you at the airport.",
+     "start": 4,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1304330",
+   "word": "酸性",
+   "reading": "さんせい",
+   "means": "acidity",
+   "wrong_readings": [
+    "たんさん",
+    "さんぜい",
+    "ざんせい"
+   ],
+   "sentences": [
+    {
+     "passage": "a0eb73ae3271d5de",
+     "text": "海は酸性になっていっている。",
+     "english": "The ocean is becoming more acidic.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "7ba3a972480735ee",
+     "text": "多量の二酸化炭素を吸収すると海はより酸性になる。",
+     "english": "When the ocean absorbs a lot of CO₂, the water becomes more acidic.",
+     "start": 18,
+     "end": 20
+    },
+    {
+     "passage": "61510e927407eed0",
+     "text": "パイナップルやレモンのような酸性の果実はすっぱい。",
+     "english": "Acid fruits like pineapples and lemons are sour.",
+     "start": 14,
+     "end": 16
+    },
+    {
+     "passage": "9cacf0954caea48d",
+     "text": "酸性のあるものだと、どれも効果ありそうですよね。",
+     "english": "Anything acidic seems like it would work, right?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "3e104fd2a8b9993f",
+     "text": "酸性以外でも実験してみたくなりますね。",
+     "english": "It makes you want to experiment with things besides acids too.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1159730",
+   "word": "医院",
+   "reading": "いいん",
+   "means": "doctor's office",
+   "wrong_readings": [
+    "いしゃ",
+    "はいしゃ"
+   ],
+   "sentences": [
+    {
+     "passage": "8b865f6cf5787b60",
+     "text": "手術は医院内で三十分以内に完了します。",
+     "english": "The surgery, performed at our clinic, is over in half an hour.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "e55d1ae9686f9361",
+     "text": "もしもし、山田医院です。",
+     "english": "Hello, this is Dr Yamada's surgery.",
+     "start": 7,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1537580",
+   "word": "野党",
+   "reading": "やとう",
+   "means": "opposition party",
+   "wrong_readings": [
+    "ぶんや",
+    "やどう",
+    "やと"
+   ],
+   "sentences": [
+    {
+     "passage": "90a38366a3c32a37",
+     "text": "政府の政策は野党から非難された。",
+     "english": "The policy of the government was criticized by the opposition party.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "11fd55d304ed3694",
+     "text": "野党は所得税減税法案を提出した。",
+     "english": "The opposition party put forward a bill to reduce income tax.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "ae9542b031d25593",
+     "text": "政府はすべての野党を抑圧しようとした。",
+     "english": "The government tried to suppress all opposition parties.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "29431c399884c6f4",
+     "text": "与党は野党非難のキャンペーンを展開しています。",
+     "english": "The ruling party is running a smear campaign against the opposition.",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1270870",
+   "word": "碁",
+   "reading": "ご",
+   "means": "go (board game)",
+   "wrong_readings": [
+    "こ"
+   ],
+   "sentences": [
+    {
+     "passage": "567868078c3ccc80",
+     "text": "父は碁をやります。",
+     "english": "Father goes in for the game of Go.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "fbf4c7fd3e478d28",
+     "text": "いつ来てくれても、碁の相手をしますよ。",
+     "english": "Whenever you come, I'll play Go with you.",
+     "start": 9,
+     "end": 10
+    },
+    {
+     "passage": "8c733e2b12d0dd19",
+     "text": "碁のよい相手同士だった。",
+     "english": "They were good rivals at go.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "96b75a9bd2ee30f0",
+     "text": "碁を打つことが私の唯一の楽しみだ。",
+     "english": "Playing go is my only recreation.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "bb162eec4accf94e",
+     "text": "碁を打つことが一番の気晴らしだ。",
+     "english": "Playing go is my favorite pastime.",
+     "start": 0,
+     "end": 1
+    }
+   ]
+  },
+  {
+   "id": "w:1440810",
+   "word": "添う",
+   "reading": "そう",
+   "means": "to meet, to satisfy",
+   "wrong_readings": [
+    "ぞう"
+   ],
+   "sentences": [
+    {
+     "passage": "0931641d58732441",
+     "text": "新しい家は期待に添うものではなかった。",
+     "english": "The new house didn't live up to expectations.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "4cd0486e4429b0d9",
+     "text": "君の仕事は私たちの期待に添わなかった。",
+     "english": "Your work didn't come up to our expectations.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "af88bc0f64f39163",
+     "text": "彼は私達の期待に添うことが出来なかった。",
+     "english": "He failed to come up to our expectations.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "854c6b5a38fd7dc3",
+     "text": "その試験の結果は我々の期待に添わなかった。",
+     "english": "The result of the examination fell short of our expectations.",
+     "start": 14,
+     "end": 16
+    },
+    {
+     "passage": "fd2a60cf5e7cf1e0",
+     "text": "ご期待に添いかねます。",
+     "english": "I'm sorry, but we cannot meet your requirements.",
+     "start": 4,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1201940",
+   "word": "灰皿",
+   "reading": "はいざら",
+   "means": "ashtray",
+   "wrong_readings": [
+    "はいさら",
+    "ばいざら"
+   ],
+   "sentences": [
+    {
+     "passage": "9ca98f623178201f",
+     "text": "灰皿はすぐ手の届く所に置いてください。",
+     "english": "Put the ashtray within eyes reach.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "bab774517fdd1c25",
+     "text": "灰皿を割ってしまいました。",
+     "english": "I broke your ashtray.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "8d02899ca2a6a963",
+     "text": "その缶は灰皿の代わりになる。",
+     "english": "The can will do for an ashtray.",
+     "start": 4,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1399830",
+   "word": "挿す",
+   "reading": "さす",
+   "means": "to insert, to put in",
+   "wrong_readings": [
+    "ざす"
+   ],
+   "sentences": [
+    {
+     "passage": "3da0e62ea8097fff",
+     "text": "お花を挿すところに虫が死んでたりするのも嫌です。",
+     "english": "I also hate it when there are dead bugs in the place where you put the flowers.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "f1f65b8223188133",
+     "text": "彼はボタンの穴に花を挿した。",
+     "english": "He stuck a flower in his buttonhole.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "552939f056918569",
+     "text": "テレビのコンセントを挿して。",
+     "english": "Plug in the TV.",
+     "start": 10,
+     "end": 12
+    }
+   ]
+  },
+  {
+   "id": "w:1453990",
+   "word": "童謡",
+   "reading": "どうよう",
+   "means": "children's song",
+   "wrong_readings": [
+    "どよう",
+    "どうよ",
+    "とうよう"
+   ],
+   "sentences": [
+    {
+     "passage": "603bb2fc8d0c7a94",
+     "text": "あなたは童謡のレコードのセットをさがしているそうですね。",
+     "english": "I understand you're looking for a record album of nursery rhymes.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "a6eef412ed3a823f",
+     "text": "彼は、オペラはもちろんのこと、童謡すら歌えない。",
+     "english": "Opera! He cannot even sing children's songs!",
+     "start": 15,
+     "end": 17
+    },
+    {
+     "passage": "0ff02a6e7ecf5e0c",
+     "text": "なにしろ新生児の頃、母って結構ストレスフルなんで、童謡からポップスからなーんでも",
+     "english": "Well, when you have a newborn, being a mom is pretty stressful, so everything from nursery rhymes to pop, anything at all~",
+     "start": 25,
+     "end": 27
+    }
+   ]
+  },
+  {
+   "id": "w:1295940",
+   "word": "裁く",
+   "reading": "さばく",
+   "means": "to judge, to try",
+   "wrong_readings": [
+    "さはく",
+    "ざばく"
+   ],
+   "sentences": [
+    {
+     "passage": "f539176bc06bdcce",
+     "text": "誰がこの事件を裁くのでしょうか。",
+     "english": "Who is going to try this case?",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "a3b64282bee933e4",
+     "text": "御子を信じるものは裁かれない。",
+     "english": "Whoever believes in him is not condemned.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "054aec28a466693f",
+     "text": "日本に住む外国人も、日本の法律に準じて裁かれる。",
+     "english": "Foreigners who live in Japan are judged according to Japanese laws.",
+     "start": 19,
+     "end": 21
+    }
+   ]
+  },
+  {
+   "id": "w:1249230",
+   "word": "郡",
+   "reading": "ぐん",
+   "means": "district, county",
+   "wrong_readings": [
+    "くん"
+   ],
+   "sentences": [
+    {
+     "passage": "75f4ac83d00e2781",
+     "text": "これは豊能郡の地図です。",
+     "english": "This is a map of the Toyono district.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "7f09f581393caf90",
+     "text": "その発電所は、その遠く離れた郡に電気を供給している。",
+     "english": "The power plant supplies the remote district with electricity.",
+     "start": 14,
+     "end": 15
+    },
+    {
+     "passage": "85edcc8e31897eab",
+     "text": "山の中でした！和歌山県の伊都郡てところです。",
+     "english": "It was in the mountains! It's a place called Ito District in Wakayama Prefecture.",
+     "start": 14,
+     "end": 15
+    }
+   ]
+  },
+  {
+   "id": "w:1441400",
+   "word": "点く",
+   "reading": "つく",
+   "means": "to be lit, to catch fire",
+   "wrong_readings": [
+    "づく"
+   ],
+   "sentences": [
+    {
+     "passage": "7cd9313ce4842e8d",
+     "text": "カーテンに火が点いた。",
+     "english": "The curtain caught fire.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "39588fd2c616fe7b",
+     "text": "危険な時には赤ランプが点きます。",
+     "english": "The red lamp lights up in case of danger.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "31184d0b158a45b7",
+     "text": "灯りが点いた。",
+     "english": "The light went on.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "0ae176cb26e324eb",
+     "text": "やっぱ点いたあ！",
+     "english": "And they're back up after all!",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "9403860a2be6793d",
+     "text": "部室に明かりが点いてるのを確認してからドアを開く。",
+     "english": "I open the door after making sure the light is on in the clubroom.",
+     "start": 7,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1278040",
+   "word": "工業",
+   "reading": "こうぎょう",
+   "means": "(manufacturing) industry",
+   "wrong_readings": [
+    "じぎょう",
+    "こぎょう",
+    "こうきょう"
+   ],
+   "sentences": [
+    {
+     "passage": "c0e2f6d84b680721",
+     "text": "政府は工業の振興計画を開始した。",
+     "english": "The government started a program to promote industry.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "4c97b082fabe500e",
+     "text": "工業よりも金融に関心のある学生のほうが多い。",
+     "english": "More students are interested in finance than in industry.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1426520",
+   "word": "注",
+   "reading": "ちゅう",
+   "means": "annotation, explanatory note",
+   "wrong_readings": [
+    "ちゅうい",
+    "ちゅ",
+    "ぢゅう"
+   ],
+   "sentences": [
+    {
+     "passage": "c8d0bf80e3139e0e",
+     "text": "そのページの下の注を読みなさい。",
+     "english": "Read the note at the bottom of the page.",
+     "start": 8,
+     "end": 9
+    },
+    {
+     "passage": "0a7f67575e2223c2",
+     "text": "注・かなり昔に描いてるのでクオリティは低いです。",
+     "english": "NB: This was drawn a long time ago so the quality is low.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "e90557a01a6b98da",
+     "text": "注はページの下欄についている。",
+     "english": "The notes are at the bottom of the page.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "63dfaa26da692dae",
+     "text": "脚注とはページの下部の注をいう。",
+     "english": "Footnotes are notes at the foot of a page.",
+     "start": 11,
+     "end": 12
+    },
+    {
+     "passage": "0c9317c3e653c57b",
+     "text": "このテキストにはたくさんの注がついている。",
+     "english": "This textbook has a lot of notes.",
+     "start": 13,
+     "end": 14
+    },
+    {
+     "passage": "0bd5a44e17e5c64e",
+     "text": "（注）画像がリンク切れになっている場合があります。",
+     "english": "NB: Pictures may have become dead links.",
+     "start": 1,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1484870",
+   "word": "非行",
+   "reading": "ひこう",
+   "means": "delinquency, misconduct",
+   "wrong_readings": [
+    "ぎょうじ",
+    "ひごう",
+    "ひこ"
+   ],
+   "sentences": [
+    {
+     "passage": "a65b5510f46a6779",
+     "text": "学校をさぼるのは非行の第一段階である。",
+     "english": "Cutting school is the first stage of delinquency.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "8cd6848c3c90f64c",
+     "text": "青少年の非行が急速に増加している。",
+     "english": "Juvenile delinquency is on the increase at a rapid pace.",
+     "start": 4,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1243940",
+   "word": "句",
+   "reading": "く",
+   "means": "section (i.e. of text)",
+   "wrong_readings": [
+    "ぐ"
+   ],
+   "sentences": [
+    {
+     "passage": "1abd8a089dcba486",
+     "text": "私は単語や句をたくさん覚えなければならない。",
+     "english": "I have to learn many words and phrases by heart.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "6376c5ba5f06d5b8",
+     "text": "この句はどう意味ですか。",
+     "english": "What is the meaning of this phrase?",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "e7be0e3a2699d85c",
+     "text": "辞書でその句を調べなさい。",
+     "english": "Look up the phrase in your dictionary.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "28b22add7936c27b",
+     "text": "彼はその句の文字どおりの意味を説明した。",
+     "english": "He explained the literal meaning of the phrase.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "cc84ef0332b7c25b",
+     "text": "この句はどう解釈したらよいのだろうか。",
+     "english": "How is this phrase to be interpreted?",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "d5ddbee831e30abd",
+     "text": "この句では前置詞を省略できる。",
+     "english": "You can omit the preposition in this phrase.",
+     "start": 2,
+     "end": 3
+    }
+   ]
+  },
+  {
+   "id": "w:1242320",
+   "word": "近視",
+   "reading": "きんし",
+   "means": "myopia, shortsightedness",
+   "wrong_readings": [
+    "しかい",
+    "きんじ",
+    "ぎんし"
+   ],
+   "sentences": [
+    {
+     "passage": "65cea13a1f4d3b22",
+     "text": "近視なんですか？",
+     "english": "Are you nearsighted?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "6cd79ab7105137de",
+     "text": "トムは近視だから遠くが見えないんだ。",
+     "english": "Tom is short-sighted, so he can't see far.",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1444950",
+   "word": "都",
+   "reading": "みやこ",
+   "means": "capital, seat of government",
+   "wrong_readings": [
+    "とない",
+    "みやご",
+    "とし"
+   ],
+   "sentences": [
+    {
+     "passage": "2eeb8a2e902fae66",
+     "text": "パリはファッションの都だ。",
+     "english": "Paris is the capital of fashion.",
+     "start": 10,
+     "end": 11
+    },
+    {
+     "passage": "29515e95c6b82928",
+     "text": "ヴェネツィアは水の都です。",
+     "english": "Venice is a city on water.",
+     "start": 9,
+     "end": 10
+    },
+    {
+     "passage": "5cb32937c250b2f2",
+     "text": "奈良はとても古い都です。",
+     "english": "Nara is a very old city.",
+     "start": 8,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1281620",
+   "word": "荒廃",
+   "reading": "こうはい",
+   "means": "ruin, destruction",
+   "wrong_readings": [
+    "こはい",
+    "こうばい",
+    "ごうはい"
+   ],
+   "sentences": [
+    {
+     "passage": "eba4b1109e827fd9",
+     "text": "戦争でその国は荒廃した。",
+     "english": "The war wasted the country.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "802129d45a518ce7",
+     "text": "荒廃の跡を見て、彼は戦争の意味を十分に理解した。",
+     "english": "The sight of the ruins brought home to him the meaning of war.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1193450",
+   "word": "歌謡",
+   "reading": "かよう",
+   "means": "song, ballad",
+   "wrong_readings": [
+    "かしゅ",
+    "かよ",
+    "がよう"
+   ],
+   "sentences": [
+    {
+     "passage": "88aad8fd8016e430",
+     "text": "昔の？昭和歌謡とか？",
+     "english": "Older? Like Showa-era pop?",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "6e183b47fbf515e9",
+     "text": "昭和歌謡にも似たようなリズムかもです。",
+     "english": "The rhythm might be similar to Showa-era pop, too.",
+     "start": 2,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1442730",
+   "word": "田",
+   "reading": "た",
+   "means": "rice field",
+   "wrong_readings": [
+    "だ"
+   ],
+   "sentences": [
+    {
+     "passage": "c0c34e3ce5b8c221",
+     "text": "はい！でも、実家が田を持っているのでいつもお米なんですよね。",
+     "english": "Yes! But my parents have rice paddies, so I always eat rice.",
+     "start": 9,
+     "end": 10
+    }
+   ]
+  },
+  {
+   "id": "w:1324590",
+   "word": "弱める",
+   "reading": "よわめる",
+   "means": "to weaken",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "68055588da7113bf",
+     "text": "すみません、冷房をちょっと弱めていただけませんか？",
+     "english": "Excuse me, would you mind turning the AC down a little?",
+     "start": 13,
+     "end": 15
+    },
+    {
+     "passage": "641e9e4d3ac58471",
+     "text": "台風は勢力を弱め嵐に変わった。",
+     "english": "The typhoon became weaker and changed into a storm.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "afa3332039ef1f87",
+     "text": "時は友情を深めるが、恋愛を弱める。",
+     "english": "Time, which strengthens friendship, weakens love.",
+     "start": 13,
+     "end": 16
+    },
+    {
+     "passage": "0d69f526ff2c87cd",
+     "text": "大きなかしわの木が風の力を弱めている。",
+     "english": "The big oak tree breaks the force of the wind.",
+     "start": 13,
+     "end": 15
+    },
+    {
+     "passage": "7fb6efd91f9e3954",
+     "text": "何故イギリスだけが王権を弱めることに成功したのか。",
+     "english": "Why is it that only England succeeded in abridging the King's power?",
+     "start": 12,
+     "end": 15
+    },
+    {
+     "passage": "2502fc4d5274ecdc",
+     "text": "新憲法には、王権を弱める意図が込められていました。",
+     "english": "The new constitution included the aim of abridging the king's power.",
+     "start": 9,
+     "end": 12
+    }
+   ]
+  },
+  {
+   "id": "w:1455200",
+   "word": "特長",
+   "reading": "とくちょう",
+   "means": "strong point, forte",
+   "wrong_readings": [
+    "ぶちょう",
+    "とぐちょう",
+    "とくぢょう"
+   ],
+   "sentences": [
+    {
+     "passage": "4c7e438fb19ee28d",
+     "text": "燃料の節約がこの自動車の大きな特長だ。",
+     "english": "Fuel economy is a big advantage of this car.",
+     "start": 15,
+     "end": 17
+    },
+    {
+     "passage": "8ec95439a07a7f29",
+     "text": "おお！なんか特長があるんですか？",
+     "english": "Ooh! Is there something special about it?",
+     "start": 6,
+     "end": 8
+    }
+   ]
+  },
+  {
+   "id": "w:1307090",
+   "word": "四角",
+   "reading": "しかく",
+   "means": "quadrilateral, square",
+   "wrong_readings": [
+    "しがく",
+    "しかぐ",
+    "じかく"
+   ],
+   "sentences": [
+    {
+     "passage": "a6ea6c6ba5f51248",
+     "text": "箱の形は普通四角です。",
+     "english": "The shape of a box is usually square.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "19fae181713d7be1",
+     "text": "四角で、上に三角ってことですか？",
+     "english": "You mean a square with a triangle on top?",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1370410",
+   "word": "図書",
+   "reading": "としょ",
+   "means": "books",
+   "wrong_readings": [
+    "ちず",
+    "とじょ",
+    "としょう"
+   ],
+   "sentences": [
+    {
+     "passage": "bd50c49c9725abc7",
+     "text": "私の図書は自由にお使い下さい。",
+     "english": "You're welcome to any book in my library.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "759c408ea2f93f3b",
+     "text": "これは全国学校図書館協議会選定図書です。",
+     "english": "This book was selected by the National School Library Association.",
+     "start": 15,
+     "end": 17
+    }
+   ]
+  },
+  {
+   "id": "w:1293640",
+   "word": "再来月",
+   "reading": "さらいげつ",
+   "means": "month after next",
+   "wrong_readings": [
+    "できごと",
+    "さらいけつ",
+    "さらいげづ"
+   ],
+   "sentences": [
+    {
+     "passage": "d90f38661983280f",
+     "text": "再来月は１２月だ。",
+     "english": "The month after next is December.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "562ec95bc39a1aed",
+     "text": "弊社の経済系情報紙の再来月の特集記事についてです。",
+     "english": "It's about the feature article in our economy information magazine that will come out the month after next.",
+     "start": 10,
+     "end": 13
+    }
+   ]
+  },
+  {
+   "id": "w:1267460",
+   "word": "股",
+   "reading": "また",
+   "means": "groin, thigh",
+   "wrong_readings": [
+    "まだ"
+   ],
+   "sentences": [
+    {
+     "passage": "7f2d5fc060fc8f4b",
+     "text": "自転車の乗り過ぎで股が痛いです。",
+     "english": "My crotch hurts from riding the bicycle too much.",
+     "start": 9,
+     "end": 10
+    }
+   ]
+  },
+  {
+   "id": "w:1332070",
+   "word": "修飾",
+   "reading": "しゅうしょく",
+   "means": "ornamentation, embellishment",
+   "wrong_readings": [
+    "けんしゅう",
+    "しゅしょく",
+    "しゅうじょく"
+   ],
+   "sentences": [
+    {
+     "passage": "d857a775442a3ffc",
+     "text": "副詞は何を修飾するでしょう？",
+     "english": "What do adverbs modify?",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "1aa8a8f1b62615e8",
+     "text": "名詞を修飾するもの（形容詞、または形容詞相当語句）。",
+     "english": "Things that modify nouns (adjective, or adjectival equivalent).",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1344630",
+   "word": "助詞",
+   "reading": "じょし",
+   "means": "particle",
+   "wrong_readings": [
+    "じょげん",
+    "じょうし",
+    "じょじ"
+   ],
+   "sentences": [
+    {
+     "passage": "16600dc123eb10b8",
+     "text": "日本語の助詞の「は」と「が」は一生使いこなせそうにないわ。",
+     "english": "I don't think I will ever be able to master the Japanese particles \"wa'' and \"ga.''",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "41389cf05253f88e",
+     "text": "元々古語の話し言葉には、助詞が抜けやすいらしいんですよね。その影響とか。",
+     "english": "Apparently particles tended to drop out in spoken classical Japanese to begin with. Maybe it's the influence of that.",
+     "start": 12,
+     "end": 14
+    }
+   ]
+  },
+  {
+   "id": "w:1357420",
+   "word": "織る",
+   "reading": "おる",
+   "means": "to weave",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "88eb0c0525c0e220",
+     "text": "クモはいつも自分たちの巣を３次元に織る。",
+     "english": "Spiders always weave their webs in three dimensions.",
+     "start": 17,
+     "end": 19
+    },
+    {
+     "passage": "b1952c83960884c5",
+     "text": "私の祖母ははたを織るのが好きだ。",
+     "english": "My grandmother likes to weave things.",
+     "start": 8,
+     "end": 10
+    }
+   ]
+  },
+  {
+   "id": "w:1218910",
+   "word": "器官",
+   "reading": "きかん",
+   "means": "organ",
+   "wrong_readings": [
+    "けいかん",
+    "きがん",
+    "ぎかん"
+   ],
+   "sentences": [
+    {
+     "passage": "a1d9ce1f433fcc14",
+     "text": "物を視覚的に覚える器官は視床下部の下にある。",
+     "english": "The sight memory organ is below the hypothalamus.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "39afa6146f0e7cfa",
+     "text": "私たちは内臓器官を調べるためにカエルを解剖した。",
+     "english": "We dissected a frog to examine its internal organs.",
+     "start": 6,
+     "end": 8
+    }
+   ]
+  },
+  {
+   "id": "w:1379900",
+   "word": "精巧",
+   "reading": "せいこう",
+   "means": "elaborate, delicate",
+   "wrong_readings": [
+    "せいごう",
+    "せいこ",
+    "ぜいこう"
+   ],
+   "sentences": [
+    {
+     "passage": "0cb2405318a18259",
+     "text": "その機械は精巧に出来ているので、すぐ壊れる。",
+     "english": "The machine is so delicate that it easily breaks.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "a4e8f29522bd335a",
+     "text": "彼はその恐竜の精巧な縮小模型をじっと見つめた。",
+     "english": "He stared at the faithful miniature of the dinosaur.",
+     "start": 7,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1212680",
+   "word": "慣行",
+   "reading": "かんこう",
+   "means": "customary practice",
+   "wrong_readings": [
+    "りゅうこう",
+    "かんごう",
+    "かんこ"
+   ],
+   "sentences": [
+    {
+     "passage": "ff15e12eac684234",
+     "text": "その慣行は廃止すべきだ。",
+     "english": "The practice should be done away with.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "ab1e772ba86a9892",
+     "text": "経営慣行の信頼が株価暴落によって損なわれてしまいました。",
+     "english": "Confidence in management practices was undermined by the crash.",
+     "start": 2,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:2057030",
+   "word": "訳",
+   "reading": "やく",
+   "means": "translation, version",
+   "wrong_readings": [
+    "やぐ"
+   ],
+   "sentences": [
+    {
+     "passage": "e8c207e836479e4b",
+     "text": "フランス語訳はありますか？",
+     "english": "Is there a French translation?",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "054ff471bd162845",
+     "text": "これは意訳なんかじゃない。飛訳だよ。",
+     "english": "This is not a free translation. It's a nonsense translation.",
+     "start": 14,
+     "end": 15
+    }
+   ]
+  },
+  {
+   "id": "w:1524850",
+   "word": "膜",
+   "reading": "まく",
+   "means": "membrane, film",
+   "wrong_readings": [
+    "まぐ"
+   ],
+   "sentences": [
+    {
+     "passage": "8ea132e037d88f15",
+     "text": "冷たい牛乳は好きだけど、温めた牛乳はあまり好きじゃない。あの白い膜と匂いが苦手なんだ。",
+     "english": "I like cold milk, but not hot milk. The white membrane and the smell that develops bother me.",
+     "start": 32,
+     "end": 33
+    }
+   ]
+  },
+  {
+   "id": "w:1210570",
+   "word": "刊行",
+   "reading": "かんこう",
+   "means": "publication, issue",
+   "wrong_readings": [
+    "ぎょうじ",
+    "かんごう",
+    "かんこ"
+   ],
+   "sentences": [
+    {
+     "passage": "cdd91649880dadfa",
+     "text": "ついに新しい小説が刊行された。",
+     "english": "The new novel was finally published.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "7d612df147873b2f",
+     "text": "まずは定期的に刊行することを目標としたいので。",
+     "english": "I would like to make our current goal is to publish them regularly.",
+     "start": 7,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1379640",
+   "word": "さかり",
+   "reading": "さかり",
+   "means": "height (e.g. of summer)",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "52b9bb92413aac2c",
+     "text": "梅、今がさかりですかね！",
+     "english": "The plum blossoms must be at their peak now!",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "d77dd02743845dbe",
+     "text": "かわいいさかりー！！",
+     "english": "Such a cute age!!",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "f4e84d34127db207",
+     "text": "さかりのころはやさしかったのに。",
+     "english": "He was so kind in his prime.",
+     "start": 0,
+     "end": 3
+    }
+   ]
+  },
+  {
+   "id": "w:1392240",
+   "word": "選考",
+   "reading": "せんこう",
+   "means": "selection, choice",
+   "wrong_readings": [
+    "こうりょ",
+    "せんごう",
+    "せんこ"
+   ],
+   "sentences": [
+    {
+     "passage": "79d204b82656e955",
+     "text": "職員の選考に関する規則を次のように定める。",
+     "english": "Rules in connection with staff selection are set as follows.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "1e57ddc3ad745511",
+     "text": "一次選考は落ちてしまったんです。二次に期待してます！",
+     "english": "I didn't get picked in the first round. I'm pinning my hopes on the second!",
+     "start": 2,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1410080",
+   "word": "対照",
+   "reading": "たいしょう",
+   "means": "contrast, antithesis",
+   "wrong_readings": [
+    "たいじょう",
+    "たいしょ",
+    "だいしょう"
+   ],
+   "sentences": [
+    {
+     "passage": "5f1e4ce98b1822a0",
+     "text": "その二つの考えの対照は非常に際立っている。",
+     "english": "The contrast between the two ideas is very marked.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "e26461b964e81ce2",
+     "text": "赤は青と美しい対照をなす。",
+     "english": "Red contrasts well with blue.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "c0efe5e4028e46e4",
+     "text": "この本で筆者は日本とアメリカを対照させている。",
+     "english": "In this book, the writer contrasts Japan with America.",
+     "start": 15,
+     "end": 17
+    }
+   ]
+  },
+  {
+   "id": "w:1361380",
+   "word": "振興",
+   "reading": "しんこう",
+   "means": "promotion, encouragement",
+   "wrong_readings": [
+    "こうふん",
+    "しんごう",
+    "しんこ"
+   ],
+   "sentences": [
+    {
+     "passage": "858b89f221ae67ed",
+     "text": "産業振興計画は、地元の金融家が資金の面倒をみている。",
+     "english": "Local finance are bankrolling the industrial promotion program.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "c0e2f6d84b680721",
+     "text": "政府は工業の振興計画を開始した。",
+     "english": "The government started a program to promote industry.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "09c2aeda81b1aad3",
+     "text": "政府は国内産業振興の方策を講じた。",
+     "english": "The government has taken measures to promote domestic industry.",
+     "start": 7,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1595360",
+   "word": "重体",
+   "reading": "じゅうたい",
+   "means": "serious condition",
+   "wrong_readings": [
+    "ぜんたい",
+    "じゅたい",
+    "じゅうだい"
+   ],
+   "sentences": [
+    {
+     "passage": "47801c80ba5fa8cb",
+     "text": "その患者は重態だ。",
+     "english": "The patient is in critical condition.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "373ac8c0a96159d9",
+     "text": "重体の赤ちゃんは医者の注意深い監視下に置かれていた。",
+     "english": "The very sick baby was under careful observation by the doctors.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "51674502a0a7debb",
+     "text": "メアリーは重態だ。死にかけているのではないだろうか。",
+     "english": "Mary is very ill and I'm afraid she is dying.",
+     "start": 5,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1195850",
+   "word": "課程",
+   "reading": "かてい",
+   "means": "course, curriculum",
+   "wrong_readings": [
+    "かだい",
+    "かでい",
+    "がてい"
+   ],
+   "sentences": [
+    {
+     "passage": "762abb5941738eea",
+     "text": "しっかりと大学の課程を終えました。",
+     "english": "I completed the university course comfortably.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "6e9baaeef4d52fe9",
+     "text": "私は高校の全課程を修了した。",
+     "english": "I completed the whole high school curriculum.",
+     "start": 6,
+     "end": 8
+    }
+   ]
+  },
+  {
+   "id": "w:1316990",
+   "word": "磁気",
+   "reading": "じき",
+   "means": "magnetism",
+   "wrong_readings": [
+    "しっけ",
+    "じぎ",
+    "しき"
+   ],
+   "sentences": [
+    {
+     "passage": "222ad2bc9c3493e2",
+     "text": "その機械は磁気の力で動く。",
+     "english": "Magnetic force drives the mechanism.",
+     "start": 5,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1541180",
+   "word": "有機",
+   "reading": "ゆうき",
+   "means": "organic",
+   "wrong_readings": [
+    "ゆき",
+    "ゆうぎ"
+   ],
+   "sentences": [
+    {
+     "passage": "424df760aa1bc2aa",
+     "text": "有機キウイです。どうぞご自由にお採り下さい。",
+     "english": "Organic kiwi fruit. Feel free to help yourself.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1190570",
+   "word": "加味",
+   "reading": "かみ",
+   "means": "seasoning, flavoring",
+   "wrong_readings": [
+    "みかく",
+    "がみ",
+    "みかた"
+   ],
+   "sentences": [
+    {
+     "passage": "d2f50853a40fb93e",
+     "text": "これらの改善点に各部署トレーニング担当からの提案を加味し、来年度の研修に反映します。",
+     "english": "These modifications and proposals from divisional trainers will be reflected in the program next year.",
+     "start": 25,
+     "end": 27
+    }
+   ]
+  },
+  {
+   "id": "w:1235700",
+   "word": "協調",
+   "reading": "きょうちょう",
+   "means": "cooperation, conciliation",
+   "wrong_readings": [
+    "たいちょう",
+    "きょちょう",
+    "きょうぢょう"
+   ],
+   "sentences": [
+    {
+     "passage": "7760ba2f950fca85",
+     "text": "企業経営で活躍するために必要となるのが多くの仲間と仕事を遂行するための協調精神です。",
+     "english": "What you need to take part in business management is the team spirit to work with many colleagues.",
+     "start": 35,
+     "end": 37
+    }
+   ]
+  },
+  {
+   "id": "w:1252130",
+   "word": "計器",
+   "reading": "けいき",
+   "means": "meter, gauge",
+   "wrong_readings": [
+    "けいさん",
+    "けいぎ",
+    "げいき"
+   ],
+   "sentences": [
+    {
+     "passage": "16d1b0313ccf0e90",
+     "text": "例えば、温度計や気圧計などの計器は器具です。",
+     "english": "For instance, gauges, such as thermometers and barometers, are instruments.",
+     "start": 14,
+     "end": 16
+    }
+   ]
+  },
+  {
+   "id": "w:1427080",
+   "word": "著す",
+   "reading": "あらわす",
+   "means": "to write, to publish",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "52fde51ff6b7a196",
+     "text": "彼は２冊の本を著している。",
+     "english": "He has written two books.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "4d963038a361d109",
+     "text": "有名作家はまたベストセラー書を著した。",
+     "english": "The famous author created another best-selling book.",
+     "start": 15,
+     "end": 17
+    }
+   ]
+  },
+  {
+   "id": "w:1227320",
+   "word": "丘陵",
+   "reading": "きゅうりょう",
+   "means": "hill, hillock",
+   "wrong_readings": [
+    "きゅりょう",
+    "きゅうりょ",
+    "ぎゅうりょう"
+   ],
+   "sentences": [
+    {
+     "passage": "13b7d026203c334c",
+     "text": "飛行機から見ると、小さな丘陵は平地のように見える。",
+     "english": "Small hills look flat from an airplane.",
+     "start": 12,
+     "end": 14
+    }
+   ]
+  },
+  {
+   "id": "w:1350340",
+   "word": "消防",
+   "reading": "しょうぼう",
+   "means": "fire fighting",
+   "wrong_readings": [
+    "しょうひ",
+    "しょぼう",
+    "しょうほう"
+   ],
+   "sentences": [
+    {
+     "passage": "ce0805596febd6a9",
+     "text": "地元の消防局からお知らせを受け取った。",
+     "english": "I received word from the local fire station.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "89e6d97ee37d5786",
+     "text": "彼が言うには、消防の仕事というのは大忙しか全く暇かのいずれかだそうだ。",
+     "english": "He says firefighting is a feast or famine job.",
+     "start": 7,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1398030",
+   "word": "僧",
+   "reading": "そう",
+   "means": "monk, priest",
+   "wrong_readings": [
+    "そ",
+    "ぞう"
+   ],
+   "sentences": [
+    {
+     "passage": "560b763c84f29be5",
+     "text": "その僧は子供たちの遊びに参加した。",
+     "english": "The priest participated in the children's game.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "64dda837cf165f20",
+     "text": "村人はみなかわるがわる僧にあいさつした。",
+     "english": "All the villagers in turn saluted the priest.",
+     "start": 11,
+     "end": 12
+    }
+   ]
+  },
+  {
+   "id": "w:1158830",
+   "word": "衣料",
+   "reading": "いりょう",
+   "means": "clothing",
+   "wrong_readings": [
+    "ざいりょう",
+    "いりょ",
+    "しりょう"
+   ],
+   "sentences": [
+    {
+     "passage": "1ec44b90efd6ddbf",
+     "text": "私たちの毎月の収入は、食料、部屋代、衣料、交通費などをカバーできなければならない。",
+     "english": "Our monthly income has to cover food, rent, clothing, transportation, and so on.",
+     "start": 18,
+     "end": 20
+    },
+    {
+     "passage": "72fc1354e5e55bd9",
+     "text": "この代用貨幣では、会社の直営店に行き、その店で食料品や衣料を買うことしかできませんでした。",
+     "english": "With the token they could only go to the company shop and buy food or clothing from that shop.",
+     "start": 27,
+     "end": 29
+    }
+   ]
+  },
+  {
+   "id": "w:1577650",
+   "word": "管",
+   "reading": "かん",
+   "means": "pipe, tube",
+   "wrong_readings": [
+    "かんり",
+    "がん"
+   ],
+   "sentences": [
+    {
+     "passage": "5beb329f72122e0a",
+     "text": "管から水が吹き出した。",
+     "english": "Water shot from the pipe.",
+     "start": 0,
+     "end": 1
+    }
+   ]
+  },
+  {
+   "id": "w:1522060",
+   "word": "堀",
+   "reading": "ほり",
+   "means": "moat, fosse",
+   "wrong_readings": [
+    "ぼり"
+   ],
+   "sentences": [
+    {
+     "passage": "423d750cc0dcee04",
+     "text": "星形の堀があるお城みたいな場所らしいんですがご存知ですか？",
+     "english": "Apparently it's a castle-like place with a star-shaped moat. Have you heard of it?",
+     "start": 3,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1250180",
+   "word": "契機",
+   "reading": "けいき",
+   "means": "opportunity, chance",
+   "wrong_readings": [
+    "けいやく",
+    "けいぎ",
+    "げいき"
+   ],
+   "sentences": [
+    {
+     "passage": "5721e4b7b05ba5ba",
+     "text": "退職を契機に茶道を始めた。",
+     "english": "I took the opportunity of retirement to begin studying the tea ceremony.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "826aa5dd9bebc8ae",
+     "text": "株価上昇を契機に新工場建設の話が持ち上がった。",
+     "english": "They took advantage of the stock price increase to raise the idea of building a new factory.",
+     "start": 5,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1433770",
+   "word": "綴じる",
+   "reading": "とじる",
+   "means": "to bind, to file",
+   "wrong_readings": [
+    "どじる"
+   ],
+   "sentences": [
+    {
+     "passage": "690b4ae10ade97ed",
+     "text": "生徒会で使うらしくて、プリント綴じるのを少し手伝っていました。",
+     "english": "I helped a little by binding printouts that the student council could use.",
+     "start": 15,
+     "end": 18
+    },
+    {
+     "passage": "7888cda253e06d67",
+     "text": "紙を綴じるのにホチキスはとても便利です。",
+     "english": "A stapler is very useful for attaching papers together.",
+     "start": 2,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1396420",
+   "word": "禅",
+   "reading": "ぜん",
+   "means": "dhyana",
+   "wrong_readings": [
+    "せん"
+   ],
+   "sentences": [
+    {
+     "passage": "6eca6c070d8731af",
+     "text": "禅は私たちの心を鍛練するといわれる。",
+     "english": "They say Zen cultivates our mind.",
+     "start": 0,
+     "end": 1
+    }
+   ]
+  },
+  {
+   "id": "w:1294810",
+   "word": "採集",
+   "reading": "さいしゅう",
+   "means": "collecting, gathering",
+   "wrong_readings": [
+    "しゅうちゅう",
+    "さいじゅう",
+    "さいしゅ"
+   ],
+   "sentences": [
+    {
+     "passage": "49bb914e5dda8f6e",
+     "text": "砂から金を分離採集する方法をお見せしましょう。",
+     "english": "I'll show you how to separate gold from sand.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "ac1e9b906d6eda18",
+     "text": "綺麗だからでしょうかね。採集している人がいるそうで",
+     "english": "Maybe because they're beautiful. I hear there are people who collect them.",
+     "start": 12,
+     "end": 14
+    }
+   ]
+  },
+  {
+   "id": "w:1468370",
+   "word": "年鑑",
+   "reading": "ねんかん",
+   "means": "yearbook, almanac",
+   "wrong_readings": [
+    "としうえ",
+    "ねんがん",
+    "はんとし"
+   ],
+   "sentences": [
+    {
+     "passage": "0a679c4342c0fcf9",
+     "text": "この年鑑には美しい写真がたくさん載っている。",
+     "english": "This yearbook is illustrated with a lot of beautiful photographs.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "cf3862eb6b7d9c8d",
+     "text": "傾向を発見するため、１９５０年から１９７０年までのＸＹＺ年鑑を調べた。",
+     "english": "The XYZ Almanacs from 1950 to 1970 were studied to discover the trend.",
+     "start": 28,
+     "end": 30
+    }
+   ]
+  },
+  {
+   "id": "w:1361750",
+   "word": "新興",
+   "reading": "しんこう",
+   "means": "rising, developing",
+   "wrong_readings": [
+    "しんごう",
+    "しんこ",
+    "じんこう"
+   ],
+   "sentences": [
+    {
+     "passage": "7363187bf0a54893",
+     "text": "しかし、新興市場に上場している会社はどうしても業績のブレが大きいですしね。",
+     "english": "But the performance of those companies listed on new market tend to be shaky.",
+     "start": 4,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1514950",
+   "word": "暮れ",
+   "reading": "くれ",
+   "means": "sunset, sundown",
+   "wrong_readings": [
+    "ぐれ"
+   ],
+   "sentences": [
+    {
+     "passage": "fbca54926240b4c1",
+     "text": "私は去年の暮れに",
+     "english": "For me, at the end of last year",
+     "start": 5,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1298670",
+   "word": "刷る",
+   "reading": "する",
+   "means": "to print",
+   "wrong_readings": [
+    "ずる"
+   ],
+   "sentences": [
+    {
+     "passage": "fba35a0b5b6142cc",
+     "text": "私達は招待状を５０通刷りました。",
+     "english": "We ran off 50 copies of the invitation.",
+     "start": 10,
+     "end": 12
+    }
+   ]
+  },
+  {
+   "id": "w:1454350",
+   "word": "銅貨",
+   "reading": "どうか",
+   "means": "copper coin",
+   "wrong_readings": [
+    "どか",
+    "どうが",
+    "とうか"
+   ],
+   "sentences": [
+    {
+     "passage": "6340d268b3bf7d6b",
+     "text": "ここの数枚の銅貨がある。",
+     "english": "Here are a few coppers.",
+     "start": 6,
+     "end": 8
+    }
+   ]
+  },
+  {
+   "id": "w:1404920",
+   "word": "足袋",
+   "reading": "たび",
+   "means": "tabi",
+   "wrong_readings": [
+    "ふくろ",
+    "たひ",
+    "だび"
+   ],
+   "sentences": [
+    {
+     "passage": "fa1172ba99b0b17f",
+     "text": "着物に足袋は欠かせません。",
+     "english": "In a kimono, tabi can't be absent.",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1956150",
+   "word": "訓",
+   "reading": "くん",
+   "means": "native Japanese reading of a Chinese character",
+   "wrong_readings": [
+    "ぐん"
+   ],
+   "sentences": [
+    {
+     "passage": "3e4a7e2c3a81d12c",
+     "text": "漢字の読み方には、音と訓の2通りがあるの。",
+     "english": "There are two ways to pronounce kanji: the Chinese-derived reading and the Japanese reading.",
+     "start": 11,
+     "end": 12
+    }
+   ]
+  },
+  {
+   "id": "w:1375210",
+   "word": "姓名",
+   "reading": "せいめい",
+   "means": "(full) name",
+   "wrong_readings": [
+    "ぜいめい"
+   ],
+   "sentences": [
+    {
+     "passage": "cc7a850307eef873",
+     "text": "あなたの姓名を教えてください。",
+     "english": "Please tell me your full name.",
+     "start": 4,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1371760",
+   "word": "水洗",
+   "reading": "すいせん",
+   "means": "washing with water",
+   "wrong_readings": [
+    "すいえい",
+    "すいぜん",
+    "ずいせん"
+   ],
+   "sentences": [
+    {
+     "passage": "af6905f3ddec71f4",
+     "text": "今はほとんどのトイレが水洗ですよ。",
+     "english": "Most toilets nowadays flush.",
+     "start": 11,
+     "end": 13
+    }
+   ]
+  },
+  {
+   "id": "w:1315200",
+   "word": "字体",
+   "reading": "じたい",
+   "means": "form of a character",
+   "wrong_readings": [
+    "ぜんたい",
+    "じだい",
+    "したい"
+   ],
+   "sentences": [
+    {
+     "passage": "184c66063748334c",
+     "text": "流れるような字体だとそれだけでお洒落に見えてきますね。",
+     "english": "If it's in a flowing font, that alone makes it look stylish.",
+     "start": 6,
+     "end": 8
+    }
+   ]
+  }
+ ]
+}
