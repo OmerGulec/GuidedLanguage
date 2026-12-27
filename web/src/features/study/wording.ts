@@ -52,9 +52,7 @@ export function passWhen(card: Card): string {
 		case 'gap':
 			return 'Pass if you had both the reading and the main meaning.';
 		case 'sentence':
-			return card.marked
-				? 'Pass if you knew what the marked part does.'
-				: 'Pass if you understood the whole sentence.';
+			return 'Pass if you knew what the marked part does.';
 	}
 }
 

@@ -54,7 +54,7 @@
 		<Passage
 			text={passage.text}
 			ruby={passage.ruby}
-			marks={card.marked ? marks(passage, item.id) : []}
+			marks={card.marked || shown ? marks(passage, item.id) : []}
 		/>
 	{:else}
 		<Japanese size="word"><Printed {...item.written ?? item.name} /></Japanese>
