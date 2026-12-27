@@ -24,8 +24,9 @@ from core.events import (
 )
 from store.database import transaction
 
-# The shape events are written in; older shapes are upgraded when read, once there are any.
-VERSION = 1
+# The shape events are written in; older shapes are upgraded when read. Those of version 1 are from
+# before a word had to be typed ahead of a long interval, and keep the dates they set (013).
+VERSION = 2
 _KINDS: tuple[type[Payload], ...] = (
     Introduced,
     Reviewed,
@@ -70,13 +71,22 @@ def append(db: sqlite3.Connection, account: int, events: Iterable[Event], arrive
 def history(db: sqlite3.Connection, account: int, after: int = 0) -> list[tuple[int, Event]]:
     """The account's events after a sequence number, each with its own, in arrival order."""
     rows = db.execute(
-        "SELECT sequence, id, at, origin, kind, payload FROM events"
+        "SELECT sequence, id, at, origin, version, kind, payload FROM events"
         " WHERE account = ? AND sequence > ? ORDER BY sequence",
         (account, after),
     )
     return [
-        (sequence, Event(id, datetime.fromisoformat(at), origin, _ADAPTERS[kind].validate_json(p)))
-        for sequence, id, at, origin, kind, p in rows
+        (
+            sequence,
+            Event(
+                id,
+                datetime.fromisoformat(at),
+                origin,
+                _ADAPTERS[kind].validate_json(payload),
+                limits_intervals=version >= VERSION,
+            ),
+        )
+        for sequence, id, at, origin, version, kind, payload in rows
     ]
 
 

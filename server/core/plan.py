@@ -13,13 +13,14 @@ from core.candidates import (
     offers,
     showable,
 )
-from core.cards import FIRST_RUNGS, GAP, LADDERS, RUNGS, Card, Goal, ladder
+from core.card_state import CardState
+from core.cards import CLOZE, FIRST_RUNGS, GAP, LADDERS, RUNGS, Card, Goal, ladder
 from core.days import next_boundary, study_day
 from core.events import Modality
 from core.pack import Pack
 from core.reading import words_left
 from core.settings import Settings
-from core.state import CardState, State, begun_by_lesson, starting, waiting
+from core.state import State, begun_by_lesson, starting, waiting, waiting_for_typing
 
 LISTENING_GOALS: frozenset[Goal] = frozenset({"listener", "complete"})
 
@@ -37,6 +38,8 @@ class Plan:
     lessons: tuple[str, ...]
     # The first card of each item already taught so and not asked yet, then of the day's lessons.
     checks: tuple[str, ...]
+    # Cards, and among them the typing questions of words at the end of a long interval, each named
+    # by its word's `cloze` card (013).
     reviews: tuple[str, ...]
     # Learning steps due later in the study day: shown after everything else.
     later: tuple[str, ...]
@@ -226,7 +229,9 @@ def _possible(card: str, situation: Situation) -> bool:
 def _rested(state: State, today: date, settings: Settings) -> Callable[[str, str], bool]:
     """Whether a card may be asked for all its item's other cards say: after any answer on an
     item, its other cards wait the set spacing (013)."""
-    latest: dict[str, tuple[datetime, str]] = {}
+    latest = {
+        item: (typed.at, Card((item,), None, CLOZE).id) for item, typed in state.typed.items()
+    }
     for card_id, held in state.cards.items():
         for item in Card.parse(card_id).items:
             if item not in latest or held.asked > latest[item][0]:
@@ -249,7 +254,7 @@ def _carrying(state: State, now: datetime, settings: Settings) -> frozenset[str]
 
     def coming(card: Card, held: CardState) -> bool:
         looked_up = any(state.made_due.get(item, date.max) <= today for item in card.items)
-        return held.suspended or looked_up or held.memory.due < end_of_day
+        return held.suspended or looked_up or held.due < end_of_day
 
     cards = ((Card.parse(card_id), held) for card_id, held in state.cards.items())
     return frozenset(
@@ -273,11 +278,15 @@ def _reviews(
     end_of_day = next_boundary(now, settings)
     rested = _rested(state, today, settings)
     carrying = _carrying(state, now, settings)
+    waiting = waiting_for_typing(
+        state.cards, state.made_due, state.typed, ranking.gaps, today, settings
+    )
+    typed_today = sum(study_day(typed.at, settings) == today for typed in state.typed.values())
 
     # The cap limits reviews of learned cards. Same-day learning steps are never capped, or
     # reaching the cap would leave just-learned words half taught; a step left from an earlier
     # study day is overdue like any other card.
-    reviewed_today = sum(
+    reviewed_today = typed_today + sum(
         study_day(held.asked, settings) == today and held.learned < today
         for held in state.cards.values()
     )
@@ -286,27 +295,34 @@ def _reviews(
     for card_id, held in state.cards.items():
         card = Card.parse(card_id)
         # Cards outside the goal, such as imported ones, are kept but not reviewed (013). Cards
-        # the situation rules out, with nothing to show, that the first card answers for, or whose
-        # lesson has yet to come, wait.
+        # the situation rules out, with nothing to show, that the first card answers for, whose
+        # word is to be typed first, or whose lesson has yet to come, wait.
         if (
             held.suspended
             or goal not in RUNGS[card.rung].goals
             or not _possible(card_id, situation)
             or not showable(card, ranking)
             or (card.rung == GAP and not carrying.isdisjoint(card.items))
+            or card_id in waiting
             or any(lesson_waits(item, state, ranking) for item in card.items)
         ):
             continue
         made_due = card.rung in FIRST_RUNGS and any(
             state.made_due.get(item, date.max) <= today for item in card.items
         )
-        scheduled = held.memory.due < end_of_day and all(rested(i, card_id) for i in card.items)
-        stepping = held.memory.phase != "review" and study_day(held.memory.due, settings) == today
+        scheduled = held.due < end_of_day and all(rested(i, card_id) for i in card.items)
+        stepping = held.memory.phase != "review" and study_day(held.due, settings) == today
         if scheduled and stepping:
-            steps.append((held.memory.due, card_id))
+            steps.append((held.due, card_id))
         elif made_due or scheduled:
             frequency = max(ranking.frequency.get(item, 0) for item in card.items)
             due.append((not made_due, -frequency, card_id))
+
+    # Every device the app runs on can type, so no situation rules a typing question out.
+    to_type = sorted((-ranking.frequency.get(item, 0), item) for item in set(waiting.values()))
+    asked = ((place, item, Card((item,), None, CLOZE).id) for place, item in to_type)
+    ready = [(True, place, card_id) for place, item, card_id in asked if rested(item, card_id)]
+    due += ready[: max(0, settings.typed_per_day - typed_today)]
 
     # A marked item's first card comes due from its starting memory (013, 014). It comes the
     # next study day if a lookup made it due or a mark it builds on was withdrawn.

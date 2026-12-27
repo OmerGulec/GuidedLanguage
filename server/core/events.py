@@ -22,6 +22,8 @@ class Reviewed:
     passed: bool
     # "import": answered in another app, which did not record how.
     method: Literal["self", "typed", "choice", "import"]
+    # What was picked, a line for each question, or typed, a line for each try; None for a learner
+    # who marked themselves or said they did not know.
     answer: str | None = None
     # The passage the card showed, if any (013).
     passage: str | None = None
@@ -110,3 +112,6 @@ class Event:
     at: datetime
     origin: str
     payload: Payload
+    # Whether it was recorded since a word must be typed before it is away for long: an answer from
+    # before keeps the date it set (013).
+    limits_intervals: bool = True

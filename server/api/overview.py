@@ -1,9 +1,9 @@
 """What the app shows an account, to check from the command line:
-`uv run python -m api.overview EMAIL [TEXT] [--pack PACK]`. Without TEXT, what Today asks and how
-many texts have a stretch to read; with TEXT, a text's id (rpc-13805) or words from one of its
-lines, that text line by line: each line's unknowns, each word not known as the page underlines
-it, and the stretch with its share of words known (009). --pack reads another pack, such as one
-just built, for the same account."""
+`uv run python -m api.overview EMAIL [TEXT] [--pack PACK]`. Without TEXT, what Today asks, how many
+texts have a stretch to read and how often a word typed was right; with TEXT, a text's id
+(rpc-13805) or words from one of its lines, that text line by line: each line's unknowns, each word
+not known as the page underlines it, and the stretch with its share of words known (009). --pack
+reads another pack, such as one just built, for the same account."""
 
 import sys
 from collections import Counter
@@ -16,12 +16,14 @@ from api.app import now, serving
 from api.library import Library, grammar_view, text_view, word_view
 from api.study import GOAL, Day, item_of, planned, sequence
 from api.today import today_of
+from api.typed import at_first_try
 from api.word_pages import read_word_pages
 from core.plan import Situation
 from core.reading import lines_read
-from core.state import asked, due_cards
+from core.state import asked, due_on
 from core.stretches import FEWEST_WORDS, KNOWN_SHARE, Stretch, longest_stretches
 from store.accounts import account_by_email
+from store.events import history
 from store.paths import PACK, USERS
 from store.texts import texts_with
 
@@ -67,9 +69,7 @@ def word_share(stretch: Stretch, day: Day, library: Library) -> tuple[float, flo
 def show_today(day: Day, library: Library) -> None:
     today = today_of(day, library)
     state = day.state
-    due = asked(
-        due_cards(state.cards, state.marks, state.made_due, day.study_day, day.settings), GOAL
-    )
+    due = asked(due_on(day.study_day, state, library.ranking.gaps, day.settings), GOAL)
     first = dict.fromkeys(item_of(step, library) for step in sequence("new", day, library))
     print(f"study day {today.day}: {due} cards due")
     print(
@@ -146,3 +146,5 @@ if __name__ == "__main__":
             show_text(found[0], day, library)
         case _:
             show_today(day, library)
+            tries = at_first_try(event for _, event in history(server.db(), account))
+            print(f"typed right at the first try: {sum(tries)} of {len(tries)}")

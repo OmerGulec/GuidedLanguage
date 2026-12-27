@@ -8,10 +8,10 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
 from api.library import word_page_view
-from api.study import CardStep, MeetingStep, PageStep, picks
+from api.study import CardStep, DoneStep, MeetingStep, PageStep, picks
 from api.word_pages import Gap, Kanji, MixedUp, OtherWord, SeenIn, WordPage, WordPages
 from api.word_pages import read_word_pages as read
-from core.cards import Card
+from core.cards import CLOZE, Card
 from core.settings import Settings
 from tests.server import NOW, OWNER, app_client, owner_database
 from tests.test_study import answer, next_step, session
@@ -149,7 +149,7 @@ def first_word_in_kanji(client: TestClient) -> MeetingStep:
     raise AssertionError("the first day has no word in kanji")
 
 
-def post(client: TestClient, id: str, when: datetime, payload: dict[str, object]) -> None:
+def post(client: TestClient, id: str, when: datetime, payload: Mapping[str, object]) -> None:
     sent = client.post("/api/events", json=[{"id": id, "at": when.isoformat(), "payload": payload}])
     assert sent.json()["refused"] == []
 
@@ -226,3 +226,53 @@ def test_the_gap_question_shows_its_own_sentence_and_says_why_a_wrong_word_is_wr
     assert (pick.asks, pick.right) == ("word", page.gap.answer)
     assert [(w.text, w.why) for w in pick.wrong] == [("猫", "A cat does not fit."), ("犬", None)]
     assert step.back_in > 0
+
+
+@pytest.fixture
+def typist(users: Path, pages: WordPages) -> TestClient:
+    """On the day the page's word is to be typed: it was read right for months, never typed."""
+    (page,) = pages.by_word.values()
+    client = signed_in(app_client(users, word_pages=pages))
+    card = Card((page.id,), page.word, "recognize").id
+    for days_ago in (103, 102, 98, 88, 61):
+        passed = {"kind": "reviewed", "card": card, "passed": True, "method": "choice"}
+        post(client, f"{days_ago} days ago", NOW - timedelta(days=days_ago), passed)
+    return client
+
+
+def test_a_word_to_be_typed_shows_its_sentence_without_it_and_nothing_to_pick(
+    typist: TestClient, pages: WordPages
+) -> None:
+    (page,) = pages.by_word.values()
+    step = next_step(typist, "reviews")
+
+    assert isinstance(step, CardStep) and page.gap is not None
+    assert (step.rung, step.item.id, step.picks) == ("cloze", page.id, [])
+    assert step.passage is not None and step.passage.id == page.gap.passage
+    assert step.gap is not None
+    assert step.passage.text[step.gap.start : step.gap.end] == page.gap.answer
+    assert not any(step.gap.start <= r.start < step.gap.end for r in step.passage.ruby)
+    assert step.back_in == Settings().spacing_days
+
+    passed = {**answer(step), "method": "typed", "answer": "ねこ\nいぬ"}
+    post(typist, "typed", NOW, passed)
+    assert isinstance(next_step(typist, "reviews"), DoneStep)
+    assert typist.get("/api/today").json()["reviewed"] == 1
+
+
+def test_what_is_typed_is_the_word_or_another_and_why(typist: TestClient, pages: WordPages) -> None:
+    (page,) = pages.by_word.values()
+    card = Card((page.id,), None, CLOZE).id
+
+    def said(typed: str) -> object:
+        return typist.post("/api/study/typed", json={"card": card, "typed": typed}).json()
+
+    assert said(page.reading) == {"kind": "right", "as_asked": True}
+    starts = MORA.findall(page.reading)[0]
+    assert said("猫") == {"kind": "another", "why": "A cat does not fit.", "starts": starts}
+    assert said("犬") == {"kind": "another", "why": None, "starts": starts}
+
+
+def test_a_word_without_a_sentence_cannot_be_typed(typist: TestClient) -> None:
+    sent = {"card": Card(("w:1",), None, CLOZE).id, "typed": "ねこ"}
+    assert typist.post("/api/study/typed", json=sent).status_code == 404

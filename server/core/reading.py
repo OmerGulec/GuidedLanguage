@@ -14,7 +14,7 @@ from core.days import study_day
 from core.events import Modality
 from core.pack import Pack
 from core.settings import Settings
-from core.state import State, asked, due_cards
+from core.state import State, asked, due_on
 from core.stretches import FEWEST_WORDS, Stretch
 
 # A text counts as one the learner can read once it holds a stretch this long.
@@ -110,7 +110,7 @@ def words_left(
         words = settings.reading_start + settings.reading_per_word * bisect_left(met, day)
         due = state.due.get(day)
         if due is None:
-            due = due_cards(state.cards, state.marks, state.made_due, day, settings)
+            due = due_on(day, state, ranking.gaps, settings)
         return round(words * factor / (2 if asked(due, goal) > settings.halving_due else 1))
 
     factor = 1.0

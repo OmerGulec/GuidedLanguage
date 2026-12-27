@@ -2,7 +2,7 @@
 
 import sqlite3
 import threading
-from collections.abc import Callable
+from collections.abc import Callable, Set
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -23,8 +23,10 @@ class _Held:
 
 
 class Learners:
-    def __init__(self, db: Callable[[], sqlite3.Connection]) -> None:
+    def __init__(self, db: Callable[[], sqlite3.Connection], gaps: Set[str] = frozenset()) -> None:
+        """`gaps` names the words that have a sentence to be typed into."""
         self._db = db
+        self._gaps = gaps
         self._held: dict[int, _Held] = {}
         self._lock = threading.Lock()
 
@@ -43,11 +45,11 @@ class Learners:
 
             events = [event for _, event in new]
             if held is not None and _extends(held, events):
-                state = advance(held.state, events, settings)
+                state = advance(held.state, events, settings, self._gaps)
                 latest = max(_order(e) for e in events)
             else:
                 everything = [event for _, event in history(self._db(), account)]
-                state = derive(everything, settings)
+                state = derive(everything, settings, self._gaps)
                 latest = max((_order(e) for e in everything), default=None)
             sequence = new[-1][0] if new else after
             self._held[account] = _Held(state, settings, sequence, latest)

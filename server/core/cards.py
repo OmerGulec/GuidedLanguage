@@ -22,11 +22,13 @@ _COMPLETE: frozenset[Goal] = frozenset({"complete"})
 # From its spelling, then from its meaning: a real sentence with a gap for the word.
 RECOGNIZE = "recognize"
 GAP = "gap"
+# The word typed into that sentence.
+CLOZE = "cloze"
 _WORD = (
     Rung(RECOGNIZE, _ALL),
     Rung(GAP, _ALL),
     Rung("listen", _LISTENING, needs_sound=True),
-    Rung("cloze", _COMPLETE, needs_keyboard=True),
+    Rung(CLOZE, _COMPLETE, needs_keyboard=True),
     Rung("pitch", _COMPLETE, needs_sound=True),
 )
 
@@ -34,7 +36,7 @@ LADDERS: dict[LadderKind, tuple[Rung, ...]] = {
     "kana": (Rung("read", _ALL), Rung("hear", _LISTENING, needs_sound=True)),
     "word": _WORD,
     "phrase": _WORD,
-    "grammar": (Rung("sentence", _ALL), Rung("cloze", _COMPLETE, needs_keyboard=True)),
+    "grammar": (Rung("sentence", _ALL), Rung(CLOZE, _COMPLETE, needs_keyboard=True)),
     # No goal has `undo` until its card can show a known verb in the form; until then a
     # formation is taught by its page alone.
     "formation": (Rung("undo", frozenset()), Rung("build", _COMPLETE, needs_keyboard=True)),

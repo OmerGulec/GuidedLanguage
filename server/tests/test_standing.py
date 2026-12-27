@@ -23,7 +23,7 @@ from core.plan import Situation, plan
 from core.settings import Settings
 from core.state import derive
 from sim.learner import Simulation
-from sim.learners import importer, second_day, third_day
+from sim.learners import back_after_months, importer, second_day, third_day
 from store.pack import read_eligible, read_pack
 from tests.history import TOKYO, at, event
 from tests.packs import FIXTURE, everywhere, pack_of
@@ -211,12 +211,14 @@ def simulated(name: str) -> Simulation:
     pack, eligible = read_pack(FIXTURE), read_eligible(FIXTURE)
     words = {column.item for column in pack.columns} - pack.grammar.keys()
     order = ranking(pack, TOKYO, eligible, gaps=words)
-    # The plan caps a day's reviews; without the cap it says all that waits.
-    settings = replace(TOKYO, review_cap=100_000)
+    # The plan caps a day's reviews and typing; without the caps it says all that waits.
+    settings = replace(TOKYO, review_cap=100_000, typed_per_day=100_000)
     match name:
         case "importer":
             simulation = importer(pack, order, eligible, settings)
             simulation.run(4)
+        case "back after months":
+            simulation = back_after_months(pack, order, eligible, settings)
         case "second day":
             simulation = second_day(pack, order, eligible, settings)
         case _:
@@ -234,12 +236,12 @@ def misread(simulation: Simulation) -> list[Event]:
     return [event(when, payload) for payload in (*said, Chosen(unmet, "p"))]
 
 
-@pytest.mark.parametrize("name", ["second day", "third day", "importer"])
+@pytest.mark.parametrize("name", ["second day", "third day", "importer", "back after months"])
 @pytest.mark.parametrize("days", [0, 1, 2, 9, 40])
 def test_what_comes_next_is_what_the_days_plan_holds(name: str, days: int) -> None:
     simulation = simulated(name)
     settings, order = simulation.settings, simulation.ranking
-    state = derive([*simulation.events, *misread(simulation)], settings)
+    state = derive([*simulation.events, *misread(simulation)], settings, order.gaps)
     now = max(e.at for e in simulation.events) + days * (at(2, 0) - at(1, 0))
     today = plan(state, simulation.pack, order, "reader", READER, settings, now)
     found = Standings(state, order, settings, now)
