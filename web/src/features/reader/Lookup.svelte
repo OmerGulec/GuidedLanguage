@@ -7,6 +7,7 @@
 	import Printed from '../../ui/Printed.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
+	import UnmetWord from '../../ui/UnmetWord.svelte';
 	import { type Items, shownItem } from './entry';
 
 	interface Props {
@@ -129,20 +130,13 @@
 			{#if missed}
 				<Text>Noted.</Text>
 			{:else}
-				<Link onpress={onmiss}>I didn't get this</Link>
+				<Link note="It comes back in your reviews soon." onpress={onmiss}>I didn't get this</Link>
 			{/if}
 		{:else if offered !== undefined && offered !== 'grammar'}
 			{#if known}
 				<Text>Marked as known. A review within three weeks will check it.</Text>
 			{:else}
-				{#if chosen || offered === 'chosen'}
-					<Text>You chose to learn this. It will come with your new words.</Text>
-				{:else if offered === 'learnable'}
-					<Link onpress={onchoose}>Learn this</Link>
-				{:else if offered === 'full'}
-					<Text>Twenty words you chose are waiting to be learned.</Text>
-				{/if}
-				<Link onpress={onknow}>I know this</Link>
+				<UnmetWord offered={chosen ? 'chosen' : offered} onlearn={onchoose} {onknow} />
 			{/if}
 		{/if}
 	{/if}

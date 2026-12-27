@@ -12,6 +12,7 @@
 	import Notice from '../../ui/Notice.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
+	import UnmetWord from '../../ui/UnmetWord.svelte';
 	import { entry, standing } from './wording';
 
 	interface Props {
@@ -45,10 +46,13 @@
 			{#if found.row.standing !== 'coming'}<Mark standing={found.row.standing} />{/if}{said}
 		</Text>
 	{/if}
-	{#if unmet === 'chosen'}
-		<Text>You chose to learn this. It will come with your new words.</Text>
-	{:else if unmet === 'full'}
-		<Text>Twenty words you chose are waiting to be learned.</Text>
+	{#if unmet !== null && unmet !== 'grammar'}
+		<Stack><UnmetWord offered={unmet} {onlearn} {onknow} /></Stack>
+	{/if}
+	{#if found.stands.forgotten_by.length > 0}
+		<Link note="It counts as a miss and comes back in today's reviews." onpress={onforgot}>
+			I forgot this
+		</Link>
 	{/if}
 {/snippet}
 
@@ -74,8 +78,5 @@
 	</Stack>
 	{#snippet actions()}
 		<Key shortcut="Escape" onpress={onback}>Back</Key>
-		{#if unmet === 'learnable'}<Link onpress={onlearn}>Learn this</Link>{/if}
-		{#if unmet !== null}<Link onpress={onknow}>I know this</Link>{/if}
-		{#if found.stands.forgotten_by.length > 0}<Link onpress={onforgot}>I forgot this</Link>{/if}
 	{/snippet}
 </Content>

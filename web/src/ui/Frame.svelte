@@ -29,6 +29,12 @@
 </div>
 
 <style>
+	/* What scrolls keeps the scrollbar's place on a page too short to need it, so that nothing moves
+	   sideways between that and a long one. */
+	:global(html) {
+		scrollbar-gutter: stable;
+	}
+
 	.frame {
 		display: flex;
 		flex-direction: column;
@@ -75,6 +81,10 @@
 	}
 
 	@media (max-width: 640px) {
+		:global(html) {
+			scrollbar-gutter: auto;
+		}
+
 		.frame {
 			height: 100dvh;
 		}
@@ -111,6 +121,7 @@
 		main {
 			min-height: 0;
 			overflow-y: auto;
+			scrollbar-gutter: stable;
 			padding-bottom: 0;
 		}
 

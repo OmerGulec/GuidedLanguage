@@ -444,7 +444,10 @@
 					<Link href={text.source.link} external>From {text.source.name}</Link>
 					<Text size="small">{described(text)}</Text>
 					{@render wordBoundaries()}
-					<Link onpress={() => readsWrong(shown)}>This reads wrong</Link>
+					<Link
+						note="For broken Japanese. It hides this text for good and lists it to be checked."
+						onpress={() => readsWrong(shown)}>This reads wrong</Link
+					>
 				</Stack>
 				<!-- A new script for each text, so that each opens on its own stretch. -->
 				{#key text.id}
@@ -522,7 +525,7 @@
 				{@const shown = offer}
 				{#if asking === null}
 					<Key shortcut="Enter" disabled={busy} onpress={() => read(shown)}>Done</Key>
-					<Link onpress={() => skip(shown)}>Skip this chat</Link>
+					<Link note="It won't come back." onpress={() => skip(shown)}>Skip this chat</Link>
 				{:else}
 					{@const last = asking === (shown.questions?.questions.length ?? 0) - 1}
 					<Key

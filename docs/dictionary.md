@@ -16,7 +16,7 @@ Status: built on 27 December 2026, on the owner's yes that day ("If you want to 
    - At most 30 words and 30 grammar points show at once, and how many more there are.
 6. **An item's page:** the word's page or the lesson as Today shows them, what the learner's answers were and what comes next in two or three sentences, and real sentences. A lesson adds what it builds on, what it leads to, and the other uses of its form that were met, with how many are to come (006).
 
-On a laptop the front stays on the left with the open list beside it. On a phone each list has the way back above its title and a key to the marks. An item's page takes the whole screen; Back returns to the same place in the list, with the same parts open.
+On a laptop the front stays on the left with the open list beside it. On a phone each list has the way back above its title and a key to the marks. An item's page takes the whole screen; Back returns to the same place in the list, with the same parts open. Closing a part moves nothing else on the screen.
 
 ## Where an item stands
 
@@ -46,6 +46,7 @@ The value is that of the end of the study day, as the day's reviews count it, so
 - **Opening it changes nothing.** It is no lookup, or an evening's browsing would fill the next day's reviews. A lesson read here still comes in its turn, with its question after it.
 - **A word not met:** what the reader offers, by the same rule (`Unmet`): Learn this where it can be taught and fewer than twenty wait, and I know this.
 - **Grammar not met:** nothing but the lesson. I know this, which v1 has here, is how 25 points were ticked before their lessons were ever seen, and a learner would press it to say "I have read it".
+- **Each button says what it does,** in a line under its name (the owner, 28 December: "it would be nice to have a explanation of what the buttons do"), always there, since a phone has nothing to hover with. They stand under how the item stands, not in the bar at the bottom, which two of them with their lines would fill on a phone.
 - **I forgot this,** on what stands as Known and is not due: a failed answer to its card, with no sentence. It comes back in Reviews that day; a word known only by a mark loses the mark and is taught again (014). Tried on the test pack. Nothing else needs it, since it is in the reviews already.
 
 ## As built
@@ -58,7 +59,8 @@ No new dependency, no pack to build, no new kind of event and none changed.
 - **Section titles** stay where the order is, in `content/ja/grammar/seed-order.txt` (`## Verbs`), and the server reads them when it starts, as it does the word pages. `api` may not import `pipeline` (011), so reading them is in `langs/ja/content.py`. An item that an older pack has and the file does not goes with the one before it. "Later, needed by the library" was our word and not a learner's: "A few more for reading".
 - **Web:** `web/src/features/dictionary/`. Back is the browser's own, so it leads where the learner came from, a lesson's page included; a list is found as it was left, its place and its open parts, also after a reload, which also keeps how far Back leads inside the app. The route of an item's page puts the Dictionary's page together with Study's `WordEntry`, `Lesson` and `Examples`, since features do not import each other (011).
 - **Links to an item's page,** as 005 asks: "Its page" in the reader's entry, of a word the dictionary lists, and under a card's answer, in a new tab, so that the learner keeps their place.
-- **Tests:** a case for each row of the table; what comes next against the day's plan; the counts against the lists, with words past the course; search by the examples here; looking changes nothing of the day's work. The sentences on the screens have no test of their own: `web/` has no test runner but the walkthrough. The walkthrough opens a list, a lesson and Back, and finds its place.
+- **Closing a part** (28 December 2026, after the owner's first use: "the page jumps. not professional"). Two things moved. The page got too short to scroll, its scrollbar went and everything slid half its width sideways: whatever scrolls now keeps the scrollbar's place (`ui/Frame.svelte`), on every screen. And a page scrolled down got shorter than where it was scrolled to, so the heading just pressed was carried off, by up to 400 pixels in a trial: the page is now held as long as the screen reaches, and gives that up as the learner scrolls back (`ui/scrolling.ts`, `holdPlace`).
+- **Tests:** a case for each row of the table; what comes next against the day's plan; the counts against the lists, with words past the course; search by the examples here; looking changes nothing of the day's work. The sentences on the screens have no test of their own: `web/` has no test runner but the walkthrough. The walkthrough opens a list, a lesson and Back, and finds its place; closes parts, at the top and further down, and finds everything where it was; and forgets a word.
 
 The plainer grammar names below stand in the lessons' files and reach the app with the next pack. Until then it shows the old ones, everywhere alike: the server could read names from the files as it does the titles, but then a name and its lesson could come from two versions.
 

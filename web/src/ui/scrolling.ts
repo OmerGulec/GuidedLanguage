@@ -10,3 +10,43 @@ export function scrollDownTo(top: number): void {
 	inside()?.scrollTo(0, top);
 	scrollTo(0, top);
 }
+
+const HEARD = { capture: true, passive: true };
+
+// The length the page is held to, in pixels.
+let held = 0;
+
+/** Keeps everything on the screen in its place while something in the page closes: the page stays as
+ * long as the screen reaches down it, and gives that room back as the learner scrolls up. */
+export function holdPlace(): void {
+	const page = content();
+	if (page === null || scrolled() === 0) return;
+	hold(page, reached(page));
+	addEventListener('scroll', giveBack, HEARD);
+}
+
+function giveBack(): void {
+	const page = content();
+	if (page === null) return;
+
+	const longer = page.offsetHeight > held;
+	if (longer || scrolled() === 0) {
+		page.style.minHeight = '';
+		removeEventListener('scroll', giveBack, HEARD);
+	} else {
+		hold(page, Math.min(held, reached(page)));
+	}
+}
+
+const content = (): HTMLElement | null => document.querySelector('main > *');
+
+/** How far down the page the screen reaches. */
+function reached(page: HTMLElement): number {
+	const bottom = Math.min(innerHeight, inside()?.getBoundingClientRect().bottom ?? innerHeight);
+	return Math.ceil(bottom - page.getBoundingClientRect().top);
+}
+
+function hold(page: HTMLElement, length: number): void {
+	held = length;
+	page.style.minHeight = `${length}px`;
+}
