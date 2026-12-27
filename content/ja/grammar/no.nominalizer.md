@@ -1,6 +1,6 @@
 +++
 kind = "use"
-name = "nominaliser の"
+name = "makes a verb a noun"
 form = "no"
 key = "Turns the clause before it into a noun: 泳ぐのが好き, likes swimming."
 after = ["no.link", "verb-classes"]

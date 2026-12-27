@@ -1,6 +1,6 @@
 +++
 kind = "use"
-name = "polite copula"
+name = "is (polite)"
 written = "です"
 key = "Polite だ; after an i-adjective it only adds politeness: 学生です; 高いです."
 after = ["da"]

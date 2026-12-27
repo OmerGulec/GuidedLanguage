@@ -1,6 +1,6 @@
 +++
 kind = "use"
-name = "object"
+name = "what it's done to"
 form = "o"
 key = "Marks what the action is done to: 本を読む, read a book."
 after = ["verb-classes"]
