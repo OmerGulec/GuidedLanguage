@@ -39,3 +39,19 @@
 Opening a page needs no event and changes no plan. The analyser takes a ten-thousandth of a second a query, and 手伝ってもらった comes apart as drawn. The state is rebuilt from events, so the addition to it needs no migration. Section names can stay in `seed-order.txt`. The outsider had not thought of taking a form apart in search, and found it, the sections, and the parts by commonness better than its own design.
 
 Both answered "what is missing": the breaker, nothing; the outsider, the list of words to come, drawn since.
+
+## A third reader, on the pictures after the mending
+
+A third fresh reader went through the mended pictures as a learner would. One such round was the limit.
+
+| What was wrong | Now |
+|---|---|
+| "Lesson next" on grammar counted as learned read as the course starting over | A line above the grammar list says such lessons wait in Today, under Lessons; only while there are some |
+| "Missed most / of the last 10" read as one sentence, and a word's page counted all its answers ("6 of 13") | A line says what the number is; the page counts the same last ten ("Missed 4 of the last 10 times", "3 of 7" before there are ten). So `State` need keep only the last ten answers and the last day |
+| Known, Fading and Missed looked like rows beside Learned, not parts of it | Set in under it |
+| No mark was not explained, and "background" said nothing | "No mark: not met yet" in the key where a list holds such items; "just to read" |
+| "New brings..." read as broken English | "You get this lesson in Today, under New", and the same for Lessons and the words to come |
+| Fading said the top ones were likeliest, though each group is sorted on its own | "The top ones in each group" |
+| A list's way back was a small label, a word page's a Back key; a search could not be cleared | Lists have the same Back key, held at the bottom on a phone; Clear under the search box |
+
+Turned down: the word underlined in example sentences, which is how the study screens show it. Still open from the first round: why each miss happened, which an import does not say.
