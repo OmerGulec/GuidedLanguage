@@ -12,6 +12,7 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Word page | What is written ahead of time for one word: its main meaning, a hook, its kanji, the words it is mixed up with, and what its questions offer. In `content/ja/words/` (`docs/words.md`). |
 | Hook | The line on a word page to remember the word by. |
 | Gap question | A real sentence with a word left out and its English; the learner picks the word. Asked by a word's `gap` card. |
+| Typing question | The same sentence, the word typed into it: asked at the end of a long interval, before the word is read (`docs/typing.md`). |
 | Pick | A question answered by choosing one of a few choices, shown only when asked for. |
 | Kanji reading | A kanji with one of its readings, offered when a known word uses it. |
 | Facet | One side of an item: spelling, reading, meaning, audio, pitch. Declared per language and item kind. |
@@ -20,7 +21,7 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Ladder | The ordered rungs a goal gives an item kind (004). Each rung has a stable name. |
 | Goal | What a learner wants to be able to do; chooses the rungs. |
 | Situation | What is possible right now: sound, keyboard. |
-| Method | How a card was answered: self-graded, typed or multiple choice. |
+| Method | How a card was answered: self-graded, typed, multiple choice, or in another app (`import`). |
 | Form | An inflection, particle or multi-part pattern. |
 | Formation | The skill of building or undoing a form. |
 | Pattern | A form made of parts, such as てもいい. |
@@ -49,7 +50,8 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Event | Something that happened to a learner. Append-only. |
 | State | Everything derived from a learner's events. |
 | Study day | A local date that starts at the learner's chosen hour. |
-| Due | A card is due on a study day when its recall chance would fall below the retention target by the end of that day, or when a lookup made it due. |
+| Due | A card is due on a study day when its recall chance would fall below the retention target by the end of that day, when a lookup made it due, or at the end of the longest interval it may have. |
+| Interval | The days from a card's last answer until it is due. A long one is 60 days or more: no word has one longer until it was typed right, and none past 365 (013). |
 | Overdue | Due on an earlier study day and not yet reviewed. |
 | Learning step | A repetition of a card missed on the day it was learned, or failed, before it is in review; it comes once due (013). |
 | Learned | First reviewed. |

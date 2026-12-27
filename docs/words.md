@@ -54,6 +54,8 @@ What a learner meets, for a word with a page:
 3. **From its meaning** (the card `gap`, new): the word is picked for a gap in a real sentence. It is first asked three days or more after the last answer, once the spelling card has graduated, in Reviews.
 4. **After an answer** the whole page, with why a word picked wrongly does not fit where that was written, and when the card comes back. "I guessed" and "I don't know" are misses. What was picked is kept with the answer, so the pairs a learner mixes up can be asked again; nothing uses it yet. The sentence is a fresh one, as for every card, or the gap's own.
 
+5. **Before it goes away for long** (27 December): once two months have passed, the word is typed into the sentence of its gap question, and read some days later (`docs/typing.md`).
+
 An answer from the spelling counts for the gap card too, right or wrong, and not the other way round. While the spelling card is due, the gap card waits. A gap card starts from the memory the spelling card has.
 
 Reviews a day in the sixth month, simulated on one text in ten with every word asked both ways (two learners at 10 new items a day, one at 7; the learner forgets as the table above says):

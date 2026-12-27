@@ -4,6 +4,12 @@ Where things stand, for whoever picks up the work next. Decisions are in `docs/d
 
 **27 December 2026. Start here.** Everything is on GitHub's `main`, by the owner's word: pull before going on from the stick. No long run is going.
 
+**Built on 27 December, in the evening: a word is typed before it goes away for long** (`docs/typing.md`; the owner's yes: "lets get a move on"). No word is away for more than two months until it was typed into its sentence and read right after, nor ever for more than a year. 3,295 words have a sentence for it.
+- **On the owner's PC:** copy `data/users.sqlite` first, then pull, in `web/` `npm ci` (wanakana is new, which turns Latin letters into kana) and `npm run build`, and start the server again. No pack to build, and no history is changed: the answers it holds keep the dates they set.
+- **Nothing more to do for eight weeks,** as simulated for a learner of the owner's size; about 60 more reviews a day in the tenth week and 40 in the eleventh, then up to 40 more, mostly 10 to 25.
+- **To watch in use:** how many words are right at the first try, which `uv run python -m api.overview EMAIL` ends with. If 95 of the first 100 are, the question catches nothing and goes.
+- **Not seen in a real browser yet:** the walkthrough has a scene for it (`typing`), and a learner for that, `back-after-months`.
+
 **Built on 27 December: lessons before reviews** (`docs/lessons-first.md`; the talk, the plan and its review in `docs/brainstorm/2026-12-27/`). The owner had been asked about て without ever seeing its lesson: grammar an import or a tick credits was never new, and New opened only after up to 200 reviews. Now Today has Lessons ahead of Reviews while any of it waits, three a day, on the owner's account for ten days; any step opens from Today; and a grammar card is passed on the key point, its form marked on the answer. The owner's account needs no import and no new pack for it, only the web app built again.
 - **To watch in use:** whether a lesson teaches (the first review on a day after it), and whether three a day is too many. The simulator can't tell.
 - **The day's reading is halved only by cards the app asks** (013, Plan; the owner's yes of 27 December, after seeing the minutes). On the owner's account some 1,490 cards for typing and listening had halved it for good. What it adds to a day: Findings, The day's length.
