@@ -8,7 +8,7 @@
 	import MarkKey from '../../ui/MarkKey.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
-	import { CAME_ALONG, entry, TITLES } from './wording';
+	import { CAME_ALONG, counted, entry, TITLES } from './wording';
 
 	interface Props {
 		show: Show;
@@ -16,26 +16,24 @@
 		sections: GrammarSection[];
 		/** The lessons that come up next. */
 		next: string[];
+		/** Whether it holds learned grammar that has yet to have its lesson. */
+		cameAlong: boolean;
 		open: (section: GrammarSection) => boolean;
 		onturn: (section: GrammarSection, open: boolean) => void;
 		/** Undefined where the list is only shown beside the front. */
 		onback?: (() => void) | undefined;
 	}
 
-	let { show, sections, next, open, onturn, onback }: Props = $props();
+	let { show, sections, next, cameAlong, open, onturn, onback }: Props = $props();
 
 	const every = $derived(sections.flatMap((section) => section.rows));
 
-	/** Whether lessons wait for grammar learned before the app taught it. */
-	const cameAlong = $derived(
-		every.some((row) => next.includes(row.id) && row.standing !== null && row.standing !== 'coming')
-	);
+	const asked = (rows: GrammarRow[]) => rows.filter((row) => row.standing !== null);
 
-	/** How many were learned of those that are ever asked; in any other list, how many there are. */
-	function counted(rows: GrammarRow[]): string {
-		const asked = rows.filter((row) => row.standing !== null);
-		if (show !== 'all') return String(asked.length);
-		return `${asked.filter((row) => row.standing !== 'coming').length} of ${asked.length}`;
+	/** How many were learned of those that are ever asked. */
+	function progress(rows: GrammarRow[]): string {
+		const learned = asked(rows).filter((row) => row.standing !== 'coming');
+		return `${learned.length} of ${asked(rows).length}`;
 	}
 
 	function note(row: GrammarRow): string | undefined {
@@ -46,17 +44,17 @@
 
 <Band
 	title={show === 'all' ? 'Grammar' : TITLES[show]}
-	note={show === 'all' ? `${counted(every)} learned` : `${counted(every)} grammar points`}
+	note={show === 'all' ? `${progress(every)} learned` : counted(every.length, 'grammar point')}
 />
 <Content>
 	<Stack>
-		{#if show === 'all' && cameAlong}<Text>{CAME_ALONG}</Text>{/if}
+		{#if cameAlong}<Text>{CAME_ALONG}</Text>{/if}
 		{#if show === 'all' || show === 'learned'}<MarkKey unmet={show === 'all'} />{/if}
 		<Stack gap="tight">
 			{#each sections as section (section.title)}
 				<Fold
 					title={section.title}
-					note={counted(section.rows)}
+					note={show === 'all' ? progress(section.rows) : String(section.rows.length)}
 					open={open(section)}
 					onturn={(turned) => onturn(section, turned)}
 				>

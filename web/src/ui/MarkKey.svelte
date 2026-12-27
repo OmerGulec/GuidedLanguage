@@ -3,12 +3,18 @@
 
 	const MARKED: Standing[] = ['held', 'fading', 'missed'];
 
-	/** Whether the list holds what was not met yet, which has no mark. */
-	let { unmet = false }: { unmet?: boolean } = $props();
+	interface Props {
+		/** Whether the list holds what was not met yet, which has no mark. */
+		unmet?: boolean;
+		/** Whether to say it on a wide screen too, where the table beside a list does. */
+		wide?: boolean;
+	}
+
+	let { unmet = false, wide = false }: Props = $props();
 </script>
 
-<!-- What the marks of a list say. A wide screen has them in the table beside the list. -->
-<p>
+<!-- What the marks of a list say. -->
+<p class:wide>
 	{#each MARKED as standing (standing)}
 		<span><Mark {standing} />{MARK_NAMES[standing]}</span>
 	{/each}
@@ -17,16 +23,16 @@
 
 <style>
 	p {
-		display: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 var(--space-4);
 		margin: 0;
 		font-size: var(--type-small);
 	}
 
-	@media (max-width: 640px) {
-		p {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 0 var(--space-4);
+	@media (min-width: 641px) {
+		p:not(.wide) {
+			display: none;
 		}
 	}
 </style>

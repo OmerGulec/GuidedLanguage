@@ -107,7 +107,10 @@
 						{#if readings(view) !== ''}<Japanese size="lead">{readings(view)}</Japanese>{/if}
 					</Text>
 					<Text>{view.meaning.join('; ')}</Text>
-					<Link href={itemHref(view.id)} external>Its page</Link>
+					<!-- A name or a word of this text alone, which the Dictionary does not list. -->
+					{#if view.meaning.length > 0}
+						<Link href={itemHref(view.id)} external>Its page</Link>
+					{/if}
 				</Stack>
 			{:else}
 				<Stack gap="tight">

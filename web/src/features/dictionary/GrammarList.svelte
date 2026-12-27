@@ -45,6 +45,7 @@
 		show={found.show}
 		sections={list.sections}
 		next={list.next}
+		cameAlong={list.came_along}
 		open={(section) => folds.open(section.title, atFirst(section, list))}
 		onturn={(section, open) => folds.turn(section.title, open)}
 		onback={beside ? undefined : () => back('/dictionary')}

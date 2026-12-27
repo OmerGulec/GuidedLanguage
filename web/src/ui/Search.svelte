@@ -5,16 +5,25 @@
 		label: string;
 		/** What may be typed, said while nothing is. */
 		hint: string;
+		/** How many letters may be typed. */
+		longest: number;
 		value: string;
 	}
 
-	let { label, hint, value = $bindable() }: Props = $props();
+	let { label, hint, longest, value = $bindable() }: Props = $props();
 </script>
 
 <div>
 	<label>
 		<span>{label}</span>
-		<input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" bind:value />
+		<input
+			type="search"
+			maxlength={longest}
+			autocomplete="off"
+			autocapitalize="off"
+			spellcheck="false"
+			bind:value
+		/>
 	</label>
 	{#if value === ''}
 		<small>{hint}</small>

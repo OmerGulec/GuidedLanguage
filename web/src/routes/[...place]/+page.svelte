@@ -4,7 +4,7 @@
 	import Text from '../../ui/Text.svelte';
 </script>
 
-<Band title="Not built yet" />
+<Band title="Nothing here" />
 <Content>
-	<Text>This place comes in a later step. Today, with its Reviews and New, works now.</Text>
+	<Text>There is no page at this address.</Text>
 </Content>

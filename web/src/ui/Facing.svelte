@@ -26,7 +26,7 @@
 <style>
 	.facing {
 		display: grid;
-		grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
 		gap: var(--space-6);
 		align-items: start;
 	}

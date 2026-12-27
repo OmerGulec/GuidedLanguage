@@ -8,7 +8,7 @@
 	import MarkKey from '../../ui/MarkKey.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
-	import { entry, NOTES, TITLES } from './wording';
+	import { counted, entry, NOTES, TITLES } from './wording';
 
 	interface Props {
 		show: Show;
@@ -33,7 +33,7 @@
 
 <Band
 	title={show === 'all' ? 'Words' : TITLES[show]}
-	note="{amount.toLocaleString('en')} words"
+	note={counted(amount, 'word')}
 />
 <Content>
 	<Stack>

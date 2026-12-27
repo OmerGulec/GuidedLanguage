@@ -7,8 +7,9 @@
 	import Search from '../../ui/Search.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Tally from '../../ui/Tally.svelte';
+	import Text from '../../ui/Text.svelte';
 	import Found from './Found.svelte';
-	import { learned, listHref } from './wording';
+	import { cameAlong, learned, listHref } from './wording';
 
 	interface Props {
 		overview: Overview;
@@ -20,6 +21,9 @@
 	}
 
 	let { overview, typed = $bindable(), found, current }: Props = $props();
+
+	// As much as the server looks up.
+	const LONGEST_TYPED = 100;
 
 	const MET: Standing[] = ['held', 'fading', 'missed'];
 
@@ -39,6 +43,7 @@
 		<Search
 			label="Find a word or grammar"
 			hint="Type it as you saw it, how it is read, or what it means."
+			longest={LONGEST_TYPED}
 			bind:value={typed}
 		/>
 		{#if found !== null}
@@ -63,8 +68,11 @@
 				]}
 				{current}
 			/>
+			{#if overview.came_along > 0}<Text>{cameAlong(overview.came_along)}</Text>{/if}
 			{#if overview.often > 0}
-				<Link href="/dictionary/often-missed">The {overview.often} you miss most</Link>
+				<Link href="/dictionary/often-missed">
+					The {overview.often === 1 ? 'one' : overview.often} you miss most
+				</Link>
 			{/if}
 		{/if}
 	</Stack>

@@ -12,12 +12,23 @@ export const NOTES: Record<Show, string | null> = {
 	fading:
 		'You may have forgotten these. The top ones in each group are the likeliest. Reviews will bring them all back.',
 	missed: 'Reviews ask these again.',
-	coming: 'You get these in Today, under New, in this order.'
+	coming: 'You get these in Today, under New: words you chose, then the most common.'
 };
 
 /** Of grammar the learner knew before the app had taught it, by an import or a tick (014). */
 export const CAME_ALONG =
 	'Some of this grammar came with you, so you have not had its lessons yet. They come in Today, under Lessons, three a day.';
+
+export function cameAlong(amount: number): string {
+	return amount === 1
+		? 'One of these grammar points came with you. Its lesson is still to come.'
+		: `${amount} of these grammar points came with you. Their lessons are still to come.`;
+}
+
+/** So many of a thing: 1 word, 1,415 words. */
+export function counted(amount: number, thing: string): string {
+	return `${amount.toLocaleString('en')} ${thing}${amount === 1 ? '' : 's'}`;
+}
 
 const SAID: Record<Standing, string> = {
 	held: 'You know this.',
@@ -73,9 +84,7 @@ function next(item: Item): string | null {
 				? 'You get it in Today, under New, the most common words first.'
 				: 'You get its lesson in Today, under New. You can read it here before that.';
 		case 'lesson':
-			return row.standing === 'coming'
-				? 'You get its lesson in Today, under Lessons, before you are asked about it.'
-				: 'It came with you, so you have not had its lesson yet. That comes in Today, under Lessons, before you are asked about it.';
+			return 'You get its lesson in Today, under Lessons, before you are asked about it.';
 		case 'question':
 			return 'You have seen its page. Its question comes next.';
 		case 'again':
@@ -97,10 +106,24 @@ function answered(missed: number, asked: number): string {
 	return kept ? `Right all of the last ${asked} times.` : `Right all ${asked} times.`;
 }
 
+/** Of learned grammar whose lesson is still to come: that before what its answers say, which were
+ * given without one. */
+function broughtAlong({ missed, asked, last }: Item['stands']): string {
+	const brought = 'It came with you, so you have not had its lesson yet.';
+	if (last === null) {
+		return `${brought} You get it in Today, under Lessons, before you are asked about it.`;
+	}
+	return (
+		`${brought} You get it in Today, under Lessons, before you are asked again. ` +
+		`${answered(missed, asked)} Last asked ${dated(last)}, here or in the app it came from.`
+	);
+}
+
 /** How an item stands with the learner, in a few plain sentences; none for what is never asked. */
 export function standing(item: Item): string | null {
 	const { row, stands } = item;
 	if (row.standing === null) return null;
+	if (stands.next.when === 'lesson' && row.standing !== 'coming') return broughtAlong(stands);
 	const said = [stands.next.when === 'question' ? null : SAID[row.standing]];
 	if (stands.last !== null) {
 		said.push(`${answered(stands.missed, stands.asked)} Last asked ${dated(stands.last)}.`);
