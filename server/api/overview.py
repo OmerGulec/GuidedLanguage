@@ -14,12 +14,12 @@ import numpy as np
 import console
 from api.app import now, serving
 from api.library import Library, grammar_view, text_view, word_view
-from api.study import Day, item_of, planned, sequence
+from api.study import GOAL, Day, item_of, planned, sequence
 from api.today import today_of
 from api.word_pages import read_word_pages
 from core.plan import Situation
 from core.reading import lines_read
-from core.state import due_cards
+from core.state import asked, due_cards
 from core.stretches import FEWEST_WORDS, KNOWN_SHARE, Stretch, longest_stretches
 from store.accounts import account_by_email
 from store.paths import PACK, USERS
@@ -67,7 +67,9 @@ def word_share(stretch: Stretch, day: Day, library: Library) -> tuple[float, flo
 def show_today(day: Day, library: Library) -> None:
     today = today_of(day, library)
     state = day.state
-    due = due_cards(state.cards, state.marks, state.made_due, day.study_day, day.settings)
+    due = asked(
+        due_cards(state.cards, state.marks, state.made_due, day.study_day, day.settings), GOAL
+    )
     first = dict.fromkeys(item_of(step, library) for step in sequence("new", day, library))
     print(f"study day {today.day}: {due} cards due")
     print(

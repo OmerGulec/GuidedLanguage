@@ -91,11 +91,13 @@ The owner then read some of them in a table (26 December) and we saw what the le
 
 Making a batch, from `server/`, each `uv run python` with the script's path in `docs/brainstorm/2026-12-26/lean/`; each batch is a folder there and a file in `content/ja/words/`:
 1. `material.py list` writes the 2,000 commonest words. Agents named the slippery ones among them, some 390: `slippery.tsv`. For later words they are added to it before a batch is cut.
-2. `material.py cut BATCH NUMBER` takes the next words without a page, with sentences and wrong readings chosen by rule. Batches can be cut ahead and written side by side.
+2. `material.py cut BATCH NUMBER` takes the next words without a page, with sentences chosen by rule and readings a rule makes, for the writer to choose from. Batches can be cut ahead and written side by side.
 3. An agent writes `written-1.json` and so on, 50 words to a file, from `brief.md`, `fair.md` and the batch's `words.md`, and runs `build.py BATCH`, which names the faults a script can find.
 4. A new agent follows `check.md`: it answers the gap questions blind, naming every choice it could accept, then checks the rest and writes `corrections.json`. It can't be dropped.
 5. Two more agents, each by itself, follow `fair.md` with the batch's `judge.md`: must a learner know the word to find the answer? They write `fair.json` and `fair-b.json`, for each question what they saw and then the verdict. Neither wrote the questions nor answered them.
 6. `build.py BATCH` again takes the corrections in, compares the blind answers with the key and names what a judge sent back. `build.py mend BATCH...` lists those of several batches in one file, with every sentence there is, and an agent gives each another sentence or other choices in `corrections-2.json`, or `asked` null where none is fair. The script then puts the changed ones again, in `questions-2.md` and `judge-2.md`, for agents that haven't seen them, and so on until none is left. Of what they pass, 20 questions a batch, drawn at random, are read here. `build.py BATCH keep` writes the pages the app reads, and refuses while there is a fault or a question that wasn't answered blind as meant and passed by both judges as it now stands.
+
+7. `readings.py check BATCH` names the wrong readings a script can fault; `readings.py ask BATCH` puts them all in one file for one new agent, who follows `readings.md`: which could a learner rule out without knowing the word?
 
 The writer, the checker and the judge are agent types in `.claude/agents/`, with only the tools they need. A session started in the repository's folder finds them; in another, a general agent is told to follow the file.
 
@@ -149,8 +151,16 @@ What changed in `material.py`: a word's sentences differ from one another (two t
 - 42 have no question now: 29 loanwords; あっ, ああ, お (a cry), うわ, ふふ, 寿司, 台風 and 円, which the English line gives away; and その, うち, 過ぎる, 的 and まだまだ, for which nothing was fair.
 - 16 questions of the first trial offered one wrong word only, so a guess was right half the time; all have two or three now. That trial is a batch like the others, `lean/trial-1`, but for the wrong meanings it had chosen apart (`wrong_meanings`); `trial/` stays as the record.
 - 80 of the finished ones, drawn at random, were read here, 20 from each group of batches, and none was plainly weak.
-- Seen on these pages and left: some 290 have a wrong reading that belongs to an unrelated word and gives itself away (夏: ころ), counted by a script; and 描く is taught as えがく while most of its sentences read it かく.
+- Seen on these pages and left: some 290 have a wrong reading that belongs to an unrelated word and gives itself away (夏: ころ), counted by a script; and 描く is taught as えがく while most of its sentences read it かく. Both mended since, below.
 - What it took, each agent's start of 114,000 tokens counted in: eight judges 1,480,000, three menders 750,000, and six to answer and judge again, twice, 950,000.
+
+**The wrong readings of the first 993 words** (27 December, the owner: "Fix the readings too"). 753 of the pages ask a reading. A script chose the wrong ones, and it was worse than the 290 counted before:
+- 430 pages had a reading of a word with no kanji, meaning or shape in common, by a script that counts a few fair ones too (待つ: もつ); 169 had a vowel drawn out as in no word (車: くるうま). 513 had one or the other.
+- In 455 of the 753 the right reading was the one most like the others, since the wrong ones were slips of it: to pick the one in the middle was enough. Now it is so in 67.
+- So nearly all were written anew, by the rule that stands in `brief.md`, and held against JMdict: 752 pages changed, only choices, no id and no card.
+- One agent judged all 753 blind, with 40 known bad ones and 60 of the later pages hidden among them (`lean/readings/`). It answered every one as meant, no wrong reading was a right one but もうひとたび for もう一度, and it sent back 22: 10 for a word with nothing in common, 11 for a sound no word has (しんる for 寝る), and that one. It found 33 of the 40; most of the seven it passed are weak rather than absurd (僕たち: ひとたち). The 22 were given other choices, held against the dictionary and read here, but not judged again. It took 186,000 tokens.
+- **The later 985 pages** (716 ask a reading) have the unrelated words no longer, but the rest: of the 60 judged 28 were sent back, 18 of them for a drawn-out vowel, and in 555 of the 716 the right one is in the middle. Not mended.
+- 描く stays えがく. JMdict gives that first, and the app prints it over every sentence, so to teach かく the app would contradict itself until its pack is built with another reading. Its sentence is now 彼はよく風景を描く, where えがく is natural; its gap question, 円を描いてくれ, was so already; and the page says that 描く is often read かく too, above all in 絵を描く. かく is never offered as wrong.
 
 ## Where the rest could come from
 
@@ -162,6 +172,6 @@ What changed in `material.py`: a word's sentences differ from one another (two t
 
 ## Next
 
-In `docs/status.md`. For the words themselves: a gap question for the 71 the first run left without one; wrong readings that don't give themselves away for the first 1,000.
+In `docs/status.md`. For the words themselves: a gap question for the 71 the first run left without one; the wrong readings of the later 985 pages.
 
 Still open: sound; pictures; asking again the pairs a learner mixes up.

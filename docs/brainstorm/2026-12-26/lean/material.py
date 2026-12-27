@@ -213,8 +213,9 @@ def altered(stem: str) -> list[str]:
         before, after = stem[:n], stem[n + 1 :]
         if n and kana == "う" and stem[n - 1] in O_AND_U:
             slips.append(before + after)
-        elif kana in O_AND_U and kana != "う" and after[:1] not in ("う", "ゃ", "ゅ", "ょ") and n:
-            (slips if after else unlikely).append(before + kana + "う" + after)
+        elif kana in "ゅょ" and after[:1] != "う":
+            # Drawn out anywhere else it makes what no word sounds like (くるま: くるうま).
+            slips.append(before + kana + "う" + after)
         if kana == "っ":
             slips.append(before + after)
         if other := VOICED.get(kana) or PLAIN.get(kana):
@@ -411,9 +412,8 @@ def cut(library: Library, folder: Path, number: int) -> None:
         twins = slippery.get(word.spelling)
         marks = [f"SLIPPERY, with {twins}."] if twins else []
         marks += ["CHOOSE."] if not plain and not marks else []
-        in_kanji = KANJI.search(word.spelling)
-        if in_kanji and len(readings) < READINGS:
-            marks.append(f"READINGS, so far {'、'.join(readings) or 'none'}.")
+        if KANJI.search(word.spelling):
+            marks.append(f"READINGS by rule: {'、'.join(readings) or 'none'}.")
         read = "" if word.spelling == word.readings[0] else f" ({word.readings[0]})"
         page.append(f"## {word.spelling}{read}: {'; '.join(word.glosses[:4])}")
         page += [" ".join(marks)] if marks else []
