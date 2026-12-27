@@ -29,6 +29,8 @@
 		grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
 		gap: var(--space-6);
 		align-items: start;
+		/* As long as the page is held to, or the left would go up with a right that got shorter. */
+		min-height: inherit;
 	}
 
 	/* What the list was chosen from stays in sight however far down the list goes, and scrolls

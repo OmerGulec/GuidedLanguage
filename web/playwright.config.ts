@@ -18,7 +18,12 @@ export default defineConfig({
 	outputDir: 'test-results',
 	timeout: 600_000,
 	workers: 1,
-	use: { browserName: 'chromium', trace: 'off' },
+	use: {
+		browserName: 'chromium',
+		trace: 'off',
+		// Scrollbars take their place at desktop width, as they do on Windows.
+		launchOptions: { ignoreDefaultArgs: ['--hide-scrollbars'] }
+	},
 	webServer: started.map(([learner, port]) => ({
 		command: `cd ../server && uv run python -m tests.dev ${learner} ${port} --localhost`,
 		url: `http://127.0.0.1:${port}/sign-in`,

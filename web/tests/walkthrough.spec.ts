@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 import type { Reading } from '../src/api/client';
 import { QUESTIONS } from '../src/features/study/wording';
@@ -164,6 +164,55 @@ test('the dictionary: a lesson from its list and back to the same place, and a s
 	await walk.shot('10-word');
 	await walk.press('Back');
 	await expect(phone.getByRole('searchbox')).toHaveValue('手伝ってもらった');
+	await walk.end();
+});
+
+test('the dictionary: closing a part of a list moves nothing else on the screen', async ({
+	browser
+}, info) => {
+	const walk = await Walk.start(browser, 'importer', info.outputPath('video'));
+	await walk.openBoth('/dictionary/words');
+
+	for (const page of [walk.phone, walk.desktop]) {
+		const places = async (heading: Locator) => {
+			const around = await page.locator('nav a, h1').all();
+			return Promise.all([...around, heading].map((one) => one.boundingBox()));
+		};
+		const length = (): Promise<number> =>
+			page.evaluate(() =>
+				Math.max(
+					document.documentElement.scrollHeight,
+					document.querySelector('main')?.scrollHeight ?? 0
+				)
+			);
+		const first = page.getByRole('button', { name: 'The 500 most common' });
+		const second = page.getByRole('button', { name: '501 to 1,000' });
+		const longest = await length();
+
+		// At the top the page gets too short to scroll, and its scrollbar goes.
+		let before = await places(first);
+		await first.click();
+		await expect(first).toHaveAttribute('aria-expanded', 'false');
+		expect(await places(first)).toEqual(before);
+		expect(await length()).toBeLessThan(longest);
+		await first.click();
+
+		// Further down it gets shorter than where it is scrolled to.
+		await second.click();
+		await expect(second).toHaveAttribute('aria-expanded', 'true');
+		await second.evaluate((heading) => heading.scrollIntoView());
+		before = await places(second);
+		await second.click();
+		await expect(second).toHaveAttribute('aria-expanded', 'false');
+		expect(await places(second)).toEqual(before);
+
+		// The room kept for that is gone once it is no longer needed.
+		await page.evaluate(() => {
+			scrollTo(0, 0);
+			document.querySelector('main')?.scrollTo(0, 0);
+		});
+		await expect.poll(length).toBe(longest);
+	}
 	await walk.end();
 });
 

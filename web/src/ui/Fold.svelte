@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
+	import { holdPlace } from './scrolling';
+
 	interface Props {
 		title: string;
 		/** How much is inside. */
@@ -11,11 +13,16 @@
 	}
 
 	let { title, note, open, onturn, children }: Props = $props();
+
+	function turn(): void {
+		if (open) holdPlace();
+		onturn(!open);
+	}
 </script>
 
 <section>
 	<h2>
-		<button type="button" aria-expanded={open} onclick={() => onturn(!open)}>
+		<button type="button" aria-expanded={open} onclick={turn}>
 			<span class="arrow" class:open></span>
 			<span class="title">{title}</span>
 			<span class="note">{note}</span>
