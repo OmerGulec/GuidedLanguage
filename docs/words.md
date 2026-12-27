@@ -1,6 +1,6 @@
 # Learning words
 
-Status: built, 26 December 2026; 3,884 words have a page (**As built**, **The run**, **The next thousand**, **Words 2,001 to 3,000** and **Words 3,001 to 4,000**, below). Decisions 004 and 013 say the same since the owner's yes that day.
+Status: built, 26 December 2026; 4,823 words have a page (**As built**, **The run**, **The next thousand**, **Words 2,001 to 3,000**, **Words 3,001 to 4,000** and **Words 4,001 to 5,000**, below). Decisions 004 and 013 say the same since the owner's yes that day.
 
 ## Why
 
@@ -92,7 +92,7 @@ No model runs in the app, so hooks, mix-ups and trick questions are written once
 The owner then read some of them in a table (26 December) and we saw what the lean way had got wrong: for a word not marked slippery the script chose the wrong answers, by shared kanji and rank, so 冬 stood beside 紅, 分 and お店, and about 15 of the 38 such gap questions could be answered without knowing the word. The owner: "Yes, fix them first". So a person's judgement chooses them now, for every word: three wrong words, close in meaning (冬: 夏, 秋, 春), which make the wrong meanings of the first question and the wrong words of the gap. Words with endings stand in the gap with them (飛んで beside 歩いて), so the app no longer says that the choices are in their dictionary form. A word too plain to need a line to remember it by may have none.
 
 Making a batch, from `server/`, each `uv run python` with the script's path in `docs/brainstorm/2026-12-26/lean/`; each batch is a folder there and a file in `content/ja/words/`:
-1. `material.py list` writes the commonest words, 4,000 now (`LISTED`). Agents named the slippery ones among them, some 890: `slippery.tsv`. For later words `LISTED` is raised and the slippery ones added before a batch is cut.
+1. `material.py list` writes the commonest words, 5,000 now (`LISTED`). Agents named the slippery ones among them, some 1,180: `slippery.tsv`. For later words `LISTED` is raised and the slippery ones added before a batch is cut.
 2. `material.py cut BATCH NUMBER` takes the next words without a page, with sentences chosen by rule and readings a rule makes, for the writer to choose from. Batches can be cut ahead and written side by side.
 3. An agent writes `written-1.json` and so on, 50 words to a file, from `brief.md`, `fair.md` and the batch's `words.md`, and runs `build.py BATCH`, which names the faults a script can find.
 4. A new agent follows `check.md`: it answers the gap questions blind, naming every choice it could accept, then checks the rest and writes `corrections.json`. It can't be dropped.
@@ -194,6 +194,22 @@ The same evening, straight after, by the same steps and scripts. Batches `words-
 - **190 words have no gap question:** 130 are katakana, nearly all the English word sounded out; the rest say it in English themselves (お好み焼き, わさび), stand in one phrase only (甲子園, 一気), or have no second fair sentence.
 - **13 words were left out:** 性 (せい, but every sentence is しょう or さが), いかれる (行かれる), わ (a cry), ざ (the English "the"), いな (や否や), チェッ (a stammer), フォーティー (40), and six that are only names: ツリー, マザー, シー, スカイ, 楽天, 無印. 91 of the 4,000 commonest wait because they are met nearly only in stories or have no sentence.
 - **What it took:** 35 agents, 5,800,000 tokens, some 4,100,000 of them their starts.
+
+## Words 4,001 to 5,000
+
+The night of 27 December, in the cloud, by the same steps; with it the 5,000 commonest words of the path (001) have their pages. Batches `words-26` to `words-30`, 969 words cut: 939 pages, 133 kanji cards, 735 gap questions. With them 4,823 words have a page, 4,030 of them a gap question. The scripts and the tasks of the agents are now in the repository, with their order: `docs/brainstorm/2026-12-27/word-run/`.
+- **The judges** sent back 24 of 745 questions (3%), eight of them both: an odd sentence or English 10, a wrong word that falls out by itself 7, given away 4, a loanword 2, one for two reasons. 14 were mended with another sentence or other words, and ten have no question now: 拘束, たやすい, フッ, 寝, バレー, 親子丼, 祝福, リュック, and 名乗る and 大げさ, which were sent back a second time. All 96 known faulty questions hidden among them were found.
+- All 735 were answered blind as meant and passed by both judges as they stand. 100, drawn at random, were read here, and none was plainly weak.
+- **The checkers** corrected 35 words: three questions in which a second word could stand (一応 beside 一通り, 進める beside 試みる, 誠実 beside 忠実), hooks that gave a kanji a reading it hasn't there (化 in お化け is not け), a wrong reading that is a real one (しょうばく for 小麦). Only one pair of sentences was nearly the same (点数), since the writers had been told that this was the commonest fault before.
+- **The wrong readings** of 702 words: 13 were replaced, ten faulted by the readers and five by the checkers; four of the new ones were faulted again, and 見とれる, whose とれる stands there in kana, a third time. Every reading was answered as meant, and all 64 known bad ones were found. In none does the right reading stand in the middle.
+- **204 words have no gap question:** 147 are katakana, nearly all the English word sounded out; the rest say it in English themselves (しいたけ, とんかつ), stand only at the end of other words (寺 じ, 制), or have no second fair sentence.
+- **30 words were left out,** for what the library files under them:
+  - Another reading: 味 (み, but most lines have あじ), 盛り (もり: さかり), 体 (たい: からだ), 何時 (なんどき: なんじ), 殿 (でん: どの).
+  - Another word: コーン (the cone, but every line has corn), ワン (one: a dog's bark), まい (a dance: マイ, my), おめでたい (おめでとう), すっ (すっと), やけ (やけに), 汗かき (the verb), 重 (二重, 重い), 付け (日付け), ひえ (the cry), このご (この and ご時世), こ (っこない, 個), っちょ (ちょ, and pieces).
+  - Only names, or nearly: トップガン, イオン, ウルトラ, キングダム, グリーン, プライム, クック, パッド, さみ.
+  - Taught as grammar, with hardly a line of its own: から, ので, がる.
+- 118 of the 5,000 commonest wait because they are met nearly only in stories or have no sentence.
+- **What it took:** 34 agents, 6,300,000 tokens, some 4,000,000 of them their starts, in 36 minutes.
 
 ## Where the rest could come from
 

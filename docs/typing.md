@@ -20,7 +20,7 @@ Status: built, 27 December 2026. The talk, the plan and what broke it are in `do
 - **Thirty a day at most,** the most common first. They count among the day's reviews. The rest wait and keep their date, for 14 days past the date their memory sets; then they are read without being typed, so that no pile grows behind the typing. So a word that lay for months when the learner came is read first, and typed after its next interval.
 - **A look-up** brings a word's reading the next day, typed or not.
 - **Dates set before stay.** Answers from another app, and those given here before 27 December 2026, get no limit; the next answer does. A word whose page is written later gets the two-month limit from its last answer, so its date can come sooner.
-- **A word without a sentence** has only the year's limit: 3,295 words have one. Grammar and the gap question itself have none.
+- **A word without a sentence** has only the year's limit: 4,030 words have one. Grammar and the gap question itself have none.
 - **A typed answer is an event like any other,** `Reviewed` of the word's `cloze` card, method `typed`, with what was typed, a line for each try. An older version of the app reads it.
 
 ## Is it worth its time?
