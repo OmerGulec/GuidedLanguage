@@ -1,0 +1,102 @@
+[
+	{
+		"title": "1 The Dictionary at your size, and on day 3",
+		"shots": [
+			{
+				"name": "front",
+				"phone": true,
+				"down": 0
+			},
+			{
+				"name": "front-beginner",
+				"phone": true,
+				"down": 0
+			}
+		]
+	},
+	{
+		"title": "2 The grammar course, and one lesson opened from it",
+		"shots": [
+			{
+				"name": "grammar",
+				"phone": true,
+				"down": 0
+			},
+			{
+				"name": "lesson",
+				"phone": true,
+				"down": 0
+			}
+		]
+	},
+	{
+		"title": "3 The grammar course on a laptop",
+		"shots": [
+			{
+				"name": "grammar-laptop",
+				"phone": false,
+				"down": 0
+			}
+		]
+	},
+	{
+		"title": "4 What is fading, and what you keep missing",
+		"shots": [
+			{
+				"name": "words",
+				"phone": true,
+				"down": 0
+			},
+			{
+				"name": "often",
+				"phone": true,
+				"down": 0
+			}
+		]
+	},
+	{
+		"title": "5 Search by what you saw, and by its English",
+		"shots": [
+			{
+				"name": "search-form",
+				"phone": true,
+				"down": 0
+			},
+			{
+				"name": "search-english",
+				"phone": true,
+				"down": 0
+			}
+		]
+	},
+	{
+		"title": "6 A word's page",
+		"shots": [
+			{
+				"name": "word",
+				"phone": true,
+				"down": 0
+			},
+			{
+				"name": "word",
+				"phone": true,
+				"down": 560
+			}
+		]
+	},
+	{
+		"title": "7 Your choice, meanings printed or covered",
+		"shots": [
+			{
+				"name": "words",
+				"phone": true,
+				"down": 0
+			},
+			{
+				"name": "words-covered",
+				"phone": true,
+				"down": 0
+			}
+		]
+	}
+]
