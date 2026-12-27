@@ -86,6 +86,8 @@
 	--bar-height: 60px;
 	/* The most a phone's sheet over the keys may take of the screen. */
 	--sheet-height: 40dvh;
+	/* Room for a word of five characters in a list, before what it means. */
+	--word-column: 7.6rem;
 	--page-width: 1200px;
 	--gutter: 40px;
 }
@@ -101,6 +103,7 @@
 		--type-line: 1.25rem;
 		--type-word: 4.5rem;
 		--rule-heavy: 4px;
+		--word-column: 6.3rem;
 		--gutter: 20px;
 	}
 }
