@@ -110,7 +110,7 @@ shown 3: 私たちのところに、[不意]の来客があった。 | We had un
 asked 6: [不意]に、聞き覚えのある声が聞こえた。 | forms: 同時、確か、実際
 wrong readings: ぶい、ようい、ちゅうい
 wrong: 同時 = same time; 確か = certain; 実際 = reality; actual
-mixed: 突然 (とつぜん) suddenly: 突然 can stand alone, 突然消えた (とつぜんきえた); 不意 needs its に or の.
+mixed: 突然 (とつぜん) suddenly: For 'suddenly', 突然 can stand alone, 突然消えた (とつぜんきえた); 不意 needs its に, 不意に消えた.
 mixed: 急 (きゅう) sudden; urgent; steep: 急 can also be a hurry or a steep hill; 不意 is only that nobody saw it coming.
 
 ## 人混み (ひとごみ): crowd
@@ -180,7 +180,7 @@ asked 6: かなり[積もりました]か | forms: 積みました、降りま�
 wrong readings: まもる、くもる、こもる
 wrong: 積む = to stack; to load; 降る = to fall, to come down; 溶ける = to melt, to liquefy
 mixed: 積む (つむ) to stack; to load: You 積む boxes; snow 積もる by itself.
-mixed: 溜まる (たまる) to collect; to build up: Water, money and work 溜まる in one place; snow and dust 積もる, layer on layer.
+mixed: 溜まる (たまる) to collect; to build up: Water, money and work 溜まる: they collect in one place. Snow 積もる, layer on layer.
 not 積みました: 積む is what a person does with boxes; this piled up by itself.
 
 ## 賑やか (にぎやか): lively; bustling
@@ -575,7 +575,7 @@ wrong: 図書館 = library; 体育館 = gymnasium; 病院 = hospital, clinic
 hook: By itself 軒 (のき) is the eaves of a roof. Count the roofs and you have the houses.
 shown 2: 彼の叔父は家を十[軒]も持っている。 | His uncle owns no fewer than ten houses.
 asked 4: １０[軒]の家がすっかり燃えた。 | forms: 人、階、部屋
-wrong readings: げん、かん、がん
+wrong readings: かん、がん、きん
 wrong: 人 = counter for people; 階 = counter for floors; 部屋 = room
 not 人: That is the homes of ten people. Here it's the houses that are counted.
 not 階: That is a home on the tenth floor.
@@ -710,9 +710,9 @@ wrong: 読む = to read; 覚える = to remember, memorize; 書く = to write
 ## 保つ (たもつ): to keep (in a state); to maintain
 hook: もつ (持つ), to hold, sits inside たもつ: hold it just as it is.
 shown 5: 国連は地球の平和を[保つ]ために努力しています。 | The United Nations makes efforts to keep the earth in a state of peace.
-asked 1: 手をきれいに[保たない]といけません。 | forms: 洗わない、拭かない、見せない
+asked 1: 手をきれいに[保たない]といけません。 | forms: 見せない、使わない、描かない
 wrong readings: だもつ、わかつ、はなつ
-wrong: 洗う = to wash, to cleanse; 拭く = to wipe, to dry; 見せる = to show
+wrong: 見せる = to show; 使う = to use, to spend; 描く = to draw
 
 ## 逃げ出す (にげだす): to run away; to run off
 hook: 逃げる (にげる), to flee, and 出す (だす), which adds the sudden start: and it's off!
@@ -837,7 +837,7 @@ wrong: 電話 = phone, phone call; 楽器 = musical instrument; スピーカー 
 
 ## お願い (おねがい): request, favour (to ask)
 hook: お願いします (おねがいします), please, without the します: the 'please' itself, a request.
-shown 2: 僕の[お願い]は一つだけだよ。 | I have but one wish.
+shown 5: [お願い]を聞いて頂けませんか。 | May I ask a favor of you?
 asked 3: [お願い]を一つしてもいいですか。 | forms: 質問、注文、提案
 wrong readings: おねかい、おつかい、おうかがい
 wrong: 質問 = question, inquiry; 注文 = order (for an item); 提案 = proposal, proposition
@@ -951,7 +951,7 @@ wrong: 年齢 = age, years; 授業 = lesson, class; 仕事 = work, job
 hook: 巡 is in お巡りさん (おまわりさん), the policeman: he goes around his beat.
 shown 5: うらやましいです！車で[巡る]んですか？ | I'm jealous! Are you going to tour around by car?
 asked 4: わたしは北海道内を[巡り]ました！ | forms: 走り、歩き、探し
-wrong readings: めくる、まわる、わたる
+wrong readings: めくる、もぐる、わたる
 wrong: 走る = to run; 歩く = to walk; 探す = to look for
 
 ## 豆 (まめ): bean; pea

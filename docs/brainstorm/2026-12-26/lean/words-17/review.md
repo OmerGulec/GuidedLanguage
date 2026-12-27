@@ -197,7 +197,7 @@ wrong: 本 = book; 紙 = paper; 表紙 = cover, binding
 hook: 夏 (なつ), summer, and バテる, to be worn out: 夏バテ (なつばて), beaten by the heat.
 shown 4: そうですね。[夏バテ]しそうです、 | It is. I feel like the summer heat's going to wear me out.
 asked 2: [夏バテ]してませんか？ | forms: 日焼け、寝不足、緊張
-wrong readings: なづバテ、かバテ、げバテ
+wrong readings: なづばて、なつはて、なづはて
 wrong: 日焼け = sunburn, suntan; 寝不足 = lack of sleep, insufficient sleep; 緊張 = tension, strain
 
 ## サブスク (サブスク): subscription (service)
@@ -522,7 +522,7 @@ wrong: 冗談 = joke, jest; 秘密 = secret, secrecy; 本当 = true, real, the t
 hook: Not to be mixed up with いらっしゃいませ, though a shop that says it all day long may leave you イライラ.
 shown 2: トムは[イライラ]していた。 | Tom was irritated.
 asked 4: 彼女は最近少し[いらいら]している。 | forms: わくわく、のんびり、ぼんやり
-wrong: わくわく = to be excited, to be nervous; のんびり = relaxed, taking it easy; ぼんやり = dimly, faintly
+wrong: わくわく = to be excited, thrilled; のんびり = relaxed, taking it easy; ぼんやり = absent-minded, vacant
 
 ## サンドイッチ (サンドイッチ): sandwich
 shown 2: 彼女は、彼が[サンドイッチ]を食べているところを見た。 | She saw him eating a sandwich.
@@ -555,7 +555,7 @@ wrong: 消える = to disappear, to go out (of a light); 壊れる = to be broke
 hook: You open the box of cakes, and it's empty. Your shoulders drop: がっかり.
 shown 2: 彼は事が期待通りにいかなかったので、[がっかり]した。 | He was disappointed that things didn't turn out as he'd hoped.
 asked 1: トムは[がっかり]している。 | forms: びっくり、のんびり、わくわく
-wrong: びっくり = to be surprised; のんびり = relaxed, taking it easy; わくわく = to be excited, to be nervous
+wrong: びっくり = to be surprised; のんびり = relaxed, taking it easy; わくわく = to be excited, thrilled
 mixed: 残念 (ざんねん) a pity, regrettable: 残念 says that a thing is a pity. がっかり is you, when your hopes sink.
 
 ## 嫌う (きらう): to hate, dislike
@@ -896,7 +896,7 @@ hook: Election vans shout their 候補 (こうほ) through your street all day, 
 shown 2: 新聞はその共和党[候補]を支持する立場を表明した。 | The newspaper declared for the Republican candidate.
 asked 1: スミス氏は市長[候補]である。 | forms: 秘書、代理、本人
 wrong readings: こうぼ、ごうほ、ごうぼ
-wrong: 秘書 = (private) secretary; 代理 = representation; 本人 = the person in question
+wrong: 秘書 = (private) secretary; 代理 = stand-in, acting (mayor etc.); 本人 = the person in question
 
 ## 都市 (とし): city
 hook: The 都 of 東京都 (とうきょうと) and the 市 of 横浜市 (よこはまし): 都市 (とし).
@@ -964,7 +964,7 @@ hook: The 古 of 古い (ふるい), old, and 代, an age: an old, old age. 古�
 shown 2: この習慣は[古代]から続いている。 | This custom dates from ancient times.
 asked 3: 私は[古代]の言語を学ぶことが好きです。 | forms: 現代、外国、近代
 wrong readings: こたい、ごだい、ごたい
-wrong: 現代 = present age, present day; 外国 = foreign country; 近代 = present day, modern times
+wrong: 現代 = present age, present day; 外国 = foreign country; 近代 = modern times (before the present day)
 
 ## 嫌がる (いやがる): to dislike, show one doesn't want it
 hook: 嫌 (いや), no, I don't want to! plus がる, to show it: a cat above a bathtub. 嫌がる (いやがる).
@@ -1058,7 +1058,7 @@ hook: They like your cooking even when it's burnt: a 味方 (みかた), written
 shown 6: それが敵か[味方]かなんて、もう分からない。 | I could no longer tell whether that was an enemy or an ally.
 asked 3: 彼女は貧しい人達の[味方]です。 | forms: 敵、代表、先生
 wrong readings: みほう、あじかた、あじほう
-wrong: 敵 = enemy, opponent; 代表 = representation; 先生 = teacher, doctor
+wrong: 敵 = enemy, opponent; 代表 = representative; 先生 = teacher, doctor
 mixed: 仲間 (なかま) one of the group, companion: 仲間 does things together with you. 味方 takes your side against someone.
 mixed: 友達 (ともだち) friend: 友達 is someone you like to be with. 味方 is whoever stands on your side, friend or not.
 
@@ -1145,7 +1145,7 @@ hook: 立てる (たてる) is to set up; the 献立 (こんだて) is the dinne
 shown 3: 毎日の[献立]って本当に大変ですよね！ | Coming up with a menu every day is really hard, isn't it!
 asked 2: [献立]も考えないといけないのは辛そうです。 | forms: 予定、予算、計画
 wrong readings: こんたて、けんだて、けんたて
-wrong: 予定 = plans, arrangement; 予算 = estimate (of costs); 計画 = plan, project
+wrong: 予定 = plans, arrangement; 予算 = budget; 計画 = plan, project
 
 ## お礼 (おれい): thanks, gratitude
 hook: 礼 (れい) is a bow; お礼 (おれい) is the thank-you that comes with one.
@@ -1351,8 +1351,8 @@ wrong: お菓子 = confections, sweets; 飲み物 = drink, beverage; 切符 = ti
 
 ## あああ (あああ): oh no!, oh man! (a sigh)
 hook: あーあ: your ice cream has just hit the floor.
-shown 1: [アーア]、絶対うまくいくと思ったのになあ。 | Oh man! I was sure this was going to work out.
-asked 2: [あああ]、トーストが真っ黒に焦げてしまっているよ。 | forms: ほら、ねえ
+shown 2: [あーあ]、トーストが真っ黒に焦げてしまっているよ。 | Oh, the toast is burned black.
+asked 1: [あああ]、絶対うまくいくと思ったのになあ。 | forms: ほら、ねえ
 wrong: ほら = look!; ねえ = hey
 
 ## がっつり (がっつり): a lot, heartily

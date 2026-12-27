@@ -37,8 +37,9 @@ LONGEST_HOOK = 26
 FEWEST_WRONG, MOST_WRONG = 2, 3
 # Two agents judge every question, each by itself: either finds some that the other passes.
 JUDGES = ("fair.json", "fair-b.json")
-# A wrong word all in katakana is ruled out by sounding it out, where the English doesn't have it.
-SOUNDED_OUT = re.compile(r"[ァ-ヶー]+")
+# A wrong word all in katakana is ruled out by sounding it out, where the English doesn't have it; but
+# not one that doubles itself, as ゴロゴロ, which comes from no English.
+SOUNDED_OUT = re.compile(r"(?!(..)\1$)[ァ-ヶー]+")
 # What was written for each word, with its page, by the word's id.
 Words = dict[str, tuple[dict[str, Any], dict[str, Any]]]
 

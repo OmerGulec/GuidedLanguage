@@ -1,0 +1,10 @@
+{"kanji": {}, "words": [
+{"word": "保つ", "fault": "洗わない could stand there too, and 拭かない nearly", "wrong": ["見せる", "使う", "描く"], "answer": "保たない", "forms": ["見せない", "使わない", "描かない"], "wrong_means": {"描く": "to draw"}},
+{"word": "お願い", "fault": "the sentence shown says 'wish', not the page's request or favour, and is nearly the one shown for 願い", "shown": 5},
+{"word": "間", "left_out": "both sentences have 間 read あいだ, not かん"},
+{"word": "くすのき", "left_out": "the only sentence with the word is a novel's title, left as a name in the English; the others hold くすっ and チャックス"},
+{"word": "軒", "fault": "げん is a real reading of the counter, in 三軒 (さんげん)", "wrong_readings": ["かん", "がん", "きん"]},
+{"word": "巡る", "fault": "まわる is an old reading of 巡, still in お巡りさん (おまわりさん), which the hook itself shows", "wrong_readings": ["めくる", "もぐる", "わたる"]},
+{"word": "不意", "fault": "不意 doesn't always have に or の: 不意を突く", "mixed": [{"word": "突然", "reading": "とつぜん", "means": "suddenly", "apart": "For 'suddenly', 突然 can stand alone, 突然消えた (とつぜんきえた); 不意 needs its に, 不意に消えた."}, {"word": "急", "reading": "きゅう", "means": "sudden; urgent; steep", "apart": "急 can also be a hurry or a steep hill; 不意 is only that nobody saw it coming."}]},
+{"word": "積もる", "fault": "dust 溜まる too, so it doesn't tell the two apart", "mixed": [{"word": "積む", "reading": "つむ", "means": "to stack; to load", "apart": "You 積む boxes; snow 積もる by itself."}, {"word": "溜まる", "reading": "たまる", "means": "to collect; to build up", "apart": "Water, money and work 溜まる: they collect in one place. Snow 積もる, layer on layer."}]}
+]}

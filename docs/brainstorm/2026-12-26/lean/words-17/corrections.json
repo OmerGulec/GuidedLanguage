@@ -1,0 +1,12 @@
+{"kanji": {}, "words": [
+{"word": "家", "left_out": "the sentences hold 家 read け (ジャクソン家, 織田家) or いえ, never the suffix か"},
+{"word": "あああ", "fault": "ほら could stand before the burnt toast with only 'Oh' in the English; 'Oh man!' rules it out", "shown": 2, "asked": 1, "wrong": ["ほら", "ねえ"], "wrong_means": {"ほら": "look!", "ねえ": "hey"}},
+{"word": "夏バテ", "fault": "the wrong readings had バテ in katakana and the right one is なつばて, so it stood out", "wrong_readings": ["なづばて", "なつはて", "なづはて"]},
+{"word": "イライラ", "fault": "わくわく isn't being nervous, and that is close to on edge; ぼんやり of a person is not 'dimly'", "wrong_means": {"わくわく": "to be excited, thrilled", "ぼんやり": "absent-minded, vacant"}},
+{"word": "がっかり", "fault": "わくわく isn't being nervous", "wrong_means": {"わくわく": "to be excited, thrilled"}},
+{"word": "候補", "fault": "代理 after 市長 is a stand-in, not 'representation'", "wrong_means": {"代理": "stand-in, acting (mayor etc.)"}},
+{"word": "味方", "fault": "代表 is a person here, not 'representation'", "wrong_means": {"代表": "representative"}},
+{"word": "献立", "fault": "予算 is a budget", "wrong_means": {"予算": "budget"}},
+{"word": "古代", "fault": "近代 is not the present day, which is 現代", "wrong_means": {"近代": "modern times (before the present day)"}},
+{"word": "リング", "left_out": "every sentence has it in a name or a title: the film Ring, Elden Ring, Ring Fit"}
+]}

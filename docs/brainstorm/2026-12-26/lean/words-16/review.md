@@ -100,7 +100,7 @@ asked 5: こんなことになってしまって[申し訳ない]。 | forms: �
 wrong readings: もうしやくない、しんしわけない、しんしやくない
 wrong: 恥ずかしい = embarrassing, embarrassed; 寂しい = lonely, to miss (somebody); 嬉しい = happy, glad
 
-## 揃える (そろえる): to collect, to gather
+## 揃える (そろえる): to get together (all that is needed); to complete (a set)
 hook: Tea for four needs four cups, a pot and a tray. Get the whole set: 揃える (そろえる).
 shown 6: 自分でも茶器とかティーセット[揃え]たいなと思ってます！ | I'd like to put together my own Chinese tea things and a tea set, too!
 asked 8: 私は今年に入ってから道具を[そろえ]始めたばかりで | forms: そろい、使い、売り
@@ -144,7 +144,7 @@ wrong: 意味 = meaning, significance; 興味 = interest (in something); 趣味 
 hook: 女 is woman, 子 is child. At school, 女子 (じょし) are the girls and 男子 (だんし) the boys.
 shown 1: 俺たまに[女子]って勘違いされることあるんだよね。 | I am occasionally mistaken for being a woman.
 asked 3: 私たちの先生は[女子]だけをえこひいきする。 | forms: 男子、一年生、留学生
-wrong readings: じょこ、にょし、にょこ
+wrong readings: じょこ、にょこ、だんし
 wrong: 男子 = boy; man; 一年生 = first-year student; 留学生 = overseas student
 
 ## 鍛える (きたえる): to train, to build up (the body); to forge (metal)
@@ -215,8 +215,8 @@ asked 4: 彼は水に[飛び込んだ]。 | forms: 落ちた、触った、浮�
 wrong readings: よびこむ、しのびこむ、はこびこむ
 wrong: 落ちる = to fall, to fail (a test); 触る = to touch, to feel; 浮く = to float
 
-## よろしくお願いいたします (よろしくおねがいいたします): thank you (in advance)
-hook: よろしく in its best suit. You say it before the favour, so it is thanks in advance.
+## よろしくお願いいたします (よろしくおねがいいたします): thank you (in advance); nice to meet you (very polite)
+hook: よろしく in its best suit: said before the favour is done, and to someone you have just met.
 shown 3: ご協力のほど、[よろしくお願いいたします]。 | Thank you in advance for your cooperation.
 asked 4: そうですか、[よろしくお願い致します]。 | forms: 失礼いたします、おめでとうございます、お大事に
 wrong readings: よろしくおつかいいたします、よろしくおてつだいいたします、よろしくおあつかいいたします
@@ -275,7 +275,7 @@ asked 3: 俺、[作家]になることにしたよ。 | forms: 医者、歌手�
 wrong readings: さくか、さくけ、さっけ
 wrong: 医者 = doctor, physician; 歌手 = singer; 画家 = painter, artist
 
-## 都合 (つごう): circumstances, condition
+## 都合 (つごう): convenience (whether a time suits you); circumstances
 hook: Does the day suit you? 都合がいい (つごうがいい), it does; 都合が悪い (つごうがわるい), it doesn't.
 shown 6: 「もしもし」「お客様のご[都合]によりお繋ぎできません」 | "Hello." "Due to the customer's circumstances, a connection cannot be made."
 asked 8: [都合]の良いときに来てください。 | forms: 具合、天気、気分
@@ -518,7 +518,7 @@ hook: 行 is to go and to do, 実 what is real: 実行 (じっこう), no more t
 shown 8: 確かにそれは良い考えだが、[実行]するのは難しい。 | It's a good idea, to be sure, but it's hard to put it into practice.
 asked 4: 私はこの計画を[実行]するつもりです。 | forms: 変更、発表、中止
 wrong readings: しっこう、じっきょう、しっきょう
-wrong: 変更 = change, modification; 発表 = announcement, publication; 中止 = interruption, discontinuance
+wrong: 変更 = change, modification; 発表 = announcement, publication; 中止 = calling off, cancelling
 mixed: 実現 (じつげん) coming true: 実行 is doing what was planned; 実現 is that what you hoped for becomes real, like a dream.
 
 ## 発表 (はっぴょう): announcement; presentation
@@ -745,7 +745,7 @@ hook: Everything lying about gets 付け, put, to one side, 片 (かた): 片付
 shown 1: 一日中部屋の[片付け]をしていた。 | I spent a whole day cleaning up my room.
 asked 2: 最近は家の[片付け]ばっかりです。 | forms: 修理、話、手伝い
 wrong readings: かたつけ、かだづけ、かだつけ
-wrong: 修理 = repair, mending; 話 = talk, story; 手伝い = helper, assistant
+wrong: 修理 = repair, mending; 話 = talk, story; 手伝い = help, helping out
 
 ## 屋台 (やたい): food stall; street stall
 hook: 屋 is a shop, as in 本屋 (ほんや), 台 a stand: a shop on a stand, 屋台 (やたい), with yakisoba smoke.
@@ -907,7 +907,7 @@ wrong readings: ひじ、こし、かた
 wrong: 肘 = elbow; 腰 = lower back, waist; 肩 = shoulder
 
 ## アイデア (アイデア): idea
-hook: The stress is on the デ: アイデア.
+hook: English idea with every vowel said out: ア, イ, デ, ア. You also see it written アイディア.
 shown 2: それはいい[アイデア]だ。 | That's a good idea!
 asked: null
 wrong: 意見 = opinion, view; 計画 = plan, project; 夢 = dream
@@ -976,7 +976,7 @@ hook: かかえる: both arms round a big box, or round a big problem. You can't
 shown 6: 彼は両手に大きな箱を[抱え]ていた。 | He had a big box in his arms.
 asked 1: 私は今たくさんの問題を[抱えて]いる。 | forms: 隠して、解いて、調べて
 wrong readings: むかえる、つかえる、ささえる
-wrong: 隠す = to hide, to conceal; 解く = to untie, to unfasten; 調べる = to look up, to check, investigate
+wrong: 隠す = to hide, to conceal; 解く = to solve; to untie; 調べる = to look up, to check, investigate
 mixed: 抱く (だく) to hold in your arms, to hug: 抱く (だく) holds someone close, like a baby; 抱える carries a load in the arms, like a box, or has a problem.
 mixed: 持つ (もつ) to hold, to have: 持つ is any holding or having; 抱える takes both arms, or weighs on you.
 
@@ -1007,7 +1007,7 @@ hook: The kanji has the heart at the left, 忄: 悩み (なやみ) is what it ch
 shown 2: これで私の[悩み]が増える。 | This adds to my troubles.
 asked 5: 彼らには彼らなりの[悩み]がある。 | forms: 楽しみ、考え、夢
 wrong readings: いたみ、うらみ、ねたみ
-wrong: 楽しみ = looking forward to it; 考え = idea, thought, opinion; 夢 = dream
+wrong: 楽しみ = pleasure, something to enjoy; 考え = idea, thought, opinion; 夢 = dream
 
 ## 昨年 (さくねん): last year
 hook: 昨日 (きのう) is the day before, 昨年 (さくねん) the year before: 去年 (きょねん) in its Sunday clothes.
@@ -1122,7 +1122,7 @@ wrong readings: うんどうぶぞく、うんとうぶそく、うんとうぶ�
 wrong: 睡眠不足 = lack of sleep; 水分不足 = lack of fluids; 食べ過ぎ = eating too much
 
 ## せめて (せめて): at least (if nothing more)
-hook: You wanted flowers, dinner, a letter. せめて謝って: at least say sorry.
+hook: You wanted flowers, dinner, a letter. せめて謝って (あやまって): at least say sorry.
 shown 4: [せめて]謝ってくれてもいいのに。 | He might at least apologize.
 asked 7: [せめて]ヒントをくれよ。 | forms: もっと、すぐに、また
 wrong: もっと = (some) more, even more; すぐに = immediately, right away; また = again, also
@@ -1186,8 +1186,8 @@ wrong: 招待 = invitation; 提案 = proposal, proposition; 申し出 = proposal
 mixed: お願い (おねがい) favour, request: お願い is any favour you ask, of anyone; 依頼 is formal, mostly for a job or task you hand over.
 
 ## 腹 (はら): stomach, belly
-hook: The 月 is flesh, as in 胸 and 腕. 腹が減った (はらがへった): my belly's empty, I'm starving.
-shown 1: これじゃ、とてもぼくは[腹]がたつ。 | This makes me very angry.
+hook: The 月 is flesh, as in 胸 (むね), chest, and 腕 (うで), arm. 腹が減った (はらがへった): my belly's empty, I'm starving.
+shown 3: 話では[腹]は張らぬ。 | The belly is not filled with fair words.
 asked 4: ジョージは彼の[腹]を殴った。 | forms: 顔、頭、背中
 wrong readings: はだ、かた、ひざ
 wrong: 顔 = face, visage; 頭 = head; 背中 = back (of the body)
@@ -1230,7 +1230,7 @@ wrong readings: おどく、おかく、おがく
 wrong: 特別 = special; 無駄 = waste, useless; 大変 = hard, tough, terrible
 
 ## めちゃめちゃ (めちゃめちゃ): very, really, super (casual)
-hook: めちゃくちゃ is a mess. めちゃめちゃ暑い is hot out of all order: super hot.
+hook: めちゃくちゃ is a mess. めちゃめちゃ暑い (あつい) is hot out of all order: super hot.
 shown 2: [めちゃめちゃ]楽しかったよ。 | It was a lot of fun.
 asked 3: 今日は[めちゃめちゃ]暑いよ。 | forms: ちょっと、まだ、やっぱり
 wrong: ちょっと = a little, a moment; まだ = still, not yet; やっぱり = as I thought, after all
@@ -1250,9 +1250,9 @@ wrong: 袖 = sleeve; 糸 = thread, yarn; 鍵 = key
 ## 迫る (せまる): to draw near, to close in
 hook: The gap gets 狭い (せまい), narrow, as the day 迫る (せまる), closes in.
 shown 1: 試験が目前に[迫っ]た。 | The examination is near at hand.
-asked 3: 最期のページが、[迫って]いる。 | forms: 破れて、消えて、汚れて
+asked: null
 wrong readings: せめる、とまる、とめる
-wrong: 破れる = to break, to be smashed; 消える = to disappear, to go out (of a light); 汚れる = to get dirty, to become dirty
+wrong: 破れる = to tear, to get torn; 消える = to disappear, to go out (of a light); 汚れる = to get dirty, to become dirty
 
 ## ナイフ (ナイフ): knife
 hook: English writes a k in knife and never says it. ナイフ doesn't bother.
@@ -1278,7 +1278,7 @@ hook: お湯 (おゆ) is hot water, and 茹でる (ゆでる) is what you do in 
 shown 3: 最近ただ焼くだけ、[茹でる]だけの料理をはじめました。 | Recently I've started doing simple cooking, where you just fry or just boil things.
 asked 1: 卵を一つ[茹でて]よ。 | forms: 焼いて、割って、取って
 wrong readings: にでる、むでる、あでる
-wrong: 焼く = to cook over heat: grill; 割る = to divide; 取る = to take, to get
+wrong: 焼く = to cook over heat: grill; 割る = to break, to crack; 取る = to take, to get
 mixed: 煮る (にる) to simmer, to stew: 茹でる is in plain hot water that you throw away; 煮る is in a broth or sauce that flavours the food.
 
 ## 日本酒 (にほんしゅ): sake (Japanese rice wine)
@@ -1388,9 +1388,9 @@ wrong: 吐き気 = nausea; 寒気 = a chill, the shivers; めまい = dizziness,
 ## 完成 (かんせい): completion
 hook: 完 is whole, 成 is to become: 完成 (かんせい), it has become whole.
 shown 4: 工事は着々と[完成]に近づいている。 | The construction work is steadily nearing completion.
-asked 1: 私はこの計画をぜひ[完成]させたい。 | forms: 成功、中止、延期
+asked 1: 私はこの計画をぜひ[完成]させたい。 | forms: 変更、中止、延期
 wrong readings: がんせい、かんじょう、がんじょう
-wrong: 成功 = success, achievement; 中止 = interruption, discontinuance; 延期 = postponement, deferment
+wrong: 変更 = change, modification; 中止 = calling off, cancelling; 延期 = postponement, deferment
 
 ## 速度 (そくど): speed
 hook: How 速い (はやい), fast, measured in degrees (度): 速度 (そくど), speed.
@@ -1431,10 +1431,10 @@ hook: 観 is to view, as in 観光 (かんこう), 戦 is a fight: 観戦 (か�
 shown 3: 私たちは野球[観戦]を楽しんだ。 | We enjoyed watching the baseball game.
 asked 1: トムはスポーツ[観戦]が大好きだった。 | forms: 番組、新聞、大会
 wrong readings: かんぜん、さんせん、さんぜん
-wrong: 番組 = program (e.g. TV); 新聞 = newspaper; 大会 = mass meeting, convention
+wrong: 番組 = program (e.g. TV); 新聞 = newspaper; 大会 = tournament, big competition
 
 ## 土日 (どにち): weekend, Saturday and Sunday
-hook: 土曜日 and 日曜日, each cut to its first kanji: 土日 (どにち), the weekend.
+hook: 土曜日 (どようび) and 日曜日 (にちようび), each cut to its first kanji: 土日 (どにち), the weekend.
 shown 1: [土日]以外は毎日来てるんだ。 | I come every day except Saturday and Sunday.
 asked 5: この[土日]で何かされましたか？ | forms: 連休、一週間、夏休み
 wrong readings: とにち、どじつ、とじつ

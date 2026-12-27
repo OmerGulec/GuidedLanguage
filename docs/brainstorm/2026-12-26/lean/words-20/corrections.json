@@ -1,0 +1,18 @@
+{"kanji": {}, "words": [
+{"word": "ワクチン", "fault": "English 'vaccine' has the k sound too, so German doesn't explain the く; it explains the チン", "hook": "It came by way of German, Vakzin, which is why it ends in チン and not in シン."},
+{"word": "お湯", "fault": "not every bathhouse curtain has the kanji; most have ゆ", "hook": "The ゆ on a bathhouse curtain is this 湯 (ゆ). In Japanese hot water isn't a kind of 水 (みず), it's お湯 (おゆ)."},
+{"word": "一般", "fault": "the line says 一般 goes straight onto a noun, but 一般の人 is as common, and the page of 一般的 says so", "mixed": [{"word": "一般的", "reading": "いっぱんてき", "means": "common; typical", "apart": "Before a noun 一般的 takes な (一般的な意見); 一般 takes の (一般の人) or goes straight on (一般市民, the general public)."}, {"word": "普通", "reading": "ふつう", "means": "normal; usual", "apart": "普通 is normal, nothing special; 一般 is people or things taken as a whole."}]},
+{"word": "一般的", "fault": "the line says 一般 takes の before a noun, but 一般市民 has none", "mixed": [{"word": "普通", "reading": "ふつう", "means": "normal; usual", "apart": "普通 says that a thing is nothing out of the ordinary; 一般的 says that it is so with most people or places."}, {"word": "一般", "reading": "いっぱん", "means": "the general; the public at large", "apart": "Before a noun 一般的 takes な (一般的な意見); 一般 takes の (一般の人) or goes straight on (一般市民, the general public)."}]},
+{"word": "認識", "fault": "認識がある is said too, so 'you have 知識, you do 認識' isn't always true", "mixed": [{"word": "意識", "reading": "いしき", "means": "consciousness", "apart": "意識 is being conscious, or having something on your mind; 認識 is seeing a thing for what it is."}, {"word": "知識", "reading": "ちしき", "means": "knowledge", "apart": "知識 is what you have learned about a subject; 認識 is seeing that a thing is so, a danger or a problem."}]},
+{"word": "お世話", "fault": "what opens the emails is お世話になっております", "hook": "お世話になっております (おせわになっております) opens half the business emails in Japan: I'm in your care."},
+{"word": "カウンター", "fault": "'counting device' misleads: every sentence has the counter where you are served", "means": "counter (in a shop, a bar, at an airport)"},
+{"word": "米", "left_out": "both sentences have 米 (こめ), rice, not べい, America"},
+{"word": "市場", "left_out": "every sentence has 市場 read いちば, the marketplace you go to, not しじょう"},
+{"word": "いでる", "left_out": "the sentences have the set form おいで; nobody says a verb いでる today"},
+{"word": "制御", "fault": "制限 is any limit, not one on speed", "hook": "制限 (せいげん) is a limit on what a thing may do; 制御 (せいぎょ) is having it under control."},
+{"word": "乗り遅れる", "fault": "'to miss' alone could be missing a person or a chance", "means": "to miss (a train, a bus)"},
+{"word": "監督", "fault": "代表 beside a team is a person, not 'representation'", "wrong_means": {"代表": "representative"}},
+{"word": "酸っぱい", "fault": "'too soft, too easy on' is another meaning of 甘い than taste", "wrong_means": {"辛い": "spicy; hot", "甘い": "sweet"}},
+{"word": "渋い", "fault": "'too soft, too easy on' is another meaning of 甘い than taste", "wrong_means": {"甘い": "sweet"}},
+{"word": "おお", "left_out": "one sentence has the prefix 大; the others hold the cry おお"}
+]}

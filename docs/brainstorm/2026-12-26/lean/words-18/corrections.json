@@ -1,0 +1,13 @@
+{"kanji": {}, "words": [
+{"word": "者", "fault": "the line isn't always true: 料理人, 社会人 and 芸能人 say what someone does with 人", "mixed": [{"word": "人", "reading": "じん", "means": "person from", "apart": "After the name of a country only 人 (じん) will do: 日本人. After watching or taking part it is 者 (しゃ): 観戦者, 参加者 (さんかしゃ)."}]},
+{"word": "いつまでも", "fault": "いつも could stand there too", "wrong": ["まだ", "しばらく", "今夜"], "forms": ["まだ", "しばらく", "今夜"], "wrong_means": {"まだ": "still", "しばらく": "for a while"}, "why": {}},
+{"word": "約", "fault": "約 goes with amounts; a time of day takes ごろ, so \"at 約 six\" is wrong Japanese", "hook": "\"約 (やく) ten people are coming\" is about ten, and no 約束 (やくそく), no promise."},
+{"word": "燃える", "fault": "the line on 焼ける isn't always true: a house that burns down also 焼ける", "mixed": [{"word": "燃やす", "reading": "もやす", "means": "to burn (something)", "apart": "You 燃やす the paper; the paper 燃える."}, {"word": "焼ける", "reading": "やける", "means": "to be baked; to be burnt", "apart": "燃える is being in flames; 焼ける is what the heat does to a thing: bread is baked, a house is burnt down."}]},
+{"word": "飛ばす", "fault": "the す is not the す of する: a made-up origin", "hook": "飛ぶ (とぶ) is to fly; 飛ばす (とばす) is to make it fly, as 動かす (うごかす) is to make it move."},
+{"word": "ドイツ語", "fault": "ドイツ is usually traced to the Dutch Duits, not to Deutsch", "hook": "ドイツ sounds close to Deutsch, the Germans' own word; 語 (ご) is a language, as in 日本語 (にほんご)."},
+{"word": "博物館", "fault": "美術館 could stand there too: an art museum is a museum", "wrong": ["図書館", "水族館", "映画館"], "forms": ["図書館", "水族館", "映画館"], "wrong_means": {"水族館": "aquarium"}},
+{"word": "巻", "left_out": "filed as まき, a roll; seven of its eight sentences have the counter かん, volume"},
+{"word": "おくち", "left_out": "one sentence has 奥地; the seven others hold おうち, home"},
+{"word": "フィフティー", "left_out": "every sentence has ５０, read ごじゅう"},
+{"word": "ま", "left_out": "in every sentence 間 is read あいだ"}
+]}

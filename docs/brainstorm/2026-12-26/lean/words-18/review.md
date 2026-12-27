@@ -152,7 +152,7 @@ shown 8: トムは独身主義[者]だ。 | Tom is a confirmed bachelor.
 asked 2: テレビ観戦[者]はカメラが捕らえるものしか見られない。 | forms: 人、中、会
 wrong readings: じゃ、しょ、じょ
 wrong: 人 = person from (アメリカ人); 中 = during; 会 = gathering, party
-mixed: 人 (じん) person from: After a country it is 人 (じん): 日本人. After what someone does or believes it is 者 (しゃ): 観戦者.
+mixed: 人 (じん) person from: After the name of a country only 人 (じん) will do: 日本人. After watching or taking part it is 者 (しゃ): 観戦者, 参加者 (さんかしゃ).
 not 人: 人 (じん) goes after a country, アメリカ人. After 観戦, watching a game, it is 者.
 
 ## 教会 (きょうかい): church
@@ -229,11 +229,10 @@ wrong: じゃがいも = potato; 玉ねぎ = onion (Allium cepa); きゅうり =
 ## いつまでも (いつまでも): forever
 hook: いつ when, まで until, も ever: until whenever.
 shown 3: [いつまでも]あなたのことを覚えているでしょう。 | I'll remember you forever.
-asked 1: 私たちは[いつまでも]一緒です。 | forms: いつも、しばらく、今夜
-wrong: いつも = always; しばらく = for a while; 今夜 = this evening, tonight
+asked 1: 私たちは[いつまでも]一緒です。 | forms: まだ、しばらく、今夜
+wrong: まだ = still; しばらく = for a while; 今夜 = this evening, tonight
 mixed: いつも (いつも) always: いつも is every time, as a habit; いつまでも is on and on, with no end.
 mixed: ずっと (ずっと) the whole time: ずっと can be over: ずっと待っていた, I waited the whole time. いつまでも has no end.
-not いつも: That says we are together all the time as it is. Forever, with no end, is いつまでも.
 
 ## 住所 (じゅうしょ): address
 hook: 住む (すむ), to live, and 所 (しょ), a place: the place where you live.
@@ -367,7 +366,7 @@ wrong readings: めさめる、まざめる、まさめる
 wrong: 出かける = to go out; 着替える = to get changed; 集まる = to gather, to collect
 
 ## 約 (やく): about, approximately
-hook: "I'll come at 約 six" is about six, and no 約束 (やくそく), no promise.
+hook: "約 (やく) ten people are coming" is about ten, and no 約束 (やくそく), no promise.
 shown 2: 毎日[約]３時間、それをしてるよ。 | I do that about three hours every day.
 asked 1: 私がこの本を読み終えるのに[約]１時間かかった。 | forms: ちょうど、たった、もう
 wrong readings: りゃく、てき、わく
@@ -824,14 +823,14 @@ mixed: 生まれる (うまれる) to be born: The mother 産む; the baby 生�
 not 生まれた: 生まれる is what the baby does: 女の子が生まれた. The mother 産む.
 
 ## ドイツ語 (ドイツご): German (language)
-hook: ドイツ is how Japan heard Deutsch; 語 (ご) is a language, as in 日本語 (にほんご).
+hook: ドイツ sounds close to Deutsch, the Germans' own word; 語 (ご) is a language, as in 日本語 (にほんご).
 shown 3: [ドイツ語]は分かりません。 | I don't understand German.
 asked 4: これって、[ドイツ語]で何て言うの？ | forms: 英語、中国語、スペイン語
 wrong readings: ドイツこ、ドイツかた、ドイツがた
 wrong: 英語 = English (language); 中国語 = Chinese (language); スペイン語 = Spanish (language)
 
 ## 飛ばす (とばす): to fly (a kite); to blow off
-hook: 飛ぶ (とぶ, to fly) with the す of する: you make it fly, 飛ばす (とばす).
+hook: 飛ぶ (とぶ) is to fly; 飛ばす (とばす) is to make it fly, as 動かす (うごかす) is to make it move.
 shown 2: 風で帽子を[飛ばさ]れた。 | I had my hat blown off by the wind.
 asked 6: 日曜日に私たちは浜辺で凧を[飛ばしていた]。 | forms: 飛んでいた、作っていた、売っていた
 wrong readings: どばす、ひばす、びばす
@@ -875,7 +874,7 @@ asked 2: この木はどうしても[燃えない]。 | forms: 燃やさない�
 wrong readings: きえる、やえる、ねえる
 wrong: 燃やす = to set fire to; 倒れる = to fall over, to collapse; 折れる = to snap; to break
 mixed: 燃やす (もやす) to burn (something): You 燃やす the paper; the paper 燃える.
-mixed: 焼ける (やける) to be baked; to be burnt: What 燃える is in flames; what 焼ける is done by the heat, like bread or fish.
+mixed: 焼ける (やける) to be baked; to be burnt: 燃える is being in flames; 焼ける is what the heat does to a thing: bread is baked, a house is burnt down.
 not 燃やさない: 燃やす is what a person does to the wood. The wood itself 燃える.
 
 ## しょっちゅう (しょっちゅう): all the time; constantly
@@ -1126,9 +1125,9 @@ wrong: 光 = light; 風 = wind, breeze; 音 = sound, noise
 ## 博物館 (はくぶつかん): museum
 hook: 物 is things, 館 is a big building: a hall full of things to look at.
 shown 2: 今日私は[博物館]を見に行きます。 | I'll visit a museum today.
-asked 4: [博物館]はどこにありますか。 | forms: 図書館、美術館、映画館
+asked 4: [博物館]はどこにありますか。 | forms: 図書館、水族館、映画館
 wrong readings: はくもつかん、びじゅつかん、すいぞくかん
-wrong: 図書館 = library; 美術館 = art museum, art gallery; 映画館 = movie theatre, movie theater
+wrong: 図書館 = library; 水族館 = aquarium; 映画館 = movie theatre, movie theater
 
 ## 夏場 (なつば): summertime
 hook: 夏 (なつ), summer, plus the 場 (ば) of 場所 (ばしょ), place: summer's own place in the year.

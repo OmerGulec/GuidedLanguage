@@ -90,13 +90,13 @@ wrong readings: かれ、だれ、おれ
 wrong: 彼 = he, him; 君 = you; 誰 = who
 
 ## ワクチン (ワクチン): vaccine
-hook: It came by way of German, Vakzin, which is why it has a く in it.
+hook: It came by way of German, Vakzin, which is why it ends in チン and not in シン.
 shown 4: [ワクチン]って一応効果あるんですね。 | So the vaccine does work, more or less.
 asked: null
 wrong: 薬 = medicine; 手術 = surgery, operation; 検査 = inspection, examination
 
 ## お湯 (おゆ): hot water
-hook: 湯 is on the curtain of every bathhouse. In Japanese hot water isn't a kind of 水 (みず), it's お湯 (おゆ).
+hook: The ゆ on a bathhouse curtain is this 湯 (ゆ). In Japanese hot water isn't a kind of 水 (みず), it's お湯 (おゆ).
 shown 1: [お湯]が出ません。 | The hot water isn't running.
 asked 2: [お湯]を全部使わないで。 | forms: 水、お金、お皿
 wrong readings: おとう、おちゃ、おと
@@ -247,7 +247,7 @@ shown 1: 私は日本人[一般]について言っているのだ。 | I speak o
 asked 6: [一般]に今の若い人は政治に関心がない。 | forms: 本当、確か、実際
 wrong readings: いちばん、いちはん、いぱん
 wrong: 本当 = true, real, the truth; 確か = sure, certain; 実際 = actually, in fact
-mixed: 一般的 (いっぱんてき) common; typical: 一般的 takes な: 一般的な意見. 一般 goes straight onto a noun: 一般市民, the general public.
+mixed: 一般的 (いっぱんてき) common; typical: Before a noun 一般的 takes な (一般的な意見); 一般 takes の (一般の人) or goes straight on (一般市民, the general public).
 mixed: 普通 (ふつう) normal; usual: 普通 is normal, nothing special; 一般 is people or things taken as a whole.
 
 ## 現場 (げんば): the scene; the very spot
@@ -304,7 +304,7 @@ asked 7: 私はその問題の重大さを[認識]していなかった。 | for
 wrong readings: にしき、にんじき、にじき
 wrong: 説明 = explanation, exposition; 無視 = disregarding, ignoring; 報告 = report, information
 mixed: 意識 (いしき) consciousness: 意識 is being conscious, or having something on your mind; 認識 is seeing a thing for what it is.
-mixed: 知識 (ちしき) knowledge: 知識 is what you know, and you have it, 知識がある; 認識 is something you do, 認識する.
+mixed: 知識 (ちしき) knowledge: 知識 is what you have learned about a subject; 認識 is seeing that a thing is so, a danger or a problem.
 
 ## おとなしい (おとなしい): quiet; well-behaved
 hook: 大人 (おとな) is a grown-up: a おとなしい child sits as still as one.
@@ -321,7 +321,7 @@ wrong: 急 = sudden; 本当 = true; real; 確か = certain; sure
 mixed: だんだん (だんだん) gradually: だんだん is the everyday word, with or without に; 徐々に keeps its に and sounds a little more formal.
 
 ## お世話 (おせわ): looking after; care
-hook: お世話になります (おせわになります) opens half the emails in Japan: I'm in your care.
+hook: お世話になっております (おせわになっております) opens half the business emails in Japan: I'm in your care.
 shown 2: [お世話]してくれるとありがたいですね。 | It's great when they help take care of them.
 asked 1: 子供たちの[お世話]を手伝ってくれない？ | forms: 宿題、お弁当、勉強
 wrong readings: おせいわ、およわ、おかいわ
@@ -354,7 +354,7 @@ asked 3: 肉は[腐って]しまった。 | forms: 焦げて、凍って、冷�
 wrong readings: しめる、くもる、まざる
 wrong: 焦げる = to burn, to scorch; 凍る = to freeze, to become frozen; 冷める = to cool down, to get cold
 
-## カウンター (カウンター): counter, counting device
+## カウンター (カウンター): counter (in a shop, a bar, at an airport)
 shown 3: チケットは[カウンター]でお受けとりください。 | Please pick up your ticket at the counter.
 asked: null
 wrong: 入口 = entrance, entry; 席 = seat; 階段 = stairs, stairway
@@ -402,7 +402,7 @@ hook: Bite a 梅干し (うめぼし), a pickled plum, and your lips pull in: �
 shown 1: この実は、まだ[酸っぱく]て食べれない。 | This fruit is still too sour to eat.
 asked 4: この飲み物は[酸っぱい]味がする。 | forms: 甘い、苦い、辛い
 wrong readings: しょっぱい、さっぱい、しっぱい
-wrong: 甘い = sweet, too soft, too easy on; 苦い = bitter (taste); 辛い = spicy; hot
+wrong: 甘い = sweet; 苦い = bitter (taste); 辛い = spicy; hot
 
 ## 当日 (とうじつ): the day itself; the day (of an event)
 hook: 本日 (ほんじつ) is today; 当日 (とうじつ) is the day, the one ringed on your calendar.
@@ -483,7 +483,7 @@ asked 4: メアリーはあなたの国で[一般的]な名前ですか？ | for
 wrong readings: いっぱてき、いちばんてき、いちばてき
 wrong: 伝統的 = traditional; 国際的 = international; 女性的 = feminine
 mixed: 普通 (ふつう) normal; usual: 普通 says that a thing is nothing out of the ordinary; 一般的 says that it is so with most people or places.
-mixed: 一般 (いっぱん) the general; the public at large: Before a noun 一般 takes の (一般の人, ordinary people), and 一般的 takes な.
+mixed: 一般 (いっぱん) the general; the public at large: Before a noun 一般的 takes な (一般的な意見); 一般 takes の (一般の人) or goes straight on (一般市民, the general public).
 
 ## 勝ち (かち): win, victory
 hook: People eat カツ, a pork cutlet, before a match, for the sound: 勝つ (かつ), to win, and 勝ち (かち), the win.
@@ -668,7 +668,7 @@ mixed: まさか (まさか) surely not!: まさか says you can't believe it; �
 not まさか: That is 'surely not!', said of what you can't believe.
 
 ## 制御 (せいぎょ): control (of a machine, of feelings)
-hook: 制限 (せいげん) is a limit on speed; 制御 (せいぎょ) keeps the whole machine under control.
+hook: 制限 (せいげん) is a limit on what a thing may do; 制御 (せいぎょ) is having it under control.
 shown 3: ジムは怒りを[制御]することができた。 | Jim was able to hold back his anger.
 asked 1: トムは自分の感情を[制御]しようとした。 | forms: 表現、理解、説明
 wrong readings: せいぎょう、せぎょ、せぎょう
@@ -957,7 +957,7 @@ asked 1: 彼は冷たい水を[浴びた]。 | forms: 飲んだ、運んだ、�
 wrong readings: ゆびる、のびる、かびる
 wrong: 飲む = to drink; 運ぶ = to carry; 捨てる = to throw away
 
-## 乗り遅れる (のりおくれる): to miss
+## 乗り遅れる (のりおくれる): to miss (a train, a bus)
 hook: 乗る (のる), get on, and 遅れる (おくれる), be late: 乗り遅れる (のりおくれる), the doors shut in your face.
 shown 5: トムは電車に[乗り遅れ]たのかもね。まだ来てないもの。 | Tom may have missed the train. He hasn't come yet.
 asked 3: 彼女は電車に[乗り遅れました]。 | forms: 間に合いました、乗り換えました、乗りました
@@ -1229,7 +1229,7 @@ hook: It goes after a name, too: 宮崎監督 (みやざきかんとく), Miyaza
 shown 6: この[監督]なら面白くないのはしかたない。 | With this director, things are bound to be dull.
 asked 8: そのチームの[監督]が突然やめた。 | forms: 選手、医者、代表
 wrong readings: かんし、かんしゅう、かんとう
-wrong: 選手 = player (of a sport); 医者 = doctor, physician; 代表 = representation
+wrong: 選手 = player (of a sport); 医者 = doctor, physician; 代表 = representative
 
 ## 王 (おう): king
 hook: Check in Japanese chess is 王手 (おうて): your hand, 手, is on the king, 王 (おう).
@@ -1315,7 +1315,7 @@ hook: Bite an unripe persimmon: 渋い (しぶい). The face you pull is a 渋�
 shown 2: 大きいものは皮が[渋い]ものが多いので小粒が好きですね。 | A lot of the big ones have bitter skins, so I like the small ones.
 asked 1: 茹で方もわからずすごく[渋く]なったことがあります。 | forms: 硬く、甘く、柔らかく
 wrong readings: にがい、からい、あまい
-wrong: 硬い = hard, solid; 甘い = sweet, too soft, too easy on; 柔らかい = soft, tender
+wrong: 硬い = hard, solid; 甘い = sweet; 柔らかい = soft, tender
 mixed: 苦い (にがい) bitter: Black coffee and medicine are 苦い; an unripe persimmon that dries your tongue is 渋い.
 
 ## 助言 (じょげん): advice

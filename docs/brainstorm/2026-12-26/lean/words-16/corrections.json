@@ -1,0 +1,20 @@
+{"kanji": {}, "words": [
+{"word": "よろしくお願いいたします", "fault": "the gap asks for 'nice to meet you', which the page doesn't give", "means": "thank you (in advance); nice to meet you (very polite)", "hook": "よろしく in its best suit: said before the favour is done, and to someone you have just met."},
+{"word": "都合", "fault": "'condition' is what the wrong word 具合 means, and the gap asks for convenience", "means": "convenience (whether a time suits you); circumstances"},
+{"word": "揃える", "fault": "'to collect, to gather' is the meaning given for 集める, from which the page tells it apart", "means": "to get together (all that is needed); to complete (a set)"},
+{"word": "女子", "fault": "にょし is an old reading of 女子", "wrong_readings": ["じょこ", "にょこ", "だんし"]},
+{"word": "抱く", "left_out": "every sentence is 抱く read だく, to hold in the arms, not いだく"},
+{"word": "実行", "fault": "中止 is calling something off, not an interruption", "wrong_means": {"中止": "calling off, cancelling"}},
+{"word": "完成", "fault": "成功 could stand there too; 中止 is calling something off, not an interruption", "wrong": ["変更", "中止", "延期"], "wrong_means": {"中止": "calling off, cancelling"}},
+{"word": "片付け", "fault": "家の手伝い is helping, not a helper", "wrong_means": {"手伝い": "help, helping out"}},
+{"word": "アイデア", "fault": "the accent is not always on デ; many say it on the first ア", "hook": "English idea with every vowel said out: ア, イ, デ, ア. You also see it written アイディア."},
+{"word": "抱える", "fault": "解く with a problem is to solve, not to untie", "wrong_means": {"解く": "to solve; to untie"}},
+{"word": "悩み", "fault": "楽しみ here is a pleasure, not looking forward", "wrong_means": {"楽しみ": "pleasure, something to enjoy"}},
+{"word": "せめて", "fault": "謝って has no reading", "hook": "You wanted flowers, dinner, a letter. せめて謝って (あやまって): at least say sorry."},
+{"word": "腹", "fault": "the page's sentence is 腹がたつ, to get angry, which doesn't show the belly; 胸 and 腕 have no reading", "shown": 3, "hook": "The 月 is flesh, as in 胸 (むね), chest, and 腕 (うで), arm. 腹が減った (はらがへった): my belly's empty, I'm starving."},
+{"word": "めちゃめちゃ", "fault": "暑い has no reading", "hook": "めちゃくちゃ is a mess. めちゃめちゃ暑い (あつい) is hot out of all order: super hot."},
+{"word": "迫る", "fault": "the gap's sentence is odd: 最期 is miswritten for 最後, and the English is in the past where the Japanese is not; the other two sentences are nearly the same; 破れる is to tear", "asked": null, "wrong_means": {"破れる": "to tear, to get torn"}},
+{"word": "茹でる", "fault": "割る with an egg is to crack, not to divide", "wrong_means": {"割る": "to break, to crack"}},
+{"word": "観戦", "fault": "a スポーツ大会 is a competition, not a convention", "wrong_means": {"大会": "tournament, big competition"}},
+{"word": "土日", "fault": "土曜日 and 日曜日 have no reading", "hook": "土曜日 (どようび) and 日曜日 (にちようび), each cut to its first kanji: 土日 (どにち), the weekend."}
+]}
