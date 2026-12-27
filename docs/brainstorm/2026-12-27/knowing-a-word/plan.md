@@ -43,7 +43,7 @@ The ordinary card still comes on day 222.
 
 ## What it adds
 
-With 1,400 words and 8 new a day, about 10 to 25 reviews a day on top of 70 to 165, once your pile is gone. If you can type only 30 words in 100 at first, up to 45. (The app's own scheduler, a simulated learner.)
+With 1,400 words and 8 new a day, up to about 25 reviews a day on top of 70 to 165, once your pile is gone. If you can type only 30 words in 100 at first, up to 45. (The app's own scheduler, a simulated learner.)
 
 ## What it can get wrong
 
