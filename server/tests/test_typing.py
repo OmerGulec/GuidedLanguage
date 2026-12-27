@@ -126,9 +126,20 @@ def test_a_word_that_could_not_be_typed_fails_nothing_and_comes_back_within_two_
 def test_a_word_typed_right_and_then_misread_earns_its_interval_anew() -> None:
     misread_at = ENDS + timedelta(days=TOKYO.spacing_days)
     history = [*LONG, typed(ENDS), read(misread_at, passed=False)]
+    # Asked before its memory ran out, so that it had no longer to be forgotten in.
+    assert held(history).lapses == 1
     while interval(held(history)) < UNTYPED:
         history.append(read(held(history).due))
     assert interval(held(history)) == UNTYPED
+
+
+def test_only_the_reading_of_a_word_is_held_to_the_limits() -> None:
+    gap = Card((WORD,), None, "gap").id
+    history = [event(at(1, 9), Reviewed(gap, True, "choice"))]
+    for _ in range(9):
+        due = derive(history, TOKYO, GAPS).cards[gap].due
+        history.append(event(due, Reviewed(gap, True, "choice")))
+    assert interval(derive(history, TOKYO, GAPS).cards[gap]) > YEAR
 
 
 def test_every_long_interval_ends_with_the_word_typed_and_read_again() -> None:
@@ -162,6 +173,18 @@ def test_the_word_is_typed_first_and_read_once_it_has_rested() -> None:
     after = [*LONG, typed(ENDS)]
     asked = [reviews(after, ENDS + n * DAY) for n in range(TOKYO.spacing_days + 1)]
     assert asked == [()] * TOKYO.spacing_days + [(read_card(WORD),)]
+
+
+def test_a_word_just_asked_from_its_meaning_rests_before_it_is_typed() -> None:
+    gap = Card((WORD,), None, "gap").id
+    history = [*LONG, event(ENDS - DAY, Reviewed(gap, True, "choice"))]
+    asked = [reviews(history, ENDS + n * DAY) for n in range(TOKYO.spacing_days)]
+    assert asked == [()] * (TOKYO.spacing_days - 1) + [(typing(WORD),)]
+
+
+def test_the_sentence_typed_into_is_one_the_word_has_shown() -> None:
+    answer = Reviewed(typing(WORD), True, "typed", "よい", passage="p3")
+    assert derive([*LONG, event(ENDS, answer)], TOKYO, GAPS).shown[WORD] == ("p3",)
 
 
 def test_an_answer_taken_back_leaves_the_word_to_be_typed() -> None:
