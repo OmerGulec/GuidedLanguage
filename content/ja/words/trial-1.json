@@ -8,9 +8,9 @@
   "hook": "Car locked? Cooker off? Nintendo packed? Ka-ku-nin: the check you do before leaving home.",
   "passage": "c508d8f9a127b111",
   "wrong_readings": [
-   "がくにん",
+   "かくしん",
    "かくじん",
-   "たしにん"
+   "かくてい"
   ],
   "wrong_meanings": [
    "conviction, firm belief",
@@ -163,9 +163,9 @@
   "hook": "Joe has forty years of newspapers at home. Need any information? Go through Joe's hoard: jō-hō.",
   "passage": "33315877afa9cbf6",
   "wrong_readings": [
-   "じょほう",
    "じょうほ",
-   "しょうほう"
+   "じょほう",
+   "じょほ"
   ],
   "wrong_meanings": [
    "facial expression",
@@ -355,9 +355,9 @@
   "hook": "感情 (kanjō) is the feeling inside. Once it shows on the 表 (front), it's 表情 (hyōjō): the look on your face.",
   "passage": "e5e8d5cdb751312a",
   "wrong_readings": [
-   "ひょじょう",
+   "ひょうしょう",
    "ひょうじょ",
-   "ひょうせい"
+   "ひょうしょ"
   ],
   "wrong_meanings": [
    "emotion",
@@ -411,8 +411,8 @@
   "passage": "2b6a30fd8deb1ecc",
   "wrong_readings": [
    "かんげい",
-   "かんけ",
-   "せきけい"
+   "かんしん",
+   "かんれん"
   ],
   "wrong_meanings": [
    "interest",
@@ -463,9 +463,9 @@
   "hook": "Shun! The ninja is gone, in one blink of the 目 (eye) inside 瞬. That was the 瞬間, the moment.",
   "passage": "6ac77b5db20abcee",
   "wrong_readings": [
+   "しゅんけん",
    "しゅうかん",
-   "じゅんかん",
-   "しゅんあいだ"
+   "しゅうけん"
   ],
   "wrong_meanings": [
    "week",
@@ -523,8 +523,8 @@
   "passage": "90f6d6cc36a6140f",
   "wrong_readings": [
    "じょうきょ",
-   "じょきょう",
-   "しょうきょう"
+   "しょうきょう",
+   "しょうきょ"
   ],
   "wrong_meanings": [
    "information",
@@ -575,9 +575,9 @@
   "hook": "They explain why anybody would eat 納豆 (nattō). You taste it, you nod: 納得 (nattoku). Fine, that makes sense.",
   "passage": "8ed50eb3df607d19",
   "wrong_readings": [
-   "なっとう",
-   "なとく",
-   "のうとく"
+   "のうとく",
+   "なんとく",
+   "とうとく"
   ],
   "wrong_meanings": [
    "persuading somebody",
@@ -624,9 +624,9 @@
   "hook": "Kyo won't stop talking. Kyo, shh! says the teacher, this is a classroom. Kyō-shitsu.",
   "passage": "db42932dd1a2f356",
   "wrong_readings": [
-   "きょしつ",
    "きょうじつ",
-   "きょうしき"
+   "きょしつ",
+   "きょじつ"
   ],
   "wrong_meanings": [
    "church",
@@ -684,8 +684,8 @@
   "passage": "b99f7a2dd977f8cd",
   "wrong_readings": [
    "さいしょう",
-   "さいはつ",
-   "さいじょ"
+   "さいじょ",
+   "さいじょう"
   ],
   "wrong_meanings": [
    "the end",
@@ -738,9 +738,9 @@
   "hook": "連 is a 車 (car) on the road, with room for two. Hop in, I'm taking you along: two-reru, tsureru.",
   "passage": "f5962631e60fcad1",
   "wrong_readings": [
-   "れんれる",
    "つられる",
-   "づれる"
+   "つなれる",
+   "はなれる"
   ],
   "wrong_meanings": [
    "to get in touch with",
@@ -786,8 +786,8 @@
   "passage": "33d4f5628c87b45c",
   "wrong_readings": [
    "きだい",
-   "きまち",
-   "きいたい"
+   "ぎたい",
+   "ぎだい"
   ],
   "wrong_meanings": [
    "invitation",
@@ -889,9 +889,9 @@
   "hook": "Joe's tie: soup on it, a burn in it, a bite out of it. Joe-tie is in terrible condition.",
   "passage": "aa6ea8c780db6c85",
   "wrong_readings": [
-   "じょたい",
    "じょうだい",
-   "しょうたい"
+   "しょうたい",
+   "しょうだい"
   ],
   "wrong_meanings": [
    "attitude",
@@ -936,9 +936,9 @@
   "hook": "More to me! More to me! He asks for more cake, more money, more love: mo-to-me-ru.",
   "passage": "fbe09afd78455c97",
   "wrong_readings": [
+   "みとめる",
    "まとめる",
-   "きゅうめる",
-   "もどめる"
+   "つとめる"
   ],
   "wrong_meanings": [
    "to admit",
@@ -1036,9 +1036,9 @@
   "hook": "You want to 飲む (nomu, drink)? First you have to ta-nomu: ask the barman, place your order.",
   "passage": "d373a4125d1d4629",
   "wrong_readings": [
-   "たのしむ",
    "たよむ",
-   "らいむ"
+   "このむ",
+   "のぞむ"
   ],
   "wrong_meanings": [
    "to enjoy",
@@ -1091,9 +1091,9 @@
   "hook": "May has never seen tennis. They're not rounds, they're sets, May! You explain it all again: setsu-mei.",
   "passage": "ab15f3a6b631c936",
   "wrong_readings": [
-   "せつめ",
    "せつみょう",
-   "ぜつめい"
+   "ぜつめい",
+   "ぜつみょう"
   ],
   "wrong_meanings": [
    "invention",
@@ -1141,8 +1141,8 @@
   "passage": "e98f898ece16bfcb",
   "wrong_readings": [
    "けっこく",
-   "けっきょう",
-   "げっきょく"
+   "けつきょく",
+   "けつこく"
   ],
   "wrong_meanings": [
    "quite, pretty",
@@ -1195,9 +1195,9 @@
   "hook": "Talk, talk, talk. The coach has had enough. 行 (go)! 動 (move)! The coach wants action: kō-dō.",
   "passage": "8e6aa5e23279c98c",
   "wrong_readings": [
-   "こうど",
-   "こどう",
-   "ぎょうどう"
+   "ぎょうどう",
+   "こうとう",
+   "ぎょうとう"
   ],
   "wrong_meanings": [
    "physical exercise",
@@ -1246,7 +1246,7 @@
   "wrong_readings": [
    "にんせい",
    "じんしょう",
-   "じんせ"
+   "にんしょう"
   ],
   "wrong_meanings": [
    "daily life",
@@ -1342,9 +1342,9 @@
   "hook": "Psy's kin, all forty of them, moved in near you recently. You haven't slept since. Sai-kin.",
   "passage": "f20d5a3044bcb0f0",
   "wrong_readings": [
-   "さいちか",
-   "ざいきん",
-   "さいこん"
+   "さいこん",
+   "さいけん",
+   "さいしん"
   ],
   "wrong_meanings": [
    "at first",
@@ -1446,9 +1446,9 @@
   "hook": "He waved to everybody, but for her, especially for her, he took a knee: toku-ni.",
   "passage": "6c993fa3d33f6818",
   "wrong_readings": [
-   "とっくに",
+   "べつに",
    "どくに",
-   "とうに"
+   "じつに"
   ],
   "wrong_meanings": [
    "separately",
@@ -1499,9 +1499,9 @@
   "hook": "Dracula tries to put on a kimono. This 服 (fuku, clothes)... zat's complicated! Fuku-zatsu.",
   "passage": "693c78785773be8b",
   "wrong_readings": [
-   "ふくさつ",
    "ふくぞう",
-   "ふくすう"
+   "ふくさつ",
+   "ふくそう"
   ],
   "wrong_meanings": [
    "crowded",
@@ -1548,9 +1548,9 @@
   "hook": "An e-mail from your ex. Subject: Re: You. Inside, nineteen reasons why it's over. Ri-yū.",
   "passage": "5b6d510d4810c842",
   "wrong_readings": [
-   "りゅう",
+   "りゆ",
    "りよう",
-   "りゆ"
+   "りよ"
   ],
   "wrong_meanings": [
    "freedom",
@@ -1605,7 +1605,7 @@
   "wrong_readings": [
    "かんがく",
    "かんきゃく",
-   "がんかく"
+   "かんこく"
   ],
   "wrong_meanings": [
    "emotion",
@@ -1652,9 +1652,9 @@
   "hook": "A very French doorman: Ze tie, absolutely! You never, never get in without ze tie. Zettai.",
   "passage": "0d69b18c2279a10f",
   "wrong_readings": [
-   "ぜたい",
-   "ぜっだい",
-   "ぜっつい"
+   "せったい",
+   "ぜっつい",
+   "せっつい"
   ],
   "wrong_meanings": [
    "the opposite",
@@ -1766,9 +1766,9 @@
   "hook": "帰る (kaeru): you go home. 返す (kaesu): the book goes home, back to its owner.",
   "passage": "01028b03e37fe1c5",
   "wrong_readings": [
+   "もどす",
    "かす",
-   "へんす",
-   "もどす"
+   "かわす"
   ],
   "wrong_meanings": [
    "to lend",
@@ -1868,7 +1868,7 @@
   "wrong_readings": [
    "りがい",
    "りげ",
-   "りょうかい"
+   "りけ"
   ],
   "wrong_meanings": [
    "misunderstanding",
@@ -1922,8 +1922,8 @@
   "passage": "716b4ba9cf442abb",
   "wrong_readings": [
    "とまる",
-   "こんる",
-   "ごまる"
+   "きまる",
+   "こもる"
   ],
   "wrong_meanings": [
    "to be decided",
@@ -1976,7 +1976,7 @@
   "hook": "Itchy? Oh... it's probably nothing. Put some cream on it, just in case. Itchy-oh: ichi-ō.",
   "passage": "3f00a315f4e9a382",
   "wrong_readings": [
-   "いちょう",
+   "いちよう",
    "いちのう",
    "ひとおう"
   ],
@@ -2074,9 +2074,9 @@
   "hook": "It sounds like 金 (kin, gold) 蝶 (chō, butterfly): gold butterflies in your stomach before the speech. Nervous!",
   "passage": "f106e374075a6027",
   "wrong_readings": [
-   "きんちょ",
    "しんちょう",
-   "けんちょう"
+   "けんちょう",
+   "かんちょう"
   ],
   "wrong_meanings": [
    "emergency",
@@ -2123,9 +2123,9 @@
   "hook": "Is it だめ (dame, no good)? Drop the dots and find out: ためす, try it.",
   "passage": "b2ab0eaabf1af06a",
   "wrong_readings": [
-   "しす",
-   "だめす",
-   "しめす"
+   "しめす",
+   "だます",
+   "たおす"
   ],
   "wrong_meanings": [
    "to save up",
@@ -2174,7 +2174,7 @@
   "wrong_readings": [
    "かえす",
    "かりす",
-   "たいす"
+   "たす"
   ],
   "wrong_meanings": [
    "to borrow",
@@ -2221,8 +2221,8 @@
   "hook": "You know まじで？ (seriously?!). Now put on a straight face and say まじめ: serious.",
   "passage": "167de76cf088cd7c",
   "wrong_readings": [
-   "まじめん",
-   "しんめんめ",
+   "まじもく",
+   "まめんめ",
    "まめんもく"
   ],
   "wrong_meanings": [
@@ -2275,8 +2275,8 @@
   "passage": "150f0876c0a940fe",
   "wrong_readings": [
    "ようし",
-   "よす",
-   "さまこ"
+   "ようじ",
+   "ようこ"
   ],
   "wrong_meanings": [
    "an errand",
@@ -2377,8 +2377,8 @@
   "passage": "29d3565deedcad1b",
   "wrong_readings": [
    "かなしい",
-   "さびい",
-   "じゃくしい"
+   "きびしい",
+   "くるしい"
   ],
   "wrong_meanings": [
    "strict",
@@ -2522,8 +2522,8 @@
   "passage": "1dc6f38f01673af9",
   "wrong_readings": [
    "えらぶ",
-   "うんぶ",
-   "はごぶ"
+   "ころぶ",
+   "まなぶ"
   ],
   "wrong_meanings": [
    "to choose",
