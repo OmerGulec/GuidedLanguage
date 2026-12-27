@@ -14,12 +14,11 @@ Open the chat on `F:\Projects`, on the PC the stick is in.
 
 Exactly one, the first that applies. The owner wants the review done in a chat of its own, never in the one that translated, so a job is either a review or a translation.
 
-1. **`docs/brainstorm/2026-12-27/chats-waiting/` exists:** review the six batches in it as its README says, its `cut` included.
-2. **`status` shows batches to review:** review them, up to 20, and keep them: steps 3 and 4 of the prompt in `translations.md`, no new translations. The chat starts the reviewers itself, one for three batches. Use the prompt's own words about sexual texts and widen them no further.
-3. **Otherwise:** the next 20 batches of chats to translate, from 5007 on, in number order: steps 1 and 2 of the prompt, then stop. Leave the batches for the next chat to review. They are already sorted, easiest first.
+1. **`status` shows batches to review:** review them, up to 20, and keep them: steps 3 and 4 of the prompt in `translations.md`, no new translations. The chat starts the reviewers itself, one for three batches. Use the prompt's own words about sexual texts and widen them no further.
+2. **Otherwise:** the next 20 batches of stories and scenes to translate, from 3235 on, in number order: steps 1 and 2 of the prompt, then stop. Leave the batches for the next chat to review. They are already sorted, easiest first.
 
 A batch `status` shows to check or to keep is finished from that step first.
-Stories and scenes (from 3201) wait until the owner asks for them. Texts in `left-out.txt` stay out. Don't build the pack, or run any other `cut`, unless the owner asks in this chat.
+Stories come before chats (the owner, 27 December 2026): the chats, from 5067 on, wait until the stories are done or the owner asks for them. `status` goes on naming 3201, all of which is left out: pass over it. Texts in `left-out.txt` stay out. Don't build the pack, or run any other `cut`, unless the owner asks in this chat.
 
 ## Ending
 
