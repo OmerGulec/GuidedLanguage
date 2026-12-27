@@ -32,6 +32,31 @@ WORDS = [
     ("蛙", "かえる"),
     ("下", "した"),
     ("コーヒー", "コーヒー"),
+    ("飲む", "のむ"),
+    ("買う", "かう"),
+    ("借りる", "かりる"),
+    ("起きる", "おきる"),
+    ("置く", "おく"),
+    ("刈る", "かる"),
+    ("高い", "たかい"),
+    ("食べる", "たべる"),
+    ("学生", "がくせい"),
+    ("楽", "がく"),
+    ("所為", "せい"),
+    ("魚", "さかな"),
+    ("裂く", "さく"),
+    ("疲れる", "つかれる"),
+    ("付く", "つく"),
+    ("酸", "さん"),
+    ("さん", "さん"),
+    ("飲める", "のめる"),
+    ("噛む", "かむ"),
+    ("簡単", "かんたん"),
+    ("一体", "いったい"),
+    ("積む", "つむ"),
+    ("冷たい", "つめたい"),
+    ("割る", "わる"),
+    ("私", "わたし"),
     ("奏する", "そうする"),
     ("孵る", "かえる"),
 ]
@@ -57,31 +82,80 @@ LOOKUP = Lookup(
 )
 
 
+def parts(typed: str) -> list[list[str]]:
+    """What a text comes apart into, with the words of one place together."""
+    return [list(part.items) for part in LOOKUP.parts(typed)]
+
+
 @pytest.mark.parametrize(
-    ("typed", "parts"),
+    ("typed", "found"),
     [
-        ("手伝ってもらった", ["手伝う", "te-morau", "ta"]),
-        # The sound is that of 帰る and 返る, not of 変える, which is かえた, nor of the frog; and
-        # 孵る is not in the library.
-        ("かえった", ["帰る", "返る", "ta"]),
-        ("よんで", ["読む", "呼ぶ", "te.and", "te.cause"]),
-        ("いった", ["行く", "言う", "ta"]),
-        ("行った", ["行く", "行う", "ta"]),
-        ("会えた", ["会う", "potential", "ta"]),
-        ("気がした", ["気がする", "ta"]),
-        ("自転車で行った", ["自転車", "de.place", "de.means", "de.cause", "de.scope", "da"]),
-        ("そうした", ["そう", "する", "ta"]),
+        ("手伝ってもらった", [["手伝う"], ["te-morau"], ["ta"]]),
+        ("行った", [["行く", "行う"], ["ta"]]),
+        ("会えた", [["会う"], ["potential"], ["ta"]]),
+        ("気がした", [["気がする"], ["ta"]]),
+        ("自転車で行った", [["自転車"], ["de.place", "de.means", "de.cause", "de.scope", "da"]]),
+        ("学生さん", [["学生"], ["さん"]]),
     ],
 )
-def test_an_inflected_form_comes_apart_into_every_word_it_may_be(
-    typed: str, parts: list[str]
+def test_what_is_typed_comes_apart_into_its_words_and_forms(
+    typed: str, found: list[list[str]]
 ) -> None:
-    found = LOOKUP.made_of(typed)
-    assert found[: len(parts)] == parts
+    assert parts(typed)[: len(found)] == found
 
 
-def test_kana_half_typed_is_made_of_nothing() -> None:
-    assert LOOKUP.made_of("たべ") == []
+@pytest.mark.parametrize(
+    ("typed", "words"),
+    [
+        # The sound is that of 帰る and 返る, not of 変える, which is かえた, nor of the frog; and
+        # 孵る is not in the library.
+        ("かえった", ["帰る", "返る"]),
+        ("よんで", ["読む", "呼ぶ"]),
+        ("いった", ["行く", "言う"]),
+        # The analyser alone reads のみ, "only", 置く, 刈る, and か with って.
+        ("のみます", ["飲む"]),
+        ("おきました", ["起きる", "置く"]),
+        ("かりません", ["借りる", "刈る"]),
+        ("かって", ["買う", "刈る"]),
+        ("のめます", ["飲む"]),
+        ("のもう", ["飲む"]),
+        ("たかくない", ["高い"]),
+        ("した", ["する"]),
+    ],
+)
+def test_an_inflected_form_in_kana_is_of_every_word_it_may_be(typed: str, words: list[str]) -> None:
+    found, *forms = LOOKUP.parts(typed)
+    assert (found.items, found.is_word) == (words, True)
+    assert not any(form.is_word for form in forms)
+
+
+@pytest.mark.parametrize(
+    "typed",
+    [
+        # A word half typed, and one that only sounds like a form: 買った is not かた.
+        "たべ",
+        "のま",
+        "かた",
+        # 学生 is no 楽 and せい, 魚 no 裂かない cut short, and 疲れる no form of 付く to tell of.
+        "がくせい",
+        "さかな",
+        "つかれる",
+        # Nor 一体 言う, 簡単 噛む, which is かんだ, 冷たい 積む or 私 割る, which is わった.
+        "いったい",
+        "かんたん",
+        "つめたい",
+        "わたし",
+        # 田中 is a name.
+        "田中さん",
+    ],
+)
+def test_nothing_comes_apart_by_chance(typed: str) -> None:
+    assert parts(typed) == []
+
+
+def test_kana_that_is_no_word_comes_apart_into_several() -> None:
+    assert parts("がくせいです") == [["学生"], ["desu"]]
+    assert parts("そうした")[:2] == [["そう"], ["する"]]
 
 
 def test_words_and_forms_are_found_as_written_or_as_read_in_either_kana() -> None:

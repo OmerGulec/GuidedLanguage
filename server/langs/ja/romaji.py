@@ -53,6 +53,8 @@ _SYLLABLES = {
     **_BY_EAR,
     "-": "ー",
 }
+# A long vowel under one bar, as kana mostly writes it: tōkyō.
+_LONG = str.maketrans({"ā": "aa", "ī": "ii", "ū": "uu", "ē": "ei", "ō": "ou"})
 _LONGEST = max(map(len, _SYLLABLES))
 # A consonant said twice, as in kitte and matcha.
 _DOUBLED = re.compile(r"([kgsztdhbpcjf])\1|tch")
@@ -61,6 +63,7 @@ _N = re.compile(r"n(?:'|(?![aiueoy]))")
 
 def kana(latin: str) -> str | None:
     """The hiragana that Latin letters spell; None where they spell none."""
+    latin = latin.translate(_LONG)
     found = ""
     at = 0
     while at < len(latin):
