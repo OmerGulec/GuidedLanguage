@@ -46,6 +46,7 @@ If nearly everybody who can read a word can type it, the question catches nothin
   - The wrong words their pages name: none of 9,843 passes in kanji, 62 in kana, which sound the same (はし).
   - The 2,000 commonest words that start as the word does: 26 of 238,408 pass, nearly all of them a form of it too, or the same in kana.
   - On a sixth of the words, 96 in 100 of its real forms are right and 93 in 100 of its wrong endings; the others get their second try.
+  - The 735 words that came after (4,001 to 5,000): each right as its sentence has it and as that is read, and none of the 2,204 wrong words beside them passes.
 - **Not tried:** the screen in a real browser, or on a phone's keyboard. The walkthrough has a scene for it, which no machine has run yet.
 
 ## Left out
