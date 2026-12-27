@@ -34,16 +34,16 @@ NEW = [
 ]
 # Most pages say nothing of why a pick was wrong, so most cards say only what was picked.
 MISSED = [
-    dict(written="招待", reading="しょうたい", accent=1, means="invitation", answers="oxooxoooxx",
+    dict(written="招待", reading="しょうたい", accent=1, means="invitation", answers="ooxoooxoxo",
          why="You picked <s>しょうかい</s>. 招待 asks someone to come; 紹介 tells people who someone is."),
-    dict(written="諦める", reading="あきらめる", accent=4, means="to give up", answers="oxoxoox", why="You picked <s>みとめる</s>."),
-    dict(written="約束", reading="やくそく", accent=0, means="promise, plans to meet", answers="ooxoooxoox", why="You picked <s>reservation, booking</s>."),
-    dict(written="数", reading="かず", accent=None, means="number, how many there are", answers="ooooooxoox",
+    dict(written="諦める", reading="あきらめる", accent=4, means="to give up", answers="oxoxoxo", why="You picked <s>みとめる</s>."),
+    dict(written="約束", reading="やくそく", accent=0, means="promise, plans to meet", answers="oxoooxooxo", why="You picked <s>reservation, booking</s>."),
+    dict(written="数", reading="かず", accent=None, means="number, how many there are", answers="oooooxooxo",
          why="You picked <s>量</s>. 量 is how much, for water or rice. People are counted one by one, so 数."),
-    dict(written="悔しい", reading="くやしい", accent=3, means="frustrating, bitterly disappointing", answers="xoxooxoxox", why="You picked <s>かなしい</s>."),
-    dict(written="困る", reading="こまる", accent=2, means="to be in trouble, not know what to do", answers="oxxoooxoxx", why="You said you guessed."),
-    dict(written="意図", reading="いと", accent=1, means="intention; purpose", answers="xxoxoxxoxx", why="You said you didn't know."),
-    dict(written="慣れる", reading="なれる", accent=2, means="to get used to", answers="oxoox", why="You picked <s>to get tired, to tire</s>."),
+    dict(written="悔しい", reading="くやしい", accent=3, means="frustrating, bitterly disappointing", answers="oxooxoxoxo", why="You picked <s>かなしい</s>."),
+    dict(written="困る", reading="こまる", accent=2, means="to be in trouble, not know what to do", answers="xoooxoxxxo", why="You said you guessed."),
+    dict(written="意図", reading="いと", accent=1, means="intention; purpose", answers="xoxoxxoxxo", why="You said you didn't know."),
+    dict(written="慣れる", reading="なれる", accent=2, means="to get used to", answers="oxooxo", why="You picked <s>to get tired, to tire</s>."),
 ]
 LAST_MISSED = [("昨夜", "oxoxx"), ("企業", "xooxoxooox"), ("端", "ooxx"), ("貸す", "oxoooxxoxx"), ("届ける", "xoxox"), ("遠慮", "oxx")]
 FADING = [("関係", "ooooxooooo"), ("覚える", "oooxoooooo"), ("準備", "oooooooo"), ("続ける", "oxooxooooo"), ("理由", "oooooxoooo"), ("比べる", "ooxoo"),
@@ -62,22 +62,37 @@ FIRST_WORDS = [
 ]
 SENTENCE = "洞窟の奥に、古い結界がある。"
 DATE = "Monday 28 December"
-WAIT = "Each shows its reading and meaning once you have answered it."
+WAIT = "Each opens, with its reading and meaning, once you have answered it."
 
 covered = lambda rows: cards([dict(written=w, answers=a) for w, a in rows], covered=True)
-known = lambda words, grammar, sentences: [
-    ("Words known", words), ("Grammar known", grammar), ("Sentences fully known", sentences)]
 link_to = lambda n: f'<a href="#">{n}</a>'
 
 
-def today(rows, current, standing, columns, own, keys, after="", phone=True, tomorrow=""):
+def stands(words: tuple[int, int], grammar: tuple[int, int], back=None, new=None):
+    """How many are known and how many are fading, and what the day has moved."""
+    linked = lambda n: link_to(f"{n:,}")
+    moved = [("back today", None, *map(str, back)), ("new today", None, *map(str, new))] if back else []
+    return tally([("Known", "held", linked(words[0]), linked(grammar[0])), *moved, ("Fading", "fading", linked(words[1]), linked(grammar[1]))])
+
+
+MORNING = stands((238, 1100), (9, 17))
+EVENING = stands((436, 934), (12, 14), back=(188, 3), new=(10, 0))
+
+
+def own(added: int, waiting: int):
+    if added == 0:
+        return stack(text("Met a word in a game, a song or a book?"), link("Add a word"), gap="tight")
+    return stack(text(f"You have added {link_to(added)} words. {waiting} of them wait for the next days."), link("Add a word"), gap="tight")
+
+
+def today(rows, current, standing, own, keys, after="", phone=True, tomorrow=""):
     done = [text("Done for today.", "lead", "bold")] if current is None else []
     return band("Today", DATE) + content(
         stack(
             steps(rows, current),
             *done,
             *([] if phone else [f"<div>{keys}</div>"]),
-            tally(columns, standing),
+            standing,
             *([text(tomorrow)] if tomorrow else []),
             own,
             after,
@@ -89,17 +104,13 @@ def today(rows, current, standing, columns, own, keys, after="", phone=True, tom
 def full(phone, open="New"):
     rows = [
         dict(name="Lessons", amount=3, unit="lessons"),
-        dict(name="Reviews", amount=200, unit="cards", said="812 more wait for the next days."),
+        dict(name="Reviews", amount=200, unit="cards"),
         dict(name="New", amount=10, unit="items"),
         dict(name="Reading", amount=191, unit="words", lists=False),
     ]
     for row in rows:
         row["open"] = not phone and row["name"] == open
-    return today(rows, 0, known([link_to(238)], [link_to(9)], ["489"]), [""], OWN(5), key("Continue", "Enter"), first_of("New today", NEW, 10) if phone else "", phone)
-
-
-OWN = lambda n: stack(
-    text(f'{link_to(n)} words you added are still to come, three a day.') if n else text("Met a word in a game, a song or a book?"), link("Add a word"), gap="tight")
+    return today(rows, 0, MORNING, own(23, 2), key("Continue", "Enter"), first_of("New today", NEW, 10) if phone else "", phone)
 
 
 SHOWN_ON_A_PHONE = 3
@@ -118,7 +129,7 @@ def after_reviews():
         dict(name="Reading", amount=191, unit="words", lists=False,
              said="It starts: へえそうなんですね！でもゲームって目が疲れませんか？"),
     ]
-    return today(rows, 3, known([link_to(403), "+165"], [link_to(12), "+3"], ["999", "+510"]), ["Now", "Today"], OWN(2), key("Continue", "Enter"),
+    return today(rows, 3, EVENING, own(23, 2), key("Continue", "Enter"),
                  first_of("Missed today", MISSED, 31))
 
 
@@ -131,9 +142,9 @@ def finished(phone):
     ]
     if not phone:
         rows[1]["said"] = '<a href="#" aria-current="true" style="padding: 0 0.3em; background: var(--ink); color: var(--paper); text-decoration: none">31</a> of them missed.'
-    return today(rows, None, known([link_to(403), "+165"], [link_to(12), "+3"], ["999", "+510"]), ["Now", "Today"], OWN(2), key("Read more"),
+    return today(rows, None, EVENING, own(23, 2), key("Read more"),
                  first_of("Missed today", MISSED, 31) if phone else "", phone,
-                 tomorrow="Tomorrow: 200 reviews and 10 new. 643 more wait after them.")
+                 tomorrow="Tomorrow: 200 reviews and 10 new.")
 
 
 def beginner():
@@ -142,7 +153,7 @@ def beginner():
         dict(name="New", amount=10, unit="items"),
         dict(name="Reading", amount=104, unit="words", lists=False),
     ]
-    return today(rows, 0, known([link_to(13)], [link_to(3)], ["212"]), [""], OWN(0), key("Continue", "Enter"), first_of("New today", FIRST_WORDS, 10))
+    return today(rows, 0, stands((5, 12), (1, 2)), own(0, 0), key("Continue", "Enter"), first_of("New today", FIRST_WORDS, 10))
 
 
 def waiting_reviews():
@@ -162,11 +173,15 @@ def missed_today():
 
 
 def words_added():
-    met = ("洞窟の奥に、古い結界がある。<br>The game I'm playing",) * 2 + ("No sentence",)
-    waiting = [{**card, "note": None, "why": where} for card, where in zip(ADDED, met, strict=True)]
-    waiting += [dict(written="儚い", reading="はかない", means="fleeting, short-lived", why="A song")]
-    return band("Words you added", "5 to come") + content(
-        stack(text("Three a day, first among your new words, in this order."), cards(waiting)), actions=key("Back"))
+    coming = [dict(written="儚い", reading="はかない", means="fleeting, short-lived", why="A song"),
+              dict(written="鎧", reading="よろい", means="armor", why="No sentence")]
+    met = [
+        dict(written="洞窟", reading="どうくつ", means="cave; cavern", answers="xo", why="洞窟の奥に、古い結界がある。<br>The game I'm playing"),
+        dict(written="結界", reading="けっかい", means="barrier; mystical barrier", answers="o", why="洞窟の奥に、古い結界がある。<br>The game I'm playing"),
+    ]
+    return band("Words you added", "23") + content(
+        stack(text("Three a day come first among your new words, in this order."),
+              fold("To come", "2", cards(coming)), fold("Learned", "21", cards(met)), wide=True), actions=key("Back"))
 
 
 said = lambda reading: japanese(reading, "title")
@@ -193,23 +208,25 @@ MEANINGS = ["(fixing) boundaries for religious practices", "prohibition (of item
 
 def chosen(phone):
     """The word's page once Learn this is pressed: that is all it takes, and the rest is there to change."""
-    entry = stack(
-        stack(japanese("結界", "word"), text(said("けっかい")), text("barrier; mystical barrier", "title"), gap="tight"),
-        stack(text("It comes tomorrow, first among your new words."), link("Don't learn this"), gap="tight"),
-        stack(label("Your sentence"), passage("洞窟の奥に、古い", "結界", "がある。"), gap="tight"))
-    rest = stack(choice("What it means there", MEANINGS, 3), field("Where it is from, if you like", "The game I'm playing"))
-    return band("Word") + content(stack(entry, rest) if phone else beside(entry, rest), actions=key("Back", "Esc"))
+    word = stack(
+        stack(japanese("結界", "word"), text(said("けっかい")), gap="tight"),
+        stack(text("It comes tomorrow, first among your new words."), link("Don't learn this"), gap="tight"))
+    meaning = choice("What it means there", [*MEANINGS, "Not sure"], 3)
+    met = stack(stack(label("Your sentence"), passage("洞窟の奥に、古い", "結界", "がある。"), gap="tight"),
+                field("Where it is from, if you like", "The game I'm playing"))
+    inside = stack(word, meaning, met) if phone else beside(stack(word, met), meaning)
+    return band("Word") + content(inside, actions=key("Back", "Esc"))
 
 
 def asked():
     return band("New", "8 left", progress=60) + content(
-        stack(text("How is this read? Type it."), japanese("結界", "word"), answer_box("How it is read", "けっかい"), gap="loose"),
+        stack(text("What does it mean, and how is it read? Answer in your head first, then type how it is read."), japanese("結界", "word"), answer_box("How it is read", "けっかい"), gap="loose"),
         actions=key("Check", "Enter") + key("I don't know", quiet=True))
 
 
 def answered():
     return band("New", "8 left", progress=60) + content(
-        stack(verdict(True, "Right. Did you have the meaning too?"),
+        stack(verdict(True, "Read right. Pass if you had the meaning too."),
               stack(japanese("結界", "word"), text(said("けっかい")), text("barrier; mystical barrier", "title"), gap="tight"),
               stack(passage("洞窟の奥に、古い", "結界", "がある。"), text("The game I'm playing", "small"), gap="tight"), gap="loose"),
         actions=key("Pass", "P") + key("Fail", "F", quiet=True))

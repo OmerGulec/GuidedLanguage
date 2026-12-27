@@ -31,7 +31,7 @@ ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr))
 ul.covered { grid-template-columns: repeat(auto-fill, minmax(9.2rem, 1fr)) }
 .covered .answers { font-size: 0.7rem }
 li { display: flex }
-li > a { display: flex; flex-direction: column; box-sizing: border-box; width: 100%; padding: var(--space-3);
+li > * { display: flex; flex-direction: column; box-sizing: border-box; width: 100%; padding: var(--space-3);
   border: var(--rule-hair) solid var(--ink); color: var(--ink); text-decoration: none }
 .read { min-height: 1.5em; font-family: var(--mincho); font-size: var(--type-label); line-height: 1.5 }
 .read:empty { display: none }
@@ -49,7 +49,7 @@ li > a { display: flex; flex-direction: column; box-sizing: border-box; width: 1
 .note { font-size: var(--type-label); font-variant-caps: all-small-caps; letter-spacing: var(--tracking-label) }
 [lang=ja] { font-family: var(--mincho) }
 @media (max-width: 640px) { .written { font-size: 1.9rem } .covered .written { font-size: 1.35rem }
-  .covered li > a { padding: var(--space-2) } .covered .answers { letter-spacing: 0.04em } }
+  .covered li > * { padding: var(--space-2) } .covered .answers { letter-spacing: 0.04em } }
 """
 
 
@@ -163,19 +163,19 @@ def steps(rows: list[dict], current: int | None) -> str:
     return f'<ol data-c="Steps">{"".join(out)}</ol>'
 
 
-def tally(columns: list[str], rows: list[tuple[str, list[str]]]) -> str:
-    head = "".join(f"<th>{c}</th>" for c in columns)
-    body = "".join(
-        f'<tr><th style="white-space: normal; line-height: 1.25">{name}</th>{"".join(f"<td>{c}</td>" for c in cells)}</tr>'
-        for name, cells in rows
-    )
-    heads = f"<thead><tr><td></td>{head}</tr></thead>" if any(columns) else ""
-    return f'<table data-c="Tally">{heads}<tbody>{body}</tbody></table>'
-
-
 def mark(standing: str | None) -> str:
     sign = {"held": "○", "fading": "△", "missed": "×", None: ""}[standing]
     return f'<span data-c="Mark" class="{standing or ""}">{sign}</span>'
+
+
+def tally(rows: list[tuple[str, str | None, str, str]]) -> str:
+    """Words beside grammar, as the Dictionary's front has them: a name, its mark, and the two
+    amounts; a row without a mark is part of the one above it."""
+    body = "".join(
+        f'<tr><th class="{"" if standing else "part"}">{mark(standing) if standing else ""}{name}</th><td>{words}</td><td>{grammar}</td></tr>'
+        for name, standing, words, grammar in rows
+    )
+    return f'<table data-c="Tally"><thead><tr><td></td><th>Words</th><th>Grammar</th></tr></thead><tbody>{body}</tbody></table>'
 
 
 MORA = re.compile(r".[ゃゅょぁぃぅぇぉ]?")
@@ -217,7 +217,9 @@ def cards(shown: list[dict], covered: bool = False) -> str:
         foot = (answers(card["answers"]) if card.get("answers") else "") + (f'<span class="note">{card["note"]}</span>' if card.get("note") else "")
         if foot:
             parts.append(f'<span class="foot">{foot}</span>')
-        out.append(f'<li><a href="#">{"".join(parts)}</a></li>')
+        # What is not answered yet opens nothing: its page has the answer.
+        opened = ("<div>", "</div>") if covered else ('<a href="#">', "</a>")
+        out.append(f"<li>{opened[0]}{''.join(parts)}{opened[1]}</li>")
     return f'<ul data-c="Cards" class="{"covered" if covered else ""}">{"".join(out)}</ul>'
 
 

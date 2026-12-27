@@ -6,6 +6,8 @@ Where things stand, for whoever picks up the work next. Decisions are in `docs/d
 
 **28 December 2026: two things from the owner's first use of the Dictionary** ("other than that, it looks good"). Closing a part of a list no longer makes the page jump, and the buttons whose effect can't be seen say what they do, in the Dictionary and in the Library (`docs/dictionary.md`, `docs/reading.md`). For the owner's PC: pull, `npm run build` in `web/`, start the server again; no `npm ci`, no pack to build.
 
+**28 December 2026: a fuller Today and adding any word, drawn and not agreed** (`docs/today.md`). The owner judges the pictures; nothing of it is built before their yes.
+
 **Built on 27 December, in the evening: a word is typed before it goes away for long** (`docs/typing.md`; the owner's yes: "lets get a move on"). No word is away for more than two months until it was typed into its sentence and read right after, nor ever for more than a year. 4,030 words have a sentence for it.
 - **On the owner's PC:** copy `data/users.sqlite` first, then pull, in `web/` `npm ci` (wanakana is new, which turns Latin letters into kana) and `npm run build`, and start the server again. No pack to build, and no history is changed: the answers it holds keep the dates they set.
 - **Nothing more to do for eight weeks,** as simulated for a learner of the owner's size; about 60 more reviews a day in the tenth week and 40 in the eleventh, then up to 40 more, mostly 10 to 25.
