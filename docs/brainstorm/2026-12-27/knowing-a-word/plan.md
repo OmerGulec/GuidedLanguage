@@ -2,7 +2,7 @@
 
 A plan of 27 December 2026. Nothing is built.
 
-**Is typing the word the right test? No, not to decide whether you know it.** You're learning to read. If you can't type 用意, that says little about whether you'll understand it on a page. What tests that is a new sentence, where you say what the word means before you see any answer. Typing the word answers your other doubt, "unsure if i could output it". So it stays as a second question, one that can't hold a word back.
+**Is typing the word the right test? No, not to decide whether you know it.** You're learning to read, and not being able to type 用意 says little about whether you'll understand it on a page. A new sentence tests that: you say what the word means there before you see any answer. Typing the word answers your other doubt, "unsure if i could output it", so it stays as a second question that can't hold a word back.
 
 **The trouble.** You know 用意 when you see it, and say so. That's honest. After five of those it goes away for 16 months, always asked alone and with choices, and from its English only once, around day five.
 
@@ -16,12 +16,12 @@ A plan of 27 December 2026. Nothing is built.
    - "The sentence lost me": no mark, another sentence.
 3. **Not sure.** You can press it after a right answer when a long wait comes next. It's still a pass. The word comes back in a month, with the check.
 4. **What fails a word.** Missing it in a review, the check included, and "I didn't get this" while reading, due or not. It's back within days and has to earn the long wait again. Reading past a word counts for nothing.
-5. **Several meanings.** Each one you'd often meet is learned like a word of its own, in sentences that use it. It starts once the one before has passed its check, or when you press **Not this meaning** while reading, which fails nothing. They take two of a day's new words at most.
+5. **Several meanings.** Each one you'd often meet is learned like a word of its own, in sentences that use it. It starts once the one before has passed its check, or when you press **Not this meaning** while reading, which fails nothing. Two a day at most, out of the day's new words.
 6. **Can you output it?** A month after a passed check you type the word itself into another sentence, from its English. This never fails a word and never moves its date.
    - Any spelling is fine, and so is a wrong ending. But 割れた (it broke) for 割った (I broke it) is another word.
    - Any other word gets one more try: "That works too, I'm after another one: よ…"
 7. **Mix-ups.** When you give one word you know for another, both are asked a week later, each where only that one fits. Three tries at most, and nothing is failed.
-8. **What the app knows about you.** On the You page: what you can read, what you can also type, what you doubted, your mix-ups, and how often the app was right ("Of 100 words I said you'd know, you knew 88"). A reset beside each.
+8. **What the app knows about you.** On the You page: what you can read, what you can also type, your doubts, your mix-ups, and "Of 100 words I said you'd know, you knew 88". A reset beside each.
 
 Words you already hold keep their dates and get the check when they come up. Those away for more than a year move up, a few a day.
 
@@ -46,15 +46,15 @@ A month after the check: "The car is ready." 車は＿＿してあります。 Y
 
 1,400 words and 8 new a day come to 70 to 165 reviews a day over two years, once your pile is gone. The check adds up to 15, typing the word another 10 to 25. (The app's own scheduler, a simulated learner.)
 
-## What each reader changed
+## Where the readers did better than us
 
-- **The inventor:** Not sure, a year at most, each meaning on its own, the record of how often the app was right. Aiming above 90% for common words is dropped, since reading brings those back anyway.
-- **The breaker:** the second try, 割れた, and held words keeping their dates. In one way of reading our page, hundreds of questions fell on one day.
-- **The sceptic:** understanding a new sentence decides, not typing the word. The inventor had the same doubt.
+- **The inventor:** Not sure, a year at most, each meaning on its own, the record in rule 8. We dropped aiming above 90% for common words, since reading brings those back.
+- **The breaker:** the second try, 割れた, and held words keeping their dates (read another way, our page put hundreds of questions on one day).
+- **The sceptic:** a new sentence decides, not typing the word. The inventor doubted that too.
 
 ## Still open
 
 - **Yours:** whether typing the word stays at all. Our pick: yes, as in rule 6.
-- The check came last, so the breaker hasn't tried it. Two weak spots: in about 6 of 30 real sentences the rest gave the word away, and "Same idea?" trusts you.
+- The breaker hasn't tried the check, which came last. In about 6 of 30 real sentences the rest gave the word away, and "Same idea?" trusts you.
 - Two months, one month and a year are guesses. No study tested this for Japanese.
 - To make ahead of time: which meanings are common, and sentences marked for them.
