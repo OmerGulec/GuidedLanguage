@@ -641,6 +641,10 @@ READINGS by rule: つどめ、づとめ.
 3 娘の[つとめ]は従うことにある。 | The duty of a daughter is in obedience.
 4 彼女の[務め]は子供たちの世話をすることであった。 | Her duty was to look after the children.
 5 彼は健康を犠牲にしても自分の[務め]を果たした。 | He did his duty at the cost of his health.
+6 母は[勤め]の帰りに買い物をします。 | My mother does her usual shopping on her way home from work.
+7 万一[勤め]をやめたら、どうしますか。 | If you were to quit your job, what would you do?
+8 私は毎日[勤め]に出ます。 | I go to work every day.
+9 家事をするより[勤め]に出たほうが楽だ。 | It's easier for me to have a job than to do housework.
 
 ## 汚染 (おせん): pollution; contamination
 READINGS by rule: かんせん、おぜん.

@@ -1,12 +1,5 @@
-{"kanji": {
-"釈": {"means": "to explain", "word": "解釈", "reading": "かいしゃく", "word_means": "interpretation"},
-"刷": {"means": "to print", "word": "印刷", "reading": "いんさつ", "word_means": "printing"},
-"拡": {"means": "to spread, to widen", "word": "拡大", "reading": "かくだい", "word_means": "expansion, enlargement"},
-"剤": {"means": "agent, chemical mixture", "word": "洗剤", "reading": "せんざい", "word_means": "detergent"},
-"党": {"means": "party, faction", "word": "党", "reading": "とう", "word_means": "political party"},
-"塀": {"means": "wall around a yard", "word": "塀", "reading": "へい", "word_means": "wall, fence"}},
-"words": [
-{"word": "鬼", "hook": "鬼 (おに) はそと! At the end of winter children throw beans and shout it: demons out!", "shown": 1, "asked": null, "wrong": ["神", "幽霊", "天使"], "left_out": "Every sentence listed is 鬼滅 (きめつ), from the title Demon Slayer: none has the word 鬼 (おに) itself.", "wrong_readings": ["かみ", "あに", "たましい"]},
+{"kanji": {"釈": {"means": "to explain", "word": "解釈", "reading": "かいしゃく", "word_means": "interpretation"}, "刷": {"means": "to print", "word": "印刷", "reading": "いんさつ", "word_means": "printing"}, "拡": {"means": "to spread, to widen", "word": "拡大", "reading": "かくだい", "word_means": "expansion, enlargement"}, "剤": {"means": "agent, chemical mixture", "word": "洗剤", "reading": "せんざい", "word_means": "detergent"}, "党": {"means": "party, faction", "word": "党", "reading": "とう", "word_means": "political party"}, "塀": {"means": "wall around a yard", "word": "塀", "reading": "へい", "word_means": "wall, fence"}}, "words": [
+{"word": "鬼", "means": "oni, demon with horns; the one who is 'it' in tag", "hook": "Late in winter children throw beans and shout 鬼は外 (おにはそと): demons, out!", "shown": 6, "asked": 7, "wrong": ["幽霊", "天使", "魔女"], "wrong_readings": ["かみ", "りゅう", "てんぐ"]},
 {"word": "苦", "means": "hardship, a pain to do (mostly in set phrases: 苦にならない)", "hook": "苦しい (くるしい), painful, without its tail: 苦 (く).", "shown": 2, "asked": null, "wrong": ["楽", "損", "罰"], "wrong_readings": ["ろう", "にが", "つう"]},
 {"word": "屋上", "hook": "On top, 上 (じょう), of the building, 屋 (おく): 屋上 (おくじょう), the flat roof where anime schoolkids eat lunch.", "shown": 3, "asked": 1, "wrong": ["庭", "窓", "公園"], "wrong_readings": ["やじょう", "おくうえ", "やうえ"]},
 {"word": "埋まる", "means": "to be buried; to be filled, taken (seats)", "hook": "It snowed on the horse, 馬 (うま), all night: 埋まる (うまる), it gets buried.", "shown": 1, "asked": 5, "mixed": [{"word": "埋める", "reading": "うめる", "means": "to bury; to fill in", "apart": "You 埋める a thing in the ground; then it 埋まっている, lies buried."}], "wrong": ["埋める", "空く", "壊れる"], "answer": "埋まって", "forms": ["埋めて", "空いて", "壊れて"], "why": {"埋めて": "That is somebody burying the benches. Seats that are taken 埋まっている."}, "wrong_means": {"空く": "to become free, vacant"}, "wrong_readings": ["つまる", "しまる", "そまる"]},

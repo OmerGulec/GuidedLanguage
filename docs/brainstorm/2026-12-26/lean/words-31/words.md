@@ -32,6 +32,11 @@ READINGS by rule: none.
 3 [鬼]滅もやっていましたね | Demon Slayer was on too, wasn't it?
 4 子どもが[鬼]滅のしたくて買ったんです。 | I bought it because my kids wanted to play the Demon Slayer one.
 5 [鬼]滅とか、全然わからないです。 | Demon Slayer and so on, I don't know the first thing about them.
+6 森に行くなら、人食い[鬼]に気をつけてください！ | If you go into the forest, watch out for the man-eating ogres!
+7 この世に[鬼]はいない。 | There are no demons in this world.
+8 [鬼]たちが総出で獲物を捕まえに出た。 | The demons came out all at once to capture their prey.
+9 次は僕が[鬼]になりたい！ | I want to be it next time!
+10 [鬼]が1人で他が4人ですか？ | So one person is "it" and there are four others?
 
 ## 苦 (く): pain; anguish; suffering; distress
 READINGS by rule: ぐ.

@@ -1,19 +1,4 @@
-{
-"kanji": {
-"笛": {"means": "flute, whistle", "word": "口笛", "reading": "くちぶえ", "word_means": "whistling"},
-"旗": {"means": "flag", "word": "国旗", "reading": "こっき", "word_means": "national flag"},
-"築": {"means": "to build", "word": "建築", "reading": "けんちく", "word_means": "architecture"},
-"罹": {"means": "to catch an illness", "word": "罹る", "reading": "かかる", "word_means": "to catch (an illness)"},
-"航": {"means": "to sail, to fly", "word": "航空券", "reading": "こうくうけん", "word_means": "plane ticket"},
-"枠": {"means": "frame", "word": "窓枠", "reading": "まどわく", "word_means": "window frame"},
-"刈": {"means": "to mow, to clip", "word": "草刈り", "reading": "くさかり", "word_means": "mowing the grass"},
-"札": {"means": "tag; banknote", "word": "改札", "reading": "かいさつ", "word_means": "ticket gate"},
-"奨": {"means": "to encourage", "word": "奨学金", "reading": "しょうがくきん", "word_means": "scholarship"},
-"貨": {"means": "money; goods", "word": "通貨", "reading": "つうか", "word_means": "currency"},
-"胡": {"means": "foreign (from west of old China)", "word": "胡麻", "reading": "ごま", "word_means": "sesame"},
-"椒": {"means": "hot spice", "word": "山椒", "reading": "さんしょう", "word_means": "Japanese pepper"}
-},
-"words": [
+{"kanji": {"笛": {"means": "flute, whistle", "word": "口笛", "reading": "くちぶえ", "word_means": "whistling"}, "旗": {"means": "flag", "word": "国旗", "reading": "こっき", "word_means": "national flag"}, "築": {"means": "to build", "word": "建築", "reading": "けんちく", "word_means": "architecture"}, "罹": {"means": "to catch an illness", "word": "罹る", "reading": "かかる", "word_means": "to catch (an illness)"}, "航": {"means": "to sail, to fly", "word": "航空券", "reading": "こうくうけん", "word_means": "plane ticket"}, "枠": {"means": "frame", "word": "窓枠", "reading": "まどわく", "word_means": "window frame"}, "刈": {"means": "to mow, to clip", "word": "草刈り", "reading": "くさかり", "word_means": "mowing the grass"}, "札": {"means": "tag; banknote", "word": "改札", "reading": "かいさつ", "word_means": "ticket gate"}, "奨": {"means": "to encourage", "word": "奨学金", "reading": "しょうがくきん", "word_means": "scholarship"}, "貨": {"means": "money; goods", "word": "通貨", "reading": "つうか", "word_means": "currency"}, "胡": {"means": "foreign (from west of old China)", "word": "胡麻", "reading": "ごま", "word_means": "sesame"}, "椒": {"means": "hot spice", "word": "山椒", "reading": "さんしょう", "word_means": "Japanese pepper"}}, "words": [
 {"word": "笛", "means": "flute, whistle", "hook": "口笛 (くちぶえ) needs only your mouth, 口 (くち); for a 笛 (ふえ) you want a bamboo pipe as well.", "shown": 4, "asked": 5, "wrong": ["太鼓", "鐘", "琴"], "wrong_readings": ["ふし", "こえ", "こと"], "wrong_means": {"琴": "koto (a long harp)"}},
 {"word": "旗", "hook": "はたはた, はたはた, it goes in the wind: the 旗 (はた), a flag.", "shown": 4, "asked": 2, "wrong": ["看板", "傘", "布"], "wrong_readings": ["はだ", "ふた", "ふだ"]},
 {"word": "活気", "means": "energy, liveliness", "hook": "活 (かつ) is life, as in 生活 (せいかつ), 気 (き) the mood: a market full of 活気 (かっき).", "shown": 2, "asked": 1, "wrong": ["不安", "希望", "自信"], "wrong_readings": ["かつき", "かっけ", "かつけ"]},
@@ -41,7 +26,7 @@
 {"word": "勘", "means": "intuition, a hunch", "hook": "感じる (かんじる) is to feel: your 勘 (かん) feels the answer before you know it.", "shown": 1, "asked": 2, "wrong": ["記憶", "計算", "答え"], "wrong_readings": ["きん", "けん", "こん"]},
 {"word": "連想", "means": "association (one thing reminding you of another)", "hook": "One thought 連れる (つれる), brings along, the next: beach, ice cream, stomach ache. 連想 (れんそう)!", "shown": 3, "asked": 2, "mixed": [{"word": "想像", "reading": "そうぞう", "means": "imagination", "apart": "想像 is picturing a thing in your head; 連想 is one thing making you think of another."}, {"word": "予想", "reading": "よそう", "means": "expectation, forecast", "apart": "予想 is what you think will happen; 連想 is what a thing reminds you of."}], "wrong": ["期待", "準備", "計画"], "wrong_readings": ["れんぞう", "りんそう", "りんぞう"], "wrong_means": {"期待": "expectation, hope"}},
 {"word": "例外", "hook": "例 (れい) is an example, 外 (がい) is outside: 例外 (れいがい), the case that stays outside the rule.", "shown": 3, "asked": 4, "wrong": ["目的", "理由", "一部"], "wrong_means": {"一部": "a part"}, "wrong_readings": ["れいかい", "れつがい", "れつかい"]},
-{"word": "勤め", "left_out": "Every sentence has 務め (つとめ), duty; 勤め is another word, one's job at a company, and no sentence shows it.", "means": "one's job (at a company)", "hook": "勤める (つとめる) is to work for a company: 勤め (つとめ) is the job you go to.", "shown": 2, "asked": null, "wrong": ["趣味", "夢", "休み"], "wrong_readings": ["まとめ", "すすめ", "おさめ"]},
+{"word": "勤め", "means": "one's job (at a company or an office)", "hook": "勤める (つとめる) is to work for a company: 勤め (つとめ) is the job you go in to every day.", "shown": 6, "asked": 7, "wrong": ["学校", "部活", "習い事"], "mixed": [{"word": "務め", "reading": "つとめ", "means": "duty", "apart": "Same sound: 務め is a duty, as a parent's; 勤め is the job you are paid for."}], "wrong_readings": ["まとめ", "もとめ", "はじめ"]},
 {"word": "汚染", "hook": "汚い (きたない), dirty, and 染まる (そまる), to be dyed: 汚染 (おせん), dirt that has soaked in.", "shown": 5, "asked": 4, "wrong": ["戦争", "産業", "科学"], "wrong_readings": ["おぜん", "よせん", "よぜん"]},
 {"word": "奨学金", "means": "scholarship, money for study", "hook": "Money, お金 (おかね), for 学生 (がくせい), students: 奨学金 (しょうがくきん). In Japan it's often a loan, mind.", "shown": 3, "asked": 1, "wrong": ["給料", "賞金", "年金"], "wrong_readings": ["しょがくきん", "しょうかくきん", "しょかくきん"]},
 {"word": "硬貨", "hook": "硬い (かたい) is hard: 硬貨 (こうか) is hard cash that you can't fold.", "shown": 5, "asked": 3, "wrong": ["財布", "鍵", "切符"], "wrong_readings": ["こか", "こうが", "こが"]},
@@ -55,5 +40,4 @@
 {"word": "婚約", "means": "engagement (to marry)", "hook": "結婚 (けっこん), marriage, and 約束 (やくそく), a promise: 婚約 (こんやく), the promise to marry.", "shown": 2, "asked": 3, "wrong": ["結婚", "離婚", "引退"], "wrong_readings": ["きんやく", "こんかく", "きんかく"]},
 {"word": "自己", "means": "self, one's own (formal; often in compounds)", "hook": "自己紹介 (じこしょうかい) is telling the class who you are: 自己 (じこ) is the self.", "shown": 6, "asked": 8, "mixed": [{"word": "自分", "reading": "じぶん", "means": "oneself", "apart": "自分 is the everyday word; 自己 is stiff, and mostly the first half of a longer word: 自己紹介."}], "wrong": ["他人", "家族", "国家"], "wrong_readings": ["じき", "しこ", "しき"]},
 {"word": "減少", "hook": "減る (へる), to shrink, and 少ない (すくない), few: 減少 (げんしょう), fewer and fewer.", "shown": 4, "asked": 6, "wrong": ["増加", "安定", "回復"], "wrong_readings": ["けんしょう", "げんじょう", "けんじょう"], "wrong_means": {"回復": "recovery"}}
-]
-}
+]}
