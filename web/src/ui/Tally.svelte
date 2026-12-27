@@ -9,7 +9,7 @@
 
 	interface Row {
 		name: string;
-		/** Whose mark is said before the name; none for a sum. */
+		/** Whose mark is said before the name, set in under the sum it is part of; none for a sum. */
 		standing?: Standing;
 		counts: Count[];
 	}
@@ -44,7 +44,7 @@
 		<tbody>
 			{#each rows as row (row.name)}
 				<tr>
-					<th scope="row">
+					<th scope="row" class:part={row.standing !== undefined}>
 						{#if row.standing !== undefined}<Mark standing={row.standing} />{/if}{row.name}
 					</th>
 					{#each row.counts as count (count.href)}
@@ -100,6 +100,11 @@
 	tbody th {
 		font-size: var(--type-label);
 		white-space: nowrap;
+	}
+
+	/* A row with a mark is part of the sum above it. */
+	.part {
+		padding-left: var(--space-4);
 	}
 
 	tbody td {

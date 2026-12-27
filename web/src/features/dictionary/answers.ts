@@ -58,7 +58,7 @@ type Next =
 	| { when: 'days'; days: number };
 
 interface Item {
-	/** Answers to the questions this app asks, elsewhere or here. */
+	/** Of its last answers, up to `LAST_ANSWERS`, to the questions this app asks, elsewhere or here. */
 	asked: number;
 	missed: number;
 	/** The day of the last of them. */

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Link from './Link.svelte';
+
 	interface Props {
 		label: string;
 		/** What may be typed, said while nothing is. */
@@ -9,19 +11,30 @@
 	let { label, hint, value = $bindable() }: Props = $props();
 </script>
 
-<label>
-	<span>{label}</span>
-	<input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" bind:value />
-	{#if value === ''}<small>{hint}</small>{/if}
-</label>
+<div>
+	<label>
+		<span>{label}</span>
+		<input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" bind:value />
+	</label>
+	{#if value === ''}
+		<small>{hint}</small>
+	{:else}
+		<Link onpress={() => (value = '')}>Clear</Link>
+	{/if}
+</div>
 
 <style>
+	div,
 	label {
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-1);
 		width: 100%;
 		max-width: 34rem;
+	}
+
+	div {
+		align-items: flex-start;
 	}
 
 	span {
@@ -42,6 +55,11 @@
 		color: var(--ink);
 		font-family: var(--serif);
 		font-size: var(--type-lead);
+	}
+
+	/* Clear is said in words, the same in every browser. */
+	input::-webkit-search-cancel-button {
+		display: none;
 	}
 
 	input:focus-visible {

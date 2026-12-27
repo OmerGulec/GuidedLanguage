@@ -9,7 +9,7 @@ Status: proposed, 27 December 2026. Drawn (`docs/brainstorm/2026-12-27/dictionar
 1. **The front:** a search box and one table, Words beside Grammar. Learned, and of it Known ○, Fading △ and Missed last time ×; then To come. Every number opens its list, and the names of the columns open everything. The table reads the same with ten words as with 1,400. Under it, what is missed most, once anything was missed three of its last ten times.
 2. **Grammar:** all of it in the order it is taught, in its sections, with "lesson next" on the lessons that come up next. On a phone only the section with those starts open.
 3. **Words:** the most common first, in parts: 500, 1,000, 2,000, 5,000 and, for words met past the course's 5,000, a last one. Fading starts each part with those most likely forgotten. To come is in the order New brings them, the next day's marked.
-4. **Missed most:** the 50 items, words and grammar together, with the most misses among their last ten answers, so one that is learned leaves the list.
+4. **Missed most:** the 50 items, words and grammar together, with the most misses among their last ten answers, the latest asked first among equals, so one that is learned leaves the list. A word's page counts the same ten: "Missed 6 of the last 10 times", or "3 of 7" before there are ten.
 5. **Search** as the learner types, in this order:
    - Japanese: a word or a form written or read exactly so; then what an inflected word is made of (手伝ってもらった is 手伝う, てもらう and た), every candidate where kana fits more than one; then the words it is part of, such as those with one kanji.
    - Latin letters: English that is a word's whole meaning, or a grammar point's name; then the reading they spell (`taberu`); then English that is part of a meaning.
@@ -33,7 +33,7 @@ The best of the cards for its first rung (`recognize` in any spelling, `sentence
 | Not met | To come, if among the 5,000 | New brings it |
 | Formation (11), which has no question | Known once its lesson has come up or it is marked | Nothing |
 | Nuance grammar (007) | By its own card, not by the value 1 it has in texts | As any other |
-| Background page (9 systems) | In the grammar list as "background", in no count | Nothing |
+| Background page (9 systems) | In the grammar list as "just to read", in no count | Nothing |
 | Ignored | Nowhere; the app has no way to ignore yet | |
 
 So the counts add up: Learned is Known, Fading and Missed; the course is 263 points, the 272 lessons less the 9 background pages. "Lesson next" is the first three of `lessons_waiting`, or else the next grammar New can offer; with neither, the section last learned from starts open.
@@ -55,7 +55,7 @@ They stay where the order is, in `content/ja/grammar/seed-order.txt`, and the se
 
 No new dependency, no pack to build, no new kind of event and none changed.
 
-- **Core, one addition:** `State` keeps each item's answers to the cards a goal asks: how many, how many missed, the last day, and the last ten. Those of an import count too, but not its typing and listening cards (46% of the answers of a made-up account like the owner's); and a lesson's fresh start does not clear them.
+- **Core, one addition:** `State` keeps each item's last ten answers to the cards a goal asks, and the day of the last. Those of an import count too, but not its typing and listening cards (46% of the answers of a made-up account like the owner's); and a lesson's fresh start does not clear them.
 - **Server,** `api/dictionary.py` and `store/`:
   - the counts, the lists by the table above, the most missed, an item's page with what comes next;
   - search: the analyser and the grammar rules (a hundredth of a second to load once warm) run on what was typed; then the step they do not make, from an analysed word to the dictionary's: exact spelling or reading first, then the base form against the pack's words. The pipeline's `Lexicon` cannot do it, since it needs JMdict's parts of speech, which the pack does not keep. A table of kana in Latin letters, and the meanings held in memory. No plan is made per key typed.

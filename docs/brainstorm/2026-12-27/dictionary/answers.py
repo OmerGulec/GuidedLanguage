@@ -117,12 +117,10 @@ def beginner(met: int) -> list[Event]:
 class Learner:
     def __init__(self, events: list[Event]):
         self.state = derive(events, SETTINGS)
-        self.asked, self.missed, self.last, self.answers = Counter(), Counter(), {}, defaultdict(list)
+        self.last, self.answers = {}, defaultdict(list)
         for e in sorted(events, key=lambda e: e.at):
             if isinstance(e.payload, Reviewed):
                 item = Card.parse(e.payload.card).items[0]
-                self.asked[item] += 1
-                self.missed[item] += not e.payload.passed
                 self.last[item] = (e.at, e.payload.passed)
                 self.answers[item].append(e.payload.passed)
         self.cards = {Card.parse(c).items[0]: h for c, h in self.state.cards.items() if Card.parse(c).rung in FIRST_RUNGS}
@@ -147,7 +145,7 @@ class Learner:
 
     def most_missed(self) -> list[str]:
         often = [i for i in self.answers if self.misses(i) >= FEWEST_MISSES]
-        return sorted(often, key=lambda i: (-self.misses(i), -self.missed[i], i))[:50]
+        return sorted(often, key=lambda i: (-self.misses(i), -self.last[i][0].timestamp()))[:50]
 
     def counts(self) -> dict:
         def tally(items, total):
@@ -260,7 +258,7 @@ def sentences(who: Learner, item: str, most: int = 3) -> list[dict]:
 
 def word_page(who: Learner, id: str) -> dict:
     at = who.last.get(id)
-    return {"kind": "word", "row": word_row(who, id), "item": word_view(library, id).model_dump(mode="json"), "asked": who.asked[id], "missed": who.missed[id],
+    return {"kind": "word", "row": word_row(who, id), "item": word_view(library, id).model_dump(mode="json"), "asked": len(who.answers[id][-LAST_ANSWERS:]), "missed": who.misses(id),
             "last": at and at[0].date().isoformat(), "next": coming(who, id), "unmet": None if who.status(id) != "to come" else "learnable", "examples": sentences(who, id)}
 
 
@@ -301,7 +299,7 @@ def grammar_page(who: Learner, id: str) -> dict:
     same = [g for g in order if g != id and head.form and lessons[g].header.form == head.form]
     met = [g for g in same if who.status(g) != "to come"]
     at = who.last.get(id)
-    return {"kind": "grammar", "row": grammar_row(who, id), "item": lesson(who, id), "asked": who.asked[id], "missed": who.missed[id],
+    return {"kind": "grammar", "row": grammar_row(who, id), "item": lesson(who, id), "asked": len(who.answers[id][-LAST_ANSWERS:]), "missed": who.misses(id),
             "last": at and at[0].date().isoformat(), "next": coming(who, id), "examples": sentences(who, id),
             "after": [grammar_row(who, g) for g in lessons[id].prerequisites],
             "before": [grammar_row(who, g) for g in order if id in lessons[g].prerequisites],
@@ -311,7 +309,7 @@ def grammar_page(who: Learner, id: str) -> dict:
 if __name__ == "__main__":
     owner, new = Learner(history_like_the_owners(int(sys.argv[3]) if len(sys.argv) > 3 else 21)), Learner(beginner(9))
     print(owner.counts(), new.counts())
-    print("next", next_lessons(owner), "reviews", sum(owner.asked.values()))
+    print("next", next_lessons(owner), "reviews", sum(map(len, owner.answers.values())))
     out = {
         "counts": owner.counts(), "beginner": new.counts(), "next": next_lessons(owner),
         "course": [{"title": t, "rows": [grammar_row(owner, i) for i in ids]} for t, ids in sections],

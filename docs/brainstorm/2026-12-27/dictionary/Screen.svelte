@@ -31,17 +31,17 @@
 	{#if part === 'item'}
 		<Item found={shown.item} page={shown.item.kind === 'word' ? word : lesson} />
 	{:else}
-		<Facing phone={part === 'front' ? 'left' : 'right'} back={{ name: 'Dictionary', href: '/dictionary' }}>
+		<Facing phone={part === 'front' ? 'left' : 'right'}>
 			{#snippet left()}
 				<Menu overview={shown.overview} typed={shown.typed ?? ''} found={shown.found ?? null} current={shown.current} />
 			{/snippet}
 			{#snippet right()}
 				{#if part === 'words'}
-					<Words show={shown.show} bands={shown.bands} next={shown.next} />
+					<Words show={shown.show} bands={shown.bands} next={shown.next} onback={() => {}} />
 				{:else if part === 'often'}
-					<Often rows={shown.often} />
+					<Often rows={shown.often} onback={() => {}} />
 				{:else}
-					<Course show={shown.show} sections={shown.course} next={shown.next} opened={phone ? next : () => true} />
+					<Course show={shown.show} sections={shown.course} next={shown.next} opened={phone ? next : () => true} onback={() => {}} />
 				{/if}
 			{/snippet}
 		</Facing>

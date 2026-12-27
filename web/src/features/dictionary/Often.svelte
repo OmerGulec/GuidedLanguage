@@ -2,18 +2,26 @@
 	import Band from '../../ui/Band.svelte';
 	import Content from '../../ui/Content.svelte';
 	import Entries from '../../ui/Entries.svelte';
+	import Key from '../../ui/Key.svelte';
 	import MarkKey from '../../ui/MarkKey.svelte';
 	import Stack from '../../ui/Stack.svelte';
+	import Text from '../../ui/Text.svelte';
 	import type { OftenMissed } from './answers';
-	import { entry } from './wording';
+	import { entry, LAST_ANSWERS } from './wording';
 
-	let { rows }: { rows: OftenMissed[] } = $props();
+	let { rows, onback }: { rows: OftenMissed[]; onback: () => void } = $props();
 </script>
 
-<Band title="Missed most" note="of the last 10" />
+<Band title="Missed most" />
 <Content>
 	<Stack>
+		<Text>
+			The number is how many times you missed it, of the last {LAST_ANSWERS} times it was asked.
+		</Text>
 		<MarkKey />
 		<Entries set="words" pairs entries={rows.map((row) => entry(row, String(row.missed)))} />
 	</Stack>
+	{#snippet actions()}
+		<Key shortcut="Escape" onpress={onback}>Back</Key>
+	{/snippet}
 </Content>

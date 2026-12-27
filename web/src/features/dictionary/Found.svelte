@@ -24,7 +24,7 @@
 {#if rows.length === 0}
 	<Text>Nothing found for <Japanese>{typed}</Japanese>.</Text>
 {:else}
-	<MarkKey />
+	<MarkKey unmet={rows.some((row) => row.status === 'to come')} />
 	{#if parts}
 		<Stack gap="tight">
 			<Text><Japanese size="lead">{typed}</Japanese> is made of:</Text>

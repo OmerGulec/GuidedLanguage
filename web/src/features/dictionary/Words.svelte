@@ -3,6 +3,7 @@
 	import Content from '../../ui/Content.svelte';
 	import Entries from '../../ui/Entries.svelte';
 	import Fold from '../../ui/Fold.svelte';
+	import Key from '../../ui/Key.svelte';
 	import MarkKey from '../../ui/MarkKey.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
@@ -14,9 +15,10 @@
 		bands: Common[];
 		/** The words New brings on its next day. */
 		next: string[];
+		onback: () => void;
 	}
 
-	let { show, bands, next }: Props = $props();
+	let { show, bands, next, onback }: Props = $props();
 
 	const amount = $derived(bands.reduce((sum, band) => sum + band.rows.length, 0));
 
@@ -34,7 +36,7 @@
 <Content>
 	<Stack>
 		{#if NOTES[show] !== null}<Text>{NOTES[show]}</Text>{/if}
-		{#if show === 'all' || show === 'learned'}<MarkKey />{/if}
+		{#if show === 'all' || show === 'learned'}<MarkKey unmet={show === 'all'} />{/if}
 		<Stack gap="tight">
 			{#each bands as band, n (band.from)}
 				<Fold title={among(band)} note={band.rows.length.toLocaleString('en')} open={n === 0}>
@@ -49,4 +51,7 @@
 			{/each}
 		</Stack>
 	</Stack>
+	{#snippet actions()}
+		<Key shortcut="Escape" onpress={onback}>Back</Key>
+	{/snippet}
 </Content>

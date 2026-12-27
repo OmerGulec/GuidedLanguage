@@ -2,6 +2,9 @@
 	import Mark, { MARK_NAMES, type Standing } from './Mark.svelte';
 
 	const MARKED: Standing[] = ['held', 'fading', 'missed'];
+
+	/** Whether the list holds what was not met yet, which has no mark. */
+	let { unmet = false }: { unmet?: boolean } = $props();
 </script>
 
 <!-- What the marks of a list say. A wide screen has them in the table beside the list. -->
@@ -9,6 +12,7 @@
 	{#each MARKED as standing (standing)}
 		<span><Mark {standing} />{MARK_NAMES[standing]}</span>
 	{/each}
+	{#if unmet}<span>No mark: not met yet</span>{/if}
 </p>
 
 <style>
