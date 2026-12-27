@@ -203,6 +203,20 @@
 					onpress={() => answer({ kind: 'introduced', item: step.item.id, reason: step.reason })}
 					>Continue</Key
 				>
+				{#if step.reason === 'lesson'}
+					<Key
+						quiet
+						shortcut="k"
+						disabled={busy}
+						onpress={() =>
+							answer({
+								kind: 'marked',
+								item: step.item.id,
+								status: 'known',
+								reason: 'lesson'
+							})}>I know this</Key
+					>
+				{/if}
 			{:else}
 				<Key shortcut="Enter" onpress={() => goto('/')}>Continue</Key>
 			{/if}

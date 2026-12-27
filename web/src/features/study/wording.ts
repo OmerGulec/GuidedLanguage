@@ -6,9 +6,10 @@ type Card = Extract<Step, { kind: 'card' }>;
 type Page = Extract<Step, { kind: 'page' }>;
 type Asks = Card['picks'][number]['asks'];
 
-export const TITLES: Record<Part, string> = { reviews: 'Reviews', new: 'New' };
+export const TITLES: Record<Part, string> = { lessons: 'Lessons', reviews: 'Reviews', new: 'New' };
 
 export const DONE: Record<Part, string> = {
+	lessons: "Today's lessons are done.",
 	reviews: 'All reviews are done for today.',
 	new: "Today's new items are done."
 };
@@ -64,7 +65,15 @@ export function pageLabel(page: Page): string {
 			return `New ${kind}`;
 		case 'reteach':
 			return kind === 'word' ? 'Word again' : 'Grammar again';
+		case 'lesson':
+			return 'Grammar lesson';
 	}
 }
 
-export const RETEACH_NOTE = 'You missed this one several times, so here it is again.';
+/** Why the page is shown, where its label does not say. */
+export const PAGE_NOTES: Record<Page['reason'], string | null> = {
+	new: null,
+	reteach: 'You missed this one several times, so here it is again.',
+	lesson:
+		'Grammar you already had when you came here, or what it builds on. Its lesson comes once, before its reviews.'
+};

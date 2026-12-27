@@ -4,14 +4,22 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from itertools import chain
 
-from core.candidates import LADDER_OF, Ranking, offers, showable
+from core.candidates import (
+    LADDER_OF,
+    Ranking,
+    lesson_waits,
+    lessons_waiting,
+    offered_item,
+    offers,
+    showable,
+)
 from core.cards import FIRST_RUNGS, GAP, LADDERS, RUNGS, Card, Goal, ladder
 from core.days import next_boundary, study_day
 from core.events import Modality
 from core.pack import Pack
 from core.reading import words_left
 from core.settings import Settings
-from core.state import CardState, State, starting, waiting
+from core.state import CardState, State, begun_by_lesson, starting, waiting
 
 LISTENING_GOALS: frozenset[Goal] = frozenset({"listener", "complete"})
 
@@ -24,6 +32,11 @@ class Situation:
 
 @dataclass(frozen=True, slots=True)
 class Plan:
+    # Grammar taught before its reviews: credited from elsewhere, or what such an item builds on
+    # (014).
+    lessons: tuple[str, ...]
+    # The first card of each item already taught so and not asked yet, then of the day's lessons.
+    checks: tuple[str, ...]
     reviews: tuple[str, ...]
     # Learning steps due later in the study day: shown after everything else.
     later: tuple[str, ...]
@@ -42,34 +55,96 @@ def plan(
     settings: Settings,
     now: datetime,
 ) -> Plan:
-    suspended = (Card.parse(card).items for card, held in state.cards.items() if held.suspended)
-    reteach = sorted({item for items in suspended for item in items})
+    today = study_day(now, settings)
+    reteach = _reteach(state, ranking)
+    lessons = lessons_waiting(state, ranking)[: _lessons_left(state, ranking, today, settings)]
+    reviews, later = _reviews(state, ranking, goal, situation, settings, now)
 
-    # New items spend the new budget; rungs that unlocked get an equal allowance of their own,
-    # so a goal with more rungs adds cards without slowing the pace of new words. New grammar
-    # also spends the grammar cap.
+    modalities: list[Modality] = ["reading"]
+    if goal in LISTENING_GOALS and situation.sound:
+        modalities.append("listening")
+    reading: dict[Modality, int] = {
+        m: words_left(state, pack, ranking, m, today, settings) for m in modalities
+    }
+
+    return Plan(
+        lessons=tuple(lessons),
+        checks=_checks(state, lessons, ranking),
+        reviews=reviews,
+        later=later,
+        reteach=tuple(reteach),
+        new=_new(state, ranking, goal, situation, settings, now, len(reteach), len(lessons)),
+        reading=reading,
+    )
+
+
+def _reteach(state: State, ranking: Ranking) -> list[str]:
+    suspended = (Card.parse(card).items for card, held in state.cards.items() if held.suspended)
+    items = {item for items in suspended for item in items}
+    return sorted(item for item in items if not lesson_waits(item, state, ranking))
+
+
+def _lessons_left(state: State, ranking: Ranking, today: date, settings: Settings) -> int:
+    """Grammar lessons the study day still has room for: those that come before reviews take it
+    first, and new grammar what they leave (014)."""
+    most = max(settings.lessons_per_day, settings.grammar_cap)
+    read = sum(
+        lesson.day == today and lesson.reason in ("new", "lesson") and item in ranking.grammar
+        for item, lesson in state.taught.items()
+    )
+    return max(0, most - read)
+
+
+def _checks(state: State, lessons: list[str], ranking: Ranking) -> tuple[str, ...]:
+    """The questions that follow the lessons; a formation has none."""
+    read = [
+        _first_card(item, ranking)
+        for item, lesson in state.taught.items()
+        if lesson.reason == "lesson" and item not in state.marks
+    ]
+    unasked = [card for card in read if card not in state.cards]
+    to_read = [_first_card(item, ranking) for item in lessons]
+    return tuple(card for card in (*unasked, *to_read) if card is not None)
+
+
+def _new(
+    state: State,
+    ranking: Ranking,
+    goal: Goal,
+    situation: Situation,
+    settings: Settings,
+    now: datetime,
+    reteaching: int,
+    lessons: int,
+) -> tuple[str, ...]:
+    """New items spend the new budget; rungs that unlocked get an equal allowance of their own,
+    so a goal with more rungs adds cards without slowing the pace of new words. New grammar also
+    spends the grammar cap, and the lessons left of the day's."""
     today = study_day(now, settings)
     learned_today = [
-        Card.parse(card) for card, held in state.cards.items() if held.learned == today
+        card
+        for card, held in ((Card.parse(id), held) for id, held in state.cards.items())
+        if held.learned == today and not begun_by_lesson(card, state)
     ]
-    formations_today = [
-        item
-        for item, at in state.introduced.items()
-        if _formation(item, ranking) and study_day(at, settings) == today
-    ]
+    formations_today = sum(
+        lesson.day == today and lesson.reason == "new" and _formation(item, ranking)
+        for item, lesson in state.taught.items()
+    )
     started = Counter(card.rung in FIRST_RUNGS for card in learned_today)
     later_rungs = any(len(ladder(kind, goal)) > 1 for kind in LADDERS)
     allowance = {
-        True: max(0, settings.new_budget - started[True] - len(formations_today) - len(reteach)),
+        True: max(0, settings.new_budget - started[True] - formations_today - reteaching),
         False: max(0, settings.new_budget - started[False]) if later_rungs else 0,
     }
     grammar_started = sum(
         card.rung in FIRST_RUNGS and card.items[0] in ranking.grammar for card in learned_today
     )
-    grammar_left = max(0, settings.grammar_cap - grammar_started - len(formations_today))
+    grammar_left = max(0, settings.grammar_cap - grammar_started - formations_today)
+    lessons_left = _lessons_left(state, ranking, today, settings) - lessons
     chosen_started = sum(
         card.rung in FIRST_RUNGS and card.items[0] in state.chosen for card in learned_today
     )
+
     chosen = _chosen(state, ranking, goal, today, settings.chosen_per_day - chosen_started)
     ranked = (offer for offer in offers(state, ranking, goal) if offer not in chosen)
     rested = _rested(state, today, settings)
@@ -81,7 +156,12 @@ def plan(
         card = None if _formation(offer, ranking) else Card.parse(offer)
         first = card is None or card.rung in FIRST_RUNGS
         grammar = first and (card is None or card.items[0] in ranking.grammar)
-        if allowance[first] == 0 or (grammar and grammar_left == 0):
+        lesson = grammar and offered_item(offer, ranking) not in state.introduced
+        if (
+            allowance[first] == 0
+            or (grammar and grammar_left == 0)
+            or (lesson and lessons_left == 0)
+        ):
             continue
         # A rung that unlocked waits as the item's other cards do.
         if not first and card is not None:
@@ -92,22 +172,8 @@ def plan(
             new.append(offer)
             allowance[first] -= 1
             grammar_left -= grammar
-
-    modalities: list[Modality] = ["reading"]
-    if goal in LISTENING_GOALS and situation.sound:
-        modalities.append("listening")
-    reading: dict[Modality, int] = {
-        m: words_left(state, pack, ranking, m, today, settings) for m in modalities
-    }
-
-    reviews, later = _reviews(state, ranking, goal, situation, settings, now)
-    return Plan(
-        reviews=reviews,
-        later=later,
-        reteach=tuple(reteach),
-        new=tuple(new),
-        reading=reading,
-    )
+            lessons_left -= lesson
+    return tuple(new)
 
 
 def _chosen(state: State, ranking: Ranking, goal: Goal, today: date, room: int) -> list[str]:
@@ -209,13 +275,15 @@ def _reviews(
     for card_id, held in state.cards.items():
         card = Card.parse(card_id)
         # Cards outside the goal, such as imported ones, are kept but not reviewed (013). Cards
-        # the situation rules out, with nothing to show, or that the first card answers for, wait.
+        # the situation rules out, with nothing to show, that the first card answers for, or whose
+        # lesson has yet to come, wait.
         if (
             held.suspended
             or goal not in RUNGS[card.rung].goals
             or not _possible(card_id, situation)
             or not showable(card, ranking)
             or (card.rung == GAP and not carrying.isdisjoint(card.items))
+            or any(lesson_waits(item, state, ranking) for item in card.items)
         ):
             continue
         made_due = card.rung in FIRST_RUNGS and any(
@@ -243,6 +311,7 @@ def _reviews(
             mark.status != "known"
             or card_id is None
             or item in first_held
+            or lesson_waits(item, state, ranking)
             or not showable(Card.parse(card_id), ranking)
         ):
             continue

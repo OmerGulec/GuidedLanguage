@@ -19,6 +19,9 @@ class Settings:
     new_budget: int = 10
     # Grammar uses, formations and systems a day, within the new budget (009).
     grammar_cap: int = 2
+    # Grammar lessons a day, those that come before reviews first and new grammar in what they
+    # leave (014). A higher grammar cap raises it.
+    lessons_per_day: int = 3
     # Words chosen with Learn this a day, first among new words and within the budget (009).
     chosen_per_day: int = 3
     # Rank is frequency over effort (009): a grammar use takes longer to learn than a word.

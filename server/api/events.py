@@ -24,7 +24,7 @@ class _Payload(BaseModel):
 class Introduced(_Payload):
     kind: Literal["introduced"]
     item: str
-    reason: Literal["new", "reteach", "explanation"]
+    reason: Literal["new", "reteach", "explanation", "lesson"]
     passage: str | None = None
 
 
@@ -86,6 +86,8 @@ class Marked(_Payload):
     kind: Literal["marked"]
     item: str
     status: Literal["known", "ignored", "unknown"]
+    # lesson: said in Lessons in place of reading the lesson (014).
+    reason: Literal["hand", "lesson"] = "hand"
 
 
 class Retracted(_Payload):
@@ -168,8 +170,8 @@ def _payload(
             return core.Skipped(text, reason)
         case Chosen(item=item, passage=passage):
             return core.Chosen(item, passage)
-        case Marked(item=item, status=status):
-            return core.Marked(item, status, "hand")
+        case Marked(item=item, status=status, reason=reason):
+            return core.Marked(item, status, reason)
         case Retracted(event=event):
             return core.Retracted(event)
         case _:

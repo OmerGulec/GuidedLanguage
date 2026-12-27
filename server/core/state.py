@@ -27,7 +27,7 @@ from core.settings import Settings
 # Midway on the scheduler's 1 to 10 difficulty scale, for memories that never had a review.
 STARTING_DIFFICULTY = 5.0
 # Marks nobody has checked: their first review comes sooner (014).
-DOUBTFUL = frozenset({"hand", "course"})
+DOUBTFUL = frozenset({"hand", "course", "lesson"})
 # Words chosen with Learn this wait at most this many at once; frequency keeps the rest of each
 # day (009).
 MOST_WAITING = 20
@@ -50,7 +50,15 @@ class CardState:
 class Mark:
     status: Literal["known", "ignored"]
     at: datetime
-    reason: Literal["hand", "placement", "course", "import"]
+    reason: Literal["hand", "placement", "course", "import", "lesson"]
+
+
+@dataclass(frozen=True, slots=True)
+class Taught:
+    """The last time an item's page came up here, read or skipped."""
+
+    day: date
+    reason: Literal["new", "reteach", "explanation", "lesson", "skipped"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -92,10 +100,12 @@ class State:
     due: Mapping[date, int]
     # Words chosen with Learn this, in the order chosen (009).
     chosen: Mapping[str, Choice]
+    # Items whose page came up here, in the order they first did.
+    taught: Mapping[str, Taught]
 
 
 NOTHING_READ: Mapping[Modality, Mapping[str, date]] = {"reading": {}, "listening": {}}
-EMPTY = State({}, {}, {}, {}, NOTHING_READ, NOTHING_READ, {}, {}, {}, (), {}, {})
+EMPTY = State({}, {}, {}, {}, NOTHING_READ, NOTHING_READ, {}, {}, {}, (), {}, {}, {})
 
 
 def derive(events: Iterable[Event], settings: Settings) -> State:
@@ -124,6 +134,7 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
     reads = list(state.reads)
     due = dict(state.due)
     chosen = dict(state.chosen)
+    taught = dict(state.taught)
 
     for event in sorted(events, key=lambda e: (e.at, e.id)):
         day = study_day(event.at, settings)
@@ -134,6 +145,10 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
             case Introduced(item=item, reason=reason, passage=passage):
                 introduced.setdefault(item, event.at)
                 _record_shown(shown, (item,), passage)
+                if reason == "lesson" and item not in taught:
+                    _begin_anew(item, cards, marks)
+                if reason != "import":
+                    taught[item] = Taught(day, reason)
                 if reason == "reteach":
                     for card, held in cards.items():
                         if item in Card.parse(card).items:
@@ -171,6 +186,9 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                 for item in items:
                     made_due[item] = day + timedelta(days=1)
             case Marked(item=item, status=status, reason=reason):
+                if reason == "lesson" and item not in taught:
+                    _begin_anew(item, cards, marks)
+                    taught[item] = Taught(day, "skipped")
                 if status == "unknown":
                     marks.pop(item, None)
                 else:
@@ -207,6 +225,7 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
         tuple(reads),
         due,
         chosen,
+        taught,
     )
 
 
@@ -220,6 +239,14 @@ def _waiting(
 ) -> list[str]:
     learned = {item for card in cards for item in Card.parse(card).items}
     return [item for item in chosen if item not in learned and item not in marks]
+
+
+def begun_by_lesson(card: Card, state: State) -> bool:
+    """Whether this is the first card of grammar taught in Lessons, and so no new item's (014)."""
+    if card.rung not in FIRST_RUNGS:
+        return False
+    lessons = (state.taught.get(item) for item in card.items)
+    return any(lesson is not None and lesson.reason == "lesson" for lesson in lessons)
 
 
 def due_cards(
@@ -248,6 +275,15 @@ def due_cards(
             looked_up = made_due.get(item, date.max) <= day
             count += looked_up or starting(item, mark, settings).memory.due < end
     return count
+
+
+def _begin_anew(item: str, cards: dict[str, CardState], marks: dict[str, Mark]) -> None:
+    """Drop what an item was credited with once its lesson has come up. Kept, answers given in
+    another app years ago would make a pass minutes after the lesson count as recall over all that
+    time, and the card would not come back for years (014)."""
+    for card in [card for card in cards if item in Card.parse(card).items]:
+        del cards[card]
+    marks.pop(item, None)
 
 
 def _first_cards(item: str, cards: Mapping[str, CardState]) -> list[str]:

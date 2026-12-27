@@ -1,5 +1,6 @@
 """Today (005): the day's work as numbered steps, with what is left and what is done."""
 
+from collections import Counter
 from collections.abc import Callable
 from datetime import date
 from typing import Annotated
@@ -16,11 +17,14 @@ from core.plan import Situation
 
 class Today(BaseModel):
     day: date
-    # Left: steps of Reviews, items of New, words to read.
+    # Left: items of Lessons, steps of Reviews, items of New, words to read.
+    lessons: int
     reviews: int
     new: int
     reading: int
-    # Done today: cards of items met on earlier days answered, and new items met.
+    # Done today: pages read in Lessons, cards of items met on earlier days answered, and new
+    # items met.
+    taught: int
     reviewed: int
     met: int
 
@@ -39,14 +43,17 @@ def routes(server: Server, library: Library, signed_in: Callable[..., int]) -> A
 
 def today_of(day: Day, library: Library) -> Today:
     when = day.study_day
+    pages = Counter(page.reason for page in day.state.taught.values() if page.day == when)
     return Today(
         day=when,
+        lessons=len({item_of(step, library) for step in sequence("lessons", day, library)}),
         reviews=len(sequence("reviews", day, library)),
         new=len({item_of(step, library) for step in sequence("new", day, library)}),
         reading=day.plan.reading["reading"],
+        taught=pages["lesson"],
         reviewed=sum(
             study_day(held.asked, day.settings) == when and not day.begun(card)
             for card, held in day.state.cards.items()
         ),
-        met=sum(study_day(at, day.settings) == when for at in day.state.introduced.values()),
+        met=pages["new"],
     )

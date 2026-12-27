@@ -16,8 +16,8 @@
 		{ name: 'You', href: '/you' }
 	];
 
-	// Reviews and New are steps of the day's work, so they stay under Today.
-	const STEPS = ['/reviews', '/new'];
+	// Lessons, Reviews and New are steps of the day's work, so they stay under Today.
+	const STEPS = ['/lessons', '/reviews', '/new'];
 	const current = $derived(STEPS.includes(page.url.pathname) ? '/' : page.url.pathname);
 
 	// Every failed request ends here, the one place network failures are handled.

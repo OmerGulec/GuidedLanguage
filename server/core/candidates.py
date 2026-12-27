@@ -9,7 +9,7 @@ from core.cards import GAP, LADDERS, Card, Goal, LadderKind, Rung, ladder
 from core.pack import GrammarItem, Pack
 from core.passages import exemplified
 from core.settings import Settings
-from core.state import CardState, State
+from core.state import CardState, State, begun_by_lesson
 
 LADDER_OF: dict[str, LadderKind] = {"use": "grammar", "formation": "formation"}
 
@@ -104,6 +104,35 @@ def ranked(frequency: Mapping[str, float], excluded: Set[str]) -> list[str]:
     return sorted((i for i in frequency if i not in excluded), key=lambda i: (-frequency[i], i))
 
 
+def lesson_waits(item: str, state: State, ranking: Ranking) -> bool:
+    """Whether the learner is credited with a grammar item, by an import or a tick, and its lesson
+    has never come up here: it does once, before any review of the item (014)."""
+    grammar = ranking.grammar.get(item)
+    if grammar is None or grammar.kind == "system" or item not in ranking.teachable:
+        return False
+    mark = state.marks.get(item)
+    credited = item in state.introduced if mark is None else mark.status == "known"
+    return credited and item not in state.taught
+
+
+def lessons_waiting(state: State, ranking: Ranking) -> list[str]:
+    """Credited grammar whose lesson waits, and what it builds on where the learner has never met
+    it, in the authored order, which puts what an item builds on before it."""
+
+    def never_met(item: str) -> bool:
+        taught = ranking.grammar[item].kind != "system" and item in ranking.teachable
+        return taught and item not in state.introduced and item not in state.marks
+
+    waiting = {item for item in ranking.grammar if lesson_waits(item, state, ranking)}
+    unfollowed = list(waiting)
+    while unfollowed:
+        prerequisites = ranking.grammar[unfollowed.pop()].prerequisites
+        found = {p for p in prerequisites if never_met(p)} - waiting
+        waiting |= found
+        unfollowed += found
+    return [item for item in ranking.order if item in waiting]
+
+
 def candidates(state: State, ranking: Ranking, goal: Goal) -> list[str]:
     return list(offers(state, ranking, goal))
 
@@ -112,8 +141,10 @@ def offers(state: State, ranking: Ranking, goal: Goal) -> Iterator[str]:
     """New cards in rank order, as many as are taken: first rungs of new items whose
     prerequisites are known and that have an example to show, and rungs that just unlocked
     (009). A formation is offered by its item id: its page teaches it, and the grammar built on
-    it practises it. A system is never offered; the pages of what builds on it explain it."""
+    it practises it. A system is never offered; the pages of what builds on it explain it. Nor is
+    grammar taught in Lessons, whose first card is asked there (014)."""
     held = _held(state)
+    in_lessons = frozenset(lessons_waiting(state, ranking))
 
     for item in ranking.order:
         mark = state.marks.get(item)
@@ -121,6 +152,8 @@ def offers(state: State, ranking: Ranking, goal: Goal) -> Iterator[str]:
             continue
         grammar = ranking.grammar.get(item)
         if grammar is not None and grammar.kind == "system":
+            continue
+        if item in in_lessons:
             continue
         if grammar is not None and not all(
             known(p, state, ranking, held) for p in grammar.prerequisites
@@ -138,7 +171,9 @@ def offers(state: State, ranking: Ranking, goal: Goal) -> Iterator[str]:
         held_rungs = held.get(item, {})
         if mark is None and rungs[0].name not in held_rungs:
             spelling = ranking.spellings.get(item) if grammar is None else None
-            yield Card((item,), spelling, rungs[0].name).id
+            first = Card((item,), spelling, rungs[0].name)
+            if not begun_by_lesson(first, state):
+                yield first.id
             continue
         card = _next_rung(item, rungs, held_rungs, marked_known=mark is not None)
         if card is not None:
@@ -162,8 +197,10 @@ def offered_item(offer: str, ranking: Ranking) -> str:
 def known(
     item: str, state: State, ranking: Ranking, held: Mapping[str, Mapping[str, CardState]]
 ) -> bool:
-    """Its first rung graduated and last passed, or it was marked known. A formation once its
-    page was shown; a system always, since it holds nothing back."""
+    """Its first rung graduated and last passed, or it was marked known, and no lesson of it
+    waits. A formation once its page was shown; a system always, since it holds nothing back."""
+    if lesson_waits(item, state, ranking):
+        return False
     mark = state.marks.get(item)
     grammar = ranking.grammar.get(item)
     if grammar is not None and grammar.kind == "system":

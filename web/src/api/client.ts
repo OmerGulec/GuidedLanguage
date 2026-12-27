@@ -17,7 +17,7 @@ export type Word = Schemas['WordView'];
 export type Grammar = Schemas['GrammarView'];
 export type Example = Schemas['Example'];
 export type Span = Schemas['Span'];
-export type Part = 'reviews' | 'new';
+export type Part = 'lessons' | 'reviews' | 'new';
 export type Payload = Schemas['Event']['payload'];
 export type Settings = Schemas['LearnerSettings'];
 

@@ -107,7 +107,7 @@ def test_a_grammar_card_shows_only_passages_that_settle_its_use_never_a_mere_sha
 
 
 def test_a_use_no_passage_settles_is_neither_offered_nor_brought_due() -> None:
-    marked = [event(at(1, 8), Marked(TOPIC.id, "known", "hand"))]
+    marked = [event(at(1, 8), Marked(TOPIC.id, "known", "lesson"))]
     learned = [
         event(at(1, 8), Introduced(TOPIC.id, "new")),
         event(at(1, 9), Reviewed(TOPIC_SENTENCE, passed=True, method="self")),

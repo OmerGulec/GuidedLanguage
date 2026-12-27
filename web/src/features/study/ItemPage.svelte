@@ -8,15 +8,16 @@
 	import Text from '../../ui/Text.svelte';
 	import Examples from './Examples.svelte';
 	import WordEntry from './WordEntry.svelte';
-	import { pageLabel, RETEACH_NOTE } from './wording';
+	import { PAGE_NOTES, pageLabel } from './wording';
 
 	let { page }: { page: Extract<Step, { kind: 'page' }> } = $props();
 
 	const item = $derived(page.item);
+	const note = $derived(PAGE_NOTES[page.reason]);
 </script>
 
 <Label>{pageLabel(page)}</Label>
-{#if page.reason === 'reteach'}<Text>{RETEACH_NOTE}</Text>{/if}
+{#if note !== null}<Text>{note}</Text>{/if}
 {#if item.kind === 'grammar'}
 	<Stack gap="tight">
 		{#if item.written !== null}<Japanese size="word"><Printed {...item.written} /></Japanese>{/if}

@@ -5,6 +5,8 @@
 		unit: string;
 		/** Said in place of the amount once nothing is left. */
 		empty: string;
+		/** Where the step is done, opened by its name while it has something left. */
+		href: string;
 	}
 
 	interface Props {
@@ -21,10 +23,11 @@
 	{#each steps as step, n (step.name)}
 		<li aria-current={n === current ? 'step' : undefined}>
 			<span class="number">{n + 1}</span>
-			<span class="name">{step.name}</span>
 			{#if step.amount > 0}
+				<a class="name" href={step.href}>{step.name}</a>
 				<span><b>{step.amount}</b> <span class="unit">{step.unit}</span></span>
 			{:else}
+				<span class="name">{step.name}</span>
 				<span class="unit">{step.empty}</span>
 			{/if}
 		</li>
@@ -44,6 +47,7 @@
 	}
 
 	li {
+		position: relative;
 		display: grid;
 		grid-template-columns: 2rem 1fr auto;
 		align-items: baseline;
@@ -57,6 +61,28 @@
 
 	.name {
 		font-size: var(--type-lead);
+	}
+
+	a {
+		color: var(--ink);
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	/* The whole row opens the step. */
+	a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	a:hover {
+		color: var(--ink-hover);
+	}
+
+	a:focus-visible {
+		outline: 2px solid var(--ink);
+		outline-offset: 2px;
 	}
 
 	[aria-current] .name {

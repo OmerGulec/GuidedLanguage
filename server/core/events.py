@@ -10,7 +10,8 @@ type SkipReason = Literal["another", "reads-wrong"]
 @dataclass(frozen=True, slots=True)
 class Introduced:
     item: str
-    reason: Literal["new", "reteach", "explanation", "import"]
+    # lesson: in Lessons, where grammar credited from elsewhere is taught before its reviews (014).
+    reason: Literal["new", "reteach", "explanation", "lesson", "import"]
     # The passage the item was met in, if any.
     passage: str | None = None
 
@@ -79,8 +80,9 @@ class Chosen:
 class Marked:
     item: str
     status: Literal["known", "ignored", "unknown"]
-    # placement: passed in the reading check; course: from a course table (014).
-    reason: Literal["hand", "placement", "course", "import"]
+    # placement: passed in the reading check; course: from a course table; lesson: said in Lessons
+    # in place of reading the lesson (014).
+    reason: Literal["hand", "placement", "course", "import", "lesson"]
 
 
 @dataclass(frozen=True, slots=True)

@@ -1,11 +1,12 @@
-"""The study session, one step at a time, in two parts (005, 013).
+"""The study session, one step at a time, in three parts (005, 013).
 
-Reviews is practice of what was learned on earlier days, re-teaching included. New is the day's
-new items: every item's page first, then, once all are met, each one's card in the order met,
-then the cards missed there. The client shows a step, posts what happened as events and asks
-for the next; it holds no learning logic (003). A step is one member of a closed union, so a new
-kind of step, such as an explanation step or a listening card, is a new member that every
-handler must take.
+Lessons is grammar credited from elsewhere, with what it builds on: each one's page, once, before
+any review of it, then its card (014). Reviews is practice of what was learned on earlier days,
+re-teaching included. New is the day's new items: every item's page first, then, once all are met,
+each one's card in the order met, then the cards missed there. The client shows a step, posts what
+happened as events and asks for the next; it holds no learning logic (003). A step is one member of
+a closed union, so a new kind of step, such as an explanation step or a listening card, is a new
+member that every handler must take.
 """
 
 import re
@@ -39,7 +40,7 @@ from core.pack import Column
 from core.passages import card_passages, columns_showing, examples, showing
 from core.plan import Plan, Situation, plan
 from core.settings import Settings
-from core.state import State, advance
+from core.state import State, advance, begun_by_lesson
 from core.unknowns import unknowns
 from core.values import values
 from store.texts import read_page
@@ -52,7 +53,11 @@ EXAMPLES = 3
 # Sentences weighed for a word's first meeting, to find one that shows it as listed.
 MEETING_CHOICES = 10
 
-type Part = Literal["reviews", "new"]
+type Part = Literal["lessons", "reviews", "new"]
+
+
+# Lesson: grammar credited from elsewhere, or what it builds on, taught before its reviews (014).
+type PageReason = Literal["new", "reteach", "lesson"]
 
 
 class Wrong(BaseModel):
@@ -83,7 +88,8 @@ class CardStep(BaseModel):
     spelling: str | None
     item: WordView | GrammarView
     passage: PassageView | None
-    # A grammar card marks its form until the card graduates (004).
+    # Whether a grammar card's question marks its form, as it does until the card graduates; its
+    # answer always does (004).
     marked: bool
     # What the learner picks, all of it right for a pass; none where they mark themselves (004).
     picks: list[Pick]
@@ -101,7 +107,7 @@ class Example(BaseModel):
 
 class PageStep(BaseModel):
     kind: Literal["page"] = "page"
-    reason: Literal["new", "reteach"]
+    reason: PageReason
     item: WordView | GrammarView
     examples: list[Example]
 
@@ -170,10 +176,12 @@ class Day:
 
     def begun(self, card: str) -> bool:
         """Whether a card is a new item's, first asked today. A word's gap card starts days
-        after the word was met, so it is practice from the first."""
-        held = self.state.cards.get(card)
-        first = Card.parse(card).rung in FIRST_RUNGS
-        return first and held is not None and held.learned == self.study_day
+        after the word was met, so it is practice from the first, and so is that of grammar
+        taught in Lessons."""
+        held, parsed = self.state.cards.get(card), Card.parse(card)
+        if held is None or parsed.rung not in FIRST_RUNGS or begun_by_lesson(parsed, self.state):
+            return False
+        return held.learned == self.study_day
 
 
 def planned(server: Server, library: Library, account: int, situation: Situation) -> Day:
@@ -196,7 +204,7 @@ class Ask:
 @dataclass(frozen=True, slots=True)
 class Teach:
     item: str
-    reason: Literal["new", "reteach"]
+    reason: PageReason
 
 
 @dataclass(frozen=True, slots=True)
@@ -207,6 +215,12 @@ class Meet:
 def sequence(part: Part, day: Day, library: Library) -> list[Ask | Teach | Meet]:
     """What the part still holds, in order."""
     today, state = day.plan, day.state
+    if part == "lessons":
+        return [
+            *(Teach(item, "lesson") for item in today.lessons),
+            *map(Ask, today.checks),
+        ]
+
     cards = [offer for offer in today.new if offer not in library.pack.grammar]
     checks = [card for card in cards if Card.parse(card).rung in FIRST_RUNGS]
     if part == "reviews":

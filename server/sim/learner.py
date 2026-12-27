@@ -94,8 +94,22 @@ class Simulation:
         for passage, column in zip(passages, columns, strict=True):
             self._passage_items[passage].add(pack.columns[column].item)
 
+    def import_answers(self, cards: Iterable[str], days_ago: Iterable[int]) -> None:
+        """Cards answered in another app on days before this one, then left alone. Their history
+        comes before anything else that happens to the learner."""
+        cards = list(cards)
+        items = [item for card in cards for item in Card.parse(card).items]
+        introduced: list[Payload] = [Introduced(item, "import") for item in items]
+        for ago in sorted(days_ago, reverse=True):
+            at = self._study_time() - timedelta(days=ago)
+            answers = [Reviewed(card, self._answer(card, at), "import") for card in cards]
+            self._apply(at, [*introduced, *answers])
+            introduced = []
+
     def import_known(self, items: Iterable[str]) -> None:
-        at = self._study_time()
+        """Items marked known by an import that ends as the day's study begins."""
+        items = list(items)
+        at = self._study_time() - ANSWER_TIME * len(items)
         marks: list[Payload] = []
         for item in items:
             self._known[item] = _Trace(self._half_life(item, KNOWN_HALF_LIFE_DAYS), at)
@@ -123,8 +137,9 @@ class Simulation:
                 self.settings,
                 now,
             )
-            payloads: list[Payload] = [Introduced(item, "reteach") for item in today.reteach]
-            for card in today.reviews:
+            payloads: list[Payload] = [Introduced(item, "lesson") for item in today.lessons]
+            payloads += [Introduced(item, "reteach") for item in today.reteach]
+            for card in (*today.checks, *today.reviews):
                 passed = self._answer(card, now)
                 payloads.append(Reviewed(card, passed, "self"))
                 reviews, failed = reviews + 1, failed + (not passed)

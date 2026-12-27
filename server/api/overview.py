@@ -70,7 +70,10 @@ def show_today(day: Day, library: Library) -> None:
     due = due_cards(state.cards, state.marks, state.made_due, day.study_day, day.settings)
     first = dict.fromkeys(item_of(step, library) for step in sequence("new", day, library))
     print(f"study day {today.day}: {due} cards due")
-    print(f"Today asks {today.reviews} reviews, {today.new} new items, {today.reading} words read")
+    print(
+        f"Today asks {today.lessons} lessons, {today.reviews} reviews, {today.new} new items,"
+        f" {today.reading} words read"
+    )
     names = [label(library, item, day) for item in list(first)[:FIRST_NEW_SHOWN]]
     print("first new: " + ", ".join(names))
 

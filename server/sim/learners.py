@@ -6,6 +6,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from core.candidates import Ranking, ranked
+from core.cards import Card
 from core.pack import Pack
 from core.plan import Situation
 from core.settings import Settings
@@ -14,6 +15,10 @@ from sim.learner import Learner, Simulation
 START = date(2026, 1, 1)
 IMPORTED_WORDS = 1000
 IMPORT_POOL = 2000
+# Of the grammar brought along, one point in two has answers from the other app, given over two
+# months of the year before last.
+ANSWERED_ELSEWHERE = 2
+ANSWERED_DAYS_AGO = (690, 687, 678, 650, 630)
 THREE_MONTHS = 90
 HEAVY_NEW_BUDGET = 15
 # Real texts open for the regular learner in the first months, if the pack has any.
@@ -45,10 +50,16 @@ def third_day(
 def importer(
     pack: Pack, ranking: Ranking, eligible: NDArray[np.bool_], settings: Settings
 ) -> Simulation:
-    """About a thousand words brought from another app, mostly but not only the frequent ones."""
+    """About a thousand words brought from another app, mostly but not only the frequent ones, and
+    the grammar among them: a part marked known, the rest answered there long ago."""
     simulation = Simulation(Learner("importer", seed=2), pack, ranking, eligible, settings, START)
     pool = ranked(ranking.frequency, excluded=frozenset())[:IMPORT_POOL]
-    simulation.import_known(random.Random(2).sample(pool, min(IMPORTED_WORDS, len(pool))))
+    items = random.Random(2).sample(pool, min(IMPORTED_WORDS, len(pool)))
+    answered = [item for item in items if item in ranking.grammar][::ANSWERED_ELSEWHERE]
+    simulation.import_answers(
+        (Card((item,), None, "sentence").id for item in answered), ANSWERED_DAYS_AGO
+    )
+    simulation.import_known(item for item in items if item not in answered)
     return simulation
 
 

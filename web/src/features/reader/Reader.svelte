@@ -216,7 +216,7 @@
 		if (item === null || knownWords.has(item)) return;
 
 		knownWords = new Set([...knownWords, item]);
-		void tell([{ kind: 'marked', item, status: 'known' }]);
+		void tell([{ kind: 'marked', item, status: 'known', reason: 'hand' }]);
 	}
 
 	/** Spans with a word just marked known drawn as known, as the server will next show it. */

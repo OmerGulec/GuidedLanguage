@@ -333,15 +333,15 @@ def test_new_grammar_spends_the_new_budget_and_stops_at_the_grammar_cap() -> Non
 
 def test_a_marked_item_comes_up_for_review_sooner_when_nobody_checked_it() -> None:
     def first_due(reason: Literal["hand", "import"]) -> int:
-        history = [event(at(1, 8), Marked(TOPIC.id, "known", reason))]
-        return next(d for d in range(1, 200) if TOPIC_SENTENCE in grammar_plan(history, d).reviews)
+        history = [event(at(1, 8), Marked(WAKARU, "known", reason))]
+        return next(d for d in range(1, 200) if RECOGNIZE in planned(history, d).reviews)
 
     assert first_due("hand") <= TOKYO.doubtful_review_days + 1
     assert first_due("import") > TOKYO.marked_stability_days
 
 
 def test_a_failed_first_review_withdraws_the_mark_reteaches_and_brings_its_dependents_due() -> None:
-    marks = [event(at(1, 8), Marked(i, "known", "hand")) for i in (SHAPE.id, TE.id, TEIRU.id)]
+    marks = [event(at(1, 8), Marked(i, "known", "lesson")) for i in (TE.id, TEIRU.id)]
     history = [*marks, review(TE_UNDO, 2, passed=False)]
     state = derive(history, TOKYO)
     assert TE.id not in state.marks and TEIRU.id in state.marks

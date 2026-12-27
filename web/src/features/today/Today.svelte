@@ -34,12 +34,33 @@
 		return amount === 1 ? noun : `${noun}s`;
 	}
 
-	const current = $derived.by(() => {
-		if (day === null) return null;
-		if (day.reviews > 0) return 0;
-		if (day.new > 0) return 1;
-		return day.reading > 0 ? 2 : null;
-	});
+	function step(name: string, href: string, amount: number, noun: string, done: boolean) {
+		return { name, href, amount, unit: counted(amount, noun), empty: done ? 'Done' : 'None today' };
+	}
+
+	function stepsOf(day: Today) {
+		// Only a learner who came with grammar has lessons ahead of the reviews.
+		const lessons = step('Lessons', '/lessons', day.lessons, 'lesson', true);
+		return [
+			...(day.lessons + day.taught > 0 ? [lessons] : []),
+			step('Reviews', '/reviews', day.reviews, 'card', day.reviewed > 0),
+			step('New', '/new', day.new, 'item', day.met > 0),
+			step('Reading', '/library', day.reading, 'word', true)
+		];
+	}
+
+	function soFar(day: Today): string {
+		const done = [
+			`${day.reviewed} ${counted(day.reviewed, 'card')} reviewed`,
+			`${day.met} new ${counted(day.met, 'item')} met`
+		];
+		if (day.taught > 0) done.unshift(`${day.taught} ${counted(day.taught, 'lesson')} read`);
+		return `So far today: ${done.join(', ')}.`;
+	}
+
+	const steps = $derived(day === null ? [] : stepsOf(day));
+	// The first step with something left; none once the day is done.
+	const current = $derived(steps.find((step) => step.amount > 0) ?? null);
 </script>
 
 <Band title="Today" note={day === null ? undefined : dated(day.day)} />
@@ -48,44 +69,21 @@
 		<Stack gap="loose">
 			<Steps
 				label="The day's work"
-				{current}
-				steps={[
-					{
-						name: 'Reviews',
-						amount: day.reviews,
-						unit: counted(day.reviews, 'card'),
-						empty: day.reviewed > 0 ? 'Done' : 'None today'
-					},
-					{
-						name: 'New',
-						amount: day.new,
-						unit: counted(day.new, 'item'),
-						empty: day.met > 0 ? 'Done' : 'None today'
-					},
-					{
-						name: 'Reading',
-						amount: day.reading,
-						unit: counted(day.reading, 'word'),
-						empty: 'Done'
-					}
-				]}
+				{steps}
+				current={current === null ? null : steps.indexOf(current)}
 			/>
-			{#if day.reviewed + day.met > 0}
-				<Text>So far today: {day.reviewed} {counted(day.reviewed, 'card')} reviewed, {day.met} new {counted(day.met, 'item')} met.</Text>
+			{#if day.taught + day.reviewed + day.met > 0}
+				<Text>{soFar(day)}</Text>
 			{/if}
 			{#if current === null}
 				<Text>Done for today. The Library has more to read whenever you like.</Text>
 			{/if}
 		</Stack>
 		{#snippet actions()}
-			{#if current === 0}
-				<Key shortcut="Enter" onpress={() => goto('/reviews')}>Continue</Key>
-			{:else if current === 1}
-				<Key shortcut="Enter" onpress={() => goto('/new')}>Continue</Key>
-			{:else if current === 2}
-				<Key shortcut="Enter" onpress={() => goto('/library')}>Continue</Key>
-			{:else}
+			{#if current === null}
 				<Link href="/library">Read more</Link>
+			{:else}
+				<Key shortcut="Enter" onpress={() => goto(current.href)}>Continue</Key>
 			{/if}
 		{/snippet}
 	</Content>
