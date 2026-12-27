@@ -88,12 +88,13 @@
 			background: var(--ink);
 		}
 
+		/* Each as wide as its name asks, since Dictionary fills more than a quarter of a phone. */
 		a {
-			flex: 1;
+			flex: auto;
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			padding: 0;
+			padding: 0 var(--space-1);
 			color: var(--paper);
 		}
 
