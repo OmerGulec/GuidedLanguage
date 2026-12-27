@@ -32,6 +32,7 @@ from core.pack import Pack
 from core.settings import Settings
 from sim.learner import Simulation
 from sim.learners import (
+    back_after_months,
     day_zero,
     heavy_user,
     importer,
@@ -51,6 +52,7 @@ LEARNERS: dict[str, Callable[[Pack, Ranking, NDArray[np.bool_], Settings], Simul
     "second-day": second_day,
     "third-day": third_day,
     "importer": importer,
+    "back-after-months": back_after_months,
     "texts-open": texts_open,
     "three-months": three_months,
     "heavy-user": heavy_user,

@@ -39,3 +39,10 @@ class Settings:
     reading_step: float = 0.1
     halving_due: int = 150
     spacing_days: int = 3
+    # The most days a word is away before it was typed right into its sentence, and ever; how many
+    # are typed a day; and how long past the date its memory sets a word waits to be typed before
+    # it is read without (013).
+    untyped_interval_days: int = 60
+    longest_interval_days: int = 365
+    typed_per_day: int = 30
+    typing_wait_days: int = 14

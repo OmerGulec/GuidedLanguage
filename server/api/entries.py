@@ -67,6 +67,7 @@ class Index:
     grammar: Mapping[str, Named]
     sections: Sequence[Section]
     search: Search
+    lookup: Lookup
 
 
 def index(library: Library, words: Iterable[Word]) -> Index:
@@ -95,6 +96,7 @@ def index(library: Library, words: Iterable[Word]) -> Index:
         grammar=grammar,
         sections=sections(list(grammar), read_sections(SEED_ORDER)),
         search=Search(lookup, meanings | names),
+        lookup=lookup,
     )
 
 

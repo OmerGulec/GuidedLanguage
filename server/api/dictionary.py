@@ -9,7 +9,7 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 
-from api.entries import COURSE_WORDS, GrammarRow, ItemRow, Shelf, WordRow, index
+from api.entries import COURSE_WORDS, GrammarRow, Index, ItemRow, Shelf, WordRow
 from api.library import GrammarView, Library, WordView, item_view
 from api.reader import Unmet, unmet
 from api.server import Server
@@ -19,7 +19,6 @@ from api.study import GOAL, Day, Example, planned, shown_examples
 from core.candidates import offered_item, offers
 from core.cards import FIRST_RUNGS, Card
 from core.days import next_boundary, study_day
-from core.pack import Word
 from core.plan import Plan, Situation, plan
 
 # The parts words are listed in: from one place among the most common to another, then the words
@@ -141,10 +140,9 @@ type Item = Annotated[WordItem | GrammarItem, Field(discriminator="kind")]
 
 
 def routes(
-    server: Server, library: Library, words: Iterable[Word], signed_in: Callable[..., int]
+    server: Server, library: Library, listed: Index, signed_in: Callable[..., int]
 ) -> APIRouter:
     router = APIRouter(prefix="/api/dictionary")
-    listed = index(library, words)
 
     def seen_by(account: Annotated[int, Depends(signed_in)]) -> Shelf:
         settings = core_settings(learner_settings(server, account))

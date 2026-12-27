@@ -19,6 +19,10 @@ IMPORT_POOL = 2000
 # months of the year before last.
 ANSWERED_ELSEWHERE = 2
 ANSWERED_DAYS_AGO = (690, 687, 678, 650, 630)
+# The most common words, answered in another app for months and then left for as long again.
+WORDS_LEFT = 60
+LEFT_DAYS_AGO = (330, 327, 320, 300, 230)
+TWO_MONTHS = 60
 THREE_MONTHS = 90
 HEAVY_NEW_BUDGET = 15
 # Real texts open for the regular learner in the first months, if the pack has any.
@@ -60,6 +64,22 @@ def importer(
         (Card((item,), None, "sentence").id for item in answered), ANSWERED_DAYS_AGO
     )
     simulation.import_known(item for item in items if item not in answered)
+    return simulation
+
+
+def back_after_months(
+    pack: Pack, ranking: Ranking, eligible: NDArray[np.bool_], settings: Settings
+) -> Simulation:
+    """A learner who left another app and came back here, on the day the first words they read again
+    are to be typed into their sentences."""
+    learner = Learner("back-after-months", seed=8)
+    simulation = Simulation(learner, pack, ranking, eligible, settings, START)
+    words = [i for i in ranked(ranking.frequency, ranking.grammar.keys()) if i in ranking.teachable]
+    simulation.import_answers(
+        (Card((item,), ranking.spellings[item], "recognize").id for item in words[:WORDS_LEFT]),
+        LEFT_DAYS_AGO,
+    )
+    simulation.run(TWO_MONTHS)
     return simulation
 
 

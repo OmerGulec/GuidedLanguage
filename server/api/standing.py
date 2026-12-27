@@ -11,11 +11,12 @@ from pydantic import BaseModel, Field
 
 from api.study import GOAL
 from core.candidates import Ranking, lessons_waiting, showable
-from core.cards import FIRST_RUNGS, RUNGS, Card
+from core.card_state import CardState
+from core.cards import FIRST_RUNGS, GAP, RUNGS, Card
 from core.days import next_boundary, study_day
 from core.plan import first_card
 from core.settings import Settings
-from core.state import CardState, State, starting
+from core.state import State, starting
 from core.values import value
 
 # As a teacher marks it: held now, perhaps forgotten, missed when last asked, or not met yet.
@@ -136,13 +137,21 @@ class Standings:
             for card, held in every
             if GOAL in RUNGS[card.rung].goals and showable(card, self.ranking)
         ]
-        # After any answer on an item, one typed elsewhere too, its other cards wait the set
-        # spacing (013).
-        latest = max((held.asked for _, held in every), default=self.now)
+        # After any answer on an item, a typed one too, its other cards wait the set spacing
+        # (013). A word to be typed first is typed on the day its card is due.
+        answers = [held.asked for _, held in every]
+        if item in state.typed:
+            answers.append(state.typed[item].at)
+        latest = max(answers, default=self.now)
         rested = study_day(latest, settings) + timedelta(days=settings.spacing_days)
+        read = [held.due for card, held in cards if card.rung in FIRST_RUNGS]
+        read_on = study_day(min(read), settings) if read else None
         days: list[date] = []
-        for _, held in cards:
-            due = study_day(held.memory.due, settings)
+        for card, held in cards:
+            due = study_day(held.due, settings)
+            # A gap question gives way to the word's reading, whose answer counts for it too.
+            if card.rung == GAP and read_on is not None and read_on <= max(due, self.today):
+                continue
             days.append(due if held.asked == latest else max(due, rested))
 
         if self._asks_mark(item) and not any(card.rung in FIRST_RUNGS for card, _ in cards):

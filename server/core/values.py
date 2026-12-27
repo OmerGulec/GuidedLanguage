@@ -3,12 +3,13 @@ from datetime import datetime
 import numpy as np
 from numpy.typing import NDArray
 
+from core.card_state import CardState
 from core.cards import Card
 from core.events import Modality
 from core.memory import recall
 from core.pack import Pack
 from core.settings import Settings
-from core.state import CardState, State, starting
+from core.state import State, starting
 
 
 def value(card: CardState | None, at: datetime, settings: Settings) -> float:

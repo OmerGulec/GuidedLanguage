@@ -1,4 +1,5 @@
 from collections import Counter, defaultdict
+from dataclasses import replace
 from datetime import date, datetime, time
 
 import pytest
@@ -15,7 +16,7 @@ from core.stretches import longest_stretches
 from core.unknowns import unknowns
 from core.values import values
 from sim.learner import STUDY_HOUR, Learner, Simulation
-from sim.learners import START, day_zero, heavy_user, importer, three_months
+from sim.learners import START, back_after_months, day_zero, heavy_user, importer, three_months
 from store.pack import read_eligible, read_pack
 from tests.packs import FIXTURE
 
@@ -23,6 +24,8 @@ SETTINGS = Settings()
 PACK = read_pack(FIXTURE)
 ELIGIBLE = read_eligible(FIXTURE)
 RANKING = ranking(PACK, Settings(), ELIGIBLE)
+# In days: longer than any interval.
+NEVER = 10**5
 
 
 @pytest.fixture(scope="module")
@@ -54,7 +57,7 @@ def test_words_with_a_gap_question_are_asked_both_ways_and_each_day_fewer_from_t
     both = ranking(PACK, SETTINGS, ELIGIBLE, gaps=words)
     simulation = Simulation(Learner("both ways", 3), PACK, both, ELIGIBLE, SETTINGS, START)
     simulation.run(40)
-    assert derive(simulation.events, SETTINGS) == simulation.state
+    assert derive(simulation.events, SETTINGS, both.gaps) == simulation.state
 
     asked: defaultdict[str, list[date]] = defaultdict(list)
     for event in simulation.events:
@@ -119,6 +122,27 @@ def test_a_listening_card_starts_only_after_its_word_graduated(heavy: Simulation
     for item, held in listened:
         assert recognized[item].graduated
         assert held.learned > recognized[item].learned
+
+
+def test_words_brought_along_are_typed_only_once_their_next_intervals_end() -> None:
+    """Until the first of them, each day asks just what it would without typing."""
+    settings = replace(SETTINGS, new_budget=2, typed_per_day=3)
+    words = {column.item for column in PACK.columns if column.item not in PACK.grammar}
+    without = replace(settings, untyped_interval_days=NEVER, longest_interval_days=NEVER)
+    order = ranking(PACK, settings, ELIGIBLE, gaps=words)
+    typing, reading = (
+        back_after_months(PACK, order, ELIGIBLE, chosen) for chosen in (settings, without)
+    )
+    typing.run(1)
+    typed = Counter(
+        study_day(event.at, settings)
+        for event in typing.events
+        if isinstance(event.payload, Reviewed) and event.payload.method == "typed"
+    )
+    before = (min(typed) - START).days
+    assert before > 0
+    assert typing.days[:before] == reading.days[:before]
+    assert max(typed.values()) == settings.typed_per_day
 
 
 def test_imported_words_count_as_known_and_are_not_taught_again() -> None:

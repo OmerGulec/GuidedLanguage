@@ -6,7 +6,8 @@ from pathlib import Path
 
 from fastapi import FastAPI
 
-from api import dictionary, events, reader, session, settings, study, today, web
+from api import dictionary, events, reader, session, settings, study, today, typed, web
+from api.entries import index
 from api.learners import Learners
 from api.library import Library, load_library
 from api.questions import Questions, read_questions
@@ -41,6 +42,7 @@ def create_app(
 ) -> FastAPI:
     server, library = serving(users, pack, clock, secure_cookies, word_pages)
     signed_in = session.signed_in(server)
+    listed = index(library, read_words(pack))
     asked: Mapping[str, Questions] = {} if questions is None else read_questions(questions)
 
     app = FastAPI(title="GuidedLanguage")
@@ -50,7 +52,8 @@ def create_app(
     app.include_router(study.routes(server, library, signed_in))
     app.include_router(today.routes(server, library, signed_in))
     app.include_router(reader.routes(server, library, signed_in, asked))
-    app.include_router(dictionary.routes(server, library, read_words(pack), signed_in))
+    app.include_router(typed.routes(library, listed.lookup, signed_in))
+    app.include_router(dictionary.routes(server, library, listed, signed_in))
     if built_web is not None:
         app.include_router(web.routes(built_web))
     return app
@@ -68,8 +71,9 @@ def serving(
     # Created or migrated once, before the threads that answer requests connect to it.
     open_database(users).close()
     db = per_thread(lambda: connect(users))
-    server = Server(db, Learners(db), clock, secure_cookies)
-    return server, load_library(pack, Settings(), word_pages)
+    library = load_library(pack, Settings(), word_pages)
+    server = Server(db, Learners(db, library.ranking.gaps), clock, secure_cookies)
+    return server, library
 
 
 def now() -> datetime:

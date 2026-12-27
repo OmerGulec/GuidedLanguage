@@ -47,3 +47,20 @@ def test_the_kept_state_always_equals_deriving_the_whole_history(db: sqlite3.Con
     everything = [event for _, event in history(db, owner)]
     assert learners.state(owner, later_day) == derive(everything, later_day)
     assert learners.state(owner, later_day) != derive(everything, TOKYO)
+
+
+def test_an_answer_stored_before_words_were_typed_keeps_the_date_it_set(
+    db: sqlite3.Connection,
+) -> None:
+    owner = create_account(db, "owner@example.com", "pw", at(1, 9))
+    assert owner is not None
+    learners = Learners(lambda: db, {"w:1"})
+    days = (1, 2, 6, 20, 70)
+    answers = [Event(f"e{d}", at(d, 9), "ours", Reviewed(CARD, True, "choice")) for d in days]
+    append(db, owner, answers, at(70, 9))
+    limited = learners.state(owner, TOKYO).cards[CARD]
+    assert limited.due < limited.memory.due
+
+    db.execute("UPDATE events SET version = 1")
+    before = Learners(lambda: db, {"w:1"}).state(owner, TOKYO).cards[CARD]
+    assert before.due == before.memory.due == limited.memory.due

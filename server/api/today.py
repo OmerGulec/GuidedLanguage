@@ -22,8 +22,8 @@ class Today(BaseModel):
     reviews: int
     new: int
     reading: int
-    # Done today: pages read in Lessons, cards of items learned on earlier days answered, and new
-    # items met.
+    # Done today: pages read in Lessons, cards of items learned on earlier days answered and words
+    # typed, and new items met.
     lessons_read: int
     reviewed: int
     met: int
@@ -54,6 +54,7 @@ def today_of(day: Day, library: Library) -> Today:
         reviewed=sum(
             study_day(held.asked, day.settings) == when and not day.first_asked_today(card)
             for card, held in day.state.cards.items()
-        ),
+        )
+        + sum(study_day(typed.at, day.settings) == when for typed in day.state.typed.values()),
         met=pages["new"],
     )

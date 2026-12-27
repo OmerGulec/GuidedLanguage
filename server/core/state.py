@@ -1,11 +1,12 @@
 import hashlib
 from collections import Counter
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Set
 from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta
 from typing import Literal, assert_never
 
-from core.cards import ASKED_BY_ALL, FIRST_RUNGS, GAP, RECOGNIZE, RUNGS, Card, Goal
+from core.card_state import CardState, Typed, answered, earned_interval, waits_for_typing
+from core.cards import ASKED_BY_ALL, CLOZE, FIRST_RUNGS, GAP, RECOGNIZE, RUNGS, Card, Goal
 from core.days import end_of, study_day
 from core.events import (
     Chosen,
@@ -38,19 +39,6 @@ LAST_ANSWERS = 10
 
 # Cards due on a study day, by rung; under None, first cards of items marked known and never asked.
 type Due = Mapping[str | None, int]
-
-
-@dataclass(frozen=True, slots=True)
-class CardState:
-    # Fed by the card's own answers, and a gap card's by those from the word's spelling (013).
-    memory: Memory
-    # When the card itself was last answered.
-    asked: datetime
-    learned: date
-    graduated: bool
-    passed: bool
-    lapses: int
-    suspended: bool
 
 
 @dataclass(frozen=True, slots=True)
@@ -126,13 +114,17 @@ class State:
     # Of the cards every goal asks, so an import's typing and listening do not count; a lesson,
     # which begins the item's card anew, leaves them (014).
     answers: Mapping[str, Answers]
+    # How each word typed into its sentence last went (013).
+    typed: Mapping[str, Typed]
 
 
 NOTHING_READ: Mapping[Modality, Mapping[str, date]] = {"reading": {}, "listening": {}}
-EMPTY = State({}, {}, {}, {}, NOTHING_READ, NOTHING_READ, {}, {}, {}, (), {}, {}, {}, {})
+EMPTY = State({}, {}, {}, {}, NOTHING_READ, NOTHING_READ, {}, {}, {}, (), {}, {}, {}, {}, {})
 
 
-def derive(events: Iterable[Event], settings: Settings) -> State:
+def derive(events: Iterable[Event], settings: Settings, gaps: Set[str] = frozenset()) -> State:
+    """Everything a learner's events say of them. `gaps` names the words that have a sentence to be
+    typed into, which a word away for long must be (013)."""
     unique = {event.id: event for event in events}
     retracted: set[str] = set()
     for event in unique.values():
@@ -141,10 +133,13 @@ def derive(events: Iterable[Event], settings: Settings) -> State:
                 retracted.add(target)
             case _:
                 pass
-    return advance(EMPTY, (e for e in unique.values() if e.id not in retracted), settings)
+    kept = (e for e in unique.values() if e.id not in retracted)
+    return advance(EMPTY, kept, settings, gaps)
 
 
-def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
+def advance(
+    state: State, events: Iterable[Event], settings: Settings, gaps: Set[str] = frozenset()
+) -> State:
     """Continue a state with events that all come after its history; derive handles the rest."""
     introduced = dict(state.introduced)
     marks = dict(state.marks)
@@ -160,12 +155,24 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
     chosen = dict(state.chosen)
     taught = dict(state.taught)
     answers = dict(state.answers)
+    typed = dict(state.typed)
+
+    def longest(card: Card, event: Event) -> timedelta | None:
+        """The most a card may be away after an answer. Only words are held to it, and only by
+        answers given here since they are: an import, or an older app, set its date without."""
+        imported = isinstance(event.payload, Reviewed) and event.payload.method == "import"
+        if card.rung != RECOGNIZE or imported or not event.limits_intervals:
+            return None
+        item, held = card.items[0], cards.get(card.id)
+        return earned_interval(
+            item, typed.get(item), None if held is None else held.asked, gaps, settings
+        )
 
     for event in sorted(events, key=lambda e: (e.at, e.id)):
         day = study_day(event.at, settings)
         # An undo leaves the state as if the event undone never happened.
         if day not in due and not isinstance(event.payload, Retracted):
-            due[day] = due_cards(cards, marks, made_due, day, settings)
+            due[day] = due_cards(cards, marks, made_due, typed, gaps, day, settings)
         match event.payload:
             case Introduced(item=item, reason=reason, passage=passage):
                 introduced.setdefault(item, event.at)
@@ -179,6 +186,12 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                         if item in Card.parse(card).items:
                             cards[card] = replace(held, lapses=0, suspended=False)
                     made_due[item] = day
+            case Reviewed(card=card, passed=passed, method="typed", passage=passage) if (
+                Card.parse(card).rung == CLOZE
+            ):
+                items = Card.parse(card).items
+                _record_shown(shown, items, passage)
+                typed.update(dict.fromkeys(items, Typed(event.at, passed)))
             case Reviewed(card=card, passed=passed, passage=passage):
                 parsed = Card.parse(card)
                 _record_shown(shown, parsed.items, passage)
@@ -190,14 +203,20 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                     # and the item is re-taught, as a suspended one is (014).
                     del marks[marked]
                     withdrawn[marked] = day
-                    fresh = _reviewed(None, passed, event.at, settings)
+                    fresh = answered(None, passed, event.at, settings)
                     cards[card] = replace(fresh, suspended=True)
                 elif parsed.rung == GAP and card not in cards:
                     start = _spelling_memory(parsed.items[0], cards, marks, settings)
-                    cards[card] = _reviewed(None, passed, event.at, settings, start)
+                    cards[card] = answered(None, passed, event.at, settings, start)
                 else:
                     start = None if marked is None else starting(marked, marks[marked], settings)
-                    cards[card] = _reviewed(cards.get(card) or start, passed, event.at, settings)
+                    cards[card] = answered(
+                        cards.get(card) or start,
+                        passed,
+                        event.at,
+                        settings,
+                        longest_interval=longest(parsed, event),
+                    )
                 _carry(parsed, passed, cards, event.at, settings)
                 if parsed.rung in FIRST_RUNGS:
                     for item in parsed.items:
@@ -206,8 +225,15 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                 # The learner says they did not know it, which a look-up alone does not say.
                 _record_answer(answers, (item,), False, event.at)
                 for card in missed:
-                    cards[card] = _reviewed(cards[card], False, event.at, settings)
-                    _carry(Card.parse(card), False, cards, event.at, settings)
+                    parsed = Card.parse(card)
+                    cards[card] = answered(
+                        cards[card],
+                        False,
+                        event.at,
+                        settings,
+                        longest_interval=longest(parsed, event),
+                    )
+                    _carry(parsed, False, cards, event.at, settings)
             case LookedUp(item=item) | Missed(item=item):
                 made_due[item] = day + timedelta(days=1)
             case Exercised(passed=False, items=items):
@@ -255,6 +281,7 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
         chosen,
         taught,
         answers,
+        typed,
     )
 
 
@@ -278,26 +305,58 @@ def begun_by_lesson(card: Card, state: State) -> bool:
     return any(lesson is not None and lesson.reason == "lesson" for lesson in lessons)
 
 
+def waiting_for_typing(
+    cards: Mapping[str, CardState],
+    made_due: Mapping[str, date],
+    typed: Mapping[str, Typed],
+    gaps: Set[str],
+    day: date,
+    settings: Settings,
+) -> Mapping[str, str]:
+    """The due cards that wait until their word is typed into its sentence, each with the word. A
+    look-up brings a card at once."""
+    end = end_of(day, settings)
+    waiting: dict[str, str] = {}
+    for id, held in cards.items():
+        if held.suspended or held.due >= end:
+            continue
+        card = Card.parse(id)
+        item = card.items[0]
+        if (
+            card.rung == RECOGNIZE
+            and item in gaps
+            and made_due.get(item, date.max) > day
+            and waits_for_typing(held, typed.get(item), day, settings)
+        ):
+            waiting[id] = item
+    return waiting
+
+
 def due_cards(
     cards: Mapping[str, CardState],
     marks: Mapping[str, Mark],
     made_due: Mapping[str, date],
+    typed: Mapping[str, Typed],
+    gaps: Set[str],
     day: date,
     settings: Settings,
 ) -> Due:
     """The cards due on a study day as things stand: those scheduled for it and not suspended,
     first cards a lookup made due, and first cards of items marked known whose starting memory
-    falls due (013). Cards every goal rules out, such as imported ones, are among them."""
+    falls due (013). Cards every goal rules out, such as imported ones, are among them. Of the
+    cards that wait for their word to be typed, as many count as a day has typed."""
     end = end_of(day, settings)
+    waiting = waiting_for_typing(cards, made_due, typed, gaps, day, settings)
     held_first: set[str] = set()
     due: Counter[str | None] = Counter()
+    due[RECOGNIZE] += min(len(set(waiting.values())), settings.typed_per_day)
     for card, held in cards.items():
         parsed = Card.parse(card)
         first = parsed.rung in FIRST_RUNGS
         if first:
             held_first.update(parsed.items)
         looked_up = first and any(made_due.get(item, date.max) <= day for item in parsed.items)
-        if not held.suspended and (held.memory.due < end or looked_up):
+        if not held.suspended and card not in waiting and (held.due < end or looked_up):
             due[parsed.rung] += 1
 
     for item, mark in marks.items():
@@ -306,6 +365,10 @@ def due_cards(
             if looked_up or starting(item, mark, settings).memory.due < end:
                 due[None] += 1
     return due
+
+
+def due_on(day: date, state: State, gaps: Set[str], settings: Settings) -> Due:
+    return due_cards(state.cards, state.marks, state.made_due, state.typed, gaps, day, settings)
 
 
 def asked(due: Due, goal: Goal) -> int:
@@ -420,30 +483,3 @@ def _marked_item(card: str, marks: Mapping[str, Mark]) -> str | None:
         if mark is not None and mark.status == "known":
             return item
     return None
-
-
-def _reviewed(
-    previous: CardState | None,
-    passed: bool,
-    at: datetime,
-    settings: Settings,
-    start: Memory | None = None,
-) -> CardState:
-    """The card after an answer. One asked for the first time starts from the memory given, or
-    from none."""
-    day = study_day(at, settings)
-    if previous is None:
-        memory = review(start, passed, at, settings)
-        return CardState(memory, at, day, graduated=False, passed=passed, lapses=0, suspended=False)
-
-    overdue = study_day(previous.memory.due, settings) < day
-    lapses = previous.lapses + (previous.graduated and not passed and not overdue)
-    return CardState(
-        memory=review(previous.memory, passed, at, settings),
-        asked=at,
-        learned=previous.learned,
-        graduated=previous.graduated or (passed and day > previous.learned),
-        passed=passed,
-        lapses=lapses,
-        suspended=previous.suspended or lapses >= settings.lapses_before_suspension,
-    )

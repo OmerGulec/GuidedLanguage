@@ -5,11 +5,12 @@ from functools import cache
 import numpy as np
 from numpy.typing import NDArray
 
+from core.card_state import CardState
 from core.cards import GAP, LADDERS, Card, Goal, LadderKind, Rung, ladder
 from core.pack import GrammarItem, Pack
 from core.passages import exemplified
 from core.settings import Settings
-from core.state import CardState, State, begun_by_lesson
+from core.state import State, begun_by_lesson
 
 LADDER_OF: dict[str, LadderKind] = {"use": "grammar", "formation": "formation"}
 

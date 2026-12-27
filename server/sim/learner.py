@@ -7,7 +7,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from core.candidates import Ranking
-from core.cards import GAP, RECOGNIZE, Card, Goal
+from core.cards import CLOZE, GAP, RECOGNIZE, Card, Goal
 from core.days import study_day
 from core.events import Event, Introduced, LookedUp, Marked, Modality, Payload, Read, Reviewed
 from core.pack import Pack
@@ -33,6 +33,10 @@ FIRST_ANSWER_PASS = 0.8
 # how one learner's answers in Renshuu went (docs/words.md).
 FIRST_GAP_PASS = 0.82
 FIRST_GAP_PASS_AFTER_MISS = 0.63
+# How often a word the learner remembers can be typed too: nobody has measured it, so these are
+# guesses. A miss shows the word, which helps the next time.
+TYPED_AFTER_MISS = 0.1
+TYPED_ONCE_RIGHT = 0.9
 LOOKUP_CHANCE = 0.6
 
 STUDY_HOUR = 20
@@ -48,6 +52,8 @@ class Learner:
     seed: int
     goal: Goal = "reader"
     situation: Situation = field(default_factory=Situation)
+    # Of the words they remember, how many they can type into a sentence the first time.
+    types: float = 0.5
 
 
 @dataclass(frozen=True, slots=True)
@@ -88,6 +94,8 @@ class Simulation:
         # Each item's cards' traces, so that understanding a word read needs no search.
         self._item_traces: dict[str, list[_Trace]] = {}
         self._known: dict[str, _Trace] = {}
+        # How likely each word tried can be typed while it is remembered.
+        self._typing: dict[str, float] = {}
         self._passage_items: list[set[str]] = [set() for _ in pack.passages]
         passages: list[int] = pack.appearance_passages.tolist()
         columns: list[int] = pack.appearance_columns.tolist()
@@ -141,7 +149,8 @@ class Simulation:
             payloads += [Introduced(item, "reteach") for item in today.reteach]
             for card in (*today.checks, *today.reviews):
                 passed = self._answer(card, now)
-                payloads.append(Reviewed(card, passed, "self"))
+                typed = Card.parse(card).rung == CLOZE
+                payloads.append(Reviewed(card, passed, "typed" if typed else "self"))
                 reviews, failed = reviews + 1, failed + (not passed)
             for offer in today.new:
                 new += 1
@@ -172,6 +181,8 @@ class Simulation:
         """Being asked from its spelling keeps a word known from its meaning too, and being asked
         from its meaning does nothing for its spelling, as the same learner's answers show."""
         parsed = Card.parse(card)
+        if parsed.rung == CLOZE:
+            return self._type(parsed.items[0], at)
         if parsed.rung == GAP and card not in self._traces:
             return self._first_gap(card, at)
 
@@ -180,6 +191,13 @@ class Simulation:
         if parsed.rung == RECOGNIZE and gap is not None:
             self._practise(gap, passed, at)
         return passed
+
+    def _type(self, item: str, at: datetime) -> bool:
+        ability = self._typing.get(item, self.learner.types)
+        typed = self._random.random() < ability * self._understanding(item, at)
+        after_miss = min(ability + TYPED_AFTER_MISS, TYPED_ONCE_RIGHT)
+        self._typing[item] = TYPED_ONCE_RIGHT if typed else after_miss
+        return typed
 
     def _first_gap(self, card: str, at: datetime) -> bool:
         item = Card.parse(card).items[0]
@@ -297,5 +315,5 @@ class Simulation:
             events.append(Event(f"{self.learner.name}-{len(self.events)}", at, "sim", payload))
             self.events.append(events[-1])
             at += ANSWER_TIME
-        self.state = advance(self.state, events, self.settings)
+        self.state = advance(self.state, events, self.settings, self.ranking.gaps)
         return at

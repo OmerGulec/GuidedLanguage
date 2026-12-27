@@ -33,7 +33,7 @@ from api.server import Server
 from api.settings import Readings, core_settings, learner_settings
 from api.word_pages import WordPage
 from core.candidates import offered_item
-from core.cards import FIRST_RUNGS, GAP, Card, Goal
+from core.cards import CLOZE, FIRST_RUNGS, GAP, Card, Goal
 from core.days import next_boundary, study_day
 from core.events import Event, Reviewed
 from core.pack import Column
@@ -46,9 +46,9 @@ from core.values import values
 from store.texts import read_page
 
 # v1 has the Reader goal only (docs/v1.md); other goals arrive as a setting, and their rungs as
-# new members here.
+# new members here. `cloze` is asked of every learner before a word is away for long (013).
 GOAL: Goal = "reader"
-type ReaderRung = Literal["recognize", "gap", "sentence"]
+type ReaderRung = Literal["recognize", "gap", "cloze", "sentence"]
 EXAMPLES = 3
 # Sentences weighed for a word's first meeting, to find one that shows it as listed.
 MEETING_CHOICES = 10
@@ -84,18 +84,20 @@ class CardStep(BaseModel):
     card: str
     rung: ReaderRung
     # What the card shows of a word: its spelling, or its reading for a word learned in kana. A
-    # gap card shows it once answered.
+    # card that leaves it out of a sentence shows it once answered.
     spelling: str | None
     item: WordView | GrammarView
     passage: PassageView | None
     # Whether a grammar card's question marks its form, as it does until the card graduates; its
     # answer always does (004).
     marked: bool
-    # What the learner picks, all of it right for a pass; none where they mark themselves (004).
+    # What the learner picks, all of it right for a pass; none where they type the word, or mark
+    # themselves (004).
     picks: list[Pick]
     # Where the word is left out of the passage.
     gap: Mark | None
-    # Days until the card comes back if it is passed now.
+    # Days until the card comes back if it is passed now; of a typing question, until the word can
+    # be read, whatever was typed.
     back_in: int
 
 
@@ -288,7 +290,7 @@ def _card_step(id: str, day: Day, library: Library) -> CardStep:
     view = _view(library, item, day)
     grammar = isinstance(view, GrammarView)
     page = library.word_pages.by_word.get(item)
-    gap = page.gap if page is not None and card.rung == GAP else None
+    gap = page.gap if page is not None and card.rung in (GAP, CLOZE) else None
     chosen = _card_passage(id, day, library) if gap is None else gap.passage
     return CardStep(
         card=id,
@@ -299,7 +301,7 @@ def _card_step(id: str, day: Day, library: Library) -> CardStep:
         marked=grammar and (held is None or not held.graduated),
         picks=[] if page is None else picks(card, page),
         gap=None if gap is None else Mark(start=gap.start, end=gap.end),
-        back_in=_back_in(id, day),
+        back_in=_back_in(id, day, library),
     )
 
 
@@ -317,6 +319,8 @@ def picks(card: Card, page: WordPage) -> list[Pick]:
         assert page.gap is not None, f"{card.id} was asked without a gap question"
         others = [Wrong(text=other.form, why=other.why) for other in page.gap.others]
         return [Pick(asks="word", right=page.gap.answer, wrong=others)]
+    if card.rung == CLOZE:
+        return []
 
     in_kana = card.spelling is None
     if not in_kana and card.spelling != page.word:
@@ -332,9 +336,11 @@ def _wrong(texts: Sequence[str]) -> list[Wrong]:
     return [Wrong(text=text, why=None) for text in texts]
 
 
-def _back_in(card: str, day: Day) -> int:
+def _back_in(card: str, day: Day, library: Library) -> int:
+    if Card.parse(card).rung == CLOZE:
+        return day.settings.spacing_days
     passed = Event("passed now", day.now, "ours", Reviewed(card, passed=True, method="self"))
-    due = advance(day.state, [passed], day.settings).cards[card].memory.due
+    due = advance(day.state, [passed], day.settings, library.ranking.gaps).cards[card].due
     return (study_day(due, day.settings) - day.study_day).days
 
 
@@ -417,15 +423,15 @@ def shown_examples(item: str, day: Day, library: Library) -> list[Example]:
 
 def _reader_rung(card: Card) -> ReaderRung:
     match card.rung:
-        case "recognize" | "gap" | "sentence" as rung:
+        case "recognize" | "gap" | "cloze" | "sentence" as rung:
             return rung
         case rung:
             raise AssertionError(f"{rung} is not a rung of the Reader goal")
 
 
 def _spelling(card: Card, word: WordView, page: WordPage | None = None) -> str:
-    """A gap card names no spelling, since it asks for the word: its page has it."""
-    if card.rung == GAP and page is not None:
+    """A card that asks for the word names no spelling of it: its page has it."""
+    if card.rung in (GAP, CLOZE) and page is not None:
         return page.word
     return card.spelling or word.readings[0]
 
