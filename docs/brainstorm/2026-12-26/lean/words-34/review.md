@@ -938,10 +938,10 @@ mixed: 長所 (ちょうしょ) strong point: 長所 is a good side, often a per
 
 ## 四角 (しかく): quadrilateral, square
 hook: 四 (し), four, and 角 (かく), corner: 四角 (しかく), a square, as 三角 (さんかく) is a triangle.
-shown 2: [四角]で、上に三角ってことですか？ | You mean a square with a triangle on top?
-asked: null
+shown 1: 箱の形は普通[四角]です。 | The shape of a box is usually square.
+asked 2: [四角]で、上に三角ってことですか？ | forms: 五角、六角、丸
 wrong readings: しかど、よんかく、よんかど
-wrong: 三角 = triangle, triangular shape; 円形 = round shape, circle; 平ら = flat, level
+wrong: 五角 = pentagon; 六角 = hexagon; 丸 = circle
 
 ## 図書 (としょ): books (as a library has them)
 hook: Take the building, 館 (かん), from 図書館 (としょかん), library, and the books are left: 図書 (としょ).

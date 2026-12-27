@@ -830,9 +830,9 @@ mixed: 住人 (じゅうにん) resident, occupant: 住民 are the people of a t
 ## 進行 (しんこう): progress, going on
 hook: 進む (すすむ) is to move ahead, 行 (こう) to go: 進行 (しんこう), it is moving along.
 shown 1: その計画はゆっくりと[進行]している。 | That project is proceeding slowly.
-asked 4: 競技は予定どおりに[進行]した。 | forms: 開始、終了、再開
+asked 2: その仕事は現在[進行]しています。 | forms: 中断、停止、完了
 wrong readings: しんごう、しんぎょう、しんぎょ
-wrong: 開始 = start; 終了 = end; 再開 = reopening, resumption
+wrong: 中断 = interruption, suspension; 停止 = stoppage, coming to a stop; 完了 = completion, conclusion
 mixed: 前進 (ぜんしん) moving forward: 前進 is people or cars moving forward; 進行 is mostly a plan, an event or an illness going on.
 
 ## 貿易 (ぼうえき): (foreign) trade

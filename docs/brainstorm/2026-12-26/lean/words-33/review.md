@@ -612,9 +612,9 @@ wrong: 折れる = to break, to be broken; 凍る = to freeze, to become frozen;
 ## 茶碗 (ちゃわん): rice bowl; teacup (without a handle)
 hook: It says a bowl (碗, わん) for tea (茶, ちゃ), but mostly there's rice in it: 茶碗 (ちゃわん).
 shown 3: お[茶碗]一杯のご飯は約、１８０ｇです。 | A bowl of rice is about 180 grams.
-asked 8: 湯飲みにはお茶を入れてお[茶碗]にはご飯をよそいます。 | forms: 皿、鍋、弁当
+asked 6: テーブルの上に小さな[茶碗]と卵がある。 | forms: 皿、花瓶、鏡
 wrong readings: さわん、ちゃえん、さえん
-wrong: 皿 = plate, dish; 鍋 = pan, pot; 弁当 = bento, Japanese box lunch
+wrong: 皿 = plate, dish; 花瓶 = (flower) vase; 鏡 = mirror, looking-glass
 
 ## タイプライター (タイプライター): typewriter (a thing of the past)
 hook: タイプ, then ライター: type and writer, clattering away before anyone had a ワープロ.
