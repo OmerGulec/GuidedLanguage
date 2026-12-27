@@ -482,7 +482,7 @@ mixed: 耐える (たえる) to bear; to endure: Both are たえる: what 絶え
 hook: 別 (べつ), separate, and 物 (もの), thing: another thing altogether.
 shown 2: 話すことと書くことは[別物]だ。 | To speak is one thing and to write is another.
 asked: null
-wrong readings: べつごと、わけもの、わけごと
+wrong readings: べつもつ、べつごと、べつしな
 wrong: 本物 = the real thing; 宝物 = treasure; 基本 = the basics
 
 ## 逆らう (さからう): to go against; to disobey
@@ -543,7 +543,7 @@ wrong: 火曜 = Tuesday; 木曜 = Thursday; 土曜 = Saturday
 ## 名乗る (なのる): to give one's name
 hook: 名 (な), name, and 乗る (のる), get on: up on your horse, you call out your name.
 shown 1: 少なくとも僕は、この人の前で[名乗っ]たことはない。 | At the very least, I had never given my name in front of him.
-asked 2: せめて、名前くらいは[名乗って]もらえるとありがたい | forms: 書いて、覚えて、呼んで
+asked: null
 wrong readings: めいのる、なじょうる、めいじょうる
 wrong: 書く = to write; 覚える = to remember, memorize; 呼ぶ = to call, to call over, invite
 
@@ -691,7 +691,7 @@ wrong: 砂浜 = sandy beach; 公園 = park; 道路 = road
 ## 大げさ (おおげさ): exaggerated; overdone
 hook: In full it is written 大袈裟: a big 袈裟 (けさ), a monk's robe, with far more cloth than anyone needs. Overdone.
 shown 3: 全てが[大袈裟]な芝居のようだ。 | It all seemed like an overblown play.
-asked 2: 漁師は釣り上げた魚の大きさを[大げさ]にいった。 | forms: 大まか、正確、控えめ
+asked: null
 wrong readings: だいげさ、たいげさ、おげさ
 wrong: 大まか = rough; approximate; 正確 = accurate, correct; 控えめ = moderate, reserved
 
@@ -715,7 +715,7 @@ wrong: 怒り = anger, rage; 喜び = joy, delight; 悲しみ = sadness, sorrow
 hook: You 見る (みる), look, and can't get your eyes back: 見とれる (みとれる), to gaze in admiration.
 shown 3: 彼女の顔の美しさに、僕はただ[見とれ]ていた。 | I was simply entranced by the beauty of her face.
 asked 8: トムとメアリーは手をつないで景色に[見とれて]いた。 | forms: 驚いて、飽きて、慣れて
-wrong readings: めとれる、きとれる、もとれる
+wrong readings: けんとれる、ききとれる、うけとれる
 wrong: 驚く = to be surprised; 飽きる = to get tired of; 慣れる = to get used to
 
 ## レパートリー (レパートリー): repertoire (dishes, songs)

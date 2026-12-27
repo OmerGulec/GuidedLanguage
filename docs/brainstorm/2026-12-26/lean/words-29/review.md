@@ -243,7 +243,7 @@ wrong: すみません = I'm sorry, excuse me; おはようございます = goo
 hook: You 治す (なおす) people and 直す (なおす) things: the robot's doctor can't decide.
 shown 4: チキンスープがかぜを[治す]というのは本当ですか。 | Is it true that chicken soup will cure a cold?
 asked 5: この病気を[治す]ことは今のところ医学的に不可能だ。 | forms: 治る、防ぐ、見つける
-wrong readings: いやす、たおす、たやす
+wrong readings: いやす、たおす、さます
 wrong: 治る = to get better; to heal; 防ぐ = to prevent; 見つける = to find
 mixed: 直す (なおす) to fix; to correct: The same sound: 治す is for illness and wounds, 直す for things and mistakes.
 mixed: 治る (なおる) to get better; to heal: The cold 治る; the medicine 治す it.

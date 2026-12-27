@@ -816,7 +816,7 @@ mixed: 片方 (かたほう) one of a pair: Both are one of two. 片方 is the e
 hook: You twist the tap. ひっ, cold! ねる, back to bed: 捻る (ひねる).
 shown 3: 「ふむ」 武田先生は口ひげを[捻り]ながらうなった。 | "Hrmm," mumbled Professor Takeda as he twisted his moustache.
 asked 2: 体を[捻って]から下までしゃがみます。 | forms: 伸ばして、温めて、起こして
-wrong readings: ひめる、くねる、くめる
+wrong readings: くねる、まげる、にぎる
 wrong: 伸ばす = to stretch; 温める = to warm up; 起こす = to raise; to sit up
 mixed: ねじる (ねじる) to twist (hard): ひねる is a light turn, of the fingers or the waist; ねじる is harder, round and round, as with a rope or a screw.
 
