@@ -3,6 +3,7 @@
 from collections.abc import Iterable, Mapping
 from datetime import datetime, timedelta
 from pathlib import Path
+from tempfile import mkdtemp
 from typing import get_args
 
 import pytest
@@ -49,8 +50,14 @@ def folder(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 
 def client_of(name: str, folder: Path, pages: WordPages, days_on: int = 0) -> TestClient:
-    """The learner on the morning after their history ends, or so many days later."""
-    users = learner_database(name, FIXTURE, folder, NOW)
+    """The learner on the morning after their history ends, or so many days later. Each client has
+    its own copy: an earlier one may still hold its database open, and Windows won't replace it."""
+    history = folder / f"{name}.sqlite"
+    if not history.exists():
+        learner_database(name, FIXTURE, folder, NOW)
+    users = Path(mkdtemp(dir=folder)) / "users.sqlite"
+    users.write_bytes(history.read_bytes())
+
     now = NOW + timedelta(days=days_on)
     app = create_app(users, FIXTURE, clock=lambda: now, questions=None, word_pages=pages)
     client = TestClient(app)
