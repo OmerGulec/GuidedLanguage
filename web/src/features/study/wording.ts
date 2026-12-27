@@ -71,7 +71,7 @@ export function pageLabel(page: Page): string {
 /** Why the page is shown, where its label does not say. */
 export const PAGE_NOTES: Record<Page['reason'], string | null> = {
 	new: null,
-	reteach: 'You missed this one several times, so here it is again.',
+	reteach: 'You missed this one, so here is its page before it is asked again.',
 	lesson:
-		'Grammar you already had when you came here, or what it builds on. Its lesson comes once, before its reviews.'
+		'You came here with some grammar. Its lessons, and those of what it builds on, come once each, before their reviews.'
 };

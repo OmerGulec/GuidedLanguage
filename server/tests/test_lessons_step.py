@@ -80,7 +80,8 @@ def test_lessons_teach_the_days_points_and_then_ask_each(
     assert asked == [item for item in taught if item in asked] and asked
 
     today = client.get("/api/today").json()
-    assert (today["lessons"], today["taught"], today["met"]) == (0, A_DAY, 0)
+    assert (today["lessons"], today["lessons_read"]) == (0, A_DAY)
+    assert (today["reviewed"], today["met"]) == (0, 0)
 
 
 def test_a_point_said_known_makes_room_for_the_next_and_is_not_asked(

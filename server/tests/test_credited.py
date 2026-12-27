@@ -152,8 +152,22 @@ def test_a_day_holds_three_lessons_in_all_and_new_grammar_waits_for_the_credited
 
 def test_lessons_and_their_questions_take_nothing_from_the_days_new_items() -> None:
     one_new = replace(TOKYO, new_budget=1)
-    history = [ticked(TOPIC), read(TOPIC, 2), answered(TOPIC, 2)]
+    history = [ticked(TOPIC), read(TOPIC, 2), answered(TOPIC, 2), read(TE, 2)]
     assert len(planned(history, 2, one_new).new) == len(planned([], 2, one_new).new) == 1
+
+
+def test_new_grammar_met_earlier_in_the_day_takes_room_from_its_lessons() -> None:
+    met = [event(at(2, 7), Introduced(use.id, "new")) for use in (TOPIC, SUBJECT)]
+    credited = [event(at(2, 8), Marked(use.id, "known", "hand")) for use in (LINK, YA)]
+    assert planned([*met, *credited], 2).lessons == (LINK.id,)
+
+
+def test_an_item_marked_after_its_lesson_is_not_asked_and_an_ignored_one_never_taught() -> None:
+    marked = event(at(2, 10), Marked(TOPIC.id, "known", "hand"))
+    assert planned([ticked(TOPIC), read(TOPIC, 2), marked], 2).checks == ()
+
+    ignored = event(at(1, 9), Marked(TOPIC.id, "ignored", "hand"))
+    assert planned([*imported(TOPIC), ignored], 2).lessons == ()
 
 
 def test_new_grammar_met_but_not_asked_yet_stays_in_new() -> None:
@@ -187,6 +201,10 @@ def test_a_skipped_lesson_leaves_its_place_to_the_next_and_its_item_to_be_checke
 
     soon = 2 + int(TOKYO.doubtful_review_days) + 1
     assert sentence(TOPIC) in planned(skip, soon).reviews
+
+    # Nor does an old look-up bring it at once.
+    looked_up = event(at(1, 9), LookedUp(TOPIC.id, "p0", "は", "はは。"))
+    assert planned([looked_up, *skip], 2).reviews == ()
 
     # Not known after all: the lesson comes, as after any failed first review of a mark.
     failed = planned([*skip, answered(TOPIC, soon, passed=False)], soon)

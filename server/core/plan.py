@@ -73,7 +73,16 @@ def plan(
         reviews=reviews,
         later=later,
         reteach=tuple(reteach),
-        new=_new(state, ranking, goal, situation, settings, now, len(reteach), len(lessons)),
+        new=_new(
+            state,
+            ranking,
+            goal,
+            situation,
+            settings,
+            now,
+            reteaching=len(reteach),
+            lessons=len(lessons),
+        ),
         reading=reading,
     )
 
@@ -114,6 +123,7 @@ def _new(
     situation: Situation,
     settings: Settings,
     now: datetime,
+    *,
     reteaching: int,
     lessons: int,
 ) -> tuple[str, ...]:

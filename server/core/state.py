@@ -146,7 +146,7 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                 introduced.setdefault(item, event.at)
                 _record_shown(shown, (item,), passage)
                 if reason == "lesson" and item not in taught:
-                    _begin_anew(item, cards, marks)
+                    _begin_anew(item, cards, marks, made_due)
                 if reason != "import":
                     taught[item] = Taught(day, reason)
                 if reason == "reteach":
@@ -187,7 +187,7 @@ def advance(state: State, events: Iterable[Event], settings: Settings) -> State:
                     made_due[item] = day + timedelta(days=1)
             case Marked(item=item, status=status, reason=reason):
                 if reason == "lesson" and item not in taught:
-                    _begin_anew(item, cards, marks)
+                    _begin_anew(item, cards, marks, made_due)
                     taught[item] = Taught(day, "skipped")
                 if status == "unknown":
                     marks.pop(item, None)
@@ -277,13 +277,19 @@ def due_cards(
     return count
 
 
-def _begin_anew(item: str, cards: dict[str, CardState], marks: dict[str, Mark]) -> None:
-    """Drop what an item was credited with once its lesson has come up. Kept, answers given in
-    another app years ago would make a pass minutes after the lesson count as recall over all that
-    time, and the card would not come back for years (014)."""
+def _begin_anew(
+    item: str,
+    cards: dict[str, CardState],
+    marks: dict[str, Mark],
+    made_due: dict[str, date],
+) -> None:
+    """Drop what an item was credited with once its lesson has come up. Kept, answers from years ago
+    would make a pass minutes after the lesson count as recall over all that time, and the card
+    would not come back for years (014)."""
     for card in [card for card in cards if item in Card.parse(card).items]:
         del cards[card]
     marks.pop(item, None)
+    made_due.pop(item, None)
 
 
 def _first_cards(item: str, cards: Mapping[str, CardState]) -> list[str]:

@@ -22,9 +22,9 @@ class Today(BaseModel):
     reviews: int
     new: int
     reading: int
-    # Done today: pages read in Lessons, cards of items met on earlier days answered, and new
+    # Done today: pages read in Lessons, cards of items learned on earlier days answered, and new
     # items met.
-    taught: int
+    lessons_read: int
     reviewed: int
     met: int
 
@@ -50,9 +50,9 @@ def today_of(day: Day, library: Library) -> Today:
         reviews=len(sequence("reviews", day, library)),
         new=len({item_of(step, library) for step in sequence("new", day, library)}),
         reading=day.plan.reading["reading"],
-        taught=pages["lesson"],
+        lessons_read=pages["lesson"],
         reviewed=sum(
-            study_day(held.asked, day.settings) == when and not day.begun(card)
+            study_day(held.asked, day.settings) == when and not day.first_asked_today(card)
             for card, held in day.state.cards.items()
         ),
         met=pages["new"],

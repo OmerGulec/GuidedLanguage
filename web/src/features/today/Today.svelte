@@ -42,20 +42,22 @@
 		// Only a learner who came with grammar has lessons ahead of the reviews.
 		const lessons = step('Lessons', '/lessons', day.lessons, 'lesson', true);
 		return [
-			...(day.lessons + day.taught > 0 ? [lessons] : []),
+			...(day.lessons + day.lessons_read > 0 ? [lessons] : []),
 			step('Reviews', '/reviews', day.reviews, 'card', day.reviewed > 0),
 			step('New', '/new', day.new, 'item', day.met > 0),
 			step('Reading', '/library', day.reading, 'word', true)
 		];
 	}
 
-	function soFar(day: Today): string {
+	/** What was done today, said for what there was any of. */
+	function soFar(day: Today): string | null {
 		const done = [
-			`${day.reviewed} ${counted(day.reviewed, 'card')} reviewed`,
-			`${day.met} new ${counted(day.met, 'item')} met`
-		];
-		if (day.taught > 0) done.unshift(`${day.taught} ${counted(day.taught, 'lesson')} read`);
-		return `So far today: ${done.join(', ')}.`;
+			{ amount: day.lessons_read, said: `${counted(day.lessons_read, 'lesson')} read` },
+			{ amount: day.reviewed, said: `${counted(day.reviewed, 'card')} reviewed` },
+			{ amount: day.met, said: `new ${counted(day.met, 'item')} met` }
+		].filter(({ amount }) => amount > 0);
+		if (done.length === 0) return null;
+		return `So far today: ${done.map(({ amount, said }) => `${amount} ${said}`).join(', ')}.`;
 	}
 
 	const steps = $derived(day === null ? [] : stepsOf(day));
@@ -72,9 +74,7 @@
 				{steps}
 				current={current === null ? null : steps.indexOf(current)}
 			/>
-			{#if day.taught + day.reviewed + day.met > 0}
-				<Text>{soFar(day)}</Text>
-			{/if}
+			{#if soFar(day) !== null}<Text>{soFar(day)}</Text>{/if}
 			{#if current === null}
 				<Text>Done for today. The Library has more to read whenever you like.</Text>
 			{/if}

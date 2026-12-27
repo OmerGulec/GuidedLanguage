@@ -8,12 +8,12 @@ Status: agreed with the owner on 27 December 2026 and built that day. The plan a
 
 ## Lessons
 
-- **A step of its own, ahead of Reviews,** on Today only while it has something. Continue runs it first.
+- **A step of its own, ahead of Reviews,** on Today only for a learner with credited grammar left, and for the rest of a day some was read. Continue runs it first.
 - **Each credited item's page comes once,** in the authored order. Its card is not asked before. What counts is that the lesson never came up here, not that the card was never answered.
 - **What a credited item builds on comes before it** when the learner has never met it: the page on how て is formed, before て "and".
 - **Three lessons a day in all,** or as many as the learner's grammar cap where that is higher. Lessons take them first and new grammar gets what they leave, within its own cap.
 - **Then the question.** Once the day's pages are read, each one's card is asked, in the order read, as in New. A miss comes back in Reviews.
-- **The card begins as just taught.** Answers from another app stay in the events but no longer schedule it: one pass minutes after the lesson would otherwise count as recall over two years, and the card would be gone for two more.
+- **The card begins as just taught.** Earlier answers, here or in another app, stay in the events but no longer schedule it: one pass minutes after the lesson would otherwise count as recall over two years, and the card would be gone for two more.
 - **I know this** skips a lesson and takes none of the three, so the next one comes up at once. The item is marked known as of now: its card comes within three weeks, and a failed first answer brings the lesson after all (014).
 - Until its lesson has come up, a credited item still counts as known in what the learner can read, but not for the grammar that builds on it, which waits.
 

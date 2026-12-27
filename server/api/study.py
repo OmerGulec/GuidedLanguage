@@ -178,10 +178,13 @@ class Day:
         """Whether a card is a new item's, first asked today. A word's gap card starts days
         after the word was met, so it is practice from the first, and so is that of grammar
         taught in Lessons."""
-        held, parsed = self.state.cards.get(card), Card.parse(card)
-        if held is None or parsed.rung not in FIRST_RUNGS or begun_by_lesson(parsed, self.state):
-            return False
-        return held.learned == self.study_day
+        by_lesson = begun_by_lesson(Card.parse(card), self.state)
+        return self.first_asked_today(card) and not by_lesson
+
+    def first_asked_today(self, card: str) -> bool:
+        held = self.state.cards.get(card)
+        first = Card.parse(card).rung in FIRST_RUNGS
+        return first and held is not None and held.learned == self.study_day
 
 
 def planned(server: Server, library: Library, account: int, situation: Situation) -> Day:
