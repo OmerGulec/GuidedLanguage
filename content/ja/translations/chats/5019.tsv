@@ -1,0 +1,509 @@
+## rpc-2848
+0	Hello, nice to meet you!
+1	Hello. Nice to meet you.
+2	It's started thundering outside.
+3	It's bright and sunny here. Has it been raining since morning there today?
+4	No, it was bright out, but it started rumbling just now.
+5	So the weather's suddenly started to change.
+6	It's nearly September already. I wonder if we'll be getting more of those end-of-summer typhoons, too.
+7	These days it feels like typhoons come all year round, but a storm at the end of summer is a bit of a relief.
+8	That's true, isn't it? The climate and all sorts of things have been changing lately, and it's on my mind.
+9	When I was a child, once August ended it really was autumn.
+10	And in summer we'd make a fuss over it being about 30 degrees, didn't we?
+11	That's right. Once September came it used to get hard to go in the pool, but it's different now, isn't it?
+12	It really is. 40 degrees used to be something you only heard about in other countries...
+13	Maybe in another five years or so, 40°C will be the average summer temperature.
+14	I'm not confident I could go on living.
+15	I know what you mean. Heat really is hard to take, isn't it?
+16	Cold is tough too, since my body stiffens up, but this summer was rough!
+17	It was, wasn't it? Also, didn't your air conditioning bill go up?
+18	It's insanely high. Whenever I'm home, I have it on without fail.
+19	I also helped my sons with their air conditioning bills. They live on their own in Kanagawa and Hyogo.
+20	It really does hit the household budget, doesn't it? So many things have gone up too much.
+21	They really have. When I'm alone in the evening, I tough it out with an electric fan!
+22	I should follow your example! I do manage somehow by setting the temperature on the high side when I have it on, though.
+23	I see. Another option is going to a shopping mall and spending time there.
+24	That's a good idea too. Cars are comfortable, but it's really hit me that they're not suited to summer.
+25	I see. Cars are hot right after you get in too, aren't they?
+26	Exactly. So I end up blasting the air conditioning, and there goes the gas.
+27	That's tough. When I'm at work it's cool for free during the day, so that helps.
+28	Right, that's the hard part about working from home.
+29	It's hot, but hang in there, okay?
+## mpc-A02901
+0	Hello.
+1	Hello.
+2	Hello
+3	Nice to meet you
+4	Nice to meet you!
+5	Likewise.
+6	The weather's bad again today, isn't it?
+7	How is it where you all are?
+8	@しらす The weather's nice here!
+9	It's nasty weather, isn't it?
+10	@なると So the weather's bad there
+11	@しじみ So it's sunny there!!
+12	I'm jealous
+13	Where I am,
+14	the temperature's really high, more than anything
+15	Is it cold where you all are?
+16	Is it? It's almost chilly here.
+17	The temperature's high here too
+18	The humidity's awful
+19	Humidity is nasty, isn't it?
+20	The fog was incredible this morning
+21	Oh, was it?
+22	So you live in an area that gets fog!
+23	Everything around me was pure white!!
+24	Wow!
+25	That's amazing.
+26	@しじみ That's right, it's an area that gets quite a lot of fog
+27	Until about what time in the morning does fog last?
+28	Does it come out during the day too, I wonder?
+29	@しじみ It depends on the time
+30	Early in the morning, maybe?
+31	Today it had cleared by 8
+32	I see!
+33	Does the altitude have something to do with it?
+34	I wonder
+35	Maybe it depends on the terrain and so on.
+36	But because of the fog, all the time,
+37	@なると Do you live in a foggy area?
+38	the expressway gets closed
+39	Whoa!
+40	Wow, that's rough.
+41	That is rough!
+42	We don't get much fog.
+43	It really is rough
+44	But the wind is strong every day.
+45	When the fog is heavy, is it like you can't see anything?
+46	@なると So you live in a windy area!
+47	@なると If the wind's strong, does that mean you're near the sea?
+48	I'm between the sea and the mountains.
+49	Today's fog was thick, so I couldn't see at all
+50	Lots of fog, that's like London, isn't it?
+51	Having both the sea and the mountains, what a nice place!
+52	It really is!!
+53	@しらす Oh dear, driving must be scary!
+54	London! True! How stylish!
+55	London!! It's pretty rural here haha
+56	It sounds atmospheric, how nice!
+57	@しじみ I avoid driving as much as I can
+58	That sounds scary.
+59	@しらす I see, you do have to be careful, don't you?
+60	I've been in a car in dense fog before, and
+61	it was really scary
+62	Sounds scary!
+63	I was in the passenger seat, by the way
+64	You probably can't see oncoming cars either, right?
+65	In the passenger seat,
+66	That's scary.
+67	The headlights are all you've got to rely on
+68	it might be scarier than for the driver
+69	I've driven in a blizzard.
+70	In a blizzard is scary too, isn't it?
+71	A blizzard!!
+72	It's scary, all right.
+73	That's scary
+74	@なると Do you live in a snowy area?
+75	That's right.
+76	Oh my
+77	Scary
+78	I'm from a snowy area too, and
+79	snow can be a matter of life and death, can't it?
+80	It really can.
+81	Snow is scary, isn't it?
+82	@しらす Do you get snow too?
+83	It hardly ever snows where I live now
+84	That's nice!
+85	It does pile up at my parents' place, though
+86	I'm jealous
+87	A moderate amount of snow is just right!
+88	I've never seen it pile up since I've lived here
+89	Oh, that's nice.
+90	If your parents' place is somewhere the snow piles up,
+91	you must really feel how lucky you are
+92	That's true
+93	I envy people in warm areas.
+94	@なると Do you have to shovel snow too?
+95	I do shovel snow now and then, too.
+96	Ah, that sounds tough
+97	It makes your back hurt, doesn't it?
+98	I've never shoveled snow, but
+99	Yeah, yeah
+100	it sounds tough
+101	It takes a lot of energy!
+## rpc-2205
+0	Hello.
+1	Hello!
+2	If you could travel through time, what era would you want to go to?
+3	Let's see, somewhere around the Heisei era might be nice.
+4	That's close by. Whereabouts in Heisei?
+5	The latter half of Heisei would be better. It was peaceful, all things considered.
+6	So that means about ten years ago? Was it peaceful, though?
+7	Maybe it wasn't so much?
+8	Well, it may well have been more peaceful than now. There were earthquakes and such, though.
+9	There were a lot of earthquakes, weren't there?
+10	But since Reiwa started, too many things have been happening, haven't they?
+11	They really have. It's a real problem.
+12	Is there anywhere you'd like to go once COVID is over?
+13	I think it'd be nice if I could go to Okinawa or somewhere like that.
+14	Okinawa sounds good. For the sea?
+15	I want to enjoy the sea to the fullest.
+16	The sea's great, isn't it? I'd like to touch dolphins and things.
+17	Are there places where you can touch dolphins, too?
+18	When I was in elementary school, I got to interact with them on a family trip there. There should be places like that.
+19	That sounds like it'd make a good memory.
+20	It was a good memory. It'd be fun if we could go to Okinawa now, wouldn't it?
+21	It would. I want to look at the beautiful sea and escape from reality.
+22	Are you dealing with stress in real life?
+23	There's been quite a lot of it this fiscal year.
+24	Oh, I see. I understand, though. Same here.
+25	I guess there are just times like that. All we can do is get through it.
+26	It really leaves you feeling unsettled, doesn't it? I feel like I can see why public safety gets worse.
+27	True, there are probably a lot of people under stress.
+28	Let's not push ourselves, and get through it at an easy pace.
+29	Let's both get through it.
+## rpc-6119
+0	Good evening!
+1	Good evening!
+2	Do you have any hobbies?
+3	My hobby is reading!
+4	Nice! Mine too!
+5	That includes manga, though! It's about half and half.
+6	Manga is good too, isn't it?
+7	Do you mostly read novels and such?
+8	I read both!
+9	Same as me! Lately I've been wanting more contact with the printed word, so I try to read a novel for at least 30 minutes every day.
+10	That's a good habit! What kind of novels do you like?
+11	Mostly mysteries, I'd say. They're big names, but lately I like Keigo Higashino-san and Ryo Asai-san.
+12	Mysteries are great! I read them a lot too.
+13	I like thinking things through.
+14	Do you ever figure out who the culprit is?
+15	Sometimes I do! But I'm usually wrong. It's pathetic.
+16	Ooh, it feels good when you figure it out, doesn't it? I usually can't either, and I'm surprised every time.
+17	You really are, aren't you! That's the fun of it, though.
+18	It is! Part of me wants to be fooled!
+19	I get that! These days I always carry a book around, and I read whenever I have a spare moment.
+20	That's great! I'd like to follow your example.
+21	Do you use e-books at all?
+22	Not very much, I guess. I'm a paper person.
+23	Same here! You really do want to turn the pages, don't you?
+24	Yes! You want to turn them. Paper has more of that feeling of excitement, too.
+25	And also, I want to use a bookmark.
+26	Ah, I see! Do you have a favorite bookmark?
+27	I do! I'm actually pretty particular about them.
+28	How nice! That's lovely!
+29	Bookmarks are great!
+## rpc-1570
+0	Hello!
+1	Hello!
+2	This is out of the blue, but do you like Disney movies or the resorts?
+3	Ah, not so much, myself. My family seems to like them.
+4	I see. Everyone in my family likes them, so I wondered.
+5	They watch YouTube videos by people who love Disney.
+6	There are so many Disney videos, aren't there? My kid likes Ainyan.
+7	Oh, I know that one. They watch it at our place too.
+8	You know her? I've had fewer chances to watch since COVID, but you can really tell she loves Disney, can't you?
+9	It must have been hard during COVID. Can people go again these days?
+10	Yes. It seems you can buy tickets as usual.
+11	I see. Have you been recently?
+12	Actually, I'd booked before COVID flared up again, and we went as soon as summer vacation started.
+13	I'm glad you made it in time. I haven't been to Disney since I was a child.
+14	I see. When I booked, I was prepared for crowds, but luckily it wasn't busy, so that was good.
+15	Are the tourists back now too, I wonder?
+16	They're back to a large extent. What theme park do you like?
+17	Nearby, there's USJ.
+18	USJ is far away, so I've still only been once. So I'd love to go!
+19	Oh, I see. Even closer to me, there's a run-down theme park. I like that one better.
+20	I see. I like Harry Potter too, so I've always wanted to go to that area.
+21	They had that, didn't they? Is it Super Mario now?
+22	Ah, I saw that on TV. Kids would probably love it.
+23	The Nintendo one, right. I haven't managed to go yet. It looks fun, doesn't it?
+24	It does. USJ feels like a place where all sorts of characters come together, doesn't it?
+25	I think so. Is there anything you like at Disney?
+26	For attractions, I like the new Enchanted Tale of Beauty and the Beast, and Soarin'.
+27	Oh, I saw the Beauty and the Beast movie. It was good, wasn't it?
+28	They've recreated the town and the castle from Beauty and the Beast, and it's lovely.
+29	Oh, I'll try searching for it on Ainyan TUBE. Thank you very much.
+30	Yes, I know it's far, but please go if you get another chance. Thank you very much.
+## rpc-1246
+0	Hello!
+1	Hello!
+2	It's hot again today, isn't it?
+3	It really is.
+4	Are you all right with the typhoon?
+5	It's supposed to hit us directly today, so the weather's a bit bad.
+6	What! A direct hit!
+7	Yes. But it isn't raining yet.
+8	The calm before the storm, as they say...
+9	Right. I hope it passes without getting any worse, though.
+10	It's a little worrying, isn't it?
+11	It looks like the rain will come late at night, so I might not even notice.
+12	At night isn't so bad, I suppose. I hope nothing happens, though.
+13	Heavy rain in pitch darkness is pretty scary too, isn't it?
+14	Sleeping through a storm is scary too.
+15	It is. If something comes flying at you, you can't see it at all.
+16	That's dangerous!!
+17	If it were a tree or a signboard, it'd be really dangerous, wouldn't it?
+18	When one made landfall some years ago, I woke up in the morning and a tree had been knocked down.
+19	That must have been a shock. Was it a pretty big tree?
+20	It was a big one, the kind that stands along a main street!
+21	Wow! That's scary. Was there no damage?
+22	The town was a mess, but nobody was hurt or anything.
+23	I'm glad nobody was hurt. Does the city office clear that kind of thing away for you?
+24	Probably! They were quick to clean it up!
+25	I see! It's a real help when the recovery work is quick, isn't it?
+26	It was a spot where both cars and bikes go through, so it was a big help.
+27	So it really was on the road. I have a feeling my town would be slow.
+28	I hope nothing happens. Please take care.
+29	Yes. I'll be careful!
+## rpc-13669
+0	Good evening.
+1	Good evening.
+2	What are you planning to do tomorrow?
+3	It's my day off, so I'm thinking of taking it easy at home.
+4	Do you get Saturdays and Sundays off work?
+5	That's right. So I was off today, too.
+6	I have weekends off too.
+7	Did you go out anywhere today?
+8	No, I was at home the whole time.
+9	What are you doing tomorrow?
+10	I'll be home tomorrow too. I've got a bit of a pile of things to do.
+11	You sound busy, even though you're at home.
+12	I don't have time to go shopping, so lately I've been relying on online shops all the time.
+13	Amazon?
+14	Amazon's the one I use most. After that, it's mostly LOCONDO.
+15	Is LOCONDO easy to use?
+16	I like that you can return things if you try them on and they're not quite right.
+17	True, it's good that you can return things.
+18	Returning things is a bit of a hassle, though.
+19	With clothes, some shops have staff who stick right by you, so for some people it's nice to be able to try things on at leisure.
+20	Exactly. I like being able to take my time trying things on.
+21	I don't have a delivery box at home, so the downside for me is that it takes time to receive things.
+22	Can't you have them left at your door?
+23	My building has an auto-locking entrance.
+24	Ah, then that's difficult.
+25	It is. You'd think they could at least put in a delivery box, right?
+26	Wasn't there a subsidy you can get if you put in a delivery box?
+27	Oh, there's something like that?
+28	I'm pretty sure there was.
+29	The tricky part is that only the management company can install one.
+## rpc-10523
+0	Hello!
+1	Hello!
+2	It's evening already. The days have gotten a lot shorter.
+3	They really have! It's already mid-August, after all.
+4	It is! Today was forecast to be scorching, but it was cloudier than I expected, so it was fine.
+5	It was, wasn't it! When we had those scorching days at the end of June, I was worried about what was going to become of us, though.
+6	The heat in June was abnormal! After that the rainy season came, and then it got hot again.
+7	Come to think of it, the rainy season was over in a flash, wasn't it?
+8	It was like, "Is it really over?" And then a little later it was rainy day after rainy day again.
+9	It was. In the end it looks like we'll be fine for water shortages and such, so that's good, but...
+10	We got quite a lot of rain with this latest typhoon, too. On that front, it seems we can rest easy.
+11	It looks like a few more typhoons will come from September on, too.
+12	Typhoons mean autumn, so I'm sure the real season is still to come!
+13	That's true! I hope one doesn't hit around Silver Week...
+14	Are you planning to go out around then?
+15	Yes, I'm planning to go to a festival. It's one that's famous for having rain every year.
+16	A festival where it rains every year? That's practically divine.
+17	I think it's their own fault for holding it at that time of year. It's hosted by Takanori Nishikawa-san of T.M.Revolution.
+18	Oh, I feel like I've heard that story about the rain! I hope it's sunny this year.
+19	Me too! It's called Inazuma Rock Festival, though, so by now they may be doing it on purpose...
+20	They're calling the lightning down! But doesn't it get pretty lively even in the rain?
+21	They make self-deprecating jokes about it! It does get lively, but the trip home is rough...
+22	Around autumn, you get cold if you're wet, don't you? In summer it'd be fine.
+23	Yes, exactly. It's also held in a pretty out-of-the-way place, so getting around is hard.
+24	Oh, I see. Will you be staying overnight?
+25	My parents' home is in the next prefecture, so I'm thinking of going while I'm back visiting them.
+26	I see. That's a handy location, then. That's good.
+27	Yes, I make it a yearly tradition to go with my friends from home!
+28	That's really something to look forward to! I'll be praying for sunshine.
+29	Thank you very much! Let's talk again!
+## rpc-11405
+0	Good evening!
+1	Good evening!
+2	Have you made any big purchases lately?
+3	Actually, I bought a used car.
+4	Nice. May I ask what model?
+5	It's a Tanto, a kei car.
+6	Nice. Kei cars these days are really handy, aren't they?
+7	I hadn't driven a kei car in quite a while, so I was surprised at how roomy it is.
+8	I know, right? My parents bought an N-BOX, and I was stunned that it's better equipped than mine.
+9	Right? I'd always thought a regular car was definitely better, but it seems really handy.
+10	Yes. I'm thinking I might switch when the one I drive now comes up for inspection.
+11	Have you made any big purchases?
+12	I bought a PS5, for my kid, I say, but really for myself.
+13	A PS5! The current one looks amazing, doesn't it?
+14	I couldn't get hold of one for ages, but finally, I did.
+15	What kind of games do you play?
+16	Right now I'm playing one called Earth Defense Force with my kid.
+17	Oh. What kind of game is it?
+18	Well, just like the name says, you fight to protect the Earth from aliens and the like.
+19	So it's not an RPG or anything like that?
+20	It's a 3D action game. A TPS.
+21	That sounds fun!
+22	It's a long-running series, so I think it's reasonably fun.
+23	Are the controllers and such different on the new one, too?
+24	Yes, the shape is different, at least.
+25	It sounds like it'd take time to get used to.
+26	You get used to it pretty easily once you're playing!
+27	I could see myself getting hooked! It sounds fun.
+28	It's a time thief!
+29	That's the danger, isn't it! Thank you very much.
+## rpc-13
+0	Hello! Nice to meet you!
+1	Hello.
+2	By the way, do you have any insurance?
+3	Ah, I have a feeling I did...
+4	A feeling? You didn't take it out yourself?
+5	Actually, it's sort of like the one my mother took out for me is still there.
+6	Your mother's so kind! So reliable!
+7	But she's a person who's pretty easily fooled, so...
+8	Is she?
+9	I think she is, anyway. How about you, by the way?
+10	I finally took out just one.
+11	What kind of insurance is it, by the way?
+12	It's hospitalization insurance. Actually, I was torn over whether to go for a savings type.
+13	Hospitalization insurance! Ah, that seems necessary at a time like this.
+14	Ah, I wonder how it works with COVID. Is it not covered?
+15	I wonder. It'd be awful if it weren't covered, though.
+16	Right? Have you ever been hospitalized?
+17	Actually, I haven't. I'm the picture of health.
+18	That's a good thing! I have, just once.
+19	Oh! What were you hospitalized for?
+20	Appendicitis. So I was able to leave the hospital soon, but I was thinking it'd be a long stay with COVID.
+21	That must have been really painful.
+22	Well, but you get better quickly. If you're hospitalized with COVID, it's several weeks, right?
+23	That's certainly true. Well, I guess it's a question of whether there's even a bed in the first place.
+24	Oh, that. I hear it's really bad right now.
+25	I hear it's bad, too. I heard the beds are all full.
+26	Yikes! That's too scary! I've got to be super careful.
+27	But there's only so much being careful can do, you know?
+28	Well, I guess it's a matter of building up your basic strength and getting your nutrients.
+29	Let's do the best we can. Thank you very much.
+30	Thank you very much, too!
+## rpc-2507
+0	Hello!
+1	Hello!
+2	Where do you want to go when COVID is over?
+3	Let's see, I'd like to go to USJ!
+4	USJ sounds great! Is it close to you?
+5	Not at all! Actually, I'd never been even once before COVID, either.
+6	Oh, I see! I've only been once myself.
+7	If you've been once, I'm jealous! Do you remember the attractions?
+8	Harry Potter was fun.
+9	That's a classic! Had you read the books or seen the movies, too?
+10	I'd seen the movies! But apart from that, the quality was amazing.
+11	Oh! What do you mean by quality?
+12	How well made the attraction was. I remember it being the most fun of anything I'd ever ridden.
+13	Wow! For me, it was the Haunted Mansion at Disney. Even as a child, I could feel how high the quality was.
+14	I love that one too!
+15	I especially liked the part with the mirror where a ghost appears next to you.
+16	That's near the end, isn't it? You like amusement parks, then.
+17	I went a lot as a child, but once you're an adult, it's not so easy, you know?
+18	Well, that's true. You can't enjoy it with the same excitement.
+19	Exactly. And you're surrounded by kids.
+20	Do you like heights, too?
+21	I like them quite a bit!
+22	Oh, then roller coasters and such, too?
+23	Yes! Fujiyama at Fuji-Q Highland was the best.
+24	That one's pretty advanced.
+25	Yes. In my book, it's the number one roller coaster.
+26	I can't ride them, so I'm jealous!
+27	Oh, is that so? Isn't the Harry Potter one at USJ high up?
+28	The Harry Potter one was indoors!
+29	I see! I definitely want to try the Harry Potter one when COVID is over!
+## rpc-5620
+0	Good evening!
+1	Good evening.
+2	Do you have any hobbies?
+3	It's not quite a hobby, but I like looking for children's clothes online.
+4	Oh. On Amazon or somewhere?
+5	No, I often look at ZOZOTOWN.
+6	Oh, the one that's popular now.
+7	Shipping is 250 yen, so I figure that's not too bad.
+8	I see. You can send things back if they don't fit, right?
+9	Yes. Once there was one with a loose thread, and they exchanged it for me.
+10	That's great! That kind of service!
+11	Their email reply was so quick, I was impressed.
+12	If they did that for me, I'd probably end up buying things.
+13	Right. Good service makes you want to buy, doesn't it? Do you shop online a lot?
+14	I often use Amazon, Mercari and so on.
+15	How is Mercari?
+16	It's good! I don't buy clothes there, though.
+17	Clothes do make you hesitate, don't they?
+18	They do. I buy things like games and manga, I guess.
+19	Ah, buying games there was an option too, wasn't it?
+20	They're in nice condition, and they're cheap.
+21	It's good that they're in nice condition. I wonder if it's hit or miss.
+22	Hmm, they're mostly in nice condition, but I guess it's better to go with sellers with high ratings.
+23	That makes sense. Maybe I'll look for Splatoon.
+24	Good idea! But the popular ones may not be much different from new.
+25	You mean the price is on the high side?
+26	Yes. They sell even at a higher price.
+27	In that case it's better to buy new. Do you sell things, too?
+28	Now and then. They sell for more than if you just take them to a shop.
+29	That's true. Shops hardly give you anything, do they?
+## rpc-10292
+0	Hello. How are you?
+1	Hello! I'm doing great!
+2	I like watching TV dramas. How about you?
+3	I don't watch dramas much.
+4	I see. I couldn't really watch them either when I was busy.
+5	What sort of things are you watching now?
+6	Lately, I never miss the taiga drama and Riding a Unicorn.
+7	The taiga drama! Nice. I'd never heard of Riding a Unicorn before.
+8	It's a story where Mei Nagano-san is a young CEO and Hidetoshi Nishijima-san becomes an employee.
+9	So Hidetoshi Nishijima-san is the employee! I wonder if it'll develop into some kind of romance.
+10	I wonder about that, since there's also a colleague at the company who's worked with her all along.
+11	True, when people are in the same organization, things often don't move forward easily, do they?
+12	It's an app development company, and that's a field I don't know much about either, so I learn from it in that way too.
+13	It's unknown territory for me too. Is it what they call the IT field?
+14	Yes. It's a story about an IT company.
+15	What episode is it up to now?
+16	I think it was around episode 6. They mostly finish in September, don't they?
+17	So it's right around the middle. It's nice to have something to look forward to until the final episode!
+18	Yes! And the taiga drama stars Shun Oguri-san and is written by Koki Mitani, so it's easy to follow and I'm enjoying it.
+19	Oh, really! I strongly associate him with comedy, so that's a surprise!
+20	It's a serious story with a few little comedy elements in it. Yo Oizumi-san was Yoritomo, after all.
+21	So Yo Oizumi-san is in it! I often used to watch reruns of How Do You Like Wednesday?
+22	Minamoto no Yoritomo died a few weeks ago, so his part is over, but he was good!
+23	I see. I'd like to sit down and watch it when I have time.
+24	Yes. Taiga dramas are long, a whole year, and there's a digest version around the end of the year, so just watching that might be fine too.
+25	They run for a whole year! I didn't know that. I think I'll wait for the digest.
+26	Good idea! Taiga dramas go year by year. Awaiting Kirin, during COVID, was a little irregular, though.
+27	It was often in the news that filming had stopped and so on, wasn't it?
+28	Yes. A few years ago, things were rough for TV too, weren't they?
+29	They were. Things have gone back a lot to how they were before, haven't they?
+30	Yes, there's still a way to go, but things have gotten better.
+## rpc-10112
+0	Good morning.
+1	Good morning!
+2	I've got music on right now, and "Cherry" by Spitz is playing. Do you know it??
+3	I do! I like it!
+4	Do you like Spitz?
+5	I do. I used to listen to them a lot. Back when I was in middle school or so.
+6	They're great, aren't they? Which Spitz song do you like??
+7	Let me think. Was it "Robinson"? The one that was a drama theme song.
+8	Nice. I feel like I heard "Robinson" was taken from the name of a supermarket in Taiwan or somewhere.
+9	What! Really? It feels like nothing to do with a supermarket.
+10	No, wait, it was a department store.
+11	A department store! Even so, the image is pretty different.
+12	And it wasn't Taiwan either, it was Thailand. I was kind of close.
+13	Haha. You're right. Similar, but wrong!
+14	How frustrating. I listened to Spitz when I was little, so that gives away my age, doesn't it?
+15	Ah. Maybe so! At one time, you heard them everywhere, didn't you?
+16	I like 90s music, so I listen to it a ton.
+17	Oh, I see. Do you remember any songs that were popular around the same time as Spitz?
+18	"Robinson" is one year older than me, so there are too many to choose from. Maybe "Single Bed", which is playing right now??
+19	Whose song is that?
+20	Sharam Q's!
+21	Ah. The person who writes Morning Musume's songs!
+22	Yes, that's right. Tsunku-san. And I really loved Tsunku-san's voice, it's such a shame!
+23	There was this incredibly upbeat song, and I used to sing it a lot.
+24	By Sharam Q??
+25	Yeah, yeah. Something like "Bye-bye something".
+26	That's "Zurui Onna"!
+27	Ah! I think that was the name. I often used to sing it with made-up lyrics and such.
+28	Made-up lyrics? Now I'm curious!!
+29	I'll try to remember them for you!
