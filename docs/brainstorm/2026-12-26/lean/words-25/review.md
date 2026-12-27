@@ -68,7 +68,7 @@ wrong: ゆで卵 = boiled egg; 焼き魚 = grilled fish; 焼きおにぎり = gr
 
 ## 億劫 (おっくう): a chore, too much bother
 hook: 億 (おく) is a hundred million, 劫 (こう) an endless age: that's how long getting off the sofa feels.
-shown 7: ここ最近夏暑いので、外出るの[億劫]です。 | Summers have been so hot lately that going out is a chore.
+shown 4: それわかります。なかなか[億劫]なんですよね。 | I know what you mean. It's quite a bother, isn't it?
 asked 6: 外に出るのが少し[億劫]になりますよね | forms: 楽しみ、不安、楽
 wrong readings: おくう、おっきゅう、おきゅう
 wrong: 楽しみ = something to look forward to; 不安 = uneasy; worried; 楽 = easy; comfortable
@@ -110,7 +110,7 @@ wrong: 手の甲 = back of the hand; 足の裏 = sole of the foot; 肘 = elbow
 
 ## 何色 (なにいろ): what color
 hook: 何 (なに), what, + 色 (いろ), color.
-shown 4: トムの自転車って、[何色]なの？ | What color is Tom's bicycle?
+shown 3: [何色]の車を買ったんだろう？ | What colour is the car she bought herself?
 asked 2: これって、[何色]？ | forms: 何語、何曜日、何年
 wrong readings: なにしょく、なにしき、なんしき
 wrong: 何語 = what language; 何曜日 = what day of the week; 何年 = what year
@@ -127,7 +127,7 @@ hook: 石 (いし), stone, + 油 (あぶら), oil: the oil that comes out of roc
 shown 2: 日本にはほとんど[石油]がありません。 | There is little oil in Japan.
 asked 5: [石油]の値段が上がっている。 | forms: 石炭、鉄、小麦
 wrong readings: しゃくゆ、しょくゆ、しょうゆ
-wrong: 石炭 = coal; 鉄 = iron (Fe); 小麦 = wheat
+wrong: 石炭 = coal; 鉄 = iron; 小麦 = wheat
 
 ## 狙い (ねらい): aim; what one is after
 hook: 狙う (ねらう), to take aim: 狙い (ねらい) is what you were aiming at.
@@ -141,7 +141,7 @@ hook: 学園 (がくえん), school, + 祭り (まつり), festival, read さい
 shown 2: 生徒たちは[学園祭]の準備にとても忙しい。 | The students are very busy in preparation for the school festival.
 asked 1: [学園祭]はいつあるの？ | forms: 運動会、卒業式、修学旅行
 wrong readings: がくえんまつり、がくいんさい、がくいんまつり
-wrong: 運動会 = athletic meet, sports day; 卒業式 = graduation ceremony; 修学旅行 = excursion, field trip
+wrong: 運動会 = athletic meet, sports day; 卒業式 = graduation ceremony; 修学旅行 = school trip
 
 ## 恵まれる (めぐまれる): to be blessed with
 hook: 知恵 (ちえ), wisdom, has the same 恵: a blessing. 恵まれる (めぐまれる), to have been given one.
@@ -370,7 +370,7 @@ wrong: 攻撃 = attack, assault; 発見 = discovery, detection; 無視 = disrega
 ## 削る (けずる): to sharpen (a pencil); to shave off
 hook: The two strokes on the right of 削 are a knife: 削る (けずる), to shave a bit off.
 shown 2: 私はナイフで鉛筆を[削っ]た。 | I sharpened a pencil with a knife.
-asked 1: 鉛筆を[削り]なさい。 | forms: 折り、拾い、置き
+asked: null
 wrong readings: けする、こする、さくる
 wrong: 折る = to break; to snap; 拾う = to pick up, to gather; 置く = to put, to leave (somewhere)
 
@@ -378,7 +378,7 @@ wrong: 折る = to break; to snap; 拾う = to pick up, to gather; 置く = to p
 hook: Row behind row of teeth, and every row the same: sa-me.
 shown 1: トムは[サメ]を捕まえた。 | Tom caught a shark.
 asked 2: [サメ]がその男の足を噛み切った。 | forms: 狼、虎、熊
-wrong: 狼 = wolf (Canis lupus); 虎 = tiger (Panthera tigris); 熊 = bear
+wrong: 狼 = wolf; 虎 = tiger; 熊 = bear
 
 ## 充電 (じゅうでん): charging (a battery)
 hook: 充 (じゅう), to fill up, + 電 (でん), electricity.
@@ -466,9 +466,9 @@ wrong: 洗濯機 = washing machine; 冷蔵庫 = refrigerator, fridge; 扇風機 
 ## 今時 (いまどき): these days; nowadays
 hook: 今 (いま), now, + 時 (とき), time, here どき.
 shown 3: [今時]の女子高生って、学校でどんな話してるのかな？ | What do high school girls talk about in school nowadays?
-asked 1: [今時]の子はそんなことしないよ。 | forms: 昔、当時、近所
+asked 1: [今時]の子はそんなことしないよ。 | forms: 近所、普通、田舎
 wrong readings: いまとき、こんどき、こんとき
-wrong: 昔 = the old days; 当時 = those days; that time; 近所 = neighborhood
+wrong: 近所 = neighborhood; 普通 = ordinary; 田舎 = the countryside
 mixed: 今頃 (いまごろ) about this time: 今頃 is a point in time, about now, or about this time of day or year; 今時 is the age we live in.
 
 ## 満喫 (まんきつ): enjoying to the full
@@ -821,8 +821,8 @@ wrong: 言い訳 = excuse; 噂 = rumor, gossip; 冗談 = joke, jest
 ## しょっぱい (しょっぱい): salty
 hook: 酸っぱい (すっぱい) is sour. Swap す for しょ, as in しょうゆ, and it is salty: しょっぱい.
 shown 8: [しょっぱい]方が美味しいですよね！ | It's better salty, isn't it!
-asked 2: なんで涙って[しょっぱい]のかな？ | forms: 苦い、甘い、酸っぱい
-wrong: 苦い = bitter (taste); 甘い = sweet, too soft, too easy on; 酸っぱい = sour, acid
+asked 1: この料理、[しょっぱい]よ。 | forms: 苦い、甘い、酸っぱい
+wrong: 苦い = bitter (taste); 甘い = sweet; 酸っぱい = sour, acid
 mixed: 塩辛い (しおからい) salty: The same taste: しょっぱい is the everyday spoken word, 塩辛い the stiffer one, and it leans toward too salty.
 
 ## みなす (みなす): to regard as, to consider to be
@@ -877,7 +877,7 @@ wrong: 慣れる = to get used to; 飽きる = to get tired of; 苦しむ = to s
 hook: The English word clear, for a clear head, a clear picture, and a game you have cleared.
 shown 1: １杯のコーヒーで、頭が[クリア]になる。 | With a cup of coffee your head becomes clear.
 asked: null
-wrong: 複雑 = complex, complicated; 静か = quiet; 危険 = danger, peril
+wrong: 複雑 = complex, complicated; 静か = quiet; 危険 = dangerous
 
 ## 弾ける (はじける): to burst, to pop
 hook: はじ, はじ, はじ goes the popcorn: 弾ける (はじける), to pop.
@@ -888,7 +888,7 @@ wrong: 飛ぶ = to fly, to jump; 浮かぶ = to float; 落ちる = to fall, to f
 
 ## 見込み (みこみ): hope, prospect, chance
 hook: Look, 見る (みる), into what is coming and see a chance: 見込み (みこみ).
-shown 3: 彼女がすぐに良くなる[見込み]はほとんどない。 | There is little hope of her getting well soon.
+shown 1: 彼はもう[見込み]がない。 | He is beyond hope.
 asked 2: 彼がすぐに来るという[見込み]はない。 | forms: 約束、噂、連絡
 wrong readings: みごみ、けんこみ、けんごみ
 wrong: 約束 = promise, plans to meet; 噂 = rumor; 連絡 = word, message
@@ -896,9 +896,9 @@ wrong: 約束 = promise, plans to meet; 噂 = rumor; 連絡 = word, message
 ## 遮る (さえぎる): to block, to obstruct
 hook: A tall man sits down in front of you at the movies: he さえぎる (遮る) the view.
 shown 5: 日差しを[遮る]ものがないですからね。 | There's nothing to block the sun, after all.
-asked 1: 大きな柱が湖水の眺めを[遮って]いる。 | forms: 変えて、飾って、作って
+asked 1: 大きな柱が湖水の眺めを[遮って]いる。 | forms: 変えて、飾って、分けて
 wrong readings: さえきる、よこぎる、よこきる
-wrong: 変える = to change, to alter; 飾る = to decorate, to ornament; 作る = to make, to cook
+wrong: 変える = to change, to alter; 飾る = to decorate, to ornament; 分ける = to divide (into)
 
 ## おき (おき): every other ..., with ... in between
 hook: 置く (おく) is to put: put a day in between each time, and it is 一日おき (いちにちおき), every other day.
@@ -1101,7 +1101,7 @@ wrong: 暑さ = heat (of the weather); 寒さ = coldness; 病気 = illness, dise
 ## 成果 (せいか): result, fruits (of one's work)
 hook: 成功 (せいこう), success, bears fruit, 果物 (くだもの): 成果 (せいか), what the work brought.
 shown 1: これは私たちの研究の[成果]です。 | This is the outcome of our research.
-asked 2: この本は彼の熱心な研究の[成果]である。 | forms: 記録、証拠、目的
+asked: null
 wrong readings: せいが、じょうか、じょうが
 wrong: 記録 = record, document; 証拠 = evidence, proof; 目的 = purpose
 
@@ -1135,9 +1135,9 @@ wrong: 釘 = nail (for hammering); 鉛筆 = (wooden) pencil; 箸 = chopsticks
 ## 混ざる (まざる): to mix, to be mixed
 hook: Milk goes into the coffee, and there is no getting it out again: they 混ざる (まざる).
 shown 5: 全部[混ざっ]て沈殿している。 | It had all mixed together and settled to the bottom.
-asked 8: 水と油は[混ざら]ないよ。 | forms: 混ぜ、凍ら、燃え
+asked 8: 水と油は[混ざら]ないよ。 | forms: 混ぜ、分かれ、変わら
 wrong readings: みざる、こざる、もざる
-wrong: 混ぜる = to mix (something); 凍る = to freeze, to become frozen; 燃える = to burn, to get fired up
+wrong: 混ぜる = to mix (something); 分かれる = to branch, to fork; 変わる = to change
 mixed: 混ぜる (まぜる) to mix (something): You 混ぜる things with a spoon; then the things 混ざる.
 mixed: 混じる (まじる) to be mixed in: 混ざる leans to things blended into one; 混じる to a few of one thing in among another.
 not 混ぜ: 混ぜない is that a person doesn't mix them. What won't mix by itself 混ざらない.
@@ -1154,9 +1154,9 @@ not 触れて: 触れる is the touch of a hand. Lands that share a border 接�
 ## 賭ける (かける): to bet
 hook: The shell, 貝 (かい), in kanji about money is in 賭ける (かける) too: put yours on the table and bet.
 shown 5: 彼は僕がそうしないだろうと僕を相手に２０ドル[賭け]た。 | He bet me twenty dollars that I wouldn't do it.
-asked 2: 私は彼女が試合に勝つと[賭けた]。 | forms: 信じた、思った、言った
+asked 6: 私はあの馬に１０ドル[賭けた]。 | forms: 払った、使った、渡した
 wrong readings: まける、あける、とける
-wrong: 信じる = to believe, to believe in; 思う = to think, to feel; 言う = to say, to call
+wrong: 払う = to pay; 使う = to use, to spend; 渡す = to hand over, give
 
 ## 痛める (いためる): to hurt, to injure (a part of one's body)
 hook: 痛い (いたい) is what you shout, 痛める (いためる) is what you did to your back.
@@ -1313,7 +1313,7 @@ wrong: 性格 = character (of a person); 声 = voice; 考え方 = way of thinkin
 
 ## 当てはまる (あてはまる): to apply (to), to be true (of)
 hook: The last piece of the puzzle drops into its hole, はまる: the description 当てはまる (あてはまる), it fits you.
-shown 1: これは君にも[当てはまる]。 | This is true of you, too.
+shown 7: これは多くの場合に[当てはまる]。 | This is true in a large number of cases.
 asked 5: このことは子どもだけでなく大人にも[当てはまる]。 | forms: 当てはめる、分かる、伝わる
 wrong readings: たてはまる、すてはまる、とうてはまる
 wrong: 当てはめる = to apply (something to); 分かる = to understand; 伝わる = to get across, to be conveyed
@@ -1400,7 +1400,7 @@ wrong: 会社 = company, corporation; 学校 = school; 村 = village
 
 ## 思い浮かぶ (おもいうかぶ): to come to mind
 hook: A thought, 思い (おもい), floats up, 浮かぶ (うかぶ), like a bubble in a bath: 思い浮かぶ (おもいうかぶ).
-shown 3: これを言い表す適当な言葉が[思い浮かび]ません。 | The right word for this does not come to me.
+shown 2: 解決策は[思い浮かぶ]？ | Does a solution come to mind?
 asked 7: その言葉、[思い浮かば]なかった | forms: 使わ、分から、聞こえ
 wrong readings: おもいふかぶ、おもいすかぶ、おもいつかぶ
 wrong: 使う = to use, to spend; 分かる = to understand; 聞こえる = can be heard, to sound (like)
@@ -1417,8 +1417,8 @@ wrong: 甘口 = sweet (of sake, wine); 大盛り = large serving; 炭酸 = fizzy
 ## よっぽど (よっぽど): really, very much; far (more)
 hook: よほど with a hop in the middle, for when you really mean it: よっぽど.
 shown 3: 掃除って下手な筋トレより[よっぽど]筋力つくよね。 | Sweeping is better than poorly-done weight training for strengthening your muscles.
-asked 4: [よっぽど]好きじゃないとみないですねー。 | forms: もっと、もともと、少し
-wrong: もっと = (some) more, even more; もともと = from the start; 少し = a little, a bit
+asked 4: [よっぽど]好きじゃないとみないですねー。 | forms: もっと、もともと、最初から
+wrong: もっと = more; もともと = originally; 最初から = from the start
 mixed: よほど (よほど) very, greatly: One word in two forms: よっぽど is the one for speech, よほど is a little stiffer.
 mixed: かなり (かなり) quite, fairly: かなり is simply quite a lot; よっぽど is far beyond the ordinary, and often comes before ないと or after より.
 

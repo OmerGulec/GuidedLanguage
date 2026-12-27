@@ -1,0 +1,6 @@
+{"words": [
+{"word": "温まる", "asked": 4, "answer": "温まり", "wrong": ["温める", "泳ぐ", "遊ぶ"], "forms": ["温め", "泳ぎ", "遊び"], "wrong_means": {"温める": "to heat (something) up"}},
+{"word": "最終的", "asked": 3, "wrong": ["理想的", "一時的", "感情的"], "forms": ["理想的", "一時的", "感情的"], "wrong_means": {}},
+{"word": "力", "wrong_readings": ["りく", "ろく", "りょう"]},
+{"word": "漏れる", "wrong_readings": ["ぬれる", "たれる", "こぼれる"]}
+]}

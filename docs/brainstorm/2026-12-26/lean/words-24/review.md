@@ -74,7 +74,7 @@ mixed: やっと (やっと) at last: やっと is relief, for something you wer
 
 ## 懸命 (けんめい): hard; with all one's might
 hook: The 命 is 命 (いのち), life: you put your very life into it. 懸命 (けんめい) に is with all your might.
-shown 8: 成功する為には[懸命]に働かなければならない。 | You must work hard if you are to succeed.
+shown 6: 彼はフランス語を[懸命]に勉強してきた。 | He has been intent on learning French.
 asked 3: 昨日は一日中[懸命]に働いた。 | forms: 賢明、静か、適当
 wrong readings: げんめい、けんみょう、げんみょう
 wrong: 賢明 = wise; 静か = quiet; 適当 = half-hearted; sloppy
@@ -84,7 +84,7 @@ mixed: 賢明 (けんめい) wise: Same sound, other kanji: 賢明 is the wise c
 hook: English boom in kana: everyone suddenly wants the same thing.
 shown 3: 美味しいですよ。今韓国[ブーム]ですから | It's delicious. There's a Korea boom right now, after all
 asked: null
-wrong: 習慣 = habit; 流れ = flow (of a fluid or gas); 祭り = festival, feast
+wrong: 習慣 = habit; 流れ = flow, current; 祭り = festival, feast
 
 ## 競争 (きょうそう): competition; race
 hook: The 争 is in 戦争 (せんそう), war. 競争 (きょうそう) is the friendlier fight: to be first.
@@ -116,7 +116,7 @@ wrong: 図書館 = library; 商店街 = shopping district; 遊園地 = amusement
 
 ## 墓参り (はかまいり): visit to a grave
 hook: 墓 (はか) is a grave and お参り (おまいり) a visit to pray: 墓参り (はかまいり).
-shown 2: 私は父の[墓参り]をした。 | I visited my father's grave.
+shown 3: お[墓参り]をする時は、掃除道具も持っていくといいね。 | It's a good idea to bring cleaning equipment with you when you go to visit a grave.
 asked 4: 今日は祖父のお[墓参り]に行ってきました。 | forms: 見舞い、迎え、手伝い
 wrong readings: はかさんり、ぼまいり、ぼさんり
 wrong: 見舞い = visit to a sick person; 迎え = going to meet someone; 手伝い = helping
@@ -192,9 +192,9 @@ wrong: 電話 = phone, phone call; 新聞 = newspaper; 放送 = broadcasting, br
 ## その間 (そのあいだ): during that time
 hook: 間 (あいだ) is the space between two points; その間 (そのあいだ) is the time between them.
 shown 2: テレビが[その間]ずっとついていた。 | The TV was on all the time.
-asked 4: 私は[その間]自分の部屋の掃除をしていた。 | forms: その後、その前、その日
+asked 10: そこで夏休みを過ごし、[その間]サーフィンを楽しんだ。 | forms: その後、その上、最後に
 wrong readings: そのあいた、そのけん、そのげん
-wrong: その後 = after that; その前 = before that; その日 = that day
+wrong: その後 = after that; その上 = on top of that, besides; 最後に = finally
 
 ## 見直す (みなおす): to look at again
 hook: 見る (みる), to look, and 直す (なおす), to put right: 見直す (みなおす), a second look, in case the first was wrong.
@@ -491,7 +491,7 @@ wrong: 感謝 = thanks, gratitude; 期待 = hope, expectation; 嫉妬 = jealousy
 ## 農家 (のうか): farmer
 hook: 農業 (のうぎょう) is farming, and the 家 a house: 農家 (のうか), the people of the farm.
 shown 1: あなた[農家]さんみたいだね。 | You look like a farmer.
-asked 5: 近所に住む[農家]が、その事故を見にやって来た。 | forms: 医者、漁師、大工
+asked 4: 「もちろん、捨ててくれ」と[農家]が答えました。 | forms: 医者、漁師、大工
 wrong readings: のか、のうけ、のけ
 wrong: 医者 = doctor, physician; 漁師 = fisherman; 大工 = carpenter
 
@@ -643,9 +643,9 @@ mixed: 運営 (うんえい) running; operation: A company or a shop you 経営,
 ## 体温 (たいおん): body temperature
 hook: 体 (からだ), body, and 温かい (あたたかい), warm: 体温 (たいおん), how warm your body is.
 shown 3: [体温]は午後に最も高くなる。 | Body temperature is highest in the afternoon.
-asked 2: 子供の[体温]は大人より高い。 | forms: 身長、声、能力
+asked 7: 母は私の[体温]を計った。 | forms: 身長、体重、血圧
 wrong readings: たいうん、ていおん、ていうん
-wrong: 身長 = height (of a person); 声 = voice; 能力 = ability, faculty
+wrong: 身長 = height (of a person); 体重 = (body) weight; 血圧 = blood pressure
 
 ## いな (いな): no; nay
 hook: The old, bookish no: it lives on in や否や (やいなや), "or not?", no sooner than.
@@ -753,7 +753,7 @@ hook: Two 夫 (おっと), husbands, sit on top of 替: one is the spare, ready 
 shown 4: 私は１万円をドルに[替え]たい。 | I want to change ten thousand yen to dollars.
 asked 2: 花の水を[替えなきゃ]。 | forms: 捨てなきゃ、足さなきゃ、運ばなきゃ
 wrong readings: くわえる、そえる、かわえる
-wrong: 捨てる = to throw away, to cast away; 足す = to add (numbers); 運ぶ = to carry, to transport
+wrong: 捨てる = to throw away, to cast away; 足す = to add; 運ぶ = to carry, to transport
 mixed: 変える (かえる) to change; to alter: 変える makes the thing itself different. 替える takes it away and puts another of its kind there.
 
 ## 羽 (わ): counter for birds or rabbits
@@ -798,7 +798,7 @@ hook: 鳴く (なく), what animals do with their throats, and 声 (こえ), voi
 shown 1: こんな[鳴き声]の鳥、オーストラリアにもいる？ | Are there birds with this kind of chirp in Australia too?
 asked 6: 犬の[鳴き声]がする。 | forms: 足音、におい、気配
 wrong readings: なきこえ、なきおと、なきね
-wrong: 足音 = (sound of) footsteps; におい = smell, scent; 気配 = indication, sign
+wrong: 足音 = (sound of) footsteps; におい = smell, scent; 気配 = sign that someone is there
 mixed: 泣き声 (なきごえ) crying; sob: Same sound: 泣き声 has the water of tears and is a person crying. 鳴き声 has a bird in it and is an animal.
 
 ## お祝い (おいわい): celebration; congratulations
@@ -843,7 +843,7 @@ hook: The 器 of 食器 (しょっき), dishes, and 用, use: puts any tool to u
 shown 7: 父は[器用]で何でも修理してしまう。 | My father is good with tools and does almost all the repairs.
 asked 1: その女の子は指先が[器用]だ。 | forms: きれい、敏感、丈夫
 wrong readings: きょう、ぎょう、ぎよう
-wrong: きれい = pretty, beautiful; 敏感 = sensitive, alert; 丈夫 = healthy, robust
+wrong: きれい = pretty, beautiful; 敏感 = sensitive, alert; 丈夫 = strong, sturdy
 mixed: 上手 (じょうず) good at; skilled: 上手 is being good at the one thing you name. 器用 is having clever hands, whatever they make.
 
 ## 捧げる (ささげる): to devote; to dedicate; to offer up
@@ -902,7 +902,7 @@ wrong: 足し算 = addition; 割り算 = division; 平均 = average, mean
 hook: もし with one more も for drama.
 shown 6: [もしも]私が生まれ変わるなら、鳥になりたい。 | If I were to be reborn, I would like to be a bird.
 asked 3: [もしも]、職を失ったらどうする？ | forms: だから、しかし、いつか
-wrong: だから = so, therefore; しかし = however, but; いつか = some day, once, some time ago
+wrong: だから = so, therefore; しかし = however, but; いつか = someday
 mixed: もし (もし) if: They mean the same. もしも sounds more dramatic, and it alone makes もしものこと, "the worst".
 not いつか: That says "someday", and the English says nothing of when.
 
@@ -950,7 +950,7 @@ hook: 幼い (おさない), very young, and なじみ, someone you know well.
 shown 5: [幼なじみ]、なのだろう？ | She's your childhood friend, is she not?
 asked 1: 私はトムの[幼なじみ]です。 | forms: 同級生、いとこ、先輩
 wrong readings: ようなじみ、むかしなじみ、ゆうなじみ
-wrong: 同級生 = classmate; いとこ = cousin (male); 先輩 = senior, superior
+wrong: 同級生 = classmate; いとこ = cousin; 先輩 = senior, superior
 
 ## 呼吸 (こきゅう): breathing
 hook: 吸う (すう) is to breathe in, and 呼 is the breath going out again.
@@ -972,7 +972,7 @@ hook: 何 (なに), what, and two も: this too, that too, the lot.
 shown 5: [何もかも]十年前と同じだ。 | Just about everything is the same as with 10 years before.
 asked 4: [何もかも]私に話してよ。 | forms: 何か、いつか、少し
 wrong readings: だれもかも、どれもかも、どこもかも
-wrong: 何か = something, somehow; いつか = some day, once, some time ago; 少し = a little, a bit
+wrong: 何か = something; いつか = someday; 少し = a little, a bit
 
 ## 勤める (つとめる): to work (for a company); to be employed
 hook: The 勤 of 通勤 (つうきん), the commute: 勤める (つとめる) is what waits at the end of it.
@@ -1061,7 +1061,7 @@ mixed: 社員 (しゃいん) company employee: 社員 is on the regular staff of
 hook: Three boxes stacked up: 品 (しな), goods.
 shown 3: その[品]は何処に行っても手にはいらない。 | The article is nowhere to be had.
 asked 1: その[品]は届くまで２週間ほどかかります。 | forms: 荷物、手紙、書類
-wrong readings: もの、たな、たま
+wrong readings: じな、たな、もの
 wrong: 荷物 = luggage, baggage; 手紙 = letter, note; 書類 = document, papers
 
 ## 性能 (せいのう): performance (of a machine)
@@ -1201,7 +1201,7 @@ hook: 長い (ながい), long, and the 年 of 去年 (きょねん), last year:
 shown 1: トムとは[長年]の友達だ。 | I've been friends with Tom for many years.
 asked 2: ピアノを上手に弾くには[長年]の練習が必要だ。 | forms: 毎日、一年、大量
 wrong readings: ちょうねん、ながとし、ちょうとし
-wrong: 毎日 = every day, daily; 一年 = one year, some time ago; 大量 = large quantity
+wrong: 毎日 = every day, daily; 一年 = one year; 大量 = large quantity
 
 ## 需要 (じゅよう): demand (for goods)
 hook: The 要 of 必要 (ひつよう), needed: 需要 (じゅよう) is how much people need it.
@@ -1227,9 +1227,9 @@ wrong: 会場 = venue; 出口 = exit, way out; 受付 = reception desk
 ## 精一杯 (せいいっぱい): the best one can do; as hard as one can
 hook: 一杯 (いっぱい), full: filled to the brim with your effort, and not a drop more fits.
 shown 7: 彼に追いつきたくて、[精一杯]走ってるんだけど。 | I'm running as fast as I can to catch up with him.
-asked 3: 今の私にはこれが[精一杯]です。 | forms: 必要、大切、得意
+asked 3: 今の私にはこれが[精一杯]です。 | forms: 必要、大切、無理
 wrong readings: しょういっぱい、しょういちはい、せいいちはい
-wrong: 必要 = necessary, needed; 大切 = important, significant; 得意 = good at, proud
+wrong: 必要 = necessary, needed; 大切 = important, significant; 無理 = impossible, unreasonable
 mixed: 一生懸命 (いっしょうけんめい) very hard; with all one's effort: 一生懸命 is how hard you try. 精一杯 is also the limit you reach: more than this you can't do.
 
 ## 今にも (いまにも): at any moment; about to
@@ -1238,7 +1238,7 @@ shown 1: トムは[今にも]泣き出しそうだった。 | Tom was about to b
 asked 6: [今にも]雨が降りそうです。 | forms: 今すぐ、また、やっぱり
 wrong readings: こんにも、きんにも、いつにも
 wrong: 今すぐ = right now; at once; また = again, also; やっぱり = as I thought, after all
-mixed: 今すぐ (いますぐ) right now; at once: 今すぐ is for what you do at once. 今にも is for what looks about to happen, and そう comes after it.
+mixed: 今すぐ (いますぐ) right now; at once: 今すぐ is for what you do at once. 今にも is for what looks about to happen, mostly with そう after it.
 not 今すぐ: That is for what someone does at once. What only looks about to happen takes 今にも … そう.
 
 ## 夜空 (よぞら): night sky
@@ -1391,8 +1391,8 @@ wrong: 辛口 = spicy; dry (of drinks); 中辛 = medium-spicy; 大盛り = large
 
 ## 爪 (つめ): nail (of a finger or toe); claw
 hook: Three claws hang down in the kanji: 爪 (つめ).
-shown 2: [爪]を隠すように野菜を押さえて... | hold the vegetable with your fingers curling into a claw just like cats.
-asked 1: [爪]が割れちゃった。 | forms: 歯、皿、卵
+shown 1: [爪]が割れちゃった。 | I broke a nail.
+asked: null
 wrong readings: ゆび、かみ、きば
 wrong: 歯 = tooth, teeth; 皿 = plate, dish; 卵 = egg
 

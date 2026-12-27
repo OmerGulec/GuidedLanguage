@@ -2757,6 +2757,62 @@
      "english": "I got a lot of mosquito bites.",
      "start": 0,
      "end": 1
+    },
+    {
+     "passage": "d7c92504c74a7bd3",
+     "text": "トムは蚊に刺された。",
+     "english": "Tom was bitten by a mosquito.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "15ecaffa8f6e099e",
+     "text": "蚊に噛まれたところが痒い。",
+     "english": "My mosquito bite itches.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "8cfffb0440309c2d",
+     "text": "蚊に刺されて痒いよ。何か薬持ってない？",
+     "english": "I'm itchy from mosquito bites. Do you have something for it?",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "bb2f1c66efab6ca8",
+     "text": "腕を蚊にさされているのに気づきませんでした。",
+     "english": "I was not aware of a mosquito biting my arm.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "4196b5402f400ff3",
+     "text": "蚊を見るだけで彼女は気分が悪くなる。",
+     "english": "The mere sight of a mosquito makes her sick.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "25a733b0c59ccd62",
+     "text": "腕じゅう蚊に刺された。",
+     "english": "I have mosquito bites all over my arm.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "f56ac0c29c0a03e2",
+     "text": "ミネソタ州の州鳥は蚊です。",
+     "english": "Minnesota's state bird is the mosquito.",
+     "start": 9,
+     "end": 10
+    },
+    {
+     "passage": "c5bf274473e24513",
+     "text": "蚊にかまれて、痒くて痒くて。ぬり薬ある？",
+     "english": "I'm itching from mosquito bites. Do you have any ointment?",
+     "start": 0,
+     "end": 1
     }
    ]
   },
@@ -3641,6 +3697,13 @@
      "english": "They've got just the right sweetness, and that toasty aroma and texture.",
      "start": 15,
      "end": 17
+    },
+    {
+     "passage": "b17b8bc0e0223656",
+     "text": "飛鳥さんの熱い感触だけが、俺の五感に語りかけていた。",
+     "english": "Only the warm touch of 飛鳥さん spoke to my five senses.",
+     "start": 7,
+     "end": 9
     }
    ]
   },
@@ -9204,6 +9267,20 @@
      "passage": "9cf1f7c1c3aac539",
      "text": "ひょっとして君は自分が成功すると思っているのかね。",
      "english": "Do you, by any chance, think you will succeed?",
+     "start": 0,
+     "end": 4
+    },
+    {
+     "passage": "c73b88006928dd46",
+     "text": "アリスはひょっとすると来るかもしれない。",
+     "english": "Alice may possibly come.",
+     "start": 4,
+     "end": 8
+    },
+    {
+     "passage": "cd8d8059f4ebbc31",
+     "text": "ひょっとすると明日は雨かもしれない。",
+     "english": "Perhaps it will rain tomorrow.",
      "start": 0,
      "end": 4
     }

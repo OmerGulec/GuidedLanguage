@@ -64,7 +64,7 @@ wrong readings: ほうくじ、おみくじ、たがらくじ
 wrong: 宝石 = gem, jewel; 切符 = ticket; 財布 = wallet, purse
 
 ## 整える (ととのえる): to put in order; to arrange; to fix (hair)
-hook: Shoes at the door, と beside と, all in a neat row: 整える (ととのえる).
+hook: Shirt tucked in, collar straight, hair combed: と and と, bit by bit, all in order. 整える (ととのえる).
 shown 2: あなたはシーツを片付けて。私はベッドを[整える]から。 | You put away the sheets, and I'll make the bed.
 asked 5: 彼女はパーティーのために髪を[整えた]。 | forms: 片付けた、切った、洗った
 wrong readings: とどのえる、ととなえる、とどなえる
@@ -77,7 +77,7 @@ not 片付けた: That is to put away what lies about. Hair stays where it is, s
 hook: The English "sense", kept for good taste: in clothes, in music, in jokes.
 shown 5: 君はユーモアの[センス]がある。 | You have a good sense of humor.
 asked: null
-wrong: 性格 = character (of a person); 常識 = common sense, good sense; 流行 = fashion, trend
+wrong: 性格 = character (of a person); 常識 = common sense, common knowledge; 流行 = fashion, trend
 
 ## ネクタイ (ネクタイ): tie, necktie
 hook: "Necktie", sounded out: ネク, タイ.
@@ -194,7 +194,7 @@ wrong: 眼鏡 = glasses; 時計 = clock, watch; 電池 = battery, cell
 
 ## じっくり (じっくり): carefully, taking one's time
 hook: じっと is keeping still, ゆっくり is taking your time. じっくり does both, over one hard question.
-shown 3: 物事を[じっくり]考える慎重派です。 | I'm the type who likes to think things over very carefully.
+shown 2: 友達は[じっくり]と慎重に選んだ方がいいよ。 | You should choose your friends very carefully.
 asked 1: 私達はその問題について[じっくり]考えなくてはならない。 | forms: はっきり、すぐに、もっと
 wrong: はっきり = clearly; すぐに = immediately, right away; もっと = (some) more, even more
 mixed: ゆっくり (ゆっくり) slowly; at ease: ゆっくり is only slow or relaxed, and you can walk that way. じっくり is giving something all the time and care it needs.
@@ -280,7 +280,7 @@ wrong: 散歩 = walk, stroll; 旅行 = travel, trip; 買い物 = shopping, purch
 
 ## 誘惑 (ゆうわく): temptation
 hook: 誘う (さそう) is to ask along and 迷惑 (めいわく) is trouble: 誘惑 (ゆうわく) asks you along to trouble.
-shown 5: どんな[誘惑]にも負けるな。 | Don't yield to any temptation.
+shown 1: 人は[誘惑]にかかりやすい。 | Men are subject to temptation.
 asked 3: 彼女は[誘惑]に負けた。 | forms: 圧力、恐怖、病気
 wrong readings: ゆわく、しゅうわく、しゅわく
 wrong: 圧力 = pressure; 恐怖 = fear, dread; 病気 = illness, disease
@@ -343,7 +343,7 @@ mixed: 起きる (おきる) to get up; to wake up: 起きる is also getting ou
 
 ## 問う (とう): to ask; to question
 hook: 問題 (もんだい) is a question on a test, and 問う (とう) is to put one.
-shown 1: 知らずば人に[問え]。 | If you don't know, ask.
+shown 2: 彼にもう一杯いかがかと[問う]。 | Ask if he wants another drink.
 asked 3: 胸の中で静かに自分に[問うて]みてください。 | forms: 答えて、言って、誓って
 wrong readings: どう、もう、いう
 wrong: 答える = to answer, to reply; 言う = to say, to call; 誓う = to swear, to vow
@@ -352,7 +352,7 @@ mixed: 聞く (きく) to ask; to listen: 聞く is the everyday word, and also 
 
 ## 以下 (いか): or less; the following
 hook: 下 (した) is down: 以下 (いか) is from here on down, down the numbers or down the page.
-shown 4: それは千円[以下]では買えません。 | You can't buy it under 1,000 yen.
+shown 6: それ[以下]のものは受け取れない。 | I cannot take less.
 asked 2: [以下]は彼の話です。 | forms: 以上、残り、最後
 wrong readings: いが、いけ、いした
 wrong: 以上 = or more; the above; 残り = the rest; 最後 = last, the end
@@ -371,7 +371,7 @@ mixed: 以上 (いじょう) or more: 以上 is the number and up. 以内 never 
 
 ## 浅い (あさい): shallow
 hook: In the morning, 朝 (あさ), the tide is out and the water 浅い (あさい).
-shown 3: 川はここで[浅く]なっている。歩いて渡れるよ。 | The river is shallow here. We can walk across.
+shown 4: この湖は[浅い]のよ。 | This lake is shallow.
 asked 2: 川のその辺りは[浅かった]。 | forms: 深かった、狭かった、汚かった
 wrong readings: あざい、ふかい、うすい
 wrong: 深い = deep; 狭い = narrow, confined; 汚い = dirty, filthy
@@ -422,9 +422,9 @@ mixed: 愛 (あい) love: 愛 is love of any kind, for a child or a country too.
 ## 蚊 (か): mosquito
 hook: 虫 (むし) is an insect, and the 文 (ぶん) beside it is its sound in the dark: ぶーん. A 蚊 (か)!
 shown 3: いま[蚊]に刺された。 | A mosquito just bit me.
-asked 2: トムは[蚊]に噛まれた。 | forms: 蛇、犬、猿
+asked 10: [蚊]を見るだけで彼女は気分が悪くなる。 | forms: 蜂、蜘蛛、蛇
 wrong readings: が、はえ、はち
-wrong: 蛇 = snake; 犬 = dog, canine; 猿 = monkey, ape
+wrong: 蜂 = bee, wasp; 蜘蛛 = spider; 蛇 = snake
 
 ## 単位 (たんい): unit
 hook: 簡単 (かんたん) is simple, and a 単位 (たんい) is the simple piece you count in: one metre, one gram.
@@ -435,7 +435,7 @@ wrong: 記号 = sign, symbol; 基準 = standard, criterion; 種類 = variety, ki
 
 ## 反省 (はんせい): reflecting on what one did wrong
 hook: After the school play comes the 反省会 (はんせいかい), where everyone says what they did wrong.
-shown 1: 彼女は自分がしたことを[反省]した。 | She reflected on what she had done.
+shown 4: 「ごめん、[反省]してる」「反省だけなら猿でもできるよ」 | "I'm sorry. I reflected on what I did." "Reflected on what you did? That's something that even a monkey could do!"
 asked 5: 彼は自分の過ちを[反省]した。 | forms: 後悔、説明、告白
 wrong readings: はんしょう、ばんせい、ばんしょう
 wrong: 後悔 = regret; 説明 = explanation, exposition; 告白 = confession, admission
@@ -480,7 +480,7 @@ wrong: 兄弟 = brothers and sisters; 同級生 = classmate; 親戚 = relative, 
 ## スタイル (スタイル): figure, build
 hook: Not how you dress but the shape under it. A bad スタイル can still have style.
 shown 5: 彼女は[スタイル]が悪い。 | She has no figure.
-asked 4: メアリーは[スタイル]が良い。 | forms: 姿勢、性格、センス
+asked: null
 wrong: 姿勢 = posture; 性格 = character (of a person); センス = taste (in clothes etc.)
 
 ## 教科書 (きょうかしょ): textbook
@@ -515,9 +515,9 @@ wrong: 野球 = baseball; 水泳 = swimming; 卓球 = table tennis, ping-pong
 ## 解ける (とける): to be solved; can be solved
 hook: Ice 溶ける (とける), it melts. A hard problem 解ける (とける) as well, and the lump in your head is gone.
 shown 8: この問題はとても難しくて私には[解け]ない。 | This problem is too difficult for me to solve.
-asked 3: 太さの違いですか！ようやく謎が[解けました]！ | forms: 解きました、溶けました、増えました
+asked 3: 太さの違いですか！ようやく謎が[解けました]！ | forms: 解きました、溶けました、消えました
 wrong readings: どける、かいける、がいける
-wrong: 解く = to solve; 溶ける = to melt; 増える = to increase, to multiply
+wrong: 解く = to solve; 溶ける = to melt; 消える = to disappear, to go out (of a light)
 mixed: 解く (とく) to solve: You 解く a problem, with を. The problem 解ける, with が.
 mixed: 溶ける (とける) to melt: Same sound. Ice and snow 溶ける. Problems and mysteries 解ける.
 not 解きました: That is what a person does, with を: 謎を解く. The mystery itself, with が, 解ける.
@@ -551,9 +551,9 @@ wrong: 予定 = plans, arrangement; 宿題 = homework, assignment; 話題 = topi
 ## 感触 (かんしょく): feel, touch (of something)
 hook: 感じる (かんじる) is to feel and 触る (さわる) is to touch: 感触 (かんしょく), how it feels to touch.
 shown 3: くすぐったい草の[感触]も。 | The ticklish feel of the grass, too.
-asked 1: 何の[感触]もない。 | forms: 匂い、音、味
+asked 2: 多分打った時の[感触]がものすごく硬いと思います | forms: 音、表情、動き
 wrong readings: かんじょく、がんしょく、がんじょく
-wrong: 匂い = smell, scent; 音 = sound, noise; 味 = flavor, flavour
+wrong: 音 = sound; 表情 = look on one's face; 動き = movement
 
 ## 調味料 (ちょうみりょう): seasoning
 hook: 味 (あじ) is taste and 料理 (りょうり) is cooking: 調味料 (ちょうみりょう) gives the cooking its taste.
@@ -577,7 +577,7 @@ wrong: 冒険 = adventure, venture; 恋愛 = love, romance; 歴史 = history
 
 ## 対処 (たいしょ): dealing with, coping with
 hook: 反対 (はんたい) is standing against. 対処 (たいしょ) is standing up to a problem, and doing something about it.
-shown 5: 彼はその問題に[対処]できる。 | He can cope with the problems.
+shown 4: 本当にトムが[対処]できるの？ | Are you sure Tom can handle it?
 asked 6: この問題は私が[対処]します。 | forms: 説明、報告、研究
 wrong readings: たいしょう、だいしょ、だいしょう
 wrong: 説明 = explanation, exposition; 報告 = report, information; 研究 = research, study
@@ -850,15 +850,15 @@ mixed: 親切 (しんせつ) kind: 親切 is kind: you help someone. 丁寧 is p
 ## あて (あて): something to count on; aim
 hook: A friend who always turns up is one you can あてにする, count on. The one who never does is あてにならない.
 shown 6: 親を[あて]にしてはいけない。 | You should not depend on your parents.
-asked 7: それで、これからどうするつもりなの？[あて]はあるの？ | forms: お金、時間、約束
-wrong: お金 = money; 時間 = time; 約束 = promise; appointment
+asked 2: 君はトムをいつも[あて]に出来る。 | forms: 馬鹿、参考、相手
+wrong: 馬鹿 = fool; 参考 = reference, something to go by; 相手 = the other person, opponent
 
 ## 振るう (ふるう): to swing (a sword); to use (force)
 hook: 振る (ふる) is to wave. Add う and there is force in it: 振るう (ふるう), a sword, a fist.
-shown 2: 彼女は自分の子供に平気で暴力を[振るう]。 | She has no qualms about being violent towards her children.
-asked 3: クリスはソードを[振るった]！ | forms: 拾った、抜いた、捨てた
+shown 3: クリスはソードを[振るっ]た！ | Chris swung his sword!
+asked 2: 彼女は自分の子供に平気で暴力を[振るう]。 | forms: 見せる、教える、勧める
 wrong readings: ぶるう、ゆるう、くるう
-wrong: 拾う = to pick up, to gather; 抜く = to pull out; to draw; 捨てる = to throw away, to cast away
+wrong: 見せる = to show; 教える = to teach, to tell; 勧める = to recommend
 
 ## 食料 (しょくりょう): food (supplies)
 hook: 食 is eating, 料 is stuff to use: 食料 (しょくりょう) feeds you as 燃料 (ねんりょう), fuel, feeds a car.
@@ -1202,7 +1202,7 @@ not 吹いて: 吹く is to blow. With a cloth it is 拭く.
 
 ## 整理 (せいり): putting in order; sorting out
 hook: A number on a slip in a crowded shop is your 整理券 (せいりけん): it puts the queue in order. So 整理 (せいり).
-shown 1: 部屋の[整理]をしたほうがいいよ。 | You should set your room in order.
+shown 2: ぼくは出かける前に自分の本を[整理]する時間がない。 | I have no time to put my books in order before I go.
 asked 5: 私は弟にこの部屋を[整理]させた。 | forms: 予約、使用、設計
 wrong readings: ぜいり、せり、ぜり
 wrong: 予約 = reservation; 使用 = use; 設計 = design
@@ -1311,7 +1311,7 @@ wrong: 世界中 = all over the world; 町中 = the whole town; 全社 = the who
 ## ひょっと (ひょっと): possibly; by any chance
 hook: ひょっ! Something pops round the corner that you didn't expect: ひょっとして...
 shown 7: [ひょっと]してトムの写真をお持ちではありませんか？ | Do you happen to have any photographs of Tom?
-asked 1: [ひょっと]すると彼は来るだろう。 | forms: ちょっと、しばらく、うっかり
+asked: null
 wrong: ちょっと = a little; a moment; しばらく = a while; うっかり = carelessly
 mixed: もしかして (もしかして) perhaps; by any chance: They mean the same. ひょっと needs して, したら or すると after it, and sounds a little more surprised.
 not ちょっと: ちょっとすると is "in a moment". "Perhaps" is ひょっとすると.
@@ -1416,7 +1416,7 @@ not 証拠: 証拠 is a piece of evidence and takes no する. To prove is 証�
 ## お姉 (おねえ): big sister (as in お姉さん, お姉さま)
 hook: お姉さん (おねえさん) without its さん. お兄さん (おにいさん) is the brother: ね for her, に for him.
 shown 1: [お姉]さまも、ですか？ | You too, Sister?
-asked 3: [お姉]さまはこだわりが強かったですね | forms: お兄、お母、お父
+asked: null
 wrong readings: おにい、おかあ、おとう
 wrong: お兄 = big brother; お母 = mother; お父 = father
 

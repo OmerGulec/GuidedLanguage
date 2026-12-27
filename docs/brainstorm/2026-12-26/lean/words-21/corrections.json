@@ -1,0 +1,17 @@
+{"kanji": {}, "words": [
+{"word": "整える", "fault": "shoes put in a neat row are 揃える, the very word the page sets apart", "hook": "Shirt tucked in, collar straight, hair combed: と and と, bit by bit, all in order. 整える (ととのえる)."},
+{"word": "センス", "fault": "常識 given as \"good sense\" is too near this word's meaning", "wrong_means": {"常識": "common sense, common knowledge"}},
+{"word": "じっくり", "fault": "the sentence shown and the one asked are nearly the same, both じっくり考える", "shown": 2},
+{"word": "誘惑", "fault": "the sentence shown and the one asked are nearly the same, both 誘惑に負ける", "shown": 1},
+{"word": "問う", "fault": "知らずば is archaic grammar that a learner can't read", "shown": 2},
+{"word": "以下", "fault": "\"under 1,000 yen\" is what the page says 未満 means, and 以下 not", "shown": 6},
+{"word": "浅い", "fault": "the sentence shown and the one asked are nearly the same, a river shallow at one place", "shown": 4},
+{"word": "反省", "fault": "the sentence shown and the one asked are nearly the same", "shown": 4},
+{"word": "いかれる", "left_out": "every sentence has 行かれる, the polite 行く, not いかれる, to break down"},
+{"word": "スタイル", "fault": "the sentence asked is the one shown with 良い for 悪い, and every other listed is the same again", "asked": null},
+{"word": "感触", "fault": "\"I can't feel anything against me\" is odd English and adds to the Japanese", "asked": 2, "answer": "感触", "wrong": ["音", "表情", "動き"], "forms": ["音", "表情", "動き"], "wrong_means": {"音": "sound", "表情": "look on one's face", "動き": "movement"}},
+{"word": "対処", "fault": "the sentence shown and the one asked are nearly the same, both dealing with a 問題", "shown": 4},
+{"word": "チェッ", "left_out": "every sentence has another ち: a stammer, っち, ちーず or ちな, never チェッ"},
+{"word": "整理", "fault": "the sentence shown and the one asked are nearly the same, both putting a room in order", "shown": 2},
+{"word": "ツリー", "left_out": "one sentence is the name Horoscope Tree, the other a pun"}
+]}

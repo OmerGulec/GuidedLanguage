@@ -64,7 +64,7 @@ wrong readings: げきつら、はげから、はげつら
 wrong: 甘口 = mild; not spicy; 大盛り = large serving; 生もの = raw food
 
 ## 誤解 (ごかい): misunderstanding
-hook: The ご of 誤る (あやまる), to get wrong, and the かい of 理解 (りかい), understanding: understood wrongly.
+hook: 誤る (あやまる) is to get wrong, and the かい is that of 理解 (りかい), understanding: 誤解 (ごかい), understood wrongly.
 shown 1: [誤解]があるようです。 | I'm afraid there's a misunderstanding.
 asked 4: 彼らのけんかは[誤解]から起こった。 | forms: 嘘、冗談、嫉妬
 wrong readings: ごがい、こかい、こがい
@@ -118,7 +118,7 @@ wrong: 時間 = time; 荷物 = luggage, baggage; 道 = road, street, way
 
 ## 類 (るい): kind; sort
 hook: The るい of 種類 (しゅるい), kind, sort.
-shown 1: これは高度の集中を要する[類]の仕事だ。 | It's the sort of work that calls for a high level of concentration.
+shown 3: はい、芋[類]なら八ツ頭が一番好きです。 | Yes, of all the potato-type vegetables, I like yatsugashira best.
 asked: null
 wrong readings: らい、れい、りゅう
 wrong: 量 = quantity, amount; 数 = number, amount; 色 = colour, color
@@ -131,14 +131,14 @@ wrong readings: あおねん、せいとし、あおとし
 wrong: 少年 = boy; 老人 = old person, senior citizen; 婦人 = woman, lady
 
 ## 鱗 (うろこ): scale
-hook: A fish, 魚 (さかな), stands on the left of 鱗 (うろこ), and this is what it wears.
+hook: A fish, 魚 (さかな), wears it: 鱗 (うろこ). When 鱗 fall from your eyes, 目 (め), you suddenly see.
 shown 1: 目から[鱗]が落ちた。 | I can see the light.
 asked: null
 wrong readings: おろこ、うろご、おろご
 wrong: 骨 = bone; 羽 = feather, plume; 皮 = skin, hide
 
 ## コップ (コップ): glass (for drinking)
-hook: コップ came from Dutch, not English: it holds your water, and it has no handle.
+hook: コップ came from Dutch, not English: it holds your water, and mostly has no handle.
 shown 6: [コップ]に少し水が入っている。 | There is a little water in the glass.
 asked 8: [コップ]が彼の手から落ちた。 | forms: カップ、皿、瓶
 wrong: カップ = cup; 皿 = plate, dish; 瓶 = bottle, jar
@@ -219,7 +219,7 @@ mixed: 隅 (すみ) corner (inside): A 角 (かど) sticks out, where two street
 hook: The humble 言う (いう), to say: you bow, and give your name, と申します (もうします).
 shown 1: 私は決してうそは[申し]ません。 | I never say what is not true.
 asked 5: 私は周と[申します]。 | forms: 会います、話します、遊びます
-wrong readings: はなす、めす、かわす
+wrong readings: めす、はなす、もどす
 wrong: 会う = to meet, to see (somebody); 話す = to talk, to speak; 遊ぶ = to play, to hang out, have fun
 mixed: 申し上げる (もうしあげる) to say (to someone above you): 申し上げる is humbler still, said to somebody you look up to; your own name goes with 申す.
 mixed: 言う (いう) to say: 言う is for anyone; 申す only for yourself or your own side, when you are being polite.
@@ -228,8 +228,8 @@ not 会います: That is meeting somebody called Zhou. と before 申します 
 ## にっこり (にっこり): with a (sudden, bright) smile
 hook: にっ is the shape of the mouth: say it, and you're smiling.
 shown 1: キムは[にっこり]笑った。 | Kim smiled sweetly.
-asked 4: 彼が彼女に話すと[にっこり]した。 | forms: がっかり、びっくり、のんびり
-wrong: がっかり = with disappointment; びっくり = with surprise; のんびり = at ease; relaxed
+asked 4: 彼が彼女に話すと[にっこり]した。 | forms: がっかり、びっくり、いらいら
+wrong: がっかり = with disappointment; びっくり = with surprise; いらいら = to get irritated
 mixed: ニコニコ (にこにこ) smiling, beaming: にっこり is one smile, there in a moment; ニコニコ goes on and on.
 
 ## 譲る (ゆずる): to give up (to someone); to hand over
@@ -272,7 +272,7 @@ mixed: 揃う (そろう) to be all there; to match: 揃う: nobody and nothing 
 not 整えた: You 整える something, with を. The preparations themselves, with が, 整う.
 
 ## 勤勉 (きんべん): hard-working; diligent
-hook: The きん of 勤める (つとめる), to work for, and the べん of 勉強 (べんきょう), study: work, work.
+hook: 勤める (つとめる) is to work for, and the べん is that of 勉強 (べんきょう), study: work and study, 勤勉 (きんべん).
 shown 5: 君は彼女と比べて[勤勉]だ。 | Unlike her, you are diligent.
 asked 1: 彼は[勤勉]だそうです。 | forms: 親切、正直、有名
 wrong readings: きんめん、ごんべん、ごんめん
@@ -281,7 +281,7 @@ wrong: 親切 = kind, gentle; 正直 = honest, frank; 有名 = famous, well-know
 ## 収める (おさめる): to put away (in); to put (into its place)
 hook: おさめる: おさ, it's off the table and safe in the drawer.
 shown 1: トムはバターを冷蔵庫に[収め]たのかしら？ | Did Tom put the butter in the refrigerator?
-asked 3: 引き出しにペンも[収めた]よ。 | forms: 隠した、忘れた、見つけた
+asked: null
 wrong readings: あつめる、まとめる、とどめる
 wrong: 隠す = to hide, to conceal; 忘れる = to forget; to leave behind; 見つける = to find
 mixed: 納める (おさめる) to pay; to deliver: The same sound: 納める pays or hands in what is due, such as tax; 収める puts a thing where it belongs.
@@ -302,9 +302,9 @@ wrong: 冷蔵庫 = refrigerator, fridge; 台所 = kitchen; 鍋 = pan, pot
 ## 圧倒的 (あっとうてき): overwhelming
 hook: あっと言う (いう), to gasp: so strong that all you say is あっ.
 shown 2: 私たちの行動の[圧倒的]な部分は学んで身についたものだ。 | An overwhelming part of our behavior is learned.
-asked 3: 俺を包む[圧倒的]な魔力。世界すら越えさせる、人外の力。 | forms: 神秘的、伝統的、一時的
+asked 3: 俺を包む[圧倒的]な魔力。世界すら越えさせる、人外の力。 | forms: 神秘的、人工的、一時的
 wrong readings: あとうてき、あっとてき、あとてき
-wrong: 神秘的 = mysterious, mystical; 伝統的 = traditional, customary; 一時的 = temporary, transitory
+wrong: 神秘的 = mysterious; 人工的 = artificial; 一時的 = temporary
 
 ## コーラ (コーラ): cola
 shown 3: コーヒーより[コーラ]の方が好きだ。 | I prefer cola to coffee.
@@ -327,7 +327,7 @@ wrong: 袋 = bag, sack; 缶 = can, tin; 瓶 = bottle, jar
 hook: 嫌い (きらい), disliked, with a big 大 (だい) before it. The opposite is 大好き (だいすき).
 shown 6: 仕事なんか[大嫌い]。行きたくな〜い。 | Ugh, I hate work. I don't wanna go.
 asked 4: 彼女は彼が[大嫌い]です。 | forms: 大好き、心配、必要
-wrong readings: だいぎらい、おおきらい、おおぎらい
+wrong readings: たいきらい、おおきらい、おおぎらい
 wrong: 大好き = loved; liked very much; 心配 = worry; worried about; 必要 = needed; necessary
 
 ## お電話 (おでんわ): phone call (polite)
@@ -361,9 +361,9 @@ wrong: 川 = river, stream; 湖 = lake; 橋 = bridge
 ## 電話をかける (でんわをかける): to make a phone call
 hook: You かける a coat on a hook, and a call on the line: 電話 (でんわ) を かける.
 shown 4: 後で[電話をかけ]ましょうか。 | Shall I call you up later?
-asked 3: ちょっと[電話をかけたい]のですが。 | forms: 電話を切りたい、電話に出たい、電話を借りたい
+asked 3: ちょっと[電話をかけたい]のですが。 | forms: 電話を切りたい、電話に出たい、電話を待ちたい
 wrong readings: てんわをかける、でんはをかける、てんはをかける
-wrong: 電話を切る = to hang up; 電話に出る = to answer the phone; 電話を借りる = to borrow a phone
+wrong: 電話を切る = to hang up; 電話に出る = to answer the phone; 電話を待つ = to wait for a call
 
 ## 企画 (きかく): project; plan
 hook: The かく of 計画 (けいかく), plan: an idea somebody thought up, on paper for the boss.
@@ -447,9 +447,9 @@ mixed: 数 (かず) number; how many: 数 (かず) says how many there are; a �
 ## 保存 (ほぞん): keeping; preserving; saving
 hook: The button that keeps your file: 保存 (ほぞん), save.
 shown 4: それは涼しい所に[保存]しなさい。 | Keep it in a cool place.
-asked 8: 私達は田舎の美しさを[保存]するべきだ。 | forms: 紹介、宣伝、研究
+asked 6: 私は古い本を大切に[保存]している。 | forms: 修理、使用、整理
 wrong readings: ほそん、ぼぞん、ぼそん
-wrong: 紹介 = introduction; presenting; 宣伝 = advertising; 研究 = research, study
+wrong: 修理 = repair, mending; 使用 = use, application; 整理 = sorting, arrangement
 mixed: 保管 (ほかん) storage; safekeeping: 保管 looks after a thing so that it isn't lost; 保存 keeps it from spoiling or changing.
 mixed: 維持 (いじ) upkeep; maintaining: 維持 keeps a state going, such as peace or your health; 保存 keeps the thing itself.
 
@@ -585,7 +585,7 @@ mixed: 乗り越える (のりこえる) to get over; to climb over: 乗り切�
 
 ## 借金 (しゃっきん): debt
 hook: 借りる (かりる), to borrow, and the きん of 料金 (りょうきん), fee: money you borrowed.
-shown 3: 私には彼に[借金]がある。 | I owe him a debt.
+shown 4: 私は決して[借金]をしないことにしている。 | I make it a rule never to borrow money.
 asked 2: 私には[借金]がない。 | forms: 貯金、仕事、時間
 wrong readings: しゃきん、しゃっこん、しゃこん
 wrong: 貯金 = savings; 仕事 = work, job; 時間 = time
@@ -760,9 +760,9 @@ wrong: 姉 = older sister, elder sister; 娘 = daughter, girl; 妻 = wife
 ## 若干 (じゃっかん): a little; somewhat; a few
 hook: 若い (わかい) is young: a 若干 (じゃっかん) amount hasn't grown up yet, it's still a little.
 shown 7: はい。[若干]手を加えるだけでとてもおいしいです。 | Yes. Just a little extra touch makes it really tasty.
-asked 4: はい、お勧めします。今、[若干]眠いです。 | forms: 非常に、本当に、一番
+asked 12: 私も大丈夫です。[若干]寝不足気味ですが。 | forms: かなり、いつも、まだ
 wrong readings: しゃっかん、じゃかん、しゃかん
-wrong: 非常に = very, extremely; 本当に = really, truly; 一番 = the most, best
+wrong: かなり = considerably, fairly; いつも = always, usually; まだ = still
 mixed: 少し (すこし) a little: 少し is the everyday word; 若干 says the same with a stiffer ring.
 mixed: 多少 (たしょう) more or less, somewhat: 多少 leaves open how much, more or less; 若干 says it is only a little.
 
@@ -1116,9 +1116,9 @@ mixed: 服装 (ふくそう) attire, the way one is dressed: 服装 is how you a
 ## 負う (おう): to take on, to bear; to suffer (an injury)
 hook: Oh, that's heavy: 負う (おう), to bear. Give way under it and you 負ける (まける), lose.
 shown 6: トムはひどい怪我を[負っ]た。 | Tom was seriously injured.
-asked 8: 私がその責任を[負いましょう]。 | forms: 果たしましょう、避けましょう、分けましょう
+asked 8: 私がその責任を[負いましょう]。 | forms: 果たしましょう、分けましょう、問いましょう
 wrong readings: まう、よう、そう
-wrong: 果たす = to fulfill, to carry out; 避ける = to avoid; 分ける = to divide, to share
+wrong: 果たす = to carry out, to fulfil; 分ける = to divide, to share; 問う = to ask; to call (someone) to account
 mixed: 背負う (せおう) to carry on one's back: A child or a pack on your back is 背負う; 負う is mostly for a duty, a debt or a wound.
 
 ## 停電 (ていでん): power cut; blackout
@@ -1176,7 +1176,7 @@ mixed: 意思 (いし) intention, what one wants: The same sound: 意思 is what
 mixed: 意図 (いと) intent, aim: 意図 is the aim behind what someone does; 意志 is the will that drives them.
 
 ## 満たす (みたす): to meet, to satisfy (a need, a condition)
-hook: The まん of 満足 (まんぞく), satisfied: 満たす (みたす) fills it up until everyone is.
+hook: 満足 (まんぞく), satisfied, starts with the same kanji: you 満たす (みたす), fill things up, until everyone is.
 shown 4: 私たちは需要を[満たさ]なければならない。 | We have to meet the demand.
 asked 2: 彼らはその条件を[満たす]ことが出来なかった。 | forms: 満ちる、変える、決める
 wrong readings: はたす、ひたす、わたす
@@ -1194,9 +1194,9 @@ wrong: 医者 = doctor, physician; 記者 = reporter, journalist; 役者 = actor
 ## 天 (てん): sky; heaven
 hook: The てん of 天気 (てんき), weather: it all comes down from the 天 (てん).
 shown 4: [天]に月がある。 | The moon is in the sky.
-asked 1: 彼は[天]を仰いだ。 | forms: 月、山、星
+asked 7: 彼は[天]の助けを得た。 | forms: 国、母、町
 wrong readings: てい、だん、だい
-wrong: 月 = moon; 山 = mountain, hill; 星 = star, planet
+wrong: 国 = country, home country; 母 = mother; 町 = town
 
 ## 手術 (しゅじゅつ): surgery; operation
 hook: 手 (て) is the hand and 術 is skill: you want both in a 手術 (しゅじゅつ).

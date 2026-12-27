@@ -1,0 +1,16 @@
+{"kanji": {}, "words": [
+{"word": "懸命", "fault": "the sentence shown and the one asked are nearly the same (懸命に働く, work hard)", "shown": 6},
+{"word": "墓参り", "fault": "the sentence shown and the one asked are nearly the same (father's grave, grandfather's grave)", "shown": 3},
+{"word": "農家", "fault": "English of the gap says 'investigate', which the Japanese (came to see the accident) doesn't", "asked": 4, "answer": "農家", "wrong": ["医者", "漁師", "大工"], "forms": ["医者", "漁師", "大工"]},
+{"word": "爪", "fault": "the English shown makes 爪 the claw shape of the fingers, but the Japanese says to hide the nails; the only other sentence has to be shown", "shown": 1, "asked": null},
+{"word": "今にも", "fault": "そう doesn't always come after it (今にもここに来るでしょう)", "mixed": [{"word": "今すぐ", "reading": "いますぐ", "means": "right now; at once", "apart": "今すぐ is for what you do at once. 今にも is for what looks about to happen, mostly with そう after it."}]},
+{"word": "幼なじみ", "fault": "いとこ is a cousin of any gender, not only male", "wrong_means": {"いとこ": "cousin"}},
+{"word": "鳴き声", "fault": "気配 here is the feeling that something is there, not an indication", "wrong_means": {"気配": "sign that someone is there"}},
+{"word": "長年", "fault": "一年 doesn't mean 'some time ago'", "wrong_means": {"一年": "one year"}},
+{"word": "器用", "fault": "丈夫 of fingers is strong, not healthy", "wrong_means": {"丈夫": "strong, sturdy"}},
+{"word": "もしも", "fault": "いつか: three meanings run together, and the line under it says only 'someday'", "wrong_means": {"いつか": "someday"}},
+{"word": "何もかも", "fault": "何か and いつか: meanings given that they don't have here", "wrong_means": {"何か": "something", "いつか": "someday"}},
+{"word": "替える", "fault": "足す here is adding water, not numbers", "wrong_means": {"足す": "to add"}},
+{"word": "ブーム", "fault": "流れ isn't only of a fluid or gas", "wrong_means": {"流れ": "flow, current"}},
+{"word": "いな", "left_out": "Every sentence has it only inside や否や, \"no sooner than\"; none uses いな as \"no\"."}
+]}

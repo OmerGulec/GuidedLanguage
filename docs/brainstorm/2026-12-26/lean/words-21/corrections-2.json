@@ -1,0 +1,8 @@
+{"words": [
+{"word": "蚊", "asked": 10, "wrong_means": {"蜂": "bee, wasp", "蜘蛛": "spider", "蛇": "snake"}, "wrong": ["蜂", "蜘蛛", "蛇"], "forms": ["蜂", "蜘蛛", "蛇"]},
+{"word": "解ける", "answer": "解けました", "wrong": ["解く", "溶ける", "消える"], "forms": ["解きました", "溶けました", "消えました"], "wrong_means": {}},
+{"word": "あて", "asked": 2, "wrong_means": {"馬鹿": "fool", "参考": "reference, something to go by", "相手": "the other person, opponent"}, "wrong": ["馬鹿", "参考", "相手"], "forms": ["馬鹿", "参考", "相手"]},
+{"word": "振るう", "asked": 2, "shown": 3, "answer": "振るう", "wrong": ["見せる", "教える", "勧める"], "forms": ["見せる", "教える", "勧める"], "wrong_means": {}},
+{"word": "ひょっと", "fault": "only in the set opening ひょっとすると", "asked": null},
+{"word": "お姉", "fault": "no sentence says whose sister is meant", "asked": null}
+]}

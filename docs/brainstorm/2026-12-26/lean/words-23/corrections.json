@@ -1,0 +1,12 @@
+{"kanji": {}, "words": [
+{"word": "抜き", "fault": "the sentence shown and the one asked are nearly the same, both 昼抜き", "shown": 1, "asked": 4},
+{"word": "フォーティー", "left_out": "every sentence has 40, read よんじゅう (or しじゅう), not フォーティー"},
+{"word": "スカイ", "fault": "in the sentence shown nothing says that スカイ is the sky; it reads as a name", "shown": 1},
+{"word": "ざ", "fault": "も has the meaning mourning (喪); the particle is meant", "wrong_means": {"も": "too, also"}},
+{"word": "睨む", "fault": "'He stared at me' misleads: 睨む is to glare; and the word stands there in kana", "shown": 4},
+{"word": "贈る", "fault": "送り, said the same, could be accepted in the gap", "wrong": ["もらう", "見せる", "返す"], "forms": ["もらい", "見せ", "返し"], "why": {"もらい": "That wants a plant from Mom. Here she is the one who gets it."}},
+{"word": "世間", "fault": "the page shows only the set word 世間知らず, and the gap stands in the set phrase 世間をあっといわせる", "shown": 4, "asked": 5, "answer": "世間"},
+{"word": "最低", "fault": "'at lowest' is not English anybody says", "asked": 7, "answer": "最低", "wrong": ["あと", "まだ", "毎日"], "forms": ["あと", "まだ", "毎日"], "wrong_means": {"あと": "another, more", "まだ": "still", "毎日": "every day"}},
+{"word": "楽天", "left_out": "every sentence has the shop Rakuten, not optimism"},
+{"word": "シー", "left_out": "In every sentence it is the short name of the park Tokyo DisneySea, not a word for the sea."}
+]}

@@ -1,0 +1,8 @@
+{"words": [
+{"word": "今時", "wrong_means": {"近所": "neighborhood", "普通": "ordinary"}, "wrong": ["近所", "普通", "田舎"], "forms": ["近所", "普通", "田舎"]},
+{"word": "しょっぱい", "asked": 1, "wrong_means": {"甘い": "sweet"}, "wrong": ["苦い", "甘い", "酸っぱい"], "forms": ["苦い", "甘い", "酸っぱい"]},
+{"word": "遮る", "answer": "遮って", "wrong": ["変える", "飾る", "分ける"], "forms": ["変えて", "飾って", "分けて"], "wrong_means": {}},
+{"word": "混ざる", "answer": "混ざら", "wrong": ["混ぜる", "分かれる", "変わる"], "forms": ["混ぜ", "分かれ", "変わら"], "wrong_means": {}},
+{"word": "賭ける", "asked": 6, "answer": "賭けた", "wrong": ["払う", "使う", "渡す"], "forms": ["払った", "使った", "渡した"], "wrong_means": {}},
+{"word": "よっぽど", "wrong_means": {"もともと": "originally", "もっと": "more", "最初から": "from the start"}, "wrong": ["もっと", "もともと", "最初から"], "forms": ["もっと", "もともと", "最初から"]}
+]}

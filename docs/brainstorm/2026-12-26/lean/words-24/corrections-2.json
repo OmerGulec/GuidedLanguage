@@ -1,0 +1,6 @@
+{"words": [
+{"word": "その間", "asked": 10, "wrong_means": {"その後": "after that", "その上": "on top of that, besides", "最後に": "finally"}, "wrong": ["その後", "その上", "最後に"], "forms": ["その後", "その上", "最後に"]},
+{"word": "体温", "asked": 7, "wrong": ["身長", "体重", "血圧"], "forms": ["身長", "体重", "血圧"], "wrong_means": {}},
+{"word": "精一杯", "wrong": ["必要", "大切", "無理"], "forms": ["必要", "大切", "無理"], "wrong_means": {}},
+{"word": "品", "wrong_readings": ["じな", "たな", "もの"]}
+]}

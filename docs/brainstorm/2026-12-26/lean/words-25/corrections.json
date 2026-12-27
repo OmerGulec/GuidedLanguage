@@ -1,0 +1,15 @@
+{"kanji": {}, "words": [
+{"word": "億劫", "fault": "the sentence shown and the one asked are nearly the same (going out is a chore)", "shown": 4},
+{"word": "削る", "fault": "shown and asked are both sharpening a pencil, and the only other sentence is 鉛筆削り, a sharpener", "asked": null},
+{"word": "成果", "fault": "shown and asked both say 'the result of research', and there is no third sentence", "asked": null},
+{"word": "当てはまる", "fault": "shown and asked are nearly the same (これは…にも当てはまる, true of … too)", "shown": 7},
+{"word": "思い浮かぶ", "fault": "shown and asked are nearly the same (a word that doesn't come to mind)", "shown": 2},
+{"word": "見込み", "fault": "shown and asked are nearly the same (no hope that he or she will … soon)", "shown": 1},
+{"word": "何色", "fault": "shown and asked are nearly the same (って、何色)", "shown": 3},
+{"word": "クリア", "fault": "危険 is given as a noun beside adjectives", "wrong_means": {"危険": "dangerous"}},
+{"word": "サメ", "fault": "the Latin names make the wrong meanings stand out", "wrong_means": {"狼": "wolf", "虎": "tiger"}},
+{"word": "石油", "fault": "the chemical symbol makes the wrong meaning stand out", "wrong_means": {"鉄": "iron"}},
+{"word": "学園祭", "fault": "修学旅行 is the long school trip, not any excursion", "wrong_means": {"修学旅行": "school trip"}},
+{"word": "しょっぱい", "fault": "'too soft, too easy on' is another meaning of 甘い and has no place beside tastes", "wrong_means": {"甘い": "sweet"}},
+{"word": "無印", "left_out": "every sentence has the shop Muji, not the word"}
+]}

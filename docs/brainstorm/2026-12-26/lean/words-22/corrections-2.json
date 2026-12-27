@@ -1,0 +1,10 @@
+{"words": [
+{"word": "にっこり", "wrong": ["がっかり", "びっくり", "いらいら"], "forms": ["がっかり", "びっくり", "いらいら"], "wrong_means": {"がっかり": "with disappointment", "びっくり": "with surprise"}},
+{"word": "収める", "fault": "しまう is what is said of pens and notebooks", "asked": null},
+{"word": "圧倒的", "wrong_means": {"神秘的": "mysterious", "人工的": "artificial", "一時的": "temporary"}, "wrong": ["神秘的", "人工的", "一時的"], "forms": ["神秘的", "人工的", "一時的"]},
+{"word": "保存", "asked": 6, "wrong": ["修理", "使用", "整理"], "forms": ["修理", "使用", "整理"], "wrong_means": {}},
+{"word": "若干", "asked": 12, "wrong_means": {"まだ": "still"}, "wrong": ["かなり", "いつも", "まだ"], "forms": ["かなり", "いつも", "まだ"]},
+{"word": "負う", "answer": "負いましょう", "wrong_means": {"果たす": "to carry out, to fulfil", "分ける": "to divide, to share", "問う": "to ask; to call (someone) to account"}, "wrong": ["果たす", "分ける", "問う"], "forms": ["果たしましょう", "分けましょう", "問いましょう"]},
+{"word": "天", "asked": 7, "wrong": ["国", "母", "町"], "forms": ["国", "母", "町"], "wrong_means": {}},
+{"word": "申す", "wrong_readings": ["めす", "はなす", "もどす"]}
+]}

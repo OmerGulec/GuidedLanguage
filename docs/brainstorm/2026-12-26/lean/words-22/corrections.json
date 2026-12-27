@@ -1,0 +1,14 @@
+{"kanji": {}, "words": [
+{"word": "誤解", "fault": "the hook says 誤る has ご; it is read あやまる", "hook": "誤る (あやまる) is to get wrong, and the かい is that of 理解 (りかい), understanding: 誤解 (ごかい), understood wrongly."},
+{"word": "勤勉", "fault": "the hook says 勤める has きん; it is read つとめる", "hook": "勤める (つとめる) is to work for, and the べん is that of 勉強 (べんきょう), study: work and study, 勤勉 (きんべん)."},
+{"word": "満たす", "fault": "the hook gives まん as the sound, but 満たす is read みたす", "hook": "満足 (まんぞく), satisfied, starts with the same kanji: you 満たす (みたす), fill things up, until everyone is."},
+{"word": "コップ", "fault": "the hook says a コップ has no handle; some do, as its own line under mixed allows", "hook": "コップ came from Dutch, not English: it holds your water, and mostly has no handle."},
+{"word": "類", "fault": "in 要する類の仕事 the word is read たぐい, not るい", "shown": 3},
+{"word": "鱗", "fault": "the only sentences are the saying 目から鱗, which the page never explains", "hook": "A fish, 魚 (さかな), wears it: 鱗 (うろこ). When 鱗 fall from your eyes, 目 (め), you suddenly see."},
+{"word": "借金", "fault": "the sentence shown, 私には彼に借金がある, is nearly the one asked, 私には借金がない", "shown": 4},
+{"word": "大嫌い", "fault": "だいぎらい is heard too, so it is not safe as a wrong reading", "wrong_readings": ["たいきらい", "おおきらい", "おおぎらい"]},
+{"word": "電話をかける", "fault": "電話を借りたい fits too: it is how one asks to make a call", "wrong": ["電話を切る", "電話に出る", "電話を待つ"], "forms": ["電話を切りたい", "電話に出たい", "電話を待ちたい"], "wrong_means": {"電話を切る": "to hang up", "電話に出る": "to answer the phone", "電話を待つ": "to wait for a call"}},
+{"word": "わ", "left_out": "Listed as the particle わ at the end of a sentence, but every line has the cry わ、 (wow, oh) or a stutter."},
+{"word": "性", "left_out": "Listed as せい, but every sentence reads it another way: 性に合う is しょうにあう, 人の性 is ひとのさが."},
+{"word": "マザー", "left_out": "Stands only in names and titles (マザー・テレサ, a television drama); nobody calls a mother マザー."}
+]}

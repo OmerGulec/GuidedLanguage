@@ -123,8 +123,8 @@ wrong: 会話 = conversation, talk; 話し合い = discussion, talk; 争い = fi
 
 ## 抜き (ぬき): skipping, without
 hook: 抜く (ぬく) is to pull out. Pull lunch out of the day and it's 昼抜き (ひるぬき).
-shown 2: たしかに、店入れなかったらお昼[抜き]になっちゃいますね | True, if you can't get into a place, you end up skipping lunch.
-asked 3: 今日は昼[抜き]です | forms: 過ぎ、前、休み
+shown 1: 食べる日もありますがちょっとだけです。今日は[抜き]です | Some days I do eat, but just a little. Today I'm skipping it
+asked 4: へー、自分はおなか鳴っちゃうから昼[抜き]は無理です | forms: 過ぎ、前、休み
 wrong readings: むき、ひき、なき
 wrong: 過ぎ = past, after; 前 = before; 休み = break, rest
 
@@ -268,9 +268,9 @@ wrong: 期待 = hope, expectation; 想像 = imagination, supposition; 噂 = rumo
 ## 温まる (あたたまる): to warm up, to get warm
 hook: 温かい (あたたかい) is warm; 温まる (あたたまる) is you getting there, up to the chin in the bath.
 shown 3: いっぱい[温まっ]てきてください！ | Go and get yourself nice and warm!
-asked 6: 鍋ですか！[温まり]そうですね | forms: 温め、冷め、太り
+asked 4: はい、温泉で[温まり]たいです！ | forms: 温め、泳ぎ、遊び
 wrong readings: あたたかまる、あたまる、あたかまる
-wrong: 温める = to heat (something) up; 冷める = to cool down, to get cold; 太る = to put on weight
+wrong: 温める = to heat (something) up; 泳ぐ = to swim; 遊ぶ = to play, to hang out, have fun
 mixed: 温める (あたためる) to heat (something) up: You 温める the soup; then you drink it, and you 温まる.
 not 温め: That is heating something up. Here you are the one who gets warm, so 温まる.
 
@@ -472,7 +472,7 @@ wrong: 尊敬 = respect, esteem; 案内 = guidance, leading (the way); 無視 = 
 hook: The left of 漏 is water, and 雨 (あめ), rain, sits under a roof: もれる, it leaks.
 shown 4: [漏れ]たらどうするんだろう？ | What if it leaks?
 asked 8: 秘密が[漏れた]。 | forms: 漏らした、増えた、消えた
-wrong readings: ぬれる、たれる、ろれる
+wrong readings: ぬれる、たれる、こぼれる
 wrong: 漏らす = to let (something) leak; 増える = to increase, to multiply; 消える = to disappear, to go out (of a light)
 mixed: 漏らす (もらす) to let (something) leak: A secret 漏れる, and the one who 漏らす it is in trouble.
 mixed: こぼれる (こぼれる) to spill: Tea こぼれる over the rim of a cup; it 漏れる through a crack.
@@ -544,7 +544,7 @@ asked 8: ＯＫ！今日は[もういい]よ。 | forms: もう遅い、まだ�
 wrong: もう遅い = it's too late; まだ早い = it's too early; まだだめ = not yet, you can't
 
 ## スカイ (スカイ): sky
-shown 2: [スカイ]の方がいいですね | Sky would be better.
+shown 1: ブルー[スカイ]スポーツ店は毎週木曜日がお休みです。 | Blue Sky Sport is closed every Thursday.
 asked: null
 wrong: 海 = sea, ocean; 山 = mountain, hill; 雲 = cloud
 
@@ -630,7 +630,7 @@ wrong: 歌 = song, singing; 曲 = song, piece of music; 声 = voice
 ## ざ (ざ): the (for effect)
 shown 4: [ザ]・犬って感じが好きです | I love how they're so quintessentially dog.
 asked: null
-wrong: で = at, in, by, with; も = mourning; の = indicates possessive
+wrong: で = at, in, by, with; も = too, also; の = indicates possessive
 
 ## 精神的 (せいしんてき): mental, spiritual
 hook: 精神 (せいしん) is the mind, and 的 (てき) turns it into mental.
@@ -751,7 +751,7 @@ wrong: 返事 = reply, answer; 説明 = explanation, exposition; 許可 = permis
 
 ## 睨む (にらむ): to glare at, to scowl at
 hook: The left half is an eye, 目 (め), and it is not a friendly one: 睨む (にらむ), to glare.
-shown 8: 彼は私を[にらん]だ。 | He stared at me.
+shown 4: 涙を流しながら、僕を本気で[睨み]続ける。 | Even as she shed them, she kept glaring at me in earnest.
 asked 2: 騒いでいたのでバスの運転手はこちらを[睨んだ]。 | forms: 振り返った、呼んだ、笑った
 wrong readings: のぞむ、にくむ、くやむ
 wrong: 振り返る = to turn one's head; 呼ぶ = to call, to call over, invite; 笑う = to laugh, to smile
@@ -791,12 +791,12 @@ wrong: 毎朝 = every morning; 今晩 = tonight, this evening; 毎日 = every da
 ## 贈る (おくる): to give (as a gift)
 hook: 贈る (おくる) has a shell in it, 貝 (かい), once money: a gift. 送る (おくる) has a road: it is only sent.
 shown 3: 彼の誕生日にプレゼントを[贈り]たいんです。 | I would like to give him a present for his birthday.
-asked 5: 私はお母さんに植物を[贈り]たい。 | forms: 送り、見せ、返し
+asked 5: 私はお母さんに植物を[贈り]たい。 | forms: もらい、見せ、返し
 wrong readings: くばる、ゆずる、おごる
-wrong: 送る = to send; 見せる = to show; 返す = to give back, return
+wrong: もらう = to get, receive; 見せる = to show; 返す = to give back, return
 mixed: 送る (おくる) to send: Same sound. 送る moves a thing from here to there: a parcel, a mail. 贈る gives it as a present.
 mixed: あげる (あげる) to give: あげる is the everyday word, for a sweet or a pen. 贈る is a real present, given with some ceremony.
-not 送り: That sends Mom a plant. Giving it as a present is 贈る, with the other kanji.
+not もらい: That wants a plant from Mom. Here she is the one who gets it.
 
 ## 処分 (しょぶん): throwing away; getting rid of
 hook: 処理 (しょり) deals with a thing; 処分 (しょぶん) deals with it for good: out it goes.
@@ -885,8 +885,8 @@ wrong: 飲み物 = drink, beverage; 果物 = fruit; 野菜 = vegetable
 
 ## 世間 (せけん): the public; society; the world
 hook: 世 (せ) as in 世界 (せかい), the world, and 間 (けん) between: 世間 (せけん), the people all around and what they will say.
-shown 1: 彼は[世間]知らずだ。 | He is ignorant of the world.
-asked 4: 彼は[世間]をあっといわせた。 | forms: 家族、警察、若者
+shown 4: 彼は[世間]をあっといわせた。 | He took the public by surprise.
+asked 5: ニクソンは[世間]から忘れられた。 | forms: 家族、警察、若者
 wrong readings: せいけん、せかん、せいかん
 wrong: 家族 = family; 警察 = police; 若者 = young person, youngster
 
@@ -1054,7 +1054,7 @@ wrong: 比べる = to compare, to make a comparison; 間違える = to mistake (
 hook: Alone it is 力 (ちから). At the end of a word it is 力 (りょく), as in 体力 (たいりょく), stamina.
 shown 1: 機械[力]が肉体労働にとって代わった。 | Mechanical power took the place of manual labor.
 asked 2: 俺の改善[力]は各所で評価されたものだ。 | forms: 案、点、法
-wrong readings: りく、りゅく、ろく
+wrong readings: りく、ろく、りょう
 wrong: 案 = plan; proposal; 点 = point; 法 = method
 
 ## 支払い (しはらい): payment
@@ -1084,9 +1084,9 @@ mixed: 演奏 (えんそう) musical performance: 演奏 (えんそう) is playi
 ## 最低 (さいてい): at least; lowest; minimum
 hook: 最 (さい) most plus 低い (ひくい) low: 最低 (さいてい), the lowest. Said of a person: you're the worst!
 shown 2: 毎日[最低]１時間はフランス語を勉強している。 | I study French at least an hour every day.
-asked 8: 費用は[最低]一万円です。 | forms: 最高、ちょうど、大体
+asked 7: 私は[最低]２マイルは歩ける。 | forms: あと、まだ、毎日
 wrong readings: さいそこ、さいし、さいひく
-wrong: 最高 = at most; highest; ちょうど = exactly, just, just right; 大体 = mostly, roughly
+wrong: あと = another, more; まだ = still; 毎日 = every day
 mixed: 最悪 (さいあく) the worst: 最悪 (さいあく) is the worst that can happen. 最低 is the lowest there is, so with a number it is at least.
 
 ## アップ (アップ): increase; going up
@@ -1395,7 +1395,7 @@ wrong: 階段 = stairs, stairway; 入口 = entrance, entry; 廊下 = corridor, h
 ## 最終的 (さいしゅうてき): final; (with に) in the end
 hook: 最後 (さいご), the last, and 終わり (おわり), the end, give a kanji each: 最終的 (さいしゅうてき), final.
 shown 5: [最終的]に2人だけが残った。 | In the end only 2 people remained.
-asked 1: この決定は[最終的]だ。 | forms: 理想的、一時的、感情的
+asked 3: その決定は[最終的]なものではない。 | forms: 理想的、一時的、感情的
 wrong readings: さいしゅてき、さいじゅうてき、さいじゅてき
 wrong: 理想的 = ideal; 一時的 = temporary, transitory; 感情的 = emotional, sentimental
 mixed: 最終 (さいしゅう) last, final: 最終 (さいしゅう) is the last one of a row: 最終電車, the last train. 最終的 is how things stand once all is settled.
