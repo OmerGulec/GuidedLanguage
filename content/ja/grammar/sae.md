@@ -207,7 +207,7 @@ With のに, it's "if only":
 ## Notes
 
 1. さえも means the same as さえ, and it's stronger still: 名前さえも知らない.
-2. すら is an older word for the same "even", as in 名前すら知らない. You'll mostly meet it in books, and it doesn't go with ば.
+2. すら is a stronger and more written "even", and it doesn't go with ば.
 3. どころか in front of a sentence with さえ is "never mind": 走るどころか、立つことさえできない, never mind running, he can't even stand up.
 4. ただでさえ is a set phrase, "as it is": ただでさえ忙しいのに, when I'm busy enough as it is.
 5. さえ can also add one more thing on top of what's there already: 雨が降っている。風さえ吹いてきた, it's raining, and now there's even a wind.

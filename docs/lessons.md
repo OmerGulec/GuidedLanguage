@@ -416,7 +416,7 @@ checker each fetch the pages of their items for themselves, ask for every claim,
 | Group | Items | Done |
 |---|---|---|
 | 52 | de-aru, stem-joining, zu | 28 Dec |
-| 53 | sura, te-made, te-demo, made-mo-nai | |
+| 53 | sura, te-made, te-demo, made-mo-nai | 28 Dec |
 | 54 | to-wa-ie, nagara-mo, tsutsu, tsutsu-aru, ni-mo-kakawarazu | |
 | 55 | fuu-ni, to-itta, to-itta-tokoro, mama-ni | |
 | 56 | ge, ka-no-you-ni, to-bakari-ni, gotoku, gimi, meku | |
