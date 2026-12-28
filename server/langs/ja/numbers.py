@@ -63,9 +63,9 @@ IN_DIGITS = re.compile(r"\d+")
 AS_DIGITS = str.maketrans(DIGITS, "0123456789")
 # Numbers below this are written out in kanji; of others only the end is.
 WRITTEN_OUT = 100
-# No word: a long number, 〇〇, which stands for one left out, and a date, though 十月十日 is also
-# how long a child is carried.
-NO_WORD = re.compile(r"\d{3}|〇|月.+日")
+# No word: a long number, 〇〇, which stands for one left out, 一二, which is listed as twelve, and
+# a date, though 十月十日 is also how long a child is carried.
+NO_WORD = re.compile(rf"\d{{3}}|〇|^一[{DIGITS}]$|月.+日")
 
 # How many tokens a counter (人, 目) and a listed word (一, 挙手, 一, 投足) are looked for in.
 LONGEST_COUNTER, LONGEST_WORD = 2, 5
@@ -474,9 +474,11 @@ def _minutes(number: Number, before: Around, after: Around) -> Together | None:
     """分 is ふん in time, ぶん in 三分の一 and ぶ in tenths; 十分 is mostly "enough"."""
     name = NAMES[number.last]
     divides = _surface(after, 0) == "の" and len(after) > 1 and _is_number(after[1])
-    of_a_belly = _surface(before, -1) == "腹" and _surface(after, 0) == "目"
-    if divides or of_a_belly:
+    more_than_enough = number.text == "十二" and _surface(after, 0) == "の"
+    if divides or more_than_enough:
         return Together(name, "ぶん")
+    if _surface(before, -1) == "腹" and _surface(after, 0) == "目":
+        return Together("しち" if number.last == "七" else name, "ぶん")
     of_tenths = _surface(after, 0) == "の" and _surface(after, 1) in OF_TENTHS
     if _surface(before, -1) == "割" or _surface(after, 0) in IN_TENTHS or of_tenths:
         return Together(name, "ぶ")
