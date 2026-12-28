@@ -16,7 +16,7 @@ from pathlib import Path
 from langs.ja.alignment import divided, unvoiced
 from langs.ja.analyser import Lexicon
 from langs.ja.content import rows
-from langs.ja.tokens import NOUN, PREFIX, SUFFIX, Token
+from langs.ja.tokens import ADJECTIVE, NOUN, PREFIX, PRONOUN, SUFFIX, VERB, Token
 
 DIGITS = "〇一二三四五六七八九"
 TEN, HUNDRED, THOUSAND, TEN_THOUSAND = "十", "百", "千", "万"
@@ -72,7 +72,12 @@ LONGEST_COUNTER, LONGEST_WORD = 2, 5
 
 # What stands around ten minutes, where 十分 is not "enough".
 MINUTES_BEFORE = frozenset({"時", "約", "ほんの", "せいぜい", "わずか", "徒歩", "あと"})
-MINUTES_AFTER = frozenset({"後", "前", "ほど", "くらい", "ぐらい", "以内", "おき", "ごと", "も"})
+MINUTES_AFTER = frozenset(
+    {
+        *("後", "前", "過ぎ", "遅れ", "ほど", "程度", "くらい", "ぐらい", "近く", "以内", "足らず"),
+        *("おき", "ごと", "間隔", "ずつ", "も", "だけ", "しか", "どころ"),
+    }
+)
 # What stands around the length of a month, where 一月 is not January.
 LENGTH_BEFORE = frozenset({"もう", "まだ", "あと", "約", "ここ", "この", "つい", "ほんの", "丸"})
 LENGTH_AFTER = frozenset(
@@ -81,10 +86,21 @@ LENGTH_AFTER = frozenset(
         *("間", "違い", "余り", "あまり", "半", "足ら", "足らず"),
     }
 )
+# What takes minutes, right behind them: 十分かかる.
+TAKES_TIME = frozenset({"掛かる", "経つ", "遅れる"})
 # What is told in tenths, not minutes: 七分袖, 三分咲き.
 IN_TENTHS = frozenset({"袖", "丈", "咲き"})
 # Before these 一足 is a step and not a pair of shoes.
-STEP_AHEAD = frozenset({"先", "お先", "早く", "遅れ"})
+STEP_AHEAD = frozenset({"先", "お先", "早い", "早く", "遅れ"})
+# Behind these 一行 is a line and not a party.
+LINE_AFTER = frozenset({"おき", "ごと", "ずつ", "目"})
+# With these behind it 何時 is いつ: 何時も, 何時でも, 何時までも, 何時の間にか.
+WHENEVER = (
+    *(("も",), ("でも",), ("で", "も"), ("だって",), ("だ", "って")),
+    *(("まで", "も"), ("の", "間")),
+)
+# What is asked with 何時か in 何時か分かりますか, which elsewhere is いつか.
+ASKED = frozenset({"分かる", "知る", "存知", "教える", "聞く"})
 
 
 @dataclass(frozen=True, slots=True)
@@ -189,7 +205,7 @@ def heard_together(
     tokens: Sequence[Token], counters: Counters, lexicon: Lexicon
 ) -> dict[int, Heard]:
     """How the tokens in and around the numbers of a text are read, by where each starts."""
-    if not any(map(_is_number, tokens)):
+    if not any(_is_number(token) or token.surface in _SETTLED_WHOLE for token in tokens):
         return {}
 
     beside: dict[int, Heard] = {}
@@ -215,17 +231,21 @@ def heard_together(
 
 def _end_of_number(tokens: Sequence[Token], start: int) -> int:
     end = start
-    while (
-        end < len(tokens)
-        and _is_number(tokens[end])
-        and (end == start or tokens[end - 1].end == tokens[end].start)
-    ):
+    while end < len(tokens) and _is_number(tokens[end]):
+        before = tokens[end - 1]
+        # The 何 of 何一つ begins no number, as that of 何十 does.
+        apart = before.end < tokens[end].start or before.part_of_speech == PRONOUN
+        if end > start and apart:
+            break
         end += 1
     return end
 
 
 def _is_number(token: Token) -> bool:
-    return token.is_number or _plain(token.surface).isdecimal()
+    """Whether a token is a number, also where the analyser takes 何 for a pronoun and 万 for an old
+    word (よろず)."""
+    is_written_so = token.surface in (WHAT, TEN_THOUSAND) or _plain(token.surface).isdecimal()
+    return token.is_number or is_written_so
 
 
 def _plain(text: str) -> str:
@@ -237,7 +257,7 @@ def _counted(tokens: Sequence[Token], start: int, end: int, counters: Counters) 
     """The number between two places and what it counts; nothing where that is not known."""
     number = _number(tokens, start, end)
     if number is None:
-        return []
+        return _whole(tokens, start) if start == end else []
 
     run = tokens[start:end]
     said = _said(run, counters)
@@ -245,6 +265,8 @@ def _counted(tokens: Sequence[Token], start: int, end: int, counters: Counters) 
         counted = tokens[end : end + size]
         joined = all(token.conjugation == UNINFLECTED for token in counted[1:])
         if len(counted) < size or not joined or not _is_unbroken([run[-1], *counted]):
+            continue
+        if number.text == WHAT and counted[0].part_of_speech == VERB:
             continue
         written = _plain("".join(token.surface for token in counted))
         settle, counter = _SETTLED.get(written), counters.get(written)
@@ -258,6 +280,13 @@ def _counted(tokens: Sequence[Token], start: int, end: int, counters: Counters) 
     if number.text == WHAT and _is_unbroken([*run, *asked]):
         return [Heard("なに")] if asked and asked[0].part_of_speech == NOUN else []
     return [] if len(run) == 1 else list(map(Heard, said))
+
+
+def _whole(tokens: Sequence[Token], at: int) -> list[Heard]:
+    """A number and what it counts that the analyser takes for one word, read otherwise."""
+    settle = _SETTLED_WHOLE.get(tokens[at].surface)
+    kana = settle and settle(tokens[:at], tokens[at + 1 :])
+    return [Heard(kana)] if kana else []
 
 
 def _is_unbroken(tokens: Sequence[Token]) -> bool:
@@ -387,7 +416,12 @@ def _listed(
             continue
         # 1人暮らし shows ひと over its 1, since its 人 is り.
         changed = [unvoiced(k) != unvoiced(a) for k, a in zip(kana, alone, strict=False)]
-        return [Heard(k, shown) for k, shown in zip(kana, [*changed[1:], False], strict=True)]
+        return [
+            Heard(k, _is_number(token) and (heard.over_digits or changed_behind))
+            for token, k, heard, changed_behind in zip(
+                tokens[start:stop], kana, counted[: len(kana)], [*changed[1:], False], strict=True
+            )
+        ]
     return []
 
 
@@ -400,7 +434,11 @@ def _continues_word(tokens: Sequence[Token], at: int) -> bool:
 
 def _reading_of_word(parts: Sequence[Token], lexicon: Lexicon) -> str | None:
     holds_number = any(map(_is_number, parts[:-1])) and parts[0].surface != WHAT
-    are_words = all(token.is_word and token.conjugation == UNINFLECTED for token in parts)
+    # The か of 一か八か, too, though it is no word.
+    are_words = all(
+        (token.is_word or token.surface == "か") and token.conjugation == UNINFLECTED
+        for token in parts
+    )
     written = _plain("".join(token.surface for token in parts))
     if not (holds_number and are_words and _is_unbroken(parts)) or NO_WORD.search(written):
         return None
@@ -424,10 +462,17 @@ def _minutes(number: Number, before: Around, after: Around) -> Together | None:
         return Together(name, "ぶん")
     if _surface(before, -1) == "割" or _surface(after, 0) in IN_TENTHS:
         return Together(name, "ぶ")
-    timed = _surface(before, -1) in MINUTES_BEFORE or _surface(after, 0) in MINUTES_AFTER
-    if number.text == TEN and not timed:
+    if number.text == TEN and not _is_timed(before, after):
         return Together(name, "ぶん")
     return None
+
+
+def _is_timed(before: Around, after: Around) -> bool:
+    return (
+        _surface(before, -1) in MINUTES_BEFORE
+        or _surface(after, 0) in MINUTES_AFTER
+        or any(token.lemma in TAKES_TIME for token in after[:1])
+    )
 
 
 def _in_time(number: Number, before: Around, after: Around) -> Together | None:
@@ -458,6 +503,12 @@ MANY = frozenset({"多", "多数"})
 SIDES = Counter("たい", "たい", {}, loanword=False)
 
 
+def _twenty(number: Number, before: Around, after: Around) -> Together | None:
+    """二十歳 is はたち; 20歳 is as often にじゅっさい, where 歳 reads the same as elsewhere."""
+    is_twenty = number.text == "二十" and number.whole
+    return Together("はた", "ち", from_start=True) if is_twenty else None
+
+
 def _against(number: Number, before: Around, after: Around) -> Together | None:
     """対 stands between the two sides of a score (三対一) or counts pairs (三対の翼)."""
     has_sides = bool(after) and (_is_number(after[0]) or after[0].surface in MANY)
@@ -476,6 +527,18 @@ def _coin(number: Number, before: Around, after: Around) -> Together | None:
     return Together("いち", "もん") if number.is_just("一") and coin else None
 
 
+def _whenever(number: Number, before: Around, after: Around) -> Together | None:
+    """何時 in 何時の間にか, where the analyser has two words for it."""
+    is_when = number.text == WHAT and _surface(before, -1) != "いつ" and _is_whenever(after)
+    return Together("い", "つ", from_start=True) if is_when else None
+
+
+def _taste(number: Number, before: Around, after: Around) -> Together | None:
+    """何口 asks how hot a curry is (甘口), and in 何口か and 何口も counts mouthfuls."""
+    asks = number.text == WHAT and _surface(after, 0) not in ("か", "も")
+    return Together("なに", "くち") if asks else None
+
+
 def _persons(number: Number, before: Around, after: Around) -> Together | None:
     """方 counts people politely in お二方."""
     if _surface(before, -1) not in ("お", "御"):
@@ -491,8 +554,73 @@ _SETTLED: Mapping[str, Callable[[Number, Around, Around], Together | None]] = {
     "分間": _in_time,
     "月": _month,
     "日": _date,
+    "時": _whenever,
+    "歳": _twenty,
     "対": _against,
     "足": _step,
     "文": _coin,
+    "口": _taste,
     "方": _persons,
+}
+
+
+def _ten_minutes(before: Around, after: Around) -> str | None:
+    return "じゅっぷん" if _is_timed(before, after) else None
+
+
+def _what_time(before: Around, after: Around) -> str:
+    """何時 is なんじ, and いつ in set phrases and right before a verb (何時来ても)."""
+    if _surface(before, -1) == "いつ":
+        return "なんどき"
+    someday = _surface(after, 0) == "か" and not any(token.lemma in ASKED for token in after[1:3])
+    at_all = bool(after) and after[0].part_of_speech == VERB
+    return "いつ" if _is_whenever(after) or someday or at_all else "なんじ"
+
+
+def _is_whenever(after: Around) -> bool:
+    behind = tuple(token.surface for token in after[:2])
+    return any(behind[: len(phrase)] == phrase for phrase in WHENEVER)
+
+
+def _what_minute(before: Around, after: Around) -> str:
+    """何分 is なんぷん, and なにぶん where it says "after all" (何分古いし)."""
+    after_all = _surface(after, 0) == "、" or (
+        bool(after) and after[0].part_of_speech in (ADJECTIVE, PRONOUN)
+    )
+    return "なにぶん" if after_all else "なんぷん"
+
+
+def _pair_or_step(before: Around, after: Around) -> str:
+    return "ひとあし" if _surface(after, 0) in STEP_AHEAD else "いっそく"
+
+
+def _line_or_party(before: Around, after: Around) -> str:
+    """一行 is a party of people, and a line where it is counted (一行おき) or a noun follows."""
+    is_line = _surface(after, 0) in LINE_AFTER or (bool(after) and after[0].part_of_speech == NOUN)
+    return "いちぎょう" if is_line else "いっこう"
+
+
+def _season(before: Around, after: Around) -> str:
+    """一期 is a season on television, but for 一期一会."""
+    return "いちご" if _surface(after, 0) == "一会" else "いっき"
+
+
+def _always(kana: str) -> Callable[[Around, Around], str]:
+    return lambda before, after: kana
+
+
+# The numbers that the analyser takes for one word with what they count, some of them for names.
+_SETTLED_WHOLE: Mapping[str, Callable[[Around, Around], str | None]] = {
+    "十分": _ten_minutes,
+    "何時": _what_time,
+    "何時ごろ": _always("なんじごろ"),
+    "何時頃": _always("なんじごろ"),
+    "何分": _what_minute,
+    "何人": _always("なんにん"),
+    "一足": _pair_or_step,
+    "一行": _line_or_party,
+    "一期": _season,
+    "一房": _always("ひとふさ"),
+    "三本": _always("さんぼん"),
+    "二色": _always("にしょく"),
 }
