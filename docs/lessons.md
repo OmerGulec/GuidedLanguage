@@ -462,6 +462,20 @@ Settled in it, groups 56 to 59:
 - ことなく is ないで for books, and sounds odd on small daily things. なしで is the everyday one, なしに is for what you ought to do first. がなくて is the reason, なしで only how.
 - なくて済む says you were spared it, なくてもいい that you may leave it out. なくはない and なくもない mean about the same, and ないことはない nearly the same. もしない is a complaint, はしない a vow or a certainty.
 
+Settled in it, groups 60 to 63:
+
+- のみ is for signs, forms, rules and grand talk, and だけ for people. After a verb it's "nothing left but to". でのみ is "only there", のみで "with nothing but that".
+- にすぎない is calm ("don't make too much of it"), でしかない annoyed or let down, and modest about your own guess. An amount or a verb takes にすぎない. In chats 感動でしかない is a feeling and nothing else, and it can be good.
+- に限る is your own taste, に越したことはない plain sense that leaves other ways open, ほうがいい advice. に限って is for the wrong day, or for the person who never would. に限らず takes in the whole lot, だけでなく adds one more.
+- ようが and ようと say that you've made up your mind, が more bluntly than と. For one thing you did that didn't help it's ても. とも is ても in books, and 少なくとも and 遅くとも are words that people say.
+- たって is ても among friends: no use, or don't care. たところで has given up on it, so no request follows; the other たところで, "just when", has a second half where something happens. にせよ is stiffer than にしろ, and どっちにしろ is what people say.
+- For two things close together: と同時に only says when, and is the only one for your own decision, a plan or a request; 途端に is sudden; と思ったら feels quick, even if it took weeks; なり is one person, somebody else, in stories.
+- と思ったら is also a wrong guess (with か) and "no wonder" (without). のかと思うと is the thought of it, a feeling.
+- ぶり is how long it's been without, 間 how long it went on, 後 how long until. あげく ends badly, 末に any way, and てから only says which comes first.
+- てみせる is a promise to somebody who doubts you, or doing it for somebody to see. てみる leaves room for it to go wrong, つもりだ is a plan, てやる is angry.
+- まい is "I won't" about yourself and "surely not" about the rest, for books and old men; じゃあるまいし is the part that people say. ようじゃないか leads a group along or takes up a challenge.
+- に決まっている is said aloud and can sound as if they were silly to ask, に違いない is a calm feeling. With 決まった or ことに it's "has been fixed".
+
 The app shows new lessons only once the pack is built again.
 
 The checkers also saw sentences the pack counted as certain for the wrong use, so that a study page would show them beside another
