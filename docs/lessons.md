@@ -426,7 +426,7 @@ checker each fetch the pages of their items for themselves, ask for every claim,
 | 60 | nomi, de-shika-nai, ni-suginai, ni-kagiru, ni-koshita | 28 Dec |
 | 61 | you-ga, tomo, tatte, ta-tokoro-de, ni-seyo | 28 Dec |
 | 62 | to-douji-ni, to-omottara, nari-instant, buri, ageku | 28 Dec |
-| 63 | te-miseru, mai, you-dewa-nai-ka, ni-kimatteiru | |
+| 63 | te-miseru, mai, you-dewa-nai-ka, ni-kimatteiru | 28 Dec |
 | 64 | yagaru, makuru, nuku, ttara, darou-ni | |
 | 65 | dake-ni, mono-dakara, no-koto-dakara, koto-dashi, yue, koto-ni | |
 | 66 | wa-mochiron, wa-tomokaku, ue-ni, ue-de, yara, no-yara | |

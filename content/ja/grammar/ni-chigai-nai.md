@@ -140,7 +140,7 @@ With a "not" in front of に違いない, you're sure that it isn't so. はず�
 ## Notes
 
 1. に相違ない (にそういない) means the same, and it's stiffer. You'll find it in formal writing.
-2. に決まっている (にきまっている) is "of course it is". It's for talking, and it sounds as if anybody could see it: 母は怒るに決まっている, of course my mother will be angry.
+2. に決まっている (にきまっている) is "of course it is", and it's for talking.
 3. In formal writing there can be である after a noun or a na-adjective: 病気であるに違いない.
 4. 違いない can be a whole answer, when you agree with somebody: "no doubt about it".
 
