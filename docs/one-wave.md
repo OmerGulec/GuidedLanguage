@@ -15,7 +15,8 @@ Open the chat on `F:\Projects`, on the PC the stick is in.
 Exactly one, the first that applies. The owner wants the review done in a chat of its own, never in the one that translated, so a job is either a review or a translation.
 
 1. **`status` shows batches to review:** review them, up to 20, and keep them: steps 3 and 4 of the prompt in `translations.md`, no new translations. The chat starts the reviewers itself, one for three batches. Use the prompt's own words about sexual texts and widen them no further.
-2. **Otherwise:** the next 20 batches of the chosen texts to translate, in number order (`translations.md`, The chosen texts; `cut chosen` once, if `status` shows none from 6001): steps 1 and 2 of the prompt, then stop. A wave is fiction or chats, never both. Leave the batches for the next chat to review.
+2. **Otherwise:** the next 20 batches `status` shows to translate, in number order: steps 1 and 2 of the prompt, then stop. A wave is fiction or chats, never both. Leave the batches for the next chat to review.
+3. **If it shows none,** as since 29 December 2026, when the chosen texts were done: report that and end. More needs a new cut, which the owner asks for: `cut vn scp` for stories and scenes, `cut rpc mpc` for chats.
 
 A batch `status` shows to check or to keep is finished from that step first.
 Texts in `left-out.txt` stay out. Don't build the pack, or run any other `cut`, unless the owner asks in this chat.
@@ -29,9 +30,9 @@ Texts in `left-out.txt` stay out. Don't build the pack, or run any other `cut`, 
 
 If a usage limit cuts the job short, leave the files as they are, delete `running.txt` if you can, and report. The next chat goes on from `status`.
 
-## What to paste to translate the chosen texts
+## The message that ran the chosen texts
 
-All 68 batches in one chat, wave after wave, as the owner runs it. By the figures in `translations.md` a 5-hour window holds about 97 batches up to 90% on a Team plan (0.92 of a point each) and 76 on Pro (1.17), so all of them take about 63 or 80 points of one window and 11 of the week: start with the window nearly unused. The pack may be built before or after; the app shows this English only from a build made after it, so one build after the run is enough. Don't start it while a build is running, since it pulls.
+**Done on 29 December 2026,** all 68 batches in one chat, with 95% in place of the 90% in point 5, by the owner's word: 59 points of a Team plan's window and 10 of the week. Kept as the pattern for the next run, wave after wave in one chat: for that, put the cut the owner wants in point 3, the numbers it gives in points 3 and 4, and take out what speaks of the chosen texts. By the figures in `translations.md` a 5-hour window holds about 97 batches up to 90% on a Team plan (0.92 of a point each) and 76 on Pro (1.17). The app shows new English only from a pack built after it. Don't start a run while a build is running, since it pulls.
 
 > Translate the chosen texts of GuidedLanguage, wave after wave in this chat, until they are done or a limit below is near.
 >
