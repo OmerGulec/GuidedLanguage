@@ -235,7 +235,8 @@ class Lexicon:
         """How a token is read where it stands, with the analyser's unusual readings replaced
         where the word is in its dictionary form (私 is わたし, not わたくし)."""
         usual = self._readings.get((token.lemma, token.reading))
-        return usual if usual is not None and token.surface == token.base else token.surface_reading
+        is_plain = token.surface == token.base and not token.is_potential
+        return usual if usual is not None and is_plain else token.surface_reading
 
     def listed_reading(self, written: str) -> str | None:
         """How the dictionary first reads the commonest word written so."""

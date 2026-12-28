@@ -49,6 +49,8 @@ def test_a_compound_is_read_as_the_dictionary_lists_it(
 def test_the_readings_table_overrides_the_analyser(analyser: Analyser, lexicon: Lexicon) -> None:
     assert read(analyser, lexicon, "私は行く。")["私"].kana == "わたし"
     assert read(analyser, lexicon, "私達は行く。")["私達"].kana == "わたしたち"
+    assert read(analyser, lexicon, "と言うか。")["言"].kana == "い"
+    assert read(analyser, lexicon, "相手にも言える事だ。")["言"].kana == "い"
 
 
 def test_a_name_has_a_reading_and_no_word(analyser: Analyser, lexicon: Lexicon) -> None:

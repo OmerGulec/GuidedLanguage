@@ -269,6 +269,7 @@ The readings printed over numbers were wrong for the same reason, and were mende
 - **A longer word with a number in it** is read as JMdict lists it: 四天王, 一日中, 三日坊主.
 - **The words around settle** what has two readings, a rule for each in `langs/ja/number_contexts.py`: 十分 (ten minutes, enough), 一日, 一月, 何時 (なんじ, いつ), 対, 一足, 一行. Without a sign, 一日 is いちにち, 一月 いちがつ and 十分 じゅうぶん. Where two are right, the usual one stands: さんがい, しちじ, じゅっぷん, and はたち for 二十歳, as the counters lesson teaches.
 - **何** is なん before だ, で, と, の, て and な. Its entry lists only なに, so 何の stood as なにの.
+- **言う** is いう, no longer ゆう, which the analyser gives behind some words (`content/ja/readings.tsv`): 1,833 places on the pack of 28 December, and 42 in the lessons. ゆう in kana and 結う are as they were.
 - **Over digits** a reading is printed only where number and counter are one word: 2[ふつ]日[か].
 - **`content/ja/reading-checks.tsv`** holds a sentence for each case; the pack build fails when one is printed otherwise.
 
