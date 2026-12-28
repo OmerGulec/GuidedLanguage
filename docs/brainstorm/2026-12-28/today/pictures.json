@@ -1,0 +1,10 @@
+{
+	"1 Today on a laptop, a full day": [["full-laptop", 0]],
+	"2 On a phone, a full day, 200 pressed, the day done, day three": [["full", 0], ["reviews", 0], ["finished", 0], ["beginner", 0]],
+	"3 The day done, and what was missed": [["finished-laptop", 0]],
+	"4 Adding a word you met somewhere": [["sentence", 0], ["chosen", 0], ["asked", 0], ["answered", 0]],
+	"5 More of the lists on a phone": [["full", 640], ["missed", 0], ["added", 0]],
+	"6 Reviews opened on a laptop": [["reviews-laptop", 0]],
+	"7 Adding a word on a laptop": [["chosen-laptop", 0]],
+	"8 Cards done, reading next": [["after-reviews", 0]]
+}
