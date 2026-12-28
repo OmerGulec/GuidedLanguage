@@ -175,7 +175,7 @@ In front of いい you need the で of このままでいいです. When まま 
 ## Notes
 
 1. When people chat, まま can turn into まんま: そのまんまでいいよ, it's fine as it is.
-2. ままに after a noun can also mean that you go along with something: 思いのままに書く, write just as you like. You'll sometimes see ままに where まま would do, too.
+2. ままに has a use of its own, as in 言われるままに, just as you're told.
 
 ## Further reading
 

@@ -418,7 +418,7 @@ checker each fetch the pages of their items for themselves, ask for every claim,
 | 52 | de-aru, stem-joining, zu | 28 Dec |
 | 53 | sura, te-made, te-demo, made-mo-nai | 28 Dec |
 | 54 | to-wa-ie, nagara-mo, tsutsu, tsutsu-aru, ni-mo-kakawarazu | 28 Dec |
-| 55 | fuu-ni, to-itta, to-itta-tokoro, mama-ni | |
+| 55 | fuu-ni, to-itta, to-itta-tokoro, mama-ni | 28 Dec |
 | 56 | ge, ka-no-you-ni, to-bakari-ni, gotoku, gimi, meku | |
 | 57 | uru, you-ga-nai, kaneru, kanenai, gatai, te-wa-irarenai | |
 | 58 | to-naru-to, kara-mireba, kara-shite, nari-ni, taru | |
