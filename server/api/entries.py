@@ -17,7 +17,7 @@ from langs.ja.lookup import Lookup
 from store.paths import GRAMMAR_RULES, SEED_ORDER
 from store.texts import read_page
 
-# The words the course teaches (001).
+# The most common words, all of which the course teaches (001).
 COURSE_WORDS = 5000
 # Of a word without a page, how many of its main meaning's glosses a line shows.
 GLOSSES_LISTED = 2
@@ -168,8 +168,12 @@ class Shelf:
         return self.grammar_row(item) if item in self.index.grammar else self.word_row(item)
 
     def words(self) -> list[str]:
-        """The course's words, and those learned or chosen past them, the most common first."""
-        course = [id for id, place in self.index.place.items() if place <= COURSE_WORDS]
+        """The course's words, which are the most common and any other with a page, and those
+        learned or chosen past them; the most common first."""
+        pages = self.library.word_pages.by_word
+        course = [
+            id for id, place in self.index.place.items() if place <= COURSE_WORDS or id in pages
+        ]
         standings = self.standings
         past = {*standings.learned, *standings.state.chosen} - set(course)
         return [

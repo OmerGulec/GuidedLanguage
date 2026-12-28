@@ -1,0 +1,5 @@
+{"kanji": {}, "words": [
+{"word": "いわば", "fault": "the hook ends on the asked sentence (He is, いわば, an Edison) and gives the gap away; the sentence shown has no picture in it, against the line under mixed, and doesn't show the meaning", "hook": "言う (いう), say, with an old 'if': いわば, if I may put it like that.", "shown": 7},
+{"word": "繋げる", "fault": "the sentence shown and the one asked are nearly the same (テレビにつなげてます, モニターにつなげてます), and 'them' in the asked English stands for nothing", "shown": 1, "asked": 6, "answer": "つなげてます", "wrong": ["映す", "貼る", "近づける"], "forms": ["映してます", "貼ってます", "近づけてます"]},
+{"word": "受付", "fault": "付ける is to attach; 'to put down' reads as setting something down", "hook": "受ける (うける) is to receive, 付ける (つける) to attach: at the 受付 (うけつけ) they receive you and stick a name tag on you."}
+]}

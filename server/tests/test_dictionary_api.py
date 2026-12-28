@@ -26,7 +26,7 @@ from api.dictionary import (
 )
 from api.entries import GrammarRow, WordRow, sections
 from api.standing import Back, Coming
-from api.word_pages import WordPages, read_word_pages
+from api.word_pages import NO_WORD_PAGES, WordPages, read_word_pages
 from langs.ja.content import Section
 from tests.dev import EMAIL, PASSWORD, learner_database
 from tests.packs import FIXTURE
@@ -267,13 +267,22 @@ def test_looking_changes_nothing_of_the_days_work(importer: TestClient) -> None:
     assert plans(importer) == before
 
 
-def test_the_course_is_its_most_common_words(
-    beginner: TestClient, monkeypatch: pytest.MonkeyPatch
+def test_the_course_is_its_most_common_words_and_all_that_have_a_page(
+    folder: Path, pages: WordPages, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    counts = overview(beginner).words
+    def listed(client: TestClient) -> set[str]:
+        return {row.id for part in words(client).parts for row in part.rows}
+
+    without_pages = client_of("third-day", folder, NO_WORD_PAGES)
+    all_words = listed(without_pages)
     monkeypatch.setattr("api.entries.COURSE_WORDS", 100)
+    counts = overview(without_pages).words
     learned = counts.held + counts.fading + counts.missed
-    assert 100 - learned <= overview(beginner).words.coming < 100
+    assert 100 - learned <= counts.coming < 100
+
+    with_page = all_words & pages.by_word.keys()
+    common = listed(without_pages)
+    assert listed(client_of("third-day", folder, pages)) == common | with_page > common
 
 
 def test_a_form_is_found_by_what_it_is_made_of(importer: TestClient) -> None:
@@ -398,8 +407,9 @@ def test_a_lesson_shows_what_it_builds_on_and_the_uses_of_its_form_that_were_met
 
 
 def test_a_word_chosen_past_the_course_is_listed(
-    beginner: TestClient, monkeypatch: pytest.MonkeyPatch
+    folder: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    beginner = client_of("third-day", folder, NO_WORD_PAGES)
     before = ids(row for part in words(beginner, "coming").parts for row in part.rows)
     found = (item(beginner, id) for id in reversed(before))
     chosen = next(f for f in found if isinstance(f, WordItem) and f.unmet == "learnable")

@@ -8,7 +8,7 @@ Status: built on 27 December 2026, on the owner's yes that day ("If you want to 
 
 1. **The front:** a search box and one table, Words beside Grammar. Learned, and of it Known ○, Fading △ and Missed last time ×; then To come. Every number opens its list, and the names of the columns open everything. The table reads the same with ten words as with 1,400. Under it, what is missed most, once anything was missed three of its last ten times.
 2. **Grammar:** all of it in the order it is taught, in its sections, with "lesson next" on the lessons that come up next. On a phone only the section with those starts open. While lessons wait for grammar the learner brought along, a line above every list that holds some says so as it is: it came with them, they have not had its lessons yet, and Lessons brings them, three a day. The front says how many such points there are, and the page of one says so before anything of its answers.
-3. **Words:** the most common first, in parts: 500, 1,000, 2,000, 5,000 and, for words met or chosen past the course's 5,000, a last one. Fading starts each part with those most likely forgotten. To come is in the order New brings them, words chosen first, the next day's marked.
+3. **Words:** the most common first, in parts: 500, 1,000, 2,000, 5,000 and a last one, for words past the 5,000 most common that have a page (28 December: the 639 of the N5 to N3 lists) or that the learner met or chose. Fading starts each part with those most likely forgotten. To come is in the order New brings them, words chosen first, the next day's marked.
 4. **Missed most:** the 50 items, words and grammar together, with the most misses among their last ten answers, the latest asked first among equals, so one that is learned leaves the list. A word's page counts the same ten: "Missed 6 of the last 10 times", or "3 of 7" before there are ten.
 5. **Search** as the learner types, in this order:
    - Japanese: a word or a form written or read exactly so; then what an inflected word is made of (手伝ってもらった is 手伝う, てもらう and た); then the words it is part of, such as those with one kanji. Where a form comes apart, the three are told from each other: した is a word read so (下), is made of する and た, and is part of 明日. Where kana fits more than one word, all of them stand together as what it is one of: かって is a form of 買う, 飼う or 勝つ. Nothing is said to come apart that does so only by chance (がくせい into 額 and せい), or that holds something not listed, such as a name.
@@ -31,7 +31,7 @@ The best of the cards for its first rung (`recognize` in any spelling, `sentence
 | Credited grammar whose lesson waits (014) | By its card or mark, "lesson next" on the next three | It came with the learner, and Lessons brings its lesson first |
 | Page or lesson seen, not asked yet | To come | Its question comes next |
 | Only cards this app never asks, such as typing | To come, as New brings it | New brings it |
-| Not met | To come, if among the 5,000 | New brings it, or Lessons, where grammar brought along builds on it; nothing, where no sentence shows it |
+| Not met | To come, if among the 5,000 or with a page | New brings it, or Lessons, where grammar brought along builds on it; nothing, where no sentence shows it |
 | Formation (11), which has no question | Known once its lesson has come up, or an import or a mark credits it | Nothing |
 | Nuance grammar (007) | By its own card, not by the value 1 it has in texts | As any other |
 | Background page (9 systems) | In the grammar list as "just to read", in no count | Nothing |
