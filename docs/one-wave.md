@@ -15,10 +15,10 @@ Open the chat on `F:\Projects`, on the PC the stick is in.
 Exactly one, the first that applies. The owner wants the review done in a chat of its own, never in the one that translated, so a job is either a review or a translation.
 
 1. **`status` shows batches to review:** review them, up to 20, and keep them: steps 3 and 4 of the prompt in `translations.md`, no new translations. The chat starts the reviewers itself, one for three batches. Use the prompt's own words about sexual texts and widen them no further.
-2. **Otherwise:** the next 20 batches of stories and scenes to translate, from 3235 on, in number order: steps 1 and 2 of the prompt, then stop. Leave the batches for the next chat to review. They are already sorted, easiest first.
+2. **Otherwise:** the next 20 batches of the chosen texts to translate, in number order (`translations.md`, The chosen texts; `cut chosen` once, if `status` shows none from 6001): steps 1 and 2 of the prompt, then stop. A wave is fiction or chats, never both. Leave the batches for the next chat to review.
 
 A batch `status` shows to check or to keep is finished from that step first.
-Stories come before chats (the owner, 27 December 2026): the chats, from 5067 on, wait until the stories are done or the owner asks for them. `status` goes on naming 3201, all of which is left out: pass over it. Texts in `left-out.txt` stay out. Don't build the pack, or run any other `cut`, unless the owner asks in this chat.
+Texts in `left-out.txt` stay out. Don't build the pack, or run any other `cut`, unless the owner asks in this chat.
 
 ## Ending
 
@@ -29,6 +29,20 @@ Stories come before chats (the owner, 27 December 2026): the chats, from 5067 on
 
 If a usage limit cuts the job short, leave the files as they are, delete `running.txt` if you can, and report. The next chat goes on from `status`.
 
-## What to paste into a new chat
+## What to paste to translate the chosen texts
+
+All 64 batches in one chat, wave after wave, as the owner runs it. By the figures in `translations.md` a 5-hour window holds about 97 batches up to 90% on a Team plan (0.92 of a point each) and 76 on Pro (1.17), so all of them take about 59 or 75 points of one window and 10 of the week. The pack may be built before or after; the app shows this English only from a build made after it, so one build after the run is enough. Don't start it while a build is running, since it pulls.
+
+> Translate the chosen texts of GuidedLanguage, wave after wave in this chat, until they are done or a limit below is near.
+>
+> 1. In F:\Projects\GuidedLanguage run `git pull --rebase`. Read docs/translations.md (The chosen texts, A run, Wave after wave in one chat) and docs/one-wave.md. Where they differ from this message, this message wins.
+> 2. Check `status`, `get_usage` and `git status`. If data/translating/running.txt exists, stop and tell me what it says. Otherwise write it. If `status` shows batches to check, review or keep, finish those first.
+> 3. From server/, run `pipeline.translating cut chosen`, once. Expect about 723 texts in batches 6001 to 6064, the first 11 fiction. If it names texts that are not in the sources here, go on without them. If `status` already shows batches from 6001, don't cut again: go on from the first one not begun. Run no other cut.
+> 4. First wave: the fiction batches, with fiction.md. Then the chats, 24 to 27 batches a wave, with instructions.md. Never mix the two in a wave. Each wave is translated, reviewed by agents other than its translators, kept and committed before the next one starts. Sexual texts are left out as the docs say.
+> 5. Before each wave read `get_usage`. Start only a wave that is sure to end under 90% of the 5-hour window and under 90% of the week, and make it smaller if that helps. When none fits, stop. Set no timer.
+> 6. At the end bring docs/translations.md, docs/one-wave.md and docs/status.md up to date, commit, `git pull --rebase`, push main, and delete running.txt. Don't build the pack.
+> 7. Report in a few lines: the last batch kept and the next one, texts left out by name, errors and minor faults corrected, and both usage figures.
+
+## What to paste into a new chat for one job
 
 > Run one translation job as GuidedLanguage/docs/one-wave.md says, then report and stop. Set no timer.
