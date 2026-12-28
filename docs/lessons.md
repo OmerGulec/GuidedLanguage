@@ -448,6 +448,20 @@ Settled in it, groups 52 to 55:
 - こんなに is how much, こんなふうに is how. After a noun "like" is のように. といった gives an example that is one of the things meant, のような may only be similar, という names one thing.
 - といったところだ sounds weighed up and hints at "no more than that". ままに says that you didn't decide it yourself, とおりに that it matches.
 
+Settled in it, groups 56 to 59:
+
+- げ is what shows from outside, so never about yourself, and そう is what people say. By itself よさげ is young people's slang, in 気持ちよさげ it isn't.
+- ように leaves open whether it's so, かのように says it isn't, and とばかりに is what somebody wants you to know, which can be true. というふうに is the quieter "as if to say". んばかりに is "as if about to".
+- ごとく and ごとき are for grand writing. お前ごとき without の looks down, 鬼のごとき with it compares. 気味 is a little and now, がち often, すぎる too much. じみた is a complaint, めいた isn't.
+- うる is what can happen at all, かもしれない a guess, かねない a worry, and none of them is for a skill. ようがない is "no way, whoever tries", 方がわからない "I don't know how".
+- かねる is a polite no, and かねない nearly its opposite. がたい is something in you that says no, にくい something in the way. 捨てがたい is "tempting too".
+- てはいられない is "can't go on like this", ないではいられない "can't help doing".
+- となると takes it as so, としたら only supposes it. Neither となると nor ともなると leads to a request or a plan, but となったら can. ともなると needs something high up or far along.
+- からすると is somebody's view, or a clue to go by; にとって is what a thing is to them. から言うと doesn't go on a person. からして is "even that, for a start", and からしても on a person goes back to their view.
+- なりに is what you can expect of somebody, so it's modest about yourself and rude about a boss. わりに is more or less than you'd expect. たる says what the name asks of somebody, である only what they are.
+- ことなく is ないで for books, and sounds odd on small daily things. なしで is the everyday one, なしに is for what you ought to do first. がなくて is the reason, なしで only how.
+- なくて済む says you were spared it, なくてもいい that you may leave it out. なくはない and なくもない mean about the same, and ないことはない nearly the same. もしない is a complaint, はしない a vow or a certainty.
+
 The app shows new lessons only once the pack is built again.
 
 The checkers also saw sentences the pack counted as certain for the wrong use, so that a study page would show them beside another
