@@ -420,7 +420,7 @@ checker each fetch the pages of their items for themselves, ask for every claim,
 | 54 | to-wa-ie, nagara-mo, tsutsu, tsutsu-aru, ni-mo-kakawarazu | 28 Dec |
 | 55 | fuu-ni, to-itta, to-itta-tokoro, mama-ni | 28 Dec |
 | 56 | ge, ka-no-you-ni, to-bakari-ni, gotoku, gimi, meku | 28 Dec |
-| 57 | uru, you-ga-nai, kaneru, kanenai, gatai, te-wa-irarenai | |
+| 57 | uru, you-ga-nai, kaneru, kanenai, gatai, te-wa-irarenai | 28 Dec |
 | 58 | to-naru-to, kara-mireba, kara-shite, nari-ni, taru | |
 | 59 | koto-naku, nashi, zu-ni-sumu, naku-wa-nai, mo-shinai | |
 | 60 | nomi, de-shika-nai, ni-suginai, ni-kagiru, ni-koshita | |

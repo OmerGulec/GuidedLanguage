@@ -232,7 +232,7 @@ Choose one or the other. 泳げることができる says "can" twice, and it's 
 ## Notes
 
 1. なかなか with "can't" says that you're trying and it isn't working: なかなか寝られない, I just can't get to sleep.
-2. "Impossible" or "no way" is ありえない. It's made from ある, there is, and 得る, an old verb for "can".
+2. "Impossible" or "no way" is ありえない.
 3. できる can also be "be ready" or "be made": ご飯ができたよ, dinner's ready.
 4. 聞く is "ask" too, so 聞ける can be "can ask": 誰にも聞けない, there's nobody I can ask.
 

@@ -228,7 +228,7 @@ You'll hear 見にくい for the dark as well, as in 暗くて、見にくい. I
 
 ## Notes
 
-1. In writing there's also がたい, which goes on a few verbs like 信じる, "believe": 信じがたい話, a story that's hard to believe.
+1. In writing there's also がたい: 信じがたい, "hard to believe".
 2. みにくい is also "ugly", and then it's written 醜い. You'll mostly meet it in books and stories, as in みにくいアヒルの子, "The Ugly Duckling".
 3. By itself, にくい is 憎い, "hateful".
 
