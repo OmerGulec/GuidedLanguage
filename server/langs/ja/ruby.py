@@ -5,8 +5,10 @@ import re
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 
+from langs.ja.alignment import divided
 from langs.ja.analyser import Lexicon, Link, hiragana
 from langs.ja.dictionary import Entry
+from langs.ja.numbers import Counters, heard_together
 from langs.ja.tokens import Token
 
 # ヶ and ヵ stand for 箇 (一ヶ月), so they are read as kanji are.
@@ -20,7 +22,7 @@ JAPANESE = re.compile(
 @dataclass(frozen=True, slots=True)
 class Ruby:
     """A reading over kanji at a span of a text, and the word it belongs to, if any: names and
-    numbers belong to none."""
+    numbers belong to none, nor does what a word is read as only beside a number (ぽん)."""
 
     start: int
     end: int
@@ -29,20 +31,46 @@ class Ruby:
 
 
 def ruby(
-    tokens: Sequence[Token], words: Sequence[tuple[Token, Entry | None]], lexicon: Lexicon
+    tokens: Sequence[Token],
+    words: Sequence[tuple[Token, Entry | None]],
+    lexicon: Lexicon,
+    counters: Counters,
 ) -> list[Ruby]:
     """Every reading over the kanji of a text, given its tokens and the words found in them."""
+    by_number = heard_together(tokens, counters, lexicon)
+
+    def heard(token: Token) -> str:
+        beside = by_number.get(token.start)
+        return lexicon.reading_here(token) if beside is None else beside.kana
+
     found: list[Ruby] = []
     for word, entry in words:
         parts = [t for t in tokens if word.start <= t.start and t.end <= word.end]
-        heard = "".join(lexicon.reading_here(t) for t in parts)
-        link = lexicon.link(word, entry)
-        found += _over(word.surface, _kana(word, entry, heard), word.start, link)
+        *rest, last = parts
+        link: Link | None = lexicon.link(word, entry)
+        if not any(part.start in by_number for part in parts):
+            kana = _kana(word, entry, "".join(map(heard, parts)))
+        elif rest and not any(part.start in by_number for part in rest):
+            # A word that ends in a number, as the 第一 of 第一回.
+            listed = _kana(word, entry, "".join(map(lexicon.reading_here, parts)))
+            *before, _ = divided(listed, [*map(heard, rest), heard(last)])
+            kana = "".join(before) + heard(last)
+        else:
+            kana = "".join(map(heard, parts))
+        # The ぽん of 一本 is no reading of the word 本, so whoever knows 本 is shown it.
+        if entry is not None and any(part.start in by_number for part in parts):
+            link = link if kana in map(hiragana, entry.readings) else None
+        found += _over(word.surface, kana, word.start, link)
 
     taken = [(word.start, word.end) for word, _ in words]
     for token in tokens:
-        if not any(start <= token.start and token.end <= end for start, end in taken):
-            found += _over(token.surface, lexicon.reading_here(token), token.start, None)
+        if any(start <= token.start and token.end <= end for start, end in taken):
+            continue
+        beside = by_number.get(token.start)
+        if beside is not None and beside.over_digits and not KANJI.search(token.surface):
+            found.append(Ruby(token.start, token.end, beside.kana, None))
+        else:
+            found += _over(token.surface, heard(token), token.start, None)
     return sorted(found, key=lambda r: r.start)
 
 
@@ -85,6 +113,15 @@ def _over(surface: str, kana: str, start: int, word: Link | None) -> list[Ruby]:
             found.append(Ruby(position, position + len(run), match.group(n // 2 + 1), word))
         position += len(run)
     return found
+
+
+def with_readings(text: str, found: Sequence[Ruby]) -> str:
+    """The text with each reading in brackets behind what it stands over: 二[ふつ]日[か]."""
+    written, at = "", 0
+    for over in found:
+        written += f"{text[at : over.end]}[{over.kana}]"
+        at = over.end
+    return written + text[at:]
 
 
 def japanese(text: str) -> Iterator[tuple[int, int]]:

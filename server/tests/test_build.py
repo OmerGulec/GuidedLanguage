@@ -119,7 +119,7 @@ def test_a_nickname_addressed_in_a_chat_is_a_name_not_its_words_and_grammar(
     nickname = (1, 5)
 
     def library() -> Library:
-        return Library(analyser, lexicon, grammar, {}, {}, {}, {})
+        return Library(analyser, lexicon, {}, grammar, {}, {}, {}, {})
 
     def counted(found: Library, pid: str) -> list[tuple[int, int]]:
         return [(o.start, o.end) for o in found.occurrences if o.passage == pid]
@@ -146,7 +146,7 @@ def test_a_set_phrase_is_one_word_however_it_is_inflected(
         *read_rules(GRAMMAR_RULES),
         *phrase_rules([Phrase("気がする", 1)], {1: feel}, analyser),
     ]
-    library = Library(analyser, lexicon, Grammar(rules), {}, {}, {}, {"w:1": feel})
+    library = Library(analyser, lexicon, {}, Grammar(rules), {}, {}, {}, {"w:1": feel})
 
     text = "行く気がしない。"
     pid = library.add("tatoeba", 1, text)
@@ -167,6 +167,7 @@ def test_a_phrase_that_needs_a_mark_after_it_is_its_parts_without_one(
     library = Library(
         analyser,
         lexicon,
+        {},
         Grammar([*read_rules(GRAMMAR_RULES), *phrase_rules([phrase], {1: besides}, analyser)]),
         {},
         {},

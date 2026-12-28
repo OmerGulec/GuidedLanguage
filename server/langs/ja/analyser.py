@@ -237,6 +237,12 @@ class Lexicon:
         usual = self._readings.get((token.lemma, token.reading))
         return usual if usual is not None and token.surface == token.base else token.surface_reading
 
+    def listed_reading(self, written: str) -> str | None:
+        """How the dictionary first reads the commonest word written so."""
+        entries = [e for e in self._by_form.get(written, ()) if written in e.spellings]
+        entry = min(entries, key=lambda e: (not e.common, e.id), default=None)
+        return None if entry is None else hiragana(entry.readings[0])
+
     def words(self, tokens: Sequence[Token]) -> Iterator[tuple[Token, Entry | None]]:
         """Each word with its entry. A run of tokens that JMdict lists as one word, such as お茶
         or 日本語, becomes one token; the longest such run wins."""

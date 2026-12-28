@@ -28,9 +28,10 @@ from langs.ja.analyser import (
     read_readings,
     word,
 )
-from langs.ja.checks import check_links
+from langs.ja.checks import check_links, check_readings
 from langs.ja.dictionary import Entry, read_jmdict, read_meanings, with_meanings
 from langs.ja.grammar import Found, Grammar, read_rules
+from langs.ja.numbers import Counters, read_counters
 from langs.ja.phrases import phrase_link, phrase_rules, read_phrases
 from langs.ja.register import Politeness, politeness, register
 from langs.ja.tokens import Token
@@ -105,6 +106,7 @@ class Library:
 
     analyser: Analyser
     lexicon: Lexicon
+    counters: Counters
     grammar: Grammar
     weights: Mapping[str, float]
     labels: Mapping[Place, str]
@@ -152,7 +154,9 @@ class Library:
                         pid, link.item, link.spelling, link.phonetic, form.start, form.end, 1
                     )
                 )
-        self.ruby[pid] = [stored(r) for r in analysed.ruby(tokens, found, self.lexicon)]
+        self.ruby[pid] = [
+            stored(r) for r in analysed.ruby(tokens, found, self.lexicon, self.counters)
+        ]
         self.names[pid] = sorted(
             [Name(start, end, text[start:end]) for start, end in people]
             + [Name(t.start, t.end, self.lexicon.reading_here(t)) for t in names(tokens, found)],
@@ -171,6 +175,7 @@ def build() -> None:
         read_readings(CONTENT / "readings.tsv"),
         read_links(CONTENT / "links.tsv"),
     )
+    counters = read_counters(CONTENT / "counters.tsv")
     analyser = Analyser()
     phrases = read_phrases(CONTENT / "phrases.tsv")
     lessons = read_lessons(GRAMMAR).values()
@@ -185,6 +190,7 @@ def build() -> None:
     library = Library(
         analyser,
         lexicon,
+        counters,
         Grammar(
             [*read_rules(GRAMMAR_RULES), *phrase_rules(phrases, by_id, analyser)],
         ),
@@ -233,7 +239,7 @@ def build() -> None:
         {word(entry).id: entry.senses for entry in entries},
         [page(lesson, sentences) for lesson in lessons],
         library.ruby,
-        page_ruby(lessons, analyser, lexicon),
+        page_ruby(lessons, analyser, lexicon, counters),
         line_english,
         library.names,
     )
@@ -241,6 +247,7 @@ def build() -> None:
     print(f"{len(texts)} texts, {len(english)} translated")
 
     failures = check_links(analyser, lexicon, CONTENT / "link-checks.tsv")
+    failures += check_readings(analyser, lexicon, counters, CONTENT / "reading-checks.tsv")
     failures += grammar_rules.check()
     failures += misaligned(scripts, english)
     failures += [
@@ -314,14 +321,14 @@ def words_outside(
 
 
 def page_ruby(
-    lessons: Iterable[Lesson], analyser: Analyser, lexicon: Lexicon
+    lessons: Iterable[Lesson], analyser: Analyser, lexicon: Lexicon, counters: Counters
 ) -> dict[str, list[Ruby]]:
     """The ruby of each run of Japanese in the pages."""
     found: dict[str, list[Ruby]] = {}
     for run in page_japanese(lessons):
         tokens = analyser.tokens(run)
         words = list(lexicon.words(tokens))
-        found[run] = [stored(r) for r in analysed.ruby(tokens, words, lexicon)]
+        found[run] = [stored(r) for r in analysed.ruby(tokens, words, lexicon, counters)]
     return found
 
 

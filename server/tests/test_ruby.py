@@ -23,7 +23,9 @@ def lexicon() -> Lexicon:
 
 def read(analyser: Analyser, lexicon: Lexicon, text: str) -> dict[str, Ruby]:
     tokens = analyser.tokens(text)
-    return {text[r.start : r.end]: r for r in ruby(tokens, list(lexicon.words(tokens)), lexicon)}
+    return {
+        text[r.start : r.end]: r for r in ruby(tokens, list(lexicon.words(tokens)), lexicon, {})
+    }
 
 
 def test_kana_after_kanji_carry_no_reading(analyser: Analyser, lexicon: Lexicon) -> None:
@@ -69,7 +71,7 @@ def test_a_reading_that_cannot_be_aligned_covers_the_whole_word(lexicon: Lexicon
         start=2,
         end=4,
     )
-    assert ruby([day], [], lexicon) == [Ruby(2, 4, "みっか", None)]
+    assert ruby([day], [], lexicon, {}) == [Ruby(2, 4, "みっか", None)]
 
 
 def test_japanese_is_found_inside_english() -> None:
