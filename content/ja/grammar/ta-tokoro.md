@@ -124,7 +124,7 @@ So it can be about something from long ago: 去年、この手紙を調べたと
 ## Notes
 
 1. In a very polite email you may see ました in front of ところ: 確認しましたところ, "when I checked".
-2. たところで is something else, "even if you do", and it's no use: 泣いたところで、何も変わらない, crying won't change anything.
+2. たところで, with で, is something else: "even if you do, it's no use", or "just when".
 3. ところが at the start of a sentence is "but", for something you didn't expect: 電話した。ところが、誰も出なかった, I called. But nobody answered.
 4. In the examples, 承知する (しょうちする) is "agree", and 拒否する (きょひする) is "refuse".
 

@@ -148,7 +148,7 @@ But if a verb like 言う, 聞く, 思う or わかる comes next, it's normally
 
 ## Notes
 
-1. The だって in 飲んだって is the たって of 高くたって. It goes on the た form: 食べたって is 食べても, and 飲んだって is 飲んでも, even if I drink it.
+1. The だって in 飲んだって, even if I drink it, is another one. It's たって, the casual ても.
 2. 何だって can be three things. In 何だって直せる it's "anything". By itself, 何だって？ is "you what?". And in front of a question it can be an annoyed "why on earth": 何だってこんなに高いんだ, why on earth is it so expensive?
 3. In the examples, 俺 (おれ) is a man's casual word for "I".
 

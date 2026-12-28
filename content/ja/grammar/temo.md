@@ -202,7 +202,7 @@ It's fine for what you did every time, too:
 1. それでも at the start of a sentence is "even so": 高い。それでも、買う, it's expensive, and I'm buying it even so.
 2. もし can go in front when it's something that might not happen: もし雨が降っても. たとえ is stronger, "even supposing that".
 3. どうしても is a set phrase for something you want whatever it takes, or can't do whatever you try: どうしても行きたい, I really want to go.
-4. When people chat you may hear たって in place of ても: 泣いたって無駄だ, it's no use crying.
+4. When people chat, ても can be たって: 高くたって, even if it's expensive.
 
 ## Further reading
 

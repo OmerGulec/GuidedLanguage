@@ -194,7 +194,7 @@ People also say it out of nowhere, when something strikes them again:
 ## Notes
 
 1. In the examples, 注意深く (ちゅういぶかく) is "carefully", 説得する (せっとくする) is "persuade", 不可能 (ふかのう) "impossible" and 困難 (こんなん) "difficult".
-2. にしろ and にせよ are the formal ones: 買うにせよ、借りるにせよ, whether you buy it or rent it. にしたって is the casual one.
+2. にしろ and にせよ are the formal ones, and にしたって is the casual one.
 3. にしても can also be にする with ても, "even if you make it": 静かにしても, even if you keep quiet.
 4. After a person, にしても can be "for them too": 私にしても、初めてだった, it was the first time for me too.
 
