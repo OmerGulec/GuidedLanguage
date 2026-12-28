@@ -219,7 +219,7 @@ And このように is a more careful こう:
 
 ## Notes
 
-1. You'll also meet かのように for "as if", mostly in writing, and usually when it isn't so: まるで何も知らないかのように笑った, she laughed as if she knew nothing about it.
+1. かのように is another "as if", mostly for writing, and it has a lesson of its own.
 2. With 同じ it's 同じような, "similar": 同じような靴, similar shoes.
 3. When you're being polite to the people you're talking to, "as you know" is ご存じのように (ごぞんじのように): ご存じのように、田中さんは来月引っ越します, as you know, Ms Tanaka's moving next month.
 4. For "do it the way I said", people mostly use 言ったとおりに: 私が言ったとおりにして.
