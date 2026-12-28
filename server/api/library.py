@@ -119,7 +119,7 @@ class Span(BaseModel):
     # name has none, and counts as known (013).
     items: list[str]
     # The dictionary's spelling of a word here; none where it writes the sound, or for the rest.
-    spelling: str | None = None
+    spelling: str | None
     # How a name is read; nothing else has one here.
     reading: str | None
 
@@ -426,7 +426,15 @@ def _printed(
         )
     names = read_names(library.db(), passage)
     spans += [
-        Span(start=n.start, end=n.end, status="known", role="name", items=[], reading=n.reading)
+        Span(
+            start=n.start,
+            end=n.end,
+            status="known",
+            role="name",
+            items=[],
+            spelling=None,
+            reading=n.reading,
+        )
         for n in names
     ]
 

@@ -4,8 +4,8 @@
 
 	interface Props {
 		/** Whether the word can be chosen to be learned: it can, it was, as many wait as may, or no
-		 * sentence teaches it yet. */
-		offered: 'learnable' | 'chosen' | 'full' | 'unteachable';
+		 * sentence teaches it yet; or it is in Latin letters, which count as known. */
+		offered: 'learnable' | 'chosen' | 'full' | 'unteachable' | 'latin';
 		onlearn: () => void;
 		onknow: () => void;
 	}
@@ -20,6 +20,10 @@
 {:else if offered === 'full'}
 	<Text>Twenty words you chose are waiting to be learned.</Text>
 {/if}
-<Link note="You skip learning it. A review within three weeks will check it." onpress={onknow}>
-	I know this
-</Link>
+{#if offered === 'latin'}
+	<Text>Words in Latin letters count as known: there is nothing to learn.</Text>
+{:else}
+	<Link note="You skip learning it. A review within three weeks will check it." onpress={onknow}>
+		I know this
+	</Link>
+{/if}

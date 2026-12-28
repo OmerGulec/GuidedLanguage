@@ -30,6 +30,11 @@
 	const read = $derived(readings(word, spelling));
 	// The accent is of the first reading; a word with others lists them after it.
 	const [first, ...others] = $derived(read === '' ? [] : word.readings);
+	const usual = $derived(word.usual === spelling ? null : word.usual);
+	const also = $derived(
+		word.written.map((other) => other.spelling).filter((s) => s !== spelling && s !== usual)
+	);
+	const apart = $derived(word.written.find((other) => other.apart !== null)?.apart ?? null);
 </script>
 
 {#snippet entry()}
@@ -45,6 +50,13 @@
 				<Text><Accent reading={spelling} accent={page.accent} /></Text>
 			{/if}
 			<Text size="title">{word.meaning.join('; ')}</Text>
+			{#if usual !== null}
+				<Text size="small">Mostly written <Japanese>{usual}</Japanese></Text>
+			{/if}
+			{#if also.length > 0}
+				<Text size="small">Also written <Japanese>{also.join('、')}</Japanese></Text>
+			{/if}
+			{#if apart !== null}<Text><Bilingual text={apart} /></Text>{/if}
 		</Stack>
 		{#if page !== null && page.hook !== null}
 			<Stack gap="tight">

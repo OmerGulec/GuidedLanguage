@@ -137,7 +137,13 @@ def test_a_word_is_met_as_listed_and_said_in_the_translation_where_a_passage_off
 
     def passage(id: str, text: str, translation: str, start: int, end: int) -> PassageView:
         span = Span(
-            start=start, end=end, status="unknown", role="action", items=[suru.id], reading=None
+            start=start,
+            end=end,
+            status="unknown",
+            role="action",
+            items=[suru.id],
+            spelling=None,
+            reading=None,
         )
         return PassageView(
             id=id,

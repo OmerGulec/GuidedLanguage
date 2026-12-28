@@ -68,7 +68,8 @@
 
 	/** The word as the dictionary lists it, in the spelling the passage uses where it can. */
 	function listed(word: Word): string {
-		if ([...word.spellings, ...word.readings].includes(written)) return written;
+		if (span.spelling !== null) return span.spelling;
+		if (word.readings.includes(written)) return written;
 		return word.spellings[0] ?? word.readings[0] ?? written;
 	}
 

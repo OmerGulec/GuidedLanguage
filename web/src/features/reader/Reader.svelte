@@ -185,7 +185,14 @@
 		if (item === null) return;
 		const surface = shown.text.slice(span.start, span.end);
 		void tell([
-			{ kind: 'looked-up', item, passage: shown.passage, surface, context: shown.text }
+			{
+				kind: 'looked-up',
+				item,
+				passage: shown.passage,
+				surface,
+				context: shown.text,
+				spelling: span.spelling
+			}
 		]);
 	}
 
@@ -197,7 +204,16 @@
 		if (item === null) return;
 		missed = new Set([...missed, where(line, span)]);
 		const surface = shown.text.slice(span.start, span.end);
-		void tell([{ kind: 'missed', item, passage: shown.passage, surface, context: shown.text }]);
+		void tell([
+			{
+				kind: 'missed',
+				item,
+				passage: shown.passage,
+				surface,
+				context: shown.text,
+				spelling: span.spelling
+			}
+		]);
 	}
 
 	/** Learn this: the word comes first among the next day's new words, with this line (009). */

@@ -20,6 +20,9 @@ export const QUESTIONS = {
 	meaning: 'What does this word mean?',
 	gap: 'Which word goes in the gap?',
 	typed: 'Which word goes in the gap? Type it.',
+	spelling: 'You know this word in another spelling. How is it read here?',
+	spellingAndMeaning:
+		'You know this word in another spelling. How is it read here, and what does it mean?',
 	marked: 'What does the marked part do here?',
 	sentence: 'What does this sentence say?'
 };
@@ -62,6 +65,8 @@ export function question(card: Card): string {
 		case 'recognize':
 			if (card.picks.length === 0) return QUESTIONS.word;
 			return card.picks.length === 1 ? QUESTIONS.meaning : QUESTIONS.readAndMeaning;
+		case 'spelling':
+			return card.picks.length > 1 ? QUESTIONS.spellingAndMeaning : QUESTIONS.spelling;
 		case 'gap':
 			return QUESTIONS.gap;
 		case 'cloze':
@@ -78,6 +83,8 @@ export function passWhen(card: Card): string {
 		case 'gap':
 		case 'cloze':
 			return 'Pass if you had both the reading and the main meaning.';
+		case 'spelling':
+			return 'Pass if you had the reading.';
 		case 'sentence':
 			return 'Pass if you knew what the marked part does.';
 	}

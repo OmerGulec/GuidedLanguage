@@ -82,9 +82,17 @@
 					legend="Readings over kanji"
 					note="Everywhere, except over what a card asks about. Names always have theirs."
 					options={[
-						{ value: 'unknown', label: 'Over words not known yet' },
+						{
+							value: 'unknown',
+							label: 'Over words not known yet',
+							note: 'And over other spellings of words you know, until you know those too.'
+						},
 						{ value: 'kanji', label: 'Over every word in kanji' },
-						{ value: 'off', label: 'None', note: "In the Library, a tap still shows a word's reading." }
+						{
+							value: 'off',
+							label: 'None',
+							note: "In the Library, a tap still shows a word's reading. Other spellings of words you know count as not known."
+						}
 					]}
 					value={now.readings}
 					onchange={(readings) => change(now, { readings })}

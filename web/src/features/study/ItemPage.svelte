@@ -20,7 +20,7 @@
 {:else}
 	<WordEntry
 		word={item}
-		spelling={item.spellings[0] ?? item.readings[0] ?? ''}
+		spelling={page.spelling ?? ''}
 		passage={null}
 		marks={[]}
 	/>
