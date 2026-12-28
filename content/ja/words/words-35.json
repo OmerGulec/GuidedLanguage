@@ -1,0 +1,288 @@
+[
+ {
+  "id": "w:1264380",
+  "word": "いわば",
+  "reading": "いわば",
+  "accent": 1,
+  "means": "so to speak, as it were",
+  "hook": "言う (いう), say, with an old 'if': いわば, if I may put it like that.",
+  "passage": "353c91065a36cbe4",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "in other words, in short",
+   "exactly, just",
+   "of course, certainly"
+  ],
+  "mixed": [
+   {
+    "word": "つまり",
+    "reading": "つまり",
+    "means": "in other words, in short",
+    "apart": "つまり says the same thing in other words; いわば says it through a picture: a bookworm, a big baby."
+   }
+  ],
+  "gap": {
+   "passage": "ff4873cfb9d5ed59",
+   "start": 2,
+   "end": 5,
+   "answer": "いわば",
+   "others": [
+    {
+     "form": "つまり",
+     "why": null
+    },
+    {
+     "form": "まさに",
+     "why": null
+    },
+    {
+     "form": "もちろん",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1251910",
+  "word": "繋げる",
+  "reading": "つなげる",
+  "accent": 0,
+  "means": "to connect, to join (to something)",
+  "hook": "Pass the rope, つな (綱), from one end to the other: つなげる, to connect.",
+  "passage": "c97e9f015f20bd56",
+  "wrong_readings": [
+   "からげる",
+   "かかげる",
+   "つむげる"
+  ],
+  "wrong_meanings": [
+   "to project, to reflect",
+   "to put on, to give a lift",
+   "to bring near, to bring close"
+  ],
+  "mixed": [
+   {
+    "word": "繋がる",
+    "reading": "つながる",
+    "means": "to be connected",
+    "apart": "The line 繋がる by itself; you 繋げる it."
+   }
+  ],
+  "gap": {
+   "passage": "b858d95ebce19b7b",
+   "start": 16,
+   "end": 22,
+   "answer": "つなげてます",
+   "others": [
+    {
+     "form": "映してます",
+     "why": null
+    },
+    {
+     "form": "載せてます",
+     "why": null
+    },
+    {
+     "form": "近づけてます",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1004710",
+  "word": "この頃",
+  "reading": "このごろ",
+  "accent": 0,
+  "means": "these days",
+  "hook": "頃 (ころ) is around a time, and この (this) time is now: この頃 (このごろ), these days.",
+  "passage": "9c0fbb7b48473429",
+  "wrong_readings": [
+   "このとき",
+   "このほど",
+   "このたび"
+  ],
+  "wrong_meanings": [
+   "after this",
+   "this summer",
+   "this week"
+  ],
+  "mixed": [
+   {
+    "word": "最近",
+    "reading": "さいきん",
+    "means": "recently, lately",
+    "apart": "最近 can be one thing that happened a short time ago (最近結婚した); この頃 is only how things have been for a while."
+   }
+  ],
+  "gap": {
+   "passage": "bc6d0dd7fdc1be46",
+   "start": 2,
+   "end": 5,
+   "answer": "この頃",
+   "others": [
+    {
+     "form": "この後",
+     "why": null
+    },
+    {
+     "form": "この夏",
+     "why": null
+    },
+    {
+     "form": "今週",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1588060",
+  "word": "受付",
+  "reading": "うけつけ",
+  "accent": 0,
+  "means": "reception (desk)",
+  "hook": "受ける (うける) is to receive, 付ける (つける) to attach: at the 受付 (うけつけ) they receive you and stick a name tag on you.",
+  "passage": "eb01a2712d22bfa5",
+  "wrong_readings": [
+   "うけとり",
+   "うけつき",
+   "うりつき"
+  ],
+  "wrong_meanings": [
+   "counter, window (at a bank or a station)",
+   "stand, stall",
+   "dining room, dining hall"
+  ],
+  "mixed": [
+   {
+    "word": "窓口",
+    "reading": "まどぐち",
+    "means": "counter, window (at a bank or a station)",
+    "apart": "The 窓口 is the counter where you are served; the 受付 is the desk where you first say that you have come."
+   }
+  ],
+  "gap": {
+   "passage": "a270ab65ef36812b",
+   "start": 2,
+   "end": 4,
+   "answer": "受付",
+   "others": [
+    {
+     "form": "窓口",
+     "why": "That is a counter where you are served. The desk that receives you first is the 受付."
+    },
+    {
+     "form": "売店",
+     "why": null
+    },
+    {
+     "form": "食堂",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1597160",
+  "word": "たびたび",
+  "reading": "たびたび",
+  "accent": 0,
+  "means": "often, again and again",
+  "hook": "One 旅 (たび), a trip, and another 旅 (たび): she goes たびたび, again and again.",
+  "passage": "402b0b215b79b523",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "sometimes",
+   "every day, daily",
+   "every year, yearly"
+  ],
+  "mixed": [
+   {
+    "word": "時々",
+    "reading": "ときどき",
+    "means": "sometimes",
+    "apart": "時々 is now and then; たびたび is many times."
+   },
+   {
+    "word": "しばしば",
+    "reading": "しばしば",
+    "means": "often",
+    "apart": "They mean the same; しばしば is more for writing."
+   }
+  ],
+  "gap": {
+   "passage": "40030e542d6e37dd",
+   "start": 2,
+   "end": 6,
+   "answer": "たびたび",
+   "others": [
+    {
+     "form": "時々",
+     "why": null
+    },
+    {
+     "form": "毎日",
+     "why": null
+    },
+    {
+     "form": "毎年",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1046340",
+  "word": "グラウンド",
+  "reading": "グラウンド",
+  "accent": 0,
+  "means": "sports ground, school playing field",
+  "hook": "English 'ground', but only the kind you run about on: the school グラウンド, the baseball グラウンド.",
+  "passage": "a40af67eca315944",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "classroom, class, lessons",
+   "gymnasium",
+   "(public) park"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1546590",
+  "word": "はがき",
+  "reading": "はがき",
+  "accent": 0,
+  "means": "postcard",
+  "hook": "In kanji it is 葉書 (はがき), leaf and write: a single leaf, written on, with no envelope.",
+  "passage": "9313af98c1bb0e40",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "letter, note",
+   "poem, poetry",
+   "email"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "eace0a2468e28eda",
+   "start": 3,
+   "end": 6,
+   "answer": "はがき",
+   "others": [
+    {
+     "form": "手紙",
+     "why": null
+    },
+    {
+     "form": "詩",
+     "why": null
+    },
+    {
+     "form": "メール",
+     "why": null
+    }
+   ]
+  }
+ }
+]
