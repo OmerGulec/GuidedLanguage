@@ -47,8 +47,9 @@ def ruby(
     for word, entry in words:
         parts = [t for t in tokens if word.start <= t.start and t.end <= word.end]
         *rest, last = parts
+        beside = [by_number[part.start] for part in parts if part.start in by_number]
         link: Link | None = lexicon.link(word, entry)
-        if not any(part.start in by_number for part in parts):
+        if not beside:
             kana = _kana(word, entry, "".join(map(heard, parts)))
         elif rest and not any(part.start in by_number for part in rest):
             # A word that ends in a number, as the 第一 of 第一回.
@@ -58,7 +59,7 @@ def ruby(
         else:
             kana = "".join(map(heard, parts))
         # The ぽん of 一本 is no reading of the word 本, so whoever knows 本 is shown it.
-        if entry is not None and any(part.start in by_number for part in parts):
+        if entry is not None and any(not part.of_word for part in beside):
             link = link if kana in map(hiragana, entry.readings) else None
         found += _over(word.surface, kana, word.start, link)
 
@@ -66,9 +67,9 @@ def ruby(
     for token in tokens:
         if any(start <= token.start and token.end <= end for start, end in taken):
             continue
-        beside = by_number.get(token.start)
-        if beside is not None and beside.over_digits and not KANJI.search(token.surface):
-            found.append(Ruby(token.start, token.end, beside.kana, None))
+        number = by_number.get(token.start)
+        if number is not None and number.over_digits and not KANJI.search(token.surface):
+            found.append(Ruby(token.start, token.end, number.kana, None))
         else:
             found += _over(token.surface, heard(token), token.start, None)
     return sorted(found, key=lambda r: r.start)

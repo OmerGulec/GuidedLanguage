@@ -32,6 +32,7 @@ WORDS = [
     listed(5, "十月十日", "とつきとおか"),
     listed(6, "第一", "だいいち"),
     listed(7, "紙一枚", "かみいちまい"),
+    listed(1577100, "何", "なに"),
     listed(8, "三日坊主", "みっかぼうず"),
     listed(9, "一か八か", "いちかばちか"),
 ]
@@ -152,6 +153,10 @@ def test_a_number_is_read_in_its_own_way_only_where_it_is_all_that_is_counted(
         "三[さん]対[つい]の翼[つばさ]。",
         "何[なん]本[ぼん]ですか。",
         "何[なに]パンですか。",
+        "何[なん]の本[ほん]ですか。",
+        "何[なん]でもいい。",
+        "何[なに]もない。",
+        "何[なに]気[げ]に",
         "何[なに]一[ひと]つない。",
         "今[いま]何時[なんじ]か分[わ]かりますか。",
         "トムは何時[いつ]来[き]てもいい。",
@@ -190,6 +195,14 @@ def test_a_sound_a_word_has_only_behind_a_number_is_not_the_words(reader: Reader
     assert book("本がある。") == ("ほん", True)
     assert book("二本ある。") == ("ほん", True)
     assert book("三本ある。") == ("ぼん", False)
+
+
+def test_whoever_knows_the_word_for_what_knows_both_its_readings(reader: Reader) -> None:
+    def is_linked(text: str) -> bool:
+        return next(r for r in reader.ruby(text) if text[r.start] == "何").word is not None
+
+    assert is_linked("何もない。")
+    assert is_linked("何でもない。")
 
 
 def test_a_reading_is_shared_out_over_the_parts_it_is_nearest_to() -> None:

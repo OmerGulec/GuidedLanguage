@@ -90,6 +90,8 @@ LENGTH_AFTER = frozenset(
 TAKES_TIME = frozenset({"掛かる", "経つ", "遅れる"})
 # What is told in tenths, not minutes: 七分袖, 三分咲き.
 IN_TENTHS = frozenset({"袖", "丈", "咲き"})
+# And in sayings: 一寸の虫にも五分の魂.
+OF_TENTHS = frozenset({"魂", "理", "利子"})
 # Before these 一足 is a step and not a pair of shoes.
 STEP_AHEAD = frozenset({"先", "お先", "早い", "早く", "遅れ"})
 # Behind these 一行 is a line and not a party.
@@ -97,8 +99,11 @@ LINE_AFTER = frozenset({"おき", "ごと", "ずつ", "目"})
 # With these behind it 何時 is いつ: 何時も, 何時でも, 何時までも, 何時の間にか.
 WHENEVER = (
     *(("も",), ("でも",), ("で", "も"), ("だって",), ("だ", "って")),
-    *(("まで", "も"), ("の", "間")),
+    *(("まで", "も"), ("の", "間"), ("の", "日")),
 )
+# What 何 is なん before: 何だ, 何で, 何と, 何の, 何て, 何なら.
+BEHIND_NAN = frozenset("だでとのてたな")
+NAN_WORDS = frozenset({"ら", "なり"})
 # What is asked with 何時か in 何時か分かりますか, which elsewhere is いつか.
 ASKED = frozenset({"分かる", "知る", "存知", "教える", "聞く"})
 
@@ -110,6 +115,8 @@ class Heard:
     kana: str
     # Whether digits show it too: the か of 2日 says nothing without its ふつ.
     over_digits: bool = False
+    # Whether the word itself is read so, though its entry doesn't list it: the なん of 何の.
+    of_word: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -276,10 +283,20 @@ def _counted(tokens: Sequence[Token], start: int, end: int, counters: Counters) 
         if together is not None:
             return _shared_out(said, counted, number, together)
 
-    asked = tokens[end : end + 1]
-    if number.text == WHAT and _is_unbroken([*run, *asked]):
-        return [Heard("なに")] if asked and asked[0].part_of_speech == NOUN else []
+    if number.text == WHAT:
+        return _what(tokens[end:]) if _is_unbroken(tokens[start : end + 1]) else []
     return [] if len(run) == 1 else list(map(Heard, said))
+
+
+def _what(after: Sequence[Token]) -> list[Heard]:
+    """何 where it asks for no number: なん before the sounds of だ, と and の, なに elsewhere."""
+    if _surface(after, 0) == "気":
+        return [Heard("なに"), Heard("げ")]
+    if not after:
+        return []
+    behind = after[0]
+    is_nan = behind.surface in NAN_WORDS or (not behind.is_word and behind.surface[0] in BEHIND_NAN)
+    return [Heard("なん", of_word=True) if is_nan else Heard("なに")]
 
 
 def _whole(tokens: Sequence[Token], at: int) -> list[Heard]:
@@ -460,7 +477,8 @@ def _minutes(number: Number, before: Around, after: Around) -> Together | None:
     of_a_belly = _surface(before, -1) == "腹" and _surface(after, 0) == "目"
     if divides or of_a_belly:
         return Together(name, "ぶん")
-    if _surface(before, -1) == "割" or _surface(after, 0) in IN_TENTHS:
+    of_tenths = _surface(after, 0) == "の" and _surface(after, 1) in OF_TENTHS
+    if _surface(before, -1) == "割" or _surface(after, 0) in IN_TENTHS or of_tenths:
         return Together(name, "ぶ")
     if number.text == TEN and not _is_timed(before, after):
         return Together(name, "ぶん")
