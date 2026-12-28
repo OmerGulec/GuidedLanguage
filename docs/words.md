@@ -260,7 +260,27 @@ Half of the 675 paged words past the 5,000 stand before place 7,532, a tenth of 
 2. A new pack, then some 40 pages for N5.
 3. Changes to 007, which teaches counters as a system, and to 013.
 
-The same gap shows today: the readings printed over numbers are often wrong. 二日 stands as ふたか, 四日 as よんか, 四つ as よんつ, 一本 as いちほん, 一回 as いちかい, 四月 as よんがつ, 九時 as きゅうじ. The first step would mend these for the words it joins.
+The readings printed over numbers were wrong for the same reason, and were mended without any of this (28 December, next section): they are only printed, and nothing is learned from them yet.
+
+### The readings over numbers (28 December)
+
+二日 stood as ふたか, 一回 as いちかい, 30分で as ぶん, since the analyser reads a number and its counter each alone. They are now read together (`langs/ja/numbers.py`), and only the printed reading changes: tokens, links, items and occurrences are as they were.
+- **`content/ja/counters.tsv`** lists 287 counters: how each is read, how behind 三, 何, 千 and 万, and the numbers read in their own way with it (二日, 四時, 七色). The small っ of いっかい is a rule.
+- **A longer word with a number in it** is read as JMdict lists it: 四天王, 一日中, 三日坊主.
+- **The words around settle** what has two readings, a rule for each in `langs/ja/number_contexts.py`: 十分 (ten minutes, enough), 一日, 一月, 何時 (なんじ, いつ), 対, 一足, 一行. Without a sign, 一日 is いちにち, 一月 いちがつ and 十分 じゅうぶん. Where two are right, the usual one stands: さんがい, しちじ, じゅっぷん, and はたち for 二十歳, as the counters lesson teaches.
+- **何** is なん before だ, で, と, の, て and な. Its entry lists only なに, so 何の stood as なにの.
+- **Over digits** a reading is printed only where number and counter are one word: 2[ふつ]日[か].
+- **`content/ja/reading-checks.tsv`** holds a sentence for each case; the pack build fails when one is printed otherwise.
+
+Measured on the pack of 27 December: 17,403 places in 16,731 of its 829,340 passages are printed otherwise, 942 of them only with a reading added over digits, and 450 of the 25,630 runs of Japanese in the lessons. Of the 76,749 places where the library has a word that JMdict lists beginning with a number or 何, 65,906 were printed as listed and 76,050 are; most of the rest are right too (何時ごろ is listed only as いつごろ). Two agents that hadn't seen the rules read 580 places drawn by script, not told which had changed, with 40 old readings among them: 266 of the 270 changed places are right over the number, and none of the 270 unchanged ones is wrong there.
+
+Still wrong or a guess:
+- 十分 for ten minutes with no sign of time: 十分は祈っていた, 十分休む.
+- 一月 for a month with none: 一月に一つか二つ.
+- 何で where it asks by what means (何で食べますか) is なんで, which is said too.
+- 三重 is みえ, the prefecture, also in 三重の虹; 五分 in 五分の実力 is ごふん; 三方六, a cake, is さんぼうろく.
+- Beside a number the analyser takes some words for others, and these stay: 一日中雨 (う, 36 places), ２度行ったことがある (おこなった), 一日家にいた (や).
+- 何時 is still filed under いつ or なんどき and 何人 under なにじん, and a tap opens those pages. Filing them anew changes occurrences, which the printed readings don't.
 
 ## Where the rest could come from
 
