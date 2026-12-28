@@ -7,8 +7,9 @@ from dataclasses import dataclass
 
 from langs.ja.alignment import divided
 from langs.ja.analyser import Lexicon, Link, hiragana
+from langs.ja.counters import Counters
 from langs.ja.dictionary import Entry
-from langs.ja.numbers import Counters, heard_together
+from langs.ja.numbers import heard_together
 from langs.ja.tokens import Token
 
 # ヶ and ヵ stand for 箇 (一ヶ月), so they are read as kanji are.

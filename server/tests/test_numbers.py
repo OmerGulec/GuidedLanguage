@@ -7,8 +7,8 @@ import pytest
 from langs.ja.alignment import divided
 from langs.ja.analyser import Analyser, Lexicon, read_readings, word
 from langs.ja.checks import check_readings
+from langs.ja.counters import Counters, read_counters
 from langs.ja.dictionary import Entry, read_jmdict
-from langs.ja.numbers import Counters, read_counters
 from langs.ja.ruby import Ruby, ruby, with_readings
 from store.paths import CONTENT
 

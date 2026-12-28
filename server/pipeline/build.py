@@ -29,9 +29,9 @@ from langs.ja.analyser import (
     word,
 )
 from langs.ja.checks import check_links, check_readings
+from langs.ja.counters import Counters, read_counters
 from langs.ja.dictionary import Entry, read_jmdict, read_meanings, with_meanings
 from langs.ja.grammar import Found, Grammar, read_rules
-from langs.ja.numbers import Counters, read_counters
 from langs.ja.phrases import phrase_link, phrase_rules, read_phrases
 from langs.ja.register import Politeness, politeness, register
 from langs.ja.tokens import Token

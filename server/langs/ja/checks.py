@@ -3,7 +3,7 @@ from pathlib import Path
 
 from langs.ja.analyser import Analyser, Lexicon
 from langs.ja.content import rows
-from langs.ja.numbers import Counters
+from langs.ja.counters import Counters
 from langs.ja.ruby import ruby, with_readings
 
 READING = re.compile(r"\[.+?\]")

@@ -1,4 +1,4 @@
-# What is counted, and how a number and it are read together (langs/ja/numbers.py).
+# What is counted, and how a number and it are read together (langs/ja/counters.py).
 # Behind a number that ends in 一, 六, 八, 十 or 百 the sounds change by rule: 一本 is いっぽん.
 # written, its reading, its reading behind 三, 何, 千 and 万 where that is another (- where not),
 # then numbers read in their own way: the number, how it is read, + how what it counts is read.
