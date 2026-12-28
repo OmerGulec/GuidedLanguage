@@ -199,7 +199,7 @@ The こと is what you'd tell them, so nothing else in the sentence says what it
 
 ## Notes
 
-1. ないことはない, with は, is "it isn't that I never do": 料理しないことはないけど、上手じゃない, I do cook now and then, but I'm not good at it.
+1. ないことはない, with は, isn't "sometimes". It's a weak yes, "it isn't that I never do".
 2. "Sometimes this, sometimes that" can be one sentence with こともあれば: 歩くこともあれば、バスに乗ることもある.
 3. A noun can also have である in front of ことがある: 会議が夜であることがある. It's more formal, and の is what people usually say.
 
