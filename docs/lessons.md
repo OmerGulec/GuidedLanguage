@@ -405,14 +405,17 @@ Not done for N3: the comparison of the whole set with the guides that the first 
 53 of N2, 25 of N1, and four on no such list that novels and SCP stories are full of. The most used come first as far as the teaching order allows, so that the owner can stop after any group. How the list was made,
 what was left out and what each group's writer has to know: `docs/brainstorm/2026-12-28/grammar-n2-n1/README.md`. For the owner to read: `grammar-n2-n1-list.md` in the project's folder.
 
-A group starts with its headers, its rules with their sentences in `checks.tsv`, and its lines in `seed-order.txt`, under "N2 and the used N1, the most common first" (one section for all of them); drafts of the rules are in that folder. None is made yet.
+A group starts with its headers, its rules with their sentences in `checks.tsv`, and its lines in `seed-order.txt`, under "N2 and the used N1, the most common first" (one section for all of them); drafts of the rules are in that folder.
+
+What each agent is told is there too, `writer.md` and `checker.md`. In a cloud session an agent can't be asked a second time, so the checker writes its findings down, then corrects the lessons itself, and leaves what it is unsure of
+marked OPEN for the session. The session reads every lesson afterwards and has the last word.
 
 In a cloud session the guides can't be saved by `guides.py`, since the network refuses their sites. `WebFetch` reads them, but retells a page and doesn't copy it: good for facts, not for the exact words. So the writer and the
 checker each fetch the pages of their items for themselves, ask for every claim, form, caution and comparison, and keep what they get in `data/guides/`.
 
 | Group | Items | Done |
 |---|---|---|
-| 52 | de-aru, stem-joining, zu | |
+| 52 | de-aru, stem-joining, zu | 28 Dec |
 | 53 | sura, te-made, te-demo, made-mo-nai | |
 | 54 | to-wa-ie, nagara-mo, tsutsu, tsutsu-aru, ni-mo-kakawarazu | |
 | 55 | fuu-ni, to-itta, to-itta-tokoro, mama-ni | |
@@ -429,6 +432,21 @@ checker each fetch the pages of their items for themselves, ask for every claim,
 | 66 | wa-mochiron, wa-tomokaku, ue-ni, ue-de, yara, no-yara | |
 | 67 | wo-moto-ni, ni-oujite, wo-motte, beku, te-koso | |
 | 68 | mono-nara, to-iu-mono-da, narade | |
+
+Settled in it, groups 52 to 55:
+
+- である is the narrator's だ and not the characters'. A writer normally keeps to です and ます, or to だ and である. An i-adjective has none of it, and "is also" is くもある there.
+- The stem and a comma make two separate things where て holds them together, so the stem can't say how something is done. It sounds odd before a feeling, すみません or ありがとう, but formal apologies have it (遅くなり、申し訳ありません).
+- ず、 is ないで or なくて, ずに only ないで, though ずに turns up for a reason after "can't" (眠れずに困っている). ぬ at the end is for old men, samurai and kings.
+- も, さえ, すら is the order of strength, and only さえ goes with ば. ですら is for who or what does it.
+- てまで says that it's too much, てでも that it's worth it. てでも needs something you want, mean to do or tell somebody to do, and a first half that is your own doing: 雪が降っても, never 降ってでも.
+- までもない is too plain or too small to need it, ことはない is for telling somebody not to worry, 必要はない only that it isn't necessary.
+- といっても makes the first half smaller, とはいえ leaves it as big as it was. ものの is for how things turned out, とはいえ for making a point, so it can lead to "should" and "mustn't".
+- With ものの the first half can be over, with ながらも it's still going on. つつ goes on verbs only and never on ている. Without も, both are "although" only where the halves clash.
+- つつある needs a change that is under way, and has no "not". これから sounds odd with it.
+- にもかかわらず needs one thing that is so, にかかわらず something that could go any way. After either のに or にもかかわらず no request, suggestion or plan.
+- こんなに is how much, こんなふうに is how. After a noun "like" is のように. といった gives an example that is one of the things meant, のような may only be similar, という names one thing.
+- といったところだ sounds weighed up and hints at "no more than that". ままに says that you didn't decide it yourself, とおりに that it matches.
 
 The app shows new lessons only once the pack is built again.
 

@@ -131,7 +131,7 @@ You can't do this with every verb, so learn these nouns as you meet them. 食べ
 ## Notes
 
 1. Books call this the ます stem, the ます form or the V-stem. In school grammar it's the 連用形.
-2. In formal writing a stem on its own can join two sentences, like "and": 本を読み、手紙を書いた, I read a book and wrote a letter.
+2. In writing, a stem on its own can be "and", the way て is.
 3. A stem can also go in front of another verb and make a new one: 思い出す, remember, is 思う, think, and 出す, take out. You can't always guess what these mean, so learn each one as a word.
 4. A few very polite verbs have い where you'd expect り: いらっしゃる, an honorific word for "come", "go" and "be", becomes いらっしゃいます.
 5. The noun 話, a talk or a story, comes from 話す. As a noun it's usually written without し.

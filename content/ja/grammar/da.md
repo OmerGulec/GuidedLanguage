@@ -106,7 +106,7 @@ Ending on だ and nothing else can sound blunt in a conversation, and men do it 
 
 So if a friend asks what you do, say 学生 or 学生だよ.
 
-In formal writing だ isn't blunt. It sounds neutral there, because writers who want to sound firm use a different word, である. These lessons use plain だ because it shows you where the "is" goes.
+In formal writing だ isn't blunt. It sounds neutral there. These lessons use plain だ because it shows you where the "is" goes.
 
 ## Examples
 
@@ -117,7 +117,7 @@ In formal writing だ isn't blunt. It sounds neutral there, because writers who 
 ## Notes
 
 1. だ also turns up inside longer sentences and at the start of new ones: だから, so; だけど, but.
-2. A sentence with である looks like this: 日本は島国である, Japan is an island country.
+2. In formal writing you'll also see である in place of だ.
 3. Grammars call だ the copula. In Japanese school grammar it's 断定の助動詞, the auxiliary verb of assertion, and na-adjectives are 形容動詞.
 
 ## Further reading

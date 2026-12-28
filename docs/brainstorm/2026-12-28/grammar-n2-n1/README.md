@@ -1,6 +1,7 @@
 # N2 and the used N1: how the list was made
 
-82 lessons in 17 groups, 52 to 68, not one written yet. `list.tsv` holds them in teaching order. The run itself is in `docs/lessons.md`.
+82 lessons in 17 groups, 52 to 68. `list.tsv` holds them in teaching order. The run itself, with what is written, is in `docs/lessons.md`. `writer.md` and `checker.md` are what a group's two agents
+are told, `imabi.tsv` the pages of Imabi for each group, and `check-citations.py ITEM ...` holds the cited sentences against the library (from `server/`, with `PYTHONPATH=.`).
 
 ## How a point got in
 
