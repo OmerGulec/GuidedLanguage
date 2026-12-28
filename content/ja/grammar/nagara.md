@@ -153,7 +153,7 @@ Putting clothes on takes a little while, so 帽子をかぶりながら出かけ
 
 ## Notes
 
-1. ながら can also be "although", often in writing and in set phrases: 悪いと知りながら、嘘をついた, he knew it was wrong, and he lied all the same. This one goes after nouns and adjectives too. You'll hear 残念ながら (ざんねんながら), "unfortunately", a lot.
+1. ながら can also be "although", and then it often has も after it: 悪いと知りながらも is "although he knew it was wrong".
 2. When you're talking, you can add the ながら half at the end: 音楽を聞こうよ。片付けながら, let's listen to some music, while we tidy up.
 3. Some pairs have turned into nouns, with no ながら: 歩きスマホ is walking while you look at your phone.
 
