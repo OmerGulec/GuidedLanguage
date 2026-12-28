@@ -22,6 +22,8 @@ CHATS = TRANSLATIONS / "chats"
 FICTION = TRANSLATIONS / "fiction"
 # Texts whose translators found them sexual, one name to a line.
 LEFT_OUT = CONTENT / "texts" / "left-out.txt"
+# Texts worth translating next, best first, one name to a line.
+CHOSEN = CONTENT / "texts" / "chosen.txt"
 
 
 def left_out(path: Path = LEFT_OUT) -> set[str]:

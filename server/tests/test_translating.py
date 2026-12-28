@@ -187,3 +187,39 @@ def test_a_cut_made_again_sorts_what_waits_and_leaves_what_is_begun(
 
     first = {p.stem: p.read_text(encoding="utf-8").split()[1] for p in tmp_path.glob("*.txt")}
     assert first == {"1001": "rpc-1", "2001": "vn-begun", "2002": "vn-easy", "2003": "vn-hard"}
+
+
+def test_the_chosen_are_cut_in_their_order_with_no_batch_for_both_kinds(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def text(name: str) -> Script:
+        fiction = name.startswith("vn")
+        source = NOVELS if fiction else REAL_PERSONA
+        return Script(name, source, 1, (Utterance("", "あ" * 6_000),), None, "", fiction=fiction)
+
+    kept = tmp_path / "kept"
+    (kept / "chats").mkdir(parents=True)
+    (kept / "chats" / "5066.tsv").write_text("## rpc-kept\n0\tHi.\n", encoding="utf-8")
+    chosen = tmp_path / "chosen.txt"
+    chosen.write_text("rpc-2\nvn-b\nrpc-kept\nvn-begun\nrpc-1\nvn-a\n", encoding="utf-8")
+    names = ("rpc-1", "rpc-2", "rpc-3", "rpc-kept", "vn-a", "vn-b", "vn-begun")
+    work = tmp_path / "work"
+    work.mkdir()
+    monkeypatch.setattr(translating, "WORK", work)
+    monkeypatch.setattr(translating, "TRANSLATIONS", kept)
+    monkeypatch.setattr(translating, "CHOSEN", chosen)
+    monkeypatch.setattr(translating, "read_scripts", lambda: map(text, names))
+    (work / "3001.txt").write_text("=== vn-begun ===\n", encoding="utf-8")
+    (work / "3001.tsv").write_text("", encoding="utf-8")
+    (work / "3002.txt").write_text("=== vn-a ===\n=== vn-b ===\n", encoding="utf-8")
+
+    translating.cut_chosen()
+
+    first = {p.stem: p.read_text(encoding="utf-8").split()[1] for p in work.glob("*.txt")}
+    assert first == {
+        "3001": "vn-begun",
+        "6001": "vn-b",
+        "6002": "vn-a",
+        "6003": "rpc-2",
+        "6004": "rpc-1",
+    }

@@ -4,6 +4,8 @@
 
     cut SOURCE...    cuts the texts of these sources (rpc, mpc, vn, scp) that have no English into
                      numbered batches, easiest first; their batches not begun are cut again
+    cut chosen       cuts the texts listed in content/ja/texts/chosen.txt instead, in its order,
+                     fiction before chats; every batch not begun goes, since it may hold one of them
     status           how many batches are at each step, and the next of each
     check BATCH...   checks new English against its batch and lays it beside the Japanese
     finished NAME... lays kept English (001, or a batch's number) beside the Japanese again
@@ -25,6 +27,7 @@ import console
 from pipeline import stories
 from pipeline.library import (
     CHATS,
+    CHOSEN,
     FICTION,
     LEFT_OUT,
     TRANSLATIONS,
@@ -257,27 +260,60 @@ def started(batch: str) -> bool:
     return (WORK / f"{batch}.tsv").exists()
 
 
+def next_number() -> int:
+    """The number of the next batch: after the last one where that is begun, and otherwise from the
+    next thousand. Numbers kept in the repository are taken, whichever machine cut them."""
+    kept = [path.stem for path in TRANSLATIONS.glob(KEPT)]
+    last = max(map(int, [*cut_batches(), *kept]), default=0)
+    return last + 1 if started(str(last)) else (last // CUT_SIZE + 1) * CUT_SIZE + 1
+
+
+def without_english() -> dict[str, Script]:
+    """The texts that have no English and are in no batch, by name."""
+    waiting = {name for batch in cut_batches() for name in names_in(batch)}
+    done = waiting | set(read_translations(TRANSLATIONS, KEPT))
+    return {s.name: s for s in read_scripts() if s.english is None and s.name not in done}
+
+
+def write_batches(cut_texts: Sequence[Sequence[Script]], first: int) -> None:
+    for number, batch in enumerate(cut_texts, first):
+        write(WORK / f"{number}.txt", batch_text(batch))
+    print(f"{sum(map(len, cut_texts))} texts in batches {first} to {first + len(cut_texts) - 1}")
+
+
 def cut(sources: Sequence[str]) -> None:
     WORK.mkdir(parents=True, exist_ok=True)
     for batch in cut_batches():
         if not started(batch) and all(name.split("-")[0] in sources for name in names_in(batch)):
             (WORK / f"{batch}.txt").unlink()
-    waiting = {name for batch in cut_batches() for name in names_in(batch)}
-    done = waiting | set(read_translations(TRANSLATIONS, KEPT))
     easy = ease(PACK)
-    # RealPersonaChat holds two chats twice.
-    scripts = {s.name: s for s in read_scripts() if s.source.id in sources and s.english is None}
-    left = [script for name, script in scripts.items() if name not in done]
+    left = [script for script in without_english().values() if script.source.id in sources]
     left.sort(key=lambda script: (-easy.get(script.name, 0.0), script.name))
-    # A cut made again for texts that wait goes on from the batches already begun.
-    last = max(cut_batches(), key=int, default="0")
-    after = int(last) // CUT_SIZE * CUT_SIZE + CUT_SIZE
-    first = count = int(last) + 1 if started(last) else after + 1
-    for count, batch in enumerate(batches(left, BATCH_CHARACTERS), first):
-        write(WORK / f"{count}.txt", batch_text(batch))
-    print(f"{len(left)} texts in batches {first} to {count}")
+    write_batches(list(batches(left, BATCH_CHARACTERS)), next_number())
     if unmeasured := sum(script.name not in easy for script in left):
         print(f"{unmeasured} of them are not in the pack and stand last: build it, then cut again")
+
+
+def cut_chosen() -> None:
+    WORK.mkdir(parents=True, exist_ok=True)
+    first = next_number()
+    for batch in cut_batches():
+        if not started(batch):
+            (WORK / f"{batch}.txt").unlink()
+    left = without_english()
+    chosen = CHOSEN.read_text(encoding="utf-8").split()
+    texts = [left[name] for name in chosen if name in left]
+    # Fiction and chats are translated by different instructions, so no batch holds both.
+    fiction = [script for script in texts if script.fiction]
+    chats = [script for script in texts if not script.fiction]
+    fiction_batches = list(batches(fiction, BATCH_CHARACTERS))
+    write_batches([*fiction_batches, *batches(chats, BATCH_CHARACTERS)], first)
+    print(f"the first {len(fiction_batches)} are fiction")
+
+    begun = {name for batch in cut_batches() if started(batch) for name in names_in(batch)}
+    known = left.keys() | begun | left_out() | set(read_translations(TRANSLATIONS, KEPT))
+    if missing := [name for name in chosen if name not in known]:
+        print("not in the sources here:", *missing)
 
 
 def status() -> None:
@@ -375,6 +411,8 @@ def keep(wanted: Sequence[str]) -> None:
 if __name__ == "__main__":
     console.use_utf8()
     match sys.argv[1:]:
+        case ["cut", "chosen"]:
+            cut_chosen()
         case ["cut", *sources] if sources:
             cut(sources)
         case ["status"]:
