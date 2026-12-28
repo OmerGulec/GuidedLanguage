@@ -401,6 +401,35 @@ Settled in it:
 
 Not done for N3: the comparison of the whole set with the guides that the first 27 lessons had, by two agents at the end (8 points of a 5-hour limit then). Each lesson was checked against its pages when it was written.
 
+**N2 and the used N1, from 28 December 2026.** The owner: "n2 grammar is important i think right?", and of N1, on hearing that a few points make most of its use, "can we easily get to 80% if so, might as well." 82 items:
+53 of N2, 25 of N1, and four on no such list that novels and SCP stories are full of. The most used come first as far as the teaching order allows, so that the owner can stop after any group. How the list was made,
+what was left out and what each group's writer has to know: `docs/brainstorm/2026-12-28/grammar-n2-n1/README.md`. For the owner to read: `grammar-n2-n1-list.md` in the project's folder.
+
+A group starts with its headers, its rules with their sentences in `checks.tsv`, and its lines in `seed-order.txt`, under "N2 and the used N1, the most common first" (one section for all of them); drafts of the rules are in that folder. None is made yet.
+
+In a cloud session the guides can't be saved by `guides.py`, since the network refuses their sites. `WebFetch` reads them, but retells a page and doesn't copy it: good for facts, not for the exact words. So the writer and the
+checker each fetch the pages of their items for themselves, ask for every claim, form, caution and comparison, and keep what they get in `data/guides/`.
+
+| Group | Items | Done |
+|---|---|---|
+| 52 | de-aru, stem-joining, zu | |
+| 53 | sura, te-made, te-demo, made-mo-nai | |
+| 54 | to-wa-ie, nagara-mo, tsutsu, tsutsu-aru, ni-mo-kakawarazu | |
+| 55 | fuu-ni, to-itta, to-itta-tokoro, mama-ni | |
+| 56 | ge, ka-no-you-ni, to-bakari-ni, gotoku, gimi, meku | |
+| 57 | uru, you-ga-nai, kaneru, kanenai, gatai, te-wa-irarenai | |
+| 58 | to-naru-to, kara-mireba, kara-shite, nari-ni, taru | |
+| 59 | koto-naku, nashi, zu-ni-sumu, naku-wa-nai, mo-shinai | |
+| 60 | nomi, de-shika-nai, ni-suginai, ni-kagiru, ni-koshita | |
+| 61 | you-ga, tomo, tatte, ta-tokoro-de, ni-seyo | |
+| 62 | to-douji-ni, to-omottara, nari-instant, buri, ageku | |
+| 63 | te-miseru, mai, you-dewa-nai-ka, ni-kimatteiru | |
+| 64 | yagaru, makuru, nuku, ttara, darou-ni | |
+| 65 | dake-ni, mono-dakara, no-koto-dakara, koto-dashi, yue, koto-ni | |
+| 66 | wa-mochiron, wa-tomokaku, ue-ni, ue-de, yara, no-yara | |
+| 67 | wo-moto-ni, ni-oujite, wo-motte, beku, te-koso | |
+| 68 | mono-nara, to-iu-mono-da, narade | |
+
 The app shows new lessons only once the pack is built again.
 
 The checkers also saw sentences the pack counted as certain for the wrong use, so that a study page would show them beside another

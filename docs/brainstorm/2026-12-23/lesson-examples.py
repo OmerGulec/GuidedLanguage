@@ -8,7 +8,7 @@ from pathlib import Path
 
 from langs.ja.analyser import Analyser
 from langs.ja.grammar import Grammar, read_rules
-from pipeline.grammar import RULES
+from store.paths import GRAMMAR_RULES
 
 sys.stdout.reconfigure(encoding="utf-8")
 item, longest, patterns = sys.argv[1], int(sys.argv[2]), sys.argv[3:]
@@ -19,7 +19,7 @@ sentences = pack.execute(
     " WHERE p.source = 'tatoeba' AND length(p.text) <= ? ORDER BY length(p.text)",
     (longest,),
 ).fetchall()
-analyser, grammar = Analyser(), Grammar(read_rules(RULES))
+analyser, grammar = Analyser(), Grammar(read_rules(GRAMMAR_RULES))
 for pattern in patterns:
     print(f"\n## {item}  {pattern}")
     shown = 0
