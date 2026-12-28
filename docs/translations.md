@@ -16,27 +16,31 @@ On 25 December the owner asked whether the text was enough and, on the figures, 
 
 ## The chosen texts
 
-`content/ja/texts/chosen.txt`: 723 texts, best first, 675 chats, 35 SCP stories and 13 scenes, 600,000 characters. `cut chosen` makes 64 batches of them here, 6001 to 6064, the first 11 fiction and the rest chats, since the two follow different instructions. It takes the next free thousand, leaves out what has English by then, and names a text the sources on that machine lack: pass over it. It reads the sources and never the pack, so it doesn't matter whether the pack was built before. The message to start the run is in `one-wave.md`.
+`content/ja/texts/chosen.txt`: 525 texts, best first, 442 chats, 54 SCP stories and 29 scenes, 600,000 characters. `cut chosen` makes 68 batches of them, 6001 to 6068, the first 30 fiction and the rest chats, since the two follow different instructions. It takes the next free thousand, leaves out what has English by then, and names a text the sources on that machine lack: pass over it. It reads the sources and never the pack, so it doesn't matter whether the pack was built before. The message to start the run is in `one-wave.md`.
 
-**How they were chosen.** Two counts for each of the 6,640 words of the path (those with a page, and the N2 words still without one), and for 157 N2 and N1 grammar points:
-- sentences its card could show: translated, in the card's spelling, every other word in it known by 1,000 words later, Tatoeba's included;
-- sentences the learner could read in a text: in a stretch of three or more (009), once the whole path is known.
+**How they were chosen.** First for words alone, 723 texts. Then the owner, the same day: "i want to ensure we pick good stuff to translate." So good reading weighs as much as words:
 
-The first sentence a word gets counts most, the second half as much, the tenth a tenth, and none after it. The texts that bring most for their length come first. Only a text of which a third can be read by the end of the path is taken, which leaves 4,475 chats, about 115 stories and 55 scenes of the 8,755 texts without English. Out by script: stories with sexual words, later parts of a series, and those that need the page they stood on (its pictures, its buttons, leftover code). Out by hand after reading: eleven, for gore, a girl shown off, or being nonsense on purpose. A learner's ten sentences are a guess: about as many as a word has reviews in its first two years.
+- **Every story and scene was read to its end,** 150 of them, and 83 stay: 48 light, 21 dark, 14 sad. 67 are out: 21 hard to follow without their series or cut off, 19 for sexual matter, 12 for a suicide or gore told at length, 10 in which nothing happens, 5 for the Japanese itself (stiff, nonsense on purpose, slurs, nearly all hiragana). `verdicts.tsv`, with the scripts, has a line on each: pass over those 67, and the 11 of `out-before-reading.txt`, when the stories go on in order. A script had left out others unread, for sexual words, suicide or gore, or too much of their series.
+- **Chats come from the better half,** by script: many lines on the chat's three main subjects, longer lines, few that only greet or nod; at most three chats to a subject. 30 were read whole: 28 hold together, one is a scrap, one begins in an earlier talk. Those that begin so, or have sexual words, are out by script since. Ten more, drawn from the final list, all hold.
+- **Two fifths are stories,** by length. Anything from 40% to 60% brings the same words.
+
+What a text brings was counted for each word of the path and for 157 N2 and N1 grammar points: sentences its card could show (translated, every other word in it known by 1,000 words later, Tatoeba's included), and sentences the learner could read in a text once the whole path is known. The first sentence a word gets counts most, the second half as much, the tenth a tenth, and none after it. Only a text of which a third can be read by the end of the path is taken. A learner's ten sentences are a guess: about as many as a word has reviews in its first two years.
 
 **What they add, against 60 batches in order:**
 
 | | chosen | stories in order | chats in order |
 |---|---|---|---|
-| words whose cards reach three sentences | 69 | 15 | 9 |
-| words whose cards reach ten | 154 | 53 | 41 |
-| words in ten or more sentences of the texts, Tatoeba left out | 187 | 137 | 73 |
+| words whose cards reach three sentences | 54 | 11 | 7 |
+| words whose cards reach ten | 99 | 45 | 39 |
+| words that stand in one of our texts for the first time | 123 | 28 | 31 |
+| words in ten or more sentences of the texts, Tatoeba left out | 197 | 137 | 73 |
 
-- In order, the first line takes some 300 batches of stories or 380 of chats.
-- Of the 5,000 commonest words only 21 have under three sentences for their card, and 215 under ten. What is short are the 1,640 after them, the last N3 words and the N2 words: 420 have under three. Of the N2 words 52 more reach three.
-- **The SCP stories change little:** without them the three lines read 67, 149 and 178. They are in for variety, not for words.
-- **Why 60 batches:** the second ten bring half of what the first ten do, the last ten a fifth, and it fits one 5-hour window. Past about 100, choosing is no better than going in order.
-- **Little of it will be read as things stand.** By day 650 a learner who does as told has read 23,000 of the 274,000 chosen words, because Reading offers the longest stretch, whatever words are in it (009). The cards profit at once. Were Reading to offer, from each source in turn, the stretch richest in words learned and hardly met, the texts we already have would show that learner 5,742 words of the path at least once in place of 5,261, and 5,911 with the chosen ones. That is a change to 009, for the owner to decide.
+- **The count takes a word's other common spellings as taught** (言う beside いう), which the app doesn't do yet.
+- Keeping to the better half of the chats costs a fifth of what words alone would bring.
+- Of the 5,000 commonest words only 21 have under three sentences for their card, and 215 under ten. What is short are the 1,640 after them, the last N3 words and the N2 words: 420 have under three.
+- **Why 600,000 characters:** the second ten batches bring half of what the first ten do, the last ten a fifth, and it fits one 5-hour window. Past about 100 batches, choosing is no better than going in order.
+- **Little of it will be read as things stand.** Measured with the first choice: by day 650 a learner who does as told has read 23,000 of its 274,000 words, because Reading offers the longest stretch, whatever words are in it (009). The cards profit at once. Were Reading to offer, from each source in turn, the stretch richest in words learned and hardly met, the texts we already have would show that learner 5,742 words of the path at least once in place of 5,261. That is a change to 009, for the owner to decide.
+- A few stories bring a stray line of their page along (空白, a list of links at the end). They do no harm: translate them as they stand.
 
 The scripts are in `docs/brainstorm/2026-12-28/choosing-texts/`.
 
