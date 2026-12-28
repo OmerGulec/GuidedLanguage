@@ -301,7 +301,8 @@ def report(dump: Path) -> None:
     overdue = sum(card.memory.due < now for card in state.cards.values())
     print(f"{len(state.cards)} cards, {overdue} due now")
 
-    per_passage = unknowns(values(state, pack, settings, now, "reading"), pack)
+    # An import marks nothing known, so no word needs the spelling it is taught in.
+    per_passage = unknowns(values(state, pack, {}, settings, now, "reading").counted, pack)
     print(f"passages fully known: {np.mean(per_passage < 0.5):.1%}")
     print(f"passages with one unknown: {np.mean((per_passage >= 0.5) & (per_passage < 1.5)):.1%}")
 

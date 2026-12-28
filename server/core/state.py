@@ -6,7 +6,18 @@ from datetime import date, datetime, timedelta
 from typing import Literal, assert_never
 
 from core.card_state import CardState, Typed, answered, earned_interval, waits_for_typing
-from core.cards import ASKED_BY_ALL, CLOZE, FIRST_RUNGS, GAP, RECOGNIZE, RUNGS, Card, Goal
+from core.cards import (
+    ASKED_BY_ALL,
+    CLOZE,
+    FIRST_RUNGS,
+    GAP,
+    NEW_RUNGS,
+    RECOGNIZE,
+    RUNGS,
+    SPELLING,
+    Card,
+    Goal,
+)
 from core.days import end_of, study_day
 from core.events import (
     Chosen,
@@ -90,7 +101,8 @@ class State:
     introduced: Mapping[str, datetime]
     marks: Mapping[str, Mark]
     cards: Mapping[str, CardState]
-    # Items whose first rung a lookup, miss or failed exercise made due on a study day.
+    # What a lookup, miss or failed exercise made due on a study day: first cards and those of
+    # other spellings by their subject, an item marked known and never asked by its id.
     made_due: Mapping[str, date]
     # The study day each passage was last read on.
     read: Mapping[Modality, Mapping[str, date]]
@@ -182,10 +194,10 @@ def advance(
                 if reason != "import":
                     taught[item] = Taught(day, reason)
                 if reason == "reteach":
+                    made_due.update(dict.fromkeys(_asked_again(item, cards), day))
                     for card, held in cards.items():
                         if item in Card.parse(card).items:
                             cards[card] = replace(held, lapses=0, suspended=False)
-                    made_due[item] = day
             case Reviewed(card=card, passed=passed, method="typed", passage=passage) if (
                 Card.parse(card).rung == CLOZE
             ):
@@ -193,11 +205,11 @@ def advance(
                 _record_shown(shown, items, passage)
                 typed.update(dict.fromkeys(items, Typed(event.at, passed)))
             case Reviewed(card=card, passed=passed, passage=passage):
-                parsed = Card.parse(card)
+                parsed, first_answer = Card.parse(card), card not in cards
                 _record_shown(shown, parsed.items, passage)
                 if parsed.rung in ASKED_BY_ALL:
                     _record_answer(answers, parsed.items, passed, event.at)
-                marked = None if card in cards else _marked_item(card, marks)
+                marked = _marked_item(card, marks) if first_answer else None
                 if marked is not None and not passed:
                     # A failed first review refutes the mark: memory restarts from real reviews
                     # and the item is re-taught, as a suspended one is (014).
@@ -205,7 +217,7 @@ def advance(
                     withdrawn[marked] = day
                     fresh = answered(None, passed, event.at, settings)
                     cards[card] = replace(fresh, suspended=True)
-                elif parsed.rung == GAP and card not in cards:
+                elif parsed.rung == GAP and first_answer:
                     start = _spelling_memory(parsed.items[0], cards, marks, settings)
                     cards[card] = answered(None, passed, event.at, settings, start)
                 else:
@@ -218,27 +230,36 @@ def advance(
                         longest_interval=longest(parsed, event),
                     )
                 _carry(parsed, passed, cards, event.at, settings)
-                if parsed.rung in FIRST_RUNGS:
+                if parsed.rung in NEW_RUNGS:
+                    made_due.pop(parsed.subject, None)
+                if parsed.rung in FIRST_RUNGS and first_answer:
                     for item in parsed.items:
                         made_due.pop(item, None)
-            case Missed(item=item) if missed := _first_cards(item, cards):
-                # The learner says they did not know it, which a look-up alone does not say.
-                _record_answer(answers, (item,), False, event.at)
+            case Missed(item=item, spelling=spelling) if _first_cards(item, cards):
+                # The learner says they did not know it, which a look-up alone does not say. A
+                # spelling never asked is asked from now on.
+                own = Card((item,), spelling, SPELLING).id
+                missed = _cards_in(spelling, item, cards) or [own]
+                if missed != [own]:
+                    _record_answer(answers, (item,), False, event.at)
                 for card in missed:
                     parsed = Card.parse(card)
                     cards[card] = answered(
-                        cards[card],
+                        cards.get(card),
                         False,
                         event.at,
                         settings,
                         longest_interval=longest(parsed, event),
                     )
                     _carry(parsed, False, cards, event.at, settings)
+            case LookedUp(item=item, spelling=spelling) if _first_cards(item, cards):
+                for card in _cards_in(spelling, item, cards):
+                    made_due[Card.parse(card).subject] = day + timedelta(days=1)
             case LookedUp(item=item) | Missed(item=item):
                 made_due[item] = day + timedelta(days=1)
             case Exercised(passed=False, items=items):
                 for item in items:
-                    made_due[item] = day + timedelta(days=1)
+                    made_due.update(dict.fromkeys(_asked_by(item, cards), day + timedelta(days=1)))
             case Marked(item=item, status=status, reason=reason):
                 if reason == "lesson" and item not in taught:
                     _begin_anew(item, cards, marks, made_due)
@@ -320,7 +341,7 @@ def typed_first(
     return (
         card.rung == RECOGNIZE
         and item in gaps
-        and made_due.get(item, date.max) > day
+        and made_due.get(card.subject, date.max) > day
         and waits_for_typing(held, typed.get(item), day, settings)
     )
 
@@ -347,7 +368,7 @@ def due_cards(
         first = card.rung in FIRST_RUNGS
         if first:
             held_first.update(card.items)
-        looked_up = first and any(made_due.get(item, date.max) <= day for item in card.items)
+        looked_up = card.rung in NEW_RUNGS and made_due.get(card.subject, date.max) <= day
         if held.suspended or not (held.due < end or looked_up):
             continue
         if typed_first(card, held, made_due, typed, gaps, day, settings):
@@ -394,6 +415,28 @@ def _first_cards(item: str, cards: Mapping[str, CardState]) -> list[str]:
         for card in cards
         if (parsed := Card.parse(card)).rung in FIRST_RUNGS and item in parsed.items
     ]
+
+
+def _cards_in(spelling: str | None, item: str, cards: Mapping[str, CardState]) -> list[str]:
+    """The cards that ask an item in a spelling a learner stopped at. One that writes the sound is
+    known through any first card, so where none asks it those stand for it; a word known only in
+    another spelling has none in this (013)."""
+    own = [Card((item,), spelling, rung).id for rung in NEW_RUNGS]
+    held = [card for card in own if card in cards]
+    return held or ([] if spelling is not None else _first_cards(item, cards))
+
+
+def _asked_by(item: str, cards: Mapping[str, CardState]) -> list[str]:
+    """The subjects of an item's first cards; of one never asked, the item."""
+    return [Card.parse(card).subject for card in _first_cards(item, cards)] or [item]
+
+
+def _asked_again(item: str, cards: Mapping[str, CardState]) -> list[str]:
+    """The subjects a re-taught item is asked by next: those missed so often that its page came
+    up, or its first cards where only a later one was."""
+    missed = [Card.parse(id) for id, held in cards.items() if held.suspended]
+    subjects = [c.subject for c in missed if c.rung in NEW_RUNGS and item in c.items]
+    return subjects or _asked_by(item, cards)
 
 
 def _carry(

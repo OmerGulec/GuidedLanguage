@@ -2,7 +2,7 @@ from collections import Counter
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
-from itertools import chain
+from itertools import chain, islice
 
 from core.candidates import (
     LADDER_OF,
@@ -12,9 +12,21 @@ from core.candidates import (
     offered_item,
     offers,
     showable,
+    spellings_waiting,
 )
 from core.card_state import CardState
-from core.cards import CLOZE, FIRST_RUNGS, GAP, LADDERS, RUNGS, Card, Goal, ladder
+from core.cards import (
+    CLOZE,
+    FIRST_RUNGS,
+    GAP,
+    LADDERS,
+    NEW_RUNGS,
+    RUNGS,
+    SPELLING,
+    Card,
+    Goal,
+    ladder,
+)
 from core.days import next_boundary, study_day
 from core.events import Modality
 from core.pack import Pack
@@ -130,9 +142,9 @@ def _new(
     reteaching: int,
     lessons: int,
 ) -> tuple[str, ...]:
-    """New items spend the new budget; rungs that unlocked get an equal allowance of their own,
-    so a goal with more rungs adds cards without slowing the pace of new words. New grammar also
-    spends the grammar cap, and the lessons left of the day's."""
+    """New items and other spellings of known words spend the new budget; rungs that unlocked get an
+    equal allowance of their own, so a goal with more rungs adds cards without slowing the pace of
+    new words. New grammar also spends the grammar cap, and the lessons left of the day's."""
     today = study_day(now, settings)
     learned_today = [
         card
@@ -143,7 +155,7 @@ def _new(
         lesson.day == today and lesson.reason == "new" and _formation(item, ranking)
         for item, lesson in state.taught.items()
     )
-    started = Counter(card.rung in FIRST_RUNGS for card in learned_today)
+    started = Counter(card.rung in NEW_RUNGS for card in learned_today)
     later_rungs = any(len(ladder(kind, goal)) > 1 for kind in LADDERS)
     allowance = {
         True: max(0, settings.new_budget - started[True] - formations_today - reteaching),
@@ -158,16 +170,26 @@ def _new(
         card.rung in FIRST_RUNGS and card.items[0] in state.chosen for card in learned_today
     )
 
+    spellings_started = sum(card.rung == SPELLING for card in learned_today)
+
     chosen = _chosen(state, ranking, goal, today, settings.chosen_per_day - chosen_started)
     ranked = (offer for offer in offers(state, ranking, goal) if offer not in chosen)
     rested = _rested(state, today, settings)
     carrying = _carrying(state, now, settings)
+    # A word that was asked lately, or is to be today, lets its other spelling wait.
+    ready = (
+        card.id
+        for card in spellings_waiting(state, ranking, settings)
+        if carrying.isdisjoint(card.items) and all(rested(item, card.id) for item in card.items)
+    )
+    most_spellings = min(settings.spellings_per_day, settings.new_budget // 2)
+    other_spellings = islice(ready, max(0, most_spellings - spellings_started))
     new: list[str] = []
-    for offer in chain(chosen, ranked):
+    for offer in chain(chosen, other_spellings, ranked):
         if allowance[True] == 0 and allowance[False] == 0:
             break
         card = None if _formation(offer, ranking) else Card.parse(offer)
-        first = card is None or card.rung in FIRST_RUNGS
+        first = card is None or card.rung in NEW_RUNGS
         grammar = first and (card is None or card.items[0] in ranking.grammar)
         lesson = grammar and offered_item(offer, ranking) not in state.introduced
         if (
@@ -253,7 +275,7 @@ def _carrying(state: State, now: datetime, settings: Settings) -> frozenset[str]
     today, end_of_day = study_day(now, settings), next_boundary(now, settings)
 
     def coming(card: Card, held: CardState) -> bool:
-        looked_up = any(state.made_due.get(item, date.max) <= today for item in card.items)
+        looked_up = state.made_due.get(card.subject, date.max) <= today
         return held.suspended or looked_up or held.due < end_of_day
 
     cards = ((Card.parse(card_id), held) for card_id, held in state.cards.items())
@@ -310,9 +332,7 @@ def _reviews(
             to_type.update(card.items)
             continue
 
-        made_due = card.rung in FIRST_RUNGS and any(
-            state.made_due.get(item, date.max) <= today for item in card.items
-        )
+        made_due = card.rung in NEW_RUNGS and state.made_due.get(card.subject, date.max) <= today
         scheduled = held.due < end_of_day and all(rested(i, card_id) for i in card.items)
         stepping = held.memory.phase != "review" and study_day(held.due, settings) == today
         if scheduled and stepping:

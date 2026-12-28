@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 from api.study import GOAL
 from core.candidates import Ranking, lessons_waiting, showable
 from core.card_state import CardState
-from core.cards import FIRST_RUNGS, GAP, RUNGS, Card
+from core.cards import FIRST_RUNGS, GAP, NEW_RUNGS, RUNGS, Card
 from core.days import next_boundary, study_day
 from core.plan import first_card
 from core.settings import Settings
@@ -153,6 +153,8 @@ class Standings:
             if card.rung == GAP and read_on is not None and read_on <= max(due, self.today):
                 continue
             days.append(due if held.asked == latest else max(due, rested))
+            if card.rung in NEW_RUNGS and card.subject in state.made_due:
+                days.append(state.made_due[card.subject])
 
         if self._asks_mark(item) and not any(card.rung in FIRST_RUNGS for card, _ in cards):
             days.append(study_day(starting(item, state.marks[item], settings).memory.due, settings))
@@ -161,8 +163,8 @@ class Standings:
                 for prerequisite in self._prerequisites(item)
                 if prerequisite in state.withdrawn
             ]
-        if days and item in state.made_due:
-            days.append(state.made_due[item])
+            if item in state.made_due:
+                days.append(state.made_due[item])
         return min(days, default=None)
 
     def _asks_mark(self, item: str) -> bool:

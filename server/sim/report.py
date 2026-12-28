@@ -44,9 +44,10 @@ def report() -> None:
             reviews = [d.reviews for d in days]
             failed = sum(d.failed for d in days) / max(1, sum(reviews))
             at = simulation.events[-1].at
-            per_passage = unknowns(
-                values(simulation.state, pack, learner_settings, at, "reading"), pack
+            reading = values(
+                simulation.state, pack, order.spellings, learner_settings, at, "reading"
             )
+            per_passage = unknowns(reading.counted, pack)
             print(
                 f"{month:>5}  {np.mean(reviews):>11.0f}  {max(reviews):>11}  {failed:>6.1%}"
                 f"  {len(simulation.state.cards):>5}  {np.mean(per_passage < 0.5):>11.1%}"

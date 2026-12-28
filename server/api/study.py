@@ -27,13 +27,14 @@ from api.library import (
     Viewer,
     WordView,
     item_view,
+    listed,
     passage_view,
 )
 from api.server import Server
-from api.settings import Readings, core_settings, learner_settings
-from api.word_pages import WordPage
+from api.settings import core_settings, learner_settings
+from api.word_pages import Narrower, Spelling, WordPage
 from core.candidates import offered_item
-from core.cards import CLOZE, FIRST_RUNGS, GAP, Card, Goal
+from core.cards import CLOZE, FIRST_RUNGS, GAP, NEW_RUNGS, SPELLING, Card, Goal
 from core.days import next_boundary, study_day
 from core.events import Event, Reviewed
 from core.pack import Column
@@ -42,13 +43,13 @@ from core.plan import Plan, Situation, plan
 from core.settings import Settings
 from core.state import State, advance, begun_by_lesson
 from core.unknowns import unknowns
-from core.values import values
+from core.values import Values, values
 from store.texts import read_page
 
 # v1 has the Reader goal only (docs/v1.md); other goals arrive as a setting, and their rungs as
 # new members here. `cloze` is asked of every learner before a word is away for long (013).
 GOAL: Goal = "reader"
-type ReaderRung = Literal["recognize", "gap", "cloze", "sentence"]
+type ReaderRung = Literal["recognize", "spelling", "gap", "cloze", "sentence"]
 EXAMPLES = 3
 # Sentences weighed for a word's first meeting, to find one that shows it as listed.
 MEETING_CHOICES = 10
@@ -111,6 +112,8 @@ class PageStep(BaseModel):
     kind: Literal["page"] = "page"
     reason: PageReason
     item: WordView | GrammarView
+    # How the page writes a word; none for grammar.
+    spelling: str | None
     examples: list[Example]
 
 
@@ -168,13 +171,16 @@ class Day:
     now: datetime
     study_day: date
     # Values and unknowns for reading, at the next study-day boundary (013).
-    reading: NDArray[np.float64]
+    values: Values
     unknown: NDArray[np.float64]
-    readings: Readings
+
+    @property
+    def reading(self) -> NDArray[np.float64]:
+        return self.values.counted
 
     @property
     def viewer(self) -> Viewer:
-        return Viewer(self.state, self.reading, self.readings, self.settings)
+        return Viewer(self.state, self.values, self.settings)
 
     def begun(self, card: str) -> bool:
         """Whether a card is a new item's, first asked today. A word's gap card starts days
@@ -185,20 +191,20 @@ class Day:
 
     def first_asked_today(self, card: str) -> bool:
         held = self.state.cards.get(card)
-        first = Card.parse(card).rung in FIRST_RUNGS
-        return first and held is not None and held.learned == self.study_day
+        new = Card.parse(card).rung in NEW_RUNGS
+        return new and held is not None and held.learned == self.study_day
 
 
 def planned(server: Server, library: Library, account: int, situation: Situation) -> Day:
-    learner = learner_settings(server, account)
-    settings = core_settings(learner)
+    settings = core_settings(learner_settings(server, account))
     state = server.learners.state(account, settings)
     now = server.clock()
-    reading = values(state, library.pack, settings, next_boundary(now, settings), "reading")
-    unknown = unknowns(reading, library.pack)
+    pack, spellings = library.pack, library.ranking.spellings
+    reading = values(state, pack, spellings, settings, next_boundary(now, settings), "reading")
+    unknown = unknowns(reading.counted, pack)
     today = plan(state, library.pack, library.ranking, GOAL, situation, settings, now)
     day = study_day(now, settings)
-    return Day(today, state, settings, now, day, reading, unknown, learner.readings)
+    return Day(today, state, settings, now, day, reading, unknown)
 
 
 @dataclass(frozen=True, slots=True)
@@ -228,8 +234,9 @@ def sequence(part: Part, day: Day, library: Library) -> list[Ask | Teach | Meet]
 
     cards = [offer for offer in today.new if offer not in library.pack.grammar]
     checks = [card for card in cards if Card.parse(card).rung in FIRST_RUNGS]
+    spellings = [card for card in cards if Card.parse(card).rung == SPELLING]
     if part == "reviews":
-        unlocked = [card for card in cards if card not in checks]
+        unlocked = [card for card in cards if card not in checks and card not in spellings]
         practice = [*today.reviews, *unlocked, *today.later]
         return [
             *(Teach(item, "reteach") for item in today.reteach),
@@ -243,7 +250,8 @@ def sequence(part: Part, day: Day, library: Library) -> list[Ask | Teach | Meet]
             continue
         pages.append(Teach(item, "new") if item in library.pack.grammar else Meet(offer))
     retries = [card for card in (*today.reviews, *today.later) if day.begun(card)]
-    return [*pages, *(Ask(card) for card in (*checks, *retries))]
+    # Another spelling is asked with no page before it: the learner may read it already (009).
+    return [*pages, *(Ask(card) for card in (*spellings, *checks, *retries))]
 
 
 def item_of(step: Ask | Teach | Meet, library: Library) -> str:
@@ -263,9 +271,11 @@ def _step(
         case Ask(card=card):
             return _card_step(card, day, library)
         case Teach(item=item, reason=reason):
+            view = _view(library, item, day)
             return PageStep(
                 reason=reason,
-                item=_view(library, item, day),
+                item=view,
+                spelling=None if isinstance(view, GrammarView) else _missed_in(view, day, library),
                 examples=shown_examples(item, day, library),
             )
         case Meet(offer=offer):
@@ -274,7 +284,7 @@ def _step(
             assert isinstance(view, WordView), f"{offer} is met as a word"
             passage = _meeting_passage(card, view, day, library)
             return MeetingStep(
-                spelling=_spelling(card, view),
+                spelling=_spelling(card, view, library),
                 item=view,
                 passage=passage,
                 form=None if passage is None else _form(passage, view),
@@ -289,17 +299,17 @@ def _card_step(id: str, day: Day, library: Library) -> CardStep:
     item = card.items[0]
     view = _view(library, item, day)
     grammar = isinstance(view, GrammarView)
-    page = library.word_pages.by_word.get(item)
+    page, other = library.word_pages.by_word.get(item), library.word_pages.spellings.get(item)
     gap = page.gap if page is not None and card.rung in (GAP, CLOZE) else None
     chosen = _card_passage(id, day, library) if gap is None else gap.passage
     return CardStep(
         card=id,
         rung=_reader_rung(card),
-        spelling=None if isinstance(view, GrammarView) else _spelling(card, view, page),
+        spelling=None if isinstance(view, GrammarView) else _spelling(card, view, library),
         item=view,
         passage=None if chosen is None else passage_view(library, chosen, day.viewer, item),
         marked=grammar and (held is None or not held.graduated),
-        picks=[] if page is None else picks(card, page),
+        picks=picks(card, page, other),
         gap=None if gap is None else Mark(start=gap.start, end=gap.end),
         back_in=_back_in(id, day, library),
     )
@@ -311,10 +321,18 @@ def _card_passage(card: str, day: Day, library: Library) -> str | None:
     return chosen[card]
 
 
-def picks(card: Card, page: WordPage) -> list[Pick]:
+def picks(card: Card, page: WordPage | None, other: Spelling | None = None) -> list[Pick]:
     """What a word's card asks to pick (004): from its meaning, the word; from its spelling, how
-    it is read and what it means, or in kana, what it means. None in a kanji spelling the page was
-    not written for, whose reading it would leave unasked."""
+    it is read and what it means, or in kana, what it means; in another spelling than it was
+    learned in, how it is read, and what it means where that is less. None in a kanji spelling
+    nothing was written for, whose reading it would leave unasked."""
+    if other is not None and card.spelling == other.spelling:
+        reading = Pick(asks="reading", right=other.reading, wrong=_wrong(other.wrong_readings))
+        if card.rung == SPELLING:
+            return [reading] if other.narrower is None else [reading, _meaning(other.narrower)]
+        return [] if page is None else [reading, _meaning(other.narrower or page)]
+    if page is None or card.rung == SPELLING:
+        return []
     if card.rung == GAP:
         assert page.gap is not None, f"{card.id} was asked without a gap question"
         others = [Wrong(text=other.form, why=other.why) for other in page.gap.others]
@@ -325,11 +343,14 @@ def picks(card: Card, page: WordPage) -> list[Pick]:
     in_kana = card.spelling is None
     if not in_kana and card.spelling != page.word:
         return []
-    meaning = Pick(asks="meaning", right=page.means, wrong=_wrong(page.wrong_meanings))
     if in_kana or page.word == page.reading:
-        return [meaning]
+        return [_meaning(page)]
     reading = Pick(asks="reading", right=page.reading, wrong=_wrong(page.wrong_readings))
-    return [reading, meaning]
+    return [reading, _meaning(page)]
+
+
+def _meaning(of: WordPage | Narrower) -> Pick:
+    return Pick(asks="meaning", right=of.means, wrong=_wrong(of.wrong_meanings))
 
 
 def _wrong(texts: Sequence[str]) -> list[Wrong]:
@@ -345,10 +366,14 @@ def _back_in(card: str, day: Day, library: Library) -> int:
 
 
 def _meeting_passage(card: Card, word: WordView, day: Day, library: Library) -> PassageView | None:
-    """The sentence the word's page was written with, or the clearest the library has."""
+    """The sentence written down to meet the word in, in the spelling it is met in where there is
+    one, or the clearest the library has."""
     page = library.word_pages.by_word.get(word.id)
-    if page is not None and page.passage in library.pack.passage_index:
-        return passage_view(library, page.passage, day.viewer, None)
+    other = library.word_pages.spellings.get(word.id)
+    so_written = None if other is None or other.spelling != card.spelling else other.passage
+    for passage in (so_written, None if page is None else page.passage):
+        if passage is not None and passage in library.pack.passage_index:
+            return passage_view(library, passage, day.viewer, None)
 
     column = library.columns.get(Column(word.id, card.spelling))
     if column is None:
@@ -423,17 +448,26 @@ def shown_examples(item: str, day: Day, library: Library) -> list[Example]:
 
 def _reader_rung(card: Card) -> ReaderRung:
     match card.rung:
-        case "recognize" | "gap" | "cloze" | "sentence" as rung:
+        case "recognize" | "spelling" | "gap" | "cloze" | "sentence" as rung:
             return rung
         case rung:
             raise AssertionError(f"{rung} is not a rung of the Reader goal")
 
 
-def _spelling(card: Card, word: WordView, page: WordPage | None = None) -> str:
-    """A card that asks for the word names no spelling of it: its page has it."""
-    if card.rung in (GAP, CLOZE) and page is not None:
-        return page.word
+def _spelling(card: Card, word: WordView, library: Library) -> str:
+    """A card that asks for the word names no spelling of it, so it is shown as it is listed."""
+    if card.rung in (GAP, CLOZE) and (as_listed := listed(library, word.id)) is not None:
+        return as_listed[0]
     return card.spelling or word.readings[0]
+
+
+def _missed_in(word: WordView, day: Day, library: Library) -> str:
+    """The spelling a word was missed in so often that its page comes up again, or the one it is
+    taught in."""
+    missed = (Card.parse(card) for card, held in day.state.cards.items() if held.suspended)
+    asked = next((c for c in missed if word.id in c.items and c.rung in NEW_RUNGS), None)
+    taught = library.ranking.spellings.get(word.id) if asked is None else asked.spelling
+    return taught or word.readings[0]
 
 
 def _view(library: Library, item: str, day: Day) -> WordView | GrammarView:

@@ -7,10 +7,10 @@ import numpy as np
 from numpy.typing import NDArray
 
 from core.candidates import Ranking
-from core.cards import CLOZE, GAP, RECOGNIZE, Card, Goal
+from core.cards import CLOZE, GAP, RECOGNIZE, SPELLING, Card, Goal
 from core.days import study_day
 from core.events import Event, Introduced, LookedUp, Marked, Modality, Payload, Read, Reviewed
-from core.pack import Pack
+from core.pack import Column, Pack
 from core.plan import Situation, plan
 from core.reading import lines_read, next_passages, next_text
 from core.settings import Settings
@@ -96,11 +96,11 @@ class Simulation:
         self._known: dict[str, _Trace] = {}
         # How likely each word tried can be typed while it is remembered.
         self._typing: dict[str, float] = {}
-        self._passage_items: list[set[str]] = [set() for _ in pack.passages]
+        self._passage_columns: list[set[Column]] = [set() for _ in pack.passages]
         passages: list[int] = pack.appearance_passages.tolist()
         columns: list[int] = pack.appearance_columns.tolist()
         for passage, column in zip(passages, columns, strict=True):
-            self._passage_items[passage].add(pack.columns[column].item)
+            self._passage_columns[passage].add(pack.columns[column])
 
     def import_answers(self, cards: Iterable[str], days_ago: Iterable[int]) -> None:
         """Cards answered in another app on days before this one, then left alone. Their history
@@ -131,7 +131,7 @@ class Simulation:
 
     def _study_day(self) -> None:
         now = self._study_time()
-        value = {m: values(self.state, self.pack, self.settings, now, m) for m in MODALITIES}
+        value = {m: self._values(now, m) for m in MODALITIES}
         unknown = {m: unknowns(value[m], self.pack) for m in MODALITIES}
         reviews = failed = new = 0
 
@@ -176,6 +176,10 @@ class Simulation:
             now += SESSION_GAP
 
         self.days.append(DayRecord(self.day, reviews, failed, new))
+
+    def _values(self, at: datetime, modality: Modality) -> NDArray[np.float64]:
+        spellings = self.ranking.spellings
+        return values(self.state, self.pack, spellings, self.settings, at, modality).counted
 
     def _answer(self, card: str, at: datetime) -> bool:
         """Being asked from its spelling keeps a word known from its meaning too, and being asked
@@ -273,16 +277,21 @@ class Simulation:
         payloads: list[Payload] = []
         for passage in passages:
             payloads.append(Read(passage, modality, text))
-            for item in sorted(self._passage_items[self.pack.passage_index[passage]]):
-                understood = self._random.random() < self._understanding(item, at)
+            columns = self._passage_columns[self.pack.passage_index[passage]] - self.pack.latin
+            for column in sorted(columns, key=lambda c: (c.item, c.spelling or "")):
+                understood = self._random.random() < self._understanding(column.item, at)
                 if not understood and self._random.random() < LOOKUP_CHANCE:
-                    payloads.append(LookedUp(item, passage, surface="", context=""))
+                    looked_up = LookedUp(column.item, passage, "", "", column.spelling)
+                    payloads.append(looked_up)
         return payloads
 
     def _trace(self, card: str, trace: _Trace) -> _Trace:
         self._traces[card] = trace
-        for item in Card.parse(card).items:
-            self._item_traces.setdefault(item, []).append(trace)
+        parsed = Card.parse(card)
+        # How a word is read in one more spelling says nothing of what it means.
+        if parsed.rung != SPELLING:
+            for item in parsed.items:
+                self._item_traces.setdefault(item, []).append(trace)
         return trace
 
     def _understanding(self, item: str, at: datetime) -> float:

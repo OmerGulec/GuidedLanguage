@@ -126,7 +126,8 @@ def report(path: Path) -> None:
     ]
     state = derive(marks, settings)
     tomorrow = imported_at + timedelta(days=1)
-    per_passage = unknowns(values(state, pack, settings, tomorrow, "reading"), pack)
+    reading = values(state, pack, pack_ranking.spellings, settings, tomorrow, "reading")
+    per_passage = unknowns(reading.counted, pack)
     print(f"passages fully known: {np.mean(per_passage < 0.5):.1%}")
     print(f"passages with one unknown: {np.mean((per_passage >= 0.5) & (per_passage < 1.5)):.1%}")
 

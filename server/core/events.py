@@ -35,6 +35,9 @@ class LookedUp:
     passage: str
     surface: str
     context: str
+    # The word's spelling there, as the dictionary lists it; None where it writes the sound, and in
+    # events from before spellings were told apart.
+    spelling: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -61,6 +64,8 @@ class Missed:
     passage: str
     surface: str
     context: str
+    # As of a look-up.
+    spelling: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

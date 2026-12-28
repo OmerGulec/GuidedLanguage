@@ -59,7 +59,7 @@ def test_a_kanji_is_shown_in_another_word_than_the_one_being_learned() -> None:
         "確": Kanji(means="sure", seen_in=[seen("確認"), seen("確か")]),
         "認": Kanji(means="recognise", seen_in=[seen("確認")]),
     }
-    view = word_page_view(WordPage.model_validate(written()), cards)
+    view = word_page_view(WordPage.model_validate(written()), WordPages({}, cards, {}))
     assert [(k.kanji, k.seen_in and k.seen_in.word) for k in view.kanji] == [
         ("確", "確か"),
         ("認", None),
@@ -130,7 +130,7 @@ def pages(users: Path) -> WordPages:
         mixed=[MixedUp(word="犬", reading="いぬ", means="dog", apart="A dog is not this.")],
         gap=gap,
     )
-    return WordPages({page.id: page}, kanji)
+    return WordPages({page.id: page}, kanji, {})
 
 
 def signed_in(client: TestClient) -> TestClient:

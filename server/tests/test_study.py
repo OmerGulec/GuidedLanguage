@@ -125,7 +125,15 @@ def test_a_word_is_met_as_the_dictionary_lists_it_or_its_form_is_named(
 
 
 def test_a_word_is_met_as_listed_and_said_in_the_translation_where_a_passage_offers_it() -> None:
-    suru = WordView(id="w:1157170", spellings=[], readings=["する"], meaning=["to do"], senses=[])
+    suru = WordView(
+        id="w:1157170",
+        spellings=[],
+        readings=["する"],
+        usual="する",
+        written=[],
+        meaning=["to do"],
+        senses=[],
+    )
 
     def passage(id: str, text: str, translation: str, start: int, end: int) -> PassageView:
         span = Span(

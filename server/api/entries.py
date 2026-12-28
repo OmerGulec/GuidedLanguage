@@ -6,7 +6,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
-from api.library import Library
+from api.library import Library, listed
 from api.search import Search
 from api.standing import Standing, Standings
 from core.pack import Word
@@ -138,12 +138,9 @@ class Shelf:
 
     def word_row(self, id: str) -> WordRow:
         word, page = self.index.words[id], self.library.word_pages.by_word.get(id)
-        if page is not None:
-            written, reading, means = page.word, page.reading, page.means
-        else:
-            written = self._spelling(word)
-            reading = word.readings[0]
-            means = "; ".join(word.glosses[:GLOSSES_LISTED])
+        as_listed = listed(self.library, id)
+        written, reading = as_listed or (self._spelling(word), word.readings[0])
+        means = "; ".join(word.glosses[:GLOSSES_LISTED]) if page is None else page.means
         return WordRow(
             id=id,
             standing=self.standings.standing(id),

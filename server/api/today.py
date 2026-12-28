@@ -11,6 +11,7 @@ from pydantic import BaseModel
 from api.library import Library
 from api.server import Server
 from api.study import Day, item_of, planned, sequence
+from core.cards import SPELLING, Card
 from core.days import study_day
 from core.plan import Situation
 
@@ -23,7 +24,7 @@ class Today(BaseModel):
     new: int
     reading: int
     # Done today: pages read in Lessons, cards of items learned on earlier days answered and words
-    # typed, and new items met.
+    # typed, and new items met, with the words first asked in another spelling.
     lessons_read: int
     reviewed: int
     met: int
@@ -56,5 +57,9 @@ def today_of(day: Day, library: Library) -> Today:
             for card, held in day.state.cards.items()
         )
         + sum(study_day(typed.at, day.settings) == when for typed in day.state.typed.values()),
-        met=pages["new"],
+        met=pages["new"]
+        + sum(
+            Card.parse(card).rung == SPELLING and held.learned == when
+            for card, held in day.state.cards.items()
+        ),
     )

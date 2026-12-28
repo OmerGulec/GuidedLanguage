@@ -50,7 +50,8 @@ def report() -> None:
                 print(f"  grammar met in the first {day} days: {' '.join(grammar)}")
                 continue
             at = simulation.events[-1].at
-            reading = values(simulation.state, pack, settings, at, "reading")
+            spellings = order.spellings
+            reading = values(simulation.state, pack, spellings, settings, at, "reading").counted
             found = longest_stretches(reading, unknowns(reading, pack), pack)
             readable = Counter(text_sources[s.text] for s in found if s.sentences >= READABLE)
             longest = max((s.sentences for s in found), default=0)

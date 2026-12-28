@@ -6,8 +6,8 @@ from typing import assert_never
 
 from pydantic import BaseModel
 
-from api.settings import Readings
 from core.pack import Column
+from core.settings import Readings
 from store import texts
 
 

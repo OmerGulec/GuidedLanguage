@@ -20,7 +20,8 @@ MEASURED_AT = datetime(2026, 1, 2, tzinfo=UTC)
 def report() -> None:
     pack = read_pack(PACK)
     settings = Settings()
-    order = ranked(ranking(pack, settings, read_eligible(PACK)).frequency, excluded=frozenset())
+    pack_ranking = ranking(pack, settings, read_eligible(PACK))
+    order = ranked(pack_ranking.frequency, excluded=frozenset())
 
     print("words known  fully known  one unknown")
     for count in KNOWN_WORDS:
@@ -29,7 +30,8 @@ def report() -> None:
             for item in order[:count]
         ]
         state = derive(marks, settings)
-        per_passage = unknowns(values(state, pack, settings, MEASURED_AT, "reading"), pack)
+        reading = values(state, pack, pack_ranking.spellings, settings, MEASURED_AT, "reading")
+        per_passage = unknowns(reading.counted, pack)
         print(
             f"{count:>11}  {np.mean(per_passage == 0):>11.1%}  {np.mean(per_passage == 1):>11.1%}"
         )

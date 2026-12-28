@@ -22,6 +22,7 @@ from tests.history import TOKYO, at, event
 CARD = "w:1606560@分かる/recognize"
 GAP = "w:1606560/gap"
 ITEM = "w:1606560"
+SUBJECT = "w:1606560@分かる"
 
 
 def passed(when: datetime) -> Event:
@@ -96,8 +97,8 @@ def test_a_look_up_still_brings_the_spelling_card_after_the_word_is_asked_from_i
     asked = event(at(5, 9), Reviewed(GAP, passed=True, method="choice"))
     history = [passed(at(1, 9)), passed(at(4, 9)), looked_up]
 
-    assert ITEM in derive([*history, asked], TOKYO).made_due
-    assert ITEM not in derive([*history, passed(at(5, 9))], TOKYO).made_due
+    assert SUBJECT in derive([*history, asked], TOKYO).made_due
+    assert SUBJECT not in derive([*history, passed(at(5, 9))], TOKYO).made_due
 
 
 def test_graduating_needs_a_pass_on_a_later_study_day() -> None:
@@ -136,7 +137,7 @@ def test_repeated_lapses_suspend_until_the_item_is_retaught() -> None:
     state: State = derive([*history, reteach], settings)
     assert not state.cards[CARD].suspended
     assert state.cards[CARD].lapses == 0
-    assert ITEM in state.made_due
+    assert SUBJECT in state.made_due
 
 
 def test_value_is_zero_until_passed_one_while_on_schedule_then_recall_chance() -> None:
@@ -172,10 +173,10 @@ def test_a_sentence_read_in_one_text_leaves_the_other_texts_holding_it_unread() 
 
 def test_lookup_makes_the_item_due_next_study_day_until_reviewed() -> None:
     lookup = event(at(3, 2), LookedUp(ITEM, "p1", "分かる", "よく分かる。"))
-    assert derive([passed(at(1, 9)), lookup], TOKYO).made_due[ITEM] == at(3, 9).date()
+    assert derive([passed(at(1, 9)), lookup], TOKYO).made_due[SUBJECT] == at(3, 9).date()
 
     reviewed = derive([passed(at(1, 9)), lookup, passed(at(3, 9))], TOKYO)
-    assert ITEM not in reviewed.made_due
+    assert SUBJECT not in reviewed.made_due
 
 
 def test_twenty_chosen_words_wait_at_most_and_a_word_already_met_is_never_chosen() -> None:

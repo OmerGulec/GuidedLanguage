@@ -1,10 +1,15 @@
 from dataclasses import dataclass
+from typing import Literal
 from zoneinfo import ZoneInfo
 
 from fsrs.scheduler import DEFAULT_PARAMETERS
 
 UTC = ZoneInfo("UTC")
 FSRS_PARAMETERS = tuple(DEFAULT_PARAMETERS)
+
+# Readings printed over the text: never, over words not yet known, or over every word written in
+# kanji.
+type Readings = Literal["off", "unknown", "kanji"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -24,6 +29,10 @@ class Settings:
     lessons_per_day: int = 3
     # Words chosen with Learn this a day, first among new words and within the budget (009).
     chosen_per_day: int = 3
+    # Other spellings of known words asked for the first time a day, within the new budget and at
+    # most half of it, and how long the word's memory must last before (009).
+    spellings_per_day: int = 2
+    well_known_days: float = 21
     # Rank is frequency over effort (009): a grammar use takes longer to learn than a word.
     word_effort: float = 1.0
     grammar_effort: float = 3.0
@@ -46,3 +55,5 @@ class Settings:
     longest_interval_days: int = 365
     typed_per_day: int = 30
     typing_wait_days: int = 14
+    # A known word counts in every spelling whose reading is printed over it (013).
+    readings: Readings = "unknown"

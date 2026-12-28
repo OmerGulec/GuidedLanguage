@@ -1,15 +1,15 @@
 """Word pages, written ahead of time: a line to remember a word by, its kanji, the words it is mixed
-up with, and what its questions offer. A word without one is shown from the dictionary alone and
-marked by the learner."""
+up with, and what its questions offer; and what is asked of a word in another spelling. A word
+without a page is shown from the dictionary alone and marked by the learner."""
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Self
+from typing import Annotated, Self
 
-from pydantic import BaseModel, TypeAdapter, model_validator
+from pydantic import BaseModel, Field, TypeAdapter, model_validator
 
-from store.paths import KANJI, WORD_PAGES
+from store.paths import KANJI, SPELLINGS, WORD_PAGES
 
 
 class MixedUp(BaseModel):
@@ -70,31 +70,68 @@ class WordPage(BaseModel):
 
     @model_validator(mode="after")
     def _no_wrong_choice_is_right(self) -> Self:
-        choices = [
-            (self.reading, self.wrong_readings),
-            (self.means, self.wrong_meanings),
-        ]
+        _tell_apart(self.word, self.reading, self.wrong_readings)
+        _tell_apart(self.word, self.means, self.wrong_meanings)
         if self.gap is not None:
-            choices.append((self.gap.answer, [other.form for other in self.gap.others]))
+            _tell_apart(self.word, self.gap.answer, [other.form for other in self.gap.others])
             if not self.gap.others:
                 raise ValueError(f"{self.word}: its gap offers no other word")
-        for right, wrong in choices:
-            if len({right, *wrong}) != len(wrong) + 1:
-                raise ValueError(f"{self.word}: {right} is offered twice, or a wrong choice is")
         return self
+
+
+class Narrower(BaseModel):
+    """What a spelling means where it says less than the word: 観る is watching, not all seeing."""
+
+    means: str
+    wrong_meanings: list[str]
+    # What tells it from the word's usual spelling.
+    apart: str
+
+
+class Spelling(BaseModel):
+    """A word's other spelling, besides the one most common in the library, and what is asked in
+    it."""
+
+    id: str
+    spelling: str
+    reading: str
+    # Whether a learner who has not met the word yet begins with this spelling.
+    first: bool
+    wrong_readings: Annotated[list[str], Field(min_length=1)]
+    # None where the two mean the same.
+    narrower: Narrower | None
+    # A sentence to meet the word in, so written; none where the page's own is clearer.
+    passage: str | None
+
+    @model_validator(mode="after")
+    def _no_wrong_choice_is_right(self) -> Self:
+        _tell_apart(self.spelling, self.reading, self.wrong_readings)
+        if self.narrower is not None:
+            _tell_apart(self.spelling, self.narrower.means, self.narrower.wrong_meanings)
+        return self
+
+
+def _tell_apart(word: str, right: str, wrong: Sequence[str]) -> None:
+    if len({right, *wrong}) != len(wrong) + 1:
+        raise ValueError(f"{word}: {right} is offered twice, or a wrong choice is")
 
 
 @dataclass(frozen=True, slots=True)
 class WordPages:
     by_word: Mapping[str, WordPage]
     kanji: Mapping[str, Kanji]
+    # By word, in the order they are taken up, the most used first.
+    spellings: Mapping[str, Spelling]
 
 
-NO_WORD_PAGES = WordPages({}, {})
+NO_WORD_PAGES = WordPages({}, {}, {})
 
 
-def read_word_pages(words: Path = WORD_PAGES, kanji: Path = KANJI) -> WordPages:
-    """Every page in the folder's files, by word, and the card of each kanji."""
+def read_word_pages(
+    words: Path = WORD_PAGES, kanji: Path = KANJI, spellings: Path = SPELLINGS
+) -> WordPages:
+    """Every page in the folder's files, by word, the card of each kanji, and each word's other
+    spelling."""
     written = TypeAdapter(list[WordPage])
     pages = [
         page
@@ -105,4 +142,8 @@ def read_word_pages(words: Path = WORD_PAGES, kanji: Path = KANJI) -> WordPages:
     if len(by_word) != len(pages):
         raise ValueError("a word has two pages")
     cards = TypeAdapter(dict[str, Kanji]).validate_json(kanji.read_text(encoding="utf-8"))
-    return WordPages(by_word, cards)
+    others = TypeAdapter(list[Spelling]).validate_json(spellings.read_text(encoding="utf-8"))
+    by_other = {other.id: other for other in others}
+    if len(by_other) != len(others):
+        raise ValueError("a word has two other spellings")
+    return WordPages(by_word, cards, by_other)

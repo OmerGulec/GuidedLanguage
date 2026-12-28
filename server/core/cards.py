@@ -24,6 +24,9 @@ RECOGNIZE = "recognize"
 GAP = "gap"
 # The word typed into that sentence.
 CLOZE = "cloze"
+# How a word is read in a spelling other than the one it was learned in. A word has one for each
+# such spelling, so it is on no ladder: nothing waits for it.
+SPELLING = "spelling"
 _WORD = (
     Rung(RECOGNIZE, _ALL),
     Rung(GAP, _ALL),
@@ -45,9 +48,12 @@ LADDERS: dict[LadderKind, tuple[Rung, ...]] = {
     "contrast": (Rung("contrast", _ALL),),
 }
 FIRST_RUNGS = frozenset(ladder[0].name for ladder in LADDERS.values())
-RUNGS = {rung.name: rung for ladder in LADDERS.values() for rung in ladder}
-# What is asked whatever the learner's goal.
-ASKED_BY_ALL = frozenset(rung.name for rung in RUNGS.values() if rung.goals == _ALL)
+# The cards a day's new budget is spent on.
+NEW_RUNGS = FIRST_RUNGS | {SPELLING}
+_ON_LADDERS = {rung.name: rung for ladder in LADDERS.values() for rung in ladder}
+RUNGS = _ON_LADDERS | {SPELLING: Rung(SPELLING, _ALL)}
+# What is asked of an item whatever the learner's goal.
+ASKED_BY_ALL = frozenset(rung.name for rung in _ON_LADDERS.values() if rung.goals == _ALL)
 
 
 def ladder(kind: LadderKind, goal: Goal) -> tuple[Rung, ...]:
@@ -61,11 +67,14 @@ class Card:
     rung: str
 
     @property
-    def id(self) -> str:
+    def subject(self) -> str:
+        """What the card asks about: its item, or its item in one spelling."""
         subject = "+".join(self.items)
-        if self.spelling is not None:
-            subject += f"@{self.spelling}"
-        return f"{subject}/{self.rung}"
+        return subject if self.spelling is None else f"{subject}@{self.spelling}"
+
+    @property
+    def id(self) -> str:
+        return f"{self.subject}/{self.rung}"
 
     @staticmethod
     def parse(card_id: str) -> Card:

@@ -43,6 +43,7 @@ class LookedUp(_Payload):
     passage: str
     surface: str
     context: str
+    spelling: str | None = None
 
 
 class Read(_Payload):
@@ -68,6 +69,7 @@ class Missed(_Payload):
     passage: str
     surface: str
     context: str
+    spelling: str | None = None
 
 
 class Skipped(_Payload):
@@ -156,16 +158,20 @@ def _payload(
             return core.Introduced(item, reason, passage)
         case Reviewed(card=card, passed=passed, method=method, answer=answer, passage=passage):
             return core.Reviewed(card, passed, method, answer, passage)
-        case LookedUp(item=item, passage=passage, surface=surface, context=context):
-            return core.LookedUp(item, passage, surface, context)
+        case LookedUp(
+            item=item, passage=passage, surface=surface, context=context, spelling=spelling
+        ):
+            return core.LookedUp(item, passage, surface, context, spelling)
         case Read(passage=passage, modality=modality, text=text):
             return core.Read(passage, modality, text)
         case Exercised(
             exercise=exercise, passage=passage, passed=passed, items=items, answer=answer
         ):
             return core.Exercised(passage, exercise, passed, tuple(items), answer)
-        case Missed(item=item, passage=passage, surface=surface, context=context):
-            return core.Missed(item, passage, surface, context)
+        case Missed(
+            item=item, passage=passage, surface=surface, context=context, spelling=spelling
+        ):
+            return core.Missed(item, passage, surface, context, spelling)
         case Skipped(text=text, reason=reason):
             return core.Skipped(text, reason)
         case Chosen(item=item, passage=passage):

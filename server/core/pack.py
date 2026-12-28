@@ -115,6 +115,12 @@ class Column:
     spelling: str | None
 
 
+def in_latin_letters(spelling: str) -> bool:
+    """Whether a word is written in Latin letters, narrow or wide, and in no others."""
+    letters = [character for character in spelling if character.isalpha()]
+    return bool(letters) and all("LATIN" in unicodedata.name(letter, "") for letter in letters)
+
+
 @dataclass(frozen=True, slots=True, eq=False)
 class Pack:
     passages: tuple[str, ...]
@@ -143,3 +149,5 @@ class Pack:
     # Words the dictionary lacks, made by the analyser for a token no entry fits: they have no
     # meaning to teach.
     unlisted: frozenset[str] = frozenset()
+    # Words in Latin letters, which every learner reads: they count as known, and none is taught.
+    latin: frozenset[Column] = frozenset()

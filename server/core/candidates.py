@@ -1,4 +1,4 @@
-from collections.abc import Iterator, Mapping, Set
+from collections.abc import Iterator, Mapping, Sequence, Set
 from dataclasses import dataclass
 from functools import cache
 
@@ -6,13 +6,23 @@ import numpy as np
 from numpy.typing import NDArray
 
 from core.card_state import CardState
-from core.cards import GAP, LADDERS, Card, Goal, LadderKind, Rung, ladder
-from core.pack import GrammarItem, Pack
+from core.cards import GAP, LADDERS, RECOGNIZE, SPELLING, Card, Goal, LadderKind, Rung, ladder
+from core.pack import Column, GrammarItem, Pack
 from core.passages import exemplified
 from core.settings import Settings
 from core.state import State, begun_by_lesson
 
 LADDER_OF: dict[str, LadderKind] = {"use": "grammar", "formation": "formation"}
+
+
+@dataclass(frozen=True, slots=True)
+class OtherSpelling:
+    """A spelling, other than the most common, that a word is asked in too."""
+
+    item: str
+    spelling: str
+    # Whether a word not met yet begins with it instead.
+    first: bool
 
 
 @dataclass(frozen=True, slots=True, eq=False)
@@ -22,11 +32,15 @@ class Ranking:
     frequency: Mapping[str, float]
     # Frequency over effort; formations and systems take the rank of their best dependent.
     rank: Mapping[str, float]
-    # Each word's most common spelling in the library; None for a sound spelling.
+    # The spelling each word is taught in: its most common in the library, or the one it was given
+    # to begin with; None for a sound spelling.
     spellings: Mapping[str, str | None]
+    # The other spellings words are asked in, in the order they are taken up.
+    other_spellings: tuple[OtherSpelling, ...]
     grammar: Mapping[str, GrammarItem]
     # The items that can be taught: those an eligible passage shows, since nothing is taught
-    # without an example, but for words the dictionary lacks, which have no meaning.
+    # without an example, but for words the dictionary lacks, which have no meaning, and those in
+    # Latin letters, which every learner reads.
     teachable: frozenset[str]
     # Every ranked item, highest rank first, ties by id (009).
     order: tuple[str, ...]
@@ -35,7 +49,11 @@ class Ranking:
 
 
 def ranking(
-    pack: Pack, settings: Settings, eligible: NDArray[np.bool_], gaps: Set[str] = frozenset()
+    pack: Pack,
+    settings: Settings,
+    eligible: NDArray[np.bool_],
+    gaps: Set[str] = frozenset(),
+    other_spellings: Sequence[OtherSpelling] = (),
 ) -> Ranking:
     """Eligible passages are those the shell may show: translated, and allowed by their
     source's display policy."""
@@ -62,12 +80,17 @@ def ranking(
     for column, count in zip(pack.columns, per_column.tolist(), strict=True):
         if column.item not in pack.grammar and count > best.get(column.item, -1):
             best[column.item], spellings[column.item] = count, column.spelling
+    latin = {item for item, spelling in spellings.items() if Column(item, spelling) in pack.latin}
+    asked = tuple(other for other in other_spellings if other.item in spellings)
+    spellings |= {other.item: other.spelling for other in asked if other.first}
 
     frequency = {item: n for item, n in zip(items, totals.tolist(), strict=True) if n}
     ranks = _ranks(frequency, pack.grammar, settings)
     order = tuple(sorted(ranks, key=lambda item: _place(item, ranks, pack.grammar)))
-    teachable = exemplified(pack, eligible) - pack.unlisted
-    return Ranking(frequency, ranks, spellings, pack.grammar, teachable, order, frozenset(gaps))
+    teachable = exemplified(pack, eligible) - pack.unlisted - latin
+    return Ranking(
+        frequency, ranks, spellings, asked, pack.grammar, teachable, order, frozenset(gaps)
+    )
 
 
 def _ranks(
@@ -178,6 +201,25 @@ def offers(state: State, ranking: Ranking, goal: Goal) -> Iterator[str]:
             continue
         card = _next_rung(item, rungs, held_rungs, marked_known=mark is not None)
         if card is not None:
+            yield card
+
+
+def spellings_waiting(state: State, ranking: Ranking, settings: Settings) -> Iterator[Card]:
+    """The first cards of other spellings, in their order: those of a word well known in the one it
+    was learned in, and never asked in this (009)."""
+    asked: set[str] = set()
+    well_known: set[str] = set()
+    for card_id, held in state.cards.items():
+        card = Card.parse(card_id)
+        asked.add(card.subject)
+        lasting = held.memory.stability >= settings.well_known_days
+        if card.rung == RECOGNIZE and held.graduated and held.passed and lasting:
+            well_known.update(card.items)
+    for other in ranking.other_spellings:
+        card = Card((other.item,), other.spelling, SPELLING)
+        mark = state.marks.get(other.item)
+        ignored = mark is not None and mark.status == "ignored"
+        if other.item in well_known and card.subject not in asked and not ignored:
             yield card
 
 

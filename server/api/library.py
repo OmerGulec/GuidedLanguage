@@ -14,14 +14,14 @@ from pydantic import BaseModel, Field
 
 from api.prose import Block, blocks, taught
 from api.ruby import Printed, Ruby, chosen
-from api.settings import Readings
-from api.word_pages import NO_WORD_PAGES, Kanji, MixedUp, SeenIn, WordPage, WordPages
-from core.candidates import Ranking, ranking
+from api.word_pages import NO_WORD_PAGES, MixedUp, SeenIn, WordPage, WordPages
+from core.candidates import OtherSpelling, Ranking, ranking
 from core.cards import FIRST_RUNGS, Card
-from core.pack import Column, Pack, Register, Role, Source
+from core.pack import Column, Pack, Register, Role, Source, Word
 from core.passages import SETTLED
 from core.settings import Settings
 from core.state import State
+from core.values import Values
 from langs.ja.ruby import japanese
 from store.database import per_thread
 from store.pack import read_eligible, read_pack
@@ -48,6 +48,10 @@ type Status = Literal["known", "new", "fading", "partly", "unknown"]
 
 # Memory that lasts less than this many days is new (docs/reading.md).
 NEW_STABILITY_DAYS = 21
+# A word's page names the spelling the library has it in at least this often of all, and any other
+# it has at least so many times.
+USUAL_SHARE = 2 / 3
+FEWEST_WRITTEN = 10
 
 
 class KanjiView(BaseModel):
@@ -67,11 +71,21 @@ class WordPageView(BaseModel):
     mixed: list[MixedUp]
 
 
+class SpellingView(BaseModel):
+    spelling: str
+    # What tells it from the word's usual spelling; none where they mean the same.
+    apart: str | None
+
+
 class WordView(BaseModel):
     kind: Literal["word"] = "word"
     id: str
     spellings: list[str]
     readings: list[str]
+    # How texts mostly write it; none where no one spelling is most of them.
+    usual: str | None
+    # The spellings in kanji a learner meets it in, the most common first.
+    written: list[SpellingView]
     # The main meaning, which cards are graded on (004), then the other senses.
     meaning: list[str]
     senses: list[list[str]]
@@ -104,6 +118,8 @@ class Span(BaseModel):
     # A word, or grammar: the use where settled, otherwise the uses the learner was taught. A
     # name has none, and counts as known (013).
     items: list[str]
+    # The dictionary's spelling of a word here; none where it writes the sound, or for the rest.
+    spelling: str | None = None
     # How a name is read; nothing else has one here.
     reading: str | None
 
@@ -160,16 +176,16 @@ class Library:
     columns: dict[Column, int]
     sources: dict[str, Source]
     word_pages: WordPages
+    # How often the library has each word in each spelling, the most common first.
+    written: Mapping[str, Mapping[str | None, int]]
 
 
 @dataclass(frozen=True, slots=True)
 class Viewer:
-    """Whom a view is made for: what they know, with their values for reading, and which
-    readings they see printed over kanji."""
+    """Whom a view is made for: what they know, with their values for reading."""
 
     state: State
-    values: NDArray[np.float64]
-    readings: Readings
+    values: Values
     settings: Settings
 
 
@@ -180,12 +196,29 @@ def load_library(path: Path, settings: Settings, word_pages: WordPages = NO_WORD
     return Library(
         texts,
         pack,
-        ranking(pack, settings, eligible, gaps(word_pages, pack)),
+        ranking(pack, settings, eligible, gaps(word_pages, pack), other_spellings(word_pages)),
         eligible,
         columns,
         read_sources(texts()),
         word_pages,
+        _written(pack),
     )
+
+
+def _written(pack: Pack) -> Mapping[str, Mapping[str | None, int]]:
+    counts = np.bincount(pack.appearance_columns, minlength=len(pack.columns)).tolist()
+    words: dict[str, dict[str | None, int]] = defaultdict(dict)
+    for count, column in sorted(zip(counts, pack.columns, strict=True), key=lambda c: -c[0]):
+        if column.item not in pack.grammar:
+            words[column.item][column.spelling] = count
+    return words
+
+
+def other_spellings(word_pages: WordPages) -> list[OtherSpelling]:
+    return [
+        OtherSpelling(other.id, other.spelling, other.first)
+        for other in word_pages.spellings.values()
+    ]
 
 
 def gaps(word_pages: WordPages, pack: Pack) -> frozenset[str]:
@@ -207,20 +240,51 @@ def word_view(library: Library, id: str) -> WordView | None:
         id=id,
         spellings=list(word.spellings),
         readings=list(word.readings),
+        usual=_usual(library, id, word),
+        written=_spellings(library, id),
         meaning=list(word.glosses) if page is None else [page.means],
         senses=[list(sense) for sense in senses[1:]],
-        page=None if page is None else word_page_view(page, library.word_pages.kanji),
+        page=None if page is None else word_page_view(page, library.word_pages),
     )
 
 
-def word_page_view(page: WordPage, cards: Mapping[str, Kanji]) -> WordPageView:
+def _usual(library: Library, id: str, word: Word) -> str | None:
+    counts = library.written.get(id, {})
+    most = next(iter(counts), None)
+    if not counts or counts[most] < USUAL_SHARE * sum(counts.values()):
+        return None
+    return word.readings[0] if most is None else most
+
+
+def _spellings(library: Library, id: str) -> list[SpellingView]:
+    counts, other = library.written.get(id, {}), library.word_pages.spellings.get(id)
+    often = [s for s, n in counts.items() if s is not None and n >= FEWEST_WRITTEN]
+    apart = (
+        {} if other is None or other.narrower is None else {other.spelling: other.narrower.apart}
+    )
+    asked = [] if other is None else [other.spelling]
+    return [SpellingView(spelling=s, apart=apart.get(s)) for s in dict.fromkeys([*often, *asked])]
+
+
+def listed(library: Library, id: str) -> tuple[str, str] | None:
+    """How a word with a page is written and read where the course lists it: as its page has it,
+    unless it was given another spelling to begin with."""
+    page, other = library.word_pages.by_word.get(id), library.word_pages.spellings.get(id)
+    if other is not None and other.first:
+        return other.spelling, other.reading
+    return None if page is None else (page.word, page.reading)
+
+
+def word_page_view(page: WordPage, pages: WordPages) -> WordPageView:
+    cards, other = pages.kanji, pages.spellings.get(page.id)
+    spelled = page.word if other is None else page.word + other.spelling
     kanji = [
         KanjiView(
             kanji=character,
             means=card.means,
             seen_in=next((seen for seen in card.seen_in if seen.word != page.word), None),
         )
-        for character in dict.fromkeys(page.word)
+        for character in dict.fromkeys(spelled)
         if (card := cards.get(character)) is not None
     ]
     return WordPageView(accent=page.accent, hook=page.hook, kanji=kanji, mixed=page.mixed)
@@ -265,7 +329,7 @@ def page_ruby(library: Library, text: str, viewer: Viewer) -> list[Ruby]:
     found: list[Ruby] = []
     for start, end in japanese(text):
         stored = read_page_ruby(library.db(), text[start:end])
-        for r in chosen(stored, viewer.readings, knows):
+        for r in chosen(stored, viewer.settings.readings, knows):
             found.append(Ruby(start=start + r.start, end=start + r.end, kana=r.kana))
     return found
 
@@ -330,11 +394,13 @@ def _printed(
     """A passage's items where they appear, and the readings printed over it."""
     state = viewer.state
     forms: dict[tuple[int, int], list[tuple[str, float, float]]] = defaultdict(list)
+    spellings: dict[tuple[int, int], str | None] = {}
     for o in read_occurrences(library.db(), passage):
-        spelling = None if o.phonetic else o.spelling
+        column = Column(o.item, None if o.phonetic else o.spelling)
         forms[o.start, o.end].append(
-            (o.item, o.probability, _value(library, viewer.values, o.item, spelling))
+            (o.item, o.probability, _value(library, viewer.values, column))
         )
+        spellings[o.start, o.end] = None if o.item in library.pack.grammar else column.spelling
     roles = read_roles(library.db(), passage)
     known = {item for item, mark in state.marks.items() if mark.status == "known"}
     taught = state.introduced.keys() | known
@@ -348,7 +414,15 @@ def _printed(
         words: list[Role] = [roles[item] for item, _, _ in found if item in roles]
         role = words[0] if words else "grammar"
         spans.append(
-            Span(start=start, end=end, status=status, role=role, items=shown, reading=None)
+            Span(
+                start=start,
+                end=end,
+                status=status,
+                role=role,
+                items=shown,
+                spelling=spellings[start, end],
+                reading=None,
+            )
         )
     names = read_names(library.db(), passage)
     spans += [
@@ -360,7 +434,7 @@ def _printed(
     found = read_ruby(library.db(), passage)
     ruby = [
         r
-        for r in chosen(found, viewer.readings, _knows(library, viewer), names)
+        for r in chosen(found, viewer.settings.readings, _knows(library, viewer), names)
         if not any(start <= r.start and r.end <= end for start, end in hidden)
     ]
     return sorted(spans, key=lambda span: span.start), ruby
@@ -378,19 +452,19 @@ def _source_view(source: Source, position: int, text: str | None = None) -> Sour
 
 
 def _knows(library: Library, viewer: Viewer) -> Callable[[Column], bool]:
-    """Whether a learner knows a word in a spelling: its value is above zero, so its card was
-    passed and has not failed since (013)."""
+    """Whether a learner reads a word in a spelling with nothing printed over it: a card of that
+    spelling was passed and has not failed since (013)."""
 
     def knows(column: Column) -> bool:
         index = library.columns.get(column)
-        return index is not None and viewer.values[index] > 0
+        return index is not None and viewer.values.unaided[index] > 0
 
     return knows
 
 
-def _value(library: Library, values: NDArray[np.float64], item: str, spelling: str | None) -> float:
-    column = library.columns.get(Column(item, spelling))
-    return 0.0 if column is None else float(values[column])
+def _value(library: Library, values: Values, column: Column) -> float:
+    index = library.columns.get(column)
+    return 0.0 if index is None else float(values.counted[index])
 
 
 def _status(found: list[tuple[str, float, float]], retention: float) -> Status:

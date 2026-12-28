@@ -1,7 +1,9 @@
+from dataclasses import replace
+
 from api.library import Viewer, grammar_view, load_library, passage_view
 from api.ruby import Printed
-from api.settings import Readings
 from core.events import Event, Marked
+from core.settings import Readings
 from core.state import derive
 from core.values import values
 from store.pack import UnsettledForm, read_unsettled_forms
@@ -13,8 +15,10 @@ LIBRARY = load_library(FIXTURE, TOKYO)
 
 
 def viewer(events: list[Event], readings: Readings) -> Viewer:
-    state = derive(events, TOKYO)
-    return Viewer(state, values(state, LIBRARY.pack, TOKYO, at(2, 4), "reading"), readings, TOKYO)
+    settings = replace(TOKYO, readings=readings)
+    state, spellings = derive(events, settings), LIBRARY.ranking.spellings
+    held = values(state, LIBRARY.pack, spellings, settings, at(2, 4), "reading")
+    return Viewer(state, held, settings)
 
 
 def knowing(item: str) -> list[Event]:
@@ -79,10 +83,12 @@ def test_every_use_is_written_as_itself_or_its_form() -> None:
 
 
 def two_words_in_kanji() -> tuple[str, list[Ruby], list[str]]:
-    """A passage with two words written in kanji that cards can teach, its ruby and the words."""
+    """A passage with two words in the kanji their cards ask them in, its ruby and the words."""
     for passage in LIBRARY.pack.passages:
         found = read_ruby(LIBRARY.db(), passage)
-        words = [r.word.item for r in found if r.word is not None and r.word in LIBRARY.columns]
+        written = [r.word for r in found if r.word is not None]
+        taught = LIBRARY.ranking.spellings
+        words = [word.item for word in written if taught.get(word.item) == word.spelling]
         if len(set(words)) >= 2:
             return passage, found, words
     raise AssertionError("the fixture has no passage with two words in kanji")

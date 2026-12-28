@@ -9,7 +9,17 @@ from pathlib import Path
 import numpy as np
 from numpy.typing import NDArray
 
-from core.pack import Column, GrammarItem, Occurrence, Pack, Passage, Source, Text, Word
+from core.pack import (
+    Column,
+    GrammarItem,
+    Occurrence,
+    Pack,
+    Passage,
+    Source,
+    Text,
+    Word,
+    in_latin_letters,
+)
 
 SCHEMA = """
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -299,6 +309,11 @@ def read_pack(path: Path) -> Pack:
         text_starts=text_starts,
         text_offered=np.array([text in offered for text in texts], dtype=np.bool_),
         unlisted=unlisted,
+        latin=frozenset(
+            column
+            for column in column_index
+            if column.spelling is not None and in_latin_letters(column.spelling)
+        ),
     )
 
 

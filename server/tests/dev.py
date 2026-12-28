@@ -22,7 +22,7 @@ from numpy.typing import NDArray
 
 import console
 from api.app import address, create_app, now
-from api.library import gaps
+from api.library import gaps, other_spellings
 from api.web import BUILD
 from api.word_pages import read_word_pages
 from core.candidates import Ranking, ranking
@@ -79,11 +79,13 @@ def ending_yesterday(events: list[Event], today: datetime, settings: Settings) -
 
 def fingerprint(name: str, pack: Path) -> str:
     """Changes whenever the learner's simulation could: another pack, other words with a gap
-    question, or other code."""
+    question or another spelling, or other code."""
     stat = pack.stat()
-    asked = sorted(page.id for page in read_word_pages().by_word.values() if page.gap is not None)
+    pages = read_word_pages()
+    asked = sorted(page.id for page in pages.by_word.values() if page.gap is not None)
+    others = other_spellings(pages)
     digest = hashlib.sha256(
-        f"{name}:{pack.resolve()}:{stat.st_size}:{stat.st_mtime_ns}:{asked}".encode()
+        f"{name}:{pack.resolve()}:{stat.st_size}:{stat.st_mtime_ns}:{asked}:{others}".encode()
     )
     digest.update(LOCKED.read_bytes())
     for package in SIMULATED_BY:
@@ -99,7 +101,8 @@ def simulated(name: str, pack: Path, folder: Path, settings: Settings) -> list[E
         return pickle.loads(kept.read_bytes())
 
     read, eligible = read_pack(pack), read_eligible(pack)
-    order = ranking(read, settings, eligible, gaps(read_word_pages(), read))
+    pages = read_word_pages()
+    order = ranking(read, settings, eligible, gaps(pages, read), other_spellings(pages))
     events = LEARNERS[name](read, order, eligible, settings).events
     kept.parent.mkdir(parents=True, exist_ok=True)
     for stale in kept.parent.glob(f"{name}-*.pickle"):

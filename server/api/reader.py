@@ -33,9 +33,10 @@ from core.stretches import longest_stretches
 # What the entry of an item the learner has not met offers (docs/reading.md). A word: Learn this,
 # where a translated sentence shows it as the only unknown and fewer than twenty chosen words wait
 # ("learnable"); that it was chosen; that twenty wait ("full"); or no sentence to teach it from
-# ("unteachable"); and I know this in every case. Grammar: neither, since it is taught in its
-# authored order and placed by its own check (009, 014).
-type Unmet = Literal["learnable", "chosen", "full", "unteachable", "grammar"]
+# ("unteachable"); and I know this in every case. Neither for grammar, which is taught in its
+# authored order and placed by its own check (009, 014), nor for a word in Latin letters, which
+# counts as known (013).
+type Unmet = Literal["learnable", "chosen", "full", "unteachable", "grammar", "latin"]
 
 
 class StretchView(BaseModel):
@@ -137,22 +138,29 @@ def unmet(
         for id, view in items.items()
         if id not in state.introduced and id not in state.marks
     }
-    # A word is taught in its most common spelling, so that is the one a sentence must show.
+    # A sentence must show a word in the spelling it is taught in, or in the one it sounds like.
+    spellings = library.ranking.spellings
     columns = {
-        id: library.columns.get(Column(id, library.ranking.spellings.get(id)))
+        id: {
+            library.columns[column]
+            for column in (Column(id, spellings.get(id)), Column(id, None))
+            if column in library.columns
+        }
         for id, view in views.items()
         if isinstance(view, WordView) and id in library.ranking.teachable
     }
-    shown = [column for column in columns.values() if column is not None]
+    shown = [column for found in columns.values() for column in found]
     can_teach = only_unknown(shown, day.reading, day.unknown, library.pack, library.eligible)
     full = len(waiting(state)) >= MOST_WAITING
 
     def offered(id: str, view: WordView | GrammarView) -> Unmet:
         if isinstance(view, GrammarView):
             return "grammar"
+        if Column(id, spellings.get(id)) in library.pack.latin:
+            return "latin"
         if id in state.chosen:
             return "chosen"
-        if columns.get(id) not in can_teach:
+        if can_teach.isdisjoint(columns.get(id, ())):
             return "unteachable"
         return "full" if full else "learnable"
 

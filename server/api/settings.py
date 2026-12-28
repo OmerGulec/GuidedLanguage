@@ -9,15 +9,11 @@ from fastapi import APIRouter, Depends
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 
 from api.server import Server
-from core.settings import Settings
+from core.settings import Readings, Settings
 from store.settings import read_settings, write_settings
 
 HOURS_IN_DAY = 24
 _DEFAULTS = Settings()
-
-# Readings printed over the text: never, over words not yet known, or over every word written in
-# kanji. A tap is a lookup either way.
-type Readings = Literal["off", "unknown", "kanji"]
 
 # The reading page's ink: what each word does (its role), what the learner knows, or black only.
 # What the learner knows is underlined whichever is chosen.
@@ -37,7 +33,8 @@ class LearnerSettings(BaseModel):
     new_budget: Annotated[int, Field(ge=0)] = _DEFAULTS.new_budget
     grammar_cap: Annotated[int, Field(ge=0)] = _DEFAULTS.grammar_cap
     review_cap: Annotated[int, Field(ge=0)] = _DEFAULTS.review_cap
-    readings: Readings = "unknown"
+    # A tap is a lookup whichever is chosen.
+    readings: Readings = _DEFAULTS.readings
     colour: Colour = "role"
     # A fine rule under each word of the reading page, where one word ends and the next begins.
     boundaries: bool = False
@@ -56,6 +53,7 @@ def core_settings(settings: LearnerSettings) -> Settings:
         new_budget=settings.new_budget,
         grammar_cap=settings.grammar_cap,
         review_cap=settings.review_cap,
+        readings=settings.readings,
     )
 
 

@@ -27,13 +27,14 @@ def card_passages(
     index: Mapping[Column, int],
     eligible: NDArray[np.bool_],
 ) -> dict[str, str | None]:
-    """The passage each card shows, from the eligible passages holding the card's column: one
+    """The passage each card shows, from the eligible passages holding a column of the card: one
     that says more than the item, if any does; then the rest known if possible; then one the item
-    has not shown, or else showed longest ago; then the fewest other unknowns; then the fewest
-    items. None when no passage qualifies or the card holds no column. Values and unknowns are
-    the plan's, for reading; the index gives each of the pack's columns its position."""
-    columns = {card: _column(Card.parse(card), index) for card in cards}
-    wanted = np.array(sorted({c for c in columns.values() if c is not None}), dtype=np.int32)
+    has not shown, or else showed longest ago; then one with the card's own spelling; then the
+    fewest other unknowns; then the fewest items. None when no passage qualifies or the card holds
+    no column. Values and unknowns are the plan's, for reading; the index gives each of the pack's
+    columns its position."""
+    columns = {card: _columns(Card.parse(card), index) for card in cards}
+    wanted = np.array(sorted({c for held in columns.values() for c in held}), dtype=np.int32)
 
     # Every appearance of a wanted column in an eligible passage, grouped by column.
     rows = np.flatnonzero(
@@ -48,30 +49,25 @@ def card_passages(
 
     sizes = np.bincount(pack.appearance_passages, minlength=len(pack.passages))
     chosen: dict[str, str | None] = {}
-    for card, column in columns.items():
-        if column is None:
+    for card, held in columns.items():
+        found = np.concatenate([rows[starts[c] : ends[c]] for c in held] or [rows[:0]])
+        if any(pack.columns[column].item in pack.grammar for column in held):
+            found = found[pack.appearance_probabilities[found] >= SETTLED]
+        if len(found) == 0:
             chosen[card] = None
             continue
-        found = rows[starts[column] : ends[column]]
         passages = pack.appearance_passages[found]
-        probabilities = pack.appearance_probabilities[found]
-        if pack.columns[column].item in pack.grammar:
-            settled = probabilities >= SETTLED
-            passages, probabilities = passages[settled], probabilities[settled]
-        if len(passages) == 0:
-            chosen[card] = None
-            continue
+        shown_in = pack.appearance_columns[found]
+        item = pack.columns[held[0]].item
 
-        rest = unknowns[passages] - probabilities * (1.0 - values[column])
+        rest = unknowns[passages] - pack.appearance_probabilities[found] * (1.0 - values[shown_in])
         # How long ago the item showed each passage: -1 for never, so those come first.
         indices: list[int] = passages.tolist()
-        found = {pack.passages[i]: n for n, i in enumerate(indices)}
-        age = np.full(len(passages), -1, dtype=np.int64)
-        for n, shown in enumerate(state.shown.get(pack.columns[column].item, ())):
-            if shown in found:
-                age[found[shown]] = n
+        place = {passage: n for n, passage in enumerate(state.shown.get(item, ()))}
+        age = np.array([place.get(pack.passages[i], -1) for i in indices], dtype=np.int64)
+        other = shown_in != held[0]
         alone = pack.passage_words[passages] <= ALONE
-        order = np.lexsort((passages, sizes[passages], rest, age, rest >= KNOWN_REST, alone))
+        order = np.lexsort((passages, sizes[passages], rest, other, age, rest >= KNOWN_REST, alone))
         chosen[card] = pack.passages[passages[order[0]]]
     return chosen
 
@@ -169,9 +165,11 @@ def showing(item: str, pack: Pack) -> frozenset[str]:
     return frozenset(g.id for g in pack.grammar.values() if item in g.prerequisites)
 
 
-def _column(card: Card, index: Mapping[Column, int]) -> int | None:
-    """The column a card's passage must hold. Pair cards hold none yet, and formations none at
-    all, since they have no occurrences."""
+def _columns(card: Card, index: Mapping[Column, int]) -> list[int]:
+    """The columns a card's passage may hold: its own spelling, then the one that writes the sound,
+    since few sentences have some spellings and some have none. Pair cards hold none yet, and
+    formations none at all, since they have no occurrences."""
     if len(card.items) != 1:
-        return None
-    return index.get(Column(card.items[0], card.spelling))
+        return []
+    held = dict.fromkeys(Column(card.items[0], spelling) for spelling in (card.spelling, None))
+    return [index[column] for column in held if column in index]

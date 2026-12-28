@@ -11,9 +11,10 @@ from fastapi.testclient import TestClient
 from api.library import Viewer, WordView, load_library, text_view
 from api.reader import Reading, SentenceOffer, TextOffer
 from api.study import MeetingStep, Next
-from core.events import Exercised
+from core.events import Exercised, Read
 from core.settings import Settings
 from core.state import EMPTY, MOST_WAITING
+from core.values import Values
 from store.database import open_database
 from store.events import history
 from store.texts import read_passage, read_text
@@ -94,6 +95,16 @@ def offered_text(client: TestClient) -> TextOffer:
     return reading.offer
 
 
+def new_text(client: TestClient, texts_open: Path) -> TextOffer:
+    """The first text offered that the learner has read nothing of."""
+    account = 1
+    read = (e.payload for _, e in history(open_database(texts_open), account))
+    begun = {payload.text for payload in read if isinstance(payload, Read)}
+    while (offer := offered_text(client)).text.id in begun:
+        tell(client, {"kind": "skipped", "text": offer.text.id, "reason": "another"})
+    return offer
+
+
 def test_a_text_comes_whole_with_its_stretch_speakers_english_and_register(
     reader: TestClient,
 ) -> None:
@@ -117,7 +128,7 @@ def test_a_text_comes_whole_with_its_stretch_speakers_english_and_register(
 def test_a_text_carries_the_questions_written_for_it_and_an_answer_is_kept_as_an_exercise(
     texts_open: Path, tmp_path: Path
 ) -> None:
-    offered = offered_text(signed_in(texts_open, tmp_path / "unasked"))
+    offered = new_text(signed_in(texts_open, tmp_path / "unasked"), texts_open)
     assert offered.questions is None
     first = offered.stretch.first
     line = offered.text.lines[first]
@@ -138,7 +149,7 @@ def test_a_text_carries_the_questions_written_for_it_and_an_answer_is_kept_as_an
     (folder / "trial.json").write_text(json.dumps(written), encoding="utf-8")
 
     asked = signed_in(texts_open, tmp_path / "asked", folder)
-    offer = offered_text(asked)
+    offer = new_text(asked, texts_open)
     assert offer.text.id == offered.text.id
     assert offer.questions is not None and offer.questions.questions[0].answer == 1
 
@@ -171,7 +182,8 @@ def test_a_text_inks_each_word_by_what_it_does_and_draws_what_is_learned_under_i
 
 def test_every_text_links_to_itself_at_its_source_not_to_where_a_line_was_first_seen() -> None:
     # A line such as よろしくお願いします is one passage, kept with the first chat it was found in.
-    viewer = Viewer(EMPTY, np.zeros(len(LIBRARY.pack.columns)), "unknown", Settings())
+    nothing = np.zeros(len(LIBRARY.pack.columns))
+    viewer = Viewer(EMPTY, Values(nothing, nothing), Settings())
     for id in LIBRARY.pack.texts:
         stored = read_text(LIBRARY.db(), id)
         view = text_view(LIBRARY, id, viewer)
@@ -186,7 +198,7 @@ def test_every_text_links_to_itself_at_its_source_not_to_where_a_line_was_first_
 def test_a_text_that_comes_back_does_not_ask_its_questions_again(
     texts_open: Path, tmp_path: Path
 ) -> None:
-    offered = offered_text(signed_in(texts_open, tmp_path / "unasked"))
+    offered = new_text(signed_in(texts_open, tmp_path / "unasked"), texts_open)
     question = {
         "prompt": "Who is tired?",
         "options": ["A", "B"],
@@ -199,7 +211,7 @@ def test_a_text_that_comes_back_does_not_ask_its_questions_again(
     folder.mkdir()
     (folder / "trial.json").write_text(json.dumps(written), encoding="utf-8")
     asked = signed_in(texts_open, tmp_path / "asked", folder)
-    assert offered_text(asked).questions is not None
+    assert new_text(asked, texts_open).questions is not None
 
     lines = offered.text.lines
     stretch = {line.passage for line in lines[offered.stretch.first : offered.stretch.last + 1]}
@@ -368,4 +380,6 @@ def test_a_word_the_dictionary_lacks_is_never_offered_learn_this(reader: TestCli
         seen |= {item: unmet[item] for item in unmet if item in LIBRARY.pack.unlisted}
         tell(reader, {"kind": "skipped", "text": offered.offer.text.id, "reason": "another"})
 
-    assert seen and all(offered == "unteachable" for offered in seen.values())
+    latin = {column.item for column in LIBRARY.pack.latin}
+    assert seen.keys() - latin
+    assert all(seen[i] == ("latin" if i in latin else "unteachable") for i in seen)

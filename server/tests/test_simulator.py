@@ -99,7 +99,7 @@ def test_a_text_is_read_as_the_app_records_done_its_stretch_and_nothing_around_i
     for day, texts in read.items():
         began = datetime.combine(day, time(STUDY_HOUR), tzinfo=SETTINGS.zone)
         state = derive([event for event in regular.events if event.at < began], SETTINGS)
-        value = values(state, PACK, SETTINGS, began, "reading")
+        value = values(state, PACK, RANKING.spellings, SETTINGS, began, "reading").counted
         found = longest_stretches(value, unknowns(value, PACK), PACK, lines_read(state))
         stretches = {s.text: s for s in found}
         for text, passages in texts.items():
@@ -153,7 +153,8 @@ def test_imported_words_count_as_known_and_are_not_taught_again() -> None:
     at = imported.events[-1].at
 
     def total_unknowns(simulation: Simulation) -> float:
-        return float(unknowns(values(simulation.state, PACK, SETTINGS, at, "reading"), PACK).sum())
+        held = values(simulation.state, PACK, RANKING.spellings, SETTINGS, at, "reading")
+        return float(unknowns(held.counted, PACK).sum())
 
     assert total_unknowns(imported) < total_unknowns(fresh)
     offered = {offered_item(o, RANKING) for o in candidates(imported.state, RANKING, "reader")}
