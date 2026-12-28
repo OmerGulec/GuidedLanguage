@@ -1,6 +1,6 @@
 # Learning words
 
-Status: built, 26 December 2026; 4,823 words have a page (**As built**, **The run**, **The next thousand**, **Words 2,001 to 3,000**, **Words 3,001 to 4,000** and **Words 4,001 to 5,000**, below). Decisions 004 and 013 say the same since the owner's yes that day.
+Status: built, 26 December 2026; 5,481 words have a page (**As built**, **The run**, **The next thousand**, **Words 2,001 to 3,000**, **Words 3,001 to 4,000**, **Words 4,001 to 5,000** and **The missing N5 to N3 words**, below). Decisions 004 and 013 say the same since the owner's yes that day.
 
 ## Why
 
@@ -210,6 +210,57 @@ The night of 27 December, in the cloud, by the same steps; with it the 5,000 com
   - Taught as grammar, with hardly a line of its own: から, ので, がる.
 - 118 of the 5,000 commonest wait because they are met nearly only in stories or have no sentence.
 - **What it took:** 34 agents, 6,300,000 tokens, some 4,000,000 of them their starts, in 36 minutes.
+
+## The missing N5 to N3 words
+
+The night of 27 to 28 December, in the cloud, by the same steps. The study lists of N5, N4 and N3 hold about 800 words that our common 5,000 lack; the owner, 27 December: "i am inclined to say yes since it is under 1k to add up to n3 for completion's sake". Batches `words-31` to `words-35`, chosen by id (`word-run/n5-to-n3.tsv`): 658 pages, 120 kanji cards, 524 gap questions. With them 5,481 words have a page, 4,554 of them a gap question. All but five of the 658 stand past place 5,000 of our count, and the Dictionary now counts every word with a page.
+
+| Of the whole list | Before | Now |
+|---|---|---|
+| N5 | 88% | 93% |
+| N4 | 83% | 96% |
+| N3 | 68% | 95% |
+
+What is still missing of N5 is nearly all numbers, days and counters (**Numbers, days and counters**, below). Without those, names and grammar it is 99%, 99% and 96%.
+
+- **Which words.** The owner: "i assume and hope that the words are at least somewhat relevant still right?" So one is in only if a learner reading today's Japanese would be glad of it.
+- **Dated words.** The owner: "out of the 23, only those who are superseded by new words should be omitted", since the reason to leave a word out is "to prevent the user from outputting archaic language and embarrassing themselves". This holds for later lists too: a word is left out as dated only where a newer one has replaced it. So 背広 (now スーツ), 飛行場 (空港), 電灯 (電気), 家内 (妻) and 停留所 (バス停, which has a page) are out, with 字引 (辞書) and 生長 (成長); ワープロ, 電報, 下宿 and the rest are in, and their pages say where they are still used.
+- **The judges** sent back 18 of 530 questions (3%), ten of them both: an odd sentence or English 8, a wrong word that falls out by itself 7, given away 2, a set phrase 1. 12 were mended, with 予習, which a checker had faulted; 建て, 畳, 茶碗, 助詞, 精巧 and 綴じる have no question now. 111 of the 112 known faulty questions hidden among them were found.
+- All 524 were answered blind as meant and passed by both judges as they stand. 80, drawn at random, were read here, and none was plainly weak.
+- **The checkers** corrected 25 words.
+- **The wrong readings** of 575 words: 24 were replaced. Every reading was answered as meant, and all 56 known bad ones were found. In none does the right reading stand in the middle.
+- **134 words have no gap question:** mostly katakana that is the English word, the rest with one sentence or no fair second one.
+- **145 words of the lists were left out:**
+  - Made of words that are taught already, so the library keeps no entry of its own for them: すぐに, こんなに, 男の人, なぜなら, 何でも and some 35 more. Six of these a learner would want, and could have as phrases or corrections before the next pack is built: どうも, おめでとう, いただきます, いらっしゃい, 知らせる, 市場 (いちば).
+  - Only parts of words: 員, 局, 学, 性, 無, 都 (と), 町 (ちょう) and nearly 30 more.
+  - Another word or reading under them in the library: 抱く (だく and いだく), 大家 (おおや: たいか), 帰す (きす), 筆 (万年筆), 映える (ばえる), 渦 (コロナ渦), する (擦る), なる (生る), わた, 私用 and a dozen more.
+  - Taught in their everyday form: 湯, 茶, 菓子, 土産, 祝い, 尻, 従姉妹, 見舞い, 射す, 申し訳, 蒔く, 年寄り.
+  - Too few sentences, or none usable: 銅貨, 暮れ, 卸す, 宛てる, 友好, 溶く, 磁器, 季刊 and some 20 more.
+  - The seven replaced by a newer word, above.
+- **Checked besides:** each of the 524 typed as its sentence has it and as that is read is right, and none of the 1,571 wrong words beside them passes. The Dictionary was read through the server on the app's own pack: 5,675 words, the last part "past 5,000" with 675. Not looked at in a browser.
+- **What it took:** 37 agents, some 6,000,000 tokens.
+
+### Not built: New in which order, past the 5,000
+
+New brings words by how common they are in the library (009), with or without a page. In the first 5,000 that hardly shows: 194 have none. Past it nearly none has one:
+
+| The next | Have a page |
+|---|---|
+| 500 | 100 |
+| 1,000 | 177 |
+| 2,000 | 280 |
+| 3,000 | 378 |
+
+Half of the 675 paged words past the 5,000 stand before place 7,532, a tenth of them past 17,659, the last at 40,435. So a learner who gets that far marks mostly words without a page, and in effect never meets the rarer N3 ones unless they choose them. With paged words first, all 675 would come as words 5,001 to 5,675. It changes the Rank of 009, the ranking in `core/candidates.py`, which would have to know the words with a page, and its tests. The owner decides.
+
+### Not built: numbers, days and counters
+
+一つ, 二日 (ふつか), 二十日 (はつか), 四月: none can be taught. The analyser keeps a number and its counter together as one number, and a number is never a word (007, 013), so the library counts no occurrence of 一つ though some 1,900 of its lines have it; 一人 and 二人 do work. It would take:
+1. The analyser joining a number and its counter into the dictionary's word where that is read in its own way (一つ to 十, 一日 to 十日, 二十日, 二十歳, 四月, 九時). JMdict has them all.
+2. A new pack, then some 40 pages for N5.
+3. Changes to 007, which teaches counters as a system, and to 013.
+
+The same gap shows today: the readings printed over numbers are often wrong. 二日 stands as ふたか, 四日 as よんか, 四つ as よんつ, 一本 as いちほん, 一回 as いちかい, 四月 as よんがつ, 九時 as きゅうじ. The first step would mend these for the words it joins.
 
 ## Where the rest could come from
 

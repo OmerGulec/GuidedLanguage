@@ -20,7 +20,7 @@ Status: built, 27 December 2026. The talk, the plan and what broke it are in `do
 - **Thirty a day at most,** the most common first. They count among the day's reviews. The rest wait and keep their date, for 14 days past the date their memory sets; then they are read without being typed, so that no pile grows behind the typing. So a word that lay for months when the learner came is read first, and typed after its next interval.
 - **A look-up** brings a word's reading the next day, typed or not.
 - **Dates set before stay.** Answers from another app, and those given here before 27 December 2026, get no limit; the next answer does. A word whose page is written later gets the two-month limit from its last answer, so its date can come sooner.
-- **A word without a sentence** has only the year's limit: 4,030 words have one. Grammar and the gap question itself have none.
+- **A word without a sentence** has only the year's limit: 4,554 words have one. Grammar and the gap question itself have none.
 - **A typed answer is an event like any other,** `Reviewed` of the word's `cloze` card, method `typed`, with what was typed, a line for each try. An older version of the app reads it.
 
 ## Is it worth its time?
@@ -46,7 +46,7 @@ If nearly everybody who can read a word can type it, the question catches nothin
   - The wrong words their pages name: none of 9,843 passes in kanji, 62 in kana, which sound the same (はし).
   - The 2,000 commonest words that start as the word does: 26 of 238,408 pass, nearly all of them a form of it too, or the same in kana.
   - On a sixth of the words, 96 in 100 of its real forms are right and 93 in 100 of its wrong endings; the others get their second try.
-  - The 735 words that came after (4,001 to 5,000): each right as its sentence has it and as that is read, and none of the 2,204 wrong words beside them passes.
+  - The 735 words that came after (4,001 to 5,000): each right as its sentence has it and as that is read, and none of the 2,204 wrong words beside them passes. Nor does any of the 1,571 beside the 524 of the N5 to N3 lists (28 December), and those are right too.
 - **Not tried:** the screen in a real browser, or on a phone's keyboard. The walkthrough has a scene for it, which no machine has run yet.
 
 ## Left out
