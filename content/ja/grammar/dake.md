@@ -156,7 +156,7 @@ To go on and say what else there is, use だけじゃなくて, and put も on t
 3. 二人だけで is "just the two of us": 二人だけで話したい, I'd like to talk, just the two of us.
 4. だけで can go after a verb too, and then it's "just by": ボタンを押すだけで動く, it starts just by pressing the button.
 5. In writing, "not only" is often だけでなく.
-6. On signs and forms you'll see のみ in place of だけ: 現金のみ, cash only.
+6. On signs and forms it's のみ: 現金のみ, cash only.
 
 ## Further reading
 

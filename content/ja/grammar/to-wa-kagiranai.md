@@ -137,7 +137,7 @@ You know 来るとは思わない, too, "I don't think he'll come". There you're
 
 ## Notes
 
-1. に限らない looks a lot like it, but it goes after a noun and means "not only": 客は学生に限らない, the customers aren't only students.
+1. に限らない, with に, is "not only": 客は学生に限らない, the customers aren't only students.
 2. In serious writing you'll see であるとは限らない, with the formal である in place of だ.
 
 ## Further reading

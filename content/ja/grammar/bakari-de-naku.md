@@ -155,7 +155,7 @@ It's the same with だけ:
 ## Notes
 
 1. The て can stay on the end: だけでなくて and ばかりでなくて mean the same.
-2. のみならず is stiffer still. You'll see it in articles and books: 日本のみならず, not only Japan.
+2. のみならず is stiffer still: 日本のみならず, not only Japan.
 
 ## Further reading
 

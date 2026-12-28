@@ -210,7 +210,7 @@ You've had "as long as" with さえ and ば too. With さえ, that one thing is 
 1. In formal writing, 可能な限り is often used for できる限り.
 2. At the end of a sentence, after a word for a feeling, 限りだ is "very" or "I couldn't be more": うれしい限りだ, I couldn't be happier. It's formal.
 3. With a date, を限りに is "as of", for the last time something's done: 今月を限りに, as of the end of this month. It's formal, or for a firm decision.
-4. に限って, after a noun, is "of all": 今日に限って, today of all days.
+4. に限って is something else: 今日に限って, today of all days.
 5. In a few set phrases 限り has の in front, and it's "to the limit of": 力の限り (ちからのかぎり), with all your strength.
 6. In the examples, 無罪 (むざい) is "not guilty".
 
