@@ -7,7 +7,7 @@ Needed: the app's pack in `data/packs/ja/`, JMdict in `data/sources/`, and `uv s
 An agent is told: "The repository is at PATH. Follow docs/brainstorm/2026-12-27/word-run/TASK.md in it." and then the names the task asks for. Start those of one kind together, since they share the start of what they read.
 
 1. **The words.** Raise `LISTED` in `material.py`, then `material.py list` and `nextwords.py`, which writes the words without a page and says why others wait. One agent follows `slippery.md`; append what it names to `slippery.tsv`.
-   For the words of a study list instead of the commonest, write a file of ids, one a line with the word after a tab, as `n5-to-n3.tsv` here. Leave `LISTED` as it is, and give the file last to `nextwords.py` and to `material.py cut`.
+   For the words of a study list instead of the commonest, write a file of ids, one a line with the word after a tab, as `n5-to-n3.tsv` and `n2.tsv` here. Leave `LISTED` as it is, and give the file last to `nextwords.py` and to `material.py cut`.
 2. **The batches.** `material.py cut words-NN 194` for each of five, then `split.py words-NN...`: four parts of 49 words each. Bring the lessons in `writer.md` up to date with what the judges and checkers sent back last.
 3. **Writing.** Ten agents follow `writer.md`, two parts each, and run `part.py` on them until it names no fault. Read a part or two, decide what they ask, and run `build.py words-NN` for each batch.
 4. **Checking,** 17 agents side by side. `plant.py 1 words-NN...` and `readask.py 1 2 words-NN...` write the files, then:

@@ -10,6 +10,8 @@ Where things stand, for whoever picks up the work next. Decisions are in `docs/d
 
 **28 December 2026: two things from the owner's first use of the Dictionary** ("other than that, it looks good"). Closing a part of a list no longer makes the page jump, and the buttons whose effect can't be seen say what they do, in the Dictionary and in the Library (`docs/dictionary.md`, `docs/reading.md`). For the owner's PC: pull, `npm run build` in `web/`, start the server again; no `npm ci`, no pack to build.
 
+**28 December 2026: the N2 words are sorted and ready for a run,** 993 of them (`docs/words.md`, The N2 words, with the message to paste). They take most of a 5-hour window, as the chosen texts do, so one account does one of the two in a window.
+
 **28 December 2026: the N5 to N3 words we lacked have their pages,** 658 of them (`docs/words.md`, The missing N5 to N3 words). For the owner's PC: pull and start the server again, nothing else. Waiting for the owner, written down there with numbers: whether New brings words with a page first, past the 5,000; and numbers, days and counters (一つ, 二日), which can't be taught and are often printed with a wrong reading.
 
 **28 December 2026: a fuller Today and adding any word, drawn and not agreed** (`docs/today.md`). The owner judges the pictures; nothing of it is built before their yes.
