@@ -1,0 +1,60 @@
+{
+  "answers": [
+    "cabbcacdcb", "ccddaabbab", "ddabdacbcb", "dccdaabdda", "dddbadadbc",
+    "dadbcababd", "dbbbadbbdc", "bbcccbdcac", "cbcaabbabd", "ddadccabcb",
+    "bdbadcadcb", "ddacaadbdd", "acacccacda", "dcabcddddd", "daadaccbcd",
+    "aaaadbaadb", "babaaaaadd", "cdcdbbadda", "aabdcdacdc", "cbcdabbacc",
+    "abdcadbdcc", "adccbbdadc", "bbdaabddcc", "dcadaadbcc", "ddaabdbbda",
+    "ddcdcacdab", "babadccadd", "cbaddcbaac", "cbcbccddba", "cbdbccadba",
+    "ddcccdad"
+  ],
+  "struck": {
+    "1": {"b": "stranger: かせぐ is 稼ぐ, to earn; only the ending ぐ in common"},
+    "4": {"d": "stranger: つくえ is 机, a desk"},
+    "8": {"c": "stranger: ち is 血 or 地, blood or ground, no weapon"},
+    "11": {
+      "a": "stranger: ためす is 試す, to try; only the ending す in common",
+      "b": "stranger: かえす is 返す, to give back; only the ending す in common"
+    },
+    "24": {"d": "impossible: no verb sounds like ふうく, it is ふく stretched"},
+    "26": {"b": "stranger: しょうじき is 正直, honest; no kanji or sound in common"},
+    "36": {"b": "stranger: そなえ is 備え, preparation; only the ending え in common"},
+    "43": {"a": "stranger: ためし is 試し, a try; the other three are all signs or marks"},
+    "53": {"b": "stranger: ていたい is 停滞, standstill; no kanji or sound of 反抗 in it"},
+    "59": {"a": "stranger: くび is 首, the neck, among parts of a room"},
+    "66": {"c": "stranger: けん is 県 or 件, no season and no sound of 春"},
+    "90": {"b": "stranger: ていちゃく is 定着, taking root; no kanji or sound of 発車 in it"},
+    "92": {"c": "stranger: きよら is 清ら, pure; only the ending ら in common"},
+    "134": {"a": "impossible: no word sounds like すこうし, it is すこし stretched"},
+    "141": {"b": "impossible: no verb sounds like いのうる, it is いのる stretched"},
+    "143": {"b": "stranger: がっこう is 学校, a school, known to every beginner; no kanji in common"},
+    "144": {"c": "stranger: たのむ is 頼む, to ask a favour, a common verb with another meaning"},
+    "145": {"c": "stranger: ためす is 試す, to try; the others show or shine"},
+    "154": {"d": "stranger: はんけい is 半径, a radius; no kanji or sound of 余分 in it"},
+    "159": {"b": "impossible: no verb sounds like ふとうる, it is ふとる stretched"},
+    "171": {
+      "b": "impossible: no verb sounds like かくうれる, it is かくれる stretched",
+      "d": "impossible: no verb sounds like いんれる, with ん before れる"
+    },
+    "174": {"a": "stranger: こうはん is 後半, the latter half; no kanji or sound of 批評 in it"},
+    "175": {"d": "stranger: ちから is 力, strength, among words for women"},
+    "194": {"b": "stranger: ゆめ is 夢, a dream, among animals"},
+    "201": {"d": "stranger: つね is 常, usual; no animal, and 鳥 looks nothing like it"},
+    "209": {"d": "impossible: no word ends in ようく, it is なかよく stretched"},
+    "241": {"a": "also right: 莫大 is also given as ばくたい, an older reading"},
+    "249": {"a": "stranger: つね is 常, usual; no part of the body"},
+    "250": {
+      "b": "stranger: とまる is 止まる, to stop; only the ending る in common",
+      "c": "stranger: のこる is 残る, to be left over; only the ending る in common"
+    },
+    "260": {"a": "stranger: ちゅうしん is 中心, the centre; no kanji or sound of 発射 in it"},
+    "271": {
+      "b": "stranger: すわる is 座る, to sit, a verb every beginner knows",
+      "d": "impossible: no verb sounds like しゅる"
+    },
+    "292": {"d": "impossible: no word sounds like かいもうの, it is かいもの stretched"},
+    "298": {"b": "stranger: なみだ is 涙, a tear; nothing to do with numbers or turns"},
+    "300": {"d": "impossible: no adjective sounds like やすうい, it is やすい stretched"},
+    "303": {"a": "stranger: てん is 点 or 天, a point or the heavens; no sound of 山"}
+  }
+}

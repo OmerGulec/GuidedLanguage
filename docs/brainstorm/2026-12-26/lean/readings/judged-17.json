@@ -1,0 +1,40 @@
+{
+  "answers": [
+    "dcadaaaaaa", "bddcbbdaad", "bdadbdddbb", "acdcacaddb", "dacccbdada",
+    "baddcbcccc", "dbcccadcbc", "cbcadddcad", "adccbbcbdd", "bbbccdadbd",
+    "cacdbdaccb", "dacddddcaa", "baadbaadab", "addcabbddc", "abcabaabbc",
+    "cccacbbbcc", "bdddbbbdaa", "bccabdadbb", "acbdabdbca", "cabdbaaccc",
+    "ccacbbdbbd", "adcdbcddcc", "bccdcdacaa", "bbcaddaacd", "abbabdddda",
+    "bbdabddbac", "abbbccddab", "bcdcdadbaa", "bcbacadcbc", "bccbbbcbbb",
+    "ccddccd"
+  ],
+  "struck": {
+    "7": {"d": "stranger: いそがしい is 忙しい, busy; only しい in common"},
+    "11": {"a": "stranger: ながれ is 流れ, a flow", "c": "stranger: わかれ is 別れ, a parting"},
+    "23": {"d": "stranger: はじめ is 始め, the beginning; only め in common"},
+    "41": {"a": "stranger: まえ is 前, the front, not a part of the body"},
+    "55": {"d": "stranger: ご is 五 or 語, no money, and the only one without ん"},
+    "56": {"d": "stranger: てき is 敵, an enemy, no feeling or quality"},
+    "58": {"a": "stranger: とり is 鳥, a bird"},
+    "62": {"a": "stranger: ながれ is 流れ, a flow; only れ in common"},
+    "87": {"b": "impossible: no word sounds like ちょくぐ, an on reading with ぐ after it", "d": "impossible: no word has すうぐ, a long vowel inside a native word"},
+    "96": {"c": "stranger: ちがい is 違い, a difference"},
+    "97": {"d": "stranger: とり is 鳥, a bird"},
+    "101": {"b": "stranger: さかな is 魚, a fish, among family"},
+    "112": {"c": "impossible: no kanji is read ふうく"},
+    "114": {"c": "also right: 作物 is さくもの too, a piece by a master craftsman"},
+    "118": {"b": "impossible: no word sounds like けて"},
+    "144": {"c": "stranger: えがお is 笑顔, a smile"},
+    "179": {"a": "impossible: no adjective ends in ろうい"},
+    "200": {"a": "stranger: ひま is 暇, free time, among parts of the body"},
+    "221": {"c": "stranger: ほし is 星, a star"},
+    "228": {"d": "stranger: うごかす is 動かす, to move something"},
+    "241": {"c": "impossible: no word sounds like うへん after その"},
+    "250": {"d": "impossible: no kanji is read もうん"},
+    "257": {"c": "stranger: あせ is 汗, sweat, among animals"},
+    "258": {"c": "stranger: ふう is 風 or 封, nothing to do with the dark"},
+    "279": {"d": "stranger: やみ is 闇, the dark, among parts of a room"},
+    "283": {"d": "impossible: no adjective ends in ろうい"},
+    "285": {"a": "stranger: かく is 書く, to write, among verbs of taking away"}
+  }
+}
