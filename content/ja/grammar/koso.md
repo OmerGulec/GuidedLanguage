@@ -133,7 +133,7 @@ When you're talking, 値段は高いけど、長く使える does the job.
 
 1. ようこそ, welcome, has a こそ in it, but it's a word of its own now.
 2. You'll see 今度こそは as well as 今度こそ. They mean the same.
-3. In books こそ also goes after て: 毎日練習してこそ、上手になる, you only get good at it by practising every day.
+3. After a て form it's てこそ, which has its own lesson later.
 4. You'll also see こそが: 愛こそが大事だ, love is what matters.
 
 ## Further reading

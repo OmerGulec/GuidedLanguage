@@ -430,7 +430,7 @@ checker each fetch the pages of their items for themselves, ask for every claim,
 | 64 | yagaru, makuru, nuku, ttara, darou-ni | 28 Dec |
 | 65 | dake-ni, mono-dakara, no-koto-dakara, koto-dashi, yue, koto-ni | 28 Dec |
 | 66 | wa-mochiron, wa-tomokaku, ue-ni, ue-de, yara, no-yara | 29 Dec |
-| 67 | wo-moto-ni, ni-oujite, wo-motte, beku, te-koso | |
+| 67 | wo-moto-ni, ni-oujite, wo-motte, beku, te-koso | 29 Dec |
 | 68 | mono-nara, to-iu-mono-da, narade | |
 
 Settled in it, groups 52 to 55:
