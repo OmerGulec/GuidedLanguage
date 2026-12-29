@@ -1,0 +1,20 @@
+{"kanji": {}, "words": [
+{"word": "おめでたい", "fault": "every sentence listed holds the greeting おめでとう, none おめでたい", "left_out": "The analyser listed the greeting おめでとう under おめでたい: no sentence holds the word itself."},
+{"word": "交流", "fault": "the sentence shown has 他行 (another bank) where its English says other schools", "shown": 3},
+{"word": "所々", "fault": "the sentence shown is a fragment, cut off in Japanese and English", "shown": 3},
+{"word": "厳重", "fault": "the English of the sentence shown is about being strict with a person, which is 厳しい and not the meaning given", "shown": 1},
+{"word": "推定", "fault": "the sentence shown says 'I guess', which the line on 推測 says 推定 is not", "shown": 5},
+{"word": "防止", "fault": "the line gives fire to 予防, but the gap is 森林火災の防止", "mixed": [{"word": "予防", "reading": "よぼう", "means": "prevention (of illness)", "apart": "予防 is taking care beforehand, mostly against illness; 防止 is keeping accidents, crime, fires and other harm from happening."}, {"word": "禁止", "reading": "きんし", "means": "ban", "apart": "禁止 is a rule that says you must not; 防止 is seeing to it that a thing doesn't happen."}]},
+{"word": "停止", "fault": "stiff, and the page doesn't say so", "means": "stopping, coming to a stop (stiff; in speech 止まる)"},
+{"word": "王女", "fault": "a learner would use it for the princess of everyday talk, who is お姫様", "means": "princess (a king's or queen's daughter; in everyday talk お姫様)"},
+{"word": "無数", "fault": "stiff, and the page doesn't say so", "means": "countless (stiff; in speech 数えきれない)"},
+{"word": "腰掛ける", "fault": "old-fashioned beside 座る, and the page doesn't say so", "means": "to sit down (on a chair, a bench; the everyday word is 座る)"},
+{"word": "果たして", "fault": "bookish, and the page doesn't say so", "means": "really? (bookish, in a question: I wonder if); sure enough"},
+{"word": "属する", "fault": "stiff, and the page doesn't say so", "means": "to belong to (a group, a country; stiff, in speech 入っている)"},
+{"word": "よこす", "fault": "blunt, and the page doesn't say so", "means": "to send (over here, to me; blunt)"},
+{"word": "跳ねる", "fault": "a person's plain jump is 跳ぶ or ジャンプする; this is springing or bouncing up", "means": "to jump up, to hop, to bounce (a person's jump is mostly 跳ぶ)"},
+{"word": "醜い", "fault": "strong and bookish, and the page doesn't say so", "means": "ugly (strong, bookish)"},
+{"word": "執筆", "fault": "a learner would use it for any writing", "means": "writing (a book, an article, as an author; otherwise 書く)"},
+{"word": "飢える", "fault": "'to go hungry' would be said for being hungry, which is おなかがすく", "means": "to starve (for lack of food; being hungry is おなかがすく)"},
+{"word": "のり", "left_out": "Glue in four sentences; in nearly all the others it is seaweed, 海苔."}
+]}

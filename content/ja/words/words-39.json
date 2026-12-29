@@ -1,0 +1,7100 @@
+[
+ {
+  "id": "w:1113650",
+  "word": "ブラウス",
+  "reading": "ブラウス",
+  "accent": 2,
+  "means": "blouse",
+  "hook": null,
+  "passage": "5ab456ccc2c58317",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "kimono",
+   "coat, jacket",
+   "skirt"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1560710",
+  "word": "朗らか",
+  "reading": "ほがらか",
+  "accent": 2,
+  "means": "cheerful, sunny (of a person)",
+  "hook": "朗 has 良 (good) beside 月 (moon): a good bright moon of a face, a 朗らか (ほがらか) person.",
+  "passage": "a32dfe2c745b2adb",
+  "wrong_readings": [
+   "ほからか",
+   "おおらか",
+   "あきらか"
+  ],
+  "wrong_meanings": [
+   "quiet",
+   "serious, earnest",
+   "kind, gentle"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "5b739c2c0c7b81dd",
+   "start": 5,
+   "end": 8,
+   "answer": "朗らか",
+   "others": [
+    {
+     "form": "静か",
+     "why": null
+    },
+    {
+     "form": "真面目",
+     "why": null
+    },
+    {
+     "form": "親切",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1391950",
+  "word": "うらやむ",
+  "reading": "うらやむ",
+  "accent": null,
+  "means": "to envy",
+  "hook": "うらやましい is the feeling, and what you say. うらやむ is the verb: to look at what they have and want it. It's a stiff word.",
+  "passage": "02d6b879d767cc3d",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "to bear a grudge",
+   "to doubt, to distrust",
+   "to believe, to believe in"
+  ],
+  "mixed": [
+   {
+    "word": "恨む",
+    "reading": "うらむ",
+    "means": "to bear a grudge",
+    "apart": "うらやむ: you want what they have. 恨む: you can't forgive what they did."
+   }
+  ],
+  "gap": {
+   "passage": "33aa2fa9249588b4",
+   "start": 11,
+   "end": 15,
+   "answer": "うらやむ",
+   "others": [
+    {
+     "form": "恨む",
+     "why": null
+    },
+    {
+     "form": "疑う",
+     "why": null
+    },
+    {
+     "form": "信じる",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1410630",
+  "word": "待合室",
+  "reading": "まちあいしつ",
+  "accent": null,
+  "means": "waiting room",
+  "hook": "待つ (まつ), to wait, 合う (あう), to come together, and 室 (しつ), a room: 待合室 (まちあいしつ), where everybody waits together.",
+  "passage": "4e35dcf79bbea75f",
+  "wrong_readings": [
+   "まちごうしつ",
+   "たいごうしつ",
+   "まちあわしつ"
+  ],
+  "wrong_meanings": [
+   "classroom, class, lessons",
+   "conference room",
+   "laboratory"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "c944ec739414473f",
+   "start": 3,
+   "end": 6,
+   "answer": "待合室",
+   "others": [
+    {
+     "form": "教室",
+     "why": null
+    },
+    {
+     "form": "会議室",
+     "why": null
+    },
+    {
+     "form": "研究室",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1194570",
+  "word": "花嫁",
+  "reading": "はなよめ",
+  "accent": 2,
+  "means": "bride",
+  "hook": "花 (はな), a flower, and 嫁 (よめ), a bride: on the day itself, all in flowers, she is the 花嫁 (はなよめ).",
+  "passage": "98b97c56a36f1fa5",
+  "wrong_readings": [
+   "はなむこ",
+   "はなづま",
+   "はなむすめ"
+  ],
+  "wrong_meanings": [
+   "bridegroom",
+   "daughter, girl",
+   "mother"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "6d15d081f4588748",
+   "start": 0,
+   "end": 2,
+   "answer": "花嫁",
+   "others": [
+    {
+     "form": "花婿",
+     "why": null
+    },
+    {
+     "form": "娘",
+     "why": null
+    },
+    {
+     "form": "母親",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1704220",
+  "word": "転々",
+  "reading": "てんてん",
+  "accent": 0,
+  "means": "moving from place to place, never settling",
+  "hook": "転 (てん) rolls, as in 自転車 (じてんしゃ), a bicycle. Roll and roll again, 転々 (てんてん), from town to town.",
+  "passage": "32d49a2a2dec9530",
+  "wrong_readings": [
+   "ころころ",
+   "てんでん",
+   "でんでん"
+  ],
+  "wrong_meanings": [
+   "separate, respective",
+   "grand, dignified",
+   "steadily"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1345420",
+  "word": "女房",
+  "reading": "にょうぼう",
+  "accent": 1,
+  "means": "wife (an older man's word for his own)",
+  "hook": "女房 (にょうぼう) once meant a lady of the court. Now she is the lady of one man's house: his wife.",
+  "passage": "2681ef208ca6433a",
+  "wrong_readings": [
+   "じょうぼう",
+   "じょぼう",
+   "にょうほう"
+  ],
+  "wrong_meanings": [
+   "husband",
+   "daughter, girl",
+   "son"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "bc9f1e2c39c2b496",
+   "start": 0,
+   "end": 2,
+   "answer": "女房",
+   "others": [
+    {
+     "form": "旦那",
+     "why": null
+    },
+    {
+     "form": "娘",
+     "why": null
+    },
+    {
+     "form": "息子",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1262490",
+  "word": "原料",
+  "reading": "げんりょう",
+  "accent": 3,
+  "means": "raw materials, ingredient",
+  "hook": "原 (げん) is the origin, 料 (りょう) is stuff, as in 料理 (りょうり), cooking: the stuff it all starts from, 原料 (げんりょう).",
+  "passage": "e7acfb657c87c911",
+  "wrong_readings": [
+   "げんりょ",
+   "けんりょう",
+   "けんりょ"
+  ],
+  "wrong_meanings": [
+   "food",
+   "fuel",
+   "commodity, article of commerce"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "410165cf730df124",
+   "start": 12,
+   "end": 14,
+   "answer": "原料",
+   "others": [
+    {
+     "form": "食料",
+     "why": null
+    },
+    {
+     "form": "燃料",
+     "why": null
+    },
+    {
+     "form": "商品",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1429410",
+  "word": "超過",
+  "reading": "ちょうか",
+  "accent": 0,
+  "means": "going over (a limit, an amount)",
+  "hook": "超える (こえる), to go over, and 過ぎる (すぎる), to go past: 超過 (ちょうか), over the limit twice over. Stiff: in speech オーバー.",
+  "passage": "6a33d1ae91699a0a",
+  "wrong_readings": [
+   "ちょか",
+   "ちょうが",
+   "ちょが"
+  ],
+  "wrong_meanings": [
+   "disregarding, ignoring",
+   "keeping (it as it is)",
+   "showing, display"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "5be0e61ee7c80e65",
+   "start": 9,
+   "end": 11,
+   "answer": "超過",
+   "others": [
+    {
+     "form": "無視",
+     "why": null
+    },
+    {
+     "form": "維持",
+     "why": null
+    },
+    {
+     "form": "表示",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1568640",
+  "word": "しゃれ",
+  "reading": "しゃれ",
+  "accent": 0,
+  "means": "pun, joke",
+  "hook": "アルミかんのうえにあるみかん, a mandarin on an aluminium can: the same sounds twice. That is a しゃれ. しゃれにならない: it's no joke.",
+  "passage": "8ca7bfad3e0f89d7",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "stylish, dressed up",
+   "lie, fib",
+   "rumour, rumor"
+  ],
+  "mixed": [
+   {
+    "word": "おしゃれ",
+    "reading": "おしゃれ",
+    "means": "stylish, dressed up",
+    "apart": "おしゃれ is good clothes and good taste, never a joke. A しゃれ is a play on words."
+   }
+  ],
+  "gap": null
+ },
+ {
+  "id": "w:1299370",
+  "word": "雑巾",
+  "reading": "ぞうきん",
+  "accent": 0,
+  "means": "cleaning cloth, rag for wiping",
+  "hook": "雑 is ぞう here, any old job, and 巾 (きん) is a cloth: 雑巾 (ぞうきん), the cloth for wiping up.",
+  "passage": "0498905f3cc8eb72",
+  "wrong_readings": [
+   "ぞうぎん",
+   "ざつきん",
+   "ざつぎん"
+  ],
+  "wrong_meanings": [
+   "broom",
+   "detergent, cleanser",
+   "bucket, pail"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "0b04ea40560f9687",
+   "start": 12,
+   "end": 14,
+   "answer": "雑巾",
+   "others": [
+    {
+     "form": "ほうき",
+     "why": null
+    },
+    {
+     "form": "洗剤",
+     "why": null
+    },
+    {
+     "form": "バケツ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1311060",
+  "word": "氏名",
+  "reading": "しめい",
+  "accent": 1,
+  "means": "full name",
+  "hook": "氏 (し) is the family's name, 名 is めい here, your own: 氏名 (しめい), both, as every form wants them. For forms: in speech 名前 (なまえ).",
+  "passage": "37486dfc9e746102",
+  "wrong_readings": [
+   "じめい",
+   "しみょう",
+   "じみょう"
+  ],
+  "wrong_meanings": [
+   "occupation, profession",
+   "age, years",
+   "telephone number"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "b4778318b1e3f071",
+   "start": 0,
+   "end": 2,
+   "answer": "氏名",
+   "others": [
+    {
+     "form": "職業",
+     "why": null
+    },
+    {
+     "form": "年齢",
+     "why": null
+    },
+    {
+     "form": "電話番号",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1337570",
+  "word": "縮める",
+  "reading": "ちぢめる",
+  "accent": 0,
+  "means": "to make shorter, to shrink (something)",
+  "hook": "In the wash your sweater 縮む (ちぢむ), shrinks. If you do it on purpose, you 縮める (ちぢめる) it.",
+  "passage": "4ba280e7a6be7286",
+  "wrong_readings": [
+   "せばめる",
+   "まるめる",
+   "ちちめる"
+  ],
+  "wrong_meanings": [
+   "to get shorter by itself",
+   "to make longer, grow",
+   "to spread, to extend"
+  ],
+  "mixed": [
+   {
+    "word": "縮む",
+    "reading": "ちぢむ",
+    "means": "to get shorter, to shrink by itself",
+    "apart": "縮む: it gets shorter by itself. 縮める: somebody makes it shorter, with を."
+   }
+  ],
+  "gap": null
+ },
+ {
+  "id": "w:1185780",
+  "word": "下駄",
+  "reading": "げた",
+  "accent": 0,
+  "means": "geta, wooden sandals",
+  "hook": "下 is げ here, below, as in 下宿 (げしゅく): 下駄 (げた), the wooden sandals below your feet, clacking down the street.",
+  "passage": "89a046f68b6dfab4",
+  "wrong_readings": [
+   "けた",
+   "げだ",
+   "けだ"
+  ],
+  "wrong_meanings": [
+   "zori",
+   "yukata",
+   "kimono"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "1e062212321007b4",
+   "start": 0,
+   "end": 2,
+   "answer": "下駄",
+   "others": [
+    {
+     "form": "草履",
+     "why": null
+    },
+    {
+     "form": "浴衣",
+     "why": null
+    },
+    {
+     "form": "着物",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1295250",
+  "word": "祀る",
+  "reading": "まつる",
+  "accent": 0,
+  "means": "to worship as a god, to enshrine",
+  "hook": "An お祭り (おまつり), a festival, is at heart a party for a god. The verb is 祀る (まつる), to worship one. Also written 祭る (まつる).",
+  "passage": "853feb04dcbaf8d0",
+  "wrong_readings": [
+   "いのる",
+   "まいる",
+   "まもる"
+  ],
+  "wrong_meanings": [
+   "to welcome",
+   "to call, to call over, invite",
+   "to comfort, to console"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "ed753abba3cbab21",
+   "start": 6,
+   "end": 8,
+   "answer": "祀る",
+   "others": [
+    {
+     "form": "迎える",
+     "why": null
+    },
+    {
+     "form": "呼ぶ",
+     "why": null
+    },
+    {
+     "form": "慰める",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1292140",
+  "word": "催し",
+  "reading": "もよおし",
+  "accent": 0,
+  "means": "event (a show, a fair)",
+  "hook": "開催 (かいさい) is the holding of an event. The event itself is a 催し (もよおし). In speech mostly イベント.",
+  "passage": "b2453eb110e8a653",
+  "wrong_readings": [
+   "もようし",
+   "うながし",
+   "さいし"
+  ],
+  "wrong_meanings": [
+   "meeting, conference",
+   "lecture, address",
+   "lesson, class"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1456770",
+  "word": "突き当たり",
+  "reading": "つきあたり",
+  "accent": 0,
+  "means": "the end (of a street, a corridor)",
+  "hook": "突く (つく), to poke, and 当たる (あたる), to hit: walk on until your nose hits the wall, the 突き当たり (つきあたり).",
+  "passage": "386eb1ef0af79604",
+  "wrong_readings": [
+   "ゆきあたり",
+   "つきわたり",
+   "ゆきわたり"
+  ],
+  "wrong_meanings": [
+   "(street) corner",
+   "facing, opposite",
+   "next to, next door"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "2e14c8d88a4002f9",
+   "start": 0,
+   "end": 5,
+   "answer": "突き当たり",
+   "others": [
+    {
+     "form": "曲がり角",
+     "why": null
+    },
+    {
+     "form": "向かい",
+     "why": null
+    },
+    {
+     "form": "隣",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1479770",
+  "word": "半島",
+  "reading": "はんとう",
+  "accent": 0,
+  "means": "peninsula",
+  "hook": "Half (半, はん) an island (島, とう here): sea on three sides, land on the fourth, 半島 (はんとう).",
+  "passage": "d630e8f56ddb823e",
+  "wrong_readings": [
+   "はんどう",
+   "はんと",
+   "はんど"
+  ],
+  "wrong_meanings": [
+   "island",
+   "plain, open field",
+   "seashore, coast"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "1dbeb6b452fa4155",
+   "start": 10,
+   "end": 12,
+   "answer": "半島",
+   "others": [
+    {
+     "form": "島",
+     "why": null
+    },
+    {
+     "form": "平野",
+     "why": null
+    },
+    {
+     "form": "海岸",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1067480",
+  "word": "スカーフ",
+  "reading": "スカーフ",
+  "accent": 2,
+  "means": "scarf (thin, worn for its looks)",
+  "hook": "The warm one is a マフラー.",
+  "passage": "f0445da30a9bdcb7",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "hat, cap",
+   "glove, mitten",
+   "tie, necktie"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1532810",
+  "word": "めいめい",
+  "reading": "めいめい",
+  "accent": 3,
+  "means": "each (of a group of people)",
+  "hook": "めい is a niece. Two nieces, めいめい, and each must have her own cake. In speech, それぞれ.",
+  "passage": "e13308be649d4067",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "by chance, by accident",
+   "originally",
+   "of course, certainly"
+  ],
+  "mixed": [
+   {
+    "word": "それぞれ",
+    "reading": "それぞれ",
+    "means": "each",
+    "apart": "めいめい is said only of people. それぞれ is said of people and of things."
+   }
+  ],
+  "gap": {
+   "passage": "e39a5e31b25320d5",
+   "start": 3,
+   "end": 7,
+   "answer": "めいめい",
+   "others": [
+    {
+     "form": "たまたま",
+     "why": null
+    },
+    {
+     "form": "もともと",
+     "why": null
+    },
+    {
+     "form": "もちろん",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1366250",
+  "word": "針金",
+  "reading": "はりがね",
+  "accent": 0,
+  "means": "wire",
+  "hook": "A needle (針, はり) of metal (金, がね here) that never ends: 針金 (はりがね), wire.",
+  "passage": "a163b47f17edb32c",
+  "wrong_readings": [
+   "はりかね",
+   "しんがね",
+   "しんかね"
+  ],
+  "wrong_meanings": [
+   "bamboo",
+   "string, cord",
+   "paper"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "68f80ce49b06ab47",
+   "start": 6,
+   "end": 8,
+   "answer": "針金",
+   "others": [
+    {
+     "form": "竹",
+     "why": null
+    },
+    {
+     "form": "ひも",
+     "why": null
+    },
+    {
+     "form": "紙",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1370980",
+  "word": "垂直",
+  "reading": "すいちょく",
+  "accent": 0,
+  "means": "vertical",
+  "hook": "垂 (すい) hangs down and 直 (ちょく) is straight, as in 直線 (ちょくせん): a weight on a string hangs 垂直 (すいちょく).",
+  "passage": "625fd161a160fa59",
+  "wrong_readings": [
+   "すいじき",
+   "ついちょく",
+   "ついじき"
+  ],
+  "wrong_meanings": [
+   "horizontal, level",
+   "parallelism, running parallel",
+   "complex, complicated"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "8d66e52ea7baa28a",
+   "start": 7,
+   "end": 9,
+   "answer": "垂直",
+   "others": [
+    {
+     "form": "水平",
+     "why": null
+    },
+    {
+     "form": "平行",
+     "why": null
+    },
+    {
+     "form": "複雑",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1158390",
+  "word": "移転",
+  "reading": "いてん",
+  "accent": 0,
+  "means": "moving (of a shop, an office, a factory)",
+  "hook": "移る (うつる), to move over, and the 転 (てん) of 自転車 (じてんしゃ): the whole office rolls to a new address, 移転 (いてん).",
+  "passage": "794d9c8f0f031e4b",
+  "wrong_readings": [
+   "いでん",
+   "してん",
+   "しでん"
+  ],
+  "wrong_meanings": [
+   "construction work",
+   "power outage, power failure",
+   "remodelling, remodeling"
+  ],
+  "mixed": [
+   {
+    "word": "引っ越し",
+    "reading": "ひっこし",
+    "means": "moving house",
+    "apart": "引っ越し is people moving to a new home. 移転 is the stiff word, for a shop, an office or a factory."
+   },
+   {
+    "word": "移動",
+    "reading": "いどう",
+    "means": "movement, going somewhere else",
+    "apart": "移転 is taking a new address. 移動 is any going from one spot to another."
+   }
+  ],
+  "gap": {
+   "passage": "fe7c8bacbee111e6",
+   "start": 0,
+   "end": 2,
+   "answer": "移転",
+   "others": [
+    {
+     "form": "工事",
+     "why": null
+    },
+    {
+     "form": "停電",
+     "why": null
+    },
+    {
+     "form": "改装",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1029760",
+  "word": "エプロン",
+  "reading": "エプロン",
+  "accent": 1,
+  "means": "apron",
+  "hook": null,
+  "passage": "c046ec6249fb61b4",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "hat, cap",
+   "glove, mitten",
+   "socks, sock"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1448760",
+  "word": "灯油",
+  "reading": "とうゆ",
+  "accent": 0,
+  "means": "kerosene, paraffin",
+  "hook": "灯 (とう) is a lamp and 油 (ゆ) is oil: 灯油 (とうゆ), once for lamps, now for the stove in winter.",
+  "passage": "9adf1cbbcd623873",
+  "wrong_readings": [
+   "とゆ",
+   "どうゆ",
+   "どゆ"
+  ],
+  "wrong_meanings": [
+   "soy sauce, soya sauce",
+   "alcohol, sake",
+   "gasoline, petrol"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "0d80f955f4f406ad",
+   "start": 13,
+   "end": 15,
+   "answer": "灯油",
+   "others": [
+    {
+     "form": "醤油",
+     "why": null
+    },
+    {
+     "form": "お酒",
+     "why": null
+    },
+    {
+     "form": "ガソリン",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1360040",
+  "word": "寝巻き",
+  "reading": "ねまき",
+  "accent": 0,
+  "means": "nightclothes, pyjamas",
+  "hook": "寝る (ねる), to sleep, and 巻く (まく), to wrap: what you wrap up in to sleep, 寝巻き (ねまき). Old-fashioned: today mostly パジャマ.",
+  "passage": "e75b4fba094b20ff",
+  "wrong_readings": [
+   "ねばき",
+   "しんまき",
+   "しんばき"
+  ],
+  "wrong_meanings": [
+   "kimono",
+   "underwear, undergarment",
+   "uniform"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "8704164479e4a6d9",
+   "start": 0,
+   "end": 3,
+   "answer": "寝巻き",
+   "others": [
+    {
+     "form": "着物",
+     "why": null
+    },
+    {
+     "form": "下着",
+     "why": null
+    },
+    {
+     "form": "制服",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1346740",
+  "word": "商業",
+  "reading": "しょうぎょう",
+  "accent": 1,
+  "means": "commerce, trade",
+  "hook": "商 (しょう) is trade and 業 (ぎょう) a line of work, as in 工業 (こうぎょう), industry: 商業 (しょうぎょう), buying and selling.",
+  "passage": "41c6d03fde39d95d",
+  "wrong_readings": [
+   "しょぎょう",
+   "しょうきょう",
+   "しょきょう"
+  ],
+  "wrong_meanings": [
+   "(manufacturing) industry",
+   "agriculture, farming",
+   "education, schooling"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "005aac80db60deb1",
+   "start": 3,
+   "end": 5,
+   "answer": "商業",
+   "others": [
+    {
+     "form": "工業",
+     "why": null
+    },
+    {
+     "form": "農業",
+     "why": null
+    },
+    {
+     "form": "教育",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1600460",
+  "word": "乗り換え",
+  "reading": "のりかえ",
+  "accent": 0,
+  "means": "changing trains or buses, transfer",
+  "hook": "乗る (のる), to ride, and 換える (かえる), to change: change what you ride, 乗り換え (のりかえ).",
+  "passage": "851624777921b298",
+  "wrong_readings": [
+   "のりがえ",
+   "のりこえ",
+   "のりごえ"
+  ],
+  "wrong_meanings": [
+   "reservation, appointment",
+   "ticket",
+   "money exchange"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "6b72ee7ce4b07cb1",
+   "start": 0,
+   "end": 4,
+   "answer": "乗り換え",
+   "others": [
+    {
+     "form": "予約",
+     "why": null
+    },
+    {
+     "form": "切符",
+     "why": null
+    },
+    {
+     "form": "両替",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1605700",
+  "word": "悠々",
+  "reading": "ゆうゆう",
+  "accent": 3,
+  "means": "calm, unhurried, with ease",
+  "hook": "悠 has a heart (心, こころ) at the bottom, quite at ease. Twice over, 悠々 (ゆうゆう): a cat with all day to cross the road.",
+  "passage": "f74d21cd226c0a69",
+  "wrong_readings": [
+   "じょうじょう",
+   "しゅうしゅう",
+   "ようよう"
+  ],
+  "wrong_meanings": [
+   "grand, dignified",
+   "separate, respective",
+   "steadily"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1434050",
+  "word": "釣り合う",
+  "reading": "つりあう",
+  "accent": 3,
+  "means": "to balance, to match each other",
+  "hook": "釣る (つる) is to fish, 合う (あう) to agree: a fish on each side of the scales, and they 釣り合う (つりあう), balance.",
+  "passage": "104518b122aa1b47",
+  "wrong_readings": [
+   "とりあう",
+   "つりごう",
+   "とりごう"
+  ],
+  "wrong_meanings": [
+   "to suit (someone)",
+   "to be decided",
+   "to change"
+  ],
+  "mixed": [
+   {
+    "word": "似合う",
+    "reading": "にあう",
+    "means": "to suit (someone)",
+    "apart": "似合う: a hat or a colour looks good on somebody. 釣り合う: two things match, neither too much for the other."
+   }
+  ],
+  "gap": {
+   "passage": "7ec18c76550ceb0a",
+   "start": 8,
+   "end": 13,
+   "answer": "釣り合って",
+   "others": [
+    {
+     "form": "似合って",
+     "why": null
+    },
+    {
+     "form": "決まって",
+     "why": null
+    },
+    {
+     "form": "変わって",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1596370",
+  "word": "相互",
+  "reading": "そうご",
+  "accent": 1,
+  "means": "mutual, each other",
+  "hook": "The 相 of 相手 (あいて), the other one, and the 互 of お互い (おたがい), each other: 相互 (そうご), mutual. Stiff: in speech お互い (おたがい).",
+  "passage": "c33434e197ca25b9",
+  "wrong_readings": [
+   "そうこ",
+   "しょうご",
+   "しょうこ"
+  ],
+  "wrong_meanings": [
+   "taking turns, alternate",
+   "true, real, the truth",
+   "fixed, a certain"
+  ],
+  "mixed": [
+   {
+    "word": "交互",
+    "reading": "こうご",
+    "means": "taking turns, alternate",
+    "apart": "交互に: first the one, then the other. 相互に: both, each to the other."
+   }
+  ],
+  "gap": {
+   "passage": "72ab82593fa02196",
+   "start": 3,
+   "end": 5,
+   "answer": "相互",
+   "others": [
+    {
+     "form": "交互",
+     "why": null
+    },
+    {
+     "form": "本当",
+     "why": null
+    },
+    {
+     "form": "一定",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1572760",
+  "word": "くどい",
+  "reading": "くどい",
+  "accent": 2,
+  "means": "going on and on, repetitive; (of a taste) too heavy",
+  "hook": "くどくど is somebody telling you the same thing again, and again, and again. That person is くどい.",
+  "passage": "bbe9a73383495363",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "awful, terrible",
+   "strict, hard, severe",
+   "sly, cunning"
+  ],
+  "mixed": [
+   {
+    "word": "しつこい",
+    "reading": "しつこい",
+    "means": "persistent, won't let go",
+    "apart": "しつこい is somebody who won't give up. くどい is talk that says the same thing over and over."
+   }
+  ],
+  "gap": null
+ },
+ {
+  "id": "w:1115820",
+  "word": "プラットホーム",
+  "reading": "プラットホーム",
+  "accent": 5,
+  "means": "station platform",
+  "hook": "In everyday talk it is cut short to ホーム, which has nothing to do with home.",
+  "passage": "1fcb5f67e95ff50e",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "stairs, stairway",
+   "waiting room",
+   "ticket barrier"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1317080",
+  "word": "磁石",
+  "reading": "じしゃく",
+  "accent": 1,
+  "means": "magnet",
+  "hook": "磁 (じ) is magnetic, and 石 (いし), a stone, is しゃく here: 磁石 (じしゃく), the stone that pulls iron.",
+  "passage": "05898c8ddb78aae3",
+  "wrong_readings": [
+   "じいし",
+   "ししゃく",
+   "しいし"
+  ],
+  "wrong_meanings": [
+   "ship, boat",
+   "garden, yard",
+   "ball"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "0d913d3517eff333",
+   "start": 6,
+   "end": 8,
+   "answer": "磁石",
+   "others": [
+    {
+     "form": "船",
+     "why": null
+    },
+    {
+     "form": "庭",
+     "why": null
+    },
+    {
+     "form": "ボール",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1230350",
+  "word": "給与",
+  "reading": "きゅうよ",
+  "accent": 1,
+  "means": "pay, salary",
+  "hook": "The 給 (きゅう) of 給料 (きゅうりょう), pay, and 与える (あたえる), to give: 給与 (きゅうよ), what the company gives you. Stiff: in speech 給料 (きゅうりょう).",
+  "passage": "ea9d0469951255c0",
+  "wrong_readings": [
+   "きゅよ",
+   "ぎゅうよ",
+   "ぎゅよ"
+  ],
+  "wrong_meanings": [
+   "savings",
+   "property, fortune",
+   "prize money, monetary award"
+  ],
+  "mixed": [
+   {
+    "word": "給料",
+    "reading": "きゅうりょう",
+    "means": "pay, salary",
+    "apart": "給料 is the everyday word. 給与 is the company's and the tax office's word, and takes in the bonus too."
+   }
+  ],
+  "gap": {
+   "passage": "9b33872fdc0d0c92",
+   "start": 2,
+   "end": 4,
+   "answer": "給与",
+   "others": [
+    {
+     "form": "貯金",
+     "why": null
+    },
+    {
+     "form": "財産",
+     "why": null
+    },
+    {
+     "form": "賞金",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1412950",
+  "word": "大雑把",
+  "reading": "おおざっぱ",
+  "accent": 3,
+  "means": "rough, not careful about details",
+  "hook": "大 (おお), big, and 雑 (ざつ), sloppy: grab it all in one big sloppy handful, 大雑把 (おおざっぱ).",
+  "passage": "a0f87de4773045ba",
+  "wrong_readings": [
+   "だいざっぱ",
+   "おおざつは",
+   "だいざつは"
+  ],
+  "wrong_meanings": [
+   "serious, earnest",
+   "kind, gentle",
+   "selfish, egoist"
+  ],
+  "mixed": [
+   {
+    "word": "大まか",
+    "reading": "おおまか",
+    "means": "rough, broad",
+    "apart": "大まか gives only the main points. 大雑把 can also say that somebody isn't careful, as a complaint."
+   }
+  ],
+  "gap": {
+   "passage": "d34508c2db39301d",
+   "start": 5,
+   "end": 9,
+   "answer": "大雑把",
+   "others": [
+    {
+     "form": "真面目",
+     "why": null
+    },
+    {
+     "form": "親切",
+     "why": null
+    },
+    {
+     "form": "わがまま",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1273510",
+  "word": "公共",
+  "reading": "こうきょう",
+  "accent": 0,
+  "means": "public, communal",
+  "hook": "The 公 (こう) of 公園 (こうえん), a park, and 共 (きょう), together: 公共 (こうきょう), what is there for everybody.",
+  "passage": "30e35434a80e28a3",
+  "wrong_readings": [
+   "こきょう",
+   "こうきょ",
+   "こきょ"
+  ],
+  "wrong_meanings": [
+   "individual, private person",
+   "company, corporation",
+   "common, shared"
+  ],
+  "mixed": [
+   {
+    "word": "公衆",
+    "reading": "こうしゅう",
+    "means": "the public, people in general",
+    "apart": "公衆 is the people themselves. 公共 is what is there for everybody: places, transport, services."
+   }
+  ],
+  "gap": {
+   "passage": "b1ad31ddc628d06e",
+   "start": 6,
+   "end": 8,
+   "answer": "公共",
+   "others": [
+    {
+     "form": "個人",
+     "why": null
+    },
+    {
+     "form": "会社",
+     "why": null
+    },
+    {
+     "form": "共通",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1282650",
+  "word": "鉱物",
+  "reading": "こうぶつ",
+  "accent": 1,
+  "means": "mineral",
+  "hook": "金, metal, stands at the left of 鉱 (こう): 鉱物 (こうぶつ), the things (物, ぶつ here) dug out of a mine.",
+  "passage": "6f35a7abc68c90f0",
+  "wrong_readings": [
+   "こぶつ",
+   "こうもつ",
+   "こもつ"
+  ],
+  "wrong_meanings": [
+   "plant, vegetation",
+   "fruit",
+   "agricultural produce"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "dc0acf707bc39e46",
+   "start": 8,
+   "end": 10,
+   "answer": "鉱物",
+   "others": [
+    {
+     "form": "植物",
+     "why": null
+    },
+    {
+     "form": "果物",
+     "why": null
+    },
+    {
+     "form": "農産物",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1272320",
+  "word": "交通機関",
+  "reading": "こうつうきかん",
+  "accent": null,
+  "means": "means of transport, public transport",
+  "hook": "交通 (こうつう) is traffic, 機関 (きかん) an engine or a public body: the trains and buses, 交通機関 (こうつうきかん).",
+  "passage": "83bef5318134688c",
+  "wrong_readings": [
+   "こうとうきかん",
+   "こうつうぎかん",
+   "こうとうぎかん"
+  ],
+  "wrong_meanings": [
+   "hospitals and clinics",
+   "road, highway",
+   "library"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "ab0d2c8927d248f7",
+   "start": 4,
+   "end": 8,
+   "answer": "交通機関",
+   "others": [
+    {
+     "form": "医療機関",
+     "why": null
+    },
+    {
+     "form": "道路",
+     "why": null
+    },
+    {
+     "form": "図書館",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1572500",
+  "word": "ぼろ",
+  "reading": "ぼろ",
+  "accent": 1,
+  "means": "rags, worn-out clothes",
+  "hook": "ぼろぼろ is worn to bits. Clothes that are ぼろぼろ are ぼろ, rags.",
+  "passage": "c09985c4ba4f6e17",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "uniform",
+   "kimono",
+   "fur, skin"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "4c5629c08ee3f484",
+   "start": 4,
+   "end": 6,
+   "answer": "ぼろ",
+   "others": [
+    {
+     "form": "制服",
+     "why": null
+    },
+    {
+     "form": "着物",
+     "why": null
+    },
+    {
+     "form": "毛皮",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1350270",
+  "word": "消毒",
+  "reading": "しょうどく",
+  "accent": 0,
+  "means": "disinfection, sterilization",
+  "hook": "消す (けす), to put out, and 毒 (どく), poison: 消毒 (しょうどく), no more poison, no more germs.",
+  "passage": "b91f96904c3a162d",
+  "wrong_readings": [
+   "しょどく",
+   "しょうとく",
+   "しょとく"
+  ],
+  "wrong_meanings": [
+   "cleaning, sweeping",
+   "washing, laundry",
+   "practice, training"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1290360",
+  "word": "混合",
+  "reading": "こんごう",
+  "accent": 0,
+  "means": "mixing, mixture",
+  "hook": "混ぜる (まぜる), to mix, and 合わせる (あわせる), to put together: 混合 (こんごう), a mixture. Stiff: in speech 混ぜる (まぜる).",
+  "passage": "be45236f056a4831",
+  "wrong_readings": [
+   "こんこう",
+   "こんご",
+   "こんこ"
+  ],
+  "wrong_meanings": [
+   "confusion, disorder",
+   "use, application",
+   "transport, transportation"
+  ],
+  "mixed": [
+   {
+    "word": "混乱",
+    "reading": "こんらん",
+    "means": "confusion, disorder",
+    "apart": "混乱 is a mess: people or plans in disorder. 混合 is two things stirred into one."
+   }
+  ],
+  "gap": {
+   "passage": "a15b02acb7b4d3f2",
+   "start": 7,
+   "end": 9,
+   "answer": "混合",
+   "others": [
+    {
+     "form": "混乱",
+     "why": null
+    },
+    {
+     "form": "使用",
+     "why": null
+    },
+    {
+     "form": "輸送",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1280880",
+  "word": "綱",
+  "reading": "つな",
+  "accent": 2,
+  "means": "rope (thick and strong)",
+  "hook": "つなぐ is to tie up or tie together. A 綱 (つな) is what you do it with: a rope.",
+  "passage": "e5ad08ed3b3f99f2",
+  "wrong_readings": [
+   "なわ",
+   "あみ",
+   "ひも"
+  ],
+  "wrong_meanings": [
+   "net",
+   "chain, chains",
+   "thread, yarn"
+  ],
+  "mixed": [
+   {
+    "word": "網",
+    "reading": "あみ",
+    "means": "net",
+    "apart": "綱 is one thick rope, 網 a net. Look inside: 綱 has 山, 網 has 亡."
+   },
+   {
+    "word": "縄",
+    "reading": "なわ",
+    "means": "rope (of straw or hemp)",
+    "apart": "縄 is thinner, twisted from straw, for tying things up. 綱 is thick, for pulling and holding on to."
+   }
+  ],
+  "gap": {
+   "passage": "92e94f996a6617ec",
+   "start": 2,
+   "end": 3,
+   "answer": "綱",
+   "others": [
+    {
+     "form": "網",
+     "why": null
+    },
+    {
+     "form": "鎖",
+     "why": null
+    },
+    {
+     "form": "糸",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1505510",
+  "word": "文体",
+  "reading": "ぶんたい",
+  "accent": 0,
+  "means": "style of writing",
+  "hook": "文 (ぶん), writing, and 体 (たい), body: the build of a writer's sentences, 文体 (ぶんたい).",
+  "passage": "422e218e500fc367",
+  "wrong_readings": [
+   "ぶんだい",
+   "もんたい",
+   "もんだい"
+  ],
+  "wrong_meanings": [
+   "contents, content",
+   "length",
+   "date, dating"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "87c260c5bc0a77ed",
+   "start": 7,
+   "end": 9,
+   "answer": "文体",
+   "others": [
+    {
+     "form": "内容",
+     "why": null
+    },
+    {
+     "form": "長さ",
+     "why": null
+    },
+    {
+     "form": "日付",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1416560",
+  "word": "脱線",
+  "reading": "だっせん",
+  "accent": 0,
+  "means": "derailment; getting off the subject",
+  "hook": "脱ぐ (ぬぐ) is to take off, and 線 (せん) is the line: a train, or a talk, that comes off its line, 脱線 (だっせん).",
+  "passage": "c12baa7d517800d1",
+  "wrong_readings": [
+   "だせん",
+   "だつせん",
+   "だつぜん"
+  ],
+  "wrong_meanings": [
+   "stopping, stop",
+   "collision, crash",
+   "explosion, detonation"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "e8cf725aed2d32f8",
+   "start": 3,
+   "end": 5,
+   "answer": "脱線",
+   "others": [
+    {
+     "form": "停車",
+     "why": null
+    },
+    {
+     "form": "衝突",
+     "why": null
+    },
+    {
+     "form": "爆発",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1549500",
+  "word": "利害",
+  "reading": "りがい",
+  "accent": 1,
+  "means": "interests (what one stands to gain or lose)",
+  "hook": "利 (り) is gain and 害 (がい) is harm: what you stand to win or lose, 利害 (りがい).",
+  "passage": "f982f05e0b7da1ad",
+  "wrong_readings": [
+   "りかい",
+   "りさい",
+   "りざい"
+  ],
+  "wrong_meanings": [
+   "opinion, view",
+   "purpose, goal",
+   "plan, project"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "2ec44dfd39438174",
+   "start": 2,
+   "end": 4,
+   "answer": "利害",
+   "others": [
+    {
+     "form": "意見",
+     "why": null
+    },
+    {
+     "form": "目的",
+     "why": null
+    },
+    {
+     "form": "計画",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1534660",
+  "word": "木材",
+  "reading": "もくざい",
+  "accent": 0,
+  "means": "wood (as a material), timber",
+  "hook": "木 (き), a tree, is もく here, and 材 (ざい) is stuff to make things of, as in 材料 (ざいりょう): 木材 (もくざい).",
+  "passage": "0b6d5a031c4a7009",
+  "wrong_readings": [
+   "もくさい",
+   "ぼくざい",
+   "ぼくさい"
+  ],
+  "wrong_meanings": [
+   "paper",
+   "cloth, fabric",
+   "grass, weed"
+  ],
+  "mixed": [
+   {
+    "word": "材木",
+    "reading": "ざいもく",
+    "means": "timber, boards and beams",
+    "apart": "材木 is boards and beams cut for building. 木材 is wood as a material, for paper and chairs too."
+   }
+  ],
+  "gap": {
+   "passage": "89b5ad350250980f",
+   "start": 3,
+   "end": 5,
+   "answer": "木材",
+   "others": [
+    {
+     "form": "紙",
+     "why": null
+    },
+    {
+     "form": "布",
+     "why": null
+    },
+    {
+     "form": "草",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1585010",
+  "word": "ネジ",
+  "reading": "ネジ",
+  "accent": 1,
+  "means": "screw",
+  "hook": "ねじる is to twist. What you twist in is a ネジ, a screw.",
+  "passage": "1b9a3af8c3ecc28d",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "key",
+   "faucet, tap",
+   "handle, steering wheel"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "a82575dd072d8920",
+   "start": 2,
+   "end": 4,
+   "answer": "ネジ",
+   "others": [
+    {
+     "form": "鍵",
+     "why": null
+    },
+    {
+     "form": "蛇口",
+     "why": null
+    },
+    {
+     "form": "ハンドル",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1610630",
+  "word": "思いがけない",
+  "reading": "おもいがけない",
+  "accent": null,
+  "means": "unexpected, never thought of",
+  "hook": "思い (おもい) is a thought, and ない says there was none: it had never crossed your mind, 思いがけない (おもいがけない).",
+  "passage": "b6dea96d5d911a1e",
+  "wrong_readings": [
+   "しいがけない",
+   "いいがけない",
+   "ねがいがけない"
+  ],
+  "wrong_meanings": [
+   "stupid, worthless",
+   "boring, trivial, not worth much",
+   "awful, terrible"
+  ],
+  "mixed": [
+   {
+    "word": "意外",
+    "reading": "いがい",
+    "means": "surprising, not as expected",
+    "apart": "意外: not as you thought it would be. 思いがけない: you hadn't thought of it at all."
+   }
+  ],
+  "gap": {
+   "passage": "390c561bb5edad0f",
+   "start": 10,
+   "end": 16,
+   "answer": "思いがけない",
+   "others": [
+    {
+     "form": "くだらない",
+     "why": null
+    },
+    {
+     "form": "つまらない",
+     "why": null
+    },
+    {
+     "form": "ひどい",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1413690",
+  "word": "大工",
+  "reading": "だいく",
+  "accent": 1,
+  "means": "carpenter",
+  "hook": "大 (だい), big, and 工, work, which is く here, as in 工夫 (くふう): 大工 (だいく) makes a thing as big as a house.",
+  "passage": "37c2b743fb8421db",
+  "wrong_readings": [
+   "だいこう",
+   "たいく",
+   "たいこう"
+  ],
+  "wrong_meanings": [
+   "doctor, physician",
+   "fisherman",
+   "cook, chef"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "9cb2bf8c68c4e6c4",
+   "start": 6,
+   "end": 8,
+   "answer": "大工",
+   "others": [
+    {
+     "form": "医者",
+     "why": null
+    },
+    {
+     "form": "漁師",
+     "why": null
+    },
+    {
+     "form": "料理人",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1409390",
+  "word": "体系",
+  "reading": "たいけい",
+  "accent": 0,
+  "means": "system (parts that make up a whole)",
+  "hook": "体 (たい), a body, and 系 (けい), a thread running through it: 体系 (たいけい), many parts tied into one system.",
+  "passage": "ba3872d8b9354b4a",
+  "wrong_readings": [
+   "たいげい",
+   "だいけい",
+   "だいげい"
+  ],
+  "wrong_meanings": [
+   "figure, build (of a body)",
+   "(practical) experience",
+   "relation, relationship"
+  ],
+  "mixed": [
+   {
+    "word": "体型",
+    "reading": "たいけい",
+    "means": "figure, build",
+    "apart": "The same sound. 体型 is the shape of somebody's body. 体系 is how ideas, prices or rules fit together."
+   }
+  ],
+  "gap": null
+ },
+ {
+  "id": "w:1611370",
+  "word": "日にち",
+  "reading": "ひにち",
+  "accent": 0,
+  "means": "date, day (set for something)",
+  "hook": "日 is ひ, and 日 is にち. Say both, one after the other: 日にち (ひにち), the day, the date.",
+  "passage": "e20e0caa755d7801",
+  "wrong_readings": [
+   "びにち",
+   "にちにち",
+   "じつにち"
+  ],
+  "wrong_meanings": [
+   "place, location",
+   "time",
+   "budget"
+  ],
+  "mixed": [
+   {
+    "word": "日付",
+    "reading": "ひづけ",
+    "means": "date (as written)",
+    "apart": "日付 is the date written on a letter or a form. 日にち is the day you settle on for something."
+   }
+  ],
+  "gap": {
+   "passage": "71fb7400f4522501",
+   "start": 6,
+   "end": 9,
+   "answer": "日にち",
+   "others": [
+    {
+     "form": "場所",
+     "why": null
+    },
+    {
+     "form": "時間",
+     "why": null
+    },
+    {
+     "form": "予算",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1597300",
+  "word": "短編",
+  "reading": "たんぺん",
+  "accent": 0,
+  "means": "short story, short film",
+  "hook": "短い (みじかい), short, and 編 (へん), a piece of writing, ぺん after たん: 短編 (たんぺん).",
+  "passage": "76293c7d3c0417c2",
+  "wrong_readings": [
+   "だんぺん",
+   "たんへん",
+   "だんへん"
+  ],
+  "wrong_meanings": [
+   "long work, (full-length) novel",
+   "poem, poetry",
+   "biography, life story"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "7370567687030d96",
+   "start": 3,
+   "end": 5,
+   "answer": "短編",
+   "others": [
+    {
+     "form": "長編",
+     "why": null
+    },
+    {
+     "form": "詩",
+     "why": null
+    },
+    {
+     "form": "伝記",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1524630",
+  "word": "枚数",
+  "reading": "まいすう",
+  "accent": 3,
+  "means": "number of sheets, of flat things",
+  "hook": "一枚 (いちまい), 二枚 (にまい), 三枚 (さんまい)... and 数 (すう), a number: 枚数 (まいすう), how many sheets.",
+  "passage": "19240744a128f647",
+  "wrong_readings": [
+   "まいかず",
+   "ばいすう",
+   "ばいかず"
+  ],
+  "wrong_meanings": [
+   "the number of people",
+   "number of times",
+   "marks, points"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1275250",
+  "word": "効力",
+  "reading": "こうりょく",
+  "accent": 1,
+  "means": "force, effect (of a law, a contract, a drug)",
+  "hook": "効く (きく), to work, as medicine does, and 力 (りょく here), power: 効力 (こうりょく), the power to work.",
+  "passage": "31dfb6c2f6daca5a",
+  "wrong_readings": [
+   "こうりき",
+   "こりょく",
+   "こりき"
+  ],
+  "wrong_meanings": [
+   "meaning, significance",
+   "popularity",
+   "need, necessary"
+  ],
+  "mixed": [
+   {
+    "word": "効果",
+    "reading": "こうか",
+    "means": "effect, result",
+    "apart": "効果 is the result you get. 効力 is the power to work or to bind, above all a law's or a contract's."
+   }
+  ],
+  "gap": {
+   "passage": "e672a8f5d40db937",
+   "start": 5,
+   "end": 7,
+   "answer": "効力",
+   "others": [
+    {
+     "form": "意味",
+     "why": null
+    },
+    {
+     "form": "人気",
+     "why": null
+    },
+    {
+     "form": "必要",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1332950",
+  "word": "終点",
+  "reading": "しゅうてん",
+  "accent": 0,
+  "means": "last stop, end of the line",
+  "hook": "終わる (おわる), to end, and 点 (てん), a point: 終点 (しゅうてん), where the line ends. Everybody off!",
+  "passage": "485d69d5fcca8f96",
+  "wrong_readings": [
+   "しゅてん",
+   "しゅうでん",
+   "しゅでん"
+  ],
+  "wrong_meanings": [
+   "ticket barrier",
+   "crossing, intersection",
+   "transfer, change"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1397240",
+  "word": "素質",
+  "reading": "そしつ",
+  "accent": 0,
+  "means": "the makings (of something), natural gift",
+  "hook": "素 (そ) is plain, not worked on yet, and 質 (しつ) is quality: 素質 (そしつ), the stuff a champion could be made of.",
+  "passage": "55f8ee8f13d490bd",
+  "wrong_readings": [
+   "そしち",
+   "すしつ",
+   "すしち"
+  ],
+  "wrong_meanings": [
+   "dream",
+   "self-confidence",
+   "plan, project"
+  ],
+  "mixed": [
+   {
+    "word": "才能",
+    "reading": "さいのう",
+    "means": "talent",
+    "apart": "才能 is talent, often one that shows already. 素質 is what you were born with and may grow into it."
+   }
+  ],
+  "gap": {
+   "passage": "2cd707b19df9d966",
+   "start": 12,
+   "end": 14,
+   "answer": "素質",
+   "others": [
+    {
+     "form": "夢",
+     "why": null
+    },
+    {
+     "form": "自信",
+     "why": null
+    },
+    {
+     "form": "計画",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1537770",
+  "word": "矢印",
+  "reading": "やじるし",
+  "accent": 2,
+  "means": "arrow (on a sign)",
+  "hook": "矢 (や), an arrow, and 印 (しるし), a mark, じるし here: 矢印 (やじるし), the arrow on a sign.",
+  "passage": "8ad219d0758dfa7f",
+  "wrong_readings": [
+   "やしるし",
+   "やいん",
+   "しいん"
+  ],
+  "wrong_meanings": [
+   "signboard, sign",
+   "traffic light",
+   "map, atlas"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1348030",
+  "word": "小遣い",
+  "reading": "こづかい",
+  "accent": 1,
+  "means": "pocket money, allowance",
+  "hook": "小 (こ), small, and 遣い (つかい), spending, づかい here: 小遣い (こづかい), money for small things.",
+  "passage": "4ef69f6b9a5a06cb",
+  "wrong_readings": [
+   "こつかい",
+   "しょうづかい",
+   "しょうつかい"
+  ],
+  "wrong_meanings": [
+   "savings",
+   "time",
+   "experience"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "87392bf759a0defd",
+   "start": 2,
+   "end": 5,
+   "answer": "小遣い",
+   "others": [
+    {
+     "form": "貯金",
+     "why": null
+    },
+    {
+     "form": "時間",
+     "why": null
+    },
+    {
+     "form": "経験",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1519060",
+  "word": "坊や",
+  "reading": "ぼうや",
+  "accent": 1,
+  "means": "little boy, sonny",
+  "hook": "The 坊 (ぼう) of 赤ん坊 (あかんぼう), a baby, a few years on: 坊や (ぼうや), a little boy.",
+  "passage": "686f477d2165cd93",
+  "wrong_readings": [
+   "ぼや",
+   "ほうや",
+   "ほや"
+  ],
+  "wrong_meanings": [
+   "girl",
+   "student",
+   "teacher, doctor"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "9edc0ea6c1af3ded",
+   "start": 2,
+   "end": 4,
+   "answer": "坊や",
+   "others": [
+    {
+     "form": "少女",
+     "why": null
+    },
+    {
+     "form": "学生",
+     "why": null
+    },
+    {
+     "form": "先生",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1611450",
+  "word": "ブラシ",
+  "reading": "ブラシ",
+  "accent": 1,
+  "means": "brush",
+  "hook": null,
+  "passage": "73e720108328ca2c",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "comb",
+   "scissors, shears",
+   "soap"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1167270",
+  "word": "一流",
+  "reading": "いちりゅう",
+  "accent": 0,
+  "means": "first-class, first-rate",
+  "hook": "一 (いち), number one, and 流 (りゅう), a school or style: 一流 (いちりゅう) is first-rate. 二流 (にりゅう) is second-rate.",
+  "passage": "df6749ebe965419c",
+  "wrong_readings": [
+   "いちりゅ",
+   "いつりゅう",
+   "いつりゅ"
+  ],
+  "wrong_meanings": [
+   "unknown, not famous",
+   "normal, usual, usually",
+   "real, the real thing"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "af45564c27f88333",
+   "start": 2,
+   "end": 4,
+   "answer": "一流",
+   "others": [
+    {
+     "form": "無名",
+     "why": null
+    },
+    {
+     "form": "普通",
+     "why": null
+    },
+    {
+     "form": "本物",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1003590",
+  "word": "ぎっしり",
+  "reading": "ぎっしり",
+  "accent": 3,
+  "means": "tightly packed, crammed full",
+  "hook": "しり is your behind: the last seat on the train, and yours goes in with a squeeze, ぎっしり.",
+  "passage": "aa3f70abd9918f8e",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "soundly (sleeping)",
+   "to be disappointed",
+   "stealthily, secretly"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1348170",
+  "word": "小指",
+  "reading": "こゆび",
+  "accent": 0,
+  "means": "little finger, little toe",
+  "hook": "小 (こ), small, and 指 (ゆび), a finger: 小指 (こゆび), the smallest of the five.",
+  "passage": "ef5264abb9c6b0c4",
+  "wrong_readings": [
+   "おゆび",
+   "しょうゆび",
+   "ちいゆび"
+  ],
+  "wrong_meanings": [
+   "thumb",
+   "middle finger, long finger",
+   "index finger, forefinger"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "6a9ccf0d75acc81c",
+   "start": 0,
+   "end": 2,
+   "answer": "小指",
+   "others": [
+    {
+     "form": "親指",
+     "why": null
+    },
+    {
+     "form": "中指",
+     "why": null
+    },
+    {
+     "form": "人差し指",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1306640",
+  "word": "司会",
+  "reading": "しかい",
+  "accent": 0,
+  "means": "chairing a meeting, hosting a show",
+  "hook": "司 (し), to be in charge, and 会 (かい), a meeting: 司会 (しかい), the job of the one with the microphone.",
+  "passage": "d72d4085b0c65f35",
+  "wrong_readings": [
+   "じかい",
+   "しがい",
+   "じがい"
+  ],
+  "wrong_meanings": [
+   "accounting, finance",
+   "interpretation",
+   "guidance, leading (the way)"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1410520",
+  "word": "待ち合わせる",
+  "reading": "まちあわせる",
+  "accent": 5,
+  "means": "to meet up (at a place and time agreed on)",
+  "hook": "待つ (まつ), to wait, and 合わせる (あわせる), to bring together: name a place, wait there, and you 待ち合わせる (まちあわせる).",
+  "passage": "f281399ac98c47cb",
+  "wrong_readings": [
+   "もちあわせる",
+   "うちあわせる",
+   "たちあわせる"
+  ],
+  "wrong_meanings": [
+   "to part, to say goodbye",
+   "to rest, to take a day off",
+   "to play, to hang out, have fun"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "6bf51d9625f37d40",
+   "start": 15,
+   "end": 21,
+   "answer": "待ち合わせた",
+   "others": [
+    {
+     "form": "別れた",
+     "why": null
+    },
+    {
+     "form": "休んだ",
+     "why": null
+    },
+    {
+     "form": "遊んだ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1475500",
+  "word": "薄める",
+  "reading": "うすめる",
+  "accent": 0,
+  "means": "to dilute, to water down",
+  "hook": "薄い (うすい) is thin or weak, like bad coffee. 薄める (うすめる) is to make it so, with water.",
+  "passage": "7e03487a414cf526",
+  "wrong_readings": [
+   "うずめる",
+   "ゆるめる",
+   "あつめる"
+  ],
+  "wrong_meanings": [
+   "to warm (up), to heat (up)",
+   "to cool, to chill",
+   "to boil, to heat (a liquid)"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "372d1c4996bd0443",
+   "start": 10,
+   "end": 13,
+   "answer": "薄めて",
+   "others": [
+    {
+     "form": "温めて",
+     "why": null
+    },
+    {
+     "form": "冷やして",
+     "why": null
+    },
+    {
+     "form": "沸かして",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1131830",
+  "word": "ミリ",
+  "reading": "ミリ",
+  "accent": 1,
+  "means": "millimetre",
+  "hook": "ミリメートル, cut short. The rain on the weather report is counted in ミリ too.",
+  "passage": "f42382427d1268d3",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "centimeter, centimetre",
+   "gram, gramme",
+   "second (unit of time)"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1542380",
+  "word": "郵送",
+  "reading": "ゆうそう",
+  "accent": 0,
+  "means": "sending by post, mailing",
+  "hook": "The 郵 (ゆう) of 郵便局 (ゆうびんきょく), the post office, and 送る (おくる), to send: 郵送 (ゆうそう), by post.",
+  "passage": "07214f15310ad09d",
+  "wrong_readings": [
+   "ゆそう",
+   "ゆうぞう",
+   "ゆぞう"
+  ],
+  "wrong_meanings": [
+   "transport (of goods)",
+   "delivery",
+   "making public"
+  ],
+  "mixed": [
+   {
+    "word": "輸送",
+    "reading": "ゆそう",
+    "means": "transport (of goods)",
+    "apart": "輸送 (ゆそう) is goods going by truck, ship or train. 郵送 (ゆうそう), with its long ゆう, goes by post."
+   }
+  ],
+  "gap": {
+   "passage": "bd9abf66778811ec",
+   "start": 7,
+   "end": 9,
+   "answer": "郵送",
+   "others": [
+    {
+     "form": "輸送",
+     "why": null
+    },
+    {
+     "form": "配達",
+     "why": "That is bringing it to the door. Putting it in the post is 郵送."
+    },
+    {
+     "form": "公開",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1593650",
+  "word": "逆さま",
+  "reading": "さかさま",
+  "accent": 0,
+  "means": "upside down",
+  "hook": "さか is also a slope, 坂 (さか). Tumble down it and you end up 逆さま (さかさま), upside down.",
+  "passage": "c8605f3d7bd5ad1e",
+  "wrong_readings": [
+   "ぎゃくさま",
+   "さがさま",
+   "よこさま"
+  ],
+  "wrong_meanings": [
+   "slanting, crooked",
+   "straight (ahead)",
+   "just anyhow, careless"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "154d9cf0e70ff577",
+   "start": 4,
+   "end": 7,
+   "answer": "逆さま",
+   "others": [
+    {
+     "form": "斜め",
+     "why": null
+    },
+    {
+     "form": "まっすぐ",
+     "why": null
+    },
+    {
+     "form": "適当",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1233010",
+  "word": "漁師",
+  "reading": "りょうし",
+  "accent": 1,
+  "means": "fisherman",
+  "hook": "There is a fish (魚, さかな) in the water of 漁 (りょう), fishing. 師 (し) is a master, as in 医師 (いし): 漁師 (りょうし).",
+  "passage": "08c4240e5674a61a",
+  "wrong_readings": [
+   "りょし",
+   "ぎょし",
+   "ぎょうし"
+  ],
+  "wrong_meanings": [
+   "doctor, physician",
+   "boy",
+   "soldier"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "d2b4a7b6532f8e8e",
+   "start": 2,
+   "end": 4,
+   "answer": "漁師",
+   "others": [
+    {
+     "form": "医師",
+     "why": null
+    },
+    {
+     "form": "少年",
+     "why": null
+    },
+    {
+     "form": "兵士",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1496520",
+  "word": "夫妻",
+  "reading": "ふさい",
+  "accent": 1,
+  "means": "husband and wife, Mr. and Mrs.",
+  "hook": "夫 (ふ), husband, and 妻 (さい), wife, side by side: スミス夫妻 (スミスふさい), Mr. and Mrs. Smith. Polite, and only of others.",
+  "passage": "129a6965f3af6c1f",
+  "wrong_readings": [
+   "ふざい",
+   "ぶさい",
+   "ぶざい"
+  ],
+  "wrong_meanings": [
+   "wife, Mrs.",
+   "brothers and sisters",
+   "company president"
+  ],
+  "mixed": [
+   {
+    "word": "夫人",
+    "reading": "ふじん",
+    "means": "wife, Mrs.",
+    "apart": "夫人 is the wife alone. 夫妻 is the two of them."
+   },
+   {
+    "word": "夫婦",
+    "reading": "ふうふ",
+    "means": "married couple",
+    "apart": "夫婦 is any married couple, your own marriage too. 夫妻 is polite, for others, mostly after their name."
+   }
+  ],
+  "gap": {
+   "passage": "11add642abd205b7",
+   "start": 0,
+   "end": 2,
+   "answer": "夫妻",
+   "others": [
+    {
+     "form": "夫人",
+     "why": null
+    },
+    {
+     "form": "兄弟",
+     "why": null
+    },
+    {
+     "form": "社長",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1174620",
+  "word": "英文",
+  "reading": "えいぶん",
+  "accent": 0,
+  "means": "English text, a sentence in English",
+  "hook": "The 英 (えい) of 英語 (えいご), English, and 文 (ぶん), a sentence, writing: 英文 (えいぶん).",
+  "passage": "8f55a80d6ec712a1",
+  "wrong_readings": [
+   "えいもん",
+   "えぶん",
+   "えもん"
+  ],
+  "wrong_meanings": [
+   "Japanese text, sentence in Japanese",
+   "thanks, gratitude",
+   "work, job"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "37ccbf69acb9fcc1",
+   "start": 2,
+   "end": 4,
+   "answer": "英文",
+   "others": [
+    {
+     "form": "和文",
+     "why": null
+    },
+    {
+     "form": "お礼",
+     "why": null
+    },
+    {
+     "form": "仕事",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1250990",
+  "word": "稽古",
+  "reading": "けいこ",
+  "accent": 1,
+  "means": "practice, lesson (in music, dance, a martial art)",
+  "hook": "The name Keiko can be けいこ too. Every day after school she has 稽古 (けいこ): piano, dance or judo.",
+  "passage": "e88b3b02c7c4f2c8",
+  "wrong_readings": [
+   "けいご",
+   "げいこ",
+   "げいご"
+  ],
+  "wrong_meanings": [
+   "work, job",
+   "examination, exam",
+   "cleaning, sweeping"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "0e3f1ea0df94098c",
+   "start": 0,
+   "end": 2,
+   "answer": "稽古",
+   "others": [
+    {
+     "form": "仕事",
+     "why": null
+    },
+    {
+     "form": "試験",
+     "why": null
+    },
+    {
+     "form": "掃除",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1106660",
+  "word": "ピストル",
+  "reading": "ピストル",
+  "accent": 0,
+  "means": "pistol",
+  "hook": null,
+  "passage": "58012abf73b13985",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "sword, katana",
+   "bow (weapon)",
+   "knife"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1350220",
+  "word": "消極的",
+  "reading": "しょうきょくてき",
+  "accent": null,
+  "means": "passive, holding back",
+  "hook": "消える (きえる) is to go out, like a light: the 消極的 (しょうきょくてき) one has no fire, and never goes first.",
+  "passage": "f56d165783b51624",
+  "wrong_readings": [
+   "しょきょくてき",
+   "しょうごくてき",
+   "しょごくてき"
+  ],
+  "wrong_meanings": [
+   "positive, assertive",
+   "emotional, sentimental",
+   "optimistic"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "99cac4237e9257a8",
+   "start": 2,
+   "end": 5,
+   "answer": "消極的",
+   "others": [
+    {
+     "form": "積極的",
+     "why": null
+    },
+    {
+     "form": "感情的",
+     "why": null
+    },
+    {
+     "form": "楽天的",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1347180",
+  "word": "商店",
+  "reading": "しょうてん",
+  "accent": 1,
+  "means": "shop, store",
+  "hook": "商 (しょう) is trade, and 店 (てん) a shop, as in 喫茶店 (きっさてん): 商店 (しょうてん), a shop that sells goods. Stiff: in speech 店 (みせ).",
+  "passage": "f6c29dba35e00d59",
+  "wrong_readings": [
+   "しょてん",
+   "しょうでん",
+   "しょでん"
+  ],
+  "wrong_meanings": [
+   "factory, plant",
+   "bank, banking institution",
+   "hospital, clinic"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "bf4613a000e633ee",
+   "start": 9,
+   "end": 11,
+   "answer": "商店",
+   "others": [
+    {
+     "form": "工場",
+     "why": null
+    },
+    {
+     "form": "銀行",
+     "why": null
+    },
+    {
+     "form": "病院",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1400820",
+  "word": "相違",
+  "reading": "そうい",
+  "accent": 0,
+  "means": "difference",
+  "hook": "違う (ちがう) is to differ, and 相 (そう) is one another, as in 相談 (そうだん): 相違 (そうい), how two things differ. Stiff: in speech 違い (ちがい).",
+  "passage": "30ecd679e616e6fd",
+  "wrong_readings": [
+   "ぞうい",
+   "しょうい",
+   "じょうい"
+  ],
+  "wrong_meanings": [
+   "problem, question (in a test)",
+   "question, inquiry",
+   "opinion, view"
+  ],
+  "mixed": [
+   {
+    "word": "違い",
+    "reading": "ちがい",
+    "means": "difference",
+    "apart": "違い is the everyday word. 相違 belongs in reports and speeches."
+   }
+  ],
+  "gap": {
+   "passage": "1a1a1c014118b666",
+   "start": 4,
+   "end": 6,
+   "answer": "相違",
+   "others": [
+    {
+     "form": "問題",
+     "why": null
+    },
+    {
+     "form": "質問",
+     "why": null
+    },
+    {
+     "form": "意見",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1196120",
+  "word": "過失",
+  "reading": "かしつ",
+  "accent": 0,
+  "means": "negligence, a careless mistake",
+  "hook": "過ち (あやまち), a mistake, and the 失 of 失敗 (しっぱい), a failure: 過失 (かしつ), a mistake you could have avoided. For law and news: in speech ミス.",
+  "passage": "13873cf62dd48b65",
+  "wrong_readings": [
+   "かじつ",
+   "がしつ",
+   "がじつ"
+  ],
+  "wrong_meanings": [
+   "crime, sin",
+   "murder, homicide",
+   "violation, offense"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "26e131d8fd46bb7f",
+   "start": 2,
+   "end": 4,
+   "answer": "過失",
+   "others": [
+    {
+     "form": "罪",
+     "why": null
+    },
+    {
+     "form": "殺人",
+     "why": null
+    },
+    {
+     "form": "違反",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1352090",
+  "word": "障子",
+  "reading": "しょうじ",
+  "accent": 0,
+  "means": "shoji, sliding door of wood and paper",
+  "hook": "障 (しょう) is to be in the way, and 子 is じ here: 障子 (しょうじ) keeps out eyes and wind with nothing but paper.",
+  "passage": "2d8175684d1d5290",
+  "wrong_readings": [
+   "しょじ",
+   "しょうし",
+   "しょし"
+  ],
+  "wrong_meanings": [
+   "tatami mat",
+   "wall, partition",
+   "window"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1206590",
+  "word": "学科",
+  "reading": "がっか",
+  "accent": 0,
+  "means": "subject, field of study",
+  "hook": "科学 (かがく), science, turned round: 学科 (がっか), any branch of study.",
+  "passage": "9274ed022ff63c31",
+  "wrong_readings": [
+   "がか",
+   "がくか",
+   "がくが"
+  ],
+  "wrong_meanings": [
+   "faculty (of a university)",
+   "school year, grade",
+   "season, time of year"
+  ],
+  "mixed": [
+   {
+    "word": "学部",
+    "reading": "がくぶ",
+    "means": "faculty (of a university)",
+    "apart": "学部 is a big division of a university, such as law. 学科 is one field of study inside it, or a subject."
+   },
+   {
+    "word": "科目",
+    "reading": "かもく",
+    "means": "school subject",
+    "apart": "科目 is a subject on the timetable or in an exam. 学科 is a field of study, and at a university a department."
+   }
+  ],
+  "gap": {
+   "passage": "be86535f4c499f04",
+   "start": 2,
+   "end": 4,
+   "answer": "学科",
+   "others": [
+    {
+     "form": "学部",
+     "why": null
+    },
+    {
+     "form": "学年",
+     "why": null
+    },
+    {
+     "form": "季節",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1153720",
+  "word": "安易",
+  "reading": "あんい",
+  "accent": 1,
+  "means": "too easy, without enough thought",
+  "hook": "安い (やすい), cheap, and 易しい (やさしい), easy: the cheap and easy way out, 安易 (あんい).",
+  "passage": "fd335b66e22d337e",
+  "wrong_readings": [
+   "あんえき",
+   "やすい",
+   "やすえき"
+  ],
+  "wrong_meanings": [
+   "careful, cautious",
+   "serious, earnest",
+   "impossible, unreasonable"
+  ],
+  "mixed": [
+   {
+    "word": "容易",
+    "reading": "ようい",
+    "means": "easy, not hard",
+    "apart": "容易 only says that it isn't hard. 安易 finds fault: somebody took the easy way without thinking."
+   }
+  ],
+  "gap": null
+ },
+ {
+  "id": "w:1477090",
+  "word": "鉢",
+  "reading": "はち",
+  "accent": null,
+  "means": "bowl, flowerpot",
+  "hook": "A 蜂 (はち), a bee, comes to the flower in your 鉢 (はち), its pot.",
+  "passage": "7ad89e49ab44f6d5",
+  "wrong_readings": [
+   "さら",
+   "つぼ",
+   "かめ"
+  ],
+  "wrong_meanings": [
+   "plate, dish",
+   "bottle, jar",
+   "window"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "1324aad63adc962f",
+   "start": 4,
+   "end": 5,
+   "answer": "鉢",
+   "others": [
+    {
+     "form": "皿",
+     "why": null
+    },
+    {
+     "form": "瓶",
+     "why": null
+    },
+    {
+     "form": "窓",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1050310",
+  "word": "コック",
+  "reading": "コック",
+  "accent": 1,
+  "means": "cook, chef (as a job)",
+  "hook": "A コック cooks for a living. Somebody who only cooks well at home isn't one.",
+  "passage": "5e079fea86293bef",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "doctor, physician",
+   "carpenter",
+   "employee (of a store)"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1497690",
+  "word": "父母",
+  "reading": "ふぼ",
+  "accent": 1,
+  "means": "father and mother",
+  "hook": "父 (ふ) and 母 (ぼ) side by side: 父母 (ふぼ), father and mother. Their own parents are your 祖父母 (そふぼ). Stiff: in speech 両親 (りょうしん).",
+  "passage": "70dc1aded67dcb9b",
+  "wrong_readings": [
+   "ふほ",
+   "ぶぼ",
+   "ぶほ"
+  ],
+  "wrong_meanings": [
+   "grandparents",
+   "brothers and sisters",
+   "friend"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "d6760dc1c0c74c32",
+   "start": 2,
+   "end": 4,
+   "answer": "父母",
+   "others": [
+    {
+     "form": "祖父母",
+     "why": null
+    },
+    {
+     "form": "兄弟",
+     "why": null
+    },
+    {
+     "form": "友人",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1378140",
+  "word": "清い",
+  "reading": "きよい",
+  "accent": 2,
+  "means": "pure, clean (of a heart, of water)",
+  "hook": "清水寺 (きよみずでら) in Kyoto is the temple of pure water: 清い (きよい), pure. It's a stiff word.",
+  "passage": "82a760333ad5eb2c",
+  "wrong_readings": [
+   "つよい",
+   "せいい",
+   "あおい"
+  ],
+  "wrong_meanings": [
+   "kind, gentle",
+   "strong, good at",
+   "right, correct"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1396820",
+  "word": "祖先",
+  "reading": "そせん",
+  "accent": 1,
+  "means": "ancestor",
+  "hook": "The 祖 (そ) of 祖父 (そふ), grandfather, and 先 (せん), before: all who came before him, 祖先 (そせん).",
+  "passage": "bb6ca8ad5e204b49",
+  "wrong_readings": [
+   "そぜん",
+   "しょせん",
+   "しょぜん"
+  ],
+  "wrong_meanings": [
+   "Sun",
+   "nature, natural",
+   "animal, living creature"
+  ],
+  "mixed": [
+   {
+    "word": "子孫",
+    "reading": "しそん",
+    "means": "descendants",
+    "apart": "祖先 came before you. 子孫 come after you."
+   },
+   {
+    "word": "先祖",
+    "reading": "せんぞ",
+    "means": "ancestors (of a family)",
+    "apart": "先祖 is mostly your own family's dead. 祖先 is also the far-off beginnings of a people or an animal."
+   }
+  ],
+  "gap": {
+   "passage": "24ed394275292de1",
+   "start": 5,
+   "end": 7,
+   "answer": "祖先",
+   "others": [
+    {
+     "form": "太陽",
+     "why": null
+    },
+    {
+     "form": "自然",
+     "why": null
+    },
+    {
+     "form": "動物",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1550630",
+  "word": "裏返す",
+  "reading": "うらがえす",
+  "accent": 3,
+  "means": "to turn over, to turn inside out",
+  "hook": "裏 (うら), the back, and 返す (かえす), がえす here: bring the back to the front, 裏返す (うらがえす).",
+  "passage": "f6aba48a39c19109",
+  "wrong_readings": [
+   "うらかえす",
+   "おもてがえす",
+   "おもてかえす"
+  ],
+  "wrong_meanings": [
+   "to betray",
+   "to spread, to extend",
+   "to fold, to break"
+  ],
+  "mixed": [
+   {
+    "word": "裏切る",
+    "reading": "うらぎる",
+    "means": "to betray",
+    "apart": "You 裏切る a friend. You 裏返す a card or a shirt."
+   }
+  ],
+  "gap": null
+ },
+ {
+  "id": "w:1378100",
+  "word": "正門",
+  "reading": "せいもん",
+  "accent": 0,
+  "means": "main gate, front gate",
+  "hook": "正 (せい) is proper and 門 (もん) a gate: guests come in by the 正門 (せいもん), the cat by the 裏門 (うらもん) at the back.",
+  "passage": "abfb6b5014ee4e4c",
+  "wrong_readings": [
+   "しょうもん",
+   "せいかど",
+   "しょうかど"
+  ],
+  "wrong_meanings": [
+   "back gate",
+   "front door, entrance hall",
+   "garage, carport"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "53e843ba0c0a897a",
+   "start": 3,
+   "end": 5,
+   "answer": "正門",
+   "others": [
+    {
+     "form": "裏門",
+     "why": null
+    },
+    {
+     "form": "玄関",
+     "why": null
+    },
+    {
+     "form": "車庫",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1441960",
+  "word": "伝記",
+  "reading": "でんき",
+  "accent": 0,
+  "means": "biography, life story",
+  "hook": "伝える (つたえる), to pass on, and the 記 (き) of 日記 (にっき), a diary: a life passed on in writing, 伝記 (でんき).",
+  "passage": "492f9ab386a4916c",
+  "wrong_readings": [
+   "でんぎ",
+   "てんき",
+   "てんぎ"
+  ],
+  "wrong_meanings": [
+   "novel, story",
+   "movie, film",
+   "lesson, class"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "1d4816e3611b58db",
+   "start": 2,
+   "end": 4,
+   "answer": "伝記",
+   "others": [
+    {
+     "form": "小説",
+     "why": null
+    },
+    {
+     "form": "映画",
+     "why": null
+    },
+    {
+     "form": "授業",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1609860",
+  "word": "塩辛い",
+  "reading": "しおからい",
+  "accent": 4,
+  "means": "salty",
+  "hook": "塩 (しお), salt, and 辛い (からい), sharp on the tongue: 塩辛い (しおからい), salty. In speech also しょっぱい.",
+  "passage": "e5abfe199af8670f",
+  "wrong_readings": [
+   "しおつらい",
+   "えんからい",
+   "えんつらい"
+  ],
+  "wrong_meanings": [
+   "bitter (taste)",
+   "sweet, too soft, too easy on",
+   "stinking, smelly"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "6da482757b5f7c6a",
+   "start": 6,
+   "end": 9,
+   "answer": "塩辛い",
+   "others": [
+    {
+     "form": "苦い",
+     "why": null
+    },
+    {
+     "form": "甘い",
+     "why": null
+    },
+    {
+     "form": "臭い",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1454420",
+  "word": "峠",
+  "reading": "とうげ",
+  "accent": 3,
+  "means": "mountain pass; the worst of something",
+  "hook": "A mountain (山, やま) with an up (上, うえ) and a down (下, した) beside it: up one side, down the other, 峠 (とうげ). 峠を越す (とうげをこす) is to be past the worst.",
+  "passage": "93b8eb8bcd72f8c9",
+  "wrong_readings": [
+   "とげ",
+   "とうけ",
+   "とけ"
+  ],
+  "wrong_meanings": [
+   "valley, ravine",
+   "slope, incline",
+   "forest"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1360920",
+  "word": "心得る",
+  "reading": "こころえる",
+  "accent": 4,
+  "means": "to know how, to understand",
+  "hook": "心 (こころ), the heart, and 得る (える), to get: what you have got by heart, you 心得る (こころえる). It's a stiff word.",
+  "passage": "0573eac16c621993",
+  "wrong_readings": [
+   "こころみる",
+   "こころがける",
+   "こころとる"
+  ],
+  "wrong_meanings": [
+   "to take lessons in",
+   "to teach, to tell",
+   "to forget, to forget about"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "dbfb90e4fc4473c4",
+   "start": 3,
+   "end": 6,
+   "answer": "心得て",
+   "others": [
+    {
+     "form": "習って",
+     "why": null
+    },
+    {
+     "form": "教えて",
+     "why": null
+    },
+    {
+     "form": "忘れて",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1191990",
+  "word": "家主",
+  "reading": "やぬし",
+  "accent": 1,
+  "means": "landlord, landlady",
+  "hook": "The 家 (や) of 家賃 (やちん), rent, and 主 (ぬし), the master: 家主 (やぬし), the one you pay it to. In speech, 大家さん (おおやさん).",
+  "passage": "a5fbe805d111152a",
+  "wrong_readings": [
+   "じぬし",
+   "やしゅ",
+   "じしゅ"
+  ],
+  "wrong_meanings": [
+   "bank, banking institution",
+   "company president",
+   "old person, senior citizen"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "4e2edae429ec8afb",
+   "start": 3,
+   "end": 5,
+   "answer": "家主",
+   "others": [
+    {
+     "form": "銀行",
+     "why": null
+    },
+    {
+     "form": "社長",
+     "why": null
+    },
+    {
+     "form": "老人",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1414110",
+  "word": "大小",
+  "reading": "だいしょう",
+  "accent": 1,
+  "means": "big and small; size",
+  "hook": "大 (だい), big, beside 小 (しょう), small: 大小 (だいしょう), the big and the small of it.",
+  "passage": "d646b49867b81b29",
+  "wrong_readings": [
+   "だいしょ",
+   "たいしょう",
+   "たいしょ"
+  ],
+  "wrong_meanings": [
+   "men and women, man and woman",
+   "left and right",
+   "new and old, incoming and outgoing"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "943b32ee3c0aadcf",
+   "start": 0,
+   "end": 2,
+   "answer": "大小",
+   "others": [
+    {
+     "form": "男女",
+     "why": null
+    },
+    {
+     "form": "左右",
+     "why": null
+    },
+    {
+     "form": "新旧",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1352510",
+  "word": "上り",
+  "reading": "のぼり",
+  "accent": 0,
+  "means": "going up, the way up; (of trains) toward Tokyo",
+  "hook": "上る (のぼる), to go up, gives 上り (のぼり). For trains, up is toward Tokyo, wherever the hills are.",
+  "passage": "cd5c8d52c01796d7",
+  "wrong_readings": [
+   "くだり",
+   "のほり",
+   "くたり"
+  ],
+  "wrong_meanings": [
+   "going down, the way down",
+   "entrance, entry",
+   "exit, way out"
+  ],
+  "mixed": [
+   {
+    "word": "下り",
+    "reading": "くだり",
+    "means": "going down; (of trains) away from Tokyo",
+    "apart": "上り goes up, or toward Tokyo. 下り goes down, or away from it."
+   },
+   {
+    "word": "登り",
+    "reading": "のぼり",
+    "means": "climbing (a mountain)",
+    "apart": "The same sound. 登り is climbing, on a mountain. 上り is any way up, and the trains toward Tokyo."
+   }
+  ],
+  "gap": {
+   "passage": "4e9d4faad06c747b",
+   "start": 0,
+   "end": 2,
+   "answer": "上り",
+   "others": [
+    {
+     "form": "下り",
+     "why": null
+    },
+    {
+     "form": "入口",
+     "why": null
+    },
+    {
+     "form": "出口",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1582410",
+  "word": "でこぼこ",
+  "reading": "でこぼこ",
+  "accent": 0,
+  "means": "bumpy, uneven",
+  "hook": "でこ sticks out, as a forehead does (おでこ), and ぼこ is the dent: でこぼこ. The kanji draw it: 凸凹 (でこぼこ).",
+  "passage": "47310a54aed71abf",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "straight (ahead)",
+   "quiet",
+   "danger, peril"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "a1bd8621973c92c6",
+   "start": 5,
+   "end": 9,
+   "answer": "でこぼこ",
+   "others": [
+    {
+     "form": "まっすぐ",
+     "why": null
+    },
+    {
+     "form": "静か",
+     "why": null
+    },
+    {
+     "form": "危険",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1227700",
+  "word": "休業",
+  "reading": "きゅうぎょう",
+  "accent": 0,
+  "means": "being closed (of a shop, a business)",
+  "hook": "休む (やすむ), to rest, and the 業 (ぎょう) of 営業 (えいぎょう), being open for business: 休業 (きゅうぎょう), closed.",
+  "passage": "5fb5de6d17908cc0",
+  "wrong_readings": [
+   "きゅぎょう",
+   "きゅうきょう",
+   "きゅきょう"
+  ],
+  "wrong_meanings": [
+   "being open for business",
+   "opening a new shop",
+   "full house, no vacancy"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1177320",
+  "word": "煙突",
+  "reading": "えんとつ",
+  "accent": 0,
+  "means": "chimney, smokestack",
+  "hook": "禁煙 (きんえん) is no smoking; a 煙突 (えんとつ) does nothing but smoke.",
+  "passage": "242ac07c0c230c22",
+  "wrong_readings": [
+   "えんどつ",
+   "えんとう",
+   "えんどう"
+  ],
+  "wrong_meanings": [
+   "tower, steeple",
+   "roof",
+   "wall, partition"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "05428cb47c5d8572",
+   "start": 2,
+   "end": 4,
+   "answer": "煙突",
+   "others": [
+    {
+     "form": "塔",
+     "why": null
+    },
+    {
+     "form": "屋根",
+     "why": null
+    },
+    {
+     "form": "壁",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1547390",
+  "word": "欲張り",
+  "reading": "よくばり",
+  "accent": 3,
+  "means": "greedy; greed",
+  "hook": "欲しい (ほしい), I want it, and 張る (はる), to stretch: arms stretched round everything there is, 欲張り (よくばり).",
+  "passage": "a6c7a984a9364093",
+  "wrong_readings": [
+   "よくはり",
+   "ほしばり",
+   "ほしはり"
+  ],
+  "wrong_meanings": [
+   "selfish, egoist",
+   "cowardly, timid",
+   "impertinent, saucy"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "80582eba99d16447",
+   "start": 3,
+   "end": 7,
+   "answer": "欲張り",
+   "others": [
+    {
+     "form": "わがまま",
+     "why": null
+    },
+    {
+     "form": "臆病",
+     "why": null
+    },
+    {
+     "form": "生意気",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1596730",
+  "word": "続々",
+  "reading": "ぞくぞく",
+  "accent": 0,
+  "means": "successively, one after another",
+  "hook": "続く (つづく), to go on, twice over: they keep coming and coming, 続々 (ぞくぞく).",
+  "passage": "4bed74235edab1da",
+  "wrong_readings": [
+   "ぞくそく",
+   "そくぞく",
+   "そくそく"
+  ],
+  "wrong_meanings": [
+   "magnificent, grand",
+   "quiet, calm",
+   "slowly, without hurrying"
+  ],
+  "mixed": [
+   {
+    "word": "次々",
+    "reading": "つぎつぎ",
+    "means": "one after another",
+    "apart": "次々 is one after another, however many; 続々 is a great many that keep coming, alone or with と, never with に."
+   }
+  ],
+  "gap": {
+   "passage": "e2b318ec2c7e83e8",
+   "start": 4,
+   "end": 6,
+   "answer": "続々",
+   "others": [
+    {
+     "form": "堂々",
+     "why": null
+    },
+    {
+     "form": "悠々",
+     "why": null
+    },
+    {
+     "form": "ゆっくり",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1536060",
+  "word": "問答",
+  "reading": "もんどう",
+  "accent": 3,
+  "means": "questions and answers, an exchange",
+  "hook": "A 問題 (もんだい), then its 答え (こたえ), then the next: 問答 (もんどう). It's a stiff word.",
+  "passage": "97bb563bf46c55d4",
+  "wrong_readings": [
+   "もんとう",
+   "もんど",
+   "もんと"
+  ],
+  "wrong_meanings": [
+   "joke, jest",
+   "story, tale",
+   "speech, address"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1250700",
+  "word": "敬う",
+  "reading": "うやまう",
+  "accent": 3,
+  "means": "to respect, to look up to (elders, gods)",
+  "hook": "敬語 (けいご) is how you talk to the people you 敬う (うやまう). In speech mostly 尊敬する (そんけいする).",
+  "passage": "45c2acb6cc55d63c",
+  "wrong_readings": [
+   "うかがう",
+   "したがう",
+   "うらなう"
+  ],
+  "wrong_meanings": [
+   "to help, to save",
+   "to protect",
+   "to forgive, to allow"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "a4ed116e7be0aa9d",
+   "start": 8,
+   "end": 10,
+   "answer": "敬う",
+   "others": [
+    {
+     "form": "助ける",
+     "why": null
+    },
+    {
+     "form": "守る",
+     "why": null
+    },
+    {
+     "form": "許す",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1532760",
+  "word": "迷信",
+  "reading": "めいしん",
+  "accent": 0,
+  "means": "superstition, superstitious belief",
+  "hook": "迷う (まよう) is to lose your way, 信じる (しんじる) to believe: a belief that lost its way, 迷信 (めいしん).",
+  "passage": "f7847ed8fccad962",
+  "wrong_readings": [
+   "めいじん",
+   "まいしん",
+   "まいじん"
+  ],
+  "wrong_meanings": [
+   "rule, regulation",
+   "habit",
+   "system, institution"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "cbedc250a18d95bc",
+   "start": 7,
+   "end": 9,
+   "answer": "迷信",
+   "others": [
+    {
+     "form": "規則",
+     "why": null
+    },
+    {
+     "form": "習慣",
+     "why": null
+    },
+    {
+     "form": "制度",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1514140",
+  "word": "捕る",
+  "reading": "とる",
+  "accent": 1,
+  "means": "to catch (fish, insects, a ball)",
+  "hook": "The 捕 of 捕まえる (つかまえる), to catch, said like 取る (とる), to take: 捕る (とる).",
+  "passage": "85a8521e42877c1c",
+  "wrong_readings": [
+   "ほる",
+   "つる",
+   "かる"
+  ],
+  "wrong_meanings": [
+   "to look for",
+   "to keep, to have",
+   "to draw, to paint"
+  ],
+  "mixed": [
+   {
+    "word": "取る",
+    "reading": "とる",
+    "means": "to take",
+    "apart": "取る is to take or get anything; 捕る is only to catch: fish, insects, a ball."
+   },
+   {
+    "word": "捕まえる",
+    "reading": "つかまえる",
+    "means": "to catch, to seize",
+    "apart": "捕まえる is to catch and hold, a thief or a taxi too; 捕る is for fish, insects, wild animals and balls."
+   }
+  ],
+  "gap": {
+   "passage": "b09737f2e25872fa",
+   "start": 7,
+   "end": 9,
+   "answer": "捕る",
+   "others": [
+    {
+     "form": "探す",
+     "why": null
+    },
+    {
+     "form": "飼う",
+     "why": null
+    },
+    {
+     "form": "描く",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1323280",
+  "word": "車輪",
+  "reading": "しゃりん",
+  "accent": 0,
+  "means": "wheel (of a vehicle)",
+  "hook": "The しゃ of 自転車 (じてんしゃ), a bicycle, and りん, a ring: 車輪 (しゃりん), and it has two.",
+  "passage": "3eee6a0fe2ea1aa6",
+  "wrong_readings": [
+   "くるまりん",
+   "しゃわ",
+   "くるまわ"
+  ],
+  "wrong_meanings": [
+   "stone, rock",
+   "egg",
+   "ball"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "d25db8302362b53d",
+   "start": 0,
+   "end": 2,
+   "answer": "車輪",
+   "others": [
+    {
+     "form": "石",
+     "why": null
+    },
+    {
+     "form": "卵",
+     "why": null
+    },
+    {
+     "form": "ボール",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1190810",
+  "word": "可決",
+  "reading": "かけつ",
+  "accent": 0,
+  "means": "passing (a bill, a motion)",
+  "hook": "可能 (かのう) is possible, 解決 (かいけつ) is settled: the bill may go ahead, and that's settled, 可決 (かけつ).",
+  "passage": "8bc24723f94dde53",
+  "wrong_readings": [
+   "かいけつ",
+   "かげつ",
+   "かいげつ"
+  ],
+  "wrong_meanings": [
+   "rejection, negation",
+   "presentation, submission",
+   "announcement, publication"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "4d8059b87e800216",
+   "start": 8,
+   "end": 10,
+   "answer": "可決",
+   "others": [
+    {
+     "form": "否決",
+     "why": null
+    },
+    {
+     "form": "提出",
+     "why": null
+    },
+    {
+     "form": "発表",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1606610",
+  "word": "若々しい",
+  "reading": "わかわかしい",
+  "accent": 5,
+  "means": "youthful, young-looking",
+  "hook": "若い (わかい) twice over: 若々しい (わかわかしい), young from head to toe, whatever the age.",
+  "passage": "05f45c7947334685",
+  "wrong_readings": [
+   "わがわかしい",
+   "わかわがしい",
+   "わがわがしい"
+  ],
+  "wrong_meanings": [
+   "beautiful",
+   "kind, gentle",
+   "busy, occupied"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "830c76b705d3c581",
+   "start": 8,
+   "end": 12,
+   "answer": "若々しい",
+   "others": [
+    {
+     "form": "美しい",
+     "why": null
+    },
+    {
+     "form": "優しい",
+     "why": null
+    },
+    {
+     "form": "忙しい",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1538250",
+  "word": "薬指",
+  "reading": "くすりゆび",
+  "accent": 3,
+  "means": "ring finger",
+  "hook": "People used to dab on 薬 (くすり), medicine, with this 指 (ゆび), finger: 薬指 (くすりゆび).",
+  "passage": "7b66e4ad8b194a0a",
+  "wrong_readings": [
+   "やくゆび",
+   "くすりざし",
+   "やくざし"
+  ],
+  "wrong_meanings": [
+   "thumb",
+   "middle finger, long finger",
+   "index finger, forefinger"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "ef5264abb9c6b0c4",
+   "start": 0,
+   "end": 2,
+   "answer": "薬指",
+   "others": [
+    {
+     "form": "親指",
+     "why": null
+    },
+    {
+     "form": "中指",
+     "why": null
+    },
+    {
+     "form": "人差し指",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1108160",
+  "word": "ファスナー",
+  "reading": "ファスナー",
+  "accent": 1,
+  "means": "zip, zipper",
+  "hook": "Of all the fasteners there are, ファスナー is the zip.",
+  "passage": "54ea93bf3877f602",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "button (clothing)",
+   "obi (kimono sash)",
+   "sleeve"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1177680",
+  "word": "艶",
+  "reading": "つや",
+  "accent": null,
+  "means": "shine, gloss (of hair, skin, wood)",
+  "hook": "つやつや is what shiny hair and good rice are; one つや of it is the shine, 艶 (つや).",
+  "passage": "c03df1167ea72244",
+  "wrong_readings": [
+   "あや",
+   "いろ",
+   "かげ"
+  ],
+  "wrong_meanings": [
+   "colour, color",
+   "shape, form",
+   "aroma, fragrance"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1075160",
+  "word": "ゼミ",
+  "reading": "ゼミ",
+  "accent": 1,
+  "means": "seminar (a small university class with one professor)",
+  "hook": "ゼミナール, seminar as the Germans say it, cut short: ゼミ.",
+  "passage": "43fb73cf82497daa",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "lecture",
+   "examination, exam",
+   "homework, assignment"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:2008600",
+  "word": "ずらり",
+  "reading": "ずらり",
+  "accent": 2,
+  "means": "in a long row, all lined up",
+  "hook": "ずらーり: say it long, and the row of shoes gets longer with it.",
+  "passage": "a443407d4da37e76",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "quietly, in silence",
+   "tightly, close together",
+   "dimly, vaguely"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "1af4472546f1e6cf",
+   "start": 15,
+   "end": 18,
+   "answer": "ずらり",
+   "others": [
+    {
+     "form": "ひっそり",
+     "why": null
+    },
+    {
+     "form": "ぴったり",
+     "why": null
+    },
+    {
+     "form": "ぼんやり",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1396910",
+  "word": "粗い",
+  "reading": "あらい",
+  "accent": 0,
+  "means": "coarse, rough (not fine or smooth)",
+  "hook": "The 米 on its left is rice: rough grains, not yet polished. 粗い (あらい).",
+  "passage": "fb7b67113dbb6c64",
+  "wrong_readings": [
+   "からい",
+   "あつい",
+   "かたい"
+  ],
+  "wrong_meanings": [
+   "hard, solid",
+   "hot (to the touch)",
+   "cold (to the touch)"
+  ],
+  "mixed": [
+   {
+    "word": "荒い",
+    "reading": "あらい",
+    "means": "rough, wild",
+    "apart": "粗い is how a thing is made: not fine, not smooth. 荒い is how it moves or behaves: waves, breath, a temper."
+   }
+  ],
+  "gap": {
+   "passage": "6cf578014c5dd9cb",
+   "start": 11,
+   "end": 13,
+   "answer": "粗い",
+   "others": [
+    {
+     "form": "硬い",
+     "why": null
+    },
+    {
+     "form": "熱い",
+     "why": null
+    },
+    {
+     "form": "冷たい",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1562190",
+  "word": "和服",
+  "reading": "わふく",
+  "accent": 0,
+  "means": "Japanese clothes, kimono",
+  "hook": "和食 (わしょく) is Japanese food, 和服 (わふく) Japanese 服 (ふく), clothes.",
+  "passage": "f7ecd50e5eb2770d",
+  "wrong_readings": [
+   "わぶく",
+   "ようふく",
+   "ようぶく"
+  ],
+  "wrong_meanings": [
+   "Western clothes",
+   "uniform",
+   "bathing suit, swimsuit"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "b47534b206b119aa",
+   "start": 3,
+   "end": 5,
+   "answer": "和服",
+   "others": [
+    {
+     "form": "洋服",
+     "why": null
+    },
+    {
+     "form": "制服",
+     "why": null
+    },
+    {
+     "form": "水着",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1585140",
+  "word": "両側",
+  "reading": "りょうがわ",
+  "accent": 0,
+  "means": "both sides",
+  "hook": "両親 (りょうしん) are both parents, 両側 (りょうがわ) both sides.",
+  "passage": "61a3c1b93f7e0023",
+  "wrong_readings": [
+   "りょがわ",
+   "りょうぎわ",
+   "りょぎわ"
+  ],
+  "wrong_meanings": [
+   "one side",
+   "other side, opposite side",
+   "right side, right-hand side"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "6be3a418d46a0724",
+   "start": 2,
+   "end": 4,
+   "answer": "両側",
+   "others": [
+    {
+     "form": "片側",
+     "why": null
+    },
+    {
+     "form": "向こう側",
+     "why": null
+    },
+    {
+     "form": "右側",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1474040",
+  "word": "売店",
+  "reading": "ばいてん",
+  "accent": 0,
+  "means": "kiosk, small shop (in a station, school or hospital), newsstand",
+  "hook": "The てん of 店員 (てんいん), a shop clerk, and 売る (うる), to sell, here ばい: 売店 (ばいてん).",
+  "passage": "d1ee31dfcbd844c8",
+  "wrong_readings": [
+   "うりてん",
+   "ばいでん",
+   "うりでん"
+  ],
+  "wrong_meanings": [
+   "reception (desk)",
+   "police box, koban",
+   "counter, window"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "5a258679c320400c",
+   "start": 0,
+   "end": 2,
+   "answer": "売店",
+   "others": [
+    {
+     "form": "受付",
+     "why": null
+    },
+    {
+     "form": "交番",
+     "why": null
+    },
+    {
+     "form": "窓口",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1432280",
+  "word": "追い越す",
+  "reading": "おいこす",
+  "accent": 3,
+  "means": "to pass (e.g. car)",
+  "hook": "追う (おう), to chase, and 越す (こす), to go beyond: chase the car ahead and leave it behind, 追い越す (おいこす).",
+  "passage": "c52a040774277165",
+  "wrong_readings": [
+   "ついこす",
+   "おいごす",
+   "ついごす"
+  ],
+  "wrong_meanings": [
+   "to catch up",
+   "to chase, to run after",
+   "to avoid"
+  ],
+  "mixed": [
+   {
+    "word": "追いつく",
+    "reading": "おいつく",
+    "means": "to catch up",
+    "apart": "追いつく is to draw level with the one ahead, with に; 追い越す is to go past, with を."
+   }
+  ],
+  "gap": {
+   "passage": "3576a1522d4daf6b",
+   "start": 18,
+   "end": 23,
+   "answer": "追い越した",
+   "others": [
+    {
+     "form": "追いついた",
+     "why": null
+    },
+    {
+     "form": "追いかけた",
+     "why": null
+    },
+    {
+     "form": "避けた",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1430800",
+  "word": "直角",
+  "reading": "ちょっかく",
+  "accent": 0,
+  "means": "right angle",
+  "hook": "直線 (ちょくせん) is a straight line, 三角 (さんかく) a triangle: a corner that stands straight up is a 直角 (ちょっかく).",
+  "passage": "ccc98044d9620c0c",
+  "wrong_readings": [
+   "ちょかく",
+   "じっかく",
+   "じかく"
+  ],
+  "wrong_meanings": [
+   "acute angle",
+   "slanting, tilted",
+   "gentle, gradual"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "e243b8d451cbdae2",
+   "start": 6,
+   "end": 8,
+   "answer": "直角",
+   "others": [
+    {
+     "form": "鋭角",
+     "why": null
+    },
+    {
+     "form": "斜め",
+     "why": null
+    },
+    {
+     "form": "緩やか",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1076900",
+  "word": "ダイヤル",
+  "reading": "ダイヤル",
+  "accent": 0,
+  "means": "dial",
+  "hook": "The dial you turn is ダイヤル; leave off the ル and ダイヤ is a diamond, or a train timetable.",
+  "passage": "401de70dac82e600",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "button (clothing)",
+   "key",
+   "needle, pin"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1275330",
+  "word": "厚かましい",
+  "reading": "あつかましい",
+  "accent": 5,
+  "means": "shameless, impudent",
+  "hook": "厚い (あつい) is thick: skin so thick that no shame gets through, 厚かましい (あつかましい).",
+  "passage": "02ee592719861cd5",
+  "wrong_readings": [
+   "あずかましい",
+   "こうかましい",
+   "はずかましい"
+  ],
+  "wrong_meanings": [
+   "noisy",
+   "envious, jealous",
+   "embarrassing, embarrassed"
+  ],
+  "mixed": [
+   {
+    "word": "やかましい",
+    "reading": "やかましい",
+    "means": "noisy",
+    "apart": "やかましい is too loud; 厚かましい has no shame."
+   },
+   {
+    "word": "図々しい",
+    "reading": "ずうずうしい",
+    "means": "impudent, shameless",
+    "apart": "They say the same; 図々しい is the one you hear more in everyday talk."
+   }
+  ],
+  "gap": {
+   "passage": "763f1a6499b00284",
+   "start": 0,
+   "end": 5,
+   "answer": "厚かましい",
+   "others": [
+    {
+     "form": "やかましい",
+     "why": null
+    },
+    {
+     "form": "羨ましい",
+     "why": null
+    },
+    {
+     "form": "恥ずかしい",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1403450",
+  "word": "憎らしい",
+  "reading": "にくらしい",
+  "accent": 4,
+  "means": "hateful, odious",
+  "hook": "憎い (にくい), hated, with らしい: just the sort you'd hate, 憎らしい (にくらしい).",
+  "passage": "feefdf8e11dc3982",
+  "wrong_readings": [
+   "ぞうらしい",
+   "いやらしい",
+   "にがらしい"
+  ],
+  "wrong_meanings": [
+   "wonderful, splendid",
+   "lovely, sweet",
+   "gentle, quiet"
+  ],
+  "mixed": [
+   {
+    "word": "憎い",
+    "reading": "にくい",
+    "means": "hated, detestable",
+    "apart": "憎い is real hate, for an enemy; 憎らしい is often milder, for someone nasty or cheeky who gets on your nerves."
+   }
+  ],
+  "gap": {
+   "passage": "7dcd7b3fdcecbca0",
+   "start": 5,
+   "end": 9,
+   "answer": "憎らしい",
+   "others": [
+    {
+     "form": "素晴らしい",
+     "why": null
+    },
+    {
+     "form": "可愛らしい",
+     "why": null
+    },
+    {
+     "form": "大人しい",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1427460",
+  "word": "しぼむ",
+  "reading": "しぼむ",
+  "accent": null,
+  "means": "to wither, to droop (flowers); to shrink (a balloon)",
+  "hook": "絞る (しぼる) wrings the water out of a cloth; a flower with no water left in it しぼむ.",
+  "passage": "238429e1d5dcb476",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "to bloom, to flower",
+   "to fall, to scatter (petals)",
+   "to shake, to sway"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "8899e68b82260ffe",
+   "start": 2,
+   "end": 6,
+   "answer": "しぼんだ",
+   "others": [
+    {
+     "form": "咲いた",
+     "why": null
+    },
+    {
+     "form": "散った",
+     "why": null
+    },
+    {
+     "form": "揺れた",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1001950",
+  "word": "お参り",
+  "reading": "おまいり",
+  "accent": null,
+  "means": "visit to a shrine, temple or grave (to pray)",
+  "hook": "参る (まいる) is to go, said humbly; お参り (おまいり) is going humbly to a shrine or a grave.",
+  "passage": "d456b5a8103ca6b0",
+  "wrong_readings": [
+   "おまつり",
+   "おいのり",
+   "おまわり"
+  ],
+  "wrong_meanings": [
+   "festival, feast",
+   "thanks, gratitude",
+   "congratulation"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1144700",
+  "word": "レインコート",
+  "reading": "レインコート",
+  "accent": null,
+  "means": "raincoat",
+  "hook": null,
+  "passage": "14b52cdf0587672a",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "umbrella, parasol",
+   "hat, cap",
+   "glove, mitten"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1369400",
+  "word": "人命",
+  "reading": "じんめい",
+  "accent": 0,
+  "means": "human life, lives",
+  "hook": "The じん of 人生 (じんせい) and the めい of 生命 (せいめい), life: 人命 (じんめい), the lives a disaster takes. For news and writing: in speech 命 (いのち).",
+  "passage": "3c79374adfeeba12",
+  "wrong_readings": [
+   "にんめい",
+   "じんみょう",
+   "にんみょう"
+  ],
+  "wrong_meanings": [
+   "property, fortune",
+   "residence, housing",
+   "documents, data"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "19ffce5daf3678eb",
+   "start": 10,
+   "end": 12,
+   "answer": "人命",
+   "others": [
+    {
+     "form": "財産",
+     "why": null
+    },
+    {
+     "form": "住宅",
+     "why": null
+    },
+    {
+     "form": "資料",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1435180",
+  "word": "剃刀",
+  "reading": "かみそり",
+  "accent": 3,
+  "means": "razor",
+  "hook": "髪 (かみ), hair, and 剃る (そる), to shave: 剃刀 (かみそり).",
+  "passage": "f7f5a4eb668ca313",
+  "wrong_readings": [
+   "ひげそり",
+   "かみきり",
+   "ひげきり"
+  ],
+  "wrong_meanings": [
+   "scissors, shears",
+   "kitchen knife",
+   "mirror, looking-glass"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "ef8922f014cb9660",
+   "start": 3,
+   "end": 7,
+   "answer": "剃刀",
+   "others": [
+    {
+     "form": "はさみ",
+     "why": null
+    },
+    {
+     "form": "包丁",
+     "why": null
+    },
+    {
+     "form": "鏡",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1535280",
+  "word": "目安",
+  "reading": "めやす",
+  "accent": 0,
+  "means": "rough guide, guideline",
+  "hook": "安い (やすい) is cheap, easy: a mark for the 目 (め), the eye, that makes it easy to judge, 目安 (めやす).",
+  "passage": "e3957ef5daa60c94",
+  "wrong_readings": [
+   "もくあん",
+   "めあん",
+   "もくやす"
+  ],
+  "wrong_meanings": [
+   "goal, target",
+   "ideal, ideals",
+   "normal, usual, usually"
+  ],
+  "mixed": [
+   {
+    "word": "目標",
+    "reading": "もくひょう",
+    "means": "goal, target",
+    "apart": "目標 is what you work to reach; 目安 is only a rough figure to go by."
+   },
+   {
+    "word": "基準",
+    "reading": "きじゅん",
+    "means": "standard",
+    "apart": "基準 is a set standard that things are judged by; 目安 is rough, and nobody minds if you miss it."
+   }
+  ],
+  "gap": {
+   "passage": "44764bb713b988fd",
+   "start": 3,
+   "end": 5,
+   "answer": "目安",
+   "others": [
+    {
+     "form": "目標",
+     "why": null
+    },
+    {
+     "form": "理想",
+     "why": null
+    },
+    {
+     "form": "普通",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1467730",
+  "word": "熱する",
+  "reading": "ねっする",
+  "accent": 0,
+  "means": "to heat (in recipes and science)",
+  "hook": "熱 (ねつ) is heat, a fever; 熱する (ねっする) is to give it to a pan.",
+  "passage": "696c7063c5877392",
+  "wrong_readings": [
+   "ねする",
+   "あつする",
+   "あっする"
+  ],
+  "wrong_meanings": [
+   "to cool, to chill",
+   "to carry, to transport",
+   "to mix, to stir"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "bd9c684a1c7a2d3f",
+   "start": 5,
+   "end": 8,
+   "answer": "熱して",
+   "others": [
+    {
+     "form": "冷やして",
+     "why": null
+    },
+    {
+     "form": "運んで",
+     "why": null
+    },
+    {
+     "form": "混ぜて",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1260100",
+  "word": "見本",
+  "reading": "みほん",
+  "accent": 0,
+  "means": "sample",
+  "hook": "見る (みる), to look at, before you buy: 見本 (みほん), a sample. A free one to try is mostly a サンプル.",
+  "passage": "b16dcbc47afae28e",
+  "wrong_readings": [
+   "けんほん",
+   "みもと",
+   "けんもと"
+  ],
+  "wrong_meanings": [
+   "commodity, article of commerce",
+   "ticket",
+   "documents, data"
+  ],
+  "mixed": [
+   {
+    "word": "手本",
+    "reading": "てほん",
+    "means": "example, model",
+    "apart": "手本 is a good example for you to copy; 見本 mostly shows what the goods are like."
+   },
+   {
+    "word": "標本",
+    "reading": "ひょうほん",
+    "means": "specimen",
+    "apart": "標本 is kept for study, like a butterfly on a pin; 見本 is there to show buyers."
+   }
+  ],
+  "gap": {
+   "passage": "f6ae281696e65ad4",
+   "start": 3,
+   "end": 5,
+   "answer": "見本",
+   "others": [
+    {
+     "form": "商品",
+     "why": null
+    },
+    {
+     "form": "切符",
+     "why": null
+    },
+    {
+     "form": "資料",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1523830",
+  "word": "摩擦",
+  "reading": "まさつ",
+  "accent": 0,
+  "means": "friction",
+  "hook": "摩 is to rub and 擦 is to rub: rub, rub, and it gets hot, 摩擦 (まさつ).",
+  "passage": "4c908428d73278f3",
+  "wrong_readings": [
+   "まさい",
+   "ばさつ",
+   "ばさい"
+  ],
+  "wrong_meanings": [
+   "pressure",
+   "contact, touch",
+   "heat"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "9cb5bad4181cea4b",
+   "start": 10,
+   "end": 12,
+   "answer": "摩擦",
+   "others": [
+    {
+     "form": "圧力",
+     "why": null
+    },
+    {
+     "form": "接触",
+     "why": null
+    },
+    {
+     "form": "熱",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1204800",
+  "word": "垣根",
+  "reading": "かきね",
+  "accent": 2,
+  "means": "hedge, fence",
+  "hook": "The neighbour's 柿 (かき), persimmons, hang over the 垣根 (かきね), and they look very ripe.",
+  "passage": "80f5272ffb5d8e0e",
+  "wrong_readings": [
+   "かぎね",
+   "かきこん",
+   "かぎこん"
+  ],
+  "wrong_meanings": [
+   "river, stream",
+   "gate",
+   "wall, partition"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "87da21083af54649",
+   "start": 2,
+   "end": 4,
+   "answer": "垣根",
+   "others": [
+    {
+     "form": "川",
+     "why": null
+    },
+    {
+     "form": "門",
+     "why": null
+    },
+    {
+     "form": "壁",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1336770",
+  "word": "重役",
+  "reading": "じゅうやく",
+  "accent": 0,
+  "means": "(company) director, executive",
+  "hook": "The じゅう of 体重 (たいじゅう), weight, and 役 (やく), a part to play: a heavyweight of the company, 重役 (じゅうやく).",
+  "passage": "00f1bcd29c783182",
+  "wrong_readings": [
+   "ちょうやく",
+   "じゅうえき",
+   "ちょうえき"
+  ],
+  "wrong_meanings": [
+   "(private) secretary",
+   "lawyer, attorney",
+   "driver, chauffeur"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "7f2b8573f3f0778f",
+   "start": 7,
+   "end": 9,
+   "answer": "重役",
+   "others": [
+    {
+     "form": "秘書",
+     "why": null
+    },
+    {
+     "form": "弁護士",
+     "why": null
+    },
+    {
+     "form": "運転手",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1265860",
+  "word": "古典",
+  "reading": "こてん",
+  "accent": 0,
+  "means": "classic (book); the classics",
+  "hook": "古い (ふるい), old, and the てん of 辞典 (じてん), a dictionary: old books that people still open, 古典 (こてん).",
+  "passage": "a2903d2a6145ecfa",
+  "wrong_readings": [
+   "ふるてん",
+   "こほん",
+   "ふるほん"
+  ],
+  "wrong_meanings": [
+   "novel, story",
+   "newspaper",
+   "magazine, journal"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "5e7baa1cd45bd306",
+   "start": 7,
+   "end": 9,
+   "answer": "古典",
+   "others": [
+    {
+     "form": "小説",
+     "why": null
+    },
+    {
+     "form": "新聞",
+     "why": null
+    },
+    {
+     "form": "雑誌",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1260660",
+  "word": "顕微鏡",
+  "reading": "けんびきょう",
+  "accent": null,
+  "means": "microscope",
+  "hook": "望遠鏡 (ぼうえんきょう) shows what is far, 顕微鏡 (けんびきょう) what is tiny: 微 (び) is tiny.",
+  "passage": "a39419123f1baf95",
+  "wrong_readings": [
+   "げんびきょう",
+   "けんみきょう",
+   "げんみきょう"
+  ],
+  "wrong_meanings": [
+   "telescope",
+   "binoculars, field glasses",
+   "mirror, looking-glass"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "2de3883897470f27",
+   "start": 2,
+   "end": 5,
+   "answer": "顕微鏡",
+   "others": [
+    {
+     "form": "望遠鏡",
+     "why": null
+    },
+    {
+     "form": "双眼鏡",
+     "why": null
+    },
+    {
+     "form": "鏡",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1043150",
+  "word": "ギャング",
+  "reading": "ギャング",
+  "accent": 1,
+  "means": "gangster; gang",
+  "hook": "ギャング is the gang, and every man in it too: one gangster alone is a ギャング.",
+  "passage": "3f86b787f8d8456f",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "police officer",
+   "thief, burglar",
+   "soldier"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1597480",
+  "word": "着々",
+  "reading": "ちゃくちゃく",
+  "accent": 0,
+  "means": "steadily (of work, plans)",
+  "hook": "到着 (とうちゃく) is arrival: one small arrival after another, 着々 (ちゃくちゃく), and you get there.",
+  "passage": "ed21d59e639c6b35",
+  "wrong_readings": [
+   "ちゃくじゃく",
+   "じゃくちゃく",
+   "じゃくじゃく"
+  ],
+  "wrong_meanings": [
+   "on and on, endlessly",
+   "calmly, without emotion",
+   "slowly"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "9ab1aabe1f76c163",
+   "start": 3,
+   "end": 5,
+   "answer": "着々",
+   "others": [
+    {
+     "form": "延々",
+     "why": null
+    },
+    {
+     "form": "淡々",
+     "why": null
+    },
+    {
+     "form": "ゆっくり",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1223120",
+  "word": "規律",
+  "reading": "きりつ",
+  "accent": 0,
+  "means": "discipline, order",
+  "hook": "規則 (きそく) are rules, 法律 (ほうりつ) laws: keep to them all and you have 規律 (きりつ).",
+  "passage": "c85519c330d4a4dd",
+  "wrong_readings": [
+   "ほうりつ",
+   "きそく",
+   "ほうそく"
+  ],
+  "wrong_meanings": [
+   "life, daily life",
+   "plans, schedule",
+   "clothes, dress"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "42ae684757c44a56",
+   "start": 3,
+   "end": 5,
+   "answer": "規律",
+   "others": [
+    {
+     "form": "生活",
+     "why": null
+    },
+    {
+     "form": "予定",
+     "why": null
+    },
+    {
+     "form": "服装",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1371780",
+  "word": "水素",
+  "reading": "すいそ",
+  "accent": 1,
+  "means": "hydrogen",
+  "hook": "水 (すい), water, and 素 (そ), what a thing is made of: 水素 (すいそ) is what makes water.",
+  "passage": "5a7c6a64ab7b5cf0",
+  "wrong_readings": [
+   "みずそ",
+   "すいもと",
+   "みずもと"
+  ],
+  "wrong_meanings": [
+   "carbon",
+   "nitrogen",
+   "iron"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "a75476ff96e70cb4",
+   "start": 7,
+   "end": 9,
+   "answer": "水素",
+   "others": [
+    {
+     "form": "炭素",
+     "why": null
+    },
+    {
+     "form": "窒素",
+     "why": null
+    },
+    {
+     "form": "鉄",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1020410",
+  "word": "アンテナ",
+  "reading": "アンテナ",
+  "accent": 0,
+  "means": "antenna",
+  "hook": "アンテナを張る (はる), to put up your antenna, is also to keep an ear out for news.",
+  "passage": "8951aa35b46efd15",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "radio wave, reception",
+   "roof",
+   "battery, cell"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1592130",
+  "word": "区切る",
+  "reading": "くぎる",
+  "accent": 2,
+  "means": "to divide off, to mark off (space, time, a sentence)",
+  "hook": "区 (く) is a ward, a piece of a city, and 切る (きる) is to cut: cut it into pieces, 区切る (くぎる).",
+  "passage": "e7c3a55445483e96",
+  "wrong_readings": [
+   "くきる",
+   "しきる",
+   "しぎる"
+  ],
+  "wrong_meanings": [
+   "to surround, to encircle",
+   "to tie, to bind",
+   "to line up, to set up"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1477750",
+  "word": "発電",
+  "reading": "はつでん",
+  "accent": 0,
+  "means": "generating electricity",
+  "hook": "The でん of 電気 (でんき), electricity, and 発 (はつ), to send out: 発電 (はつでん) is what a power station does.",
+  "passage": "1202edb82b34bdf0",
+  "wrong_readings": [
+   "はつてん",
+   "ほつでん",
+   "ほつてん"
+  ],
+  "wrong_meanings": [
+   "medical treatment",
+   "research, study",
+   "(indoor) heating"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "2608c3cbf660e5ba",
+   "start": 4,
+   "end": 6,
+   "answer": "発電",
+   "others": [
+    {
+     "form": "医療",
+     "why": null
+    },
+    {
+     "form": "研究",
+     "why": null
+    },
+    {
+     "form": "暖房",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1587970",
+  "word": "植木",
+  "reading": "うえき",
+  "accent": 0,
+  "means": "garden tree or shrub, potted plant",
+  "hook": "植える (うえる), to plant, and 木 (き), a tree: not a wild one but one somebody planted, 植木 (うえき).",
+  "passage": "6ace5eb477998998",
+  "wrong_readings": [
+   "うえもく",
+   "しょくき",
+   "しょくもく"
+  ],
+  "wrong_meanings": [
+   "lawn, grass",
+   "flower bed",
+   "weed"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1587840",
+  "word": "入れ物",
+  "reading": "いれもの",
+  "accent": 0,
+  "means": "container",
+  "hook": "入れる (いれる) is to put in: any 物 (もの) you put things in, box, jar or bag, is an 入れ物 (いれもの).",
+  "passage": "246737605721393a",
+  "wrong_readings": [
+   "いれぶつ",
+   "はいれもの",
+   "はいれぶつ"
+  ],
+  "wrong_meanings": [
+   "plate, dish",
+   "cover, lid",
+   "luggage, baggage"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1401820",
+  "word": "総理大臣",
+  "reading": "そうりだいじん",
+  "accent": null,
+  "means": "prime minister",
+  "hook": "Each 大臣 (だいじん), minister, has one job; the one over the whole lot (総) is the 総理大臣 (そうりだいじん).",
+  "passage": "e813ece934b456e2",
+  "wrong_readings": [
+   "そうりだいしん",
+   "そりだいじん",
+   "そりだいしん"
+  ],
+  "wrong_meanings": [
+   "foreign minister",
+   "president (of a country)",
+   "mayor"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "45b21af4644cc875",
+   "start": 0,
+   "end": 4,
+   "answer": "総理大臣",
+   "others": [
+    {
+     "form": "外務大臣",
+     "why": null
+    },
+    {
+     "form": "大統領",
+     "why": null
+    },
+    {
+     "form": "市長",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1226760",
+  "word": "客席",
+  "reading": "きゃくせき",
+  "accent": 0,
+  "means": "seats for the audience or for customers",
+  "hook": "The 席 (せき), seats, for the 客 (きゃく), guests: 客席 (きゃくせき), everything that isn't the stage.",
+  "passage": "b697f96d7a2cc86f",
+  "wrong_readings": [
+   "かくせき",
+   "きゃくざ",
+   "かくざ"
+  ],
+  "wrong_meanings": [
+   "stage",
+   "exit, way out",
+   "parking lot, car park"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "ec8b92136a1b182d",
+   "start": 0,
+   "end": 2,
+   "answer": "客席",
+   "others": [
+    {
+     "form": "舞台",
+     "why": null
+    },
+    {
+     "form": "出口",
+     "why": null
+    },
+    {
+     "form": "駐車場",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1176260",
+  "word": "園芸",
+  "reading": "えんげい",
+  "accent": 0,
+  "means": "gardening",
+  "hook": "The えん of 公園 (こうえん), a park, and the げい of 芸術 (げいじゅつ), art: the art of the garden, 園芸 (えんげい).",
+  "passage": "27e7221b9ebfd5d2",
+  "wrong_readings": [
+   "えんけい",
+   "こうげい",
+   "こうけい"
+  ],
+  "wrong_meanings": [
+   "fishing, angling",
+   "calligraphy",
+   "photography"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "aeccba28cb2a22e6",
+   "start": 0,
+   "end": 2,
+   "answer": "園芸",
+   "others": [
+    {
+     "form": "釣り",
+     "why": null
+    },
+    {
+     "form": "書道",
+     "why": null
+    },
+    {
+     "form": "写真",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1590240",
+  "word": "貸し出し",
+  "reading": "かしだし",
+  "accent": 0,
+  "means": "lending, loan (money, library books)",
+  "hook": "貸す (かす), to lend, and 出す (だす), to put out: 貸し出し (かしだし), what a library does with its books.",
+  "passage": "2d7c5a5ccbe4e3a9",
+  "wrong_readings": [
+   "さしだし",
+   "かしでし",
+   "さしでし"
+  ],
+  "wrong_meanings": [
+   "return, returning",
+   "putting money aside",
+   "payment"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1508030",
+  "word": "平野",
+  "reading": "へいや",
+  "accent": null,
+  "means": "plain (flat land)",
+  "hook": "The へい of 平和 (へいわ), peace, and the や of 野球 (やきゅう), baseball: flat land, room for a thousand games, 平野 (へいや).",
+  "passage": "b6031f5e0f3af703",
+  "wrong_readings": [
+   "びょうや",
+   "へいの",
+   "びょうの"
+  ],
+  "wrong_meanings": [
+   "valley, ravine",
+   "forest",
+   "town"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "244573ae39245fb4",
+   "start": 8,
+   "end": 10,
+   "answer": "平野",
+   "others": [
+    {
+     "form": "谷",
+     "why": null
+    },
+    {
+     "form": "森",
+     "why": null
+    },
+    {
+     "form": "町",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1533860",
+  "word": "毛糸",
+  "reading": "けいと",
+  "accent": 0,
+  "means": "wool, yarn (for knitting)",
+  "hook": "毛 (け), hair, and 糸 (いと), thread: a sheep's hair made into thread, 毛糸 (けいと).",
+  "passage": "b81b2aa219606cc4",
+  "wrong_readings": [
+   "もういと",
+   "けし",
+   "もうし"
+  ],
+  "wrong_meanings": [
+   "string, cord",
+   "wire"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "a8a7fe9436c7b251",
+   "start": 4,
+   "end": 6,
+   "answer": "毛糸",
+   "others": [
+    {
+     "form": "紐",
+     "why": null
+    },
+    {
+     "form": "針金",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1344130",
+  "word": "書道",
+  "reading": "しょどう",
+  "accent": 1,
+  "means": "calligraphy",
+  "hook": "柔道 (じゅうどう), judo, is the gentle way; 書道 (しょどう) is the way of writing, with a brush.",
+  "passage": "8414d786eda45cef",
+  "wrong_readings": [
+   "しょうどう",
+   "しょとう",
+   "しょうとう"
+  ],
+  "wrong_meanings": [
+   "judo",
+   "kendo",
+   "tea ceremony, Way of Tea"
+  ],
+  "mixed": [
+   {
+    "word": "習字",
+    "reading": "しゅうじ",
+    "means": "handwriting practice",
+    "apart": "習字 is practice at writing neatly, as in school; 書道 is the art."
+   }
+  ],
+  "gap": {
+   "passage": "2503541f9bb45c1a",
+   "start": 0,
+   "end": 2,
+   "answer": "書道",
+   "others": [
+    {
+     "form": "柔道",
+     "why": null
+    },
+    {
+     "form": "剣道",
+     "why": null
+    },
+    {
+     "form": "茶道",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1273900",
+  "word": "公衆",
+  "reading": "こうしゅう",
+  "accent": 0,
+  "means": "the public",
+  "hook": "公衆電話 (こうしゅうでんわ) is the phone box in the street; 公衆 (こうしゅう) is everybody it is for. It rarely stands on its own.",
+  "passage": "fcd206ed5667ba01",
+  "wrong_readings": [
+   "こうしゅ",
+   "こしゅう",
+   "こしゅ"
+  ],
+  "wrong_meanings": [
+   "individual, private person",
+   "government, administration",
+   "spectator, audience"
+  ],
+  "mixed": [
+   {
+    "word": "公共",
+    "reading": "こうきょう",
+    "means": "public, shared by all",
+    "apart": "公共 is what belongs to everybody, like a library or a bus; 公衆 is the people."
+   },
+   {
+    "word": "大衆",
+    "reading": "たいしゅう",
+    "means": "the masses",
+    "apart": "大衆 is ordinary people, with their tastes and opinions; 公衆 is whoever is there to see you or to use a thing."
+   }
+  ],
+  "gap": null
+ },
+ {
+  "id": "w:1533740",
+  "word": "茂る",
+  "reading": "しげる",
+  "accent": 2,
+  "means": "to grow thick, to be leafy",
+  "hook": "しげる is a man's name too, often with this kanji: give him a thick, bushy beard. 茂る (しげる).",
+  "passage": "4ab9fa6d8e0f5b8f",
+  "wrong_readings": [
+   "もげる",
+   "しける",
+   "もける"
+  ],
+  "wrong_meanings": [
+   "to wither (of a plant)",
+   "to fall over, to collapse",
+   "to line up, to stand in a line"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "2cca7bed36da0d8e",
+   "start": 11,
+   "end": 14,
+   "answer": "茂って",
+   "others": [
+    {
+     "form": "枯れて",
+     "why": null
+    },
+    {
+     "form": "倒れて",
+     "why": null
+    },
+    {
+     "form": "並んで",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1520570",
+  "word": "防犯",
+  "reading": "ぼうはん",
+  "accent": 0,
+  "means": "crime prevention",
+  "hook": "予防 (よぼう) is prevention, 犯人 (はんにん) the culprit: keep him out with 防犯 (ぼうはん).",
+  "passage": "03b02043b77d247c",
+  "wrong_readings": [
+   "ほうはん",
+   "ぼうばん",
+   "ほうばん"
+  ],
+  "wrong_meanings": [
+   "disaster prevention",
+   "education, schooling",
+   "economy, economics"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "de1ecaaf241af896",
+   "start": 3,
+   "end": 5,
+   "answer": "防犯",
+   "others": [
+    {
+     "form": "防災",
+     "why": null
+    },
+    {
+     "form": "教育",
+     "why": null
+    },
+    {
+     "form": "経済",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1421420",
+  "word": "地盤",
+  "reading": "じばん",
+  "accent": 0,
+  "means": "the ground (that buildings stand on)",
+  "hook": "In a 地震 (じしん), an earthquake, the 地盤 (じばん) shakes, and all that stands on it.",
+  "passage": "1b797268b9c1a4fe",
+  "wrong_readings": [
+   "どばん",
+   "じはん",
+   "ちはん"
+  ],
+  "wrong_meanings": [
+   "slope, slanting surface",
+   "bottom of the ocean",
+   "field, cultivated land"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1250750",
+  "word": "敬語",
+  "reading": "けいご",
+  "accent": 0,
+  "means": "polite, respectful language",
+  "hook": "尊敬 (そんけい) is respect; put it into 語 (ご), words, and it is 敬語 (けいご).",
+  "passage": "7a6906a31e50f3a0",
+  "wrong_readings": [
+   "けいこ",
+   "きょうご",
+   "きょうこ"
+  ],
+  "wrong_meanings": [
+   "kanji, Chinese character",
+   "pronunciation",
+   "grammar"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "04619655f4e87f35",
+   "start": 0,
+   "end": 2,
+   "answer": "敬語",
+   "others": [
+    {
+     "form": "漢字",
+     "why": null
+    },
+    {
+     "form": "発音",
+     "why": null
+    },
+    {
+     "form": "文法",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1292200",
+  "word": "催促",
+  "reading": "さいそく",
+  "accent": 1,
+  "means": "pressing someone (to pay, to answer, to hurry)",
+  "hook": "Where's my money? I want it 即 (そく), at once! That is 催促 (さいそく).",
+  "passage": "a01f117d9285ccfb",
+  "wrong_readings": [
+   "すいそく",
+   "さいぞく",
+   "すいぞく"
+  ],
+  "wrong_meanings": [
+   "getting in touch",
+   "consultation, discussion",
+   "thanks, gratitude"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "ad0aec21df2fd111",
+   "start": 3,
+   "end": 5,
+   "answer": "催促",
+   "others": [
+    {
+     "form": "連絡",
+     "why": null
+    },
+    {
+     "form": "相談",
+     "why": null
+    },
+    {
+     "form": "感謝",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1371660",
+  "word": "水蒸気",
+  "reading": "すいじょうき",
+  "accent": null,
+  "means": "water vapour, steam",
+  "hook": "The すい of 水曜日 (すいようび), water, and the き of 空気 (くうき), air: water steamed into air, 水蒸気 (すいじょうき).",
+  "passage": "9dda7ecc13bfcdd0",
+  "wrong_readings": [
+   "すいしょうき",
+   "みずじょうき",
+   "みずしょうき"
+  ],
+  "wrong_meanings": [
+   "ice",
+   "air, mood, atmosphere",
+   "smoke, fumes"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "aa9af6ca3b3558c4",
+   "start": 2,
+   "end": 5,
+   "answer": "水蒸気",
+   "others": [
+    {
+     "form": "氷",
+     "why": null
+    },
+    {
+     "form": "空気",
+     "why": null
+    },
+    {
+     "form": "煙",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1548810",
+  "word": "落第",
+  "reading": "らくだい",
+  "accent": 0,
+  "means": "failing (an exam, a school year)",
+  "hook": "He took it 楽 (らく), easy, all year, and in spring came 落第 (らくだい). Old-fashioned: today mostly 不合格 (ふごうかく) or 留年 (りゅうねん).",
+  "passage": "4bedc033b09cbdc6",
+  "wrong_readings": [
+   "らくてい",
+   "おちだい",
+   "おちてい"
+  ],
+  "wrong_meanings": [
+   "lateness, tardiness",
+   "absence, non-attendance",
+   "having a hard time"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "a7990249dbfb3e64",
+   "start": 5,
+   "end": 7,
+   "answer": "落第",
+   "others": [
+    {
+     "form": "遅刻",
+     "why": null
+    },
+    {
+     "form": "欠席",
+     "why": null
+    },
+    {
+     "form": "苦労",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1545250",
+  "word": "幼稚",
+  "reading": "ようち",
+  "accent": 0,
+  "means": "childish",
+  "hook": "幼稚園 (ようちえん) is kindergarten; 幼稚 (ようち) is behaving as if you still went there.",
+  "passage": "b95cc099f5b674a9",
+  "wrong_readings": [
+   "ようじ",
+   "ゆうち",
+   "ゆうじ"
+  ],
+  "wrong_meanings": [
+   "polite, courteous",
+   "complex, complicated",
+   "rude, excuse me"
+  ],
+  "mixed": [
+   {
+    "word": "幼い",
+    "reading": "おさない",
+    "means": "very young",
+    "apart": "幼い mostly just says that a child is small; 幼稚 says that something is childish, and is no compliment."
+   },
+   {
+    "word": "幼児",
+    "reading": "ようじ",
+    "means": "small child",
+    "apart": "幼児 is a small child; 幼稚 is what you call someone who acts like one."
+   }
+  ],
+  "gap": {
+   "passage": "b3541001aa9c9525",
+   "start": 7,
+   "end": 9,
+   "answer": "幼稚",
+   "others": [
+    {
+     "form": "丁寧",
+     "why": null
+    },
+    {
+     "form": "複雑",
+     "why": null
+    },
+    {
+     "form": "失礼",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1273030",
+  "word": "光線",
+  "reading": "こうせん",
+  "accent": 0,
+  "means": "ray, beam (of light)",
+  "hook": "The せん of 線 (せん), a line, drawn with 光 (ひかり), light: 光線 (こうせん), a ray. Stiff: in speech 光 (ひかり).",
+  "passage": "4dc2f76565b3a0f1",
+  "wrong_readings": [
+   "ひかりせん",
+   "こうすじ",
+   "ひかりすじ"
+  ],
+  "wrong_meanings": [
+   "heat",
+   "smell, scent",
+   "sound, noise"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "0be05e6256aef2c9",
+   "start": 8,
+   "end": 10,
+   "answer": "光線",
+   "others": [
+    {
+     "form": "熱",
+     "why": null
+    },
+    {
+     "form": "匂い",
+     "why": null
+    },
+    {
+     "form": "音",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1530650",
+  "word": "無地",
+  "reading": "むじ",
+  "accent": 1,
+  "means": "plain, with no pattern",
+  "hook": "無理 (むり) has no reason in it, and 無地 (むじ), a plain shirt, has no pattern on it.",
+  "passage": "c55374b5365dfbe4",
+  "wrong_readings": [
+   "むち",
+   "ぶじ",
+   "ぶち"
+  ],
+  "wrong_meanings": [
+   "with a flower pattern",
+   "thick (paper, cloth)",
+   "free of charge"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "3d285cbf5def0392",
+   "start": 0,
+   "end": 2,
+   "answer": "無地",
+   "others": [
+    {
+     "form": "花柄",
+     "why": null
+    },
+    {
+     "form": "厚手",
+     "why": null
+    },
+    {
+     "form": "無料",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1595940",
+  "word": "図々しい",
+  "reading": "ずうずうしい",
+  "accent": 5,
+  "means": "shameless, impudent, having a nerve",
+  "hook": "ずう、ずう, he drags himself in unasked and takes the best chair: 図々しい (ずうずうしい).",
+  "passage": "2c129175928557d5",
+  "wrong_readings": [
+   "ずずうしい",
+   "ずうずしい",
+   "ずずしい"
+  ],
+  "wrong_meanings": [
+   "noisy",
+   "terrible, dreadful",
+   "envious, jealous"
+  ],
+  "mixed": [
+   {
+    "word": "騒々しい",
+    "reading": "そうぞうしい",
+    "means": "noisy",
+    "apart": "騒々しい is too loud; 図々しい has no shame."
+   },
+   {
+    "word": "厚かましい",
+    "reading": "あつかましい",
+    "means": "impudent, shameless",
+    "apart": "They say the same; 図々しい is the one you hear more in everyday talk."
+   }
+  ],
+  "gap": {
+   "passage": "699f8344532e3389",
+   "start": 0,
+   "end": 4,
+   "answer": "図々しい",
+   "others": [
+    {
+     "form": "騒々しい",
+     "why": null
+    },
+    {
+     "form": "恐ろしい",
+     "why": null
+    },
+    {
+     "form": "羨ましい",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1228100",
+  "word": "休養",
+  "reading": "きゅうよう",
+  "accent": 0,
+  "means": "rest (to get your strength back)",
+  "hook": "The きゅう of 休日 (きゅうじつ), a day off, and the よう of 栄養 (えいよう), nourishment: 休養 (きゅうよう), rest that feeds you.",
+  "passage": "f99d9bacc4071759",
+  "wrong_readings": [
+   "きゅうよ",
+   "きゅよう",
+   "きゅよ"
+  ],
+  "wrong_meanings": [
+   "nourishment",
+   "sleep",
+   "water, fluids"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "1959040ff2c5e799",
+   "start": 3,
+   "end": 5,
+   "answer": "休養",
+   "others": [
+    {
+     "form": "栄養",
+     "why": null
+    },
+    {
+     "form": "睡眠",
+     "why": null
+    },
+    {
+     "form": "水分",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1204580",
+  "word": "街角",
+  "reading": "まちかど",
+  "accent": 0,
+  "means": "street corner",
+  "hook": "街 (まち), the town, has a 角 (かど), a corner, wherever two streets meet: 街角 (まちかど).",
+  "passage": "43c048b97d0e4a27",
+  "wrong_readings": [
+   "まちかく",
+   "がいかど",
+   "がいかく"
+  ],
+  "wrong_meanings": [
+   "(public) park",
+   "public square, square",
+   "in front of a station"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "4a9d4b09fcf58f08",
+   "start": 3,
+   "end": 5,
+   "answer": "街角",
+   "others": [
+    {
+     "form": "公園",
+     "why": null
+    },
+    {
+     "form": "広場",
+     "why": null
+    },
+    {
+     "form": "駅前",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1567390",
+  "word": "拵える",
+  "reading": "こしらえる",
+  "accent": 0,
+  "means": "to make (a meal, an excuse)",
+  "hook": "Get down on your 腰 (こし), your hips, and knead: 拵える (こしらえる), to make it yourself. Old-fashioned: usually 作る (つくる).",
+  "passage": "91e55a552865b31f",
+  "wrong_readings": [
+   "こらえる",
+   "たくわえる",
+   "あつらえる"
+  ],
+  "wrong_meanings": [
+   "to carry, to transport",
+   "to distribute, to hand out",
+   "to tidy up, put away"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "0ce9eb29619a06a4",
+   "start": 13,
+   "end": 18,
+   "answer": "こしらえた",
+   "others": [
+    {
+     "form": "運んだ",
+     "why": null
+    },
+    {
+     "form": "配った",
+     "why": null
+    },
+    {
+     "form": "片付けた",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1064980",
+  "word": "ジャーナリスト",
+  "reading": "ジャーナリスト",
+  "accent": 4,
+  "means": "journalist",
+  "hook": null,
+  "passage": "d4bcd6a2889c8696",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "author, writer",
+   "lawyer, attorney",
+   "politician, statesman"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1586530",
+  "word": "当てはめる",
+  "reading": "あてはめる",
+  "accent": 4,
+  "means": "to apply (a rule, an idea, to a case)",
+  "hook": "当てる (あてる), to hold against, and はめる, to fit in: hold the rule against the case till it clicks, 当てはめる (あてはめる).",
+  "passage": "19808468258c9d81",
+  "wrong_readings": [
+   "たてはめる",
+   "いてはめる",
+   "もてはめる"
+  ],
+  "wrong_meanings": [
+   "to fit, to hold true (by itself)",
+   "to prove",
+   "to believe, to believe in"
+  ],
+  "mixed": [
+   {
+    "word": "当てはまる",
+    "reading": "あてはまる",
+    "means": "to apply, to fit",
+    "apart": "当てはまる: the rule fits by itself, with が. 当てはめる: you apply the rule, with を."
+   }
+  ],
+  "gap": {
+   "passage": "8a95450618231f74",
+   "start": 10,
+   "end": 15,
+   "answer": "あてはめる",
+   "others": [
+    {
+     "form": "あてはまる",
+     "why": "A theory あてはまる by itself, with が. Here someone applies it, with を."
+    },
+    {
+     "form": "証明する",
+     "why": null
+    },
+    {
+     "form": "信じる",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1455080",
+  "word": "特色",
+  "reading": "とくしょく",
+  "accent": 0,
+  "means": "distinctive feature, characteristic",
+  "hook": "特別 (とくべつ) is special, and 色, here しょく, is a colour: a colour all its own, 特色 (とくしょく).",
+  "passage": "6eedf90f9e16659c",
+  "wrong_readings": [
+   "とくしき",
+   "じしょく",
+   "じしき"
+  ],
+  "wrong_meanings": [
+   "charm, attraction",
+   "fault, defect",
+   "problem"
+  ],
+  "mixed": [
+   {
+    "word": "特徴",
+    "reading": "とくちょう",
+    "means": "feature, characteristic",
+    "apart": "特徴 is any mark you know a thing by, a face or a voice too; 特色 is what sets a place, a school or a product apart, mostly for the good."
+   }
+  ],
+  "gap": {
+   "passage": "1dbeb6b452fa4155",
+   "start": 13,
+   "end": 15,
+   "answer": "特色",
+   "others": [
+    {
+     "form": "魅力",
+     "why": null
+    },
+    {
+     "form": "欠点",
+     "why": null
+    },
+    {
+     "form": "問題",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1373810",
+  "word": "寸法",
+  "reading": "すんぽう",
+  "accent": 0,
+  "means": "measurements (of a thing)",
+  "hook": "A 寸 (すん) is an old Japanese inch, about 3 cm: count them and you have the 寸法 (すんぽう). A size in a shop is サイズ.",
+  "passage": "f2cdbce50d885b2b",
+  "wrong_readings": [
+   "すんぼう",
+   "そんぽう",
+   "そんぼう"
+  ],
+  "wrong_meanings": [
+   "materials, ingredients",
+   "colour, color",
+   "parts, accessories"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "8fbe7dc7f072719f",
+   "start": 4,
+   "end": 6,
+   "answer": "寸法",
+   "others": [
+    {
+     "form": "材料",
+     "why": null
+    },
+    {
+     "form": "色",
+     "why": null
+    },
+    {
+     "form": "部品",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1956550",
+  "word": "栓",
+  "reading": "せん",
+  "accent": 1,
+  "means": "stopper, cork, plug",
+  "hook": "A 栓抜き (せんぬき) is a bottle opener: it pulls out the 栓 (せん).",
+  "passage": "bb22b7bcc5559782",
+  "wrong_readings": [
+   "ぜん",
+   "けん",
+   "さん"
+  ],
+  "wrong_meanings": [
+   "box, case",
+   "bag, sack",
+   "label"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "59b0168607447eb6",
+   "start": 2,
+   "end": 3,
+   "answer": "栓",
+   "others": [
+    {
+     "form": "箱",
+     "why": null
+    },
+    {
+     "form": "袋",
+     "why": null
+    },
+    {
+     "form": "ラベル",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1321480",
+  "word": "実用",
+  "reading": "じつよう",
+  "accent": 0,
+  "means": "practical use",
+  "hook": "The じつ of 事実 (じじつ), fact, and the よう of 使用 (しよう), use: use in real life, 実用 (じつよう).",
+  "passage": "f1f9c7527251a47b",
+  "wrong_readings": [
+   "じつゆう",
+   "しつよう",
+   "しつゆう"
+  ],
+  "wrong_meanings": [
+   "theory",
+   "hobby, taste",
+   "art, the arts"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1134480",
+  "word": "モーター",
+  "reading": "モーター",
+  "accent": 1,
+  "means": "motor",
+  "hook": null,
+  "passage": "4242853d76d1947e",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "battery, cell",
+   "machine, mechanism",
+   "gear, cogwheel"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1283690",
+  "word": "高層",
+  "reading": "こうそう",
+  "accent": 0,
+  "means": "high-rise (building)",
+  "hook": "The こう of 高校 (こうこう), high school, and 層 (そう), a layer: layer on layer, high up, 高層 (こうそう).",
+  "passage": "ce17ea3c458f6dd1",
+  "wrong_readings": [
+   "こうぞう",
+   "こそう",
+   "こぞう"
+  ],
+  "wrong_meanings": [
+   "high-class, luxury",
+   "first-class",
+   "in front of the station"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "de20d47f8c2c55b2",
+   "start": 12,
+   "end": 14,
+   "answer": "高層",
+   "others": [
+    {
+     "form": "高級",
+     "why": null
+    },
+    {
+     "form": "一流",
+     "why": null
+    },
+    {
+     "form": "駅前",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1505630",
+  "word": "文脈",
+  "reading": "ぶんみゃく",
+  "accent": 0,
+  "means": "context",
+  "hook": "山脈 (さんみゃく) is a line of mountains, 文脈 (ぶんみゃく) the line that runs through the 文 (ぶん), the sentences.",
+  "passage": "08f3266ac4045aaf",
+  "wrong_readings": [
+   "ぶんまく",
+   "もんみゃく",
+   "もんまく"
+  ],
+  "wrong_meanings": [
+   "pronunciation",
+   "grammar",
+   "dictionary, lexicon"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "753e18986d2c2fc9",
+   "start": 3,
+   "end": 5,
+   "answer": "文脈",
+   "others": [
+    {
+     "form": "発音",
+     "why": null
+    },
+    {
+     "form": "文法",
+     "why": null
+    },
+    {
+     "form": "辞書",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1415090",
+  "word": "大木",
+  "reading": "たいぼく",
+  "accent": 0,
+  "means": "big tree",
+  "hook": "A tree so big that おお and き won't do: it gets the grand sounds, たい and ぼく. 大木 (たいぼく).",
+  "passage": "67acf9d1488d785a",
+  "wrong_readings": [
+   "だいぼく",
+   "たいもく",
+   "だいもく"
+  ],
+  "wrong_meanings": [
+   "cherry tree",
+   "bridge",
+   "roof"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "37198e5f997eb8ff",
+   "start": 0,
+   "end": 2,
+   "answer": "大木",
+   "others": [
+    {
+     "form": "桜",
+     "why": null
+    },
+    {
+     "form": "橋",
+     "why": null
+    },
+    {
+     "form": "屋根",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1202850",
+  "word": "開通",
+  "reading": "かいつう",
+  "accent": 0,
+  "means": "opening (of a railway, road or bridge)",
+  "hook": "The かい of 開店 (かいてん), a shop's opening, and the つう of 交通 (こうつう), traffic: open to traffic, 開通 (かいつう).",
+  "passage": "354b5e61c50ed995",
+  "wrong_readings": [
+   "かいとう",
+   "がいつう",
+   "がいとう"
+  ],
+  "wrong_meanings": [
+   "departure (of a train)",
+   "arrival",
+   "being abolished, closed down"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "beb51c601ceefee7",
+   "start": 9,
+   "end": 11,
+   "answer": "開通",
+   "others": [
+    {
+     "form": "発車",
+     "why": null
+    },
+    {
+     "form": "到着",
+     "why": null
+    },
+    {
+     "form": "廃止",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1602380",
+  "word": "広々",
+  "reading": "ひろびろ",
+  "accent": 3,
+  "means": "spacious, roomy",
+  "hook": "広い (ひろい), wide, twice over: 広々 (ひろびろ), room to roll about in.",
+  "passage": "a6f573d4827f657f",
+  "wrong_readings": [
+   "ひろひろ",
+   "びろひろ",
+   "びろびろ"
+  ],
+  "wrong_meanings": [
+   "cold-looking, bleak",
+   "quiet, still",
+   "neat, plain"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "c8fd3a24e9f6ac9f",
+   "start": 11,
+   "end": 13,
+   "answer": "広々",
+   "others": [
+    {
+     "form": "寒々",
+     "why": null
+    },
+    {
+     "form": "ひっそり",
+     "why": null
+    },
+    {
+     "form": "さっぱり",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1099490",
+  "word": "ばね",
+  "reading": "ばね",
+  "accent": 1,
+  "means": "spring (the metal coil)",
+  "hook": "跳ねる (はねる) is to jump, and a ばね is what makes a mattress do it.",
+  "passage": "8ecf04fa8cb05699",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "screw",
+   "parts, accessories",
+   "stone, rock"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "117571396de4b8ff",
+   "start": 2,
+   "end": 4,
+   "answer": "ばね",
+   "others": [
+    {
+     "form": "ねじ",
+     "why": null
+    },
+    {
+     "form": "部品",
+     "why": null
+    },
+    {
+     "form": "石",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1600920",
+  "word": "話し中",
+  "reading": "はなしちゅう",
+  "accent": null,
+  "means": "busy, engaged (of a phone line)",
+  "hook": "In the middle, 中 (ちゅう), of a 話 (はなし), a talk: the line is 話し中 (はなしちゅう).",
+  "passage": "c4f0ffb9155cb6fc",
+  "wrong_readings": [
+   "はなしじゅう",
+   "はなしなか",
+   "はなしうち"
+  ],
+  "wrong_meanings": [
+   "out, not at home",
+   "in the middle of a meal",
+   "in a meeting"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "3ef739695039d9d7",
+   "start": 9,
+   "end": 12,
+   "answer": "話し中",
+   "others": [
+    {
+     "form": "留守",
+     "why": null
+    },
+    {
+     "form": "食事中",
+     "why": null
+    },
+    {
+     "form": "会議中",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1448500",
+  "word": "盗難",
+  "reading": "とうなん",
+  "accent": 0,
+  "means": "theft (as what happens to you)",
+  "hook": "強盗 (ごうとう) is a robber, 災難 (さいなん) a disaster: the disaster he brings is 盗難 (とうなん).",
+  "passage": "7b2d6fe2a55b77ae",
+  "wrong_readings": [
+   "どうなん",
+   "とうらん",
+   "どうらん"
+  ],
+  "wrong_meanings": [
+   "fire, conflagration",
+   "breakdown",
+   "a fake"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "0c65df4153257bb2",
+   "start": 15,
+   "end": 17,
+   "answer": "盗難",
+   "others": [
+    {
+     "form": "火事",
+     "why": null
+    },
+    {
+     "form": "故障",
+     "why": null
+    },
+    {
+     "form": "偽物",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2850084",
+  "word": "どける",
+  "reading": "どける",
+  "accent": null,
+  "means": "to move (something) out of the way",
+  "hook": "どけ！ you shout at a man in your way. A box can't hear you, so you どける it.",
+  "passage": "4ff3d07f5aa4d8ad",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "to get out of the way (yourself)",
+   "to lend, to loan",
+   "to repair"
+  ],
+  "mixed": [
+   {
+    "word": "どく",
+    "reading": "どく",
+    "means": "to get out of the way",
+    "apart": "どく: someone gets out of the way himself. どける: you move a thing out of the way."
+   },
+   {
+    "word": "片付ける",
+    "reading": "かたづける",
+    "means": "to tidy up",
+    "apart": "片付ける puts things where they belong; どける only gets them out of the way."
+   }
+  ],
+  "gap": {
+   "passage": "ce82393cbe9bb3bb",
+   "start": 6,
+   "end": 9,
+   "answer": "どけて",
+   "others": [
+    {
+     "form": "どいて",
+     "why": "That asks a person to step aside. A bicycle has to be moved: どける."
+    },
+    {
+     "form": "貸して",
+     "why": null
+    },
+    {
+     "form": "直して",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1002110",
+  "word": "お手伝いさん",
+  "reading": "おてつだいさん",
+  "accent": null,
+  "means": "maid, housekeeper",
+  "hook": "手伝う (てつだう) is to help; the one who comes to help in the house is the お手伝いさん (おてつだいさん).",
+  "passage": "f3eeb63ddcd1e0cc",
+  "wrong_readings": [
+   "おてづだいさん",
+   "おてつたいさん",
+   "おてづたいさん"
+  ],
+  "wrong_meanings": [
+   "driver, chauffeur",
+   "(home) tutor, private tutor",
+   "lawyer, attorney"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "f3ed169537127a86",
+   "start": 4,
+   "end": 10,
+   "answer": "お手伝いさん",
+   "others": [
+    {
+     "form": "運転手",
+     "why": null
+    },
+    {
+     "form": "家庭教師",
+     "why": null
+    },
+    {
+     "form": "弁護士",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1448730",
+  "word": "灯台",
+  "reading": "とうだい",
+  "accent": 0,
+  "means": "lighthouse",
+  "hook": "It sounds just like 東大 (とうだい), the University of Tokyo, but this one shines for ships: 灯台 (とうだい).",
+  "passage": "12c7872e6ab60190",
+  "wrong_readings": [
+   "とうたい",
+   "ちょうだい",
+   "ちょうたい"
+  ],
+  "wrong_meanings": [
+   "harbour, harbor",
+   "factory, plant",
+   "airport"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "a6c50315e9687b8a",
+   "start": 5,
+   "end": 7,
+   "answer": "灯台",
+   "others": [
+    {
+     "form": "港",
+     "why": null
+    },
+    {
+     "form": "工場",
+     "why": null
+    },
+    {
+     "form": "空港",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1412340",
+  "word": "代名詞",
+  "reading": "だいめいし",
+  "accent": null,
+  "means": "pronoun; byword",
+  "hook": "The だい of 代理 (だいり), a stand-in, and 名詞 (めいし), a noun: what stands in for a noun, 代名詞 (だいめいし). 春の代名詞 (はるのだいめいし) is the very symbol of spring.",
+  "passage": "134d48be7dd68cde",
+  "wrong_readings": [
+   "たいめいし",
+   "だいみょうし",
+   "たいみょうし"
+  ],
+  "wrong_meanings": [
+   "noun",
+   "verb",
+   "adjective, i-adjective"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1383560",
+  "word": "赤道",
+  "reading": "せきどう",
+  "accent": 0,
+  "means": "equator",
+  "hook": "On many a globe it is a 赤い (あかい), red, line, like a road (道) round the world: 赤道 (せきどう).",
+  "passage": "b169c9ca9b2ac966",
+  "wrong_readings": [
+   "せきとう",
+   "しゃくどう",
+   "しゃくとう"
+  ],
+  "wrong_meanings": [
+   "border, national border",
+   "channel, strait",
+   "Atlantic Ocean"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "4bc04e5f92b292ec",
+   "start": 6,
+   "end": 8,
+   "answer": "赤道",
+   "others": [
+    {
+     "form": "国境",
+     "why": null
+    },
+    {
+     "form": "海峡",
+     "why": null
+    },
+    {
+     "form": "大西洋",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1582390",
+  "word": "銅",
+  "reading": "どう",
+  "accent": 1,
+  "means": "copper",
+  "hook": "金 (きん), 銀 (ぎん), 銅 (どう): first, second, third. The bronze medal is the copper one.",
+  "passage": "d727043a09a2caa7",
+  "wrong_readings": [
+   "とう",
+   "どん",
+   "とん"
+  ],
+  "wrong_meanings": [
+   "gold",
+   "silver",
+   "iron"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "d379606f794a065b",
+   "start": 3,
+   "end": 4,
+   "answer": "銅",
+   "others": [
+    {
+     "form": "金",
+     "why": null
+    },
+    {
+     "form": "銀",
+     "why": null
+    },
+    {
+     "form": "鉄",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1172710",
+  "word": "運河",
+  "reading": "うんが",
+  "accent": 1,
+  "means": "canal",
+  "hook": "The うん of 運転 (うんてん), driving, and 河, a river, here が: a river dug for traffic, 運河 (うんが).",
+  "passage": "62869faeff660d37",
+  "wrong_readings": [
+   "うんか",
+   "うんかわ",
+   "うんがわ"
+  ],
+  "wrong_meanings": [
+   "channel, strait",
+   "river, stream",
+   "tunnel"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "a5823dc9ecab5bac",
+   "start": 9,
+   "end": 11,
+   "answer": "運河",
+   "others": [
+    {
+     "form": "海峡",
+     "why": null
+    },
+    {
+     "form": "川",
+     "why": null
+    },
+    {
+     "form": "トンネル",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1491130",
+  "word": "瓶詰め",
+  "reading": "びんづめ",
+  "accent": 0,
+  "means": "bottling; bottled food or drink",
+  "hook": "瓶 (びん), a bottle, and 詰める (つめる), to pack: 缶詰 (かんづめ) comes in a can, 瓶詰め (びんづめ) in a bottle.",
+  "passage": "e3e1290b337b589a",
+  "wrong_readings": [
+   "かめづめ",
+   "かんづめ",
+   "へいづめ"
+  ],
+  "wrong_meanings": [
+   "canned food, tinned food",
+   "freezing, cold storage",
+   "dryness, aridity"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1588590",
+  "word": "売れ行き",
+  "reading": "うれゆき",
+  "accent": 0,
+  "means": "sales, how well a thing sells",
+  "hook": "売れる (うれる), to sell, and 行き (ゆき), how it goes: 売れ行き (うれゆき).",
+  "passage": "ce18a769624c8d33",
+  "wrong_readings": [
+   "うれつき",
+   "とれゆき",
+   "とれつき"
+  ],
+  "wrong_meanings": [
+   "reputation",
+   "rating, assessment",
+   "impression"
+  ],
+  "mixed": [
+   {
+    "word": "売り上げ",
+    "reading": "うりあげ",
+    "means": "sales, takings",
+    "apart": "売り上げ is the money that came in; 売れ行き is how well a thing is selling."
+   }
+  ],
+  "gap": {
+   "passage": "c5717ad2de065cd7",
+   "start": 8,
+   "end": 12,
+   "answer": "売れ行き",
+   "others": [
+    {
+     "form": "評判",
+     "why": null
+    },
+    {
+     "form": "評価",
+     "why": null
+    },
+    {
+     "form": "印象",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1171970",
+  "word": "雨戸",
+  "reading": "あまど",
+  "accent": 2,
+  "means": "storm shutter (sliding, outside the window)",
+  "hook": "The 戸 (と), door, that keeps out the 雨 (あめ), rain; together they turn into あま and ど: 雨戸 (あまど).",
+  "passage": "79ec055a55e094a9",
+  "wrong_readings": [
+   "あめど",
+   "あまと",
+   "あめと"
+  ],
+  "wrong_meanings": [
+   "window",
+   "curtain, curtains",
+   "gate"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "e9bcd3f06f572b88",
+   "start": 13,
+   "end": 15,
+   "answer": "雨戸",
+   "others": [
+    {
+     "form": "窓",
+     "why": null
+    },
+    {
+     "form": "カーテン",
+     "why": null
+    },
+    {
+     "form": "門",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1232930",
+  "word": "のこぎり",
+  "reading": "のこぎり",
+  "accent": 3,
+  "means": "saw (the tool)",
+  "hook": "ぎり、ぎり、ぎり through the wood goes the のこぎり.",
+  "passage": "0a6eaf33266a85ba",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "kitchen knife",
+   "ladder",
+   "hammer"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "55bfcbc675cae244",
+   "start": 10,
+   "end": 14,
+   "answer": "のこぎり",
+   "others": [
+    {
+     "form": "包丁",
+     "why": null
+    },
+    {
+     "form": "はしご",
+     "why": null
+    },
+    {
+     "form": "金槌",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1488820",
+  "word": "標本",
+  "reading": "ひょうほん",
+  "accent": 0,
+  "means": "specimen; sample (in statistics)",
+  "hook": "A butterfly on a pin, with a label: 標 is a mark, as in 標識 (ひょうしき), a road sign. 標本 (ひょうほん).",
+  "passage": "69b3f666ad86d63b",
+  "wrong_readings": [
+   "ひょうもと",
+   "びょうほん",
+   "びょうもと"
+  ],
+  "wrong_meanings": [
+   "work, piece",
+   "plant, vegetation",
+   "word, words"
+  ],
+  "mixed": [
+   {
+    "word": "見本",
+    "reading": "みほん",
+    "means": "sample",
+    "apart": "見本 shows buyers what the goods are like; 標本 is kept for study, like a butterfly on a pin."
+   }
+  ],
+  "gap": {
+   "passage": "0fba6bdef5ae99db",
+   "start": 4,
+   "end": 6,
+   "answer": "標本",
+   "others": [
+    {
+     "form": "作品",
+     "why": null
+    },
+    {
+     "form": "植物",
+     "why": null
+    },
+    {
+     "form": "言葉",
+     "why": null
+    }
+   ]
+  }
+ }
+]

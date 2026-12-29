@@ -1,0 +1,22 @@
+{"kanji": {}, "words": [
+{"word": "かな", "left_out": "no sentence holds kana: they are 言わずもがな, the ending がな and the particle かな"},
+{"word": "かま", "left_out": "no sentence holds the pot: they are がまもなく and なすがまま cut wrongly, and カマ, the collar of a fish"},
+{"word": "斜め", "fault": "the sentence shown is miswritten (後 for 跡) and odd; the only other one is needed for the page", "shown": 1, "asked": null},
+{"word": "剥がす", "fault": "はがはが is no Japanese sound word", "hook": "There's a rare stamp on that はがき, postcard: 剥がす (はがす) it, slowly."},
+{"word": "毎度", "fault": "the everyday word is 毎回", "means": "every time (mostly 毎回; shops say 毎度ありがとうございます)"},
+{"word": "見舞う", "fault": "in speech it is お見舞いに行く", "means": "to visit (someone who is ill; in speech お見舞いに行く)"},
+{"word": "過剰", "fault": "stiff, and the page doesn't say so", "means": "excess, too much (stiff; in speech mostly 〜すぎる)"},
+{"word": "蓄える", "fault": "stiff, and the page doesn't say so", "means": "to store, to save up (a little stiff; in speech ためる)"},
+{"word": "隔てる", "fault": "stiff, and the page doesn't say so", "means": "to separate, to stand between (mostly written)"},
+{"word": "悔やむ", "fault": "the everyday word is 後悔する", "means": "to regret (a little stiff; in speech mostly 後悔する)"},
+{"word": "真似る", "fault": "the everyday word is 真似する", "means": "to imitate, to copy (in speech mostly 真似する)"},
+{"word": "不運", "fault": "in speech it is 運が悪い", "means": "bad luck (a little stiff; in speech 運が悪い)"},
+{"word": "頭脳", "fault": "not the everyday word for the brain or the head", "means": "brain, brains (for thinking; the organ is 脳, in speech mostly 頭)"},
+{"word": "測定", "fault": "the everyday word is 測る", "means": "measuring, measurement (technical; in speech 測る)"},
+{"word": "用途", "fault": "the everyday word is 使い道", "means": "use, what a thing is for (stiff; in speech 使い道)"},
+{"word": "加熱", "fault": "in speech it is 温める", "means": "heating (food and so on; as in recipes, in speech 温める)"},
+{"word": "国王", "fault": "in speech and stories it is 王様", "means": "king (of a country; in speech and stories 王様)"},
+{"word": "演劇", "fault": "a single play is not called 演劇", "means": "theater, drama (as an art; one play is a 劇 or 芝居)"},
+{"word": "ビニール", "fault": "'gum' misleads for ゴム here", "wrong_means": {"ゴム": "rubber"}},
+{"word": "こん", "left_out": "Taught in kana, where the library has コン under it (セミコン, ソロコン); 紺 is in few."}
+]}

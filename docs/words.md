@@ -1,6 +1,6 @@
 # Learning words
 
-Status: built, 26 December 2026; 5,481 words have a page (**As built**, **The run**, **The next thousand**, **Words 2,001 to 3,000**, **Words 3,001 to 4,000**, **Words 4,001 to 5,000** and **The missing N5 to N3 words**, below); 106 words are asked in another spelling too (**Other spellings**; **The N2 words** are sorted and wait). Decisions 004 and 013 say the same since the owner's yes that day.
+Status: built, 26 December 2026; 6,455 words have a page (**As built**, **The run**, **The next thousand**, **Words 2,001 to 3,000**, **Words 3,001 to 4,000**, **Words 4,001 to 5,000**, **The missing N5 to N3 words** and **The N2 words**, below); 106 words are asked in another spelling too (**Other spellings**). Decisions 004 and 013 say the same since the owner's yes that day.
 
 ## Why
 
@@ -286,28 +286,34 @@ Still wrong or a guess:
 
 ## The N2 words
 
-**Sorted on 28 December 2026, not begun.** The owner, that day: "do we have a plan to bridge the gap from 5k to 6.5k?" 5,481 words have a page; these are the words of the N2 study lists that lack one, 993 of them (`word-run/n2.tsv`), for some 6,450 in all. By the same steps as **The missing N5 to N3 words**, in five batches of 199, `words-36` to `words-40`: `material.py cut words-NN 199 LIST`. `nextwords.py` takes the list and finds a sentence for every word in it; 88 have only two or three with English.
+Written on 29 December 2026, on the stick, on the pack built that morning, by the same steps as **The missing N5 to N3 words**. The owner, 28 December: "do we have a plan to bridge the gap from 5k to 6.5k?" Batches `words-36` to `words-40`, 993 words chosen by id (`word-run/n2.tsv`): 974 pages, 138 kanji cards, 754 gap questions. With them 6,455 words have a page, 5,308 of them a gap question.
+- **The judges** sent back 21 of 765 questions (3%), eight of them both: an odd sentence or English 9, a wrong word that falls out by itself 5, a loanword 3, given away 3, a set phrase 1. 12 were mended, two of them (醜い, 規律) only at the second try, and nine have no question now: ミシン, ビニール, コンセント, マフラー, 武士, 座布団, 強気, 回数券, 初旬. 110 of the 112 known faulty questions hidden among them were found.
+- All 754 were answered blind as meant and passed by both judges as they stand. 100, drawn at random, were read here, and none was plainly weak.
+- **The checkers** answered 763 of the 765 as meant; in the other two a second word could stand (訓練 beside 規律, 縦 beside 南北). They corrected 100 words, more than half of them because the page didn't say that the word is stiff or old-fashioned.
+- **The wrong readings** of 823 words: 28 were replaced, one of them (家主) three times. Four words were misread by a judge and answered as meant when asked again. 62 of the 64 known bad ones were found. In none does the right reading stand in the middle.
+- **220 words have no gap question:** 74 are katakana, nearly all the English word sounded out; the rest have one sentence, or no fair second one.
+- **Checked besides:** each of the 754 typed as its sentence has it and as that is read is right, and none of the wrong words beside them passes. Not looked at in a browser.
+- **What it took:** 37 agents, some 3,900,000 tokens, in 40 minutes: 63 points of a 5-hour limit and 10 of the week's, the session that ran them counted in.
 
-Of 1,237 on the lists 244 stay out:
+**How stiff a word is** stands at the end of its memory line: 用途, "Stiff: in speech 使い道 (つかいみち)." The writers and checkers had put it in the meaning, but that is shown among three wrong ones, where the only one with such a remark is the right one. Some 150 were moved; `writer.md` and `checker.md` say so now.
+
+**Seen and left:** the same holds for any bracket. On 1,054 of the 6,455 pages the right meaning is the only one of the four with a bracket, 254 of them new: 坂, "slope, hill (on a road)" beside "stairs, stairway", "mountain, hill" and "roof", can be picked by its shape. The brackets can't just be dropped, since some carry the meaning (変える "to change (something)" beside "to change, become different"). It would take a line of its own on the page for what now stands in brackets, or remarks for the wrong ones too. The owner decides.
+
+**19 words were left out,** for what the library files under them:
+- **Another word:** おめでたい (おめでとう), のり (glue, but nearly always 海苔), かな (言わずもがな and the ending かな), こん (紺, but nearly always コン, as in セミコン), かま (が and まもなく, cut wrongly), しま (縞, but nearly always お願いします cut short), いど (緯度, but ソロイド), げんさん (原産, but a man called ゲンさん), さじ (サジー, a fruit), くるむ (くるん, and 来る with みたい), 好き好き (すきすき, "I love it", and not すきずき), 腰掛け (the verb 腰掛ける).
+- **Another reading:** 目下 (めした: もっか), 臍 (へそ: ほぞ), 生花 (いけばな, but written so it is せいか, fresh flowers; flower arranging is 生け花).
+- **Only inside longer words:** 自治 (学生自治委員会), 煎る (炒り方, 浅煎り).
+- **Only the title of a novel,** or nearly: 坊ちゃん.
+- **No usable sentence:** 斬る.
+
+**To put right before the next pack,** so that these can be taught: 緯度, 紺, 縞, 原産 and 生け花 in kanji, and のり apart from 海苔. And two words are printed with their other reading over every sentence or nearly: 白髪 (しらが) as はくはつ, 船便 (ふなびん) as せんびん. Both are right, and their pages say so, but the app seems to contradict itself; a line each in `content/ja/readings.tsv` would do.
+
+Which words these are was settled on 28 December. Of 1,237 on the lists without a page 244 stay out:
 - **Too few sentences,** under two with English (160), or no entry of their own in the library (14): greetings that are made of taught words (おかげさまで, かしこまりました, お大事に), それなのに, とっくに, 応ずる, 五十音, 北極. What a learner would want of them could come as phrases, before a pack is built.
 - **Parts of words** (49): 再, 非, 最, 諸, 料, 費, 史, 団, 圏, and 民主, 高等, スクール, ウーマン, which stand nearly only in longer words.
-- **Taught in another form** (11): 水曜 (水曜日), 命ずる, 生ずる, 信ずる, 通ずる (the じる forms), めでたい (おめでたい is in), 逆さ (逆さま is in), 手洗い, 盆, お帰り, ついで.
+- **Taught in another form** (11): 水曜 (水曜日), 命ずる, 生ずる, 信ずる, 通ずる (the じる forms), めでたい (as おめでたい, which was left out above), 逆さ (逆さま is in), 手洗い, 盆, お帰り, ついで.
 - **Replaced by a newer word** (8), the owner's rule above: スチュワーデス, 便所, 助教授, インキ, ちり紙, 貸間, オートメーション, 祭日.
 - **Another word under it in the library** (2): バイバイ (売買), 塩辛 for "salty" (塩辛い is in).
-
-To look at when their batch is cut, since the library may file another word under them: 行 (ぎょう), 目下 (the lists mean もっか, the library has めした, which is worth teaching), 原産 (減産), pairs such as 採る and 捕る beside 取る, 冠, 脅かす (おどかす), 丁目, 作製 and 製作 beside 制作.
-
-What to paste into a chat on `F:\Projects`, on the account that runs it. By the runs before, some 36 agents and 6,000,000 tokens, most of a 5-hour window.
-
-> Write the pages for the N2 words of GuidedLanguage.
->
-> 1. In F:\Projects\GuidedLanguage run `git -c user.name=Claude -c user.email=noreply@anthropic.com pull --rebase`; the stick has no commit name of its own, and without one a pull stops halfway. Read docs/words.md (The missing N5 to N3 words, The N2 words) and docs/brainstorm/2026-12-27/word-run/README.md, which gives the steps. Where they differ from this message, this message wins.
-> 2. Check `get_usage` and `git status`. If data/translating/running.txt exists, another chat is translating: stop and tell me. Start only if the 5-hour window is under 20%.
-> 3. The words are docs/brainstorm/2026-12-27/word-run/n2.tsv, 993 of them, in five batches of 199, words-36 to words-40. Make the library afresh first (delete data/dev/lean-library.pickle). Run every step of the README, the blind checkers and the two judges too.
-> 4. Leave out a word whose sentences in the library belong to another word, and one that only stands inside longer words. Leave out a dated word only where a newer one has replaced it. Say on the page where a word is stiff or old-fashioned.
-> 5. Before each step read `get_usage`. Start only what is sure to end under 90% of the 5-hour window and under 90% of the week. If a step doesn't fit, commit what is finished, write in docs/words.md where to go on, and stop. Set no timer.
-> 6. At the end run the checks of CLAUDE.md, bring docs/words.md and docs/status.md up to date, commit, pull again as in 1 and push main. Don't build the pack.
-> 7. Report in a few lines: pages and trick questions made, words left out by name, what the judges sent back, and both usage figures. Then draw twenty questions with twenty.py for me to judge.
 
 ## Other spellings
 
