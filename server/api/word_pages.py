@@ -5,7 +5,7 @@ without a page is shown from the dictionary alone and marked by the learner."""
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from itertools import permutations
+from itertools import permutations, product
 from pathlib import Path
 from typing import Annotated, Self
 
@@ -15,6 +15,7 @@ from store.paths import KANJI, SPELLINGS, WORD_PAGES
 
 # What a meaning says in parentheses: what it is said of, or when.
 ASIDE = re.compile(r" ?\([^()]*\)")
+SEPARATOR = re.compile(r"[,;]")
 
 
 class MixedUp(BaseModel):
@@ -121,10 +122,16 @@ def _tell_apart(word: str, right: str, wrong: Sequence[str]) -> None:
         raise ValueError(f"{word}: {right} is offered twice, or a wrong choice is")
 
 
-def as_choice(meaning: str) -> str:
-    """A meaning as it is offered among others, without its asides. The right one has them more
-    often than the wrong ones, so they would give it away."""
-    return ASIDE.sub("", meaning).strip()
+def as_choices(right: str, wrong: Sequence[str]) -> tuple[str, ...]:
+    """Meanings as they are offered, the right one first. It is written at more length than the
+    others, which would give it away: so none has its asides, and each has only as many of its
+    parts, from the first, as bring the four nearest to one length."""
+
+    def unevenness(choices: tuple[str, ...]) -> tuple[int, int]:
+        lengths = [*map(len, choices)]
+        return max(lengths) - min(lengths), -sum(lengths)
+
+    return min(filter(_apart, product(*map(_from_the_first, (right, *wrong)))), key=unevenness)
 
 
 def tell_meanings_apart(word: str, right: str, wrong: Sequence[str]) -> None:
@@ -132,17 +139,28 @@ def tell_meanings_apart(word: str, right: str, wrong: Sequence[str]) -> None:
     and one left with nothing to say, or with only what another says."""
     meanings = (right, *wrong)
     for meaning in meanings:
-        if "(not)" in meaning or {*"()"} & {*as_choice(meaning)}:
+        if "(not)" in meaning or {*"()"} & {*ASIDE.sub("", meaning)}:
             raise ValueError(f"{word}: {meaning!r} can't be offered without its parentheses")
 
-    for one, other in permutations(map(as_choice, meanings), 2):
-        if _senses(one) <= _senses(other):
-            raise ValueError(f"{word}: {one!r} says nothing that {other!r} doesn't")
+    whole = tuple(", ".join(parts(meaning)) for meaning in meanings)
+    if not _apart(whole):
+        raise ValueError(f"{word}: of {'; '.join(whole)}, one says nothing that another doesn't")
 
 
-def _senses(meaning: str) -> set[str]:
-    senses = (sense.strip().removeprefix("to ") for sense in re.split("[,;]", meaning))
-    return {sense for sense in senses if sense}
+def parts(meaning: str) -> list[str]:
+    """What a meaning says, one thing after another, without its asides."""
+    return [part for part in map(str.strip, SEPARATOR.split(ASIDE.sub("", meaning))) if part]
+
+
+def _from_the_first(meaning: str) -> list[str]:
+    """Its first part, its first two, and so on to all of them."""
+    said = parts(meaning)
+    return [", ".join(said[:count]) for count in range(1, len(said) + 1)]
+
+
+def _apart(choices: Sequence[str]) -> bool:
+    said = [{part.removeprefix("to ") for part in parts(choice)} for choice in choices]
+    return not any(one <= other for one, other in permutations(said, 2))
 
 
 @dataclass(frozen=True, slots=True)

@@ -50,7 +50,7 @@ So being asked from the kanji keeps the meaning side alive, and being asked from
 
 What a learner meets, for a word with a page:
 1. **New word:** the page of the drawing, without the picture and the sound. A word without a page keeps what the dictionary gives.
-2. **From its spelling** (the card `recognize`): the reading and the meaning, both picked, both right for a pass; a word in kana is asked its meaning alone. The choices open on Show choices. A meaning is offered without what it says in parentheses, which the answer shows (**The choices of a meaning**, below).
+2. **From its spelling** (the card `recognize`): the reading and the meaning, both picked, both right for a pass; a word in kana is asked its meaning alone. The choices open on Show choices. A meaning is offered without what it says in parentheses and often as its first part alone; the answer shows it whole (**The choices of a question**, below).
 3. **From its meaning** (the card `gap`, new): the word is picked for a gap in a real sentence. It is first asked three days or more after the last answer, once the spelling card has graduated, in Reviews.
 4. **After an answer** the whole page, with why a word picked wrongly does not fit where that was written, and when the card comes back. "I guessed" and "I don't know" are misses. What was picked is kept with the answer, so the pairs a learner mixes up can be asked again; nothing uses it yet. The sentence is a fresh one, as for every card, or the gap's own.
 
@@ -297,7 +297,7 @@ Written on 29 December 2026, on the stick, on the pack built that morning, by th
 
 **How stiff a word is** stands at the end of its memory line: 用途, "Stiff: in speech 使い道 (つかいみち)." The writers and checkers had put it in the meaning, but that is shown among three wrong ones, where the only one with such a remark is the right one. Some 150 were moved; `writer.md` and `checker.md` say so now.
 
-**Mended since:** the same held for any parenthesis. On 1,054 of the 6,455 pages, 254 of them new, the right meaning was the only one of the four with one (**The choices of a meaning**, below).
+**Mended since:** the same held for any parenthesis. On 1,054 of the 6,455 pages, 254 of them new, the right meaning was the only one of the four with one (**The choices of a question**, below).
 
 **19 words were left out,** for what the library files under them:
 - **Another word:** おめでたい (おめでとう), のり (glue, but nearly always 海苔), かな (言わずもがな and the ending かな), こん (紺, but nearly always コン, as in セミコン), かま (が and まもなく, cut wrongly), しま (縞, but nearly always お願いします cut short), いど (緯度, but ソロイド), げんさん (原産, but a man called ゲンさん), さじ (サジー, a fruit), くるむ (くるん, and 来る with みたい), 好き好き (すきすき, "I love it", and not すきずき), 腰掛け (the verb 腰掛ける).
@@ -315,24 +315,35 @@ Which words these are was settled on 28 December. Of 1,237 on the lists without 
 - **Replaced by a newer word** (8), the owner's rule above: スチュワーデス, 便所, 助教授, インキ, ちり紙, 貸間, オートメーション, 祭日.
 - **Another word under it in the library** (2): バイバイ (売買), 塩辛 for "salty" (塩辛い is in).
 
-## The choices of a meaning
+## The choices of a question
 
-**What a meaning says in parentheses, its asides, is hidden until the answer** (29 December 2026, with the owner's yes). 坂 is "slope, hill (on a road)", offered beside "stairs, stairway", "mountain, hill" and "roof": the right meaning is written for its page, with a remark on its use, and the wrong ones are kept short. Where only one of the four had an aside, 1,770 questions, it was the right one in 60%. `as_choice` in `api/word_pages.py` leaves them out of all four; the answer shows the word's page, with the whole meaning. A wrong choice that was picked is named as it was offered. The narrower meaning of another spelling is shown nowhere but among the choices, so its aside never is; the line that tells the spellings apart says the same.
+**The shape of a choice should not say which is right.** The right one is written with care for its page and the wrong ones are kept short, so it had remarks in parentheses, semicolons, more parts and more letters. On 29 December 2026 the owner asked why these were mended one at a time, so all three kinds of question were measured for every shape at once.
 
-**What could not go was written into the words.** All 2,241 questions with an aside were read as they are now offered, then answered blind by an agent who hadn't seen the key; 256 pages were reworded:
-- **Two choices came to the same,** or one said part of another: 変える "to change something, alter, convert" beside "to change, become different"; 寒い "cold, of the weather" beside "cold to the touch"; 着る, 履く and かぶる say where.
-- **A choice turned round, or meant something else or nothing:** "(not) at all" would have been offered as "at all" (一切, 少しも, 大して), 潰す "to crush, to pop; to kill (time)" as "to kill", 台詞 "line (that an actor says)" as "line"; ら and 択 stood whole in parentheses.
-- **A wrong choice became right:** 回収 "getting back; retrieval" beside "recovery (from illness)"; 手品 "magic trick" beside "magic (of witches and wizards)".
-- **A wrong choice had been right all along,** in some 25: 割く beside "to tear", 姿勢 beside "attitude", かく beside "to write", which is another word read so. Another meaning is in its place.
-- **Nine without asides** had two choices saying the same (取れる: "to break, to be broken" and "to be broken, to break"), and have another meaning for one.
+`docs/brainstorm/2026-12-27/word-run/shapes.py` does it, for all pages or for one batch. Its one figure is how often somebody would pick right who sees only the shapes, having learned from other questions what right ones look like. A guess is right in 25%.
 
-The other 4,200 questions, which have no aside, were not read again: some will have a wrong choice that is right too.
+| Question | Before | Now | The longest choice alone, before and now |
+|---|---|---|---|
+| Meaning (6,435) | 45% | 34% | 40%, 31% |
+| Word for the gap (5,259) | 37% | 35% | 42%, 32% |
+| Reading (5,031) | 33% | 33% | 19%, 19% |
 
-**What holds it:** `tell_meanings_apart` refuses a page with "(not)" in a meaning, or on which a choice without its asides is empty or says only what another says. The server doesn't start with such a page, and the tests and the scripts that make a batch name it. Whether a choice still means what it should only a reader can tell: `writer.md` and `checker.md` ask for it. The Dictionary finds a word by the dictionary's English too, which has "to change" where the page now says "to change something".
+**A meaning is cut to fit the others** (`as_choices` in `api/word_pages.py`). The four are offered without what stands in parentheses, their asides, with commas for semicolons, and each with only as many of its parts, from the first, as bring them nearest to one length: 恐れる is "to fear", beside "to forget", "to doubt" and "to laugh", and not "to fear, to be afraid of". No page is changed for it, and new ones need nothing. The answer shows the page, with the whole meaning; a wrong choice that was picked is named as it was offered. The narrower meaning of another spelling is shown nowhere but among the choices, so its aside never is; the line that tells the spellings apart says the same.
 
-**What still marks the right one, counted and left** (6,451 questions with four choices, where a guess is right one time in four):
-- **A semicolon.** Where only one choice has one, 1,135 questions, it is the right one in 85%.
-- **Length.** The longest choice is the right one in 39%, against 48% with the asides. In 721 questions the right one is longer than every other by ten letters or more; in 446 a wrong one is.
+**So the first part of a meaning has to say it alone.** Two agents answered 5,983 questions blind as they are now offered, every one that wasn't read so before. In all but one they picked the one meant, and they sent back 102, which were mended, 68 by another wording of the meaning itself:
+- **Too short to say it:** "to miss" for 欠かす, "paper" for 論文, "to put up" for 泊める and 差す. Now "to do without", "academic paper" and "to put someone up".
+- **A wrong choice that was right too:** "to run away" beside 逃れる, "shiny" beside キラキラ, "to be fixed" and "to get well", which are both なおる.
+
+**A wrong meaning that the dictionary gives for the word itself** can be found by a script: 240 were, and 181 of them replaced (安心 had "safety", ごまかす "to deceive", 混雑 "confusion"). The others tell a pair apart, as 変える "to change something" and "to change, become different". `mid.py` names them in a new batch.
+
+**What could not go was written into the words** when the asides were first hidden, in 256 pages: 変える "to change something" and not "to change (something)"; 一切 "not at all", where "(not) at all" would have been offered as "at all"; 潰す "to crush, to pop; to kill (time)".
+
+**237 gap questions have a new wrong word,** as long as the right one or longer and in kana where that is: たいてい stood beside たまに, 毎日 and 時々, and now beside たまに, ゆっくり and 時々. Of 269 so changed, 32 did not pass the blind answers and the two judges, and have their old words back.
+
+**What is left, counted:**
+- **Gap words:** the shortest choice is the right one in 11%, so it can be ruled out, and a word that shares a kanji with two others is more often right (祖父 beside 祖母 and 叔父). Only other wrong words would change that, and each new one has to be judged in its sentence.
+- **Readings:** the wrong ones are made from the right one, so where one is the most like all the others it is the right one in 38% (401 questions). Exchanging a wrong reading for one from another word with the same kanji brought the figure to 31%, but with readings anybody would throw out (ひとりひとり beside じんぶんかがく); they stay as they are.
+
+**What holds it:** a test fails when the longest choice is the right one in more than 35%, in meanings or in gaps. `tell_meanings_apart` refuses a page with "(not)" in a meaning, or on which a choice without its asides is empty or says only what another says: the server doesn't start with such a page, and the tests and the scripts that make a batch name it. Whether a choice still means what it should only a reader can tell: `writer.md` and `checker.md` ask for it. The Dictionary finds a word by the dictionary's English too, which has "to change" where the page says "to change something".
 
 ## Other spellings
 

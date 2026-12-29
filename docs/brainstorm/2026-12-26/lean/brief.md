@@ -61,7 +61,7 @@ two apart in use, true every time, in plain words. They go first in `wrong`, unl
 
 **why.** Only where the English doesn't make it plain why a wrong word is wrong here: one line, by its form.
 
-**means.** Only where the meaning given would mislead: a better one, as short. What it says in parentheses is left out while it is a choice and shown with the answer, so it must be true without that too, and each of `wrong_means` still wrong.
+**means.** Only where the meaning given would mislead: a better one, as short. While it is a choice it is offered without what it says in parentheses, and often as its first part alone (up to a comma or a semicolon); the whole is shown with the answer. So its first part must be true and enough by itself, and each of `wrong_means` still wrong.
 
 **wrong_means.** The meanings of wrong words come from a dictionary; `review.md`, which the check writes, shows them. Where one is not the meaning you had in mind, give it, by the word: `{"あの": "that over there"}`.
 

@@ -72,7 +72,7 @@ Where things stand, for whoever picks up the work next. Decisions are in `docs/d
 
 **28 December 2026: two things from the owner's first use of the Dictionary** ("other than that, it looks good"). Closing a part of a list no longer makes the page jump, and the buttons whose effect can't be seen say what they do, in the Dictionary and in the Library (`docs/dictionary.md`, `docs/reading.md`). The update above brings both.
 
-**29 December 2026: the choices of a meaning no longer show the right one by its parentheses** (`docs/words.md`, The choices of a meaning; the owner's yes the same day). They are hidden in all four until the answer, and 256 pages were reworded where a choice didn't hold without them or was right too. It needs a pull and the server started again, no web app and no pack: Ctrl+C in the server's window, then
+**29 December 2026: the shape of a choice no longer shows which is right** (`docs/words.md`, The choices of a question; the owner's yes to hiding the parentheses, then "any reason why youre piecemealing the fix like this?"). The four meanings are offered without what stands in parentheses and at about one length, the whole meaning coming with the answer, and 237 gap questions have a new wrong word. Somebody who saw only the shapes would now pick right in 34% of the meanings (45% before), 35% of the gap words (37%) and 33% of the readings (as before), where a guess finds 25%. Every meaning question has been read blind as it is offered. It needs a pull and the server started again, no web app and no pack: Ctrl+C in the server's window, then
 
 ```powershell
 $env:Path = "F:\Tools\Git\cmd;F:\Tools\uv;$env:Path"; $env:PYTHONUTF8 = '1'
@@ -81,8 +81,6 @@ git pull -q --ff-only origin main
 if ($LASTEXITCODE) { 'The pull failed: this is the app as it was.' }
 uv run python -m api --localhost
 ```
-
-- **Waiting for the owner:** a semicolon still marks the right meaning. Where only one of the four has one, 1,135 questions, it is the right one in 85%. Offering commas in its place would do.
 
 **29 December 2026: the N2 words have their pages,** 974 of them, 754 with a trick question (`docs/words.md`, The N2 words). They need no pack, only a pull and the server started again. Before the next pack: the library files another word's sentences under 緯度, 紺, 縞, 原産, 生け花 and のり, and prints はくはつ over 白髪 (しらが).
 

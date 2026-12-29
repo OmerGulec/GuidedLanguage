@@ -19,6 +19,7 @@ from api.word_pages import (
     Spelling,
     WordPage,
     WordPages,
+    as_choices,
 )
 from api.word_pages import read_word_pages as read
 from core.cards import Card
@@ -115,10 +116,7 @@ def test_a_word_in_kanji_is_picked_by_reading_and_meaning_and_one_in_kana_by_mea
 
 def test_the_choices_of_a_meaning_leave_out_what_it_says_in_parentheses() -> None:
     page = WordPage.model_validate(
-        written(
-            means="checking (a fact), making sure",
-            wrong_meanings=["(written) permission", "to make (something) longer"],
-        )
+        written(means="checking (a fact)", wrong_meanings=["(written) permission"])
     )
     narrower = Narrower(
         means="checking twice (a ticket)", wrong_meanings=["paying (a fare)"], apart="Twice."
@@ -129,9 +127,53 @@ def test_the_choices_of_a_meaning_leave_out_what_it_says_in_parentheses() -> Non
         return [meaning.right, *(wrong.text for wrong in meaning.wrong)]
 
     asked = choices(Card((page.id,), "確認", "recognize"))
-    assert asked == ["checking, making sure", "permission", "to make longer"]
+    assert asked == ["checking", "permission"]
     asked = choices(Card((page.id,), "確忍", "spelling"), another(narrower))
     assert asked == ["checking twice", "paying"]
+
+
+@pytest.mark.parametrize(
+    ("right", "wrong", "offered"),
+    [
+        # Each is cut from its end, at a comma or a semicolon.
+        (
+            "to fear; to be afraid of",
+            ["to forget, to forget about", "to laugh, to smile"],
+            ["to fear", "to forget", "to laugh"],
+        ),
+        # Of two ways as even, the fuller.
+        ("fast; quick", ["slow, tardy"], ["fast, quick", "slow, tardy"]),
+        # What tells two apart stays, though the third is shorter.
+        (
+            "hot, to the touch",
+            ["hot, of the weather", "cold"],
+            ["hot, to the touch", "hot, of the weather", "cold"],
+        ),
+    ],
+)
+def test_the_choices_of_a_meaning_are_about_as_long_as_each_other(
+    right: str, wrong: list[str], offered: list[str]
+) -> None:
+    assert [*as_choices(right, wrong)] == offered
+
+
+# Of four choices a guess finds one in four.
+MOST_OFTEN = 0.35
+
+
+@pytest.mark.parametrize("rung", ["recognize", "gap"])
+def test_the_longest_choice_is_seldom_the_right_one(rung: str) -> None:
+    longest = right = 0
+    for page in read().by_word.values():
+        if rung == "gap" and page.gap is None:
+            continue
+        pick = picks(Card((page.id,), None, rung), page)[-1]
+        others = [len(wrong.text) for wrong in pick.wrong]
+        lengths = [len(pick.right), *others]
+        if len(others) == 3 and lengths.count(max(lengths)) == 1:
+            longest += 1
+            right += len(pick.right) > max(others)
+    assert longest and right / longest < MOST_OFTEN
 
 
 def another(narrower: Narrower | None = None) -> Spelling:
@@ -156,7 +198,7 @@ def test_another_spelling_is_asked_for_its_reading_and_for_a_meaning_of_its_own(
     assert right("spelling", another()) == ["かくにん"]
     assert right("spelling", another(narrower)) == ["かくにん", "checking twice"]
     # A word that begins with it is asked its meaning too, where a page says what that is.
-    assert right("recognize", another()) == ["かくにん", "checking, making sure"]
+    assert right("recognize", another()) == ["かくにん", "checking"]
     assert right("recognize", another(), page=None) == []
 
 

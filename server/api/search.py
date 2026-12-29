@@ -6,7 +6,7 @@ import unicodedata
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
 
-from api.word_pages import ASIDE
+from api.word_pages import ASIDE, SEPARATOR
 from langs.ja.lookup import Lookup
 from langs.ja.romaji import kana
 
@@ -16,7 +16,6 @@ UNFINISHED = re.compile(r"[a-z]+$")
 # Of one letter, only what is exactly it: nearly every meaning has a word that starts with it.
 SHORTEST_PART = 2
 CURLY_APOSTROPHE = "\N{RIGHT SINGLE QUOTATION MARK}"
-SEPARATOR = re.compile(r"[;,]")
 OPENING = re.compile(r"^(?:to|a|an|the) (?=\S)")
 
 
