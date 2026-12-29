@@ -1,6 +1,6 @@
 # Learning words
 
-Status: built, 26 December 2026; 5,481 words have a page (**As built**, **The run**, **The next thousand**, **Words 2,001 to 3,000**, **Words 3,001 to 4,000**, **Words 4,001 to 5,000** and **The missing N5 to N3 words**, below; **The N2 words** are sorted and wait). Decisions 004 and 013 say the same since the owner's yes that day.
+Status: built, 26 December 2026; 5,481 words have a page (**As built**, **The run**, **The next thousand**, **Words 2,001 to 3,000**, **Words 3,001 to 4,000**, **Words 4,001 to 5,000** and **The missing N5 to N3 words**, below); 106 words are asked in another spelling too (**Other spellings**; **The N2 words** are sorted and wait). Decisions 004 and 013 say the same since the owner's yes that day.
 
 ## Why
 
@@ -54,7 +54,8 @@ What a learner meets, for a word with a page:
 3. **From its meaning** (the card `gap`, new): the word is picked for a gap in a real sentence. It is first asked three days or more after the last answer, once the spelling card has graduated, in Reviews.
 4. **After an answer** the whole page, with why a word picked wrongly does not fit where that was written, and when the card comes back. "I guessed" and "I don't know" are misses. What was picked is kept with the answer, so the pairs a learner mixes up can be asked again; nothing uses it yet. The sentence is a fresh one, as for every card, or the gap's own.
 
-5. **Before it goes away for long** (27 December): once two months have passed, the word is typed into the sentence of its gap question, and read some days later (`docs/typing.md`).
+5. **In another spelling**, once the word is well known: 分かる for わかる, asked for its reading (**Other spellings**, below).
+6. **Before it goes away for long** (27 December): once two months have passed, the word is typed into the sentence of its gap question, and read some days later (`docs/typing.md`).
 
 An answer from the spelling counts for the gap card too, right or wrong, and not the other way round. While the spelling card is due, the gap card waits. A gap card starts from the memory the spelling card has.
 
@@ -69,7 +70,7 @@ Reviews a day in the sixth month, simulated on one text in ten with every word a
 
 Where it is: the pages in `content/ja/words/` and a card a kanji in `content/ja/kanji.json`, read when the server starts (`api/word_pages.py`), so a page can be changed without building the pack; how they are made is under **Making the content ahead of time**. す, ソ and オブジェクト are left out, since they should not be taught.
 
-On the owner's account (26 December, read only, when 99 words had a page): Today asks 205 reviews, 17 of them words with a page and 5 of those gap questions. 18 of the 99 are there in a kanji spelling nobody writes (屹度 for きっと, 更に for さらに), since the Renshuu import gives a word shown in kana the dictionary's first kanji; the page is not written for those, so the owner still marks them. The import is what to fix.
+On the owner's account (26 December, read only, when 99 words had a page): Today asks 205 reviews, 17 of them words with a page and 5 of those gap questions. 18 of the 99 are there in a kanji spelling nobody writes (屹度 for きっと, 更に for さらに), since the Renshuu import gives a word shown in kana the dictionary's first kanji; the page is not written for those, so the owner still marks them. The import was fixed on 26 December, and `integrations.renshuu mend` puts right an account filled before (29 December; **Other spellings**).
 
 Not built: "Missed a lot" as drawn (a word missed eight times shows its page again, with its look-alikes, as before), pictures, sound, a hook in the reader's entry.
 
@@ -307,6 +308,37 @@ What to paste into a chat on `F:\Projects`, on the account that runs it. By the 
 > 5. Before each step read `get_usage`. Start only what is sure to end under 90% of the 5-hour window and under 90% of the week. If a step doesn't fit, commit what is finished, write in docs/words.md where to go on, and stop. Set no timer.
 > 6. At the end run the checks of CLAUDE.md, bring docs/words.md and docs/status.md up to date, commit, `git pull --rebase` and push main. Don't build the pack.
 > 7. Report in a few lines: pages and trick questions made, words left out by name, what the judges sent back, and both usage figures. Then draw twenty questions with twenty.py for me to judge.
+
+## Other spellings
+
+**Why.** A word learned as わかる left 分かる unknown wherever it stood, and a page of such words was not offered. The owner, 28 December: "just a bit confused why wakaru is taught before the kanji version in the first place", then "Kanji first", and "it is very useful to know the kanji of all the kana common ones, as old timey text very commonly uses the 'less common' variants too. sheena ringo lyrics come to mind". The rules are in 002, 004, 009 and 013; the proposal and its measurements are not in the repository.
+
+**What a learner meets:**
+- A known word counts in its other spellings while its reading is printed over it.
+- A word mostly written in kana, not met yet, begins with its kanji: the page is headed 分かる and says "Mostly written わかる". It is asked its reading and its meaning, as any word in kanji.
+- A word met in kana already, or learned in another kanji (聴く beside 聞く), gets a card for the other spelling once it is well known, two a day at most: "You know this word in another spelling. How is it read here?" Where the spelling says less than the word, its meaning is asked too, and the page says what tells them apart.
+- Words in Latin letters (YouTube) count as known.
+
+**The content** is `content/ja/spellings.json`, read when the server starts, so it needs no pack: a word's id and spelling, its reading, three wrong ones, whether the word begins with it (`first`), where it says less than the word its meaning, three wrong ones and the line that tells it apart (`narrower`), and a sentence to meet it in. It stands in the order the cards come, the most used first.
+
+**Making a batch**, in `docs/brainstorm/2026-12-28/spellings/` by `spellings.py`, whose head says how: `chosen.tsv` lists the spellings with how often each stands in our library and in how many of 4,000 old works; `cut` gives a writer the word, its real readings and sentences in that spelling (`brief.md`); `ask` puts the questions without their answers to a checker, who answers them blind, strikes out what gives itself away and then reads the rest (`check.md`); `keep` writes the content. A wrong reading is a word the learner knows by sound, since the right one is: beside かかる, うかる and あずかる, わかる has to be read from its kanji.
+
+**The first 106** (29 December): every spelling met 100 times or more in the library whose word is among the 6,500 commonest and which isn't more often another word. 77 words now begin with it, 29 are asked in it later; 16 say less than their word. All 122 questions were answered blind as meant; five wrong readings that no one would take for a word, or that all looked alike, and four entries were mended. 未だ is asked as いまだ, not まだ: two in three of ours are 未だに. 明かり begins its word, whose commonest spelling in our library, 灯, is nearly always the name of a girl in a novel.
+
+**Simulated for 300 days** as built (one regular learner, 10 new a day, nothing known at the start), what they could read of the library at the end and the reviews of the last 30 days:
+
+| | Stories a third readable | Chats a third readable | Reviews a day |
+|---|---|---|---|
+| Before | 11% | 44% | 148 |
+| Counted while the reading is printed | 33% | 61% | 144 |
+| And the 106 | 32% | 60% | 150 |
+| And every kana word's kanji | 32% | 60% | 146 |
+
+The cards open no more texts, since a printed reading does that already. They are for reading without it: with none printed 28% of the stories open a third, against 11% without the cards. Beginning with the kanji costs nothing that shows: 2,707 words met against 2,738.
+
+**An account filled from Renshuu before 26 December** has kana words filed in kanji (更に for さらに), from answers given in kana. `uv run python -m integrations.renshuu mend EMAIL`, from `server/`, copies the database beside itself, adds those answers in kana and takes the misfiled ones back; every event is kept, and so is what was answered here in that spelling. The kanji then comes as any other spelling does.
+
+**Next:** the kanji of the other kana words with a page, some 460, sorted by hand first: left out are those nobody writes and those that are more often another word.
 
 ## Where the rest could come from
 

@@ -6,6 +6,22 @@ Where things stand, for whoever picks up the work next. Decisions are in `docs/d
 
 **28 December 2026: the readings over numbers, days and counters are mended,** and those of 何 and 言う (`docs/words.md`, The readings over numbers): ふつか, not ふたか. They can still not be taught. For the owner's PC: pull, stop the server, `uv run python -m pipeline.build` in `server/` (about 22 minutes on the stick), start it again. The readings are written into the pack, so a pull alone shows none of it. Built once on another machine on 28 December, with every check passing. The same build brings what was waiting for one: the 71 N3 lessons, the newer English, the plainer grammar names and the words filed anew.
 
+**29 December 2026: a known word counts in its other spellings, and the kanji of kana words are taught** (`docs/words.md`, Other spellings; 002, 004, 009, 013; the owner: "Kanji first"). わかる known makes 分かる known while its reading is printed over it, a word not met yet begins with its kanji, a word met in kana gets a card for it once well known, two a day at most, and words in Latin letters count as known. Three times as many stories open a third in the simulator's tenth month. It needs no pack. For the owner's PC, from the project's folder with the server stopped, the email being the one they sign in with:
+
+```powershell
+git pull
+cd web
+npm run build
+cd ..\server
+uv run python -m integrations.renshuu mend you@example.com
+uv run python -m api
+```
+
+`mend` is for once: it copies `data\users.sqlite` beside itself, then moves the Renshuu answers that stand under a kanji Renshuu never showed (更に for さらに) to the kana they were given in. Nothing is deleted.
+- **To watch in use:** how many other spellings are read right at first sight, which `uv run python -m api.overview EMAIL` ends with. Once 19 of the first 20 are, their cards teach nothing and go (009).
+- **Not seen in a real browser yet:** the question, the page's lines on how a word is written, and the readings setting's new words.
+- **Next:** the kanji of the other kana words with a page, some 460, sorted by hand and written in batches.
+
 **29 December 2026: the chosen texts have their English,** all 525 (`docs/translations.md`, The chosen texts): 442 chats, 54 SCP stories and 29 scenes, chosen on 28 December for good reading as much as for words, after the owner's "i want to ensure we pick good stuff to translate". They give more than twice as many words enough sentences for their cards as the same number of batches in order. The app shows them once the pack is built, once. **Waiting for the owner:** whether Reading should offer texts by the words a learner has learned and hardly met (009), which would bring more words back in reading than any translation.
 
 **28 December 2026: two things from the owner's first use of the Dictionary** ("other than that, it looks good"). Closing a part of a list no longer makes the page jump, and the buttons whose effect can't be seen say what they do, in the Dictionary and in the Library (`docs/dictionary.md`, `docs/reading.md`). For the owner's PC: pull, `npm run build` in `web/`, start the server again; no `npm ci`, no pack to build.
@@ -27,7 +43,7 @@ Where things stand, for whoever picks up the work next. Decisions are in `docs/d
 - **The day's reading is halved only by cards the app asks** (013, Plan; the owner's yes of 27 December, after seeing the minutes). On the owner's account some 1,490 cards for typing and listening had halved it for good. What it adds to a day: Findings, The day's length.
 
 **Where each thread stands:**
-- **Words.** 5,481 words have a page, 4,554 of them two questions: the 5,000 commonest but for a few and, since 28 December, those of the N5 to N3 study lists, each batch written by one agent and checked blind by another (`docs/words.md`: As built, The run). A word is met on its page; it is asked from its spelling, reading and meaning both picked, and some days later from its meaning, the word picked for a gap in a real sentence; the app marks the answer, and "I guessed" is a miss. Every other word is as it was, marked by the learner. This came first because the owner said "our vocab learning system is plainly inferior to renshuu. so i dont even want to use our app currently"; they have judged samples in tables, not yet the screens in use.
+- **Words.** 5,481 words have a page, 4,554 of them two questions, and 106 are asked in another spelling too: the 5,000 commonest but for a few and, since 28 December, those of the N5 to N3 study lists, each batch written by one agent and checked blind by another (`docs/words.md`: As built, The run). A word is met on its page; it is asked from its spelling, reading and meaning both picked, and some days later from its meaning, the word picked for a gap in a real sentence; the app marks the answer, and "I guessed" is a miss. Every other word is as it was, marked by the learner. This came first because the owner said "our vocab learning system is plainly inferior to renshuu. so i dont even want to use our app currently"; they have judged samples in tables, not yet the screens in use.
 - **Grammar.** All 272 items, N5 to N3, have a lesson, and every one now comes up before it is reviewed. The app shows 201 of them until the pack is built. N2, with the N1 that makes up 80% of what our texts use of it, is being written since 28 December: 82 lessons, groups 52 to 68, most used first, each group on `main` once it is checked. The table in `docs/lessons.md` says which are done.
 - **Translation.** 8,591 of 14,541 chats have English, the stories and scenes up to batch 3234, and the 83 chosen ones (`docs/translations.md`). The chosen texts are done (29 December) and no batch is waiting. The app shows what is new since its last pack once the pack is built. Paused.
 - **The Dictionary.** Built on 27 December, the owner's yes that day (`docs/dictionary.md`): everything learned and to come, search, and a page for every word and grammar point. On their PC it needs a pull, the web app built and the server started again; the 13 plainer grammar names come with the next pack. The owner has used it since and likes it (28 December); the walkthrough's scenes for it have not run.
@@ -40,7 +56,7 @@ Where things stand, for whoever picks up the work next. Decisions are in `docs/d
    - それに and それで are in `phrases.tsv`, found only where a mark follows them (それに、): それに触る is not "besides".
    - いいえ and うさぎ are shown as the dictionary first writes them; the entry of 開く and 空く (あく) says both its meanings.
    - す is する now, and a stammered そ is no ソ. オブジェクト is still common in the app's pack, through the SCP stories, as 財団, エージェント, 収容 and 研究員 are: the owner has not said whether to teach them. `material.py` leaves out a word met nearly only in stories.
-   - The Renshuu import keeps a word shown in kana in kana (きっと). The owner's account was filled before that: importing again adds the kana cards, and the old ones (屹度) stay beside them until something takes them away.
+   - The Renshuu import keeps a word shown in kana in kana (きっと). The owner's account was filled before that: `integrations.renshuu mend` puts it right (29 December, above).
    - Left: 笑かされた is still read as 笑い, in two sentences; 数日 and 日間 have no entry.
 3. **Build the app's pack, once** (22 minutes on the stick), with the 71 N3 lessons and the new English in it. Then sample the test fixture again (`pipeline.sample`) and run the checks. The word pages need no build: the server reads them from `content/ja/`. Then pages for the words of point 2.
 4. **The words: the 5,000 commonest are done** (27 December, night; `docs/words.md`, Words 2,001 to 3,000 and the two after it). They need no new pack, only a pull and the server started again. Every gap question has been passed by two judges, as the owner asked, those of the first 993 words too. The wrong readings of the first 1,469 pages that ask one were mended (27 December; `docs/words.md`), since far more than the 290 counted gave themselves away; the later ones were judged from the start. That reaches the 5,000 of 001 (N2 is about 6,000), and the words of the N5 to N3 lists follow it (28 December). How a further thousand is made, or a list such as N2's, is in `docs/brainstorm/2026-12-27/word-run/`. Filed wrongly still, and without a page: お家 (おうち), 島 in names, かん, テン, コーン (corn, filed as the cone), ワン (a dog's bark, filed as one); and words filed under a reading their sentences don't have, 抱く, 間, 市場, 米, 家, 巻, 主, 性, 味, 盛り, 体, 何時 and 殿 among them. 鬼 has a page since 28 December, though 134 of its 357 sentences are 鬼滅 (きめつ).
@@ -296,7 +312,7 @@ From `server/`:
 - Source cap (009): undefined until a second source arrives. As a count it would flatten the top of the ranking, so probably a share.
 - Golden outputs per named learner (012) wait until plan behaviour settles; invariants are tested meanwhile.
 - Display policy is not enforced yet; Tatoeba allows full display.
-- A word marked known counts in every kanji spelling until reviewed. Likewise a recognize card in one spelling (say an imported 子供達) keeps the item's other spellings (子供たち) from ever being offered.
+- A recognize card in one spelling (say an imported 子供達) keeps the spelling the word is taught in (子供たち) from ever being asked. With readings printed it counts as known all the same (013).
 - A compound JMdict lists counts as one unknown word even when its parts are known (経済活動). Rare compounds are where this bites; reading them through their parts needs a way to tell transparent compounds from opaque ones (自転車).
 
 - Lesson sources are fetched with curl (WebFetch cannot resolve those hosts here). The ている lesson has been through all of 010 except the owner's approval: three sources compared in `teiru.notes.md`, checked against them by a second model. It was written new on 23 December all the same (`docs/lessons.md`).

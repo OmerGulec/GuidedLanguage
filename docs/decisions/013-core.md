@@ -12,12 +12,12 @@ Each event has an id made by the client (duplicates are ignored), a server seque
 |---|---|
 | Introduced(item, reason, passage) | Met an item: new, re-taught, taught in Lessons (014), an explanation step, or imported; in a passage, if one was shown. |
 | Reviewed(card, passed, method, answer, passage) | A card answered. Typed answers are kept, a line for each try, and the passage the card showed, if any. A word typed into its sentence is one of its `cloze` card, by the method typed. |
-| LookedUp(item, passage, surface, context) | Tapped in the reader. |
+| LookedUp(item, passage, surface, context, spelling) | Tapped in the reader, in the spelling the dictionary lists for it there; none for one that writes the sound. |
 | Read(passage, text, modality, seconds) | Read a passage in a text (none for a sentence read alone, as Tatoeba's), so that a sentence in thousands of texts (はい) marks only the one it was read in; and how long it was on screen, the clock stopped while the window is hidden or out of focus. Kept for study; the plan never uses it. |
 | Skipped(text, reason) | Skip this chat, or This reads wrong; either way the text is not offered again. |
 | Chosen(item, passage) | Learn this, on a word not met yet (009). |
 | Exercised(passage, kind, passed, answer) | Dictation or a passage question. |
-| Missed(item, passage, surface, context) | "I didn't get this word here." |
+| Missed(item, passage, surface, context, spelling) | "I didn't get this word here." |
 | Marked(item, status, reason) | Known, ignored or unknown; by hand, placement or import, or in Lessons in place of reading the lesson (014). |
 | Retracted(event) | Undo. |
 
@@ -25,7 +25,7 @@ An import emits Introduced and Reviewed events for the cards it maps; reviews of
 
 ## Settings
 
-One versioned input: scheduler (FSRS via py-fsrs) parameters and version, retention target (default 0.9), time zone, study-day start, and the named settings: new budget, grammar cap, lessons per day, kanji cap, review cap, reading words per day by words known, the step reading grows and shrinks by, due cards that halve reading, words chosen per day, effort per item kind, source cap, spacing between cards of one item, the longest interval before a word was typed and ever, words typed per day, the days a word waits to be typed, lapses before suspension, starting memory and spread for marked items, the doubtful period. Defaults live in one settings file. Derivation applies the current settings to the whole history, so changing them is deliberate. Randomness is seeded. Elapsed time is measured between instants.
+One versioned input: scheduler (FSRS via py-fsrs) parameters and version, retention target (default 0.9), time zone, study-day start, and the named settings: new budget, grammar cap, lessons per day, kanji cap, review cap, reading words per day by words known, the step reading grows and shrinks by, due cards that halve reading, words chosen per day, effort per item kind, source cap, spacing between cards of one item, other spellings per day, the stability of a word well known, which readings are printed, the longest interval before a word was typed and ever, words typed per day, the days a word waits to be typed, lapses before suspension, starting memory and spread for marked items, the doubtful period. Defaults live in one settings file. Derivation applies the current settings to the whole history, so changing them is deliberate. Randomness is seeded. Elapsed time is measured between instants.
 
 ## Memory
 
@@ -37,8 +37,8 @@ One versioned input: scheduler (FSRS via py-fsrs) parameters and version, retent
 - A failed first review of a marked item withdraws the mark: its memory restarts from that review and the item is re-taught, as a suspended one is. Marked items that build on it fall due the next study day (014).
 - A credited grammar item's card begins anew once its lesson has come up here (014; 27 December 2026, by the owner): earlier answers, here or in another app, stay in the events and no longer schedule it. Kept, one pass minutes after the lesson counted as recall over all the time since: a point passed three times in autumn 2024 would have come back after 702 days. A lesson skipped with I know this marks the item known as of that moment, by hand.
 - Marked unknown undoes an earlier mark; reviews are kept, and an item never introduced returns to the candidates.
-- LookedUp makes due the next study day the first rung of the item the entry shows, and nothing else. A look-up of a form with several taught uses shows them and brings none due; a look-up of an item not yet introduced changes nothing, so a learner never shies away from looking up.
-- Missed counts as a failed review of the item's first rung, so the item is re-taught: the learner has said they did not know it, which a look-up does not say.
+- LookedUp makes due the next study day the first rung of the item the entry shows, in the spelling it stands in, and nothing else: a tap on 分かる does not bring back わかる. In kana it is the kana card, or where the word has none, its first cards. A spelling without a card brings none (29 December 2026, by the owner). A look-up of a form with several taught uses shows them and brings none due; a look-up of an item not yet introduced changes nothing, so a learner never shies away from looking up.
+- Missed counts as a failed review of the item's first rung, so the item is re-taught: the learner has said they did not know it, which a look-up does not say. In another spelling than those it is asked in, it is a failed first answer to that spelling's `spelling` card, whichever spelling it is, and the word is left alone.
 - A failed exercise makes its clue items' first rungs due the next study day. An exercise answered by picking, reading and a passed exercise change nothing.
 - I know this, on a word not met yet, is Marked known by hand, checked within the doubtful period (014).
 - After the set number of lapses since it was last re-taught, a card is suspended. Re-teaching resumes it with its memory kept and makes it due.
@@ -46,7 +46,7 @@ One versioned input: scheduler (FSRS via py-fsrs) parameters and version, retent
 
 ## Cards
 
-Cards are derived, not created: items introduced or marked known × current goals × ladders (004). The first rung in the learner's goals is available when the item is introduced; each later one unlocks when the previous one in the goals graduates, then waits among the candidates (009). A credited grammar item's cards wait until its lesson has come up here (014). After any review of an item, its other cards wait the set spacing, one that just unlocked too; a due set by a lookup overrides it. A word's `gap` card also waits while its spelling is due or to be taught again, since that answer counts for both. At the end of an interval of 60 days or more, a word's `recognize` card waits until the word is typed into its sentence, and then the set spacing; it waits 14 days at most past the date its memory sets, and a look-up brings it at once (27 December 2026, by the owner). A system is never offered and counts as known: its members' pages explain it. A formation has no card until its card can show a known verb in the form: candidates offer it by its item id, its page teaches it, and it counts as known once introduced (28 November 2026, by the owner).
+Cards are derived, not created: items introduced or marked known × current goals × ladders (004), and a `spelling` card for the other spelling of a word well known (009). What a look-up or a miss makes due is kept by a card's subject, so each spelling is its own. The first rung in the learner's goals is available when the item is introduced; each later one unlocks when the previous one in the goals graduates, then waits among the candidates (009). A credited grammar item's cards wait until its lesson has come up here (014). After any review of an item, its other cards wait the set spacing, one that just unlocked too; a due set by a lookup overrides it. A word's `gap` card also waits while its spelling is due or to be taught again, since that answer counts for both. At the end of an interval of 60 days or more, a word's `recognize` card waits until the word is typed into its sentence, and then the set spacing; it waits 14 days at most past the date its memory sets, and a look-up brings it at once (27 December 2026, by the owner). A system is never offered and counts as known: its members' pages explain it. A formation has no card until its card can show a known verb in the form: candidates offer it by its item id, its page teaches it, and it counts as known once introduced (28 November 2026, by the owner).
 
 ## Value and unknowns
 
@@ -59,16 +59,18 @@ A card's value at an instant:
 Unknowns are computed per modality, at the next study-day boundary.
 
 - Counted items are words, set phrases and grammar uses. Kana, kanji, kanji readings, formations and systems have no occurrences. Occurrences inside a pattern's span count only through the pattern.
-- A word occurrence takes the highest value among its relevant cards. Reading: the `recognize` card for its spelling; for a kana spelling, any card that links sound and meaning (`recognize` in any spelling, `listen`). Listening: its `listen` card. With no such card its value is 0, so a rare spelling stays unknown until it earns a card.
+- A word occurrence takes the highest value among its relevant cards. Reading: the `recognize` or `spelling` card for its spelling; for a kana spelling, any card that links sound and meaning (`recognize` in any spelling, `listen`). Listening: its `listen` card. With no such card its value is 0.
+- A kanji spelling whose reading is printed over it is worth what the word in kana is, or its own card where that is more (29 December 2026, by the owner; before it, わかる known left 分かる unknown wherever it stood). The learner's setting says which are printed: with readings over words not known yet, those of a spelling worth 0 by its own cards; with readings over every word, all; with none, none, and then each spelling counts by itself.
+- A mark (Marked known) holds for the spelling the word is taught in and for kana. Its other spellings count as those of any known word do.
 - A grammar occurrence takes Σ P(use) × the value of that use's `sentence` card (006).
-- Ignored items, nuance items, names and numbers have value 1. A name counts as known because the reader shows it as a name, with its reading, wherever it appears (5 December 2026, the owner); a number is known as it stands.
+- Ignored items, nuance items, names, numbers and words in Latin letters have value 1. A name counts as known because the reader shows it as a name, with its reading, wherever it appears (5 December 2026, the owner); a number is known as it stands, and a word in Latin letters (YouTube) has nothing to be read (29 December 2026, by the owner).
 - A passage's unknowns are Σ (1 − value) over its distinct items: a word once per spelling kind, a form once at its lowest value.
 
 A pattern is a chunk while it is known but its parts aren't; its explanation step comes once its parts are known.
 
 **Mastery** is a card's stability, shown as a distribution on progress screens. An item's page says in words how its last answers went and when it comes back, not a number of days per card (27 December 2026, by the owner).
 
-**Last answers.** State keeps each item's last ten answers and the study day of the last, so that the Dictionary can say how often it was missed lately and list what is missed most (27 December 2026, by the owner). An answer counts when every goal asks its card, so an import's typing and listening do not, and so does Missed on an item with a first card. Answers to several cards of an item at one moment are one answer, right if all were: "I forgot this" is one press, and an import knows only the day. They are kept when a lesson begins the item's card anew. Nothing is scheduled by them.
+**Last answers.** State keeps each item's last ten answers and the study day of the last, so that the Dictionary can say how often it was missed lately and list what is missed most (27 December 2026, by the owner). An answer counts when every goal asks its card, so an import's typing and listening do not, nor does one to a `spelling` card, which says nothing of the word. Missed counts too, on an item with a first card and in a spelling it is asked in. Answers to several cards of an item at one moment are one answer, right if all were: "I forgot this" is one press, and an import knows only the day. They are kept when a lesson begins the item's card anew. Nothing is scheduled by them.
 
 ## Passages
 
@@ -76,9 +78,10 @@ A card shows a passage, chosen when the plan is made from its values and unknown
 
 1. The rest known: the passage's unknowns less the card's own share are below 0.5.
 2. Not shown for this item before; failing that, shown longest ago.
-3. Fewest other unknowns.
-4. Fewest items.
-5. Library order.
+3. The word in the card's own spelling, before it in kana.
+4. Fewest other unknowns.
+5. Fewest items.
+6. Library order.
 
 A word's first meeting is chosen the same way, so it is the only unknown where the library allows. When nothing qualifies, the card shows no passage. A `gap` card shows its question's own sentence, and there is none for a word without one (26 December 2026, by the owner). A grammar use that no eligible passage settles has no sentence card to show: it is not a candidate (009), and its cards wait, as cards the situation rules out do. Formations have no occurrences; how their cards find verbs in the library is still to be decided.
 
@@ -93,6 +96,6 @@ A new card is first asked once all of the day's new items are met, in the order 
 
 ## Functions
 
-`derive(events, settings, gaps) → state`, `gaps` being the words with a sentence to be typed into · `values(state, pack, settings, at) → values per modality` · `unknowns(values, pack) → per passage` · `candidates(state, pack, goals, settings) → ranked candidates` · `plan(state, unknowns, pack, eligible, goals, situation, settings, day) → today` · `next_passages(unknowns, pack, read, eligible, count) → the passages to read next` · `card_passages(cards, state, values, unknowns, pack, index, eligible) → a passage or none per card` · `review(memory, passed, at, settings) → memory`
+`derive(events, settings, gaps) → state`, `gaps` being the words with a sentence to be typed into · `values(state, pack, spellings, settings, at, modality) → values as counted, and unaided`, `spellings` being the one each word is taught in, and unaided the values with no reading printed, which decide where one is · `unknowns(values, pack) → per passage` · `candidates(state, pack, goals, settings) → ranked candidates` · `plan(state, unknowns, pack, eligible, goals, situation, settings, day) → today` · `next_passages(unknowns, pack, read, eligible, count) → the passages to read next` · `card_passages(cards, state, values, unknowns, pack, index, eligible) → a passage or none per card` · `review(memory, passed, at, settings) → memory`
 
 The simulator (012) uses a memory model different from the scheduler's, so tests don't check the scheduler against itself.

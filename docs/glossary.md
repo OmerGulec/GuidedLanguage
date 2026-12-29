@@ -16,6 +16,7 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Pick | A question answered by choosing one of a few choices, shown only when asked for. |
 | Kanji reading | A kanji with one of its readings, offered when a known word uses it. |
 | Facet | One side of an item: spelling, reading, meaning, audio, pitch. Declared per language and item kind. |
+| Other spelling | A spelling a word is asked in besides the one it was learned in, by a `spelling` card: 分かる for わかる, 観る for 見る. A word has one at most, in `content/ja/spellings.json`; where it is marked first, a word not met yet begins with it (004, `docs/words.md`). |
 | Spelling kind | The spelling of an occurrence: one specific kanji spelling, or kana. |
 | Card | A subject and a rung, identified as `subject/rung`. The subject is an item, an item in one spelling, or a pair of items for a contrast card. |
 | Ladder | The ordered rungs a goal gives an item kind (004). Each rung has a stable name. |
@@ -62,13 +63,13 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Standing | Where the Dictionary lists an item: held (Known ○), fading (△), missed when last asked (×) or coming (To come), by its value when the day ends (`docs/dictionary.md`). |
 | Last answers | An item's last ten answers to the cards every goal asks, wherever they were given (013). |
 | Re-teaching | Showing a suspended item's lesson again, then resuming its cards. |
-| Value | How well a card is held at an instant, from 0 to 1 (013). |
+| Value | How well a card is held at an instant, from 0 to 1 (013). Unaided, a word's value in a spelling with no reading printed over it. |
 | Unknowns | A passage's expected number of unknown items, per modality (013). |
 | Coverage | The share of the library a learner can read, shown as progress; derived from unknowns. |
 | Memory | What the scheduler knows about a card: stability, difficulty, phase, due and last review. |
 | Mastery | A card's stability: how long its memory lasts without review. |
 | New budget | New items per day, re-teaching included. Unlocked rungs get an equal allowance of their own. |
 | Pack | The read-only build of one language's library and items. |
-| Ranking | Each item's frequency and most common spelling, computed once from a pack. |
+| Ranking | Each item's frequency and the spelling it is taught in, computed once from a pack and the other spellings. |
 | Plan | What a learner does on one study day: lessons, reviews, re-teaching, new cards and passages. |
 | Settled | A grammar use in one passage when it is certain there: a rule leaves the form one use, or two models agree on the label. Never from a share (013). |

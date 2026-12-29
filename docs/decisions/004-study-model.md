@@ -7,6 +7,7 @@ Status: accepted
 | Item kind | Rungs in order, with stable names (presets that include them) |
 |---|---|
 | Word, set phrase | 1. `recognize`: spelling → {reading, meaning} (all) · 2. `gap`: meaning → the word, picked for a gap in a sentence (all; only a word with a gap question, `docs/words.md`) · 3. `listen`: audio in a sentence → meaning (Listener, Complete) · 4. `cloze`: type the word into a sentence (Complete; in every goal before a word is away for long, below) · 5. `pitch`: audio → pitch (Complete) |
+| A word's other spelling | `spelling`: spelling → its reading, and its meaning where that is narrower than the word's (all). On no ladder: nothing waits for it, and it waits only for the word to be well known (009) |
 | Kana | 1. `read`: kana → sound (all) · 2. `hear`: audio → kana (Listener, Complete) |
 | Grammar use | 1. `sentence`: sentence → meaning (all) · 2. `cloze`, typed (Complete) |
 | Formation | 1. `undo`: form → dictionary form (all) · 2. `build`: dictionary form → form, typed (Complete) |
@@ -22,6 +23,7 @@ Status: accepted
 **Prompts.**
 
 - Recognition shows the word alone, with a fresh real sentence on the back. Words that share a spelling with another word show a sentence on the front.
+- Another spelling of a word is asked before its page is seen, since a learner who knows わかる may read 分かる already. After the answer the page says how texts mostly write the word and what tells a narrower spelling apart: 観る is watching a film or a match, 見る any seeing.
 - From its meaning, a word is asked as a gap in a real sentence with its English, never as an English word alone: picked (`gap`) or typed (`cloze`).
 - Before a word is away for long it is typed into the sentence of its gap question, whatever the goal (013, `docs/typing.md`; 27 December 2026, by the owner: "the point was we check our understanding via producing"). Latin letters turn into kana as they are typed. Every device the app runs on can type, so no situation rules it out.
 - Where the learner picks, they answer in their head first: the choices stay hidden until asked for.
@@ -34,7 +36,11 @@ Status: accepted
 
 **Collisions.** Look-alikes are where knowing gets tested. Pairs come from shape (待/持), sound (期間/機関), meaning (暑い/熱い), grammar form (ている/てある) and the learner's own mistakes (a typed answer that is another known item). A new item is introduced next to the known items it most resembles. Once both items of a pair are known, a contrast card tests them together.
 
-**Spellings and readings.** A word is learned in its most common spelling and reading, counted in our library. Other spellings get their own card only when common enough to rank among the candidates (009); rare ones are labelled as variants. Other readings are shown and accepted.
+**Spellings and readings.** A word is learned in its most common spelling and reading, counted in our library, with one exception: a word mostly written in kana begins with its kanji where people write it so, unless the learner met it in kana already (29 December 2026, by the owner: "Kanji first"). Its kana counts through any card of the word (013), so beginning there saves a second card; the page says "Mostly written わかる". One other spelling a word gets a card of its own (`spelling`), chosen by hand (`docs/words.md`, Other spellings):
+- the kanji of a word learned in kana, rare ones too: "it is very useful to know the kanji of all the kana common ones, as old timey text very commonly uses the 'less common' variants too" (the owner, the same day). Left out are those nobody writes (米突 for メートル) and those that are more often another word (君 for きみ, read くん);
+- a spelling met 100 times or more in the library, of a word learned in another kanji (聴く beside 聞く).
+
+Any further ones are named on the word's page and get no card. Other readings are shown and accepted.
 
 **Senses.** Tracked per word. Set phrases are their own items. Cards per sense come once occurrences carry senses.
 

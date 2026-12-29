@@ -4,7 +4,7 @@ Status: accepted
 
 All ranking lives here.
 
-**Candidates.** Items not yet introduced, marked known or marked ignored; rungs that have just unlocked; contrast cards whose two items are both known. Kana come first and are the only candidates until all are introduced.
+**Candidates.** Items not yet introduced, marked known or marked ignored; other spellings of words well known; rungs that have just unlocked; contrast cards whose two items are both known. Kana come first and are the only candidates until all are introduced.
 
 **Rank.** Grammar is taught in the authored order (`content/ja/grammar/seed-order.txt`), which lists every item, each once its prerequisites are known, so that grammar is taught as a system and not as the library happens to use it; it comes before words in the day's queue, paced by the grammar cap. Words rank by frequency: the number of library passages containing its item, each source counting at most the source cap; a grammar use counts a passage by its highest probability there. Rank is frequency divided by the effort for its item kind. Ties break by id. A smarter ranking replaces this only after beating it in the simulator (012). (Changed 6 December 2026 by the owner: ranked by frequency, grammar moved with the library's makeup, ね third and the potential form eleventh once chats entered it. In the simulator the authored order costs about a tenth of the chats readable at days 30 and 60 and nothing by day 180.)
 
@@ -15,6 +15,11 @@ All ranking lives here.
 **Building blocks** (formations) take the rank of their highest-ranked dependent.
 
 **Filling the day.** Explanation steps and re-teaching first, then candidates in rank order. A new item takes a slot from the new budget; a rung that unlocked takes a slot from an equal allowance of its own, so a goal with more rungs adds cards without slowing the pace of new words. Grammar uses and formations share a grammar cap; kanji and kanji readings a kanji cap.
+
+**Other spellings** (29 December 2026, by the owner). A word's other spelling (004) is a candidate once a `recognize` card of the word has graduated, was right when last asked and has a stability of 21 days or more. It takes a slot of the new budget, two a day at most and never more than half the budget, after the words chosen with Learn this and ahead of the rest, so that it comes at a steady pace: ranked by its own frequency an old spelling (其れ) would wait behind thousands of new words. The order is the most used first, by the mean of its place in our library and in 4,000 old novels and essays, since our library holds nothing old. As for any second card, the word is not due that day and has rested the set spacing.
+- Tested in use: once 19 of the first 20 are read right at first sight, the cards teach nothing and go (`api.overview` counts them).
+
+**Latin letters.** A word written in Latin letters (ＰＣ, YouTube) counts as known (013) and is never a candidate.
 
 **Overdue reviews** beyond the review cap: cards of the most frequent items first.
 
