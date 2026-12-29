@@ -2,9 +2,9 @@
 
 What `docs/words.md` (**Making the content ahead of time**) says of a batch, for five batches at once, as words 2,001 to 5,000 were made on 27 December 2026. The scripts in `../../2026-12-26/lean/` do the work (`material.py`, `build.py`, `readings.py`); these cut it up for agents who work side by side, hide known faulty questions among the new, and put the answers back.
 
-Needed: the app's pack in `data/packs/ja/`, JMdict in `data/sources/`, and `uv sync`. Run from `server/`, with `PYTHONUTF8=1` on Windows, as `uv run python ../docs/brainstorm/2026-12-27/word-run/NAME.py`. What only the run needs goes to `data/dev/`, which git doesn't keep.
+Needed: the app's pack in `data/packs/ja/`, JMdict in `data/sources/`, and `uv sync`. Run from `server/`, with `PYTHONUTF8=1` on Windows, as `uv run python ../docs/brainstorm/2026-12-27/word-run/NAME.py`. What only the run needs goes to `data/dev/`, which git doesn't keep. Everything that reads one batch only (`build.py` without `keep`, `draw.py`) can run for the five side by side.
 
-An agent is told: "The repository is at PATH. Follow docs/brainstorm/2026-12-27/word-run/TASK.md in it." and then the names the task asks for. Start those of one kind together, since they share the start of what they read.
+An agent is told: "The repository is at PATH. Follow docs/brainstorm/2026-12-27/word-run/TASK.md in it." and then the names the task asks for. Start those of one kind together, since they share the start of what they read. On Windows without bash, as on the stick, tell them besides to use Read and Grep, to give every path in full, and to run Python as `F:\Tools\uv\uv.exe run --no-sync python`.
 
 1. **The words.** Raise `LISTED` in `material.py`, then `material.py list` and `nextwords.py`, which writes the words without a page and says why others wait. One agent follows `slippery.md`; append what it names to `slippery.tsv`.
    For the words of a study list instead of the commonest, write a file of ids, one a line with the word after a tab, as `n5-to-n3.tsv` and `n2.tsv` here. Leave `LISTED` as it is, and give the file last to `nextwords.py` and to `material.py cut`.

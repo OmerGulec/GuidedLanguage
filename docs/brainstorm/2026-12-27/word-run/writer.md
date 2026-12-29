@@ -8,10 +8,11 @@ Write the words of each part, all of them in their order, with a card for each k
 
 What the last thousands taught us:
 - Put every gap question through all four tests of fair.md before you write it down; two judges will. What came back lately, half of it a wrong word that falls out by itself, half an odd sentence:
-  - A wrong word that can't stand there even without the English, for its grammar (当時の子はそんなことしないよ: a past time with a present; 今の私には得意です, which takes は; 本気 with に, which takes で) or its sense (ようやく謎が増えました; 水は凍らないよ; なんで涙って甘いの). Say each wrong word aloud in the sentence: somebody must be able to mean it.
+  - A wrong word that can't stand there even without the English, for its grammar (当時の子はそんなことしないよ: a past time with a present; 今の私には得意です, which takes は; 本気 with に, which takes で) or its sense (ようやく謎が増えました; 予定どおりに中止した; 月の中心に立った; この自動車の大きな秘密). Say each wrong word aloud in the sentence: somebody must be able to mean it.
   - A sentence that uses the word as nobody says it (美しさを保存する, 蚊に噛まれる, 勝つと賭けた, この決定は最終的だ), so that the learner takes away a wrong pair.
-  - English that isn't what the line says, or that nobody would say ("I can't feel anything against me" for 何の感触もない, "for that time" for その間), or that only the lines around it explain.
-  - A set phrase (いい加減にしろ, 天を仰ぐ, ひょっとすると), a piece in kana that says the English (パン屋, bakery), a kanji of the word standing beside the gap (会社の社員).
+  - English that isn't what the line says, or that nobody would say ("I can't feel anything against me" for 何の感触もない, "for that time" for その間), or that only the lines around it explain ("them" and "that" with nothing to point to).
+  - A sentence whose thing isn't quite the page's (the bell of a school beside 鐘, a temple's bell; "cup" for 茶碗), or that says what the page says nobody does today.
+  - A set phrase (いい加減にしろ, 天を仰ぐ, ひょっとすると), a piece in kana that says the English (パン屋, bakery; この頃, these days), the only choice that isn't of the others' kind (建て beside 以上, 以下, 未満), a kanji of the word standing beside the gap (会社の社員).
   - A wrong word that could stand after all (一応 beside 一通り, 進める beside 試みる, 誠実 beside 忠実): two near words are the best wrong choices only where the English rules one out.
 - These words are rarer, so the sentences listed are fewer and more alike. The checkers' commonest fault was a sentence shown and one asked that are nearly the same (じっくり考える twice; 父の墓参り, 祖父の墓参り). Where no two differ, `asked` is null.
 - A hook gives the kanji the reading it has in this word (勤める is つとめる, not きん; the 化 of お化け is ば, not け), and a wrong word's meaning is the one it has beside this word, short, with no Latin name or chemical symbol that makes it stand out.
@@ -20,8 +21,9 @@ What the last thousands taught us:
 - Every word in kanji gets three wrong_readings of your own by the brief's rule; the right one must not be the one most like the others, and each ends in the kana written with the kanji.
 - Many of these words have few sentences. With one line, or two that are alike, the word has its page, `shown` 1 and "asked": null.
 - A word that is right only in some uses says so in `means`, in a few words: カー "car (in names of cars: スポーツカー)", 大戦 "world war (mostly 第二次世界大戦)", ボーイ "waiter, bellboy (not 'boy')". So does one that names a thing of the past (電報, ワープロ). A learner must not come away saying it where nobody would.
+- A word that is stiff, written or old-fashioned beside an everyday one says so at the end of its hook: "Stiff: in speech 使い道 (つかいみち)." Not in `means`: that is shown among three wrong meanings, where the only one with such a remark is the right one. Many words of the N2 lists are such.
 - One kanji can be two words: a wrong reading is never the other one (綿 めん and わた, 管 くだ and かん, 札 さつ and ふだ); `means` and `shown` are those of the reading listed.
-- Look whether the sentences read the word as it is listed: a word whose sentences all have another reading or another word (市場 listed as しじょう, but いちば in every line) gets "left_out": "why" beside its other fields.
+- Look whether the sentences read the word as it is listed: a word whose sentences all have another reading or another word (市場 listed as しじょう, but いちば in every line) gets "left_out": "why" beside its other fields. So does one that stands in its sentences only inside longer words (酸化, in 二酸化炭素 alone). Where most but not all lines are another word's, write the page and say so in your reply.
 - In a hook every word in kanji has its reading after it in kana.
 
 Then, from server, run for your parts: uv run python ../docs/brainstorm/2026-12-27/word-run/part.py words-26 1 2
