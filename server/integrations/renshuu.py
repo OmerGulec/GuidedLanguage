@@ -340,12 +340,15 @@ def mend(users: Path, email: str, dump: Path, words: Iterable[Word], now: dateti
     account = account_by_email(db, email)
     if account is None:
         sys.exit(f"no account has {email}")
+    renshuu_words = read_words_dump(dump)
+    if not renshuu_words:
+        sys.exit(f"no words from Renshuu in {dump}, so there is nothing to go by")
     copy = users.with_name(f"{users.stem}-before-mending-{now:%Y%m%d-%H%M%S}{users.suffix}")
     with closing(sqlite3.connect(copy)) as kept:
         db.backup(kept)
 
     held = [event for _, event in history(db, account)]
-    events = refiled(read_words_dump(dump), {word.id: word for word in words}, held, now)
+    events = refiled(renshuu_words, {word.id: word for word in words}, held, now)
     append(db, account, events, now)
     moved = sum(isinstance(event.payload, Retracted) for event in events)
     return f"copied to {copy.name}; {moved} answers put right"
