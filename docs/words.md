@@ -315,15 +315,15 @@ What to paste into a chat on `F:\Projects`, on the account that runs it. By the 
 
 **What a learner meets:**
 - A known word counts in its other spellings while its reading is printed over it.
-- A word mostly written in kana, not met yet, begins with its kanji: the page is headed 分かる and says "Mostly written わかる". It is asked its reading and its meaning, as any word in kanji.
-- A word met in kana already, or learned in another kanji (聴く beside 聞く), gets a card for the other spelling once it is well known, two a day at most: "You know this word in another spelling. How is it read here?" Where the spelling says less than the word, its meaning is asked too, and the page says what tells them apart.
+- A word mostly written in kana, not met yet, begins with its kanji: the page is headed 分かる and says "Mostly written わかる". It is asked its reading and its meaning, as any word in kanji. A word that came with the learner from another app stays in kana, asked there or not.
+- A word met in kana already, or learned in another kanji (聴く beside 聞く), gets a card for the other spelling once it is well known, two a day at most: "You know this word in another spelling. How is it read here?" Where the spelling says less than the word, its meaning is asked too, and the page says what tells them apart. Until it is asked, the word's page leaves it out. A spelling the learner didn't get in a text is asked in the reviews from that day.
 - Words in Latin letters (YouTube) count as known.
 
 **The content** is `content/ja/spellings.json`, read when the server starts, so it needs no pack: a word's id and spelling, its reading, three wrong ones, whether the word begins with it (`first`), where it says less than the word its meaning, three wrong ones and the line that tells it apart (`narrower`), and a sentence to meet it in. It stands in the order the cards come, the most used first.
 
 **Making a batch**, in `docs/brainstorm/2026-12-28/spellings/` by `spellings.py`, whose head says how: `chosen.tsv` lists the spellings with how often each stands in our library and in how many of 4,000 old works; `cut` gives a writer the word, its real readings and sentences in that spelling (`brief.md`); `ask` puts the questions without their answers to a checker, who answers them blind, strikes out what gives itself away and then reads the rest (`check.md`); `keep` writes the content. A wrong reading is a word the learner knows by sound, since the right one is: beside かかる, うかる and あずかる, わかる has to be read from its kanji.
 
-**The first 106** (29 December): every spelling met 100 times or more in the library whose word is among the 6,500 commonest and which isn't more often another word. 77 words now begin with it, 29 are asked in it later; 16 say less than their word. All 122 questions were answered blind as meant; five wrong readings that no one would take for a word, or that all looked alike, and four entries were mended. 未だ is asked as いまだ, not まだ: two in three of ours are 未だに. 明かり begins its word, whose commonest spelling in our library, 灯, is nearly always the name of a girl in a novel.
+**The first 106** (29 December): every spelling met 100 times or more in the library whose word is among the 6,500 commonest and which isn't more often another word. 76 words now begin with it, 30 are asked in it later; 16 say less than their word. All 122 questions were answered blind as meant; five wrong readings that no one would take for a word, or that all looked alike, and four entries were mended. 未だ is asked as いまだ, not まだ: two in three of ours are 未だに. 明かり begins its word, whose commonest spelling in our library, 灯, is nearly always the name of a girl in a novel.
 
 **Simulated for 300 days** as built (one regular learner, 10 new a day, nothing known at the start), what they could read of the library at the end and the reviews of the last 30 days:
 
@@ -336,7 +336,7 @@ What to paste into a chat on `F:\Projects`, on the account that runs it. By the 
 
 The cards open no more texts, since a printed reading does that already. They are for reading without it: with none printed 28% of the stories open a third, against 11% without the cards. Beginning with the kanji costs nothing that shows: 2,707 words met against 2,738.
 
-**An account filled from Renshuu before 26 December** has kana words filed in kanji (更に for さらに), from answers given in kana. `uv run python -m integrations.renshuu mend EMAIL`, from `server/`, copies the database beside itself, adds those answers in kana and takes the misfiled ones back; every event is kept, and so is what was answered here in that spelling. The kanji then comes as any other spelling does.
+**An account filled from Renshuu before 26 December** has kana words filed in kanji (更に for さらに), from answers given in kana. `uv run python -m integrations.renshuu mend EMAIL`, from `server/`, copies the database beside itself and moves those answers to the kana, a day with a wrong one staying a miss; every event is kept, and so is what was answered here in that spelling. The kanji then comes as any other spelling does.
 
 **Next:** the kanji of the other kana words with a page, some 460, sorted by hand first: left out are those nobody writes and those that are more often another word.
 

@@ -39,6 +39,9 @@ export type Item = WordItem | GrammarItem;
 /** What a list of the Dictionary holds: everything, all that was learned, or one standing. */
 export type Show = 'all' | 'learned' | Standing;
 
+/** The spelling of a word marked known elsewhere than where it stands in a text. */
+export const NOT_TOLD = '';
+
 export const SIGNED_OUT = 'signed out';
 export type SignedOut = typeof SIGNED_OUT;
 

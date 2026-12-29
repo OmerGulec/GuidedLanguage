@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	import { dictionaryItem, recordAll, type Item, type Payload } from '../../api/client';
+	import { dictionaryItem, NOT_TOLD, recordAll, type Item, type Payload } from '../../api/client';
 	import { back } from '../../ui/back';
 	import Band from '../../ui/Band.svelte';
 	import Content from '../../ui/Content.svelte';
@@ -68,7 +68,7 @@
 
 	function know(): Promise<void> {
 		return say(
-			[{ kind: 'marked', item: id, status: 'known', reason: 'hand' }],
+			[{ kind: 'marked', item: id, status: 'known', reason: 'hand', spelling: NOT_TOLD }],
 			'Marked as known.'
 		);
 	}

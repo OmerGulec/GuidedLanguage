@@ -18,8 +18,10 @@ Each event has an id made by the client (duplicates are ignored), a server seque
 | Chosen(item, passage) | Learn this, on a word not met yet (009). |
 | Exercised(passage, kind, passed, answer) | Dictation or a passage question. |
 | Missed(item, passage, surface, context, spelling) | "I didn't get this word here." |
-| Marked(item, status, reason) | Known, ignored or unknown; by hand, placement or import, or in Lessons in place of reading the lesson (014). |
+| Marked(item, status, reason, spelling) | Known, ignored or unknown; by hand, placement or import, or in Lessons in place of reading the lesson (014). |
 | Retracted(event) | Undo. |
+
+LookedUp, Missed and Marked say which spelling they are of; a spelling that is not told, in older events and in marks made outside a text, is kept apart from kana: such a miss or look-up is of every first card of the item, such a mark of the word's most common spelling.
 
 An import emits Introduced and Reviewed events for the cards it maps; reviews of cards outside the current goals are kept but unused. Settings, accounts and corrections to the shared pipeline are plain rows, not events.
 
@@ -38,7 +40,7 @@ One versioned input: scheduler (FSRS via py-fsrs) parameters and version, retent
 - A credited grammar item's card begins anew once its lesson has come up here (014; 27 December 2026, by the owner): earlier answers, here or in another app, stay in the events and no longer schedule it. Kept, one pass minutes after the lesson counted as recall over all the time since: a point passed three times in autumn 2024 would have come back after 702 days. A lesson skipped with I know this marks the item known as of that moment, by hand.
 - Marked unknown undoes an earlier mark; reviews are kept, and an item never introduced returns to the candidates.
 - LookedUp makes due the next study day the first rung of the item the entry shows, in the spelling it stands in, and nothing else: a tap on 分かる does not bring back わかる. In kana it is the kana card, or where the word has none, its first cards. A spelling without a card brings none (29 December 2026, by the owner). A look-up of a form with several taught uses shows them and brings none due; a look-up of an item not yet introduced changes nothing, so a learner never shies away from looking up.
-- Missed counts as a failed review of the item's first rung, so the item is re-taught: the learner has said they did not know it, which a look-up does not say. In another spelling than those it is asked in, it is a failed first answer to that spelling's `spelling` card, whichever spelling it is, and the word is left alone.
+- Missed counts as a failed review of the item's first rung, so the item is re-taught: the learner has said they did not know it, which a look-up does not say. In another spelling than those it is asked in, it is a failed first answer to that spelling's `spelling` card, whichever spelling it is, and the word is left alone. That card is practice from the first, among the reviews, and takes no new thing's place.
 - A failed exercise makes its clue items' first rungs due the next study day. An exercise answered by picking, reading and a passed exercise change nothing.
 - I know this, on a word not met yet, is Marked known by hand, checked within the doubtful period (014).
 - After the set number of lapses since it was last re-taught, a card is suspended. Re-teaching resumes it with its memory kept and makes it due.
@@ -61,7 +63,7 @@ Unknowns are computed per modality, at the next study-day boundary.
 - Counted items are words, set phrases and grammar uses. Kana, kanji, kanji readings, formations and systems have no occurrences. Occurrences inside a pattern's span count only through the pattern.
 - A word occurrence takes the highest value among its relevant cards. Reading: the `recognize` or `spelling` card for its spelling; for a kana spelling, any card that links sound and meaning (`recognize` in any spelling, `listen`). Listening: its `listen` card. With no such card its value is 0.
 - A kanji spelling whose reading is printed over it is worth what the word in kana is, or its own card where that is more (29 December 2026, by the owner; before it, わかる known left 分かる unknown wherever it stood). The learner's setting says which are printed: with readings over words not known yet, those of a spelling worth 0 by its own cards; with readings over every word, all; with none, none, and then each spelling counts by itself.
-- A mark (Marked known) holds for the spelling the word is taught in and for kana. Its other spellings count as those of any known word do.
+- A mark (Marked known) holds for the spelling it was made in and for kana, and its check asks that spelling. Its other spellings count as those of any known word do.
 - A grammar occurrence takes Σ P(use) × the value of that use's `sentence` card (006).
 - Ignored items, nuance items, names, numbers and words in Latin letters have value 1. A name counts as known because the reader shows it as a name, with its reading, wherever it appears (5 December 2026, the owner); a number is known as it stands, and a word in Latin letters (YouTube) has nothing to be read (29 December 2026, by the owner).
 - A passage's unknowns are Σ (1 − value) over its distinct items: a word once per spelling kind, a form once at its lowest value.

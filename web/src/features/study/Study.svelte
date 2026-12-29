@@ -4,6 +4,7 @@
 
 	import {
 		nextStep,
+		NOT_TOLD,
 		record,
 		SIGNED_OUT,
 		type Next,
@@ -247,7 +248,8 @@
 								kind: 'marked',
 								item: step.item.id,
 								status: 'known',
-								reason: 'lesson'
+								reason: 'lesson',
+								spelling: NOT_TOLD
 							})}>I know this</Key
 					>
 				{/if}
