@@ -7,7 +7,7 @@ are told, `imabi.tsv` the pages of Imabi for each group, and `check-citations.py
 
 Every point of four published lists (jlptsensei, read from its copy on gyanmirai.com; jepang.org; Bunpro's grammar library; a count of past exams on Bunpro's forum) was counted in the library, first by regular
 expression, then by token rules like the build's (`count-rules.py`). The measure is hits in 10,000 sentences, the mean of four kinds of text that each count the same: chats, visual novels, SCP stories, talk at
-work and manga. Tatoeba is left out. In is 1.0 or more, or 1.5 in the chats alone. N1 stops where 80% of its use is reached; the share is to be measured again once the rules are in.
+work and manga. Tatoeba is left out. In is 1.0 or more, or 1.5 in the chats alone. N1 stops where 80% of its use is reached (measured again below).
 
 Out: what an older lesson teaches, what is a word (`docs/words.md`), and what is rarer. The N2 of news and reports (にわたって, をめぐって, に基づいて, に際して, を問わず) is rare because the library has no such texts,
 not because the language lacks it.
@@ -40,10 +40,25 @@ An older note that a new lesson takes over is cut down to a line, or taken out, 
 
 Not followed: と思われる is vocabulary (006); ことから, てたまるか, ものを, はめになる, のもとで, にして and the N2 of reports stay under the line.
 
+## How much the lessons cover
+
+Measured on 29 December with the final rules, over all novels, SCP stories and talk at work and every fourth chat, by the same measure as above. What the lists have and no lesson teaches was counted by regular expression, and by hand where
+that takes in too much. Words are left out on both sides.
+
+| | The new lessons | Older lessons | No lesson | Covered |
+|---|---|---|---|---|
+| N1 | 136 | 3 | 33 | 80% by the new ones, 81% in all |
+| N2 | 217 | 151 | 30 | 88% of what the older ones left, 92% in all |
+
+The numbers are hits in 10,000 sentences, added up over the points. The four lessons on no list (である, the stem that joins, ず, やがる) aren't in them. Give or take three points, since the last column of points is counted roughly. Five
+points make 42% of the N1: すら, とはいえ, となると, なりに, ながらも.
+
+The most used without a lesson: にて (3.6, a note in `de.place`), か何か (3.2, its parts say it), ところに and ところを (2.6, notes in `ta-tokoro`), 〜思いをする (2.1), に伴って (1.7), に従って (1.5, a note in `ni-tsurete`), 限りだ (1.3, a note in
+`kagiri`), だの〜だの (1.2), を兼ねて (1.0), のもとで (1.0). The next ten N1 lessons would add about six points to the 81%, and after them come a hundred points with less than 0.7 each.
+
 ## The rules
 
-`rules-draft.tsv` holds a first rule for every item, good enough to count with. Before a group's rules go into `content/ja/grammar/rules.tsv`, look at the hits (`count-rules.py rules-draft.tsv ID`) and write the
-sentences that must and mustn't be found into `checks.tsv`. Known to be wrong in them:
+The rules in use are in `content/ja/grammar/rules.tsv`, held by the sentences in `checks.tsv`. `rules-draft.tsv` is the first draft that the list was counted with, kept for that alone. It was wrong in these. The rules in use still have two of them, `stem-joining` and 思わぬ:
 
 - `gatai` is named by its reading, since UniDic files にくい and がたい under one lemma. It still takes ありがたい where the analyser cuts it in two.
 - `stem-joining` takes a stammer (し、してもらって) and nouns that look like stems (答え、).

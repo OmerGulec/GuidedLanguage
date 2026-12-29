@@ -136,7 +136,7 @@ There isn't always a comma, and you may not hear a pause either. If 初めて co
 ## Notes
 
 1. The kanji is 初, "first". People sometimes write 始, the one in 始める, but that's counted as a mistake here. In kana it's てはじめて.
-2. In books you'll meet てこそ for something that's true in general: みんなで話してこそ、いい考えが出る, it's only when everybody talks that good ideas come up. You can say 話して初めて there. For something that happened to you once, like finding a shop closed, it has to be て初めて.
+2. てこそ, for what's true in general, has its own lesson later.
 3. In the examples, "missed my watch" is "noticed that I'd lost my watch". 気付く is 気づく with one more kanji.
 
 ## Further reading
