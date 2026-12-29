@@ -5,7 +5,7 @@ From `server/`, with this file's path:
 folder BATCH: words.md for the writer, who follows brief.md and writes written.json;
 `... spellings.py ask BATCH` names what a script can fault there, and writes what a checker who
 follows check.md reads: questions.md, without its answers, and review.md;
-`... spellings.py keep` takes in every batch's corrections.json and writes content/ja/spellings.json,
+`... spellings.py keep` takes in every batch's corrections and writes content/ja/spellings.json,
 the most used first, and the kanji cards that were missing."""
 
 import collections

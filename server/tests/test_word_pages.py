@@ -9,7 +9,17 @@ from pydantic import ValidationError
 
 from api.library import word_page_view
 from api.study import CardStep, DoneStep, MeetingStep, PageStep, picks
-from api.word_pages import Gap, Kanji, MixedUp, OtherWord, SeenIn, WordPage, WordPages
+from api.word_pages import (
+    Gap,
+    Kanji,
+    MixedUp,
+    Narrower,
+    OtherWord,
+    SeenIn,
+    Spelling,
+    WordPage,
+    WordPages,
+)
 from api.word_pages import read_word_pages as read
 from core.cards import Card
 from core.settings import Settings
@@ -75,6 +85,8 @@ def test_every_page_written_can_be_shown_whole() -> None:
         # A word with a reading to ask is asked it.
         assert page.word == page.reading or page.wrong_readings
         assert page.wrong_meanings
+    for other in pages.spellings.values():
+        assert set(KANJI.findall(other.spelling)) <= pages.kanji.keys()
 
 
 def test_a_word_in_kanji_is_picked_by_reading_and_meaning_and_one_in_kana_by_meaning() -> None:
@@ -87,6 +99,32 @@ def test_a_word_in_kanji_is_picked_by_reading_and_meaning_and_one_in_kana_by_mea
     assert asks(None) == ["meaning"]
     # The page says nothing of how another spelling is read, so the learner marks that card.
     assert asks("確忍") == []
+
+
+def another(narrower: Narrower | None = None) -> Spelling:
+    return Spelling(
+        id="w:1205900",
+        spelling="確忍",
+        reading="かくにん",
+        first=False,
+        wrong_readings=["かくしん"],
+        narrower=narrower,
+        passage=None,
+    )
+
+
+def test_another_spelling_is_asked_for_its_reading_and_for_a_meaning_of_its_own() -> None:
+    narrower = Narrower(means="checking twice", wrong_meanings=["checking once"], apart="Twice.")
+    page = WordPage.model_validate(written())
+
+    def right(rung: str, other: Spelling, page: WordPage | None = page) -> list[str]:
+        return [pick.right for pick in picks(Card((other.id,), "確忍", rung), page, other)]
+
+    assert right("spelling", another()) == ["かくにん"]
+    assert right("spelling", another(narrower)) == ["かくにん", "checking twice"]
+    # A word that begins with it is asked its meaning too, where a page says what that is.
+    assert right("recognize", another()) == ["かくにん", "checking, making sure"]
+    assert right("recognize", another(), page=None) == []
 
 
 @pytest.fixture

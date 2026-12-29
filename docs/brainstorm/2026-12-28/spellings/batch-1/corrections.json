@@ -1,0 +1,9 @@
+{
+  "kanji": {},
+  "spellings": [
+    {"spelling": "あり得る", "fault": "there is no word ありとる, and とる is no sound of 得", "wrong": ["ありすぎる", "ありふれる", "ありあまる"]},
+    {"spelling": "回転寿司", "fault": "there is no うんてんずし, and うん is no sound of 回", "wrong": ["かいせんずし", "えどまえずし", "いなりずし"]},
+    {"spelling": "未だ", "fault": "all three wrong readings are only a noun with だ, so いまだ alone is a word; and nothing says that いまだ is not simply まだ", "wrong": ["ただ", "あいだ", "はなはだ"], "narrower": {"means": "even now, as yet", "wrong": ["already, long ago", "soon, before long", "again, once more"], "apart": "未だ is formal, and mostly for what has not happened even now. まだ is the everyday word for still and not yet."}},
+    {"spelling": "固い", "fault": "not always true: 固い is also written of hard things, such as bread or ground", "narrower": {"means": "firm (of a knot, a promise)", "wrong": ["loose (of a knot)", "broken (of a promise)", "heavy (of a load)"], "apart": "固い is mostly for what holds firm: a promise, a knot, a friendship. 硬い is for hard material: stone, metal, bone."}}
+  ]
+}
