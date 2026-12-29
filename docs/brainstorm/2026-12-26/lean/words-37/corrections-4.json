@@ -1,0 +1,11 @@
+{"words": [
+{"id": "w:1200750", "word": "改める", "fault": "a wrong meaning was right too", "wrong_meanings": ["to make, to cook", "to protect, to keep to", "to give up"]},
+{"id": "w:1205220", "word": "拡張", "fault": "a wrong meaning was right too", "wrong_meanings": ["repair", "closing down", "construction"]},
+{"id": "w:1381760", "word": "青白い", "fault": "the longest word of its gap was the answer", "wrong": ["黄色い", "暗い", "熱い"], "wrong_means": {"黄色い": "yellow", "暗い": "dark, gloomy", "熱い": "hot"}, "wrong_meanings": ["red, crimson", "dark, gloomy", "hot"]},
+{"id": "w:1611440", "word": "ふもと", "fault": "the longest word of its gap was the answer", "wrong": ["頂上", "向こう", "てっぺん"], "wrong_means": {"頂上": "top, summit", "向こう": "the other side, beyond", "てっぺん": "top, summit"}, "wrong_meanings": ["top, summit", "the other side, beyond", "east side"]},
+{"id": "w:1397580", "word": "組み立てる", "fault": "the longest word of its gap was the answer", "wrong": ["壊す", "直す", "取り替える"], "wrong_means": {"壊す": "to break", "直す": "to repair", "取り替える": "to exchange, to swap (for another)"}, "wrong_meanings": ["to break", "to repair", "to run, to operate"]},
+{"id": "w:1511950", "word": "編む", "fault": "a wrong meaning was right too", "wrong_meanings": ["to sew", "to cut", "to tie"]},
+{"id": "w:1363760", "word": "真似る", "fault": "the longest word of its gap was the answer", "wrong": ["嫌う", "守る", "言いふらす"], "wrong_means": {"嫌う": "to hate, dislike", "守る": "to protect, to keep", "言いふらす": "to spread (e.g. a rumor), to circulate"}, "wrong_meanings": ["to hate, to dislike", "to protect, to keep", "to laugh (at)"]},
+{"id": "w:1005970", "word": "じゃんけん", "fault": "the longest word of its gap was the answer", "wrong": ["くじ", "あみだくじ", "話し合い"], "wrong_means": {"くじ": "lottery, lot", "あみだくじ": "ghostleg lottery, ladder lottery", "話し合い": "discussion; talks"}, "wrong_meanings": ["lottery, lot", "voting, ballot", "discussion, talk"]},
+{"id": "w:1349440", "word": "承る", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to accept (an order, an offer), to take"}
+]}

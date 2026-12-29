@@ -133,7 +133,7 @@
    "くいつく"
   ],
   "wrong_meanings": [
-   "to remember",
+   "to forget",
    "to find",
    "to decide"
   ],
@@ -506,7 +506,7 @@
      "why": null
     },
     {
-     "form": "いつか",
+     "form": "あっさり",
      "why": null
     }
    ]
@@ -855,7 +855,7 @@
    "answer": "相変わらず",
    "others": [
     {
-     "form": "とても",
+     "form": "思ったより",
      "why": null
     },
     {
@@ -1766,7 +1766,7 @@
      "why": null
     },
     {
-     "form": "遅れる",
+     "form": "寝過ごす",
      "why": null
     },
     {
@@ -1889,7 +1889,7 @@
      "why": null
     },
     {
-     "form": "毎日",
+     "form": "ゆっくり",
      "why": null
     },
     {
@@ -2583,7 +2583,7 @@
   "word": "かわいそう",
   "reading": "かわいそう",
   "accent": 4,
-  "means": "poor, pitiable",
+  "means": "pitiful, poor (of someone one feels sorry for)",
   "hook": "A wet kitten in the rain: かわいい, yes, but above all かわいそう, poor thing.",
   "passage": "4c7085f113025f82",
   "wrong_readings": [],
@@ -2938,7 +2938,7 @@
      "why": null
     },
     {
-     "form": "下",
+     "form": "反対側",
      "why": null
     },
     {
@@ -3238,7 +3238,7 @@
      "why": null
     },
     {
-     "form": "売れる",
+     "form": "間に合う",
      "why": null
     },
     {
@@ -3361,7 +3361,7 @@
   "wrong_meanings": [
    "to read",
    "to write",
-   "to send, to take, see home"
+   "to send"
   ],
   "mixed": [
    {
@@ -4077,7 +4077,7 @@
   "wrong_meanings": [
    "to throw, to hurl",
    "to point, turn towards",
-   "to hit, to guess right"
+   "to hide"
   ],
   "mixed": [],
   "gap": {
@@ -4548,7 +4548,7 @@
   "wrong_meanings": [
    "to run",
    "to laugh, to smile",
-   "to cry, to shed tears"
+   "to sleep"
   ],
   "mixed": [],
   "gap": {
@@ -4788,7 +4788,7 @@
   ],
   "wrong_meanings": [
    "to come off",
-   "to drop, to lose",
+   "to paint",
    "to wash, to cleanse"
   ],
   "mixed": [
@@ -4840,7 +4840,7 @@
    "さちい"
   ],
   "wrong_meanings": [
-   "happy",
+   "sadly",
    "in the end, after all",
    "yesterday"
   ],
@@ -6374,7 +6374,7 @@
      "why": null
     },
     {
-     "form": "狭い",
+     "form": "みすぼらしい",
      "why": null
     }
    ]
@@ -6927,7 +6927,7 @@
      "why": null
     },
     {
-     "form": "ある",
+     "form": "くだらない",
      "why": null
     }
    ]
@@ -7044,8 +7044,8 @@
    "くろ"
   ],
   "wrong_meanings": [
-   "black",
-   "green",
+   "white",
+   "purple",
    "brown, light brown"
   ],
   "mixed": [],
@@ -7473,7 +7473,7 @@
   "word": "まくる",
   "reading": "まくる",
   "accent": null,
-  "means": "to turn up, to roll up",
+  "means": "to roll up, to turn up (one's sleeves)",
   "hook": "Sleeves up to the elbows, then into the dishes: 袖をまくる (そでをまくる).",
   "passage": "fd76501b9f1e1aea",
   "wrong_readings": [],
@@ -7638,7 +7638,7 @@
      "why": null
     },
     {
-     "form": "窓",
+     "form": "ベランダ",
      "why": null
     },
     {
@@ -7889,7 +7889,7 @@
      "why": null
     },
     {
-     "form": "今朝",
+     "form": "おととい",
      "why": null
     }
    ]
@@ -8104,7 +8104,7 @@
   "passage": "339ea763d676cd36",
   "wrong_readings": [],
   "wrong_meanings": [
-   "completely",
+   "slowly",
    "properly",
    "alone, by oneself"
   ],
@@ -8230,7 +8230,7 @@
      "why": null
     },
     {
-     "form": "頼む",
+     "form": "言い返す",
      "why": null
     }
    ]

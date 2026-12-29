@@ -1,0 +1,5 @@
+{"words": [
+{"id": "w:1552390", "word": "さすが", "fault": "the longest word of its gap was the answer", "wrong": ["残念", "おおげさ", "意外"], "forms": ["残念", "おおげさ", "意外"], "wrong_means": {"残念": "too bad, a shame", "おおげさ": "exaggerated, overdone", "意外": "unexpected, surprising"}, "wrong_meanings": ["surely not!", "at least", "suddenly"]},
+{"id": "w:1006950", "word": "そもそも", "fault": "the longest word of its gap was the answer", "wrong": ["まだ", "もう", "あいにく"], "forms": ["まだ", "もう", "あいにく"], "wrong_means": {"まだ": "still, not yet", "もう": "already, now, any more", "あいにく": "unfortunately, sorry, but ..."}, "wrong_meanings": ["it's about time", "for now", "at last"]},
+{"id": "w:1598980", "word": "とりあえず", "fault": "the longest word of its gap was the answer", "wrong": ["とにかく", "ずっと", "いつまでも"], "forms": ["とにかく", "ずっと", "いつまでも"], "wrong_means": {"とにかく": "anyway, in any case", "ずっと": "all the time, much, far", "いつまでも": "forever"}, "wrong_meanings": ["in the end", "just in case", "without fail"]}
+]}

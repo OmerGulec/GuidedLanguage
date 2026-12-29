@@ -206,7 +206,7 @@
      "why": null
     },
     {
-     "form": "寂しい",
+     "form": "腹立たしい",
      "why": null
     }
    ]
@@ -748,7 +748,7 @@
    "answer": "そのうち",
    "others": [
     {
-     "form": "今夜",
+     "form": "ついでに",
      "why": null
     },
     {
@@ -1139,7 +1139,7 @@
   "wrong_meanings": [
    "doctor, physician",
    "singer",
-   "painter, artist"
+   "farmer"
   ],
   "mixed": [],
   "gap": {
@@ -1405,7 +1405,7 @@
   "wrong_meanings": [
    "young, youthful",
    "beautiful",
-   "poor, needy"
+   "cheap"
   ],
   "mixed": [],
   "gap": {
@@ -2202,7 +2202,7 @@
      "why": null
     },
     {
-     "form": "恋人",
+     "form": "裏切り者",
      "why": null
     }
    ]
@@ -2262,7 +2262,7 @@
    "とじる"
   ],
   "wrong_meanings": [
-   "to go through, to pass",
+   "to float",
    "to change",
    "to go on, continue"
   ],
@@ -2799,7 +2799,7 @@
    "さける"
   ],
   "wrong_meanings": [
-   "to split up, to branch",
+   "to hide",
    "to use, to spend",
    "to count, to enumerate"
   ],
@@ -2862,7 +2862,7 @@
      "why": null
     },
     {
-     "form": "料理",
+     "form": "人付き合い",
      "why": null
     },
     {
@@ -3098,7 +3098,7 @@
   "word": "げ",
   "reading": "げ",
   "accent": 1,
-  "means": "looking, seeming (as in \"sad-looking\")",
+  "means": "-looking, seeming (as in \"sad-looking\")",
   "hook": "げ is 気 (け), an air: 悲しげ (かなしげ), with a sad air about you.",
   "passage": "ae4aef494eae00ab",
   "wrong_readings": [],
@@ -3136,7 +3136,7 @@
      "why": null
     },
     {
-     "form": "花",
+     "form": "どんぐり",
      "why": null
     },
     {
@@ -3550,7 +3550,7 @@
      "why": null
     },
     {
-     "form": "独特",
+     "form": "ばっちり",
      "why": null
     }
    ]
@@ -3930,7 +3930,7 @@
   ],
   "wrong_meanings": [
    "in front, before, ago",
-   "inside, among",
+   "the middle",
    "next to, next door"
   ],
   "mixed": [],
@@ -4187,7 +4187,7 @@
    "かこむ"
   ],
   "wrong_meanings": [
-   "to include",
+   "to hide, to conceal",
    "to make, to cook",
    "to take out, to hand in"
   ],
@@ -4234,7 +4234,7 @@
    "けす"
   ],
   "wrong_meanings": [
-   "to go over, to cross",
+   "to stop",
    "to return, to come home",
    "to run away, to flee"
   ],
@@ -4548,7 +4548,7 @@
      "why": null
     },
     {
-     "form": "鍋",
+     "form": "コロッケ",
      "why": null
     },
     {
@@ -4709,7 +4709,7 @@
    "けんじ"
   ],
   "wrong_meanings": [
-   "the scene; the site",
+   "the capital",
    "season, time of year",
    "sea, ocean"
   ],
@@ -4912,7 +4912,7 @@
    "はやす"
   ],
   "wrong_meanings": [
-   "to increase, to grow in number",
+   "to cut down",
    "to air, to dry",
    "to show"
   ],
@@ -5567,7 +5567,7 @@
    "ほぐす"
   ],
   "wrong_meanings": [
-   "to move away, to be apart",
+   "to lean on",
    "to take down, to bring down",
    "to protect, to keep"
   ],
@@ -6002,7 +6002,7 @@
    "answer": "なおさら",
    "others": [
     {
-     "form": "少し",
+     "form": "いくらか",
      "why": null
     },
     {
@@ -6086,7 +6086,7 @@
      "why": null
     },
     {
-     "form": "服",
+     "form": "ランドセル",
      "why": null
     }
    ]
@@ -6193,7 +6193,7 @@
    "かよす"
   ],
   "wrong_meanings": [
-   "to go through, to pass",
+   "to turn back",
    "to wait",
    "to help, to assist"
   ],
@@ -6412,7 +6412,7 @@
      "why": null
     },
     {
-     "form": "まだ",
+     "form": "ほどほどに",
      "why": null
     },
     {

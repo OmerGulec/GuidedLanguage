@@ -654,7 +654,7 @@
   "word": "数",
   "reading": "すう",
   "accent": 1,
-  "means": "number of (after a noun); several (before one)",
+  "means": "several (before a noun); number of (after one)",
   "hook": "数える (かぞえる) is to count. Tacked onto a noun it's すう: 学生数 (がくせいすう), how many students.",
   "passage": "227d8c05581fd406",
   "wrong_readings": [
@@ -1876,7 +1876,7 @@
      "why": null
     },
     {
-     "form": "弟",
+     "form": "お年寄り",
      "why": null
     }
    ]
@@ -1983,7 +1983,7 @@
    "わな"
   ],
   "wrong_meanings": [
-   "punishment, penalty",
+   "reward, prize",
    "lie, fib",
    "failure, mistake"
   ],
@@ -2243,7 +2243,7 @@
    "さいりょ"
   ],
   "wrong_meanings": [
-   "documents; data",
+   "tools",
    "seasoning, flavoring",
    "vegetable"
   ],
@@ -3155,7 +3155,7 @@
      "why": null
     },
     {
-     "form": "毎日",
+     "form": "ゆっくり",
      "why": null
     }
    ]
@@ -3646,7 +3646,7 @@
    "answer": "目立つ",
    "others": [
     {
-     "form": "痛む",
+     "form": "薄くなる",
      "why": null
     },
     {
@@ -3971,7 +3971,7 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "to break, to destroy",
-   "to change, to alter",
+   "to hide",
    "to look for"
   ],
   "mixed": [],
@@ -4022,7 +4022,7 @@
   "word": "鳴く",
   "reading": "なく",
   "accent": 0,
-  "means": "to call, sing, meow (of an animal)",
+  "means": "to chirp, to meow (of a bird or an animal)",
   "hook": "口 a mouth beside 鳥 a bird: that's the sound. 鳴く (なく).",
   "passage": "b5f0aa0214fdacbb",
   "wrong_readings": [
@@ -4097,7 +4097,7 @@
   "passage": "6342f219e1fdcb46",
   "wrong_readings": [],
   "wrong_meanings": [
-   "letter, note",
+   "envelope",
    "diary, journal",
    "map, atlas"
   ],
@@ -4774,7 +4774,7 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "to be connected",
-   "to protect, to keep",
+   "to cut",
    "to change, to alter"
   ],
   "mixed": [
@@ -4824,7 +4824,7 @@
   "wrong_meanings": [
    "road, street, way",
    "lesson, class",
-   "plan, project"
+   "bridge"
   ],
   "mixed": [],
   "gap": null
@@ -5057,7 +5057,7 @@
   ],
   "wrong_meanings": [
    "sweet, too soft, too easy on",
-   "sour, acid",
+   "salty",
    "weak, thin"
   ],
   "mixed": [
@@ -5180,7 +5180,7 @@
   "word": "今更",
   "reading": "いまさら",
   "accent": 0,
-  "means": "now, when it's too late",
+  "means": "now that it's too late, after all this time",
   "hook": "今 (いま) now, 更 (さら) yet again: now, of all times? 今更 (いまさら)!",
   "passage": "7255b661b3b38abe",
   "wrong_readings": [

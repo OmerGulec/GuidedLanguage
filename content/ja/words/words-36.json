@@ -180,7 +180,7 @@
    "けんぞく"
   ],
   "wrong_meanings": [
-   "prediction, forecast",
+   "invention",
    "worry, concern",
    "hope, expectation"
   ],
@@ -3139,7 +3139,7 @@
      "why": null
     },
     {
-     "form": "自信",
+     "form": "思いやり",
      "why": null
     },
     {
@@ -3240,7 +3240,7 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "here",
-   "outside",
+   "nearby",
    "home, house"
   ],
   "mixed": [],
@@ -3565,7 +3565,7 @@
   ],
   "wrong_meanings": [
    "of course, certainly",
-   "as I thought, after all",
+   "little by little",
    "probably, maybe"
   ],
   "mixed": [
@@ -3881,7 +3881,7 @@
    "answer": "ろうそく",
    "others": [
     {
-     "form": "明かり",
+     "form": "たいまつ",
      "why": null
     },
     {
@@ -4436,7 +4436,7 @@
   "word": "芯",
   "reading": "しん",
   "accent": 1,
-  "means": "lead (of a pencil); core",
+  "means": "core; pencil lead",
   "hook": "心 (しん), heart, under a tuft of grass: 芯 (しん), the heart of a pencil, a candle or an apple.",
   "passage": "9d1ff4fc58a6200a",
   "wrong_readings": [
@@ -5491,9 +5491,9 @@
    "しょけ"
   ],
   "wrong_meanings": [
-   "absorption",
-   "processing, dealing with",
-   "consumption"
+   "breathing",
+   "storage",
+   "memory"
   ],
   "mixed": [
    {
@@ -5704,7 +5704,7 @@
   "word": "系統",
   "reading": "けいとう",
   "accent": 0,
-  "means": "type, style; system",
+  "means": "system; type, style",
   "hook": "伝統 (でんとう), tradition, shares the 統: 系統 (けいとう), the line a thing belongs to, its type.",
   "passage": "82f427558ec85318",
   "wrong_readings": [
@@ -5902,7 +5902,7 @@
   "passage": "6b7664d42433db24",
   "wrong_readings": [],
   "wrong_meanings": [
-   "rubber",
+   "jam",
    "(hard) candy, toffee",
    "medicine"
   ],
@@ -6795,7 +6795,7 @@
    "ひょじゅ"
   ],
   "wrong_meanings": [
-   "average",
+   "old-fashioned",
    "biggest, greatest",
    "special, particular"
   ],
@@ -7044,7 +7044,7 @@
    "answer": "締め切り",
    "others": [
     {
-     "form": "会議",
+     "form": "打ち合わせ",
      "why": null
     },
     {
@@ -7120,7 +7120,7 @@
    "answer": "めまい",
    "others": [
     {
-     "form": "頭痛",
+     "form": "鼻づまり",
      "why": null
     },
     {
@@ -7801,7 +7801,7 @@
      "why": null
     },
     {
-     "form": "涙",
+     "form": "しゃっくり",
      "why": null
     },
     {

@@ -1,0 +1,14 @@
+{"words": [
+{"id": "w:1355910", "word": "場面", "fault": "a wrong meaning was right too", "wrong_meanings": ["title", "photograph, photo", "program (e.g. TV)"]},
+{"id": "w:1479640", "word": "半端", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "incomplete, neither one thing nor the other; odd"},
+{"id": "w:1184360", "word": "くだらない", "fault": "the longest word of its gap was the answer", "wrong": ["素晴らしい", "面白い", "珍しい"], "wrong_means": {"素晴らしい": "wonderful, splendid", "面白い": "interesting, funny", "珍しい": "rare, unusual"}, "wrong_meanings": ["difficult, hard", "interesting, funny", "rare, unusual"]},
+{"id": "w:1192750", "word": "科学者", "fault": "the longest word of its gap was the answer", "wrong": ["医者", "弁護士", "作家"], "wrong_means": {"医者": "doctor, physician", "弁護士": "lawyer", "作家": "author; writer; novelist"}, "wrong_meanings": ["doctor, physician", "singer", "author, writer"]},
+{"id": "w:1317650", "word": "自己紹介", "fault": "the longest word of its gap was the answer", "wrong": ["挨拶", "ラジオ体操", "説明"], "wrong_means": {"挨拶": "greeting", "ラジオ体操": "radio calisthenics", "説明": "explanation"}, "wrong_meanings": ["greeting", "presentation", "explanation, exposition"]},
+{"id": "w:1158450", "word": "維持", "fault": "a wrong meaning was right too", "wrong_meanings": ["destruction", "restoration, recovery", "sale"]},
+{"id": "w:1217110", "word": "がん", "fault": "the longest word of its gap was the answer", "wrong": ["肺炎", "事故", "やけど"], "wrong_means": {"肺炎": "pneumonia", "事故": "accident", "やけど": "burn, scald"}, "wrong_meanings": ["pneumonia", "accident, incident", "war"]},
+{"id": "w:1453790", "word": "導入", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "bringing in, introduction (of a system, a machine)"},
+{"id": "w:1151580", "word": "いたずら", "fault": "the longest word of its gap was the answer", "wrong": ["約束", "質問", "プレゼント"], "wrong_means": {"約束": "promise, plans to meet", "質問": "question, inquiry", "プレゼント": "present, gift"}, "wrong_meanings": ["promise, plans to meet", "question, inquiry", "greeting, short speech"]},
+{"id": "w:1290390", "word": "混雑", "fault": "a wrong meaning was right too", "wrong_meanings": ["silence", "traffic jam", "dryness, aridity"]},
+{"id": "w:1206820", "word": "学習", "fault": "a wrong meaning was right too", "wrong_meanings": ["translation", "lesson, class", "memory"]},
+{"id": "w:1266350", "word": "呼び出す", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to summon, to call someone out"}
+]}

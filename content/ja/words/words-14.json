@@ -15,7 +15,7 @@
   "wrong_meanings": [
    "to grow something, stretch something out",
    "to bend, to curve",
-   "to spread (out)"
+   "to sink"
   ],
   "mixed": [
    {
@@ -510,7 +510,7 @@
      "why": null
     },
     {
-     "form": "本当は",
+     "form": "それどころか",
      "why": null
     }
    ]
@@ -668,7 +668,7 @@
   ],
   "wrong_meanings": [
    "to go round, turn by itself",
-   "to put, to leave (somewhere)",
+   "to stop",
    "to pull"
   ],
   "mixed": [
@@ -1759,7 +1759,7 @@
      "why": null
     },
     {
-     "form": "毎日",
+     "form": "あわてて",
      "why": null
     }
    ]
@@ -2012,7 +2012,7 @@
    "しかる"
   ],
   "wrong_meanings": [
-   "to refuse, to reject",
+   "to praise",
    "to be silent, to say nothing",
    "to return, to come home"
   ],
@@ -2185,7 +2185,7 @@
    "しんたい"
   ],
   "wrong_meanings": [
-   "all, everything",
+   "half",
    "example, instance",
    "joke, jest"
   ],
@@ -2397,7 +2397,7 @@
    "つけいれる"
   ],
   "wrong_meanings": [
-   "to receive, get",
+   "to send back",
    "to forget, to forget about",
    "to prevent"
   ],
@@ -2424,7 +2424,7 @@
      "why": null
     },
     {
-     "form": "防ぐ",
+     "form": "言いふらす",
      "why": null
     }
    ]
@@ -2484,7 +2484,7 @@
    "けいだい"
   ],
   "wrong_meanings": [
-   "friend, companion",
+   "classmate",
    "parent and child",
    "lover, sweetheart"
   ],
@@ -2540,7 +2540,7 @@
      "why": null
     },
     {
-     "form": "靴",
+     "form": "セーター",
      "why": null
     }
    ]
@@ -2712,7 +2712,7 @@
   "passage": "9c698a9bff58b92f",
   "wrong_readings": [],
   "wrong_meanings": [
-   "once in a while",
+   "every day",
    "finally, at last",
    "immediately, right away"
   ],
@@ -2739,7 +2739,7 @@
      "why": null
     },
     {
-     "form": "すぐに",
+     "form": "ようやく",
      "why": null
     }
    ]
@@ -2767,7 +2767,7 @@
    "answer": "でかい",
    "others": [
     {
-     "form": "古い",
+     "form": "めずらしい",
      "why": null
     },
     {
@@ -3269,7 +3269,7 @@
    "あんてい"
   ],
   "wrong_meanings": [
-   "limit, the furthest one can go",
+   "free of charge",
    "latest, newest",
    "popular; popularity"
   ],
@@ -4105,7 +4105,7 @@
      "why": null
     },
     {
-     "form": "もう",
+     "form": "それほど",
      "why": null
     }
    ]
@@ -4329,7 +4329,7 @@
      "why": null
     },
     {
-     "form": "隠す",
+     "form": "言いふらす",
      "why": null
     }
    ]
@@ -4433,7 +4433,7 @@
      "why": null
     },
     {
-     "form": "才能",
+     "form": "思いやり",
      "why": null
     },
     {
@@ -4910,7 +4910,7 @@
   "word": "濃い",
   "reading": "こい",
   "accent": 1,
-  "means": "deep (colour), dark",
+  "means": "dark, strong (of a colour, a taste)",
   "hook": "恋 (こい), love, sounds the same: both are deep. Coffee can be 濃い (こい) too, strong.",
   "passage": "010edfea4f074fc5",
   "wrong_readings": [
@@ -5433,7 +5433,7 @@
    "しく"
   ],
   "wrong_meanings": [
-   "to put on, wear on the body",
+   "to wash",
    "to take off, to undress",
    "to buy, to purchase"
   ],
@@ -5750,7 +5750,7 @@
      "why": null
     },
     {
-     "form": "短い",
+     "form": "騒がしい",
      "why": null
     }
    ]
@@ -6117,7 +6117,7 @@
      "why": null
     },
     {
-     "form": "うどん",
+     "form": "たこ焼き",
      "why": null
     }
    ]
@@ -6778,7 +6778,7 @@
   "passage": "c213f5c1697e2c6f",
   "wrong_readings": [],
   "wrong_meanings": [
-   "excited, looking forward",
+   "sleepy",
    "irritated",
    "relaxed, taking it easy"
   ],
@@ -6896,7 +6896,7 @@
   "word": "進める",
   "reading": "すすめる",
   "accent": 0,
-  "means": "to advance, to move forward",
+  "means": "to move something forward, to advance it",
   "hook": "進む (すすむ) is go forward; 進める (すすめる) is make it go forward. すすめ! is Forward!",
   "passage": "3a016c7c352b85bb",
   "wrong_readings": [
@@ -7298,7 +7298,7 @@
      "why": null
     },
     {
-     "form": "明日",
+     "form": "たまには",
      "why": null
     },
     {
@@ -7395,7 +7395,7 @@
      "why": null
     },
     {
-     "form": "反対",
+     "form": "うんざり",
      "why": null
     }
    ]
@@ -7594,7 +7594,7 @@
      "why": null
     },
     {
-     "form": "話す",
+     "form": "打ち明ける",
      "why": null
     },
     {
@@ -7687,7 +7687,7 @@
      "why": null
     },
     {
-     "form": "早く",
+     "form": "いつもどおり",
      "why": null
     },
     {
@@ -7981,7 +7981,7 @@
      "why": null
     },
     {
-     "form": "危険",
+     "form": "無意味",
      "why": null
     }
    ]
@@ -8017,7 +8017,7 @@
      "why": null
     },
     {
-     "form": "また",
+     "form": "そろそろ",
      "why": null
     }
    ]

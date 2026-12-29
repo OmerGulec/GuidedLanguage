@@ -1,0 +1,9 @@
+{"words": [
+{"id": "w:1153890", "word": "安心", "fault": "a wrong meaning was right too", "wrong_meanings": ["tiredness", "worry", "tension, nerves"]},
+{"id": "w:1190860", "word": "おかしい", "fault": "the longest word of its gap was the answer", "wrong": ["面白い", "足りない", "正しい"], "wrong_means": {"面白い": "interesting, enjoyable", "足りない": "insufficient, not enough", "正しい": "right, correct"}, "wrong_meanings": ["interesting, enjoyable", "scary, scared", "right, correct"]},
+{"id": "w:1533000", "word": "めちゃくちゃ", "fault": "the longest word of its gap was the answer", "wrong": ["ちょっと", "たぶん", "それなりに"], "wrong_means": {"ちょっと": "a little, a moment", "たぶん": "probably, likely", "それなりに": "in its own way, fairly"}, "wrong_meanings": ["a little, a moment", "probably, maybe", "still, not yet"]},
+{"id": "w:1158870", "word": "違い", "fault": "a wrong meaning was right too", "wrong_meanings": ["choice", "meaning, significance", "answer, reply"]},
+{"id": "w:1531940", "word": "命", "fault": "a wrong meaning was right too", "wrong_meanings": ["health", "daily life", "heart, mind"]},
+{"id": "w:1431850", "word": "珍しい", "fault": "a wrong meaning was right too", "wrong_meanings": ["cheap", "difficult, hard", "beautiful"]},
+{"id": "w:1457200", "word": "届く", "fault": "a wrong meaning was right too", "wrong_meanings": ["to send", "to get lost", "to open"]}
+]}

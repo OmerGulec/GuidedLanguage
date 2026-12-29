@@ -1,0 +1,10 @@
+{"words": [
+{"id": "w:1538330", "word": "わけ", "fault": "the longest word of its gap was the answer", "wrong": ["タイミング", "気持ち", "状況"], "forms": ["タイミング", "気持ち", "状況"], "wrong_means": {"タイミング": "timing", "気持ち": "feeling", "状況": "situation"}, "wrong_meanings": ["method, way", "feeling", "state of affairs"]},
+{"id": "w:2083100", "word": "日", "fault": "a wrong meaning was right too", "wrong_meanings": ["year", "month", "week"]},
+{"id": "w:1363540", "word": "まさか", "fault": "the longest word of its gap was the answer", "wrong": ["また", "すぐ", "たまたま"], "forms": ["また", "すぐ", "たまたま"], "wrong_means": {"また": "again, also", "すぐ": "immediately, at once", "たまたま": "by chance, by accident"}, "wrong_meanings": ["again, also", "immediately, at once", "today, this day"]},
+{"id": "w:1600260", "word": "残す", "fault": "a wrong meaning was right too", "wrong_meanings": ["to throw away", "to protect, to keep", "to think, to feel"]},
+{"id": "w:2028980", "word": "で", "fault": "a wrong meaning was right too", "wrong_meanings": ["but, however", "for example, for instance", "or else"]},
+{"id": "w:1556730", "word": "冷たい", "fault": "a wrong meaning was right too", "wrong_meanings": ["hot", "warm", "sweet"]},
+{"id": "w:1313850", "word": "事故", "fault": "a wrong meaning was right too", "wrong_meanings": ["crime", "fire, conflagration", "illness, disease"]},
+{"id": "w:1008030", "word": "つい", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "without meaning to; just (now, recently)"}
+]}

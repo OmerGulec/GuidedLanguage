@@ -1,0 +1,13 @@
+{"words": [
+{"id": "w:1008290", "word": "てっきり", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "feeling sure (but wrongly), surely"},
+{"id": "w:1294890", "word": "採用", "fault": "a wrong meaning was right too", "wrong_meanings": ["training", "inviting", "firing (from a job)"]},
+{"id": "w:1561840", "word": "論文", "fault": "its meaning, cut to its first part among the choices, said something else; a wrong meaning was right too", "means": "academic paper, thesis", "wrong_meanings": ["novel", "letter", "dictionary"]},
+{"id": "w:1007790", "word": "ちょくちょく", "fault": "a wrong meaning was right too", "wrong_meanings": ["always", "never", "still"]},
+{"id": "w:1535340", "word": "目覚まし", "fault": "the longest word of its gap was the answer", "wrong": ["電話", "鍵", "エアコン"], "wrong_means": {"電話": "telephone", "鍵": "key, lock", "エアコン": "air conditioner"}, "wrong_meanings": ["telephone", "key, lock", "music"]},
+{"id": "w:1223650", "word": "起き上がる", "fault": "a wrong meaning was right too", "wrong_meanings": ["to lie down", "to walk", "to talk"]},
+{"id": "w:1952740", "word": "振る舞い", "fault": "the longest word of its gap was the answer", "wrong": ["性格", "言葉", "思い込み"], "wrong_means": {"性格": "character, nature", "言葉": "words", "思い込み": "wrong impression, subjective impression"}, "wrong_meanings": ["character, nature", "words", "lie"]},
+{"id": "w:1297300", "word": "作り出す", "fault": "the longest word of its gap was the answer", "wrong": ["思い出す", "作り直す", "聞き取る"], "wrong_means": {"思い出す": "to remember, to recall", "作り直す": "to remake", "聞き取る": "to catch (someone's words), to make out"}, "wrong_meanings": ["to remember, to recall", "to remake", "to enjoy"]},
+{"id": "w:1100810", "word": "パート", "fault": "a wrong meaning was right too", "wrong_meanings": ["holiday, vacation", "overtime", "full-time employee"]},
+{"id": "w:1365870", "word": "かろうじて", "fault": "the longest word of its gap was the answer", "wrong": ["ついに", "すんなり", "みごとに"], "wrong_means": {"ついに": "at last; finally", "すんなり": "smoothly; without trouble", "みごとに": "splendidly"}, "wrong_meanings": ["at last; finally", "smoothly; without trouble", "probably"]},
+{"id": "w:1003500", "word": "キラキラ", "fault": "a wrong meaning was right too", "wrong_meanings": ["dusty", "teary", "entranced; spellbound"]}
+]}

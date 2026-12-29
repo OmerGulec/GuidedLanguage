@@ -1,0 +1,12 @@
+{"words": [
+{"id": "w:1588330", "word": "映す", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to show on a screen; to reflect (in water, a mirror)"},
+{"id": "w:1421440", "word": "地平線", "fault": "the longest word of its gap was the answer", "wrong": ["山小屋", "雲", "電線"], "wrong_means": {"山小屋": "mountain hut (esp. one that offers lodging to climbers and hikers), mountain cottage", "雲": "cloud", "電線": "electric line, electric cable"}, "wrong_meanings": ["roof", "cloud", "electric line, electric cable"]},
+{"id": "w:1589110", "word": "押し入れ", "fault": "the longest word of its gap was the answer", "wrong": ["居間", "屋根裏", "台所"], "wrong_means": {"居間": "living room", "屋根裏": "attic, loft", "台所": "kitchen"}, "wrong_meanings": ["living room, sitting room", "corridor, hallway", "kitchen"]},
+{"id": "w:1474860", "word": "泊める", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to put someone up, to give a bed for the night"},
+{"id": "w:1489320", "word": "票", "fault": "a wrong meaning was right too", "wrong_meanings": ["candidate", "prize, award", "chapter, section"]},
+{"id": "w:1565300", "word": "唸る", "fault": "a wrong meaning was right too", "wrong_meanings": ["to chew", "to run", "to walk"]},
+{"id": "w:1597120", "word": "例え", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "figure of speech, comparison; example"},
+{"id": "w:1270550", "word": "お釣り", "fault": "the longest word of its gap was the answer", "wrong": ["注文", "プレゼント", "切符"], "wrong_means": {"注文": "order", "プレゼント": "present, gift", "切符": "ticket"}, "wrong_meanings": ["order", "price, cost", "ticket"]},
+{"id": "w:1127900", "word": "マスコミ", "fault": "the longest word of its gap was the answer", "wrong": ["若者", "スポンサー", "宗教"], "wrong_means": {"若者": "young people", "スポンサー": "sponsor", "宗教": "religion"}, "wrong_meanings": ["young people", "companies", "religion"]},
+{"id": "w:1556740", "word": "冷ます", "fault": "a wrong meaning was right too", "wrong_meanings": ["to freeze", "to spill, to drop", "to leave (uneaten)"]}
+]}

@@ -362,7 +362,7 @@
    "かいせき"
   ],
   "wrong_meanings": [
-   "explanation",
+   "discovery",
    "report, information",
    "judgment, judgement"
   ],
@@ -831,7 +831,7 @@
   "wrong_meanings": [
    "probably, maybe",
    "if I remember rightly",
-   "just, exactly"
+   "however"
   ],
   "mixed": [],
   "gap": {
@@ -1734,7 +1734,7 @@
    "answer": "前もって",
    "others": [
     {
-     "form": "今度",
+     "form": "あらためて",
      "why": null
     },
     {
@@ -2073,7 +2073,7 @@
    "もんみょう"
   ],
   "wrong_meanings": [
-   "culture",
+   "religion",
    "medical science",
    "technology, skill"
   ],
@@ -3222,7 +3222,7 @@
    "ぜつもう"
   ],
   "wrong_meanings": [
-   "despair",
+   "surprise",
    "anger, rage",
    "anxiety, uneasiness"
   ],
@@ -3416,7 +3416,7 @@
   "word": "めくる",
   "reading": "めくる",
   "accent": null,
-  "means": "to turn (a page), to leaf through",
+  "means": "to turn a page, to leaf through",
   "hook": "めくる ends like くるくる, round and round: over goes the page, and the next, and the next.",
   "passage": "4b5f0d9367ff0855",
   "wrong_readings": [],
@@ -3441,7 +3441,7 @@
      "why": null
     },
     {
-     "form": "読む",
+     "form": "書き写す",
      "why": null
     }
    ]
@@ -4378,7 +4378,7 @@
   "word": "売り場",
   "reading": "うりば",
   "accent": 0,
-  "means": "counter, department (in a shop)",
+  "means": "sales counter, department (in a shop)",
   "hook": "売る (うる) is sell, 場 (ば) is the place in 場所 (ばしょ): the place where they sell it.",
   "passage": "a3a268ede0f7e190",
   "wrong_readings": [
@@ -4424,7 +4424,7 @@
      "why": null
     },
     {
-     "form": "袋",
+     "form": "ごみ箱",
      "why": null
     },
     {
@@ -5542,7 +5542,7 @@
    "だいおう"
   ],
   "wrong_meanings": [
-   "princess",
+   "goddess",
    "president (of a country)",
    "prime minister"
   ],
@@ -5685,7 +5685,7 @@
      "why": null
     },
     {
-     "form": "甘い",
+     "form": "酸っぱい",
      "why": null
     }
    ]
@@ -5883,7 +5883,7 @@
   ],
   "wrong_meanings": [
    "stairs, stairway",
-   "mountain, hill",
+   "bridge",
    "roof"
   ],
   "mixed": [],

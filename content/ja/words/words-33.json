@@ -4,7 +4,7 @@
   "word": "映す",
   "reading": "うつす",
   "accent": 2,
-  "means": "to show (on a screen); to reflect (in water, a mirror)",
+  "means": "to show on a screen; to reflect (in water, a mirror)",
   "hook": "A film, 映画 (えいが), is pictures thrown on a screen: 映す (うつす).",
   "passage": "f925f15264fae879",
   "wrong_readings": [
@@ -1740,7 +1740,7 @@
    "answer": "地平線",
    "others": [
     {
-     "form": "屋根",
+     "form": "山小屋",
      "why": null
     },
     {
@@ -2432,7 +2432,7 @@
      "why": null
     },
     {
-     "form": "廊下",
+     "form": "屋根裏",
      "why": null
     },
     {
@@ -2620,7 +2620,7 @@
   "word": "泊める",
   "reading": "とめる",
   "accent": 0,
-  "means": "to put (someone) up, to give a bed for the night",
+  "means": "to put someone up, to give a bed for the night",
   "hook": "It's late, stop (止める, とめる) them leaving and 泊める (とめる) them: a bed for the night.",
   "passage": "322be7c30827d9c4",
   "wrong_readings": [
@@ -2735,7 +2735,7 @@
    "じょう"
   ],
   "wrong_meanings": [
-   "ticket, coupon",
+   "candidate",
    "prize, award",
    "chapter, section"
   ],
@@ -2756,7 +2756,7 @@
    "かじる"
   ],
   "wrong_meanings": [
-   "to bark, to howl",
+   "to chew",
    "to run",
    "to walk"
   ],
@@ -3526,7 +3526,7 @@
   "word": "例え",
   "reading": "たとえ",
   "accent": 0,
-  "means": "comparison (to explain something); example",
+  "means": "figure of speech, comparison; example",
   "hook": "例えば (たとえば) is 'for example'. Drop the ば and you have the comparison itself: 例え (たとえ).",
   "passage": "f4c7ca08693d8d52",
   "wrong_readings": [
@@ -5107,7 +5107,7 @@
      "why": null
     },
     {
-     "form": "値段",
+     "form": "プレゼント",
      "why": null
     },
     {
@@ -5888,7 +5888,7 @@
      "why": null
     },
     {
-     "form": "企業",
+     "form": "スポンサー",
      "why": null
     },
     {
@@ -6133,7 +6133,7 @@
    "つます"
   ],
   "wrong_meanings": [
-   "to cool down, get cold",
+   "to freeze",
    "to spill, to drop",
    "to leave (uneaten)"
   ],

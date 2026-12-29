@@ -68,7 +68,7 @@
    "answer": "おしゃべり",
    "others": [
     {
-     "form": "食事",
+     "form": "かくれんぼ",
      "why": null
     },
     {
@@ -329,7 +329,7 @@
    "てにはまる"
   ],
   "wrong_meanings": [
-   "to get hold of",
+   "to get lost",
    "to sell well",
    "to be useful"
   ],
@@ -472,7 +472,7 @@
      "why": null
     },
     {
-     "form": "毎晩",
+     "form": "しぶしぶ",
      "why": null
     }
    ]
@@ -570,7 +570,7 @@
   "word": "お手伝い",
   "reading": "おてつだい",
   "accent": null,
-  "means": "maid, helper",
+  "means": "helper, maid",
   "hook": "手伝う (てつだう) is to help; an お手伝い (おてつだい) does it for a living.",
   "passage": "478d362e8b10ca5f",
   "wrong_readings": [
@@ -595,7 +595,7 @@
      "why": null
     },
     {
-     "form": "秘書",
+     "form": "アルバイト",
      "why": null
     },
     {
@@ -655,7 +655,7 @@
    "やかい"
   ],
   "wrong_meanings": [
-   "worry",
+   "luxury",
    "the best, great",
    "calm, mild"
   ],
@@ -1435,7 +1435,7 @@
   "word": "飛び出す",
   "reading": "とびだす",
   "accent": 3,
-  "means": "to run out, to jump out",
+  "means": "to jump out, to run out",
   "hook": "飛ぶ (とぶ), to fly, and 出す (だす), out: the ball goes into the road, and the child flies out after it.",
   "passage": "bd7ebadbee40a8f5",
   "wrong_readings": [
@@ -1932,7 +1932,7 @@
    "answer": "ともかく",
    "others": [
     {
-     "form": "また",
+     "form": "たまには",
      "why": null
     },
     {
@@ -2446,7 +2446,7 @@
      "why": null
     },
     {
-     "form": "店",
+     "form": "研究室",
      "why": null
     }
    ]
@@ -3425,7 +3425,7 @@
   ],
   "wrong_meanings": [
    "to get torn",
-   "to smash; to wreck",
+   "to keep",
    "to forget, to forget about"
   ],
   "mixed": [
@@ -3489,7 +3489,7 @@
      "why": null
     },
     {
-     "form": "箱",
+     "form": "手荷物",
      "why": null
     },
     {
@@ -3742,7 +3742,7 @@
      "why": null
     },
     {
-     "form": "魚",
+     "form": "宇宙人",
      "why": null
     },
     {
@@ -4508,7 +4508,7 @@
      "why": null
     },
     {
-     "form": "また",
+     "form": "久しぶりに",
      "why": null
     },
     {
@@ -4805,7 +4805,7 @@
      "why": null
     },
     {
-     "form": "大使",
+     "form": "総理大臣",
      "why": null
     }
    ]
@@ -5308,7 +5308,7 @@
   "passage": "a29505ad500aa293",
   "wrong_readings": [],
   "wrong_meanings": [
-   "at last; finally",
+   "every day",
    "suddenly, sudden",
    "again, also"
   ],
@@ -5341,7 +5341,7 @@
      "why": null
     },
     {
-     "form": "また",
+     "form": "しぶしぶ",
      "why": null
     }
    ]
@@ -5652,7 +5652,7 @@
   "word": "欠かす",
   "reading": "かかす",
   "accent": 0,
-  "means": "to miss (doing); to do without",
+  "means": "to do without, to miss (doing)",
   "hook": "欠席 (けっせき) is to be missing from class; 欠かす (かかす) is to let a thing go missing from your day.",
   "passage": "5032b31a48186e0d",
   "wrong_readings": [
@@ -5710,7 +5710,7 @@
   "wrong_meanings": [
    "convenience",
    "mood",
-   "fortune, luck"
+   "price"
   ],
   "mixed": [
    {
@@ -5925,7 +5925,7 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "I, me",
-   "she, her",
+   "you",
    "everyone"
   ],
   "mixed": [],
@@ -6415,7 +6415,7 @@
    "answer": "組み合わせ",
    "others": [
     {
-     "form": "習慣",
+     "form": "思いつき",
      "why": null
     },
     {
@@ -7154,7 +7154,7 @@
    "じごう"
   ],
   "wrong_meanings": [
-   "business; venture",
+   "government",
    "university, college",
    "factory, plant"
   ],

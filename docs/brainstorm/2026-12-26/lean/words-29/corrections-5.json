@@ -1,0 +1,12 @@
+{"words": [
+{"id": "w:2856318", "word": "治す", "fault": "a wrong meaning was right too", "wrong_meanings": ["to make worse", "to prevent", "to find"]},
+{"id": "w:1283220", "word": "高まる", "fault": "a wrong meaning was right too", "wrong_meanings": ["to lower", "to abate, to weaken", "to disappear, to go out (of a light)"]},
+{"id": "w:1498260", "word": "侮辱", "fault": "a wrong meaning was right too", "wrong_meanings": ["gratitude, thanks", "boasting", "criticism, judgement"]},
+{"id": "w:1326880", "word": "取り入れる", "fault": "the longest word of its gap was the answer", "wrong": ["求める", "聞き流す", "忘れる"], "wrong_means": {"求める": "to ask for; to seek", "聞き流す": "to pay no attention to (while listening), to take no notice of", "忘れる": "to forget, to forget about"}, "wrong_meanings": ["to ask for; to seek", "to doubt, to distrust", "to forget, to forget about"]},
+{"id": "w:1633690", "word": "段", "fault": "a wrong meaning was right too", "wrong_meanings": ["wall", "floor; storey", "metre (unit of length)"]},
+{"id": "w:1011060", "word": "ふらふら", "fault": "a wrong meaning was right too", "wrong_meanings": ["cheerful, lively", "steady; firm", "easy; relaxed"]},
+{"id": "w:1012470", "word": "めっきり", "fault": "the longest word of its gap was the answer", "wrong": ["少し", "急に", "いくらか"], "wrong_means": {"少し": "a little, a bit", "急に": "suddenly", "いくらか": "some, (a) little"}, "wrong_meanings": ["a little, a bit", "suddenly", "finally, at last"]},
+{"id": "w:1226610", "word": "かえって", "fault": "the longest word of its gap was the answer", "wrong": ["本当に", "とても", "それなりに"], "wrong_means": {"本当に": "really, truly", "とても": "very", "それなりに": "in its own way, fairly"}, "wrong_meanings": ["really, truly", "very", "a little, a bit"]},
+{"id": "w:2657130", "word": "とどまる", "fault": "the longest word of its gap was the answer", "wrong": ["戻る", "引っ越す", "逃げる"], "wrong_means": {"戻る": "to go back, return", "引っ越す": "to move (house)", "逃げる": "to run away, to flee"}, "wrong_meanings": ["to go back, return", "to move (to another place)", "to run away, to flee"]},
+{"id": "w:1611230", "word": "葉っぱ", "fault": "a wrong meaning was right too", "wrong_meanings": ["root", "vegetable", "bamboo"]}
+]}

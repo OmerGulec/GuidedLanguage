@@ -447,7 +447,7 @@
      "why": null
     },
     {
-     "form": "外",
+     "form": "ロビー",
      "why": null
     }
    ]
@@ -1353,7 +1353,7 @@
    "がくしい"
   ],
   "wrong_meanings": [
-   "happy, glad",
+   "tired",
    "lonely, to miss (somebody)",
    "bad, sorry, my fault"
   ],
@@ -1560,7 +1560,7 @@
      "why": null
     },
     {
-     "form": "子供",
+     "form": "ドライバー",
      "why": null
     }
    ]
@@ -1694,7 +1694,7 @@
   "wrong_meanings": [
    "I, me",
    "she, her",
-   "all, entire"
+   "nobody"
   ],
   "mixed": [],
   "gap": {
@@ -1772,7 +1772,7 @@
    "つき"
   ],
   "wrong_meanings": [
-   "time",
+   "month",
    "reason, grounds",
    "place, location"
   ],
@@ -2720,7 +2720,7 @@
   "word": "度",
   "reading": "ど",
   "accent": 0,
-  "means": "time, as in three times",
+  "means": "times, as in three times",
   "hook": "もう一度 (もういちど) is one more time. 三十度 (さんじゅうど) is a hot day, thirty degrees.",
   "passage": "b0b013ee8ba12010",
   "wrong_readings": [
@@ -3041,7 +3041,7 @@
   "wrong_meanings": [
    "month (of the year)",
    "... years old, age (of) ...",
-   "day, sun"
+   "place"
   ],
   "mixed": [],
   "gap": {
@@ -3252,9 +3252,9 @@
    "うた"
   ],
   "wrong_meanings": [
-   "sound, noise",
+   "smell",
    "face, visage",
-   "song, singing"
+   "ear"
   ],
   "mixed": [],
   "gap": {
@@ -3448,7 +3448,7 @@
      "why": null
     },
     {
-     "form": "無理",
+     "form": "不機嫌",
      "why": null
     }
    ]
@@ -3808,7 +3808,7 @@
      "why": null
     },
     {
-     "form": "まだ",
+     "form": "いくらか",
      "why": null
     }
    ]

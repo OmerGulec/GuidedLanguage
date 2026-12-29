@@ -447,7 +447,7 @@
      "why": null
     },
     {
-     "form": "問題",
+     "form": "落とし穴",
      "why": null
     },
     {
@@ -650,7 +650,7 @@
      "why": null
     },
     {
-     "form": "灰",
+     "form": "花びら",
      "why": null
     },
     {
@@ -871,8 +871,8 @@
    "フシ"
   ],
   "wrong_meanings": [
-   "stick; pole",
-   "cane; walking stick",
+   "spear",
+   "chain",
    "belt"
   ],
   "mixed": [],
@@ -1285,7 +1285,7 @@
    "ぬける"
   ],
   "wrong_meanings": [
-   "to break; to crack",
+   "to melt",
    "to get dirty",
    "to get wet"
   ],
@@ -1843,7 +1843,7 @@
      "why": null
     },
     {
-     "form": "熊",
+     "form": "ワニ",
      "why": null
     }
    ]
@@ -2105,7 +2105,7 @@
      "why": null
     },
     {
-     "form": "買う",
+     "form": "持ち帰る",
      "why": null
     }
    ]
@@ -2482,7 +2482,7 @@
    "answer": "わがまま",
    "others": [
     {
-     "form": "親切",
+     "form": "おおらか",
      "why": null
     },
     {
@@ -2569,7 +2569,7 @@
      "why": null
     },
     {
-     "form": "やっと",
+     "form": "しぶしぶ",
      "why": null
     },
     {
@@ -2645,7 +2645,7 @@
      "why": null
     },
     {
-     "form": "虫",
+     "form": "糸くず",
      "why": null
     },
     {
@@ -2774,7 +2774,7 @@
      "why": null
     },
     {
-     "form": "和食",
+     "form": "冷凍食品",
      "why": null
     }
    ]
@@ -2998,7 +2998,7 @@
      "why": null
     },
     {
-     "form": "猫",
+     "form": "ねずみ",
      "why": null
     }
    ]
@@ -3074,7 +3074,7 @@
      "why": null
     },
     {
-     "form": "猫",
+     "form": "かぶとむし",
      "why": null
     }
    ]
@@ -3094,7 +3094,7 @@
    "ぬく"
   ],
   "wrong_meanings": [
-   "to push; to press",
+   "to fold",
    "to cut, to turn off, hang up",
    "to sew, to stitch"
   ],
@@ -4447,7 +4447,7 @@
    "けんごみ"
   ],
   "wrong_meanings": [
-   "promise, plans to meet",
+   "mistake",
    "rumor",
    "word, message"
   ],
@@ -4677,7 +4677,7 @@
   "passage": "5e1204c7bf52fea5",
   "wrong_readings": [],
   "wrong_meanings": [
-   "stairs, stairway",
+   "fence",
    "roof",
    "tree, wood"
   ],
@@ -4697,7 +4697,7 @@
      "why": null
     },
     {
-     "form": "木",
+     "form": "すべり台",
      "why": null
     }
    ]
@@ -5004,7 +5004,7 @@
      "why": null
     },
     {
-     "form": "売店",
+     "form": "美容院",
      "why": null
     },
     {
@@ -5381,7 +5381,7 @@
   "word": "作",
   "reading": "さく",
   "accent": 0,
-  "means": "work (a film, a novel); also counts them",
+  "means": "a work (a film, a novel); also counts them",
   "hook": "作る (つくる) is to make. What a director or novelist has made is a 作 (さく).",
   "passage": "2a752f3609ea6abd",
   "wrong_readings": [
@@ -5709,7 +5709,7 @@
    "はっする"
   ],
   "wrong_meanings": [
-   "to touch",
+   "to be hidden",
    "to be apart",
    "to be alike"
   ],
@@ -6367,7 +6367,7 @@
    "みさげろす"
   ],
   "wrong_meanings": [
-   "to despise",
+   "to look away from",
    "to look up at, to raise one's eyes",
    "to look around"
   ],
@@ -6678,7 +6678,7 @@
      "why": null
     },
     {
-     "form": "一緒",
+     "form": "いっぺん",
      "why": null
     }
    ]

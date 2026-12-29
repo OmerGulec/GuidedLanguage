@@ -1,0 +1,15 @@
+{"words": [
+{"id": "w:1214980", "word": "観測", "fault": "a wrong meaning was right too", "wrong_meanings": ["invention", "worry, concern", "hope, expectation"]},
+{"id": "w:1360890", "word": "心当たり", "fault": "the longest word of its gap was the answer", "wrong": ["興味", "思いやり", "経験"], "forms": ["興味", "思いやり", "経験"], "wrong_means": {"興味": "interest (in something)", "思いやり": "consideration, thoughtfulness", "経験": "experience"}, "wrong_meanings": ["interest (in something)", "self-confidence", "experience"]},
+{"id": "w:1605940", "word": "よそ", "fault": "a wrong meaning was right too", "wrong_meanings": ["here", "nearby", "home, house"]},
+{"id": "w:1188330", "word": "何しろ", "fault": "a wrong meaning was right too", "wrong_meanings": ["of course, certainly", "little by little", "probably, maybe"]},
+{"id": "w:1561240", "word": "ろうそく", "fault": "the longest word of its gap was the answer", "wrong": ["たいまつ", "火", "花火"], "wrong_means": {"たいまつ": "torch (made of pine, bamboo, reed, etc.), flambeau", "火": "fire, flame", "花火": "fireworks"}, "wrong_meanings": ["light, lamp", "fire, flame", "fireworks"]},
+{"id": "w:1595120", "word": "芯", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "core; pencil lead"},
+{"id": "w:1350140", "word": "消化", "fault": "a wrong meaning was right too", "wrong_meanings": ["breathing", "storage", "memory"]},
+{"id": "w:1251030", "word": "系統", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "system; type, style"},
+{"id": "w:1040350", "word": "ガム", "fault": "a wrong meaning was right too", "wrong_meanings": ["jam", "(hard) candy, toffee", "medicine"]},
+{"id": "w:1488710", "word": "標準", "fault": "a wrong meaning was right too", "wrong_meanings": ["old-fashioned", "biggest, greatest", "special, particular"]},
+{"id": "w:1594590", "word": "締め切り", "fault": "the longest word of its gap was the answer", "wrong": ["打ち合わせ", "予約", "出発"], "wrong_means": {"打ち合わせ": "(planning) meeting; talk to arrange things", "予約": "reservation, appointment", "出発": "departure, leaving"}, "wrong_meanings": ["meeting, conference", "reservation, appointment", "departure, leaving"]},
+{"id": "w:1569810", "word": "めまい", "fault": "the longest word of its gap was the answer", "wrong": ["鼻づまり", "腹痛", "吐き気"], "wrong_means": {"鼻づまり": "nasal congestion, stuffy nose", "腹痛": "stomach ache, abdominal pain", "吐き気": "nausea, feeling like throwing up"}, "wrong_meanings": ["headache", "stomach ache, abdominal pain", "nausea"]},
+{"id": "w:1003710", "word": "くしゃみ", "fault": "the longest word of its gap was the answer", "wrong": ["咳", "しゃっくり", "あくび"], "wrong_means": {"咳": "cough", "しゃっくり": "hiccup", "あくび": "yawn, yawning"}, "wrong_meanings": ["cough, coughing", "tear, tears", "yawn, yawning"]}
+]}

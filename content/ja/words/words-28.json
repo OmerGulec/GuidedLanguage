@@ -110,7 +110,7 @@
    "うりさげる"
   ],
   "wrong_meanings": [
-   "to cancel",
+   "to hand out",
    "to laugh at",
    "to break, to destroy"
   ],
@@ -176,7 +176,7 @@
      "why": null
     },
     {
-     "form": "もう",
+     "form": "またもや",
      "why": null
     },
     {
@@ -818,7 +818,7 @@
    "answer": "話し合い",
    "others": [
     {
-     "form": "授業",
+     "form": "引っ越し",
      "why": null
     },
     {
@@ -848,7 +848,7 @@
   "wrong_meanings": [
    "mayor",
    "company president",
-   "president (of a country)"
+   "secretary"
   ],
   "mixed": [],
   "gap": {
@@ -1099,7 +1099,7 @@
      "why": null
     },
     {
-     "form": "悲しい",
+     "form": "懐かしい",
      "why": null
     },
     {
@@ -1391,7 +1391,7 @@
    "みぞ"
   ],
   "wrong_meanings": [
-   "pond",
+   "hill",
    "forest",
    "island"
   ],
@@ -1543,7 +1543,7 @@
   "wrong_meanings": [
    "problem, question (in a test)",
    "position; situation",
-   "age (of a person)"
+   "news"
   ],
   "mixed": [],
   "gap": {
@@ -2071,7 +2071,7 @@
      "why": null
     },
     {
-     "form": "さらに",
+     "form": "せいぜい",
      "why": null
     }
    ]
@@ -3126,7 +3126,7 @@
    "ぬう"
   ],
   "wrong_meanings": [
-   "to obey; to follow",
+   "to climb",
    "to continue; to lead on",
    "to head towards"
   ],
@@ -3548,7 +3548,7 @@
    "ごけん"
   ],
   "wrong_meanings": [
-   "period of time",
+   "holiday",
    "weekend",
    "end of the month"
   ],
@@ -3958,7 +3958,7 @@
    "さいきょう"
   ],
   "wrong_meanings": [
-   "(audio) recording",
+   "painting",
    "illumination, lighting",
    "investigation, examination"
   ],
@@ -3989,7 +3989,7 @@
   "word": "一方",
   "reading": "いっぽう",
   "accent": 3,
-  "means": "one (of two); the other one",
+  "means": "one side, one (of two); the other one",
   "hook": "一 (いち) and 方 (ほう), a side, run together: いっぽう, one side of the two.",
   "passage": "81e63ea13f034a2e",
   "wrong_readings": [
@@ -4643,7 +4643,7 @@
      "why": null
     },
     {
-     "form": "起きる",
+     "form": "ご飯を食べる",
      "why": null
     },
     {
@@ -4730,7 +4730,7 @@
      "why": "The bell itself 鳴る. Somebody who rings it, with を, 鳴らす."
     },
     {
-     "form": "壊す",
+     "form": "取り付ける",
      "why": null
     },
     {
@@ -5115,7 +5115,7 @@
      "why": null
     },
     {
-     "form": "待つ",
+     "form": "駆け回る",
      "why": null
     }
    ]
@@ -5269,7 +5269,7 @@
      "why": null
     },
     {
-     "form": "鉛筆",
+     "form": "ものさし",
      "why": null
     }
    ]
@@ -5563,7 +5563,7 @@
      "why": null
     },
     {
-     "form": "運動",
+     "form": "準備体操",
      "why": null
     }
    ]
@@ -6064,7 +6064,7 @@
      "why": null
     },
     {
-     "form": "丁寧",
+     "form": "意味不明",
      "why": null
     }
    ]
@@ -6614,7 +6614,7 @@
      "why": null
     },
     {
-     "form": "野菜",
+     "form": "炭水化物",
      "why": null
     },
     {
@@ -6981,7 +6981,7 @@
    "しおる"
   ],
   "wrong_meanings": [
-   "to get well; to heal",
+   "to wear out",
    "to arrive; to be delivered",
    "to sell; to be sold"
   ],

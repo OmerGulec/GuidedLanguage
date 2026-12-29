@@ -101,7 +101,7 @@
   ],
   "wrong_meanings": [
    "thick, deep",
-   "small, little",
+   "heavy",
    "big, loud"
   ],
   "mixed": [],
@@ -1811,7 +1811,7 @@
      "why": null
     },
     {
-     "form": "船",
+     "form": "はしご",
      "why": null
     }
    ]
@@ -1827,7 +1827,7 @@
   "passage": "fc6b1c58401e36d7",
   "wrong_readings": [],
   "wrong_meanings": [
-   "exactly, just, just right",
+   "too many",
    "about, roughly",
    "if I remember right"
   ],
@@ -1879,7 +1879,7 @@
      "why": null
     },
     {
-     "form": "無理",
+     "form": "つまらない",
      "why": null
     },
     {
@@ -2531,7 +2531,7 @@
    "answer": "あるある",
    "others": [
     {
-     "form": "残念",
+     "form": "ばらばら",
      "why": null
     },
     {
@@ -2648,7 +2648,7 @@
   "wrong_meanings": [
    "singer",
    "author, writer",
-   "player (of a sport)"
+   "reporter"
   ],
   "mixed": [],
   "gap": {
@@ -2791,7 +2791,7 @@
      "why": null
     },
     {
-     "form": "値段",
+     "form": "プライド",
      "why": null
     }
    ]
@@ -2862,7 +2862,7 @@
   "wrong_meanings": [
    "I (rough)",
    "you (rough)",
-   "she"
+   "nobody"
   ],
   "mixed": [],
   "gap": {
@@ -2872,7 +2872,7 @@
    "answer": "こいつ",
    "others": [
     {
-     "form": "俺",
+     "form": "おじさん",
      "why": null
     },
     {
@@ -3616,7 +3616,7 @@
   ],
   "wrong_meanings": [
    "all, entire",
-   "mainly, primarily",
+   "finally",
    "one part, one portion"
   ],
   "mixed": [],
@@ -3933,7 +3933,7 @@
    "いがい"
   ],
   "wrong_meanings": [
-   "ever since",
+   "in the middle of",
    "before, ago",
    "excluding, except (for)"
   ],
@@ -4177,7 +4177,7 @@
   "passage": "00c088f208147d93",
   "wrong_readings": [],
   "wrong_meanings": [
-   "exactly, just, just right",
+   "too much",
    "about, roughly",
    "mostly, roughly"
   ],
@@ -4677,7 +4677,7 @@
    "answer": "こだわり",
    "others": [
     {
-     "form": "質問",
+     "form": "心当たり",
      "why": null
     },
     {
@@ -4856,7 +4856,7 @@
   "word": "刃",
   "reading": "は",
   "accent": 1,
-  "means": "edge, blade",
+  "means": "blade, cutting edge",
   "hook": "刀 (かたな), a sword, with a little mark right where it cuts: 刃 (は), the edge.",
   "passage": "cdfa8b04ba2614e0",
   "wrong_readings": [
@@ -5008,7 +5008,7 @@
      "why": null
     },
     {
-     "form": "庭",
+     "form": "ベランダ",
      "why": null
     }
    ]
@@ -6211,7 +6211,7 @@
      "why": null
     },
     {
-     "form": "やっと",
+     "form": "たまには",
      "why": null
     },
     {
@@ -6673,7 +6673,7 @@
      "why": null
     },
     {
-     "form": "会議",
+     "form": "コンサート",
      "why": null
     }
    ]
@@ -7303,7 +7303,7 @@
   "word": "等",
   "reading": "とう",
   "accent": null,
-  "means": "prize, place (一等, first prize); etc.",
+  "means": "rank, place, prize (一等, first prize); etc.",
   "hook": "The school race, ribbons for １等 (いっとう), ２等 (にとう), ３等 (さんとう): first, second, third.",
   "passage": "a9220f1f22c1a61e",
   "wrong_readings": [
@@ -7707,7 +7707,7 @@
      "why": null
     },
     {
-     "form": "一緒に",
+     "form": "時間どおりに",
      "why": null
     }
    ]
@@ -8212,7 +8212,7 @@
      "why": null
     },
     {
-     "form": "もう",
+     "form": "めったに",
      "why": null
     },
     {
@@ -8789,7 +8789,7 @@
    "answer": "こないだ",
    "others": [
     {
-     "form": "昨日",
+     "form": "おととい",
      "why": null
     },
     {
@@ -8934,7 +8934,7 @@
   ],
   "wrong_meanings": [
    "company",
-   "world",
+   "family",
    "life, living"
   ],
   "mixed": [

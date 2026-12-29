@@ -800,7 +800,7 @@
    "answer": "子育て",
    "others": [
     {
-     "form": "家事",
+     "form": "引っ越し",
      "why": null
     },
     {
@@ -1710,7 +1710,7 @@
      "why": null
     },
     {
-     "form": "菊",
+     "form": "ひまわり",
      "why": null
     },
     {
@@ -2173,7 +2173,7 @@
   "word": "呆れる",
   "reading": "あきれる",
   "accent": 0,
-  "means": "to be amazed, shocked (at something bad)",
+  "means": "to be appalled, amazed (at something bad)",
   "hook": "Again?! Past anger, you just stand there with your 口 (くち), mouth, open: see it on top in 呆.",
   "passage": "97045f738aa68de0",
   "wrong_readings": [
@@ -2310,7 +2310,7 @@
   ],
   "wrong_meanings": [
    "judgment, judgement",
-   "expectation, anticipation",
+   "translation",
    "memory, recollection"
   ],
   "mixed": [],
@@ -3040,7 +3040,7 @@
   "wrong_meanings": [
    "hot (to the touch)",
    "thin",
-   "heavy, serious"
+   "heavy"
   ],
   "mixed": [
    {
@@ -3989,7 +3989,7 @@
      "why": null
     },
     {
-     "form": "首",
+     "form": "首飾り",
      "why": null
     }
    ]
@@ -4656,7 +4656,7 @@
      "why": null
     },
     {
-     "form": "他人",
+     "form": "子供たち",
      "why": null
     },
     {
@@ -4987,7 +4987,7 @@
      "why": null
     },
     {
-     "form": "受付",
+     "form": "非常口",
      "why": null
     }
    ]
@@ -5257,7 +5257,7 @@
    "ひょはん"
   ],
   "wrong_meanings": [
-   "popularity",
+   "announcement",
    "clothes; outfit",
    "health"
   ],
@@ -5634,7 +5634,7 @@
      "why": null
     },
     {
-     "form": "海外",
+     "form": "日本中",
      "why": null
     }
    ]
@@ -6265,7 +6265,7 @@
    "もしやくありません"
   ],
   "wrong_meanings": [
-   "thank you very much",
+   "congratulations",
    "thank you for all you have done for me",
    "thank you for your hard work"
   ],
@@ -6454,7 +6454,7 @@
      "why": null
     },
     {
-     "form": "病気",
+     "form": "お腹ぺこぺこ",
      "why": null
     }
    ]
@@ -6956,7 +6956,7 @@
    "answer": "蒸し暑い",
    "others": [
     {
-     "form": "寒い",
+     "form": "過ごしやすい",
      "why": null
     },
     {
@@ -7039,7 +7039,7 @@
   "wrong_meanings": [
    "persuasion",
    "worry, concern",
-   "introduction, presentation"
+   "apology"
   ],
   "mixed": [],
   "gap": {

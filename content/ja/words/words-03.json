@@ -13,7 +13,7 @@
    "つき"
   ],
   "wrong_meanings": [
-   "day, sun",
+   "place",
    "year",
    "night, evening"
   ],
@@ -507,7 +507,7 @@
   "wrong_meanings": [
    "scary, scared",
    "interesting, funny",
-   "small, little"
+   "strong"
   ],
   "mixed": [],
   "gap": {
@@ -525,7 +525,7 @@
      "why": null
     },
     {
-     "form": "小さい",
+     "form": "うっとうしい",
      "why": null
     }
    ]
@@ -541,7 +541,7 @@
   "passage": "398d32903a7fea41",
   "wrong_readings": [],
   "wrong_meanings": [
-   "to spend (time, money); to hang (a coat)",
+   "to save up",
    "to be enough",
    "to change"
   ],
@@ -866,7 +866,7 @@
   "word": "回",
   "reading": "かい",
   "accent": 1,
-  "means": "time, as in three times",
+  "means": "times, as in three times",
   "hook": "回る (まわる) is to go round: each 回 (かい) is one more time round.",
   "passage": "8d3d7b77a8743a1f",
   "wrong_readings": [
@@ -1165,9 +1165,9 @@
    "けす"
   ],
   "wrong_meanings": [
-   "to open, to hold",
+   "to wash",
    "to close, to shut",
-   "to show"
+   "to count"
   ],
   "mixed": [],
   "gap": {
@@ -2708,7 +2708,7 @@
   "word": "行う",
   "reading": "おこなう",
   "accent": 0,
-  "means": "to hold, carry out",
+  "means": "to carry out, to hold (an event)",
   "hook": "行く (いく) is to go. With the same 行, 行う (おこなう) makes an event go ahead: hold it, carry it out.",
   "passage": "1fc9378c74cf9e99",
   "wrong_readings": [
@@ -3600,7 +3600,7 @@
      "why": null
     },
     {
-     "form": "本当",
+     "form": "オッケー",
      "why": null
     },
     {

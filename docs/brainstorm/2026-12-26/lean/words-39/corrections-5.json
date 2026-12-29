@@ -1,0 +1,16 @@
+{"words": [
+{"id": "w:1568640", "word": "しゃれ", "fault": "a wrong meaning was right too", "wrong_meanings": ["poem", "lie, fib", "rumour, rumor"]},
+{"id": "w:1456770", "word": "突き当たり", "fault": "the longest word of its gap was the answer", "wrong": ["曲がり角", "向かい", "真ん中"], "wrong_means": {"曲がり角": "(street) corner, turn (in the road)", "向かい": "right across (the street, the table); opposite", "真ん中": "middle, centre"}, "wrong_meanings": ["(street) corner", "facing, opposite", "next to, next door"]},
+{"id": "w:1600460", "word": "乗り換え", "fault": "the longest word of its gap was the answer", "wrong": ["予約", "切符", "問い合わせ"], "wrong_means": {"予約": "reservation, appointment", "切符": "ticket", "問い合わせ": "inquiry (to a shop, an office)"}, "wrong_meanings": ["reservation, appointment", "ticket", "money exchange"]},
+{"id": "w:1434050", "word": "釣り合う", "fault": "a wrong meaning was right too", "wrong_meanings": ["to compete", "to be decided", "to change"]},
+{"id": "w:1572500", "word": "ぼろ", "fault": "the longest word of its gap was the answer", "wrong": ["制服", "着物", "ワンピース"], "wrong_means": {"制服": "uniform", "着物": "kimono", "ワンピース": "dress"}, "wrong_meanings": ["uniform", "kimono", "fur, skin"]},
+{"id": "w:1585010", "word": "ネジ", "fault": "a wrong meaning was right too", "wrong_meanings": ["hammer", "faucet, tap", "handle, steering wheel"]},
+{"id": "w:1275250", "word": "効力", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "effect, force (of a law, a contract, a drug)"},
+{"id": "w:1348030", "word": "小遣い", "fault": "the longest word of its gap was the answer", "wrong": ["貯金", "思いやり", "経験"], "wrong_means": {"貯金": "savings", "思いやり": "consideration, thoughtfulness", "経験": "experience"}, "wrong_meanings": ["savings", "time", "experience"]},
+{"id": "w:1609860", "word": "塩辛い", "fault": "the longest word of its gap was the answer", "wrong": ["苦い", "甘い", "生ぬるい"], "wrong_means": {"苦い": "bitter", "甘い": "sweet, too soft, too easy on", "生ぬるい": "lukewarm, tepid"}, "wrong_meanings": ["bitter (taste)", "sweet, too soft, too easy on", "stinking, smelly"]},
+{"id": "w:1177680", "word": "艶", "fault": "a wrong meaning was right too", "wrong_meanings": ["weight", "shape, form", "aroma, fragrance"]},
+{"id": "w:1250750", "word": "敬語", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "polite language, respectful language"},
+{"id": "w:1371660", "word": "水蒸気", "fault": "the longest word of its gap was the answer", "wrong": ["氷", "空気", "二酸化炭素"], "wrong_means": {"氷": "ice", "空気": "air, mood, atmosphere", "二酸化炭素": "carbon dioxide, CO2"}, "wrong_meanings": ["ice", "air, mood, atmosphere", "smoke, fumes"]},
+{"id": "w:1002110", "word": "お手伝いさん", "fault": "the longest word of its gap was the answer", "wrong": ["お医者さん", "家庭教師", "弁護士"], "wrong_means": {"お医者さん": "doctor", "家庭教師": "(home) tutor, private tutor", "弁護士": "lawyer"}, "wrong_meanings": ["driver, chauffeur", "(home) tutor, private tutor", "lawyer, attorney"]},
+{"id": "w:1232930", "word": "のこぎり", "fault": "the longest word of its gap was the answer", "wrong": ["ものさし", "はしご", "金槌"], "wrong_means": {"ものさし": "ruler, measure", "はしご": "ladder", "金槌": "hammer"}, "wrong_meanings": ["kitchen knife", "ladder", "hammer"]}
+]}

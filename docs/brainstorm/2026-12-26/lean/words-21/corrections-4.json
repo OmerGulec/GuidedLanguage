@@ -1,0 +1,18 @@
+{"words": [
+{"id": "w:1584640", "word": "明後日", "fault": "the longest word of its gap was the answer", "wrong": ["明日", "再来週", "来月"], "wrong_means": {"明日": "tomorrow", "再来週": "week after next", "来月": "next month"}, "wrong_meanings": ["tomorrow", "next week", "next month"]},
+{"id": "w:1254670", "word": "結ぶ", "fault": "a wrong meaning was right too", "wrong_meanings": ["to hang", "to untie", "to cut, to turn off, hang up"]},
+{"id": "w:1155060", "word": "以下", "fault": "a wrong meaning was right too", "wrong_meanings": ["or more; the above", "the middle", "last, the end"]},
+{"id": "w:1480540", "word": "反省", "fault": "a wrong meaning was right too", "wrong_meanings": ["praise", "explanation, exposition", "confession, admission"]},
+{"id": "w:1011680", "word": "ほどほど", "fault": "the longest word of its gap was the answer", "wrong": ["最後", "早め", "おしまい"], "wrong_means": {"最後": "last, the end", "早め": "early", "おしまい": "the end, closing"}, "wrong_meanings": ["last, the end", "early", "separate"]},
+{"id": "w:1237020", "word": "教科書", "fault": "the longest word of its gap was the answer", "wrong": ["辞書", "雑誌", "百科事典"], "wrong_means": {"辞書": "dictionary, lexicon", "雑誌": "magazine, journal", "百科事典": "encyclopedia, encyclopaedia"}, "wrong_meanings": ["dictionary, lexicon", "magazine, journal", "cartoon, comic"]},
+{"id": "w:1002150", "word": "おすすめ", "fault": "the longest word of its gap was the answer", "wrong": ["予定", "宿題", "ラッキーカラー"], "wrong_means": {"予定": "plans, arrangement", "宿題": "homework, assignment", "ラッキーカラー": "lucky color, lucky colour"}, "wrong_meanings": ["plans, arrangement", "homework, assignment", "topic, subject"]},
+{"id": "w:1601830", "word": "日差し", "fault": "the longest word of its gap was the answer", "wrong": ["風", "空気", "そよ風"], "wrong_means": {"風": "wind, breeze", "空気": "air, mood, atmosphere", "そよ風": "gentle breeze, soft wind"}, "wrong_meanings": ["wind, breeze", "air, mood, atmosphere", "water"]},
+{"id": "w:1328170", "word": "手伝い", "fault": "the longest word of its gap was the answer", "wrong": ["心配", "真似", "お見舞い"], "wrong_means": {"心配": "worry", "真似": "imitating", "お見舞い": "visit to someone who is ill; get-well wishes"}, "wrong_meanings": ["worry", "imitating", "introduction"]},
+{"id": "w:1438770", "word": "天気予報", "fault": "the longest word of its gap was the answer", "wrong": ["気温", "予定", "交通情報"], "wrong_means": {"気温": "temperature", "予定": "plans; schedule", "交通情報": "traffic report, information on traffic flow"}, "wrong_meanings": ["temperature", "plans; schedule", "class timetable"]},
+{"id": "w:1244250", "word": "区別", "fault": "a wrong meaning was right too", "wrong_meanings": ["permission", "meaning, significance", "definition"]},
+{"id": "w:2864818", "word": "挙げる", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to raise (one's hand); to give (an example)"},
+{"id": "w:1589030", "word": "贈り物", "fault": "the longest word of its gap was the answer", "wrong": ["花束", "指輪", "首飾り"], "wrong_means": {"花束": "bouquet", "指輪": "ring (for a finger)", "首飾り": "necklace, choker"}, "wrong_meanings": ["bouquet", "(finger) ring", "kimono"]},
+{"id": "w:1596830", "word": "炊く", "fault": "a wrong meaning was right too", "wrong_meanings": ["to wash", "to eat", "to mix, to stir"]},
+{"id": "w:1362920", "word": "申し出", "fault": "a wrong meaning was right too", "wrong_meanings": ["refusal", "invitation", "asking for advice"]},
+{"id": "w:1164340", "word": "いっそう", "fault": "the longest word of its gap was the answer", "wrong": ["急に", "やがて", "たちまち"], "wrong_means": {"急に": "suddenly", "やがて": "before long", "たちまち": "in no time"}, "wrong_meanings": ["suddenly", "before long", "a little, a bit"]}
+]}

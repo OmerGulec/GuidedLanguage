@@ -1,0 +1,9 @@
+{"words": [
+{"id": "w:1315840", "word": "時", "fault": "a wrong meaning was right too", "wrong_meanings": ["place", "year", "night, evening"]},
+{"id": "w:1577200", "word": "かわいい", "fault": "a wrong meaning was right too; the longest word of its gap was the answer", "wrong_meanings": ["scary, scared", "interesting, funny", "strong"], "wrong": ["怖い", "面白い", "うっとうしい"], "wrong_means": {"怖い": "scary, scared", "面白い": "interesting, funny", "うっとうしい": "gloomy, annoying"}},
+{"id": "w:1207590", "word": "かかる", "fault": "a wrong meaning was right too", "wrong_meanings": ["to save up", "to be enough", "to change"]},
+{"id": "w:1199330", "word": "回", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "times, as in three times"},
+{"id": "w:1338180", "word": "出す", "fault": "a wrong meaning was right too", "wrong_meanings": ["to wash", "to close, to shut", "to count"]},
+{"id": "w:1589060", "word": "行う", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to carry out, to hold (an event)"},
+{"id": "w:1409110", "word": "だめ", "fault": "the longest word of its gap was the answer", "wrong": ["大丈夫", "オッケー", "簡単"], "wrong_means": {"大丈夫": "all right, OK, no thanks, I'm fine", "オッケー": "OK, okay", "簡単": "simple, easy"}, "wrong_meanings": ["all right, OK, no thanks, I'm fine", "true, real, the truth", "simple, easy"]}
+]}

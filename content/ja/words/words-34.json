@@ -84,7 +84,7 @@
   "word": "志望",
   "reading": "しぼう",
   "accent": 0,
-  "means": "the school, job or career you're aiming for",
+  "means": "what one hopes to do or enter (a school, a job)",
   "hook": "志 (こころざし) is an ambition, 望 the hope in 希望 (きぼう): the place you've set your heart on.",
   "passage": "fc14267c583f8d91",
   "wrong_readings": [
@@ -673,7 +673,7 @@
   "word": "臨む",
   "reading": "のぞむ",
   "accent": 0,
-  "means": "to go into, to face (a match, an exam, a class)",
+  "means": "to face, to go into (a match, an exam, a class)",
   "hook": "望む (のぞむ), you want the race. 臨む (のぞむ), you're on the starting line, facing it.",
   "passage": "13a16af0a2724465",
   "wrong_readings": [
@@ -1931,7 +1931,7 @@
    "きけい"
   ],
   "wrong_meanings": [
-   "system (of rules)",
+   "member",
    "meeting",
    "equipment"
   ],

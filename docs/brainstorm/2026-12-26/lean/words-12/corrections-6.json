@@ -1,0 +1,18 @@
+{"words": [
+{"id": "w:1244680", "word": "苦労", "fault": "a wrong meaning was right too", "wrong_meanings": ["pleasure", "preparation, arrangements", "study"]},
+{"id": "w:1596090", "word": "せっかく", "fault": "the longest word of its gap was the answer", "wrong": ["初めて", "久しぶり", "気まぐれ"], "wrong_means": {"初めて": "for the first time", "久しぶり": "the first time in ages; it's been a long time", "気まぐれ": "whim, caprice"}, "wrong_meanings": ["for the first time", "the first time in ages", "last, the end"]},
+{"id": "w:1298790", "word": "撮る", "fault": "a wrong meaning was right too", "wrong_meanings": ["to drop", "to see, to look at", "to send"]},
+{"id": "w:1155780", "word": "えらい", "fault": "the longest word of its gap was the answer", "wrong": ["珍しい", "残念", "気の毒"], "wrong_means": {"珍しい": "rare, unusual", "残念": "too bad, a shame", "気の毒": "pitiful; unfortunate"}, "wrong_meanings": ["rare, unusual", "too bad, a shame", "worry, concern"]},
+{"id": "w:1215260", "word": "間に合う", "fault": "the longest word of its gap was the answer", "wrong": ["遅れる", "引き返す", "終わる"], "wrong_means": {"遅れる": "to be late, be delayed", "引き返す": "to turn back", "終わる": "to end, to come to an end"}, "wrong_meanings": ["to be late, be delayed", "to get lost", "to end, to come to an end"]},
+{"id": "w:1596950", "word": "戦い", "fault": "a wrong meaning was right too", "wrong_meanings": ["peace", "election", "video game"]},
+{"id": "w:1495000", "word": "まずい", "fault": "the longest word of its gap was the answer", "wrong": ["しょっぱい", "辛い", "冷たい"], "wrong_means": {"しょっぱい": "salty", "辛い": "spicy, hot", "冷たい": "cold to the touch"}, "wrong_meanings": ["hot to the touch", "spicy, hot", "cold to the touch"]},
+{"id": "w:1597790", "word": "付き合う", "fault": "the longest word of its gap was the answer", "wrong": ["別れる", "働く", "言い争う"], "wrong_means": {"別れる": "to break up, part", "働く": "to work", "言い争う": "to quarrel, to dispute"}, "wrong_meanings": ["to break up, part", "to work", "to talk, to speak"]},
+{"id": "w:1097870", "word": "バイト", "fault": "the longest word of its gap was the answer", "wrong": ["練習", "勉強", "ボランティア"], "wrong_means": {"練習": "practice, training", "勉強": "study", "ボランティア": "volunteer"}, "wrong_meanings": ["practice, training", "study", "cleaning, sweeping"]},
+{"id": "w:1499290", "word": "部", "fault": "a wrong meaning was right too", "wrong_meanings": ["place, grounds", "school", "teacher"]},
+{"id": "w:2057830", "word": "その通り", "fault": "the longest word of its gap was the answer", "wrong": ["考えすぎ", "嘘", "反対"], "wrong_means": {"考えすぎ": "overthinking", "嘘": "lie, fib", "反対": "the opposite; against"}, "wrong_meanings": ["impossible, unreasonable", "lie, fib", "the opposite; against"]},
+{"id": "w:1533560", "word": "めんどくさい", "fault": "the longest word of its gap was the answer", "wrong": ["面白い", "優しい", "おとなしい"], "wrong_means": {"面白い": "interesting, funny", "優しい": "kind, gentle", "おとなしい": "quiet; well-behaved"}, "wrong_meanings": ["interesting, funny", "kind, gentle", "cold"]},
+{"id": "w:2840542", "word": "んん", "fault": "a wrong meaning was right too", "wrong_meanings": ["yes, that is correct", "goodbye", "of course, certainly"]},
+{"id": "w:1357540", "word": "職場", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "workplace, one's post"},
+{"id": "w:1097810", "word": "バイク", "fault": "a wrong meaning was right too", "wrong_meanings": ["bus", "car, automobile", "train, electric train"]},
+{"id": "w:1310500", "word": "うまくいく", "fault": "the longest word of its gap was the answer", "wrong": ["間に合う", "晴れる", "早く終わる"], "wrong_means": {"間に合う": "to be in time (for)", "晴れる": "to clear up, be sunny", "早く終わる": "to end early"}, "wrong_meanings": ["to be in time (for)", "to clear up, be sunny", "to get better, to get well"]}
+]}

@@ -1,0 +1,12 @@
+{"words": [
+{"id": "w:1269320", "word": "あと", "fault": "the longest word of its gap was the answer", "wrong": ["今", "前", "ロビー"], "forms": ["今", "前", "ロビー"], "wrong_means": {"今": "now, the present time", "前": "in front, before, ago", "ロビー": "lobby, lounge"}, "wrong_meanings": ["now, the present time", "in front, before, ago", "outside, exterior"]},
+{"id": "w:1207240", "word": "楽しい", "fault": "a wrong meaning was right too", "wrong_meanings": ["tired", "lonely, to miss (somebody)", "bad, sorry, my fault"]},
+{"id": "w:1445640", "word": "やつ", "fault": "the longest word of its gap was the answer", "wrong": ["友達", "先生", "ドライバー"], "wrong_means": {"友達": "friend, companion", "先生": "teacher, doctor", "ドライバー": "driver (of a vehicle), motorist"}, "wrong_meanings": ["friend, companion", "teacher, doctor", "child, children"]},
+{"id": "w:1202150", "word": "みな", "fault": "a wrong meaning was right too", "wrong_meanings": ["I, me", "she, her", "nobody"]},
+{"id": "w:1463770", "word": "日", "fault": "a wrong meaning was right too", "wrong_meanings": ["month", "reason, grounds", "place, location"]},
+{"id": "w:1445160", "word": "度", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "times, as in three times"},
+{"id": "w:2020680", "word": "時", "fault": "a wrong meaning was right too", "wrong_meanings": ["month (of the year)", "... years old, age (of) ...", "place"]},
+{"id": "w:1380440", "word": "声", "fault": "a wrong meaning was right too", "wrong_meanings": ["smell", "face, visage", "ear"]},
+{"id": "w:1414150", "word": "大丈夫", "fault": "the longest word of its gap was the answer", "wrong": ["大変", "大切", "不機嫌"], "wrong_means": {"大変": "hard, tough, terrible", "大切": "important, precious", "不機嫌": "in a bad mood"}, "wrong_meanings": ["hard, tough, terrible", "important, significant", "impossible, unreasonable"]},
+{"id": "w:1415870", "word": "たくさん", "fault": "the longest word of its gap was the answer", "wrong": ["少し", "もっと", "いくらか"], "wrong_means": {"少し": "a little, a bit", "もっと": "(some) more, even more", "いくらか": "some, (a) little"}, "wrong_meanings": ["a little, a bit", "(some) more, even more", "still, not yet"]}
+]}

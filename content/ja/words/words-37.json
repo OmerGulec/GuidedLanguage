@@ -649,7 +649,7 @@
   "wrong_meanings": [
    "to make, to cook",
    "to protect, to keep to",
-   "to look up, to check, investigate"
+   "to give up"
   ],
   "mixed": [
    {
@@ -1504,7 +1504,7 @@
    "がくちょ"
   ],
   "wrong_meanings": [
-   "extension, making longer",
+   "repair",
    "closing down",
    "construction"
   ],
@@ -1780,7 +1780,7 @@
    "answer": "青白い",
    "others": [
     {
-     "form": "赤い",
+     "form": "黄色い",
      "why": null
     },
     {
@@ -2971,7 +2971,7 @@
      "why": null
     },
     {
-     "form": "東側",
+     "form": "てっぺん",
      "why": null
     }
    ]
@@ -3279,7 +3279,7 @@
      "why": null
     },
     {
-     "form": "動かす",
+     "form": "取り替える",
      "why": null
     }
    ]
@@ -3361,7 +3361,7 @@
   ],
   "wrong_meanings": [
    "to sew",
-   "to weave",
+   "to cut",
    "to tie"
   ],
   "mixed": [],
@@ -6361,7 +6361,7 @@
      "why": null
     },
     {
-     "form": "笑う",
+     "form": "言いふらす",
      "why": null
     }
    ]
@@ -7032,7 +7032,7 @@
      "why": null
     },
     {
-     "form": "投票",
+     "form": "あみだくじ",
      "why": null
     },
     {
@@ -7624,7 +7624,7 @@
   "word": "承る",
   "reading": "うけたまわる",
   "accent": 5,
-  "means": "to take, to accept (an order, an offer)",
+  "means": "to accept (an order, an offer), to take",
   "hook": "受ける (うける) to receive + 賜る (たまわる) to be given from above: 承る (うけたまわる), a shop's politest yes. Very polite, as staff say it.",
   "passage": "8290bdbc8e2774af",
   "wrong_readings": [

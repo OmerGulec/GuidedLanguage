@@ -1,0 +1,17 @@
+{"words": [
+{"id": "w:1257730", "word": "懸命", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "with all one's might; hard"},
+{"id": "w:1054850", "word": "サークル", "fault": "the longest word of its gap was the answer", "wrong": ["学校", "会社", "アルバイト"], "wrong_means": {"学校": "school", "会社": "company, corporation", "アルバイト": "part-time job, side job"}, "wrong_meanings": ["school", "company, corporation", "dormitory"]},
+{"id": "w:1590200", "word": "かご", "fault": "the longest word of its gap was the answer", "wrong": ["引き出し", "袋", "瓶"], "wrong_means": {"引き出し": "drawer", "袋": "bag", "瓶": "bottle; jar"}, "wrong_meanings": ["box, case", "bag, sack", "bottle, jar"]},
+{"id": "w:1558760", "word": "恋しい", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "longed for, missed"},
+{"id": "w:1180360", "word": "押し付ける", "fault": "the longest word of its gap was the answer", "wrong": ["打ち明ける", "隠す", "教える"], "wrong_means": {"打ち明ける": "to confide, to reveal", "隠す": "to hide, to conceal", "教える": "to teach, to tell"}, "wrong_meanings": ["to talk, to speak", "to hide, to conceal", "to teach, to tell"]},
+{"id": "w:1000660", "word": "いかにも", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "truly, just like; every bit"},
+{"id": "w:1172870", "word": "運転手", "fault": "the longest word of its gap was the answer", "wrong": ["乗客", "警官", "警備員"], "wrong_means": {"乗客": "passenger", "警官": "police officer", "警備員": "guard, security guard"}, "wrong_meanings": ["passenger", "police officer", "singer"]},
+{"id": "w:2021030", "word": "摂る", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to have a meal; to take in"},
+{"id": "w:1006460", "word": "ずれる", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to slip out of place, to be off"},
+{"id": "w:1599590", "word": "何もかも", "fault": "the longest word of its gap was the answer", "wrong": ["何か", "いつか", "ゆっくり"], "wrong_means": {"何か": "something", "いつか": "someday", "ゆっくり": "slowly, without hurrying"}, "wrong_meanings": ["something", "someday", "a little, a bit"]},
+{"id": "w:1583470", "word": "品", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "goods, an article, an item"},
+{"id": "w:1419950", "word": "段階", "fault": "a wrong meaning was right too", "wrong_meanings": ["purpose, aim", "position, situation", "period, epoch"]},
+{"id": "w:1341350", "word": "旬", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "when a food is in season, at its best"},
+{"id": "w:1410480", "word": "待ち遠しい", "fault": "the longest word of its gap was the answer", "wrong": ["懐かしい", "怖い", "うっとうしい"], "wrong_means": {"懐かしい": "dear, as an old memory", "怖い": "scary, scared", "うっとうしい": "gloomy, annoying"}, "wrong_meanings": ["dear, as an old memory", "scary, scared", "short"]},
+{"id": "w:1110800", "word": "フォロー", "fault": "a wrong meaning was right too", "wrong_meanings": ["introduction, presentation", "invitation", "insult"]}
+]}

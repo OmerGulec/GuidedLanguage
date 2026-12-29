@@ -664,7 +664,7 @@
    "くつう"
   ],
   "wrong_meanings": [
-   "worry, concern",
+   "pleasure",
    "preparation, arrangements",
    "study"
   ],
@@ -843,7 +843,7 @@
      "why": null
     },
     {
-     "form": "最後",
+     "form": "気まぐれ",
      "why": null
     }
    ]
@@ -863,9 +863,9 @@
    "みる"
   ],
   "wrong_meanings": [
-   "to take; to pick up",
+   "to drop",
    "to see, to look at",
-   "to send, to take, see home"
+   "to send"
   ],
   "mixed": [
    {
@@ -1691,7 +1691,7 @@
      "why": null
     },
     {
-     "form": "心配",
+     "form": "気の毒",
      "why": null
     }
    ]
@@ -1940,7 +1940,7 @@
      "why": null
     },
     {
-     "form": "迷う",
+     "form": "引き返す",
      "why": null
     },
     {
@@ -2184,7 +2184,7 @@
    "さからい"
   ],
   "wrong_meanings": [
-   "match, game",
+   "peace",
    "election",
    "video game"
   ],
@@ -3385,7 +3385,7 @@
    "answer": "まずい",
    "others": [
     {
-     "form": "熱い",
+     "form": "しょっぱい",
      "why": null
     },
     {
@@ -3606,7 +3606,7 @@
      "why": null
     },
     {
-     "form": "話す",
+     "form": "言い争う",
      "why": null
     }
    ]
@@ -4741,7 +4741,7 @@
      "why": null
     },
     {
-     "form": "掃除",
+     "form": "ボランティア",
      "why": null
     }
    ]
@@ -4966,7 +4966,7 @@
   "wrong_meanings": [
    "place, grounds",
    "school",
-   "class; classroom"
+   "teacher"
   ],
   "mixed": [],
   "gap": {
@@ -5250,7 +5250,7 @@
    "answer": "その通り",
    "others": [
     {
-     "form": "無理",
+     "form": "考えすぎ",
      "why": null
     },
     {
@@ -5672,7 +5672,7 @@
      "why": null
     },
     {
-     "form": "冷たい",
+     "form": "おとなしい",
      "why": null
     }
    ]
@@ -5822,7 +5822,7 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "yes, that is correct",
-   "no",
+   "goodbye",
    "of course, certainly"
   ],
   "mixed": [],
@@ -5833,7 +5833,7 @@
   "word": "職場",
   "reading": "しょくば",
   "accent": 0,
-  "means": "one's post, place of work",
+  "means": "workplace, one's post",
   "hook": "職 is a job, 場 is a place: 職場 (しょくば), the place you'd rather leave at five.",
   "passage": "c58926bd9707384b",
   "wrong_readings": [
@@ -5918,7 +5918,7 @@
   "passage": "f8dce443ae7a824c",
   "wrong_readings": [],
   "wrong_meanings": [
-   "bicycle, bike",
+   "bus",
    "car, automobile",
    "train, electric train"
   ],
@@ -6042,7 +6042,7 @@
      "why": null
     },
     {
-     "form": "治る",
+     "form": "早く終わる",
      "why": null
     }
    ]

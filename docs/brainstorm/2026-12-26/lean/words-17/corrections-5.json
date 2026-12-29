@@ -1,0 +1,15 @@
+{"words": [
+{"id": "w:1580825", "word": "数", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "several (before a noun); number of (after one)"},
+{"id": "w:1001760", "word": "お客さん", "fault": "the longest word of its gap was the answer", "wrong": ["友達", "子供", "お年寄り"], "wrong_means": {"友達": "friend, companion", "子供": "child, children", "お年寄り": "old person; elderly person"}, "wrong_meanings": ["friend, companion", "child, children", "younger brother"]},
+{"id": "w:1296680", "word": "罪", "fault": "a wrong meaning was right too", "wrong_meanings": ["reward, prize", "lie, fib", "failure, mistake"]},
+{"id": "w:1296670", "word": "材料", "fault": "a wrong meaning was right too", "wrong_meanings": ["tools", "seasoning, flavoring", "vegetable"]},
+{"id": "w:2026850", "word": "今すぐ", "fault": "the longest word of its gap was the answer", "wrong": ["今度", "明日", "ゆっくり"], "wrong_means": {"今度": "next time, this time", "明日": "tomorrow", "ゆっくり": "slowly, without hurrying"}, "wrong_meanings": ["next time, this time", "tomorrow", "every day, daily"]},
+{"id": "w:1535700", "word": "目立つ", "fault": "the longest word of its gap was the answer", "wrong": ["薄くなる", "治る", "残る"], "wrong_means": {"薄くなる": "to fade", "治る": "to get better, to get well", "残る": "to remain, to be left"}, "wrong_meanings": ["to hurt, to ache", "to get better, to get well", "to remain, to be left"]},
+{"id": "w:1157130", "word": "なす", "fault": "a wrong meaning was right too", "wrong_meanings": ["to break, to destroy", "to hide", "to look for"]},
+{"id": "w:1532870", "word": "鳴く", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to chirp, to meow (of a bird or an animal)"},
+{"id": "w:1133830", "word": "メモ", "fault": "a wrong meaning was right too", "wrong_meanings": ["envelope", "diary, journal", "map, atlas"]},
+{"id": "w:1251900", "word": "つなぐ", "fault": "a wrong meaning was right too", "wrong_meanings": ["to be connected", "to cut", "to change, to alter"]},
+{"id": "w:1048830", "word": "コース", "fault": "a wrong meaning was right too", "wrong_meanings": ["road, street, way", "lesson, class", "bridge"]},
+{"id": "w:1244310", "word": "苦い", "fault": "a wrong meaning was right too", "wrong_meanings": ["sweet, too soft, too easy on", "salty", "weak, thin"]},
+{"id": "w:1289150", "word": "今更", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "now that it's too late, after all this time"}
+]}

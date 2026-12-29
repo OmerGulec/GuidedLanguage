@@ -31,7 +31,7 @@
   ],
   "wrong_meanings": [
    "talk, story",
-   "rumour, rumor",
+   "invention",
    "article, news story"
   ],
   "mixed": [],
@@ -522,7 +522,7 @@
    "answer": "ことわざ",
    "others": [
     {
-     "form": "単語",
+     "form": "なぞなぞ",
      "why": null
     },
     {
@@ -761,7 +761,7 @@
    "かくふ"
   ],
   "wrong_meanings": [
-   "university, college",
+   "library",
    "(school) subject",
    "occupation, profession"
   ],
@@ -966,7 +966,7 @@
   "word": "適する",
   "reading": "てきする",
   "accent": 3,
-  "means": "to be fit, to be suited (for)",
+  "means": "to be suitable, to be suited (for)",
   "hook": "A chair that is 快適 (かいてき), comfortable, is one that 適する (てきする), suits you.",
   "passage": "0d4a60ede8c517cd",
   "wrong_readings": [
@@ -1914,7 +1914,7 @@
   "word": "罹る",
   "reading": "かかる",
   "accent": 2,
-  "means": "to catch, to come down with (an illness)",
+  "means": "to catch an illness, to come down with one",
   "hook": "A cold you 引く (ひく); the flu you 罹る (かかる), mostly written かかる.",
   "passage": "2dccec11bdca1d8b",
   "wrong_readings": [
@@ -2057,7 +2057,7 @@
   ],
   "wrong_meanings": [
    "ring, circle",
-   "box, case",
+   "lid",
    "wall, partition"
   ],
   "mixed": [],
@@ -2164,7 +2164,7 @@
    "せんじん"
   ],
   "wrong_meanings": [
-   "progress, getting better",
+   "preparation",
    "moving back, retreat",
    "turning, rotation"
   ],
@@ -2812,7 +2812,7 @@
      "why": null
     },
     {
-     "form": "年金",
+     "form": "保険金",
      "why": null
     }
    ]
@@ -3099,7 +3099,7 @@
    "こ"
   ],
   "wrong_meanings": [
-   "city",
+   "village",
    "town",
    "prefecture (of Japan)"
   ],
@@ -3611,9 +3611,9 @@
    "うごき"
   ],
   "wrong_meanings": [
-   "movement",
+   "holiday, day off",
    "experience",
-   "ability, faculty"
+   "looks, appearance"
   ],
   "mixed": [],
   "gap": {
@@ -3707,7 +3707,7 @@
      "why": null
     },
     {
-     "form": "会議",
+     "form": "スケジュール",
      "why": null
     }
    ]
@@ -3800,7 +3800,7 @@
      "why": null
     },
     {
-     "form": "握手",
+     "form": "自己紹介",
      "why": null
     },
     {
@@ -5182,7 +5182,7 @@
    "くわけ"
   ],
   "wrong_meanings": [
-   "telling apart, distinction",
+   "cooperation",
    "judgment",
    "rating, evaluation"
   ],
@@ -5649,7 +5649,7 @@
      "why": null
     },
     {
-     "form": "受付",
+     "form": "お土産屋",
      "why": null
     }
    ]

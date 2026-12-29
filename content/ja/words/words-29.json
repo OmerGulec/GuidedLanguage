@@ -1045,7 +1045,7 @@
    "さます"
   ],
   "wrong_meanings": [
-   "to get better; to heal",
+   "to make worse",
    "to prevent",
    "to find"
   ],
@@ -1416,7 +1416,7 @@
    "つよまる"
   ],
   "wrong_meanings": [
-   "to raise; to increase",
+   "to lower",
    "to abate, to weaken",
    "to disappear, to go out (of a light)"
   ],
@@ -1711,7 +1711,7 @@
    "まいしん"
   ],
   "wrong_meanings": [
-   "contempt; scorn",
+   "gratitude, thanks",
    "boasting",
    "criticism, judgement"
   ],
@@ -1781,7 +1781,7 @@
      "why": null
     },
     {
-     "form": "疑う",
+     "form": "聞き流す",
      "why": null
     },
     {
@@ -2254,7 +2254,7 @@
    "さつ"
   ],
   "wrong_meanings": [
-   "stairs; staircase",
+   "wall",
    "floor; storey",
    "metre (unit of length)"
   ],
@@ -2617,7 +2617,7 @@
   "passage": "3bd348eec5e01951",
   "wrong_readings": [],
   "wrong_meanings": [
-   "strolling; idly",
+   "cheerful, lively",
    "steady; firm",
    "easy; relaxed"
   ],
@@ -3426,7 +3426,7 @@
      "why": null
     },
     {
-     "form": "やっと",
+     "form": "いくらか",
      "why": null
     }
    ]
@@ -4088,7 +4088,7 @@
      "why": null
     },
     {
-     "form": "少し",
+     "form": "それなりに",
      "why": null
     }
    ]
@@ -4186,7 +4186,7 @@
      "why": null
     },
     {
-     "form": "移る",
+     "form": "引っ越す",
      "why": null
     },
     {
@@ -6255,7 +6255,7 @@
    "らっぱ"
   ],
   "wrong_meanings": [
-   "grass, weed",
+   "root",
    "vegetable",
    "bamboo"
   ],

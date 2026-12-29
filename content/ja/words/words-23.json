@@ -13,7 +13,7 @@
    "じょうつら"
   ],
   "wrong_meanings": [
-   "place",
+   "title",
    "photograph, photo",
    "program (e.g. TV)"
   ],
@@ -138,7 +138,7 @@
   "word": "半端",
   "reading": "はんぱ",
   "accent": 0,
-  "means": "odd, neither one thing nor the other",
+  "means": "incomplete, neither one thing nor the other; odd",
   "hook": "半分 (はんぶん) is half, and 半端 (はんぱ) stops halfway. So 半端ない (はんぱない), nothing half about it, is slang for insane.",
   "passage": "5c7efb3d28579902",
   "wrong_readings": [
@@ -261,7 +261,7 @@
    "answer": "くだらない",
    "others": [
     {
-     "form": "難しい",
+     "form": "素晴らしい",
      "why": null
     },
     {
@@ -501,7 +501,7 @@
      "why": null
     },
     {
-     "form": "歌手",
+     "form": "弁護士",
      "why": null
     },
     {
@@ -2514,7 +2514,7 @@
      "why": null
     },
     {
-     "form": "発表",
+     "form": "ラジオ体操",
      "why": null
     },
     {
@@ -5497,9 +5497,9 @@
    "ゆいたい"
   ],
   "wrong_meanings": [
-   "storage, preservation",
+   "destruction",
    "restoration, recovery",
-   "betterment, improvement"
+   "sale"
   ],
   "mixed": [
    {
@@ -5560,7 +5560,7 @@
      "why": null
     },
     {
-     "form": "戦争",
+     "form": "やけど",
      "why": null
     }
    ]
@@ -5724,7 +5724,7 @@
   "word": "導入",
   "reading": "どうにゅう",
   "accent": 0,
-  "means": "introduction; installation",
+  "means": "bringing in, introduction (of a system, a machine)",
   "hook": "導 (どう) guides, 入 (にゅう) goes in: 導入 (どうにゅう) walks the new system into the office.",
   "passage": "c794a9cf6795b52f",
   "wrong_readings": [
@@ -5886,7 +5886,7 @@
      "why": null
     },
     {
-     "form": "挨拶",
+     "form": "プレゼント",
      "why": null
     }
    ]
@@ -6119,7 +6119,7 @@
    "ひぞう"
   ],
   "wrong_meanings": [
-   "confusion",
+   "silence",
    "traffic jam",
    "dryness, aridity"
   ],
@@ -7293,7 +7293,7 @@
   "wrong_meanings": [
    "translation",
    "lesson, class",
-   "research, study"
+   "memory"
   ],
   "mixed": [
    {
@@ -7329,7 +7329,7 @@
   "word": "呼び出す",
   "reading": "よびだす",
   "accent": 3,
-  "means": "to call (someone) out; to summon",
+  "means": "to summon, to call someone out",
   "hook": "呼ぶ (よぶ) to call plus 出す (だす) out: 呼び出す (よびだす), and out you come, to the phone or to the boss.",
   "passage": "ca7a27f845b90ac7",
   "wrong_readings": [

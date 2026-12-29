@@ -1,0 +1,14 @@
+{"words": [
+{"id": "w:1003810", "word": "くたびれる", "fault": "a wrong meaning was right too", "wrong_meanings": ["to get excited", "to get drunk, to become intoxicated", "to lose, be beaten"]},
+{"id": "w:1073570", "word": "スマート", "fault": "a wrong meaning was right too", "wrong_meanings": ["cheap", "showy, loud", "plain, simple"]},
+{"id": "w:1596700", "word": "そろばん", "fault": "the longest word of its gap was the answer", "wrong": ["電卓", "トランプ", "顕微鏡"], "wrong_means": {"電卓": "calculator (electronic), pocket calculator", "トランプ": "playing cards", "顕微鏡": "microscope"}, "wrong_meanings": ["calculator (electronic)", "(measuring) ruler", "microscope"]},
+{"id": "w:1473870", "word": "売り切れ", "fault": "the longest word of its gap was the answer", "wrong": ["半額", "新品", "貸し出し中"], "wrong_means": {"半額": "half price", "新品": "brand-new article, new item", "貸し出し中": "on loan"}, "wrong_meanings": ["half price", "brand-new article", "free (of charge)"]},
+{"id": "w:1237370", "word": "教養", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "being well educated, culture"},
+{"id": "w:1315250", "word": "寺院", "fault": "a wrong meaning was right too", "wrong_meanings": ["castle", "Shinto shrine", "hospital, clinic"]},
+{"id": "w:1339630", "word": "でたらめ", "fault": "the longest word of its gap was the answer", "wrong": ["冗談", "秘密", "ことわざ"], "wrong_means": {"冗談": "joke, jest", "秘密": "secret, secrecy", "ことわざ": "proverb, saying"}, "wrong_meanings": ["joke, jest", "secret, secrecy", "rumour, rumor"]},
+{"id": "w:1259250", "word": "みっともない", "fault": "the longest word of its gap was the answer", "wrong": ["危ない", "つまらない", "面倒くさい"], "wrong_means": {"危ない": "dangerous, look out!", "つまらない": "boring; dull", "面倒くさい": "bothersome, tiresome"}, "wrong_meanings": ["dangerous, look out!", "boring, trivial, not worth much", "cold, unkind"]},
+{"id": "w:1264560", "word": "言葉遣い", "fault": "the longest word of its gap was the answer", "wrong": ["態度", "返事", "身だしなみ"], "wrong_means": {"態度": "attitude, manner", "返事": "reply, answer", "身だしなみ": "(personal) appearance, (personal) grooming"}, "wrong_meanings": ["attitude, manner", "reply, answer", "greeting, short speech"]},
+{"id": "w:1535300", "word": "目印", "fault": "a wrong meaning was right too", "wrong_meanings": ["entrance", "map, atlas", "reason, grounds"]},
+{"id": "w:1478550", "word": "はんこ", "fault": "the longest word of its gap was the answer", "wrong": ["現金", "切手", "パスポート"], "wrong_means": {"現金": "cash", "切手": "postage stamp", "パスポート": "passport"}, "wrong_meanings": ["cash, ready money", "postage stamp", "phone, phone call"]},
+{"id": "w:1329770", "word": "受け取り", "fault": "the longest word of its gap was the answer", "wrong": ["支払い", "要求", "引き渡し"], "wrong_means": {"支払い": "payment", "要求": "demand, firm request", "引き渡し": "delivery, handing over"}, "wrong_meanings": ["payment", "demand, firm request", "return, returning"]}
+]}

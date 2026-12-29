@@ -1,0 +1,8 @@
+{"words": [
+{"id": "w:1522050", "word": "ほとんど", "fault": "the longest word of its gap was the answer", "wrong": ["全部", "半分", "ようやく"], "forms": ["全部", "半分", "ようやく"], "wrong_means": {"全部": "all, entire", "半分": "half", "ようやく": "finally, at last"}, "wrong_meanings": ["all, entire", "half", "already, now, any more"]},
+{"id": "w:1347750", "word": "小さい", "fault": "a wrong meaning was right too", "wrong_meanings": ["big, loud", "dark", "weak, bad at"]},
+{"id": "w:1451210", "word": "動く", "fault": "a wrong meaning was right too", "wrong_meanings": ["to move something, set it in motion", "to stop", "to fall"]},
+{"id": "w:1591430", "word": "気持ち", "fault": "a wrong meaning was right too", "wrong_meanings": ["impression (that something gives)", "reason", "character (of a person)"]},
+{"id": "w:1577120", "word": "なぜ", "fault": "a wrong meaning was right too", "wrong_meanings": ["when", "where", "who"]},
+{"id": "w:1587290", "word": "いただく", "fault": "a wrong meaning was right too", "wrong_meanings": ["to give, to raise, lift", "to lose", "to make, to cook"]}
+]}

@@ -1,0 +1,11 @@
+{"words": [
+{"id": "w:1157170", "word": "する", "fault": "a wrong meaning was right too", "wrong_meanings": ["to become, to turn into", "to say, to call", "to sell"]},
+{"id": "w:1375610", "word": "なる", "fault": "the longest word of its gap was the answer", "wrong": ["あこがれる", "聞く", "頼む"], "forms": ["あこがれる", "聞く", "頼む"], "wrong_means": {"あこがれる": "to long for, to yearn for", "聞く": "to hear, to listen, to ask", "頼む": "to ask (a favour); to order"}, "wrong_meanings": ["to meet, to see (somebody)", "to hear, to listen", "to ask (a favour)"]},
+{"id": "w:1502390", "word": "もの", "fault": "the longest word of its gap was the answer", "wrong": ["場所", "映画", "テレビ"], "forms": ["場所", "映画", "テレビ"], "wrong_means": {"場所": "place, location", "映画": "movie, film", "テレビ": "television, TV"}, "wrong_meanings": ["place, location", "movie, film", "dream"]},
+{"id": "w:1606560", "word": "わかる", "fault": "a wrong meaning was right too", "wrong_meanings": ["to forget", "to hear, to listen", "to remember, memorize"]},
+{"id": "w:2008670", "word": "そうですね", "fault": "its meaning, cut to its first part among the choices, said something else; a wrong meaning was right too", "means": "that's right, yes; let me see", "wrong_meanings": ["no", "goodbye", "no way, surely not"]},
+{"id": "w:1420470", "word": "知る", "fault": "a wrong meaning was right too", "wrong_meanings": ["to forget", "to teach, to tell", "to lose"]},
+{"id": "w:1012480", "word": "もう", "fault": "a wrong meaning was right too", "wrong_meanings": ["still; not yet", "together", "all the time, much, far"]},
+{"id": "w:1596930", "word": "確か", "fault": "a wrong meaning was right too", "wrong_meanings": ["perhaps", "impossible, unreasonable", "important, significant"]},
+{"id": "w:1521400", "word": "僕", "fault": "a wrong meaning was right too", "wrong_meanings": ["they, them", "he, him", "she, her"]}
+]}

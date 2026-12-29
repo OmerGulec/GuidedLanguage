@@ -1,0 +1,9 @@
+{"words": [
+{"id": "w:1374550", "word": "すごい", "fault": "a wrong meaning was right too", "wrong_meanings": ["calm, peaceful", "scary, scared", "boring, trivial, not worth much"]},
+{"id": "w:1584930", "word": "あまり", "fault": "the longest word of its gap was the answer", "wrong": ["めったに", "まだ", "全然"], "forms": ["めったに", "まだ", "全然"], "wrong_means": {"めったに": "rarely, seldom", "まだ": "still, not yet", "全然": "not at all, totally (casual)"}, "wrong_meanings": ["already, now, any more", "still, not yet", "not at all, totally (casual)"]},
+{"id": "w:1348910", "word": "少ない", "fault": "a wrong meaning was right too", "wrong_meanings": ["heavy", "short", "many, numerous"]},
+{"id": "w:1604870", "word": "むしろ", "fault": "the longest word of its gap was the answer", "wrong": ["また", "そろそろ", "今"], "forms": ["また", "そろそろ", "今"], "wrong_means": {"また": "again, also", "そろそろ": "soon, it's about time", "今": "now, the present time"}, "wrong_meanings": ["again, also", "every day, daily", "now, the present time"]},
+{"id": "w:2068080", "word": "どれくらい", "fault": "the longest word of its gap was the answer", "wrong": ["どうして", "どんなふうに", "本当に"], "forms": ["どうして", "どんなふうに", "本当に"], "wrong_means": {"どうして": "why, how", "どんなふうに": "in what way", "本当に": "really, truly"}, "wrong_meanings": ["why, how", "still, not yet", "really, truly"]},
+{"id": "w:1189200", "word": "何度も", "fault": "the longest word of its gap was the answer", "wrong": ["一度", "途中まで", "少し"], "forms": ["一度", "途中まで", "少し"], "wrong_means": {"一度": "once, one time", "途中まで": "halfway", "少し": "a little, a bit"}, "wrong_meanings": ["once, one time", "all, entire", "a little, a bit"]},
+{"id": "w:1200490", "word": "懐かしい", "fault": "a wrong meaning was right too", "wrong_meanings": ["lonely", "strict", "rare, unusual"]}
+]}

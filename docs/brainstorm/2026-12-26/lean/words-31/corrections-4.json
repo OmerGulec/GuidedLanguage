@@ -1,0 +1,13 @@
+{"words": [
+{"id": "w:1199010", "word": "解釈", "fault": "a wrong meaning was right too", "wrong_meanings": ["discovery", "report, information", "judgment, judgement"]},
+{"id": "w:1404100", "word": "すなわち", "fault": "a wrong meaning was right too", "wrong_meanings": ["probably, maybe", "if I remember rightly", "however"]},
+{"id": "w:1603820", "word": "前もって", "fault": "the longest word of its gap was the answer", "wrong": ["あらためて", "すぐ", "必ず"], "wrong_means": {"あらためて": "another time, again", "すぐ": "right away", "必ず": "without fail"}, "wrong_meanings": ["next time, soon", "right away", "without fail"]},
+{"id": "w:1505650", "word": "文明", "fault": "a wrong meaning was right too", "wrong_meanings": ["religion", "medical science", "technology, skill"]},
+{"id": "w:1320170", "word": "失望", "fault": "a wrong meaning was right too", "wrong_meanings": ["surprise", "anger, rage", "anxiety, uneasiness"]},
+{"id": "w:1257810", "word": "めくる", "fault": "its meaning, cut to its first part among the choices, said something else; the longest word of its gap was the answer", "means": "to turn a page, to leaf through", "wrong": ["破る", "折る", "書き写す"], "wrong_means": {"破る": "to break (a promise, a rule); to tear", "折る": "to fold", "書き写す": "to copy (down), to transcribe"}, "wrong_meanings": ["to tear, to rip", "to fold", "to read"]},
+{"id": "w:1588550", "word": "売り場", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "sales counter, department (in a shop)"},
+{"id": "w:1601650", "word": "引き出し", "fault": "the longest word of its gap was the answer", "wrong": ["箱", "ごみ箱", "冷蔵庫"], "wrong_means": {"箱": "box, case", "ごみ箱": "trash can, garbage can", "冷蔵庫": "refrigerator, fridge"}, "wrong_meanings": ["box, case", "bag, sack", "refrigerator, fridge"]},
+{"id": "w:1345020", "word": "女王", "fault": "a wrong meaning was right too", "wrong_meanings": ["goddess", "president (of a country)", "prime minister"]},
+{"id": "w:1183300", "word": "ぬるい", "fault": "the longest word of its gap was the answer", "wrong": ["冷たい", "苦い", "酸っぱい"], "wrong_means": {"冷たい": "cold (to the touch)", "苦い": "bitter", "酸っぱい": "sour"}, "wrong_meanings": ["cold (to the touch)", "bitter (taste)", "sweet"]},
+{"id": "w:1297110", "word": "坂", "fault": "a wrong meaning was right too", "wrong_meanings": ["stairs, stairway", "bridge", "roof"]}
+]}

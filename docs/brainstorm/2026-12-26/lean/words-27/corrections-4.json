@@ -1,0 +1,12 @@
+{"words": [
+{"id": "w:1182030", "word": "黄色い", "fault": "the longest word of its gap was the answer", "wrong": ["赤い", "青い", "可愛い"], "wrong_means": {"赤い": "red, crimson", "青い": "blue, green", "可愛い": "cute, adorable"}, "wrong_meanings": ["red, crimson", "blue, green", "white"]},
+{"id": "w:1606020", "word": "蘇る", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to come back to life; to come back (of a memory)"},
+{"id": "w:1632650", "word": "ポン", "fault": "a wrong meaning was right too", "wrong_meanings": ["thump; thud", "creak", "clang; hard knock"]},
+{"id": "w:1508750", "word": "こめ", "fault": "the longest word of its gap was the answer", "wrong": ["ご飯", "麦", "じゃがいも"], "wrong_means": {"ご飯": "cooked rice; meal", "麦": "wheat; barley", "じゃがいも": "potato"}, "wrong_meanings": ["cooked rice; meal", "wheat; barley", "beans"]},
+{"id": "w:1486010", "word": "微笑み", "fault": "the longest word of its gap was the answer", "wrong": ["怒り", "喜び", "くやしさ"], "wrong_means": {"怒り": "anger", "喜び": "joy", "くやしさ": "chagrin, bitterness"}, "wrong_meanings": ["anger", "joy", "tears"]},
+{"id": "w:1517690", "word": "ぬいぐるみ", "fault": "the longest word of its gap was the answer", "wrong": ["人形", "着ぐるみ", "かくれんぼ"], "wrong_means": {"人形": "doll", "着ぐるみ": "animal costume", "かくれんぼ": "hide-and-seek (game), hide-and-go-seek"}, "wrong_meanings": ["doll", "animal costume", "picture book"]},
+{"id": "w:1001970", "word": "おしまい", "fault": "the longest word of its gap was the answer", "wrong": ["仲直り", "安心", "決まり"], "wrong_means": {"仲直り": "making up (after a quarrel)", "安心": "relief; peace of mind", "決まり": "settled; a rule"}, "wrong_meanings": ["enough", "relief; peace of mind", "settled; a rule"]},
+{"id": "w:1586850", "word": "あるいは", "fault": "a wrong meaning was right too", "wrong_meanings": ["of course", "as I thought; after all", "surely not"]},
+{"id": "w:1272280", "word": "交通", "fault": "a wrong meaning was right too", "wrong_meanings": ["broadcasting", "construction work", "match; game"]},
+{"id": "w:1099950", "word": "バレー", "fault": "a wrong meaning was right too", "wrong_meanings": ["basketball", "baseball", "table tennis"]}
+]}

@@ -1,0 +1,16 @@
+{"words": [
+{"id": "w:1357030", "word": "譲る", "fault": "its meaning, cut to its first part among the choices, said something else; a wrong meaning was right too", "means": "to hand over, to give up (to someone)", "wrong_meanings": ["to lend, to loan", "to give back, return", "to steal"]},
+{"id": "w:1544990", "word": "預ける", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to leave with someone, to deposit"},
+{"id": "w:1590820", "word": "代わる", "fault": "a wrong meaning was right too", "wrong_meanings": ["to compete", "to help, to assist", "to wait"]},
+{"id": "w:1156110", "word": "委員会", "fault": "the longest word of its gap was the answer", "wrong": ["会社", "弁護士", "銀行"], "wrong_means": {"会社": "company, corporation", "弁護士": "lawyer", "銀行": "bank, banking institution"}, "wrong_meanings": ["company, corporation", "university, college", "bank, banking institution"]},
+{"id": "w:1172500", "word": "うなぎ", "fault": "the longest word of its gap was the answer", "wrong": ["鳥", "亀", "どじょう"], "wrong_means": {"鳥": "bird, chicken", "亀": "turtle; tortoise", "どじょう": "loach"}, "wrong_meanings": ["bird, chicken", "tortoise, turtle", "crab"]},
+{"id": "w:1517860", "word": "はちみつ", "fault": "the longest word of its gap was the answer", "wrong": ["どんぐり", "果物", "牛乳"], "wrong_means": {"どんぐり": "acorn", "果物": "fruit", "牛乳": "(cow's) milk"}, "wrong_meanings": ["fish", "fruit", "(cow's) milk"]},
+{"id": "w:1409520", "word": "体質", "fault": "its meaning, cut to its first part among the choices, said something else; a wrong meaning was right too", "means": "one's physical make-up, constitution", "wrong_meanings": ["physical condition", "age", "liking, taste"]},
+{"id": "w:1463930", "word": "日記", "fault": "a wrong meaning was right too", "wrong_meanings": ["letter, note", "dictionary", "newspaper"]},
+{"id": "w:1443940", "word": "電話番号", "fault": "the longest word of its gap was the answer", "wrong": ["名前", "メールアドレス", "誕生日"], "wrong_means": {"名前": "name", "メールアドレス": "email address", "誕生日": "birthday"}, "wrong_meanings": ["name", "address, residence", "birthday"]},
+{"id": "w:1214870", "word": "観光客", "fault": "the longest word of its gap was the answer", "wrong": ["乗客", "外国人", "記者"], "wrong_means": {"乗客": "passenger", "外国人": "foreigner", "記者": "reporter, journalist"}, "wrong_meanings": ["passenger", "student", "reporter, journalist"]},
+{"id": "w:1526670", "word": "満たす", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to satisfy, to meet (a need, a condition)"},
+{"id": "w:1456930", "word": "つっこみ", "fault": "the longest word of its gap was the answer", "wrong": ["質問", "意見", "ひらめき"], "wrong_means": {"質問": "question, inquiry", "意見": "opinion, view", "ひらめき": "flash of insight"}, "wrong_meanings": ["question, inquiry", "opinion, view", "observation, survey"]},
+{"id": "w:1420620", "word": "知人", "fault": "a wrong meaning was right too", "wrong_meanings": ["stranger", "family", "coworker, co-worker"]},
+{"id": "w:1441000", "word": "転がる", "fault": "a wrong meaning was right too", "wrong_meanings": ["to swim", "to fly", "to climb"]}
+]}

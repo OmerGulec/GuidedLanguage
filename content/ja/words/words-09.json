@@ -93,7 +93,7 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "to cry, to shed tears",
-   "to fall over, to collapse",
+   "to wake up",
    "to run away, to flee"
   ],
   "mixed": [],
@@ -393,7 +393,7 @@
   "word": "効く",
   "reading": "きく",
   "accent": 0,
-  "means": "to work, have an effect",
+  "means": "to have an effect, to work (of medicine)",
   "hook": "Same sound as 聞く (きく), to listen: when the medicine 効く (きく), your headache finally listens.",
   "passage": "8c57ecf8121cd1c1",
   "wrong_readings": [
@@ -734,7 +734,7 @@
      "why": null
     },
     {
-     "form": "今朝",
+     "form": "おととい",
      "why": null
     },
     {
@@ -1618,7 +1618,7 @@
   ],
   "wrong_meanings": [
    "number that a thing carries (a phone, a room)",
-   "amount, how much there is",
+   "size",
    "time"
   ],
   "mixed": [
@@ -2739,7 +2739,7 @@
      "why": null
     },
     {
-     "form": "難しい",
+     "form": "うっとうしい",
      "why": null
     }
    ]
@@ -2870,7 +2870,7 @@
   "word": "広い",
   "reading": "ひろい",
   "accent": 2,
-  "means": "big, wide (of a place)",
+  "means": "wide, spacious, big (of a place)",
   "hook": "広島 (ひろしま), Hiroshima, is written 'wide island': 広い (ひろい) is the wide.",
   "passage": "fed032ad2b00c139",
   "wrong_readings": [
@@ -3481,7 +3481,7 @@
   "word": "通う",
   "reading": "かよう",
   "accent": 0,
-  "means": "to go to (school, work)",
+  "means": "to go regularly, to commute (to school, to work)",
   "hook": "火曜 (かよう) is Tuesday: Tuesday and every other weekday, you 通う (かよう) to school or work.",
   "passage": "95733090705f8e3e",
   "wrong_readings": [

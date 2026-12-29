@@ -1,0 +1,16 @@
+{"words": [
+{"id": "w:1386370", "word": "説", "fault": "a wrong meaning was right too", "wrong_meanings": ["talk, story", "invention", "article, news story"]},
+{"id": "w:1264600", "word": "ことわざ", "fault": "the longest word of its gap was the answer", "wrong": ["なぞなぞ", "表現", "挨拶"], "wrong_means": {"なぞなぞ": "riddle (asked for fun)", "表現": "expression, representation", "挨拶": "greeting, short speech"}, "wrong_meanings": ["word, vocabulary", "expression, representation", "greeting, short speech"]},
+{"id": "w:1207080", "word": "学部", "fault": "a wrong meaning was right too", "wrong_meanings": ["library", "(school) subject", "occupation, profession"]},
+{"id": "w:1437340", "word": "適する", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to be suitable, to be suited (for)"},
+{"id": "w:1609500", "word": "罹る", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to catch an illness, to come down with one"},
+{"id": "w:1562610", "word": "枠", "fault": "a wrong meaning was right too", "wrong_meanings": ["ring, circle", "lid", "wall, partition"]},
+{"id": "w:1393350", "word": "前進", "fault": "a wrong meaning was right too", "wrong_meanings": ["preparation", "moving back, retreat", "turning, rotation"]},
+{"id": "w:1347530", "word": "奨学金", "fault": "the longest word of its gap was the answer", "wrong": ["給料", "賞金", "保険金"], "wrong_means": {"給料": "salary, wages", "賞金": "prize money, reward", "保険金": "insurance payout, insurance money"}, "wrong_meanings": ["salary, wages", "prize money, monetary award", "annuity, pension"]},
+{"id": "w:1244080", "word": "区", "fault": "a wrong meaning was right too", "wrong_meanings": ["village", "town", "prefecture (of Japan)"]},
+{"id": "w:1451040", "word": "働き", "fault": "a wrong meaning was right too", "wrong_meanings": ["holiday, day off", "experience", "looks, appearance"]},
+{"id": "w:1019940", "word": "アンケート", "fault": "the longest word of its gap was the answer", "wrong": ["リスト", "試験", "スケジュール"], "wrong_means": {"リスト": "list", "試験": "examination, exam", "スケジュール": "schedule"}, "wrong_meanings": ["list", "examination, exam", "meeting, conference"]},
+{"id": "w:1002030", "word": "お辞儀", "fault": "the longest word of its gap was the answer", "wrong": ["挨拶", "自己紹介", "お礼"], "wrong_means": {"挨拶": "greeting", "自己紹介": "introducing oneself", "お礼": "thanks"}, "wrong_meanings": ["greeting", "handshake", "thanks"]},
+{"id": "w:1291410", "word": "差別", "fault": "a wrong meaning was right too", "wrong_meanings": ["cooperation", "judgment", "rating, evaluation"]},
+{"id": "w:1002100", "word": "お手洗い", "fault": "the longest word of its gap was the answer", "wrong": ["台所", "玄関", "お土産屋"], "wrong_means": {"台所": "kitchen", "玄関": "entrance (of a house); front door", "お土産屋": "souvenir shop"}, "wrong_meanings": ["kitchen", "entrance, front door", "reception (desk)"]}
+]}

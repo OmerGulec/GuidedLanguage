@@ -1,0 +1,10 @@
+{"words": [
+{"id": "w:1604280", "word": "まれ", "fault": "the longest word of its gap was the answer", "wrong": ["無理", "不思議", "大変"], "wrong_means": {"無理": "impossible", "不思議": "strange, mysterious", "大変": "hard; tough"}, "wrong_meanings": ["impossible", "easy; simple", "hard; tough"]},
+{"id": "w:1557490", "word": "礼儀正しい", "fault": "the longest word of its gap was the answer", "wrong": ["優しい", "厳しい", "疑い深い"], "wrong_means": {"優しい": "kind; gentle", "厳しい": "strict", "疑い深い": "doubting, distrustful"}, "wrong_meanings": ["kind; gentle", "strict", "cheerful; bright"]},
+{"id": "w:1450440", "word": "逃れる", "fault": "a wrong meaning was right too", "wrong_meanings": ["to hold on", "to forget, to forget about", "to enjoy, to take pleasure in"]},
+{"id": "w:1303490", "word": "散る", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to scatter, to fall (blossoms, leaves)"},
+{"id": "w:1490670", "word": "品物", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "goods, item, article"},
+{"id": "w:1577460", "word": "かえる", "fault": "the longest word of its gap was the answer", "wrong": ["蛇", "とかげ", "魚"], "wrong_means": {"蛇": "snake", "とかげ": "lizard", "魚": "fish"}, "wrong_meanings": ["snake", "insect; bug", "fish"]},
+{"id": "w:1605320", "word": "漏らす", "fault": "a wrong meaning was right too", "wrong_meanings": ["to block", "to hear; to ask", "to sell"]},
+{"id": "w:2532360", "word": "部活動", "fault": "the longest word of its gap was the answer", "wrong": ["運動", "仕事", "アルバイト"], "wrong_means": {"運動": "exercise, movement", "仕事": "work, job", "アルバイト": "part-time job, side job"}, "wrong_meanings": ["exercise, movement", "work, job", "hobby, taste"]}
+]}

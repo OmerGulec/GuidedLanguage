@@ -1,0 +1,7 @@
+{"words": [
+{"id": "w:1982860", "word": "代", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "decade of one's age, as in one's twenties (二十代); cost, charge (電気代)"},
+{"id": "w:1291330", "word": "差す", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to put up an umbrella; to shine in"},
+{"id": "w:1725390", "word": "このまま", "fault": "the longest word of its gap was the answer", "wrong": ["この辺", "あさって", "一人"], "forms": ["この辺", "あさって", "一人"], "wrong_means": {"この辺": "this area, around here", "あさって": "day after tomorrow", "一人": "one person, alone"}, "wrong_meanings": ["this area, around here", "tomorrow", "one person, alone"]},
+{"id": "w:1600270", "word": "乗せる", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to put on top of, to give a lift"},
+{"id": "w:1451170", "word": "動かす", "fault": "the longest word of its gap was the answer", "wrong": ["動く", "片付ける", "壊す"], "wrong_means": {"動く": "to move (by itself)", "片付ける": "to tidy up, put away", "壊す": "to break, to destroy"}, "wrong_meanings": ["to move by itself", "to fix, repair", "to break, to destroy"]}
+]}

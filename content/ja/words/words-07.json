@@ -243,7 +243,7 @@
    "answer": "わけ",
    "others": [
     {
-     "form": "方法",
+     "form": "タイミング",
      "why": null
     },
     {
@@ -453,7 +453,7 @@
   ],
   "wrong_meanings": [
    "year",
-   "time",
+   "month",
    "week"
   ],
   "mixed": [],
@@ -1235,7 +1235,7 @@
      "why": null
     },
     {
-     "form": "今日",
+     "form": "たまたま",
      "why": null
     }
    ]
@@ -1713,7 +1713,7 @@
    "わたす"
   ],
   "wrong_meanings": [
-   "to help, to save",
+   "to throw away",
    "to protect, to keep",
    "to think, to feel"
   ],
@@ -2602,7 +2602,7 @@
   "wrong_meanings": [
    "but, however",
    "for example, for instance",
-   "by the way, incidentally"
+   "or else"
   ],
   "mixed": [],
   "gap": {
@@ -2640,7 +2640,7 @@
    "れいたい"
   ],
   "wrong_meanings": [
-   "cold, of the weather",
+   "hot",
    "warm",
    "sweet"
   ],
@@ -2802,7 +2802,7 @@
    "じごう"
   ],
   "wrong_meanings": [
-   "incident, (police) case",
+   "crime",
    "fire, conflagration",
    "illness, disease"
   ],
@@ -3526,7 +3526,7 @@
   "word": "つい",
   "reading": "つい",
   "accent": 1,
-  "means": "just (now, recently); without meaning to",
+  "means": "without meaning to; just (now, recently)",
   "hook": "Just one more biscuit, and つい you've eaten the whole packet. It was full just now, ついさっき.",
   "passage": "ef873e3f67582389",
   "wrong_readings": [],

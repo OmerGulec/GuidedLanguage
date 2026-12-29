@@ -1,0 +1,14 @@
+{"words": [
+{"id": "w:1165670", "word": "いっぱい", "fault": "the longest word of its gap was the answer", "wrong": ["少し", "一人", "ときどき"], "forms": ["少し", "一人", "ときどき"], "wrong_means": {"少し": "a little, a bit", "一人": "one person, alone", "ときどき": "sometimes, occasionally"}, "wrong_meanings": ["a little, a bit", "one person, alone", "still, not yet"]},
+{"id": "w:1406030", "word": "そのまま", "fault": "the longest word of its gap was the answer", "wrong": ["別々", "ばらばら", "半分"], "wrong_means": {"別々": "separate, different", "ばらばら": "scattered, disperse", "半分": "half"}, "wrong_meanings": ["separate, respective", "the opposite, the other way round", "half"]},
+{"id": "w:1535780", "word": "もちろん", "fault": "the longest word of its gap was the answer", "wrong": ["多分", "実は", "そろそろ"], "wrong_means": {"多分": "probably, maybe", "実は": "actually", "そろそろ": "soon, it's about time"}, "wrong_meanings": ["probably, maybe", "actually", "sometimes, occasionally"]},
+{"id": "w:1602060", "word": "ひどい", "fault": "the longest word of its gap was the answer", "wrong": ["優しい", "楽しい", "おとなしい"], "wrong_means": {"優しい": "kind, gentle", "楽しい": "fun, enjoyable", "おとなしい": "quiet; well-behaved"}, "wrong_meanings": ["kind, gentle", "enjoyable, fun", "weak, bad at"]},
+{"id": "w:1215320", "word": "間違い", "fault": "the longest word of its gap was the answer", "wrong": ["約束", "質問", "言い争い"], "wrong_means": {"約束": "promise, plans to meet", "質問": "question, inquiry", "言い争い": "a quarrel, argument"}, "wrong_meanings": ["promise, plans to meet", "question, inquiry", "quarrel, brawl"]},
+{"id": "w:1284430", "word": "合う", "fault": "a wrong meaning was right too", "wrong_meanings": ["to break", "to use, to spend", "to turn, spin, to go round"]},
+{"id": "w:1316040", "word": "時期", "fault": "a wrong meaning was right too", "wrong_meanings": ["distance", "place, location", "country, home country"]},
+{"id": "w:1387240", "word": "まず", "fault": "the longest word of its gap was the answer", "wrong": ["そのあと", "今", "明日"], "forms": ["そのあと", "今", "明日"], "wrong_means": {"そのあと": "after that, afterwards", "今": "now, the present time", "明日": "tomorrow"}, "wrong_meanings": ["next, following", "now, the present time", "tomorrow"]},
+{"id": "w:1405800", "word": "続ける", "fault": "a wrong meaning was right too", "wrong_meanings": ["to wait", "to start, to begin", "to stop, quit, to give up on"]},
+{"id": "w:1529550", "word": "なくなる", "fault": "a wrong meaning was right too", "wrong_meanings": ["to lose something", "to be found", "to remain, to be left"]},
+{"id": "w:1378860", "word": "生活", "fault": "a wrong meaning was right too", "wrong_meanings": ["dream", "work, job", "travel, trip"]},
+{"id": "w:1321900", "word": "写真", "fault": "a wrong meaning was right too", "wrong_meanings": ["stamp", "letter, note", "map, atlas"]}
+]}

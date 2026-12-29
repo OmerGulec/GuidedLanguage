@@ -11,7 +11,7 @@
   "wrong_meanings": [
    "to become, to turn into",
    "to say, to call",
-   "to make, to cook"
+   "to sell"
   ],
   "mixed": [],
   "gap": {
@@ -140,7 +140,7 @@
    "answer": "なる",
    "others": [
     {
-     "form": "会う",
+     "form": "あこがれる",
      "why": null
     },
     {
@@ -622,7 +622,7 @@
      "why": null
     },
     {
-     "form": "夢",
+     "form": "テレビ",
      "why": null
     }
    ]
@@ -757,7 +757,7 @@
   "passage": "9fbe450201a99bff",
   "wrong_readings": [],
   "wrong_meanings": [
-   "to find out, get to know",
+   "to forget",
    "to hear, to listen",
    "to remember, memorize"
   ],
@@ -1359,13 +1359,13 @@
   "word": "そうですね",
   "reading": "そうですね",
   "accent": null,
-  "means": "yes, that's right",
+  "means": "that's right, yes; let me see",
   "hook": "そう, so, and ですね, isn't it: 'That's so, isn't it.' Said slowly, it buys you time to answer.",
   "passage": "f98010bec3475e56",
   "wrong_readings": [],
   "wrong_meanings": [
    "no",
-   "I see, that's right!",
+   "goodbye",
    "no way, surely not"
   ],
   "mixed": [],
@@ -1440,9 +1440,9 @@
    "みる"
   ],
   "wrong_meanings": [
-   "to understand",
+   "to forget",
    "to teach, to tell",
-   "to remember, memorize"
+   "to lose"
   ],
   "mixed": [
    {
@@ -1484,7 +1484,7 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "still; not yet",
-   "again, also",
+   "together",
    "all the time, much, far"
   ],
   "mixed": [
@@ -1566,7 +1566,7 @@
    "たずか"
   ],
   "wrong_meanings": [
-   "certainly, it's true that",
+   "perhaps",
    "impossible, unreasonable",
    "important, significant"
   ],
@@ -1841,7 +1841,7 @@
    "かれ"
   ],
   "wrong_meanings": [
-   "you",
+   "they, them",
    "he, him",
    "she, her"
   ],

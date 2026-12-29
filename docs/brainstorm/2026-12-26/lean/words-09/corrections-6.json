@@ -1,0 +1,9 @@
+{"words": [
+{"id": "w:1384860", "word": "きれる", "fault": "a wrong meaning was right too", "wrong_meanings": ["to cry, to shed tears", "to wake up", "to run away, to flee"]},
+{"id": "w:1591100", "word": "効く", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to have an effect, to work (of medicine)"},
+{"id": "w:1388170", "word": "先ほど", "fault": "the longest word of its gap was the answer", "wrong": ["昨日", "おととい", "先週"], "forms": ["昨日", "おととい", "先週"], "wrong_means": {"昨日": "yesterday", "おととい": "day before yesterday", "先週": "last week, the week before"}, "wrong_meanings": ["yesterday", "this morning", "last week, the week before"]},
+{"id": "w:1580820", "word": "数", "fault": "a wrong meaning was right too", "wrong_meanings": ["number that a thing carries (a phone, a room)", "size", "time"]},
+{"id": "w:1541560", "word": "ありがたい", "fault": "the longest word of its gap was the answer", "wrong": ["恥ずかしい", "寂しい", "うっとうしい"], "forms": ["恥ずかしい", "寂しい", "うっとうしい"], "wrong_means": {"恥ずかしい": "embarrassing, embarrassed, ashamed", "寂しい": "lonely", "うっとうしい": "gloomy, annoying"}, "wrong_meanings": ["embarrassing, embarrassed", "lonely, to miss (somebody)", "difficult, hard"]},
+{"id": "w:1278410", "word": "広い", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "wide, spacious, big (of a place)"},
+{"id": "w:1432850", "word": "通う", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to go regularly, to commute (to school, to work)"}
+]}

@@ -1,0 +1,16 @@
+{"words": [
+{"id": "w:1307790", "word": "子育て", "fault": "the longest word of its gap was the answer", "wrong": ["引っ越し", "結婚", "節約"], "wrong_means": {"引っ越し": "moving (to a new home)", "結婚": "marriage", "節約": "saving (money, time and so on), not wasting it"}, "wrong_meanings": ["housework, domestic chores", "marriage", "saving, economising"]},
+{"id": "w:1571760", "word": "ばら", "fault": "the longest word of its gap was the answer", "wrong": ["桜", "ひまわり", "梅"], "wrong_means": {"桜": "cherry tree, cherry blossom", "ひまわり": "sunflower", "梅": "Japanese plum; ume"}, "wrong_meanings": ["cherry tree, cherry blossom", "chrysanthemum", "Japanese apricot"]},
+{"id": "w:1515580", "word": "呆れる", "fault": "its meaning, cut to its first part among the choices, said something else", "means": "to be appalled, amazed (at something bad)"},
+{"id": "w:1252140", "word": "計算", "fault": "a wrong meaning was right too", "wrong_meanings": ["judgment, judgement", "translation", "memory, recollection"]},
+{"id": "w:1275320", "word": "厚い", "fault": "a wrong meaning was right too", "wrong_meanings": ["hot (to the touch)", "thin", "heavy"]},
+{"id": "w:1477960", "word": "髪の毛", "fault": "the longest word of its gap was the answer", "wrong": ["足", "指", "首飾り"], "wrong_means": {"足": "leg; foot", "指": "finger, toe", "首飾り": "necklace, choker"}, "wrong_meanings": ["leg; foot", "finger, toe", "neck"]},
+{"id": "w:1318620", "word": "自分自身", "fault": "the longest word of its gap was the answer", "wrong": ["家族", "子供たち", "彼女"], "wrong_means": {"家族": "family", "子供たち": "children, kids", "彼女": "she; girlfriend"}, "wrong_meanings": ["family", "other people", "she; girlfriend"]},
+{"id": "w:1582820", "word": "入り口", "fault": "the longest word of its gap was the answer", "wrong": ["出口", "窓口", "非常口"], "wrong_means": {"出口": "exit, way out", "窓口": "counter, service window", "非常口": "emergency exit"}, "wrong_meanings": ["exit, way out", "counter, window", "reception (desk)"]},
+{"id": "w:1490070", "word": "評判", "fault": "a wrong meaning was right too", "wrong_meanings": ["announcement", "clothes; outfit", "health"]},
+{"id": "w:1753790", "word": "世界中", "fault": "the longest word of its gap was the answer", "wrong": ["国中", "近所", "日本中"], "wrong_means": {"国中": "all over the country", "近所": "neighbourhood", "日本中": "throughout Japan"}, "wrong_meanings": ["all over the country", "neighbourhood", "abroad"]},
+{"id": "w:1612030", "word": "申し訳ありません", "fault": "a wrong meaning was right too", "wrong_meanings": ["congratulations", "thank you for all you have done for me", "thank you for your hard work"]},
+{"id": "w:2407280", "word": "お腹いっぱい", "fault": "the longest word of its gap was the answer", "wrong": ["空腹", "元気", "お腹ぺこぺこ"], "wrong_means": {"空腹": "hungry", "元気": "well; lively", "お腹ぺこぺこ": "starving, very hungry"}, "wrong_meanings": ["hungry", "well; lively", "ill"]},
+{"id": "w:1356870", "word": "蒸し暑い", "fault": "the longest word of its gap was the answer", "wrong": ["過ごしやすい", "涼しい", "暖かい"], "wrong_means": {"過ごしやすい": "pleasant, of the weather", "涼しい": "cool, refreshing", "暖かい": "warm"}, "wrong_meanings": ["cold (of weather)", "cool, refreshing", "warm"]},
+{"id": "w:1374300", "word": "世話", "fault": "a wrong meaning was right too", "wrong_meanings": ["persuasion", "worry, concern", "apology"]}
+]}

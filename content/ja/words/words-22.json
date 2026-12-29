@@ -961,7 +961,7 @@
   "word": "譲る",
   "reading": "ゆずる",
   "accent": 0,
-  "means": "to give up (to someone); to hand over",
+  "means": "to hand over, to give up (to someone)",
   "hook": "ゆずる: you (ゆ) take it, I'll go without.",
   "passage": "5779f099eac0f55a",
   "wrong_readings": [
@@ -972,7 +972,7 @@
   "wrong_meanings": [
    "to lend, to loan",
    "to give back, return",
-   "to sell"
+   "to steal"
   ],
   "mixed": [
    {
@@ -1514,7 +1514,7 @@
   "word": "預ける",
   "reading": "あずける",
   "accent": 3,
-  "means": "to leave (with someone); to deposit",
+  "means": "to leave with someone, to deposit",
   "hook": "あずける: ah, it's (あず) in good hands now.",
   "passage": "fbf33b01a5fbd923",
   "wrong_readings": [
@@ -2416,7 +2416,7 @@
    "まわる"
   ],
   "wrong_meanings": [
-   "to change",
+   "to compete",
    "to help, to assist",
    "to wait"
   ],
@@ -3066,7 +3066,7 @@
      "why": null
     },
     {
-     "form": "大学",
+     "form": "弁護士",
      "why": null
     },
     {
@@ -3347,7 +3347,7 @@
      "why": null
     },
     {
-     "form": "蟹",
+     "form": "どじょう",
      "why": null
     }
    ]
@@ -3886,7 +3886,7 @@
    "answer": "はちみつ",
    "others": [
     {
-     "form": "魚",
+     "form": "どんぐり",
      "why": null
     },
     {
@@ -4085,7 +4085,7 @@
   "word": "体質",
   "reading": "たいしつ",
   "accent": 0,
-  "means": "constitution, what your body is like",
+  "means": "one's physical make-up, constitution",
   "hook": "体 (からだ) is your body and 質 (しつ) its quality: 体質 (たいしつ), the body you were born with.",
   "passage": "52af641820d792fb",
   "wrong_readings": [
@@ -4095,7 +4095,7 @@
   ],
   "wrong_meanings": [
    "physical condition",
-   "character (of a person)",
+   "age",
    "liking, taste"
   ],
   "mixed": [
@@ -5008,7 +5008,7 @@
   ],
   "wrong_meanings": [
    "letter, note",
-   "magazine, journal",
+   "dictionary",
    "newspaper"
   ],
   "mixed": [],
@@ -5063,7 +5063,7 @@
      "why": null
     },
     {
-     "form": "住所",
+     "form": "メールアドレス",
      "why": null
     },
     {
@@ -5143,7 +5143,7 @@
      "why": null
     },
     {
-     "form": "学生",
+     "form": "外国人",
      "why": null
     },
     {
@@ -5923,7 +5923,7 @@
   "word": "満たす",
   "reading": "みたす",
   "accent": 2,
-  "means": "to meet, to satisfy (a need, a condition)",
+  "means": "to satisfy, to meet (a need, a condition)",
   "hook": "満足 (まんぞく), satisfied, starts with the same kanji: you 満たす (みたす), fill things up, until everyone is.",
   "passage": "bd93cc1207a33256",
   "wrong_readings": [
@@ -6390,7 +6390,7 @@
      "why": null
     },
     {
-     "form": "観察",
+     "form": "ひらめき",
      "why": null
     }
    ]
@@ -6941,7 +6941,7 @@
    "しにん"
   ],
   "wrong_meanings": [
-   "friend",
+   "stranger",
    "family",
    "coworker, co-worker"
   ],
@@ -7131,9 +7131,9 @@
    "むらがる"
   ],
   "wrong_meanings": [
-   "to fall over",
+   "to swim",
    "to fly",
-   "to fall"
+   "to climb"
   ],
   "mixed": [
    {

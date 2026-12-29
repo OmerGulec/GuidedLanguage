@@ -4,7 +4,7 @@
   "word": "てっきり",
   "reading": "てっきり",
   "accent": 3,
-  "means": "surely, as one wrongly thought",
+  "means": "feeling sure (but wrongly), surely",
   "hook": "I was sure, a hundred percent. Then: oh. That sure-and-wrong is てっきり.",
   "passage": "fca9fd6df723b2dc",
   "wrong_readings": [],
@@ -352,7 +352,7 @@
    "せいよ"
   ],
   "wrong_meanings": [
-   "making use of",
+   "training",
    "inviting",
    "firing (from a job)"
   ],
@@ -383,7 +383,7 @@
   "word": "論文",
   "reading": "ろんぶん",
   "accent": 0,
-  "means": "paper, thesis",
+  "means": "academic paper, thesis",
   "hook": "A long (ろん) text, 文 (ぶん), that argues its case: 論文 (ろんぶん), a thesis.",
   "passage": "cac14df66295204d",
   "wrong_readings": [
@@ -394,7 +394,7 @@
   "wrong_meanings": [
    "novel",
    "letter",
-   "article"
+   "dictionary"
   ],
   "mixed": [],
   "gap": {
@@ -763,7 +763,7 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "always",
-   "once in a while, rarely",
+   "never",
    "still"
   ],
   "mixed": [
@@ -1166,7 +1166,7 @@
      "why": null
     },
     {
-     "form": "音楽",
+     "form": "エアコン",
      "why": null
     }
    ]
@@ -2753,7 +2753,7 @@
    "いきさがる"
   ],
   "wrong_meanings": [
-   "to stand up",
+   "to lie down",
    "to walk",
    "to talk"
   ],
@@ -2839,7 +2839,7 @@
      "why": null
     },
     {
-     "form": "嘘",
+     "form": "思い込み",
      "why": null
     }
    ]
@@ -3710,7 +3710,7 @@
      "why": null
     },
     {
-     "form": "楽しむ",
+     "form": "聞き取る",
      "why": null
     }
    ]
@@ -5276,7 +5276,7 @@
   "passage": "e6d91f2a53af19ef",
   "wrong_readings": [],
   "wrong_meanings": [
-   "part; portion",
+   "holiday, vacation",
    "overtime",
    "full-time employee"
   ],
@@ -5392,7 +5392,7 @@
      "why": null
     },
     {
-     "form": "たぶん",
+     "form": "みごとに",
      "why": null
     }
    ]
@@ -6602,7 +6602,7 @@
   "passage": "6e7f12255aeec0a6",
   "wrong_readings": [],
   "wrong_meanings": [
-   "shiny; spick and span",
+   "dusty",
    "teary",
    "entranced; spellbound"
   ],

@@ -197,7 +197,7 @@
   "word": "懸命",
   "reading": "けんめい",
   "accent": 0,
-  "means": "hard; with all one's might",
+  "means": "with all one's might; hard",
   "hook": "The 命 is 命 (いのち), life: you put your very life into it. 懸命 (けんめい) に is with all your might.",
   "passage": "865136c3e6233261",
   "wrong_readings": [
@@ -530,7 +530,7 @@
      "why": null
     },
     {
-     "form": "寮",
+     "form": "アルバイト",
      "why": null
     }
    ]
@@ -1229,7 +1229,7 @@
    "answer": "かご",
    "others": [
     {
-     "form": "箱",
+     "form": "引き出し",
      "why": null
     },
     {
@@ -1368,7 +1368,7 @@
   "word": "恋しい",
   "reading": "こいしい",
   "accent": 3,
-  "means": "missed; longed for",
+  "means": "longed for, missed",
   "hook": "恋 (こい) is love; when the one you love is far away, they are 恋しい (こいしい).",
   "passage": "0bb690b3a4c08b7a",
   "wrong_readings": [
@@ -1918,7 +1918,7 @@
    "answer": "押し付ける",
    "others": [
     {
-     "form": "話す",
+     "form": "打ち明ける",
      "why": null
     },
     {
@@ -2592,7 +2592,7 @@
   "word": "いかにも",
   "reading": "いかにも",
   "accent": null,
-  "means": "every bit; just like",
+  "means": "truly, just like; every bit",
   "hook": "You look, you nod: いかにも! Every bit what you'd expect.",
   "passage": "154d8582d6b084eb",
   "wrong_readings": [],
@@ -3510,7 +3510,7 @@
      "why": null
     },
     {
-     "form": "歌手",
+     "form": "警備員",
      "why": null
     }
    ]
@@ -3521,7 +3521,7 @@
   "word": "摂る",
   "reading": "とる",
   "accent": 1,
-  "means": "to have (a meal); to take in",
+  "means": "to have a meal; to take in",
   "hook": "The same とる as 取る (とる), to take, but written for what you take into your body: meals, water, vitamins.",
   "passage": "cc6c0b17890eb5ec",
   "wrong_readings": [
@@ -3608,7 +3608,7 @@
   "word": "ずれる",
   "reading": "ずれる",
   "accent": null,
-  "means": "to be off; to slip out of place",
+  "means": "to slip out of place, to be off",
   "hook": "The picture hangs crooked, the sound lags behind the lips: it has slipped, ずれる.",
   "passage": "56ab86b39b90b573",
   "wrong_readings": [],
@@ -4923,7 +4923,7 @@
      "why": null
     },
     {
-     "form": "少し",
+     "form": "ゆっくり",
      "why": null
     }
    ]
@@ -5330,7 +5330,7 @@
   "word": "品",
   "reading": "しな",
   "accent": 0,
-  "means": "article; item; goods",
+  "means": "goods, an article, an item",
   "hook": "Three boxes stacked up: 品 (しな), goods.",
   "passage": "3621b856c2e92288",
   "wrong_readings": [
@@ -5556,7 +5556,7 @@
    "がいだん"
   ],
   "wrong_meanings": [
-   "stairs",
+   "purpose, aim",
    "position, situation",
    "period, epoch"
   ],
@@ -5725,7 +5725,7 @@
   "word": "旬",
   "reading": "しゅん",
   "accent": 1,
-  "means": "season (when a food is at its best)",
+  "means": "when a food is in season, at its best",
   "hook": "Strawberries in spring, watermelon in summer: eat it in its 旬 (しゅん).",
   "passage": "42a1d3a6d1f1f197",
   "wrong_readings": [
@@ -5839,7 +5839,7 @@
      "why": null
     },
     {
-     "form": "短い",
+     "form": "うっとうしい",
      "why": null
     }
    ]
@@ -6030,7 +6030,7 @@
   "wrong_meanings": [
    "introduction, presentation",
    "invitation",
-   "care, being careful"
+   "insult"
   ],
   "mixed": [],
   "gap": null

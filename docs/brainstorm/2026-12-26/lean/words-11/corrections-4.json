@@ -1,0 +1,12 @@
+{"words": [
+{"id": "w:1586270", "word": "空く", "fault": "a wrong meaning was right too", "wrong_meanings": ["to be broken", "to be crowded", "to close (of a door, a shop)"]},
+{"id": "w:1160570", "word": "育てる", "fault": "a wrong meaning was right too; the longest word of its gap was the answer", "wrong_meanings": ["to grow up", "to scold", "to help, to save"], "wrong": ["育つ", "甘やかす", "助ける"], "wrong_means": {"育つ": "to be raised, to be brought up", "甘やかす": "to spoil, to pamper", "助ける": "to help, to save"}},
+{"id": "w:1002770", "word": "おしゃれ", "fault": "the longest word of its gap was the answer", "wrong": ["派手", "地味", "カラフル"], "wrong_means": {"派手": "flashy; loud", "地味": "plain; not showy", "カラフル": "colorful, colourful"}, "wrong_meanings": ["showy, loud", "plain, simple", "convenient, handy"]},
+{"id": "w:1009010", "word": "どうやって", "fault": "the longest word of its gap was the answer", "wrong": ["どうして", "いつ", "どこから"], "wrong_means": {"どうして": "why, how", "いつ": "when", "どこから": "from where"}, "wrong_meanings": ["why", "when", "how much (money)"]},
+{"id": "w:1002570", "word": "お疲れ様", "fault": "a wrong meaning was right too", "wrong_meanings": ["good morning", "too bad, a shame", "hard, tough, terrible"]},
+{"id": "w:1005800", "word": "しんどい", "fault": "the longest word of its gap was the answer", "wrong": ["待ち遠しい", "忙しい", "眠い"], "wrong_means": {"待ち遠しい": "longed-for; that one can hardly wait for", "忙しい": "busy, occupied", "眠い": "sleepy, drowsy"}, "wrong_meanings": ["enjoyable, fun", "busy, occupied", "sleepy, drowsy"]},
+{"id": "w:1127680", "word": "マジ", "fault": "the longest word of its gap was the answer", "wrong": ["冗談", "嘘", "ひとりごと"], "wrong_means": {"冗談": "joke, jest", "嘘": "lie, fib", "ひとりごと": "soliloquy, monologue"}, "wrong_meanings": ["joke, jest", "lie, fib", "loud voice"]},
+{"id": "w:1009250", "word": "どのくらい", "fault": "the longest word of its gap was the answer", "wrong": ["どうやって", "どこ", "何人"], "wrong_means": {"どうやって": "how, in what way", "どこ": "where", "何人": "how many people, a number of people"}, "wrong_meanings": ["when", "where", "how many people"]},
+{"id": "w:1200220", "word": "怪我", "fault": "a wrong meaning was right too", "wrong_meanings": ["illness, disease", "a cold", "hospital"]},
+{"id": "w:1000320", "word": "あそこ", "fault": "the longest word of its gap was the answer", "wrong": ["ここ", "ロビー", "駅"], "wrong_means": {"ここ": "here, this place", "ロビー": "lobby, lounge", "駅": "railway station"}, "wrong_meanings": ["here, this place", "outside, exterior", "railway station"]}
+]}
