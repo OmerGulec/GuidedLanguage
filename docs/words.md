@@ -301,12 +301,12 @@ What to paste into a chat on `F:\Projects`, on the account that runs it. By the 
 
 > Write the pages for the N2 words of GuidedLanguage.
 >
-> 1. In F:\Projects\GuidedLanguage run `git pull --rebase`. Read docs/words.md (The missing N5 to N3 words, The N2 words) and docs/brainstorm/2026-12-27/word-run/README.md, which gives the steps. Where they differ from this message, this message wins.
+> 1. In F:\Projects\GuidedLanguage run `git -c user.name=Claude -c user.email=noreply@anthropic.com pull --rebase`; the stick has no commit name of its own, and without one a pull stops halfway. Read docs/words.md (The missing N5 to N3 words, The N2 words) and docs/brainstorm/2026-12-27/word-run/README.md, which gives the steps. Where they differ from this message, this message wins.
 > 2. Check `get_usage` and `git status`. If data/translating/running.txt exists, another chat is translating: stop and tell me. Start only if the 5-hour window is under 20%.
 > 3. The words are docs/brainstorm/2026-12-27/word-run/n2.tsv, 993 of them, in five batches of 199, words-36 to words-40. Make the library afresh first (delete data/dev/lean-library.pickle). Run every step of the README, the blind checkers and the two judges too.
 > 4. Leave out a word whose sentences in the library belong to another word, and one that only stands inside longer words. Leave out a dated word only where a newer one has replaced it. Say on the page where a word is stiff or old-fashioned.
 > 5. Before each step read `get_usage`. Start only what is sure to end under 90% of the 5-hour window and under 90% of the week. If a step doesn't fit, commit what is finished, write in docs/words.md where to go on, and stop. Set no timer.
-> 6. At the end run the checks of CLAUDE.md, bring docs/words.md and docs/status.md up to date, commit, `git pull --rebase` and push main. Don't build the pack.
+> 6. At the end run the checks of CLAUDE.md, bring docs/words.md and docs/status.md up to date, commit, pull again as in 1 and push main. Don't build the pack.
 > 7. Report in a few lines: pages and trick questions made, words left out by name, what the judges sent back, and both usage figures. Then draw twenty questions with twenty.py for me to judge.
 
 ## Other spellings

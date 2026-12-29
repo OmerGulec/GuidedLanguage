@@ -4,31 +4,77 @@ Where things stand, for whoever picks up the work next. Decisions are in `docs/d
 
 **27 December 2026. Start here.** Everything is on GitHub's `main`, by the owner's word: pull before going on from the stick. No long run is going.
 
-**28 December 2026: the readings over numbers, days and counters are mended,** and those of 何 and 言う (`docs/words.md`, The readings over numbers): ふつか, not ふたか. They can still not be taught. For the owner's PC: pull, stop the server, `uv run python -m pipeline.build` in `server/` (about 22 minutes on the stick), start it again. The readings are written into the pack, so a pull alone shows none of it. Built once on another machine on 28 December, with every check passing. The same build brings what was waiting for one: the 71 N3 lessons, the 82 of N2 and N1, the newer English, the plainer grammar names and the words filed anew.
-
-**29 December 2026: a known word counts in its other spellings, and the kanji of kana words are taught** (`docs/words.md`, Other spellings; 002, 004, 009, 013; the owner: "Kanji first"). わかる known makes 分かる known while its reading is printed over it, a word not met yet begins with its kanji, a word met in kana gets a card for it once well known, two a day at most, and words in Latin letters count as known. Three times as many stories open a third in the simulator's tenth month. It needs no pack. For the owner's PC, from the project's folder with the server stopped, the email being the one they sign in with:
+**29 December 2026: one update brings the stick everything that waits,** and one build of the pack does for all of it: the mended readings, the 71 N3 lessons and the 82 of N2 and N1, the English of the chosen texts, the words filed anew, the two changes to the Dictionary and the other spellings of known words. In PowerShell on the laptop, about 25 minutes; it asks for the email they sign in to the app with, then needs nobody:
 
 ```powershell
-git pull
-cd web
-npm run build
-cd ..\server
-uv run python -m integrations.renshuu mend you@example.com
-uv run python -m api
+& {
+  $ErrorActionPreference = 'Stop'
+  $app = 'F:\Projects\GuidedLanguage'
+  $tools = 'F:\Tools'
+  $scratch = 'F:\Projects\_scratch\gl-build-tmp'
+  if (-not (Test-Path $app)) { throw 'The stick is not on F:' }
+  do { $email = Read-Host 'The email you sign in to the app with' } until ($email)
+  New-Item -ItemType Directory -Force "$scratch\npm" | Out-Null
+  $env:Path = "$tools\Node;$tools\Git\cmd;$tools\uv;$env:Path"
+  $env:TEMP = $scratch; $env:TMP = $scratch
+  $env:npm_config_cache = "$scratch\npm"; $env:PYTHONUTF8 = '1'
+  $left = @()
+  "`n== What is new"
+  git -C $app pull -q --ff-only origin main
+  if ($LASTEXITCODE) { throw 'The pull failed; nothing has changed.' }
+  "`n== The sign-in to GitHub"
+  $settings = "$tools\Git\etc\gitconfig"
+  $before = @(git config --file $settings --get-all credential.helper) -join ', '
+  "$settings said credential.helper = $before"
+  git config --file $settings --replace-all credential.helper manager
+  "It now says credential.helper = $(git config --file $settings --get-all credential.helper)"
+  $env:GCM_INTERACTIVE = 'never'; $env:GIT_TERMINAL_PROMPT = '0'
+  git -C $app push --dry-run origin main
+  if ($LASTEXITCODE) { $left += "GitHub still refuses an upload from here. credential.helper was: $before" }
+  "`n== The web app"
+  Set-Location "$app\web"
+  if (-not (Test-Path 'node_modules\wanakana')) { npm.cmd ci }
+  npm.cmd run build
+  if ($LASTEXITCODE) { throw 'The web app was not built.' }
+  "`n== Your history: the server stops, and the file is copied before anything touches it"
+  Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -like 'F:\*' -and $_.CommandLine -match '-m api' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+  Start-Sleep 2
+  $copy = "$app\data\users-" + (Get-Date -Format 'yyyy-MM-dd-HHmm') + '.sqlite'
+  foreach ($part in '', '-wal', '-shm') { if (Test-Path "$app\data\users.sqlite$part") { Copy-Item "$app\data\users.sqlite$part" "$copy$part" } }
+  "Copied to $copy"
+  "`n== The library, about 22 minutes"
+  Set-Location "$app\server"
+  uv run python -m pipeline.build
+  if ($LASTEXITCODE) { throw 'Stopped at the library: the lines above say why. The app still starts.' }
+  "`n== The answers from Renshuu that stand under the wrong spelling"
+  uv run python -m integrations.renshuu mend $email
+  if ($LASTEXITCODE) { $left += 'The answers from Renshuu were not put right; the line above says why.' }
+  "`n== The update is in: $(git -C $app log -1 --format='%h, %cd' --date=short)"
+  if ($left) { $left } else { 'Nothing is left to do.' }
+  'Open http://localhost:8000 in about a minute, and leave this window open.'
+  uv run python -m api --localhost
+}
 ```
 
-`mend` is for once: it copies `data\users.sqlite` beside itself, then moves the Renshuu answers that stand under a kanji Renshuu never showed (更に for さらに) to the kana they were given in. Nothing is deleted.
-- **To watch in use:** how many other spellings are read right at first sight, which `uv run python -m api.overview EMAIL` ends with. Once 19 of the first 20 are, their cards teach nothing and go (009).
+- **It changes one setting of the stick's Git.** `F:\Tools\Git\etc\gitconfig` names the helper that signs in to GitHub by its path in `C:\Git`, which only the owner's own PC has, so uploads from the laptop failed. The block prints the old value and writes `manager`, the name under which Git finds its own copy of that helper on either PC. The upload it then tries sends nothing.
+- **Their history is copied first,** to `data\users-DATE.sqlite`, and again by `mend`, which is for once and may be run again.
+- **When it worked** it says "Nothing is left to do.", and the Dictionary lists 354 grammar points.
+- **Tried on 29 December,** on Linux by PowerShell 7, on a copy that stood where the stick stands, with a made-up account: the block ran to its end, and the served app had the 354 grammar points and asked わかる in the kana Renshuu had shown. The pack was built from the same sources in a run of its own (14 minutes there), with no check failing, and put in place for the block. Only the owner's laptop can show the rest: that Git finds its helper on the stick, that the server left open is stopped, and what their own account says.
+
+**28 December 2026: the readings over numbers, days and counters are mended,** and those of 何 and 言う (`docs/words.md`, The readings over numbers): ふつか, not ふたか. They can still not be taught. The readings are written into the pack, so the update above brings them.
+
+**29 December 2026: a known word counts in its other spellings, and the kanji of kana words are taught** (`docs/words.md`, Other spellings; 002, 004, 009, 013; the owner: "Kanji first"). わかる known makes 分かる known while its reading is printed over it, a word not met yet begins with its kanji, a word met in kana gets a card for it once well known, two a day at most, and words in Latin letters count as known. Three times as many stories open a third in the simulator's tenth month. In the update above, `integrations.renshuu mend` moves the Renshuu answers that stand under a kanji Renshuu never showed (更に for さらに) to the kana they were given in. Nothing is deleted.
+- **To watch in use:** how many other spellings are read right at first sight, which `uv run python -m api.overview EMAIL` ends with. Once 19 of the first 20 are, their cards teach nothing and go (009). About 20 of the 106 say less: the memory line on the word's own page names the spelling, so it was seen before it is asked.
 - **Not seen in a real browser yet:** the question, the page's lines on how a word is written, and the readings setting's new words.
 - **Next:** the kanji of the other kana words with a page, some 460, sorted by hand and written in batches.
 
-**29 December 2026: the chosen texts have their English,** all 525 (`docs/translations.md`, The chosen texts): 442 chats, 54 SCP stories and 29 scenes, chosen on 28 December for good reading as much as for words, after the owner's "i want to ensure we pick good stuff to translate". They give more than twice as many words enough sentences for their cards as the same number of batches in order. The app shows them once the pack is built, once. **Waiting for the owner:** whether Reading should offer texts by the words a learner has learned and hardly met (009), which would bring more words back in reading than any translation.
+**29 December 2026: the chosen texts have their English,** all 525 (`docs/translations.md`, The chosen texts): 442 chats, 54 SCP stories and 29 scenes, chosen on 28 December for good reading as much as for words, after the owner's "i want to ensure we pick good stuff to translate". They give more than twice as many words enough sentences for their cards as the same number of batches in order. The update above brings them. **Waiting for the owner:** whether Reading should offer texts by the words a learner has learned and hardly met (009), which would bring more words back in reading than any translation.
 
-**28 December 2026: two things from the owner's first use of the Dictionary** ("other than that, it looks good"). Closing a part of a list no longer makes the page jump, and the buttons whose effect can't be seen say what they do, in the Dictionary and in the Library (`docs/dictionary.md`, `docs/reading.md`). For the owner's PC: pull, `npm run build` in `web/`, start the server again; no `npm ci`, no pack to build.
+**28 December 2026: two things from the owner's first use of the Dictionary** ("other than that, it looks good"). Closing a part of a list no longer makes the page jump, and the buttons whose effect can't be seen say what they do, in the Dictionary and in the Library (`docs/dictionary.md`, `docs/reading.md`). The update above brings both.
 
 **28 December 2026: the N2 words are sorted and ready for a run,** 993 of them (`docs/words.md`, The N2 words, with the message to paste). They take most of a 5-hour window.
 
-**28 December 2026: the N5 to N3 words we lacked have their pages,** 658 of them (`docs/words.md`, The missing N5 to N3 words). For the owner's PC: pull and start the server again, nothing else. Waiting for the owner, written down there with numbers: whether New brings words with a page first, past the 5,000; and numbers, days and counters (一つ, 二日), which can't be taught and are often printed with a wrong reading.
+**28 December 2026: the N5 to N3 words we lacked have their pages,** 658 of them (`docs/words.md`, The missing N5 to N3 words). They need only a pull. Waiting for the owner, written down there with numbers: whether New brings words with a page first, past the 5,000; and numbers, days and counters (一つ, 二日), which can't be taught and are often printed with a wrong reading.
 
 **28 December 2026: a fuller Today and adding any word, drawn and not agreed** (`docs/today.md`). The owner judges the pictures; nothing of it is built before their yes.
 
@@ -44,7 +90,7 @@ uv run python -m api
 
 **Where each thread stands:**
 - **Words.** 5,481 words have a page, 4,554 of them two questions, and 106 are asked in another spelling too: the 5,000 commonest but for a few and, since 28 December, those of the N5 to N3 study lists, each batch written by one agent and checked blind by another (`docs/words.md`: As built, The run). A word is met on its page; it is asked from its spelling, reading and meaning both picked, and some days later from its meaning, the word picked for a gap in a real sentence; the app marks the answer, and "I guessed" is a miss. Every other word is as it was, marked by the learner. This came first because the owner said "our vocab learning system is plainly inferior to renshuu. so i dont even want to use our app currently"; they have judged samples in tables, not yet the screens in use.
-- **Grammar.** All 272 items, N5 to N3, have a lesson, and every one now comes up before it is reviewed. The app shows 201 of them until the pack is built. N2 and the used N1 are written too (28 and 29 December, 82 lessons, groups 52 to 68 in `docs/lessons.md`): 354 items in all. The lessons cover 92% of the use of N2 in our texts and 81% of that of N1; what is left out, and how it was counted: `docs/brainstorm/2026-12-28/grammar-n2-n1/README.md`. Nothing more is planned for grammar. Only the owner can say whether they teach.
+- **Grammar.** All 272 items, N5 to N3, have a lesson, and every one now comes up before it is reviewed. The app shows 201 of them until the update above. N2 and the used N1 are written too (28 and 29 December, 82 lessons, groups 52 to 68 in `docs/lessons.md`): 354 items in all. The lessons cover 92% of the use of N2 in our texts and 81% of that of N1; what is left out, and how it was counted: `docs/brainstorm/2026-12-28/grammar-n2-n1/README.md`. Nothing more is planned for grammar. Only the owner can say whether they teach.
 - **Translation.** 8,591 of 14,541 chats have English, the stories and scenes up to batch 3234, and the 83 chosen ones (`docs/translations.md`). The chosen texts are done (29 December) and no batch is waiting. The app shows what is new since its last pack once the pack is built. Paused.
 - **The Dictionary.** Built on 27 December, the owner's yes that day (`docs/dictionary.md`): everything learned and to come, search, and a page for every word and grammar point. On their PC it needs a pull, the web app built and the server started again; the 13 plainer grammar names come with the next pack. The owner has used it since and likes it (28 December); the walkthrough's scenes for it have not run.
 

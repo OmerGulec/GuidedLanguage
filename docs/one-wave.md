@@ -36,12 +36,12 @@ If a usage limit cuts the job short, leave the files as they are, delete `runnin
 
 > Translate the chosen texts of GuidedLanguage, wave after wave in this chat, until they are done or a limit below is near.
 >
-> 1. In F:\Projects\GuidedLanguage run `git pull --rebase`. Read docs/translations.md (The chosen texts, A run, Wave after wave in one chat) and docs/one-wave.md. Where they differ from this message, this message wins.
+> 1. In F:\Projects\GuidedLanguage run `git -c user.name=Claude -c user.email=noreply@anthropic.com pull --rebase`; the stick has no commit name of its own, and without one a pull stops halfway. Read docs/translations.md (The chosen texts, A run, Wave after wave in one chat) and docs/one-wave.md. Where they differ from this message, this message wins.
 > 2. Check `status`, `get_usage` and `git status`. If data/translating/running.txt exists, stop and tell me what it says. If `git status` shows an unfinished words-NN folder, the N2 words are being written: stop and tell me. Otherwise write running.txt. If `status` shows batches to check, review or keep, finish those first.
 > 3. From server/, run `pipeline.translating cut chosen`, once. Expect about 525 texts in batches 6001 to 6068, the first 30 fiction. If it names texts that are not in the sources here, go on without them. If `status` already shows batches from 6001, don't cut again: go on from the first one not begun. Run no other cut.
 > 4. First the 30 fiction batches, in two waves of 15, with fiction.md. Then the chats, 19 batches a wave, with instructions.md. Never mix the two in a wave. Each wave is translated, reviewed by agents other than its translators, kept and committed before the next one starts. Sexual texts are left out as the docs say; every story here was read to its end before it was chosen, so expect hardly any.
 > 5. Before each wave read `get_usage`. Start only a wave that is sure to end under 90% of the 5-hour window and under 90% of the week, and make it smaller if that helps. When none fits, stop. Set no timer.
-> 6. At the end bring docs/translations.md, docs/one-wave.md and docs/status.md up to date, commit, `git pull --rebase`, push main, and delete running.txt. Don't build the pack.
+> 6. At the end bring docs/translations.md, docs/one-wave.md and docs/status.md up to date, commit, pull again as in 1, push main, and delete running.txt. Don't build the pack.
 > 7. Report in a few lines: the last batch kept and the next one, texts left out by name, errors and minor faults corrected, and both usage figures.
 
 ## What to paste into a new chat for one job
