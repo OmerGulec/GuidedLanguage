@@ -71,7 +71,7 @@ If you only want to say why something happened, use から or ので:
 
 ## Who says it
 
-It sounds a little more formal than し. You'll hear it from grown-ups and at work, and you'll read it in letters and novels. Friends can say it too, though し or から is what they'd mostly say.
+People say it more than they write it. It sounds a little more formal than し, so you'll hear it from grown-ups and at work, and from the people in novels. Friends can say it too, though し or から is what they'd mostly say.
 
 ことですし is the polite one, and you can end on it:
 

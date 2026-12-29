@@ -155,7 +155,7 @@ Look at the verb. 見せる, あげる and 話す all need a に.
 
 - 専門家だけあって彼はその分野に詳しい。 As may be expected of an expert, he's well versed in the field. (Tatoeba 141414)
 - 彼はさすが大学に行っただけのことはある。 He did not go to college for nothing. (Tatoeba 113655)
-- 長年家から離れていた後だけに、トムは家にいて幸せだった。 Tom was happy to be home after being away for so long. (Tatoeba 1641240)
+- 俺が買った日本の高性能炊飯器は、マジで高いだけのことはある。 The Japanese high tech rice cooker that I bought is really worth every penny. (Tatoeba 11605339)
 
 ## Notes
 
@@ -163,7 +163,7 @@ Look at the verb. 見せる, あげる and 話す all need a に.
 2. それだけに at the start of a sentence is "and that makes it all the more so": 今日が最後の試合だった。それだけに、勝ちたかった, today was the last match, and that made me want to win all the more.
 3. In chats, somebody who's just made a pun may add 〜だけに to point at it: イルカはいるか。イルカだけに. イルカ is "dolphin", and いるか, "is it there?", sounds the same. So it's "Is the dolphin there? It being a dolphin, you see."
 4. かえって, "if anything", often goes with だけに when things turn out the opposite of what you'd think: 静かなだけに、かえって眠れない, it's so quiet that, if anything, I can't sleep.
-5. In the examples, 専門家 (せんもんか) is "expert", 分野 (ぶんや) "field", 詳しい (くわしい) "know a lot about", and 長年 (ながねん) "for many years".
+5. In the examples, 専門家 (せんもんか) is "expert", 分野 (ぶんや) "field", 詳しい (くわしい) "know a lot about", 俺 (おれ) a man's casual "I", 高性能 (こうせいのう) "high-performance", 炊飯器 (すいはんき) "rice cooker", and マジで "seriously".
 
 ## Further reading
 
