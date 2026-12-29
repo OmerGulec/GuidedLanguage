@@ -925,7 +925,7 @@
   "word": "上がる",
   "reading": "あがる",
   "accent": 0,
-  "means": "to go up, rise; to stop (rain)",
+  "means": "to go up, rise; to stop raining",
   "hook": "上 is up, so 上がる (あがる) is to go up. Rain that has gone back up has stopped.",
   "passage": "b84b3beaea6cf3f8",
   "wrong_readings": [
@@ -1771,7 +1771,7 @@
    "やさしい"
   ],
   "wrong_meanings": [
-   "hot, warm",
+   "hot",
    "warm",
    "cold (of weather)"
   ],
@@ -2178,7 +2178,7 @@
   "word": "着る",
   "reading": "きる",
   "accent": 0,
-  "means": "to put on, wear",
+  "means": "to put on, wear on the body",
   "hook": "A 着物 (きもの), a kimono, is a 物 (もの), a thing, to 着る (きる), to wear.",
   "passage": "3156c14b9da5f9ed",
   "wrong_readings": [
@@ -2187,8 +2187,8 @@
    "ぬる"
   ],
   "wrong_meanings": [
-   "to put on (feet, legs)",
-   "to put on (the head)",
+   "to put on your feet or legs",
+   "to put on your head",
    "to take off, to undress"
   ],
   "mixed": [
@@ -2742,7 +2742,7 @@
   "word": "変える",
   "reading": "かえる",
   "accent": 0,
-  "means": "to change (something), alter, convert",
+  "means": "to change something, alter, convert",
   "hook": "A frog is a 蛙 (かえる). One kiss can 変える (かえる), change, him.",
   "passage": "fc3ac6fc19489da5",
   "wrong_readings": [

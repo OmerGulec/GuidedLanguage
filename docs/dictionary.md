@@ -12,7 +12,7 @@ Status: built on 27 December 2026, on the owner's yes that day ("If you want to 
 4. **Missed most:** the 50 items, words and grammar together, with the most misses among their last ten answers, the latest asked first among equals, so one that is learned leaves the list. A word's page counts the same ten: "Missed 6 of the last 10 times", or "3 of 7" before there are ten.
 5. **Search** as the learner types, in this order:
    - Japanese: a word or a form written or read exactly so; then what an inflected word is made of (手伝ってもらった is 手伝う, てもらう and た); then the words it is part of, such as those with one kanji. Where a form comes apart, the three are told from each other: した is a word read so (下), is made of する and た, and is part of 明日. Where kana fits more than one word, all of them stand together as what it is one of: かって is a form of 買う, 飼う or 勝つ. Nothing is said to come apart that does so only by chance (がくせい into 額 and せい), or that holds something not listed, such as a name.
-   - Latin letters: English that is a word's whole meaning, or a grammar point's name; then the reading they spell (`taberu`); then English that is part of a meaning.
+   - Latin letters: English that is a word's whole meaning, on its page or in the dictionary, or a grammar point's name; then the reading they spell (`taberu`); then English that is part of a meaning.
    - At most 30 words and 30 grammar points show at once, and how many more there are.
 6. **An item's page:** the word's page or the lesson as Today shows them, what the learner's answers were and what comes next in two or three sentences, and real sentences. A lesson adds what it builds on, what it leads to, and the other uses of its form that were met, with how many are to come (006).
 

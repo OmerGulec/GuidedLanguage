@@ -1196,7 +1196,7 @@
    "たおれる"
   ],
   "wrong_meanings": [
-   "to tear (something) up",
+   "to tear something up",
    "to stretch, to grow longer",
    "to get dirty, to become dirty"
   ],
@@ -1514,7 +1514,7 @@
   ],
   "wrong_meanings": [
    "not allowed",
-   "forbidden, banned",
+   "full, no places left",
    "required, a must"
   ],
   "mixed": [],
@@ -1821,7 +1821,7 @@
   "word": "建築",
   "reading": "けんちく",
   "accent": 0,
-  "means": "architecture; the building (of a house)",
+  "means": "architecture; the building of a house",
   "hook": "建てる (たてる) and 築く (きずく), to build and to build: 建築 (けんちく), building as an art.",
   "passage": "03f7c5645e99a4a1",
   "wrong_readings": [
@@ -3555,7 +3555,7 @@
   "word": "拝見",
   "reading": "はいけん",
   "accent": 0,
-  "means": "looking at, seeing (humble, only of yourself)",
+  "means": "looking at, seeing, said humbly of yourself",
   "hook": "拝 (はい) is to bow, 見 (けん) to look: the conductor bows, then looks at your ticket, 拝見 (はいけん).",
   "passage": "cb71701e68987a95",
   "wrong_readings": [
@@ -3564,7 +3564,7 @@
    "はつげん"
   ],
   "wrong_meanings": [
-   "looking at, seeing (respectful, of others)",
+   "looking at, seeing, said respectfully of others",
    "copying",
    "photographing, filming"
   ],
@@ -3815,7 +3815,7 @@
   "word": "及ぼす",
   "reading": "およぼす",
   "accent": 3,
-  "means": "to have (an influence) on, to do (harm) to",
+  "means": "to have an influence on, to do harm to",
   "hook": "及ぶ (およぶ) is to reach; 及ぼす (およぼす) makes it reach: your influence gets all the way to others.",
   "passage": "18e2782aa2d14ca3",
   "wrong_readings": [
@@ -4685,7 +4685,7 @@
    "つよまる"
   ],
   "wrong_meanings": [
-   "to deepen (something)",
+   "to deepen something",
    "to disappear, to go out (of a light)",
    "to change"
   ],
@@ -5495,7 +5495,7 @@
   "passage": "cfcb0a1d11e21281",
   "wrong_readings": [],
   "wrong_meanings": [
-   "to move (something) out of the way",
+   "to move something out of the way",
    "to wait",
    "to come"
   ],
@@ -5950,7 +5950,7 @@
   "word": "深める",
   "reading": "ふかめる",
   "accent": 3,
-  "means": "to deepen (something)",
+  "means": "to deepen something",
   "hook": "深い (ふかい) is deep; める is you doing it, as in 始める (はじめる): 深める (ふかめる), to make deeper.",
   "passage": "74fea7d5fe1c6b42",
   "wrong_readings": [

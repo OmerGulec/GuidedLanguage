@@ -449,8 +449,8 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "this way, here",
-   "that way, there",
-   "that way, that direction"
+   "over there",
+   "this one"
   ],
   "mixed": [],
   "gap": null
@@ -536,7 +536,7 @@
   "word": "かかる",
   "reading": "かかる",
   "accent": null,
-  "means": "to take (time, money); to be hanging; to come through (of a call)",
+  "means": "to take time or money; to be hanging; to come through (of a call)",
   "hook": "The old car coughs \"ka, ka, ka\" and won't start. This is going to かかる, take a while.",
   "passage": "398d32903a7fea41",
   "wrong_readings": [],
@@ -866,7 +866,7 @@
   "word": "回",
   "reading": "かい",
   "accent": 1,
-  "means": "time (三回, three times)",
+  "means": "time, as in three times",
   "hook": "回る (まわる) is to go round: each 回 (かい) is one more time round.",
   "passage": "8d3d7b77a8743a1f",
   "wrong_readings": [
@@ -1196,7 +1196,7 @@
   "word": "問題",
   "reading": "もんだい",
   "accent": 0,
-  "means": "problem, question (in a test)",
+  "means": "problem, question in a test",
   "hook": "もんだい sounds a lot like Monday: the week's first 問題, problem.",
   "passage": "4bf8438b442f510a",
   "wrong_readings": [
@@ -1205,7 +1205,7 @@
    "かだい"
   ],
   "wrong_meanings": [
-   "question (you ask)",
+   "question that you ask somebody",
    "answer, reply",
    "promise, plans to meet"
   ],
@@ -1459,7 +1459,7 @@
    "せいと"
   ],
   "wrong_meanings": [
-   "student",
+   "university student",
    "pupil, student",
    "senior, superior"
   ],

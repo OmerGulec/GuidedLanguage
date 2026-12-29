@@ -558,7 +558,7 @@
   "word": "突き当たり",
   "reading": "つきあたり",
   "accent": 0,
-  "means": "the end (of a street, a corridor)",
+  "means": "the end of a street or a corridor",
   "hook": "突く (つく), to poke, and 当たる (あたる), to hit: walk on until your nose hits the wall, the 突き当たり (つきあたり).",
   "passage": "386eb1ef0af79604",
   "wrong_readings": [
@@ -1662,7 +1662,7 @@
   "word": "利害",
   "reading": "りがい",
   "accent": 1,
-  "means": "interests (what one stands to gain or lose)",
+  "means": "interests, what one stands to gain or lose",
   "hook": "利 (り) is gain and 害 (がい) is harm: what you stand to win or lose, 利害 (りがい).",
   "passage": "f982f05e0b7da1ad",
   "wrong_readings": [
@@ -3893,7 +3893,7 @@
   "word": "可決",
   "reading": "かけつ",
   "accent": 0,
-  "means": "passing (a bill, a motion)",
+  "means": "passing a bill or a motion",
   "hook": "可能 (かのう) is possible, 解決 (かいけつ) is settled: the bill may go ahead, and that's settled, 可決 (かけつ).",
   "passage": "8bc24723f94dde53",
   "wrong_readings": [
@@ -6113,7 +6113,7 @@
   "word": "当てはめる",
   "reading": "あてはめる",
   "accent": 4,
-  "means": "to apply (a rule, an idea, to a case)",
+  "means": "to apply a rule or an idea to a case",
   "hook": "当てる (あてる), to hold against, and はめる, to fit in: hold the rule against the case till it clicks, 当てはめる (あてはめる).",
   "passage": "19808468258c9d81",
   "wrong_readings": [
@@ -6641,12 +6641,12 @@
   "word": "どける",
   "reading": "どける",
   "accent": null,
-  "means": "to move (something) out of the way",
+  "means": "to move something out of the way",
   "hook": "どけ！ you shout at a man in your way. A box can't hear you, so you どける it.",
   "passage": "4ff3d07f5aa4d8ad",
   "wrong_readings": [],
   "wrong_meanings": [
-   "to get out of the way (yourself)",
+   "to get out of the way yourself",
    "to lend, to loan",
    "to repair"
   ],

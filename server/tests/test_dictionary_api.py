@@ -34,6 +34,7 @@ from tests.server import NOW
 from tests.test_study import session
 
 EAT, HELP, WANT, COME_BACK = "w:1358280", "w:1328190", "w:1547330", "w:1512150"
+CHANGE = "w:1510650"
 ITEM = TypeAdapter[WordItem | GrammarItem](Item)
 OFTEN = TypeAdapter(list[OftenMissed])
 SHOWS: tuple[Show, ...] = get_args(Show.__value__)
@@ -306,6 +307,12 @@ def test_english_finds_what_means_it_before_what_is_read_so_or_mentions_it(
     assert ids(search(importer, "Taberu").whole) == [EAT]
 
     assert "あれ" in [row.written for row in search(importer, "are").whole]
+
+
+def test_english_finds_a_word_by_its_page_and_by_the_dictionary(importer: TestClient) -> None:
+    # 変える: its page says "to change something, alter, convert", the dictionary "to change".
+    for typed in ("change something", "change", "transform"):
+        assert CHANGE in ids(search(importer, typed).whole)
 
 
 def test_what_is_left_out_of_a_long_answer_is_counted(importer: TestClient) -> None:

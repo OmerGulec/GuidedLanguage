@@ -213,7 +213,7 @@
   "word": "受ける",
   "reading": "うける",
   "accent": 2,
-  "means": "to receive, to take (a test)",
+  "means": "to receive, to take a test",
   "hook": "You take a test as a goalkeeper takes a ball, whatever comes flying at you: 受ける (うける).",
   "passage": "4d67069ad8c502b0",
   "wrong_readings": [
@@ -222,7 +222,7 @@
    "むける"
   ],
   "wrong_meanings": [
-   "to take (in the hand), pick up",
+   "to take in the hand, pick up",
    "to pass (an exam)",
    "to hand over, give"
   ],
@@ -634,7 +634,7 @@
    "とどく"
   ],
   "wrong_meanings": [
-   "to move (something), set in motion",
+   "to move something, set it in motion",
    "to stop",
    "to work"
   ],
@@ -1002,8 +1002,8 @@
    "つきる"
   ],
   "wrong_meanings": [
-   "to live (at a place), have your home",
-   "to live (day to day), get by",
+   "to live at a place, have your home there",
+   "to get by from day to day",
    "to die, to pass away"
   ],
   "mixed": [
@@ -1392,7 +1392,7 @@
   "word": "飼う",
   "reading": "かう",
   "accent": 1,
-  "means": "to keep (a pet), to have (an animal)",
+  "means": "to keep a pet, to have an animal",
   "hook": "First you 買う (かう), buy it, then you 飼う (かう), keep it: 飼 has 食, food, for all the feeding.",
   "passage": "16f3f0f1f6e515bc",
   "wrong_readings": [
@@ -2299,7 +2299,7 @@
   "word": "寒い",
   "reading": "さむい",
   "accent": 2,
-  "means": "cold (of weather)",
+  "means": "cold, of the weather",
   "hook": "Sam went out without his coat. Poor Sam is さむい: 寒い, cold.",
   "passage": "5f224c8d10dc1aff",
   "wrong_readings": [
@@ -2308,8 +2308,8 @@
    "ぬるい"
   ],
   "wrong_meanings": [
-   "cold (to the touch)",
-   "hot, warm",
+   "cold to the touch",
+   "hot",
    "warm"
   ],
   "mixed": [
@@ -2673,7 +2673,7 @@
   "wrong_meanings": [
    "this",
    "that, the",
-   "that (over there)"
+   "that over there"
   ],
   "mixed": [],
   "gap": {
@@ -2884,7 +2884,7 @@
    "きずく"
   ],
   "wrong_meanings": [
-   "to continue (something), keep doing",
+   "to continue something, keep doing it",
    "to end, to come to an end",
    "to begin, to start"
   ],
@@ -3182,8 +3182,8 @@
    "ゆうぶ"
   ],
   "wrong_meanings": [
-   "to do; to play (a sport)",
-   "to play (the piano, the guitar)",
+   "to do; to play a sport",
+   "to play the piano or the guitar",
    "to work"
   ],
   "mixed": [

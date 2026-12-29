@@ -491,7 +491,7 @@
   "word": "解除",
   "reading": "かいじょ",
   "accent": 1,
-  "means": "lifting (of a ban, a warning); release",
+  "means": "lifting of a ban or a warning; release",
   "hook": "解く (とく), to undo, and 除く (のぞく), to remove: the lock comes off, the warning is over.",
   "passage": "3ef7825120a76a91",
   "wrong_readings": [
@@ -500,7 +500,7 @@
    "かいしょう"
   ],
   "wrong_meanings": [
-   "cancellation of a contract",
+   "postponement",
    "announcement",
    "ignoring"
   ],
@@ -1621,7 +1621,7 @@
    "こじょう"
   ],
   "wrong_meanings": [
-   "structure",
+   "purpose, goal",
    "running; management",
    "holding (an event)"
   ],
@@ -2615,7 +2615,7 @@
   "word": "発揮",
   "reading": "はっき",
   "accent": 0,
-  "means": "showing (one's ability, power)",
+  "means": "showing what one can do",
   "hook": "The 発 (はっ) of 発射 (はっしゃ), launch: what you had in you takes off for all to see.",
   "passage": "da4c95f84a2fdf73",
   "wrong_readings": [
@@ -2773,7 +2773,7 @@
   "word": "引き出す",
   "reading": "ひきだす",
   "accent": 3,
-  "means": "to draw out; to withdraw (money)",
+  "means": "to draw out; to withdraw money",
   "hook": "引く (ひく), to pull, and 出す (だす), to take out: a 引き出し (ひきだし) is a drawer.",
   "passage": "057085ac08deac07",
   "wrong_readings": [
@@ -2782,7 +2782,7 @@
    "はきだす"
   ],
   "wrong_meanings": [
-   "to take out",
+   "to count",
    "to borrow, to rent",
    "to steal"
   ],
@@ -3257,7 +3257,7 @@
   "word": "大して",
   "reading": "たいして",
   "accent": 1,
-  "means": "(not) very; (not) much",
+  "means": "not very; not much (with a negative)",
   "hook": "The 大 (たい) of 大切 (たいせつ), important, always with a 'not': 大して (たいして) is no big deal.",
   "passage": "422e16f8ddbab342",
   "wrong_readings": [
@@ -3266,8 +3266,8 @@
    "おうして"
   ],
   "wrong_meanings": [
-   "(not) at all",
-   "(not) yet",
+   "not at all",
+   "not yet",
    "to tell the truth"
   ],
   "mixed": [
@@ -4698,7 +4698,7 @@
   "word": "鳴らす",
   "reading": "ならす",
   "accent": 0,
-  "means": "to ring (a bell); to sound (a horn)",
+  "means": "to ring a bell; to sound a horn",
   "hook": "鳴く (なく) is a bird's cry, 鳴る (なる) a bell's. Make the bell cry and you 鳴らす (ならす) it.",
   "passage": "1a38bb43a4c67184",
   "wrong_readings": [
@@ -4707,7 +4707,7 @@
    "ゆらす"
   ],
   "wrong_meanings": [
-   "to give a sound (by itself)",
+   "to give a sound by itself",
    "to break, to destroy",
    "to take off"
   ],
@@ -5320,7 +5320,7 @@
   "word": "淹れる",
   "reading": "いれる",
   "accent": 0,
-  "means": "to make (tea, coffee)",
+  "means": "to make tea or coffee",
   "hook": "Water, 氵, over the leaves: 淹れる (いれる) is 入れる (いれる), to put in, for tea and coffee alone.",
   "passage": "7c2bdf4ec2951575",
   "wrong_readings": [
@@ -6084,7 +6084,7 @@
    "ひきよぶ"
   ],
   "wrong_meanings": [
-   "to blow (something) away",
+   "to blow something away",
    "to fall",
    "to come away; to part"
   ],
@@ -6854,7 +6854,7 @@
    "ほこく"
   ],
   "wrong_meanings": [
-   "report (to a boss, a teacher)",
+   "report to a boss or a teacher",
    "checking; confirming",
    "ignoring"
   ],

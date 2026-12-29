@@ -302,7 +302,7 @@
   "word": "何ら",
   "reading": "なんら",
   "accent": null,
-  "means": "(not) in any way; (not) at all",
+  "means": "not in any way; not at all (with a negative)",
   "hook": "何 (なん), what, and a ない to come: 何ら (なんら) … ない, not a thing, in no way.",
   "passage": "56e13ba463e5ab98",
   "wrong_readings": [
@@ -311,8 +311,8 @@
    "どちら"
   ],
   "wrong_meanings": [
-   "(not) yet",
-   "(not) very much",
+   "not yet",
+   "not very much",
    "hardly (with a negative)"
   ],
   "mixed": [],
@@ -3955,7 +3955,7 @@
   "wrong_meanings": [
    "to send, to take, see home",
    "to delete",
-   "to take (a photo)"
+   "to take a photo"
   ],
   "mixed": [],
   "gap": null
@@ -5656,7 +5656,7 @@
    "もざる"
   ],
   "wrong_meanings": [
-   "to mix (something)",
+   "to mix something",
    "to branch, to fork",
    "to change"
   ],
@@ -5782,7 +5782,7 @@
   "word": "痛める",
   "reading": "いためる",
   "accent": 3,
-  "means": "to hurt, to injure (a part of one's body)",
+  "means": "to hurt a part of one's body, to injure it",
   "hook": "痛い (いたい) is what you shout, 痛める (いためる) is what you did to your back.",
   "passage": "fbb846c5ca9f725d",
   "wrong_readings": [
@@ -6522,7 +6522,7 @@
    "とうてはまる"
   ],
   "wrong_meanings": [
-   "to apply (something to)",
+   "to apply something to a case",
    "to understand",
    "to get across, to be conveyed"
   ],
@@ -7049,7 +7049,7 @@
   "word": "辛口",
   "reading": "からくち",
   "accent": 0,
-  "means": "dry (of sake, wine)",
+  "means": "dry, of sake or wine",
   "hook": "辛い (からい) in the 口 (くち), mouth: 辛口 (からくち). Of a curry it is hot, of sake or wine dry.",
   "passage": "edd3e95eaa96428a",
   "wrong_readings": [
@@ -7058,7 +7058,7 @@
    "しんこう"
   ],
   "wrong_meanings": [
-   "sweet (of sake, wine)",
+   "sweet, of sake or wine",
    "large serving",
    "fizzy drink"
   ],

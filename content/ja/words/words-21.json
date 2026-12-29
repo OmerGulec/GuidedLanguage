@@ -4,7 +4,7 @@
   "word": "折る",
   "reading": "おる",
   "accent": 1,
-  "means": "to break (a branch, a bone); to fold",
+  "means": "to break a branch or a bone; to fold",
   "hook": "折り紙 (おりがみ) is folded paper: 折る (おる) folds it, and breaks a branch the same way.",
   "passage": "c1a0043a50279223",
   "wrong_readings": [
@@ -13,7 +13,7 @@
    "きる"
   ],
   "wrong_meanings": [
-   "to break, to snap (by itself)",
+   "to break, to snap by itself",
    "to cut, to turn off, hang up",
    "to pick up, to gather"
   ],
@@ -106,7 +106,7 @@
    "とどなえる"
   ],
   "wrong_meanings": [
-   "to put away; to tidy up",
+   "to put away, to store",
    "to cut, to turn off, hang up",
    "to wash, to cleanse"
   ],
@@ -2401,7 +2401,7 @@
   ],
   "wrong_meanings": [
    "to solve",
-   "to melt",
+   "to be counted",
    "to disappear, to go out (of a light)"
   ],
   "mixed": [
@@ -2774,7 +2774,7 @@
    "どらえる"
   ],
   "wrong_meanings": [
-   "to shout, to cry (out)",
+   "to shout, to cry out",
    "to cry, to shed tears",
    "to run away, to flee"
   ],
@@ -3469,7 +3469,7 @@
   "word": "ぶつける",
   "reading": "ぶつける",
   "accent": null,
-  "means": "to hit, to bump (something against something)",
+  "means": "to hit or bump one thing against another",
   "hook": "A low door, a tall guest: ぶつける, and out come the ice cubes.",
   "passage": "7454319d29c9c321",
   "wrong_readings": [],
@@ -3632,7 +3632,7 @@
   "word": "達する",
   "reading": "たっする",
   "accent": 0,
-  "means": "to reach (a level, a goal)",
+  "means": "to reach a level or a goal",
   "hook": "配達 (はいたつ), a delivery, gets to your door. 達する (たっする) gets to the goal.",
   "passage": "467d7f39b4d23e6f",
   "wrong_readings": [
@@ -3641,7 +3641,7 @@
    "だする"
   ],
   "wrong_meanings": [
-   "to arrive; to reach",
+   "to set out, to leave",
    "to notice, to realize",
    "to follow, to obey"
   ],
@@ -3939,12 +3939,12 @@
   "word": "ガラス",
   "reading": "ガラス",
   "accent": 0,
-  "means": "glass (the material)",
+  "means": "glass, the material",
   "hook": "ガラス for the window, グラス for the wine.",
   "passage": "dafa66221b47db73",
   "wrong_readings": [],
   "wrong_meanings": [
-   "glass (for drinking)",
+   "a glass to drink from",
    "iron (Fe)",
    "tree, wood"
   ],
@@ -4824,12 +4824,12 @@
   "word": "あなたたち",
   "reading": "あなたたち",
   "accent": null,
-  "means": "you (plural)",
+  "means": "you, more than one person",
   "hook": "たち makes one into many: 私 (わたし), 私たち (わたしたち); あなた, あなたたち.",
   "passage": "330ee99e03286787",
   "wrong_readings": [],
   "wrong_meanings": [
-   "you (one person)",
+   "you, one person",
    "they, them",
    "we, us"
   ],
@@ -5675,7 +5675,7 @@
    "おちる"
   ],
   "wrong_meanings": [
-   "to fill (something)",
+   "to fill something",
    "to resemble, to look like",
    "to lack"
   ],
@@ -6861,7 +6861,7 @@
   "wrong_meanings": [
    "seat",
    "car, automobile",
-   "chair, seat"
+   "chair"
   ],
   "mixed": [],
   "gap": {
@@ -7295,7 +7295,7 @@
    "りゅうしゅ"
   ],
   "wrong_meanings": [
-   "absent (from class or a meeting)",
+   "absent from class or a meeting",
    "ill",
    "single; unmarried"
   ],

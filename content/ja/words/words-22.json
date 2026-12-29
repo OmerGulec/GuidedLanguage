@@ -485,7 +485,7 @@
   "passage": "14f049439ceddd95",
   "wrong_readings": [],
   "wrong_meanings": [
-   "cup",
+   "bowl",
    "plate, dish",
    "bottle, jar"
   ],
@@ -1128,7 +1128,7 @@
    "とどなう"
   ],
   "wrong_meanings": [
-   "to put in order; to get (something) ready",
+   "to put in order; to get something ready",
    "to begin, to start",
    "to be late, be delayed"
   ],
@@ -1912,13 +1912,13 @@
   "word": "あんま",
   "reading": "あんま",
   "accent": 0,
-  "means": "(not) very, (not) much",
+  "means": "not very, not much (with a negative)",
   "hook": "あまり with its end bitten off, as friends say it. It still wants a ない.",
   "passage": "45a4e07821223db4",
   "wrong_readings": [],
   "wrong_meanings": [
-   "(not) at all",
-   "already; (not) any more",
+   "not at all",
+   "already; not any more",
    "together (with)"
   ],
   "mixed": [],
@@ -3832,7 +3832,7 @@
   ],
   "wrong_meanings": [
    "without fail",
-   "(not) ever, (not) by any means",
+   "never, not by any means",
    "not very, not much"
   ],
   "mixed": [
@@ -4002,7 +4002,7 @@
   "word": "並べる",
   "reading": "ならべる",
   "accent": 0,
-  "means": "to line up (things); to set out",
+  "means": "to line things up; to set them out",
   "hook": "People 並ぶ (ならぶ), stand in line; you 並べる (ならべる) the chairs, which can't do it themselves.",
   "passage": "3c9358f9c289955c",
   "wrong_readings": [
@@ -4085,7 +4085,7 @@
   "word": "体質",
   "reading": "たいしつ",
   "accent": 0,
-  "means": "constitution (what your body is like)",
+  "means": "constitution, what your body is like",
   "hook": "体 (からだ) is your body and 質 (しつ) its quality: 体質 (たいしつ), the body you were born with.",
   "passage": "52af641820d792fb",
   "wrong_readings": [
@@ -4960,7 +4960,7 @@
    "おっかかる"
   ],
   "wrong_meanings": [
-   "to hang, to catch (something on something)",
+   "to hang something up",
    "to bump into, to run into",
    "to fall"
   ],
@@ -5413,7 +5413,7 @@
   "word": "つく",
   "reading": "つく",
   "accent": null,
-  "means": "to tell (a lie); to let out (a sigh)",
+  "means": "to tell a lie; to let out a sigh",
   "hook": "A lie, a sigh: once it's out of your mouth you can't take it back. Both are つく.",
   "passage": "4a4d96b10f1266ba",
   "wrong_readings": [],
@@ -6458,7 +6458,7 @@
   "word": "移す",
   "reading": "うつす",
   "accent": 2,
-  "means": "to move (to another place)",
+  "means": "to move something to another place",
   "hook": "A cold 移る (うつる), passes on; you 移す (うつす) it, and somebody else has it.",
   "passage": "a56f92c32de4a3c6",
   "wrong_readings": [
@@ -6467,7 +6467,7 @@
    "うごす"
   ],
   "wrong_meanings": [
-   "to move (oneself)",
+   "to move elsewhere yourself",
    "to mix, to stir",
    "to drop, to lose"
   ],

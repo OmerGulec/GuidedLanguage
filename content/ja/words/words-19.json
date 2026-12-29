@@ -184,12 +184,12 @@
   "word": "つかる",
   "reading": "つかる",
   "accent": null,
-  "means": "to soak (in a bath); to be under water",
+  "means": "to soak in a bath; to be under water",
   "hook": "You つかる in the bath, up to your neck, until your fingers wrinkle.",
   "passage": "7e68dd1313eb204d",
   "wrong_readings": [],
   "wrong_meanings": [
-   "to soak (something); to pickle",
+   "to soak something; to pickle it",
    "to jump in, to leap in",
    "to dive under"
   ],
@@ -420,7 +420,7 @@
   "word": "ら",
   "reading": "ら",
   "accent": 1,
-  "means": "(makes a plural: 彼ら, they)",
+  "means": "ending that makes a plural (彼ら, they)",
   "hook": "You know it from 彼ら (かれら), they, and これら, these.",
   "passage": "940230d8c9ccb914",
   "wrong_readings": [],
@@ -507,7 +507,7 @@
   "wrong_meanings": [
    "quiet",
    "famous, well-known",
-   "calm, quiet"
+   "calm, composed"
   ],
   "mixed": [],
   "gap": {
@@ -899,7 +899,7 @@
   "word": "移る",
   "reading": "うつる",
   "accent": 2,
-  "means": "to move (to another place)",
+  "means": "to move to another place",
   "hook": "A cold does it too: 風邪が移る (かぜがうつる), it moves on to you.",
   "passage": "58dcb77911eea0cc",
   "wrong_readings": [
@@ -908,7 +908,7 @@
    "まわる"
   ],
   "wrong_meanings": [
-   "to move (something)",
+   "to move something elsewhere",
    "to live (of humans)",
    "to stay at (e.g. hotel)"
   ],
@@ -2945,7 +2945,7 @@
    "つふれる"
   ],
   "wrong_meanings": [
-   "to break (something) down",
+   "to break something down",
    "to shake, to sway",
    "to bend, to curve"
   ],
@@ -3082,7 +3082,7 @@
   "word": "見習う",
   "reading": "みならう",
   "accent": 3,
-  "means": "to follow (someone's) example",
+  "means": "to follow someone's example",
   "hook": "見る (みる), to watch, and 習う (ならう), to learn: watch how they do it, and do the same.",
   "passage": "ca9d0788e60e5335",
   "wrong_readings": [
@@ -6984,7 +6984,7 @@
    "かかげる"
   ],
   "wrong_meanings": [
-   "to spread (by itself)",
+   "to spread by itself",
    "to make widely known",
    "to drop, to lose"
   ],

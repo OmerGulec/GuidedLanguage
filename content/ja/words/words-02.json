@@ -84,7 +84,7 @@
   "word": "美味しい",
   "reading": "おいしい",
   "accent": 0,
-  "means": "good(-tasting)",
+  "means": "delicious, tasty",
   "hook": "Beauty (美) plus taste (味): food with a beautiful taste is 美味しい (おいしい).",
   "passage": "2737cb9b06a9437d",
   "wrong_readings": [
@@ -2064,7 +2064,7 @@
    "まよう"
   ],
   "wrong_meanings": [
-   "to be wrong, to make a mistake",
+   "to be late, be delayed",
    "to resemble, to look like",
    "to be better (than)"
   ],
@@ -2342,7 +2342,7 @@
   "wrong_meanings": [
    "boring, trivial, not worth much",
    "difficult, hard",
-   "good(-tasting)"
+   "delicious, tasty"
   ],
   "mixed": [
    {
@@ -2580,7 +2580,7 @@
   "wrong_readings": [],
   "wrong_meanings": [
    "to put (something) on, to turn on",
-   "to arrive",
+   "to go past",
    "to have, to hold, carry"
   ],
   "mixed": [
@@ -2720,7 +2720,7 @@
   "word": "度",
   "reading": "ど",
   "accent": 0,
-  "means": "time (三度, three times)",
+  "means": "time, as in three times",
   "hook": "もう一度 (もういちど) is one more time. 三十度 (さんじゅうど) is a hot day, thirty degrees.",
   "passage": "b0b013ee8ba12010",
   "wrong_readings": [

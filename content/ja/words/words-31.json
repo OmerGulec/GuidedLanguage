@@ -1067,7 +1067,7 @@
   "word": "党",
   "reading": "とう",
   "accent": 1,
-  "means": "party (political)",
+  "means": "political party",
   "hook": "Most party names end in it, like 自民党 (じみんとう): a 党 (とう) is a political party.",
   "passage": "9bb91ed1b6ff1345",
   "wrong_readings": [
@@ -2352,13 +2352,13 @@
   "word": "ちっとも",
   "reading": "ちっとも",
   "accent": 3,
-  "means": "(not) at all (always with a negative)",
+  "means": "not at all (always with a negative)",
   "hook": "ちっと is another ちょっと, a bit. ちっとも, and then a ない: not even a bit.",
   "passage": "d09b7865dafa93d5",
   "wrong_readings": [],
   "wrong_meanings": [
-   "(not) much",
-   "(not) yet",
+   "not much",
+   "not yet",
    "hardly"
   ],
   "mixed": [],
@@ -2946,7 +2946,7 @@
   "word": "寄せる",
   "reading": "よせる",
   "accent": 0,
-  "means": "to move (something) closer",
+  "means": "to move something closer",
   "hook": "In a 寄せ鍋 (よせなべ) everything is drawn together in one pot: 寄せる (よせる), to bring closer.",
   "passage": "4bb51f3f706d361f",
   "wrong_readings": [
@@ -3647,7 +3647,7 @@
    "かじょう"
   ],
   "wrong_meanings": [
-   "course (of study)",
+   "course of study",
    "result",
    "cause, origin"
   ],
@@ -4781,7 +4781,7 @@
   "word": "診察",
   "reading": "しんさつ",
   "accent": 0,
-  "means": "examination (by a doctor)",
+  "means": "examination by a doctor",
   "hook": "It shares 察 (さつ) with 警察 (けいさつ), the police: here it's the doctor who investigates you.",
   "passage": "2c6cbefa81637693",
   "wrong_readings": [
@@ -4883,7 +4883,7 @@
    "とめる"
   ],
   "wrong_meanings": [
-   "to wake (someone)",
+   "to wake someone",
    "to run away, to flee",
    "to learn, to study"
   ],
@@ -5140,7 +5140,7 @@
   "word": "割く",
   "reading": "さく",
   "accent": 1,
-  "means": "to spare (time for someone)",
+  "means": "to spare time for someone",
   "hook": "Your day is a cake. Cut off a slice, さくっ, for someone: 割く (さく), to spare the time.",
   "passage": "44d4ce34fc679bfe",
   "wrong_readings": [
@@ -5149,8 +5149,8 @@
    "かつく"
   ],
   "wrong_meanings": [
-   "to tear",
-   "to break, to divide",
+   "to save up",
+   "to use up",
    "to put off, to extend"
   ],
   "mixed": [
@@ -5307,7 +5307,7 @@
   "word": "乗り換える",
   "reading": "のりかえる",
   "accent": 3,
-  "means": "to change (trains, buses)",
+  "means": "to change trains or buses",
   "hook": "乗る (のる) is ride, 換える (かえる) is change: you change what you ride.",
   "passage": "29262f487e34edd5",
   "wrong_readings": [
@@ -6239,7 +6239,7 @@
    "しょう"
   ],
   "wrong_meanings": [
-   "chapter, section",
+   "title, heading",
    "word, vocabulary",
    "rule, regulation"
   ],

@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 from api.library import Library, listed
 from api.search import Search
 from api.standing import Standing, Standings
+from api.word_pages import WordPage
 from core.pack import Word
 from langs.ja.analyser import Analyser
 from langs.ja.content import Section, read_sections
@@ -85,10 +86,7 @@ def index(library: Library, words: Iterable[Word]) -> Index:
         list(listed.values()), len(used), written, Analyser(), Grammar(read_rules(GRAMMAR_RULES))
     )
     pages = library.word_pages.by_word
-    meanings = {
-        id: pages[id].means if id in pages else "; ".join(word.glosses)
-        for id, word in listed.items()
-    }
+    meanings = {id: _found_by(word, pages.get(id)) for id, word in listed.items()}
     names = {id: named.name for id, named in grammar.items()}
     return Index(
         words=listed,
@@ -98,6 +96,12 @@ def index(library: Library, words: Iterable[Word]) -> Index:
         search=Search(lookup, meanings | names),
         lookup=lookup,
     )
+
+
+def _found_by(word: Word, page: WordPage | None) -> str:
+    """The English a word is found by: its page's, and the dictionary's, which has "to change"
+    where the page says "to change something"."""
+    return "; ".join(word.glosses if page is None else [page.means, *word.glosses])
 
 
 def _named(library: Library, item: str) -> Named:

@@ -481,7 +481,7 @@
    "あげる"
   ],
   "wrong_meanings": [
-   "to burn, to scorch (something)",
+   "to burn something, to scorch it",
    "to rot, to go bad",
    "to melt"
   ],
@@ -850,7 +850,7 @@
   "word": "剥がす",
   "reading": "はがす",
   "accent": 2,
-  "means": "to peel off, to tear off",
+  "means": "to peel something off, to tear it off",
   "hook": "There's a rare stamp on that はがき, postcard: 剥がす (はがす) it, slowly.",
   "passage": "c20dcd66699923d6",
   "wrong_readings": [
@@ -859,7 +859,7 @@
    "ばくがす"
   ],
   "wrong_meanings": [
-   "to come off, to peel off (by itself)",
+   "to come off, to peel off by itself",
    "to steal",
    "to carry, to transport"
   ],
@@ -1234,7 +1234,7 @@
   "word": "曲げる",
   "reading": "まげる",
   "accent": 0,
-  "means": "to bend (something)",
+  "means": "to bend something",
   "hook": "The road bends, 曲がる (まがる); you bend the spoon, 曲げる (まげる).",
   "passage": "644870107b65e303",
   "wrong_readings": [
@@ -1448,7 +1448,7 @@
   "word": "着せる",
   "reading": "きせる",
   "accent": 0,
-  "means": "to dress (someone), to put clothes on (someone)",
+  "means": "to dress someone, to put clothes on them",
   "hook": "You 着る (きる) your own coat; the child who won't, you 着せる (きせる).",
   "passage": "f95340299f942754",
   "wrong_readings": [
@@ -2946,7 +2946,7 @@
   "word": "ふもと",
   "reading": "ふもと",
   "accent": 3,
-  "means": "foot (of a mountain or hill)",
+  "means": "foot of a mountain or hill",
   "hook": "もと is where a thing begins, and at the ふもと the mountain does.",
   "passage": "df6d499b1b7c7ad7",
   "wrong_readings": [],
@@ -4460,7 +4460,7 @@
   "passage": "a3d829e6dcf5152e",
   "wrong_readings": [],
   "wrong_meanings": [
-   "well now, let me see",
+   "well then, so",
    "so-so, passable",
    "quite, pretty, not easily"
   ],
@@ -4710,7 +4710,7 @@
   "wrong_meanings": [
    "flute, fife",
    "bell, chime",
-   "bell (often globular)"
+   "small round bell"
   ],
   "mixed": [],
   "gap": {
@@ -4819,7 +4819,7 @@
   "word": "転がす",
   "reading": "ころがす",
   "accent": 0,
-  "means": "to roll (something)",
+  "means": "to roll something",
   "hook": "ころころ is the sound of a thing rolling: 転がす (ころがす), to set it rolling.",
   "passage": "8def6c7520d8fca3",
   "wrong_readings": [
@@ -4828,7 +4828,7 @@
    "にがす"
   ],
   "wrong_meanings": [
-   "to roll (by itself)",
+   "to roll by itself",
    "to throw, to hurl",
    "to kick"
   ],
@@ -6157,7 +6157,7 @@
   "word": "水平線",
   "reading": "すいへいせん",
   "accent": null,
-  "means": "horizon (over the sea)",
+  "means": "horizon over the sea",
   "hook": "水 (すい) water + 平 (へい) flat + 線 (せん) line: the flat line of the sea, 水平線 (すいへいせん).",
   "passage": "f1da7881abcb0af4",
   "wrong_readings": [
@@ -6166,7 +6166,7 @@
    "みずびょうせん"
   ],
   "wrong_meanings": [
-   "horizon (over land)",
+   "horizon over land",
    "harbour, harbor",
    "opposite shore"
   ],

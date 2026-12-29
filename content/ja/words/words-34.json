@@ -232,7 +232,7 @@
   "word": "生やす",
   "reading": "はやす",
   "accent": 2,
-  "means": "to grow (a beard, a moustache)",
+  "means": "to grow a beard or a moustache",
   "hook": "A beard just comes in, 生える (はえる). Stop shaving and you're growing one: 生やす (はやす).",
   "passage": "c7e2a8006218bb77",
   "wrong_readings": [
@@ -380,7 +380,7 @@
   "word": "慣らす",
   "reading": "ならす",
   "accent": 2,
-  "means": "to make (someone, yourself) used to something; to break in (shoes)",
+  "means": "to make someone used to something; to break in shoes",
   "hook": "You get used to it, 慣れる (なれる). You get your child, or your new shoes, used to it: 慣らす (ならす).",
   "passage": "7b2dd6a293d472a0",
   "wrong_readings": [
@@ -1299,7 +1299,7 @@
   "word": "煮える",
   "reading": "にえる",
   "accent": 0,
-  "means": "to cook, to boil (by itself, in the pot)",
+  "means": "to be cooked, to boil in the pot",
   "hook": "見る (みる), 見える (みえる); 煮る (にる), 煮える (にえる): put in the え and it happens by itself.",
   "passage": "e1b8e424901e8dfd",
   "wrong_readings": [
@@ -1308,7 +1308,7 @@
    "ふえる"
   ],
   "wrong_meanings": [
-   "to boil (food), to simmer (it)",
+   "to boil food, to simmer it",
    "to rot, to go bad",
    "to grow"
   ],
@@ -1475,7 +1475,7 @@
    "かける"
   ],
   "wrong_meanings": [
-   "to rip (something) up",
+   "to rip something up",
    "to avoid",
    "to get dirty"
   ],
@@ -2284,7 +2284,7 @@
   "word": "覚ます",
   "reading": "さます",
   "accent": 2,
-  "means": "to shake off (sleep, drink), to rouse",
+  "means": "to shake off sleep or drink, to rouse",
   "hook": "The alarm clock, 目覚まし (めざまし), is what does it: 目を覚ます (めをさます), to wake up.",
   "passage": "cc8b83560a9bdefb",
   "wrong_readings": [
@@ -4344,7 +4344,7 @@
    "かしょ"
   ],
   "wrong_meanings": [
-   "folk song, popular song",
+   "folk song",
    "children's song",
    "national anthem"
   ],
@@ -4390,7 +4390,7 @@
   "word": "弱める",
   "reading": "よわめる",
   "accent": 3,
-  "means": "to weaken, to turn down",
+  "means": "to weaken something, to turn it down",
   "hook": "弱い (よわい), weak, with める, to make it so: 弱める (よわめる), as 強める (つよめる) makes strong.",
   "passage": "afa3332039ef1f87",
   "wrong_readings": [
@@ -4399,7 +4399,7 @@
    "つよめる"
   ],
   "wrong_meanings": [
-   "to weaken (by itself)",
+   "to weaken by itself",
    "to strengthen, to turn up",
    "to turn off"
   ],
@@ -4621,7 +4621,7 @@
    "しゅしき"
   ],
   "wrong_meanings": [
-   "decoration",
+   "abbreviation, short form",
    "emphasis, stress",
    "explanation, exposition"
   ],

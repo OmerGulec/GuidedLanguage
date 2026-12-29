@@ -577,7 +577,7 @@
    "まなぶ"
   ],
   "wrong_meanings": [
-   "to line (things) up",
+   "to line things up",
    "to walk",
    "to get lost"
   ],
@@ -854,7 +854,7 @@
   "word": "撮る",
   "reading": "とる",
   "accent": 1,
-  "means": "to take (a photograph)",
+  "means": "to take a photograph",
   "hook": "The left side, 扌, is a hand, and it's holding the camera: 撮る (とる).",
   "passage": "94cf510a1d5c6afc",
   "wrong_readings": [
@@ -1208,12 +1208,12 @@
   "word": "いたす",
   "reading": "いたす",
   "accent": null,
-  "means": "to do",
+  "means": "to do, said humbly of yourself",
   "hook": "It hides in どういたしまして, you're welcome: 'I did nothing much.'",
   "passage": "24edb2d8c3e7a288",
   "wrong_readings": [],
   "wrong_meanings": [
-   "to do (respectful)",
+   "to do, said respectfully of others",
    "to wait",
    "to borrow, to rent"
   ],
@@ -2186,7 +2186,7 @@
   "wrong_meanings": [
    "match, game",
    "election",
-   "game"
+   "video game"
   ],
   "mixed": [],
   "gap": {
@@ -2589,7 +2589,7 @@
   "passage": "27c970a1dfac323c",
   "wrong_readings": [],
   "wrong_meanings": [
-   "to write",
+   "to polish",
    "to wash, to cleanse",
    "to wave, shake"
   ],
@@ -2773,7 +2773,7 @@
   "word": "熱い",
   "reading": "あつい",
   "accent": 2,
-  "means": "hot (to the touch)",
+  "means": "hot to the touch",
   "hook": "The four dots at the bottom, 灬, are a fire. Don't touch: 熱い (あつい)！",
   "passage": "c82a4f736f0561f4",
   "wrong_readings": [
@@ -2782,8 +2782,8 @@
    "ねつい"
   ],
   "wrong_meanings": [
-   "hot (of weather)",
-   "cold (to the touch)",
+   "hot, of the weather",
+   "cold to the touch",
    "sweet, too soft, too easy on"
   ],
   "mixed": [
@@ -2909,7 +2909,7 @@
    "かいれる"
   ],
   "wrong_meanings": [
-   "to break (something)",
+   "to break something",
    "to sound, to ring",
    "to get dirty, to become dirty"
   ],
@@ -3070,12 +3070,12 @@
   "word": "なさる",
   "reading": "なさる",
   "accent": null,
-  "means": "to do (respectful)",
+  "means": "to do, said respectfully of others",
   "hook": "Every mother's 食べなさい (たべなさい), 'eat up!', has it inside: なさる, a polite 'to do'.",
   "passage": "ed9ed7aa8f88a26f",
   "wrong_readings": [],
   "wrong_meanings": [
-   "to do (humble)",
+   "to do, said humbly of yourself",
    "to think, to feel",
    "to answer, to reply"
   ],
@@ -3373,9 +3373,9 @@
   "passage": "794f8e976cdc96b6",
   "wrong_readings": [],
   "wrong_meanings": [
-   "hot (to the touch)",
+   "hot to the touch",
    "spicy, hot",
-   "cold (to the touch)"
+   "cold to the touch"
   ],
   "mixed": [],
   "gap": {

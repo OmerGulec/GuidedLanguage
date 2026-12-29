@@ -372,7 +372,7 @@
   "word": "決して",
   "reading": "けっして",
   "accent": 0,
-  "means": "(not) ever, (not) by any means",
+  "means": "never, not by any means (with a negative)",
   "hook": "決 is decide, as in 決める (きめる): 決して (けっして), it's been decided, and the answer is no.",
   "passage": "adf6d418155d1867",
   "wrong_readings": [
@@ -592,12 +592,12 @@
   "word": "くれる",
   "reading": "くれる",
   "accent": null,
-  "means": "to give (me or us)",
+  "means": "to give to me or to us",
   "hook": "ビールくれ! is a rough \"Give me a beer!\" What people くれる always comes my way.",
   "passage": "9a080819befa489e",
   "wrong_readings": [],
   "wrong_meanings": [
-   "to give (to somebody else)",
+   "to give to somebody else",
    "to get, receive",
    "to show"
   ],
@@ -929,7 +929,7 @@
   "wrong_meanings": [
    "research, study",
    "practice, training",
-   "study"
+   "schoolwork"
   ],
   "mixed": [],
   "gap": {
@@ -1766,7 +1766,7 @@
   "wrong_meanings": [
    "about as",
    "like, in the way of",
-   "like (casual)"
+   "as if, seeming"
   ],
   "mixed": [],
   "gap": {
@@ -2067,7 +2067,7 @@
   "word": "命",
   "reading": "いのち",
   "accent": 1,
-  "means": "life (being alive)",
+  "means": "life, being alive",
   "hook": "一生懸命 (いっしょうけんめい), with all your might, ends in it: you stake your 命 (いのち) on it.",
   "passage": "85573ca59b300b89",
   "wrong_readings": [
@@ -2076,7 +2076,7 @@
    "たましい"
   ],
   "wrong_meanings": [
-   "life (its whole course)",
+   "a lifetime, the whole of a life",
    "daily life",
    "heart, mind"
   ],
@@ -2539,7 +2539,7 @@
   "word": "起こす",
   "reading": "おこす",
   "accent": 2,
-  "means": "to wake (somebody) up",
+  "means": "to wake somebody up",
   "hook": "The one in す does it to somebody: 起きる (おきる), I wake up; 起こす (おこす), I wake you.",
   "passage": "617bee8b0c2c2348",
   "wrong_readings": [

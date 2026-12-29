@@ -1602,7 +1602,7 @@
   "word": "任せる",
   "reading": "まかせる",
   "accent": 3,
-  "means": "to leave (it) to",
+  "means": "to leave it to somebody",
   "hook": "At a sushi counter, おまかせ leaves the choice to the chef: 任せる (まかせる), to leave it to someone.",
   "passage": "930da189aa4d10da",
   "wrong_readings": [
@@ -2165,7 +2165,7 @@
   "word": "動かす",
   "reading": "うごかす",
   "accent": 3,
-  "means": "to move (something)",
+  "means": "to move something",
   "hook": "動く (うごく), it moves. It won't? Give it a push: 動かす (うごかす), you move it.",
   "passage": "9475efe61a25f2d7",
   "wrong_readings": [
@@ -2174,7 +2174,7 @@
    "いかす"
   ],
   "wrong_meanings": [
-   "to move (by itself)",
+   "to move by itself",
    "to fix, repair",
    "to break, to destroy"
   ],

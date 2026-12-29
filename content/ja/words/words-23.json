@@ -694,7 +694,7 @@
   "wrong_meanings": [
    "celebrity, famous person",
    "doctor",
-   "teacher, doctor"
+   "teacher"
   ],
   "mixed": [],
   "gap": {
@@ -1171,7 +1171,7 @@
    "あたかまる"
   ],
   "wrong_meanings": [
-   "to heat (something) up",
+   "to heat something up",
    "to make do (with)",
    "to lose weight"
   ],
@@ -3374,7 +3374,7 @@
   "word": "気分転換",
   "reading": "きぶんてんかん",
   "accent": null,
-  "means": "a change (to refresh oneself)",
+  "means": "a change to refresh oneself",
   "hook": "気分 (きぶん) is your mood, and 転 (てん) turns it, as in 自転車 (じてんしゃ), a bicycle. So get on your bike.",
   "passage": "2687d5452e45aa8d",
   "wrong_readings": [
@@ -3716,7 +3716,7 @@
   "word": "こぼす",
   "reading": "こぼす",
   "accent": null,
-  "means": "to spill; to shed (tears)",
+  "means": "to spill something; to shed tears",
   "hook": "With す you do it: こぼす, you spill your coffee. With れる it just happens: こぼれる, it spills.",
   "passage": "a8eddf5938894284",
   "wrong_readings": [],
@@ -6955,7 +6955,7 @@
    "はる"
   ],
   "wrong_meanings": [
-   "to cook over heat: grill",
+   "to grill, to toast",
    "to buy, to purchase",
    "to eat"
   ],
@@ -7035,7 +7035,7 @@
    "はやまる"
   ],
   "wrong_meanings": [
-   "to spread (something)",
+   "to spread something",
    "to disappear, to go out (of a light)",
    "to change"
   ],

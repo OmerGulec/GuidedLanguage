@@ -4,7 +4,7 @@
   "word": "てっきり",
   "reading": "てっきり",
   "accent": 3,
-  "means": "surely (but wrongly)",
+  "means": "surely, as one wrongly thought",
   "hook": "I was sure, a hundred percent. Then: oh. That sure-and-wrong is てっきり.",
   "passage": "fca9fd6df723b2dc",
   "wrong_readings": [],
@@ -290,7 +290,7 @@
   "word": "煮る",
   "reading": "にる",
   "accent": 0,
-  "means": "to simmer (in broth or sauce)",
+  "means": "to simmer in broth or sauce",
   "hook": "Knee-deep (に) in broth: 煮る (にる), to simmer. The four dots at the bottom are the fire.",
   "passage": "3801b606141bd2e6",
   "wrong_readings": [
@@ -299,7 +299,7 @@
    "しる"
   ],
   "wrong_meanings": [
-   "to boil (in plain water)",
+   "to boil in plain water",
    "to grill, to bake",
    "to deep-fry"
   ],
@@ -1336,7 +1336,7 @@
    "ほうらむ"
   ],
   "wrong_meanings": [
-   "to inflate (something)",
+   "to blow something up",
    "to be baked",
    "to sell, to be sold"
   ],
@@ -2067,7 +2067,7 @@
   "word": "久しい",
   "reading": "ひさしい",
   "accent": 3,
-  "means": "long (of time gone by)",
+  "means": "long, of time gone by",
   "hook": "久しぶり (ひさしぶり), long time no see, has it inside: 久しい (ひさしい), a long time since.",
   "passage": "556e4ce4ba35decd",
   "wrong_readings": [
@@ -2395,7 +2395,7 @@
   "word": "済ます",
   "reading": "すます",
   "accent": 2,
-  "means": "to get (something) done",
+  "means": "to get something done",
   "hook": "The stamp 済み (すみ) says done. 済ます (すます) is what you do to earn it: get it done.",
   "passage": "970f55e2e711ce54",
   "wrong_readings": [
@@ -4189,12 +4189,12 @@
   "word": "グラス",
   "reading": "グラス",
   "accent": 1,
-  "means": "glass (drinking vessel)",
+  "means": "a glass to drink from",
   "hook": "English 'glass' to drink from became グラス; the glass in the window, ガラス, had come before it from Dutch.",
   "passage": "158049aa8a9b321d",
   "wrong_readings": [],
   "wrong_meanings": [
-   "glass (the material)",
+   "glass, the material",
    "plate",
    "bottle"
   ],
@@ -4348,7 +4348,7 @@
   "word": "お目にかかる",
   "reading": "おめにかかる",
   "accent": null,
-  "means": "to meet (humble)",
+  "means": "to meet, said humbly of yourself",
   "hook": "'To come before your eyes', your honoured 目 (め): お目にかかる (おめにかかる) is 会う (あう) with a deep bow.",
   "passage": "a1f4f7a796164d10",
   "wrong_readings": [
@@ -4357,7 +4357,7 @@
    "おもにかかる"
   ],
   "wrong_meanings": [
-   "to see (respectful)",
+   "to look at, said respectfully of others",
    "to say (humble)",
    "to give (humble)"
   ],
@@ -6946,7 +6946,7 @@
   "word": "太い",
   "reading": "ふとい",
   "accent": 2,
-  "means": "thick (of round things); fat",
+  "means": "thick, of round things; fat",
   "hook": "太る (ふとる) is to get fat, and 太い (ふとい) is thick: necks, legs, noodles and felt pens.",
   "passage": "274a7843a5b36998",
   "wrong_readings": [
@@ -6955,7 +6955,7 @@
    "ひろい"
   ],
   "wrong_meanings": [
-   "thick (of flat things)",
+   "thick, of flat things",
    "long",
    "thin; slender"
   ],
@@ -7096,7 +7096,7 @@
   "word": "択",
   "reading": "たく",
   "accent": null,
-  "means": "(counts choices)",
+  "means": "counter for choices",
   "hook": "選択 (せんたく), a choice, lends its 択 (たく) for counting: 二択 (にたく), this one or that one.",
   "passage": "90b12676f80353bb",
   "wrong_readings": [
@@ -7105,9 +7105,9 @@
    "しゃく"
   ],
   "wrong_meanings": [
-   "(counts small things)",
-   "(counts times)",
-   "(counts votes)"
+   "counter for small things",
+   "counter for times",
+   "counter for votes"
   ],
   "mixed": [],
   "gap": null

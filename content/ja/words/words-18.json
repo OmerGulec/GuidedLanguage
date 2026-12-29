@@ -1172,7 +1172,7 @@
   "word": "少しも",
   "reading": "すこしも",
   "accent": null,
-  "means": "(not) at all, (not) a bit",
+  "means": "not at all, not a bit (with a negative)",
   "hook": "少し (すこし), a little, and も, even: with ない, not even a little.",
   "passage": "b2cfacb6df1d66cd",
   "wrong_readings": [
@@ -1181,9 +1181,9 @@
    "すごしも"
   ],
   "wrong_meanings": [
-   "(not) very much",
-   "(not) yet, still",
-   "(not) any more, already"
+   "not very much",
+   "not yet",
+   "not any more"
   ],
   "mixed": [
    {
@@ -1392,7 +1392,7 @@
   "word": "たまる",
   "reading": "たまる",
   "accent": null,
-  "means": "to bear, to stand (as たまらない: can't stand it)",
+  "means": "to bear, to stand, only with a 'not' (たまらない: can't stand it)",
   "hook": "It piles up and piles up until you can't hold any more: たまらない!",
   "passage": "189a013c474c7aa8",
   "wrong_readings": [],
@@ -1958,7 +1958,7 @@
   "wrong_meanings": [
    "to put (water) on to heat",
    "to cool down, to get cold",
-   "to come out"
+   "to go out, leave"
   ],
   "mixed": [
    {
@@ -2286,7 +2286,7 @@
    "ふやす"
   ],
   "wrong_meanings": [
-   "to make more of",
+   "to keep as it is",
    "to abate, to weaken",
    "to come back"
   ],
@@ -2888,9 +2888,9 @@
    "しめと"
   ],
   "wrong_meanings": [
-   "(air) temperature",
+   "air temperature",
    "prices of commodities",
-   "temperature"
+   "wind, breeze"
   ],
   "mixed": [
    {
@@ -4211,7 +4211,7 @@
   "word": "飛ばす",
   "reading": "とばす",
   "accent": 0,
-  "means": "to fly (a kite); to blow off",
+  "means": "to fly a kite, to send flying; to blow off",
   "hook": "飛ぶ (とぶ) is to fly; 飛ばす (とばす) is to make it fly, as 動かす (うごかす) is to make it move.",
   "passage": "59c050b8682a7cb9",
   "wrong_readings": [
@@ -5195,7 +5195,7 @@
    "かいぼ"
   ],
   "wrong_meanings": [
-   "opening (a place) up",
+   "opening a place up",
    "support; cheering on",
    "criticism, judgement"
   ],
@@ -6612,7 +6612,7 @@
   "word": "各",
   "reading": "かく",
   "accent": null,
-  "means": "each (of several)",
+  "means": "each of several",
   "hook": "The slow train is 各駅停車 (かくえきていしゃ): it stops at 各駅 (かくえき), each station.",
   "passage": "9da5ead8d83f1c21",
   "wrong_readings": [
@@ -6621,7 +6621,7 @@
    "めい"
   ],
   "wrong_meanings": [
-   "every (day, time)",
+   "every time, as in every day",
    "new",
    "former"
   ],

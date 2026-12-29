@@ -493,7 +493,7 @@
   "word": "派",
   "reading": "は",
   "accent": 1,
-  "means": "group, camp; a (cat, dog) person",
+  "means": "group, camp; a person of a kind (猫派, a cat person)",
   "hook": "Cats or dogs? Pick your camp: 猫派 (ねこは) or 犬派 (いぬは).",
   "passage": "249bc32c535ab626",
   "wrong_readings": [
@@ -2036,7 +2036,7 @@
   "word": "立てる",
   "reading": "たてる",
   "accent": 2,
-  "means": "to stand (something) up; to make (a noise, a plan)",
+  "means": "to stand something up; to make a noise or a plan",
   "hook": "立つ (たつ), I stand; 立てる (たてる), I stand it up. Japanese stands up plans and noises too.",
   "passage": "1b7db8a8b424b319",
   "wrong_readings": [
@@ -2440,7 +2440,7 @@
   "word": "作品",
   "reading": "さくひん",
   "accent": 0,
-  "means": "a work (book, film, painting, music)",
+  "means": "a work, something an artist has made",
   "hook": "作 make + 品, three boxes on show: a piece someone made, 作品 (さくひん).",
   "passage": "f2a64ea48cb16538",
   "wrong_readings": [
@@ -2733,7 +2733,7 @@
   "word": "一体",
   "reading": "いったい",
   "accent": 0,
-  "means": "(what, who, why) on earth",
+  "means": "what on earth, who on earth",
   "hook": "Stub your toe and it's 痛い (いたい); hop on it, っ, and it's 一体 (いったい): what on earth was that?",
   "passage": "4299271de82f26bd",
   "wrong_readings": [
@@ -3305,7 +3305,7 @@
   "passage": "e5d4c553815fdcf8",
   "wrong_readings": [],
   "wrong_meanings": [
-   "to give (to me)",
+   "to give to me",
    "to give, to raise, lift",
    "to send, to take, see home"
   ],
@@ -3588,7 +3588,7 @@
    "あつまる"
   ],
   "wrong_meanings": [
-   "to begin (something), start it off",
+   "to begin something, start it off",
    "to end, to come to an end",
    "to be shut, to close"
   ],
@@ -3677,7 +3677,7 @@
   "wrong_meanings": [
    "to break, to be broken",
    "to bend, to curve",
-   "to be broken, to break"
+   "to be out of order"
   ],
   "mixed": [],
   "gap": {

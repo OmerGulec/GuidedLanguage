@@ -217,7 +217,7 @@
   "word": "揃える",
   "reading": "そろえる",
   "accent": 3,
-  "means": "to get together (all that is needed); to complete (a set)",
+  "means": "to get together all that is needed; to complete a set",
   "hook": "Tea for four needs four cups, a pot and a tray. Get the whole set: 揃える (そろえる).",
   "passage": "f378efcf8ed83f9a",
   "wrong_readings": [
@@ -847,7 +847,7 @@
   "word": "よろしくお願いいたします",
   "reading": "よろしくおねがいいたします",
   "accent": null,
-  "means": "thank you (in advance); nice to meet you (very polite)",
+  "means": "thank you in advance; nice to meet you (very polite)",
   "hook": "よろしく in its best suit: said before the favour is done, and to someone you have just met.",
   "passage": "b077640c2e8dfafa",
   "wrong_readings": [
@@ -1177,7 +1177,7 @@
    "とあい"
   ],
   "wrong_meanings": [
-   "condition, state (of health, of a machine)",
+   "state of health, condition of a machine",
    "weather",
    "mood, how you feel"
   ],
@@ -2389,7 +2389,7 @@
   "word": "変更",
   "reading": "へんこう",
   "accent": 0,
-  "means": "change (that somebody makes)",
+  "means": "change that somebody makes",
   "hook": "変える (かえる) is to change something, and 変更 (へんこう) is the change on the notice: new time, new room.",
   "passage": "ed18faadfc6bad32",
   "wrong_readings": [
@@ -2398,7 +2398,7 @@
    "れんごう"
   ],
   "wrong_meanings": [
-   "change (that happens)",
+   "change that happens by itself",
    "execution, carrying out",
    "explanation, exposition"
   ],
@@ -4049,7 +4049,7 @@
   "word": "巻き込む",
   "reading": "まきこむ",
   "accent": 3,
-  "means": "to drag into; to get (someone) involved",
+  "means": "to drag into; to get someone involved",
   "hook": "巻く (まく) is to wind, 込む (こむ) to go in: a sleeve in the wheel, and you are wound in too, 巻き込む (まきこむ).",
   "passage": "9f304f30dc048a1c",
   "wrong_readings": [
@@ -5558,7 +5558,7 @@
   "word": "離す",
   "reading": "はなす",
   "accent": 2,
-  "means": "to keep apart, to move away (from)",
+  "means": "to keep apart, to move something away",
   "hook": "はなす: hold the two magnets well apart, or they snap together.",
   "passage": "d50d41e127537bf7",
   "wrong_readings": [
@@ -6108,7 +6108,7 @@
   "wrong_meanings": [
    "invitation",
    "proposal, proposition",
-   "proposal, offer"
+   "promise"
   ],
   "mixed": [
    {
@@ -6584,7 +6584,7 @@
    "あでる"
   ],
   "wrong_meanings": [
-   "to cook over heat: grill",
+   "to grill, to toast",
    "to break, to crack",
    "to take, to get"
   ],
@@ -6662,7 +6662,7 @@
   "word": "台詞",
   "reading": "せりふ",
   "accent": 0,
-  "means": "line (that an actor says)",
+  "means": "line that an actor says",
   "hook": "The words (詞) you say up on the stand (台): 台詞 (せりふ), an actor's lines.",
   "passage": "507b336c83131fde",
   "wrong_readings": [
@@ -6992,7 +6992,7 @@
   "word": "一切",
   "reading": "いっさい",
   "accent": 1,
-  "means": "(not) at all, none whatever",
+  "means": "not at all, none whatever (with a negative)",
   "hook": "One (一) cut (切) and it's all gone: 一切 (いっさい), not a bit of it.",
   "passage": "2abffbc249d0ca0d",
   "wrong_readings": [
@@ -7001,8 +7001,8 @@
    "いちさつ"
   ],
   "wrong_meanings": [
-   "(not) very much",
-   "(not) any more",
+   "not very much",
+   "not any more",
    "rarely, seldom"
   ],
   "mixed": [

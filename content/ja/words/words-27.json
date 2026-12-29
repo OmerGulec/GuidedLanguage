@@ -189,7 +189,7 @@
   "word": "下す",
   "reading": "くだす",
   "accent": 0,
-  "means": "to make (a decision); to hand down",
+  "means": "to make a decision; to hand down",
   "hook": "下さい (ください), hand it down to me, has the same くだ: a judge hands down, 下す (くだす), a decision.",
   "passage": "243afe33c8ec851f",
   "wrong_readings": [
@@ -1132,7 +1132,7 @@
   "word": "到底",
   "reading": "とうてい",
   "accent": 0,
-  "means": "(not) possibly; (not) by any means",
+  "means": "not possibly; not by any means (with a negative)",
   "hook": "You can't possibly reach, 到 (とう), the bottom, 底 (てい): 到底 (とうてい).",
   "passage": "ca1cfea8533a922a",
   "wrong_readings": [
@@ -1141,8 +1141,8 @@
    "とたい"
   ],
   "wrong_meanings": [
-   "(not) any more",
-   "(not) yet",
+   "not any more",
+   "not yet",
    "right away"
   ],
   "mixed": [
@@ -4424,7 +4424,7 @@
    "つらなる"
   ],
   "wrong_meanings": [
-   "to pile (things) up",
+   "to pile things up",
    "to be decided",
    "to get near"
   ],
@@ -5100,7 +5100,7 @@
   ],
   "wrong_meanings": [
    "video; footage",
-   "video (online)",
+   "online video",
    "documents; materials"
   ],
   "mixed": [
@@ -5230,7 +5230,7 @@
   "word": "砕ける",
   "reading": "くだける",
   "accent": 3,
-  "means": "to break (into pieces)",
+  "means": "to break into pieces",
   "hook": "The 砕 is a 石 (いし), stone, in 九十 (きゅうじゅう), ninety, bits: 砕ける (くだける), to shatter.",
   "passage": "e9b453372ba3a4f8",
   "wrong_readings": [
@@ -5239,7 +5239,7 @@
    "さける"
   ],
   "wrong_meanings": [
-   "to smash (something)",
+   "to smash something",
    "to fall",
    "to come off"
   ],
