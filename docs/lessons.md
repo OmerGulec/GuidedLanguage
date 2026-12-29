@@ -476,6 +476,24 @@ Settled in it, groups 60 to 63:
 - まい is "I won't" about yourself and "surely not" about the rest, for books and old men; じゃあるまいし is the part that people say. ようじゃないか leads a group along or takes up a challenge.
 - に決まっている is said aloud and can sound as if they were silly to ask, に違いない is a calm feeling. With 決まった or ことに it's "has been fixed".
 
+Settled in it, groups 64 to 68:
+
+- やがる is what they do to you, てやる what you're going to do to them. まくる is wild and can be fun, すぎる is too much, てばかりいる is a complaint. 抜く is long and hard and you didn't give in, 切る leaves nothing over.
+- ったら goes after a person and ってば at the end, and either can stand in both places. だろうに is a guess and のに a fact. ばよかったのに is what somebody should have done, だろうに what would have come of it.
+- Five reasons, told apart by what follows: ものだから what has happened, ことだし what to do now, のことだから a guess about somebody, だけあって praise for what you can see, だけに a feeling that's stronger for it. `koto-dashi` has the table. ゆえに is for books, から fits them all.
+- ことに says how you feel, and a fact follows, never a request. をいいことに is taking advantage.
+- はもちろん counts the first one in, はともかく leaves it out, どころか throws it out. With ならともかく the first one isn't so.
+- 上に adds something that pulls the same way, 上で does one thing so that the other can rest on it, 以上は is "now that". `ue-de` has the pairs. 上で on the dictionary form weighs something up, ために gets you there.
+- やら〜やら is a jumble, and all of it's true. のやら has stopped hoping for an answer, and ことやら is mostly for what's still to come.
+- をもとに leaves room to change things, に基づいて keeps to them. に応じて is done to suit, によって only says that it varies, につれて needs nobody to do anything.
+- をもって closes something and から opens it. べく takes no request (ために) and no "can" verb (ように). てこそ is what it takes, for anybody, からこそ the reason for what is so already, て初めて also for one time.
+- 帰れるものなら is a wish with little hope in it, 帰れれば leaves it open. ようものなら needs something bad after it, and たら takes the rest.
+- ものだ is what people of a kind are like, というものだ what makes them one. わけではない puts one case right, というものではない how things work.
+- らしい is typical, and ならでは can't be had elsewhere. Bad things take だけ.
+
+**All 82 are written,** on 28 and 29 December, in four cloud sessions. They cover 80% of the use of N1 in our texts and 88% of the N2 that no older lesson taught; with the older lessons it's 92% of N2 (how it was counted, and what's
+left out: `docs/brainstorm/2026-12-28/grammar-n2-n1/README.md`). The course has 354 items, N5 to N1, and every one has a lesson.
+
 The app shows new lessons only once the pack is built again.
 
 The checkers also saw sentences the pack counted as certain for the wrong use, so that a study page would show them beside another
