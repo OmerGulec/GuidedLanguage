@@ -21,6 +21,7 @@ from typing import Any
 HERE = Path(__file__).parent
 ROOT = HERE.parents[3]
 sys.path += [str(ROOT / "server"), str(ROOT / "docs" / "brainstorm" / "2026-12-26" / "lean")]
+from api.word_pages import tell_meanings_apart  # noqa: E402
 from material import Library, parsed  # noqa: E402
 from readings import faults  # noqa: E402
 from store.pack import read_words  # noqa: E402
@@ -115,8 +116,13 @@ def named_faults(row: dict[str, Any]) -> list[str]:
     if row["sentences"] and row.get("sentence") is None:
         found.append("no sentence chosen")
     narrower = row.get("narrower")
-    if narrower is not None and len({*narrower["wrong"], narrower["means"]}) != 4:
-        found.append("not three wrong meanings")
+    if narrower is not None:
+        if len(narrower["wrong"]) != 3:
+            found.append("not three wrong meanings")
+        try:
+            tell_meanings_apart(row["spelling"], narrower["means"], narrower["wrong"])
+        except ValueError as fault:
+            found.append(str(fault))
     return found
 
 

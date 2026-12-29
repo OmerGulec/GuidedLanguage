@@ -14,6 +14,7 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Gap question | A real sentence with a word left out and its English; the learner picks the word. Asked by a word's `gap` card. |
 | Typing question | The same sentence, the word typed into it: asked at the end of a long interval, before the word is read (`docs/typing.md`). |
 | Pick | A question answered by choosing one of a few choices, shown only when asked for. |
+| Aside | What a meaning says in parentheses: what it is said of, or when. Left out while the meaning is a choice in a pick (`docs/words.md`, The choices of a meaning). |
 | Kanji reading | A kanji with one of its readings, offered when a known word uses it. |
 | Facet | One side of an item: spelling, reading, meaning, audio, pitch. Declared per language and item kind. |
 | Other spelling | A spelling a word is asked in besides the one it was learned in, by a `spelling` card: 分かる for わかる, 観る for 見る. A word is given one at most, in `content/ja/spellings.json`; where it is marked first, a word not met yet begins with it (004, `docs/words.md`). |

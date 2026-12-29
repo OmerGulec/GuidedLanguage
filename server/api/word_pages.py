@@ -2,14 +2,19 @@
 up with, and what its questions offer; and what is asked of a word in another spelling. A word
 without a page is shown from the dictionary alone and marked by the learner."""
 
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from itertools import permutations
 from pathlib import Path
 from typing import Annotated, Self
 
 from pydantic import BaseModel, Field, TypeAdapter, model_validator
 
 from store.paths import KANJI, SPELLINGS, WORD_PAGES
+
+# What a meaning says in parentheses: what it is said of, or when.
+ASIDE = re.compile(r" ?\([^()]*\)")
 
 
 class MixedUp(BaseModel):
@@ -71,7 +76,7 @@ class WordPage(BaseModel):
     @model_validator(mode="after")
     def _no_wrong_choice_is_right(self) -> Self:
         _tell_apart(self.word, self.reading, self.wrong_readings)
-        _tell_apart(self.word, self.means, self.wrong_meanings)
+        tell_meanings_apart(self.word, self.means, self.wrong_meanings)
         if self.gap is not None:
             _tell_apart(self.word, self.gap.answer, [other.form for other in self.gap.others])
             if not self.gap.others:
@@ -107,13 +112,37 @@ class Spelling(BaseModel):
     def _no_wrong_choice_is_right(self) -> Self:
         _tell_apart(self.spelling, self.reading, self.wrong_readings)
         if self.narrower is not None:
-            _tell_apart(self.spelling, self.narrower.means, self.narrower.wrong_meanings)
+            tell_meanings_apart(self.spelling, self.narrower.means, self.narrower.wrong_meanings)
         return self
 
 
 def _tell_apart(word: str, right: str, wrong: Sequence[str]) -> None:
     if len({right, *wrong}) != len(wrong) + 1:
         raise ValueError(f"{word}: {right} is offered twice, or a wrong choice is")
+
+
+def as_choice(meaning: str) -> str:
+    """A meaning as it is offered among others, without its asides. The right one has them more
+    often than the wrong ones, so they would give it away."""
+    return ASIDE.sub("", meaning).strip()
+
+
+def tell_meanings_apart(word: str, right: str, wrong: Sequence[str]) -> None:
+    """Refuses meanings that can't be told apart without their asides: one that hides its "not",
+    and one left with nothing to say, or with only what another says."""
+    meanings = (right, *wrong)
+    for meaning in meanings:
+        if "(not)" in meaning or {*"()"} & {*as_choice(meaning)}:
+            raise ValueError(f"{word}: {meaning!r} can't be offered without its parentheses")
+
+    for one, other in permutations(map(as_choice, meanings), 2):
+        if _senses(one) <= _senses(other):
+            raise ValueError(f"{word}: {one!r} says nothing that {other!r} doesn't")
+
+
+def _senses(meaning: str) -> set[str]:
+    senses = (sense.strip().removeprefix("to ") for sense in re.split("[,;]", meaning))
+    return {sense for sense in senses if sense}
 
 
 @dataclass(frozen=True, slots=True)

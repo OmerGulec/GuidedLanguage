@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from api.library import word_page_view
+from api.library import WordView, word_page_view
 from api.study import CardStep, DoneStep, MeetingStep, PageStep, picks
 from api.word_pages import (
     Gap,
@@ -53,12 +53,24 @@ def test_no_choice_may_be_offered_twice_or_be_right_where_it_is_wrong() -> None:
     faults: list[Mapping[str, object]] = [
         {"wrong_readings": ["かくにん"]},
         {"wrong_meanings": ["permission", "permission"]},
+        {"wrong_meanings": ["checking"]},
+        {"means": "checking", "wrong_meanings": ["checking, making sure"]},
+        # Without what stands in parentheses, each of these is one of the above or nothing.
+        {"wrong_meanings": ["checking (of a ticket), making sure"]},
+        {"wrong_meanings": ["permission", "(formal) permission"]},
+        {"means": "(polite)"},
+        {"wrong_meanings": ["(not) permission"]},
+        {"wrong_meanings": ["permission (to go in"]},
         {"gap": {**gap, "others": [{"form": "確認", "why": None}]}},
         {"gap": {**gap, "others": []}},
     ]
     for fault in faults:
         with pytest.raises(ValidationError):
             WordPage.model_validate(written(**fault))
+
+    alike = Narrower(means="checking (twice)", wrong_meanings=["checking (once)"], apart="Twice.")
+    with pytest.raises(ValidationError):
+        another(alike)
 
 
 def test_a_kanji_is_shown_in_another_word_than_the_one_being_learned() -> None:
@@ -99,6 +111,27 @@ def test_a_word_in_kanji_is_picked_by_reading_and_meaning_and_one_in_kana_by_mea
     assert asks(None) == ["meaning"]
     # The page says nothing of how another spelling is read, so the learner marks that card.
     assert asks("確忍") == []
+
+
+def test_the_choices_of_a_meaning_leave_out_what_it_says_in_parentheses() -> None:
+    page = WordPage.model_validate(
+        written(
+            means="checking (a fact), making sure",
+            wrong_meanings=["(written) permission", "to make (something) longer"],
+        )
+    )
+    narrower = Narrower(
+        means="checking twice (a ticket)", wrong_meanings=["paying (a fare)"], apart="Twice."
+    )
+
+    def choices(card: Card, other: Spelling | None = None) -> list[str]:
+        meaning = picks(card, page, other)[-1]
+        return [meaning.right, *(wrong.text for wrong in meaning.wrong)]
+
+    asked = choices(Card((page.id,), "確認", "recognize"))
+    assert asked == ["checking, making sure", "permission", "to make longer"]
+    asked = choices(Card((page.id,), "確忍", "spelling"), another(narrower))
+    assert asked == ["checking twice", "paying"]
 
 
 def another(narrower: Narrower | None = None) -> Spelling:
@@ -160,7 +193,7 @@ def pages(users: Path) -> WordPages:
         word=word.spelling,
         reading=word.item.readings[0],
         accent=1,
-        means="what the page says it means",
+        means="what the page says it means (in a text)",
         hook="A line to remember it by.",
         passage=word.passage.id,
         wrong_readings=["ちがう"],
@@ -205,6 +238,10 @@ def test_a_word_with_a_page_is_met_from_it_and_picked(users: Path, pages: WordPa
     cards = [s for s in steps if isinstance(s, CardStep)]
     for card in cards:
         assert bool(card.picks) == (card.item.id == page.id)
+    # The whole meaning is there for the answer, though the choice leaves some of it out.
+    asked = next(card for card in cards if card.item.id == page.id)
+    assert isinstance(asked.item, WordView) and asked.item.meaning == [page.means]
+    assert asked.picks[-1].right == "what the page says it means"
     # Its gap question waits for another day.
     assert {card.rung for card in cards} <= {"recognize", "sentence"}
 

@@ -29,7 +29,8 @@ import fugashi
 import material
 
 HERE = Path(__file__).parent
-sys.path.insert(0, str(HERE.parent))
+sys.path[:0] = [str(HERE.parent), str(HERE.parents[3] / "server")]
+from api.word_pages import tell_meanings_apart  # noqa: E402
 from to_app import CONTENT, analysed_accent, keep_kanji, mixed_up, write  # noqa: E402
 
 KANJI = material.KANJI
@@ -185,13 +186,11 @@ def page(
     mine["wrong_means"] = {other: stated.get(other, "") for other in mine["wrong"]}
     # The first trial chose its wrong meanings apart from the wrong words of the gap.
     wrong_meanings = mine.get("wrong_meanings", [*mine["wrong_means"].values()])
-    faults += [
-        f"a meaning is cut short: {m}"
-        for m in (means, *wrong_meanings)
-        if m.count("(") != m.count(")")
-    ]
-    if len({means, *wrong_meanings}) != len(wrong_meanings) + 1:
-        faults.append(f"two choices mean the same: {means} / {' / '.join(wrong_meanings)}")
+    if all(wrong_meanings):
+        try:
+            tell_meanings_apart(name, means, wrong_meanings)
+        except ValueError as fault:
+            faults.append(str(fault))
 
     wrong_readings = mine.get("wrong_readings", word["wrong_readings"])
     if name != reading and not wrong_readings:

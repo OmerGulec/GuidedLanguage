@@ -30,7 +30,7 @@ meaning. The word isn't part of a set phrase. Null only where none will do.
 
 **narrower.** Only where this spelling says less than the word does, or something a little different, so that a reader learns something true from being told: 観る is watching, 速い is fast and never early. Leave it out where the two spellings
 mean the same (私達, 気付く, 出来る) or differ only in tone; about 20 of the first hundred have it. Spellings that begin a word (those with sentences) nearly never do.
-- `means`: the meaning in this spelling, short.
+- `means`: the meaning in this spelling, short. What it or a wrong one says in parentheses is never shown, so write nothing there that the question needs; `apart` is what the learner reads with the answer.
 - `wrong`: three meanings, close in kind, none of them a fair translation, and none the usual spelling's meaning.
 - `apart`: at most 25 words in one or two sentences that tell the two spellings apart in use, true every time, in plain words. Say so where the usual spelling is right for both.
 

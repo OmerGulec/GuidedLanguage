@@ -6,6 +6,7 @@ import unicodedata
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
 
+from api.word_pages import ASIDE
 from langs.ja.lookup import Lookup
 from langs.ja.romaji import kana
 
@@ -15,7 +16,6 @@ UNFINISHED = re.compile(r"[a-z]+$")
 # Of one letter, only what is exactly it: nearly every meaning has a word that starts with it.
 SHORTEST_PART = 2
 CURLY_APOSTROPHE = "\N{RIGHT SINGLE QUOTATION MARK}"
-ASIDE = re.compile(r"\([^)]*\)")
 SEPARATOR = re.compile(r"[;,]")
 OPENING = re.compile(r"^(?:to|a|an|the) (?=\S)")
 
@@ -90,8 +90,8 @@ def _plain(text: str) -> str:
 
 
 def _searchable(meaning: str) -> str:
-    """A meaning with each of its parts between bars, and what stands in brackets after them, so
-    that "to want (a thing), to ask for" is want and ask for: |want|ask for| (a thing)."""
+    """A meaning with each of its parts between bars, and its asides after them, so that "to want
+    (a thing), to ask for" is want and ask for: |want|ask for| (a thing)."""
     meaning = _plain(meaning)
     parts = SEPARATOR.split(ASIDE.sub(" ", meaning))
     said = [OPENING.sub("", " ".join(part.split())) for part in parts]

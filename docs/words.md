@@ -50,7 +50,7 @@ So being asked from the kanji keeps the meaning side alive, and being asked from
 
 What a learner meets, for a word with a page:
 1. **New word:** the page of the drawing, without the picture and the sound. A word without a page keeps what the dictionary gives.
-2. **From its spelling** (the card `recognize`): the reading and the meaning, both picked, both right for a pass; a word in kana is asked its meaning alone. The choices open on Show choices.
+2. **From its spelling** (the card `recognize`): the reading and the meaning, both picked, both right for a pass; a word in kana is asked its meaning alone. The choices open on Show choices. A meaning is offered without what it says in parentheses, which the answer shows (**The choices of a meaning**, below).
 3. **From its meaning** (the card `gap`, new): the word is picked for a gap in a real sentence. It is first asked three days or more after the last answer, once the spelling card has graduated, in Reviews.
 4. **After an answer** the whole page, with why a word picked wrongly does not fit where that was written, and when the card comes back. "I guessed" and "I don't know" are misses. What was picked is kept with the answer, so the pairs a learner mixes up can be asked again; nothing uses it yet. The sentence is a fresh one, as for every card, or the gap's own.
 
@@ -297,7 +297,7 @@ Written on 29 December 2026, on the stick, on the pack built that morning, by th
 
 **How stiff a word is** stands at the end of its memory line: 用途, "Stiff: in speech 使い道 (つかいみち)." The writers and checkers had put it in the meaning, but that is shown among three wrong ones, where the only one with such a remark is the right one. Some 150 were moved; `writer.md` and `checker.md` say so now.
 
-**Seen and left:** the same holds for any bracket. On 1,054 of the 6,455 pages the right meaning is the only one of the four with a bracket, 254 of them new: 坂, "slope, hill (on a road)" beside "stairs, stairway", "mountain, hill" and "roof", can be picked by its shape. The brackets can't just be dropped, since some carry the meaning (変える "to change (something)" beside "to change, become different"). It would take a line of its own on the page for what now stands in brackets, or remarks for the wrong ones too. The owner decides.
+**Mended since:** the same held for any parenthesis. On 1,054 of the 6,455 pages, 254 of them new, the right meaning was the only one of the four with one (**The choices of a meaning**, below).
 
 **19 words were left out,** for what the library files under them:
 - **Another word:** おめでたい (おめでとう), のり (glue, but nearly always 海苔), かな (言わずもがな and the ending かな), こん (紺, but nearly always コン, as in セミコン), かま (が and まもなく, cut wrongly), しま (縞, but nearly always お願いします cut short), いど (緯度, but ソロイド), げんさん (原産, but a man called ゲンさん), さじ (サジー, a fruit), くるむ (くるん, and 来る with みたい), 好き好き (すきすき, "I love it", and not すきずき), 腰掛け (the verb 腰掛ける).
@@ -314,6 +314,25 @@ Which words these are was settled on 28 December. Of 1,237 on the lists without 
 - **Taught in another form** (11): 水曜 (水曜日), 命ずる, 生ずる, 信ずる, 通ずる (the じる forms), めでたい (as おめでたい, which was left out above), 逆さ (逆さま is in), 手洗い, 盆, お帰り, ついで.
 - **Replaced by a newer word** (8), the owner's rule above: スチュワーデス, 便所, 助教授, インキ, ちり紙, 貸間, オートメーション, 祭日.
 - **Another word under it in the library** (2): バイバイ (売買), 塩辛 for "salty" (塩辛い is in).
+
+## The choices of a meaning
+
+**What a meaning says in parentheses, its asides, is hidden until the answer** (29 December 2026, with the owner's yes). 坂 is "slope, hill (on a road)", offered beside "stairs, stairway", "mountain, hill" and "roof": the right meaning is written for its page, with a remark on its use, and the wrong ones are kept short. Where only one of the four had an aside, 1,770 questions, it was the right one in 60%. `as_choice` in `api/word_pages.py` leaves them out of all four; the answer shows the word's page, with the whole meaning. A wrong choice that was picked is named as it was offered. The narrower meaning of another spelling is shown nowhere but among the choices, so its aside never is; the line that tells the spellings apart says the same.
+
+**What could not go was written into the words.** All 2,241 questions with an aside were read as they are now offered, then answered blind by an agent who hadn't seen the key; 256 pages were reworded:
+- **Two choices came to the same,** or one said part of another: 変える "to change something, alter, convert" beside "to change, become different"; 寒い "cold, of the weather" beside "cold to the touch"; 着る, 履く and かぶる say where.
+- **A choice turned round, or meant something else or nothing:** "(not) at all" would have been offered as "at all" (一切, 少しも, 大して), 潰す "to crush, to pop; to kill (time)" as "to kill", 台詞 "line (that an actor says)" as "line"; ら and 択 stood whole in parentheses.
+- **A wrong choice became right:** 回収 "getting back; retrieval" beside "recovery (from illness)"; 手品 "magic trick" beside "magic (of witches and wizards)".
+- **A wrong choice had been right all along,** in some 25: 割く beside "to tear", 姿勢 beside "attitude", かく beside "to write", which is another word read so. Another meaning is in its place.
+- **Nine without asides** had two choices saying the same (取れる: "to break, to be broken" and "to be broken, to break"), and have another meaning for one.
+
+The other 4,200 questions, which have no aside, were not read again: some will have a wrong choice that is right too.
+
+**What holds it:** `tell_meanings_apart` refuses a page with "(not)" in a meaning, or on which a choice without its asides is empty or says only what another says. The server doesn't start with such a page, and the tests and the scripts that make a batch name it. Whether a choice still means what it should only a reader can tell: `writer.md` and `checker.md` ask for it. The Dictionary finds a word by the dictionary's English too, which has "to change" where the page now says "to change something".
+
+**What still marks the right one, counted and left** (6,451 questions with four choices, where a guess is right one time in four):
+- **A semicolon.** Where only one choice has one, 1,135 questions, it is the right one in 85%.
+- **Length.** The longest choice is the right one in 39%, against 48% with the asides. In 721 questions the right one is longer than every other by ten letters or more; in 446 a wrong one is.
 
 ## Other spellings
 

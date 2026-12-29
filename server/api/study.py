@@ -34,7 +34,7 @@ from api.library import (
 )
 from api.server import Server
 from api.settings import core_settings, learner_settings
-from api.word_pages import Narrower, Spelling, WordPage
+from api.word_pages import Narrower, Spelling, WordPage, as_choice
 from core.candidates import learned_in, offered_item
 from core.cards import CLOZE, FIRST_RUNGS, GAP, NEW_RUNGS, SPELLING, Card, Goal
 from core.days import next_boundary, study_day
@@ -353,7 +353,8 @@ def picks(card: Card, page: WordPage | None, other: Spelling | None = None) -> l
 
 
 def _meaning(of: WordPage | Narrower) -> Pick:
-    return Pick(asks="meaning", right=of.means, wrong=_wrong(of.wrong_meanings))
+    wrong = _wrong([as_choice(meaning) for meaning in of.wrong_meanings])
+    return Pick(asks="meaning", right=as_choice(of.means), wrong=wrong)
 
 
 def _wrong(texts: Sequence[str]) -> list[Wrong]:
