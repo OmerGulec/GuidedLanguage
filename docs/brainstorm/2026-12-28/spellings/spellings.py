@@ -22,7 +22,8 @@ HERE = Path(__file__).parent
 ROOT = HERE.parents[3]
 sys.path += [str(ROOT / "server"), str(ROOT / "docs" / "brainstorm" / "2026-12-26" / "lean")]
 from api.word_pages import tell_meanings_apart  # noqa: E402
-from material import Library, parsed  # noqa: E402
+from material import library as kept_library  # noqa: E402
+from material import parsed  # noqa: E402
 from readings import faults  # noqa: E402
 from store.pack import read_words  # noqa: E402
 from store.paths import PACK  # noqa: E402
@@ -57,7 +58,7 @@ def pages() -> dict[str, Any]:
 def cut(batch: Path, number: int) -> None:
     held = {row["id"] for path in HERE.glob("*/batch.json") for row in parsed(path)}
     rows = [row for row in chosen() if row["id"] not in held][:number]
-    library, written, kanji = Library(), pages(), parsed(CONTENT / "kanji.json")
+    library, written, kanji = kept_library(), pages(), parsed(CONTENT / "kanji.json")
     real: dict[str, set[str]] = collections.defaultdict(set)
     for entry in read_words(PACK):
         for spelling in entry.spellings:
