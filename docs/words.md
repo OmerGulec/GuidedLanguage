@@ -321,26 +321,29 @@ Which words these are was settled on 28 December. Of 1,237 on the lists without 
 
 `docs/brainstorm/2026-12-27/word-run/shapes.py` does it, for all pages or for one batch. Its one figure is how often somebody would pick right who sees only the shapes, having learned from other questions what right ones look like. A guess is right in 25%.
 
-| Question | Before | Now | The longest choice alone, before and now |
+| Question, with four choices | Before | Now | The longest choice alone, before and now |
 |---|---|---|---|
-| Meaning (6,435) | 45% | 34% | 40%, 31% |
+| Meaning (6,435) | 52% | 34% | 49%, 31% |
 | Word for the gap (5,259) | 37% | 35% | 42%, 32% |
 | Reading (5,031) | 33% | 33% | 19%, 19% |
 
-**A meaning is cut to fit the others** (`as_choices` in `api/word_pages.py`). The four are offered without what stands in parentheses, their asides, with commas for semicolons, and each with only as many of its parts, from the first, as bring them nearest to one length: 恐れる is "to fear", beside "to forget", "to doubt" and "to laugh", and not "to fear, to be afraid of". No page is changed for it, and new ones need nothing. The answer shows the page, with the whole meaning; a wrong choice that was picked is named as it was offered. The narrower meaning of another spelling is shown nowhere but among the choices, so its aside never is; the line that tells the spellings apart says the same.
+Hiding what a meaning says in parentheses had brought the first from 52% to 47%.
+
+**A meaning is cut to fit the others** (`as_choices` in `api/word_pages.py`). The four are offered without what stands in parentheses, their asides, with commas for semicolons, and each with only as many of its parts, from the first, as bring them nearest to one length: 恐れる is "to fear", beside "to forget", "to doubt" and "to laugh", and not "to fear, to be afraid of". No page is changed for it, and new ones need nothing. The answer shows the page, with the whole meaning; a wrong choice that was picked is named as it was offered. The narrower meaning of another spelling is shown nowhere but among the choices, so neither its aside nor a later part that is cut ever is; the line that tells the spellings apart says the same.
 
 **So the first part of a meaning has to say it alone.** Two agents answered 5,983 questions blind as they are now offered, every one that wasn't read so before. In all but one they picked the one meant, and they sent back 102, which were mended, 68 by another wording of the meaning itself:
 - **Too short to say it:** "to miss" for 欠かす, "paper" for 論文, "to put up" for 泊める and 差す. Now "to do without", "academic paper" and "to put someone up".
 - **A wrong choice that was right too:** "to run away" beside 逃れる, "shiny" beside キラキラ, "to be fixed" and "to get well", which are both なおる.
 
-**A wrong meaning that the dictionary gives for the word itself** can be found by a script: 240 were, and 181 of them replaced (安心 had "safety", ごまかす "to deceive", 混雑 "confusion"). The others tell a pair apart, as 変える "to change something" and "to change, become different". `mid.py` names them in a new batch.
+**A wrong meaning that the dictionary gives for the word itself** can be found by a script: 221 were, and 175 of them are replaced (安心 had "safety", ごまかす "to deceive", 混雑 "confusion"). The 46 left tell a pair apart, as 変える "to change something" and "to change, become different", or are a rare use that nobody would think of (立つ "to run"). `mid.py` names them in a new batch.
 
 **What could not go was written into the words** when the asides were first hidden, in 256 pages: 変える "to change something" and not "to change (something)"; 一切 "not at all", where "(not) at all" would have been offered as "at all"; 潰す "to crush, to pop; to kill (time)".
 
-**237 gap questions have a new wrong word,** as long as the right one or longer and in kana where that is: たいてい stood beside たまに, 毎日 and 時々, and now beside たまに, ゆっくり and 時々. Of 269 so changed, 32 did not pass the blind answers and the two judges, and have their old words back.
+**237 gap questions have a new wrong word,** in 214 of them at least as long as the right one, which had been the longest or the only one in kana: たいてい stood beside たまに, 毎日 and 時々, and now beside たまに, ゆっくり and 時々. Of 269 so changed, 32 did not pass the blind answers and the two judges, and have their old words back.
 
 **What is left, counted:**
-- **Gap words:** the shortest choice is the right one in 11%, so it can be ruled out, and a word that shares a kanji with two others is more often right (祖父 beside 祖母 and 叔父). Only other wrong words would change that, and each new one has to be judged in its sentence.
+- **Meanings:** where one choice has fewer parts than the others, 309 questions, it is the right one in 45%: 傘 is "umbrella" beside three with a comma.
+- **Gap words:** in 473 the right word is still the longest. The shortest choice is the right one in 11%, so it can be ruled out, and a word that shares a kanji with two others is more often right (祖父 beside 祖母 and 叔父). Only other wrong words would change that, and each new one has to be judged in its sentence. Of the 237 new ones 125 have no page of their own (しぶしぶ, 言いふらす), against 10 of those they replaced, so a learner who knows all the others could tell them by that.
 - **Readings:** the wrong ones are made from the right one, so where one is the most like all the others it is the right one in 38% (401 questions). Exchanging a wrong reading for one from another word with the same kanji brought the figure to 31%, but with readings anybody would throw out (ひとりひとり beside じんぶんかがく); they stay as they are.
 
 **What holds it:** a test fails when the longest choice is the right one in more than 35%, in meanings or in gaps. `tell_meanings_apart` refuses a page with "(not)" in a meaning, or on which a choice without its asides is empty or says only what another says: the server doesn't start with such a page, and the tests and the scripts that make a batch name it. Whether a choice still means what it should only a reader can tell: `writer.md` and `checker.md` ask for it. The Dictionary finds a word by the dictionary's English too, which has "to change" where the page says "to change something".

@@ -116,7 +116,10 @@ def test_a_word_in_kanji_is_picked_by_reading_and_meaning_and_one_in_kana_by_mea
 
 def test_the_choices_of_a_meaning_leave_out_what_it_says_in_parentheses() -> None:
     page = WordPage.model_validate(
-        written(means="checking (a fact)", wrong_meanings=["(written) permission"])
+        written(
+            means="checking (a fact)",
+            wrong_meanings=["(written) permission", "to make (something) longer"],
+        )
     )
     narrower = Narrower(
         means="checking twice (a ticket)", wrong_meanings=["paying (a fare)"], apart="Twice."
@@ -127,7 +130,7 @@ def test_the_choices_of_a_meaning_leave_out_what_it_says_in_parentheses() -> Non
         return [meaning.right, *(wrong.text for wrong in meaning.wrong)]
 
     asked = choices(Card((page.id,), "確認", "recognize"))
-    assert asked == ["checking", "permission"]
+    assert asked == ["checking", "permission", "to make longer"]
     asked = choices(Card((page.id,), "確忍", "spelling"), another(narrower))
     assert asked == ["checking twice", "paying"]
 

@@ -1,4 +1,4 @@
-"""How often the shape of a choice alone gives the right one away, a guess being right one time in four: shapes.py [BATCH...], all pages without one.
+"""How often the shape of a choice alone gives the right one away, a guess being right one time in four: shapes.py [BATCH...], all pages without one. Questions with fewer than four choices are left out, and those of a word's other spelling.
 
 For each kind of question first what a learner could go by, as "the longest": how many questions have one such choice, and in how many of those it is the right one.
 Then one figure for all of it at once: how often somebody picks right who learned from four fifths of the questions which shapes the right ones have, and sees nothing else of the last fifth."""
@@ -27,12 +27,14 @@ LITTLE_WORDS = """a an the and or not no something someone one's oneself of in o
     from as up out off down so that this it be get make""".split()
 CHOICES = 4
 FOLDS = 5
+# Enough for the weights to settle.
+STEPS = 6
 # Holds the weights down where a shape is rare.
 CAUTION = 1.0
 
 
 def meaning(choice, others):
-    parts = choice.split(", ")
+    parts = re.split("[,;] ", choice)
     words = re.findall(r"[A-Za-z'-]+", choice)
     return {
         "length": len(choice),
@@ -43,6 +45,7 @@ def meaning(choice, others):
         "longest word": max(map(len, words), default=0),
         "verbs": sum(part.startswith("to ") for part in parts),
         "ing": sum(part.split()[0].endswith("ing") for part in parts),
+        "semicolon": ";" in choice,
         "hyphen": "-" in choice,
         "mark": bool(re.search(r"[!?…:]", choice)),
         "capital": bool(re.search(r"[A-Z]", choice)),
@@ -125,7 +128,7 @@ def alone(values):
 def learned(shapes):
     """How much each shape speaks for a choice: a logistic fit, by Newton's steps."""
     weights = np.zeros(shapes.shape[2])
-    for _ in range(FOLDS):
+    for _ in range(STEPS):
         chance = np.exp(shapes @ weights)
         chance /= chance.sum(1, keepdims=True)
         expected = np.einsum("qc,qcs->qs", chance, shapes)
