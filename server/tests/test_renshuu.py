@@ -201,40 +201,44 @@ def test_the_saved_words_and_grammar_go_into_the_account_named_once(tmp_path: Pa
     assert history(db, other) == []
 
 
-def test_mending_moves_what_was_answered_in_kana_there_and_keeps_every_event(
-    tmp_path: Path,
-) -> None:
-    days = [("2025/01/02", "yes"), ("2025/01/09", "no")]
-    page = {"terms": [word_term({"Kanji > Meaning": days}, spelling="あう")], "total_pg": 1}
+def test_mending_moves_answers_to_kana_and_loses_no_event_and_no_miss(tmp_path: Path) -> None:
+    in_kana, in_kanji = (Card((AU.id,), s, "recognize").id for s in (None, "会う"))
+
+    def imported(card: str, day: int, passed: bool) -> Event:
+        at = datetime(2025, 1, day, 12, tzinfo=UTC)
+        id = f"{ORIGIN}/{card}/2025/01/{day:02}"
+        return Event(id, at, ORIGIN, Reviewed(card, passed, "import"))
+
+    # Renshuu's page no longer holds the first day; on the last both ways were asked.
+    days = [("2025/01/09", "yes"), ("2025/01/20", "no")]
+    vectors = {"Kanji > Meaning": days, "Kana > Meaning": [("2025/01/20", "yes")]}
+    page = {"terms": [word_term(vectors, spelling="あう")], "total_pg": 1}
     dump = tmp_path / "renshuu"
     dump.mkdir()
     (dump / "vocab-1.json").write_text(json.dumps({"contents": page}), encoding="utf-8")
+    held = [
+        imported(in_kanji, 2, False),
+        imported(in_kanji, 9, True),
+        imported(in_kanji, 20, False),
+    ]
+    held.append(imported(in_kana, 20, True))
+    answered_here = Event("here", NOW, "phone", Reviewed(in_kanji, True, "self"))
+
     users = tmp_path / "users.sqlite"
     db = open_database(users)
     account = create_account(db, "owner@example.com", "password", NOW)
     assert account is not None
-
-    in_kana, in_kanji = (Card((AU.id,), s, "recognize").id for s in (None, "会う"))
-    misfiled = [
-        Event(f"{ORIGIN}/{in_kanji}/{day}", at, ORIGIN, Reviewed(in_kanji, passed, "import"))
-        for day, passed, at in (
-            ("2025/01/02", True, datetime(2025, 1, 2, 12, tzinfo=UTC)),
-            ("2025/01/09", False, datetime(2025, 1, 9, 12, tzinfo=UTC)),
-        )
-    ]
-    answered_here = Event("here", NOW, "phone", Reviewed(in_kanji, True, "self"))
-    append(db, account, [*misfiled, answered_here], NOW)
-    before = {event.id for _, event in history(db, account)}
+    append(db, account, [*held, answered_here], NOW)
 
     mend(users, "owner@example.com", dump, KNOWN.values(), NOW)
     after = [event for _, event in history(db, account)]
+    assert {event.id for event in (*held, answered_here)} < {event.id for event in after}
     cards = derive(after, Settings()).cards
-    assert before < {event.id for event in after}
-    assert cards[in_kana] == derive(replay_dump(dump, KNOWN.values()), Settings()).cards[in_kana]
+    truth = [imported(in_kana, day, passed) for day, passed in ((2, False), (9, True), (20, False))]
+    assert cards[in_kana] == derive(truth, Settings()).cards[in_kana]
     assert cards[in_kanji] == derive([answered_here], Settings()).cards[in_kanji]
 
     [copy] = tmp_path.glob("users-before-mending-*.sqlite")
-    assert {event.id for _, event in history(open_database(copy), account)} == before
-    assert "0 answers added in kana, 0 taken back" in mend(
-        users, "owner@example.com", dump, KNOWN.values(), NOW.replace(hour=10)
-    )
+    assert len(history(open_database(copy), account)) == len(held) + 1
+    mend(users, "owner@example.com", dump, KNOWN.values(), NOW.replace(hour=10))
+    assert [event for _, event in history(db, account)] == after

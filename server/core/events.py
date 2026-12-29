@@ -7,6 +7,11 @@ type Modality = Literal["reading", "listening"]
 type SkipReason = Literal["another", "reads-wrong"]
 
 
+# The spelling in events that name none: those from before it was kept, and marks made elsewhere
+# than in a text.
+NOT_TOLD = ""
+
+
 @dataclass(frozen=True, slots=True)
 class Introduced:
     item: str
@@ -35,9 +40,8 @@ class LookedUp:
     passage: str
     surface: str
     context: str
-    # The word's spelling there, as the dictionary lists it; None where it writes the sound, and in
-    # events from before spellings were told apart.
-    spelling: str | None = None
+    # The word's spelling there, as the dictionary lists it; None where it writes the sound.
+    spelling: str | None = NOT_TOLD
 
 
 @dataclass(frozen=True, slots=True)
@@ -65,7 +69,7 @@ class Missed:
     surface: str
     context: str
     # As of a look-up.
-    spelling: str | None = None
+    spelling: str | None = NOT_TOLD
 
 
 @dataclass(frozen=True, slots=True)
@@ -90,6 +94,8 @@ class Marked:
     # placement: passed in the reading check; course: from a course table; lesson: said in Lessons
     # in place of reading the lesson (014).
     reason: Literal["hand", "placement", "course", "import", "lesson"]
+    # As of a look-up, for a word marked where it stood in a text.
+    spelling: str | None = NOT_TOLD
 
 
 @dataclass(frozen=True, slots=True)

@@ -138,7 +138,7 @@ class Shelf:
 
     def word_row(self, id: str) -> WordRow:
         word, page = self.index.words[id], self.library.word_pages.by_word.get(id)
-        as_listed = listed(self.library, id)
+        as_listed = listed(self.library, id, self.standings.learned_in(id))
         written, reading = as_listed or (self._spelling(word), word.readings[0])
         means = "; ".join(word.glosses[:GLOSSES_LISTED]) if page is None else page.means
         return WordRow(

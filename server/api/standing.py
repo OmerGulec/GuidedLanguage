@@ -1,7 +1,7 @@
 """Where an item stands with a learner, and what comes of it next (docs/dictionary.md)."""
 
 from collections import defaultdict
-from collections.abc import Mapping
+from collections.abc import Mapping, Set
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from functools import cached_property
@@ -10,11 +10,10 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, Field
 
 from api.study import GOAL
-from core.candidates import Ranking, lessons_waiting, showable
+from core.candidates import Ranking, first_card, learned_in, lessons_waiting, showable
 from core.card_state import CardState
 from core.cards import FIRST_RUNGS, GAP, NEW_RUNGS, RUNGS, Card
 from core.days import next_boundary, study_day
-from core.plan import first_card
 from core.settings import Settings
 from core.state import State, starting
 from core.values import value
@@ -86,6 +85,10 @@ class Standings:
     def ignores(self, item: str) -> bool:
         mark = self.state.marks.get(item)
         return mark is not None and mark.status == "ignored"
+
+    def learned_in(self, word: str) -> Set[str | None]:
+        cards = (card for card, _ in self._cards.get(word, ()))
+        return learned_in(word, cards, self.state, self.ranking)
 
     def met(self, item: str) -> bool:
         return item in self.learned or item in self.state.introduced
@@ -169,8 +172,8 @@ class Standings:
 
     def _asks_mark(self, item: str) -> bool:
         """Whether an item marked known has a question to check the mark by."""
-        mark, card = self.state.marks.get(item), first_card(item, self.ranking)
-        asked = card is not None and showable(Card.parse(card), self.ranking)
+        mark, card = self.state.marks.get(item), first_card(item, self.state, self.ranking)
+        asked = card is not None and showable(card, self.ranking)
         return asked and mark is not None and mark.status == "known"
 
     def _prerequisites(self, item: str) -> tuple[str, ...]:
@@ -188,5 +191,5 @@ class Standings:
             for card, held in self._cards.get(item, ())
             if card.rung in FIRST_RUNGS and held.passed
         ]
-        marked = first_card(item, self.ranking)
-        return first or ([] if marked is None else [marked])
+        marked = first_card(item, self.state, self.ranking)
+        return first or ([] if marked is None else [marked.id])

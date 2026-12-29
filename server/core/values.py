@@ -8,7 +8,7 @@ from numpy.typing import NDArray
 
 from core.card_state import CardState
 from core.cards import RECOGNIZE, SPELLING, Card
-from core.events import Modality
+from core.events import NOT_TOLD, Modality
 from core.memory import recall
 from core.pack import Column, Pack
 from core.settings import Readings, Settings
@@ -40,8 +40,8 @@ def values(
     at: datetime,
     modality: Modality,
 ) -> Values:
-    """Each column by the best card that lets the learner understand it. `spellings` is the one
-    each word is taught in, which a mark is about."""
+    """Each column by the best card that lets the learner understand it. `spellings` is each word's
+    most common one, which a mark is about where it does not say."""
     by_spelling: dict[tuple[str, str], float] = {}
     by_sound: dict[str, float] = {}
     by_ear: dict[str, float] = {}
@@ -66,6 +66,10 @@ def values(
     }
     ignored = {item for item, mark in state.marks.items() if mark.status == "ignored"}
 
+    def marked_in(item: str) -> str | None:
+        mark = state.marks.get(item)
+        return spellings.get(item) if mark is None or mark.spelling == NOT_TOLD else mark.spelling
+
     def held(column: Column) -> tuple[float, float]:
         item, spelling = column.item, column.spelling
         grammar = pack.grammar.get(item)
@@ -82,7 +86,7 @@ def values(
         sound = by_sound.get(item, marked)
         if spelling is None:
             return sound, sound
-        own = by_spelling.get((item, spelling), marked if spellings.get(item) == spelling else 0.0)
+        own = by_spelling.get((item, spelling), marked if marked_in(item) == spelling else 0.0)
         return max(own, sound) if _printed(settings.readings, own) else own, own
 
     both = np.array([held(column) for column in pack.columns], dtype=np.float64).reshape(-1, 2)

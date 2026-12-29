@@ -9,7 +9,7 @@ import os
 import sqlite3
 import sys
 import urllib.request
-from collections import Counter
+from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from contextlib import closing
 from dataclasses import dataclass
@@ -290,35 +290,52 @@ def add_history(
     return append(db, account, events, now)
 
 
-def misfiled(
+def refiled(
     words: Iterable[RenshuuWord], known: Mapping[str, Word], held: Iterable[Event], now: datetime
 ) -> list[Event]:
-    """Retractions of the answers an earlier import filed under a kanji spelling of a word that
-    Renshuu shows in kana (更に for さらに). What was answered here in that spelling stays."""
-    words = [*words]
+    """What puts right the answers an earlier import filed under a kanji spelling of a word that
+    Renshuu shows in kana (更に for さらに): a retraction of each, and the day's answer under the
+    word in kana. What was answered here in that spelling stays."""
+    words, held = [*words], [*held]
     items = ((_item(word, known), word) for word in words)
     in_kana = {i for i, word in items if i is not None and _spelling(word, known[i]) is None}
     replayed = {event.id for event in replay(words, known).events}
-
-    def wrong(event: Event) -> bool:
-        if event.origin != ORIGIN or event.id in replayed:
-            return False
-        if not isinstance(event.payload, Reviewed):
-            return False
-        card = Card.parse(event.payload.card)
-        return card.spelling is not None and card.items[0] in in_kana
-
-    # Fixed ids, as an import's are, so that mending again adds nothing.
-    return [
-        Event(f"{ORIGIN}/retracted/{event.id}", now, ORIGIN, Retracted(event.id))
+    undone = {event.payload.event for event in held if isinstance(event.payload, Retracted)}
+    imported = {
+        event.id: (event.at, event.payload)
         for event in held
-        if wrong(event)
-    ]
+        if event.origin == ORIGIN and event.id not in undone and isinstance(event.payload, Reviewed)
+    }
+
+    # By the id the day's answer in kana has in an import.
+    misfiled: dict[str, list[str]] = defaultdict(list)
+    for id, (_, answer) in imported.items():
+        card = Card.parse(answer.card)
+        if card.spelling is not None and card.items[0] in in_kana and id not in replayed:
+            kana = Card(card.items, None, card.rung)
+            misfiled[id.replace(f"/{card.id}/", f"/{kana.id}/")].append(id)
+
+    def retracted(id: str) -> Event:
+        return Event(f"{ORIGIN}/retracted/{id}", now, ORIGIN, Retracted(id))
+
+    events: list[Event] = []
+    for id, wrong in misfiled.items():
+        events += map(retracted, wrong)
+        at, answer = imported[wrong[0]]
+        kana = Card(Card.parse(answer.card).items, None, Card.parse(answer.card).rung).id
+        # A day with any wrong answer is a miss, as in an import.
+        passed = all(imported[each][1].passed for each in wrong)
+        if id in imported:
+            if passed or not imported[id][1].passed:
+                continue
+            events.append(retracted(id))
+            id = id.replace(f"{ORIGIN}/", f"{ORIGIN}/refiled/", 1)
+        events.append(Event(id, at, ORIGIN, Reviewed(kana, passed, "import")))
+    return events
 
 
 def mend(users: Path, email: str, dump: Path, words: Iterable[Word], now: datetime) -> str:
-    """Adds the answers in kana an account lacks and takes back those misfiled, after copying the
-    database beside itself; says what it did."""
+    """Refiles an account's answers, after copying the database beside itself; says what it did."""
     db = open_database(users)
     account = account_by_email(db, email)
     if account is None:
@@ -327,11 +344,11 @@ def mend(users: Path, email: str, dump: Path, words: Iterable[Word], now: dateti
     with closing(sqlite3.connect(copy)) as kept:
         db.backup(kept)
 
-    renshuu_words, known = read_words_dump(dump), {word.id: word for word in words}
-    added = append(db, account, replay(renshuu_words, known).events, now)
     held = [event for _, event in history(db, account)]
-    taken_back = append(db, account, misfiled(renshuu_words, known, held, now), now)
-    return f"copied to {copy.name}; {added} answers added in kana, {taken_back} taken back"
+    events = refiled(read_words_dump(dump), {word.id: word for word in words}, held, now)
+    append(db, account, events, now)
+    moved = sum(isinstance(event.payload, Retracted) for event in events)
+    return f"copied to {copy.name}; {moved} answers put right"
 
 
 def report(dump: Path) -> None:

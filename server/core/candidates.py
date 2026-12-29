@@ -1,4 +1,4 @@
-from collections.abc import Iterator, Mapping, Sequence, Set
+from collections.abc import Iterable, Iterator, Mapping, Sequence, Set
 from dataclasses import dataclass
 from functools import cache
 
@@ -7,6 +7,7 @@ from numpy.typing import NDArray
 
 from core.card_state import CardState
 from core.cards import GAP, LADDERS, RECOGNIZE, SPELLING, Card, Goal, LadderKind, Rung, ladder
+from core.events import NOT_TOLD
 from core.pack import Column, GrammarItem, Pack
 from core.passages import exemplified
 from core.settings import Settings
@@ -32,9 +33,11 @@ class Ranking:
     frequency: Mapping[str, float]
     # Frequency over effort; formations and systems take the rank of their best dependent.
     rank: Mapping[str, float]
-    # The spelling each word is taught in: its most common in the library, or the one it was given
-    # to begin with; None for a sound spelling.
+    # Each word's most common spelling in the library, None for a sound spelling. One in Latin
+    # letters only where the word has no other.
     spellings: Mapping[str, str | None]
+    # The spelling a word not met yet begins with, where that is another (004).
+    first_spellings: Mapping[str, str]
     # The other spellings words are asked in, in the order they are taken up.
     other_spellings: tuple[OtherSpelling, ...]
     grammar: Mapping[str, GrammarItem]
@@ -78,18 +81,30 @@ def ranking(
     spellings: dict[str, str | None] = {}
     best: dict[str, int] = {}
     for column, count in zip(pack.columns, per_column.tolist(), strict=True):
-        if column.item not in pack.grammar and count > best.get(column.item, -1):
-            best[column.item], spellings[column.item] = count, column.spelling
+        if column.item in pack.grammar:
+            continue
+        # Latin letters are read by everyone, so they are taught by no card.
+        rank = -1 if column in pack.latin else count
+        if column.item not in best or rank > best[column.item]:
+            best[column.item], spellings[column.item] = rank, column.spelling
     latin = {item for item, spelling in spellings.items() if Column(item, spelling) in pack.latin}
     asked = tuple(other for other in other_spellings if other.item in spellings)
-    spellings |= {other.item: other.spelling for other in asked if other.first}
+    first_spellings = {other.item: other.spelling for other in asked if other.first}
 
     frequency = {item: n for item, n in zip(items, totals.tolist(), strict=True) if n}
     ranks = _ranks(frequency, pack.grammar, settings)
     order = tuple(sorted(ranks, key=lambda item: _place(item, ranks, pack.grammar)))
     teachable = exemplified(pack, eligible) - pack.unlisted - latin
     return Ranking(
-        frequency, ranks, spellings, asked, pack.grammar, teachable, order, frozenset(gaps)
+        frequency,
+        ranks,
+        spellings,
+        first_spellings,
+        asked,
+        pack.grammar,
+        teachable,
+        order,
+        frozenset(gaps),
     )
 
 
@@ -194,14 +209,37 @@ def offers(state: State, ranking: Ranking, goal: Goal) -> Iterator[str]:
         rungs = tuple(r for r in ladder(kind, goal) if r.name != GAP or item in ranking.gaps)
         held_rungs = held.get(item, {})
         if mark is None and rungs[0].name not in held_rungs:
-            spelling = ranking.spellings.get(item) if grammar is None else None
-            first = Card((item,), spelling, rungs[0].name)
-            if not begun_by_lesson(first, state):
+            first = first_card(item, state, ranking)
+            if first is not None and not begun_by_lesson(first, state):
                 yield first.id
             continue
         card = _next_rung(item, rungs, held_rungs, marked_known=mark is not None)
         if card is not None:
             yield card
+
+
+def first_card(item: str, state: State, ranking: Ranking) -> Card | None:
+    """The card an item is first asked by; a formation or a system has none."""
+    grammar = ranking.grammar.get(item)
+    if grammar is not None:
+        use = grammar.kind == "use"
+        return Card((item,), None, LADDERS["grammar"][0].name) if use else None
+
+    usual, mark = ranking.spellings.get(item), state.marks.get(item)
+    if mark is not None:
+        return Card((item,), usual if mark.spelling == NOT_TOLD else mark.spelling, RECOGNIZE)
+    # A word that came with the learner was met as texts mostly write it.
+    brought_along = item in state.introduced and item not in state.taught
+    begins = usual if brought_along else ranking.first_spellings.get(item, usual)
+    return Card((item,), begins, RECOGNIZE)
+
+
+def learned_in(word: str, cards: Iterable[Card], state: State, ranking: Ranking) -> Set[str | None]:
+    """The spellings a word was learned in, going by the cards that ask it; of one never asked, the
+    one it will be asked in first."""
+    learned = {card.spelling for card in cards if card.rung == RECOGNIZE and word in card.items}
+    first = first_card(word, state, ranking)
+    return learned or (set() if first is None else {first.spelling})
 
 
 def spellings_waiting(state: State, ranking: Ranking, settings: Settings) -> Iterator[Card]:

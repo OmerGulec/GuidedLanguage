@@ -5,8 +5,8 @@ from datetime import date, datetime, timedelta
 from itertools import chain, islice
 
 from core.candidates import (
-    LADDER_OF,
     Ranking,
+    first_card,
     lesson_waits,
     lessons_waiting,
     offered_item,
@@ -122,13 +122,13 @@ def _lessons_left(state: State, ranking: Ranking, today: date, settings: Setting
 def _checks(state: State, lessons: list[str], ranking: Ranking) -> tuple[str, ...]:
     """The questions that follow the lessons; a formation has none."""
     read = [
-        first_card(item, ranking)
+        first_card(item, state, ranking)
         for item, lesson in state.taught.items()
         if lesson.reason == "lesson" and item not in state.marks
     ]
-    unasked = [card for card in read if card not in state.cards]
-    to_read = [first_card(item, ranking) for item in lessons]
-    return tuple(card for card in (*unasked, *to_read) if card is not None)
+    to_read = [first_card(item, state, ranking) for item in lessons]
+    unasked = [card for card in read if card is not None and card.id not in state.cards]
+    return tuple(card.id for card in (*unasked, *to_read) if card is not None)
 
 
 def _new(
@@ -149,7 +149,9 @@ def _new(
     learned_today = [
         card
         for card, held in ((Card.parse(id), held) for id, held in state.cards.items())
-        if held.learned == today and not begun_by_lesson(card, state)
+        if held.learned == today
+        and card.id not in state.begun_by_miss
+        and not begun_by_lesson(card, state)
     ]
     formations_today = sum(
         lesson.day == today and lesson.reason == "new" and _formation(item, ranking)
@@ -172,7 +174,7 @@ def _new(
 
     spellings_started = sum(card.rung == SPELLING for card in learned_today)
 
-    chosen = _chosen(state, ranking, goal, today, settings.chosen_per_day - chosen_started)
+    chosen = _chosen(state, ranking, today, settings.chosen_per_day - chosen_started)
     ranked = (offer for offer in offers(state, ranking, goal) if offer not in chosen)
     rested = _rested(state, today, settings)
     carrying = _carrying(state, now, settings)
@@ -211,17 +213,18 @@ def _new(
     return tuple(new)
 
 
-def _chosen(state: State, ranking: Ranking, goal: Goal, today: date, room: int) -> list[str]:
+def _chosen(state: State, ranking: Ranking, today: date, room: int) -> list[str]:
     """First cards of words chosen with Learn this on an earlier study day, in the order chosen,
     as many as the day has room for: they come first among new words (009)."""
-    first = ladder("word", goal)[0].name
     cards: list[str] = []
     for item in waiting(state):
         if len(cards) >= room:
             break
         earlier = state.chosen[item].day < today
-        if earlier and item in ranking.teachable and item not in ranking.grammar:
-            cards.append(Card((item,), ranking.spellings.get(item), first).id)
+        first = first_card(item, state, ranking)
+        teachable = item in ranking.teachable and item not in ranking.grammar
+        if earlier and teachable and first is not None:
+            cards.append(first.id)
     return cards
 
 
@@ -229,16 +232,6 @@ def _formation(offer: str, ranking: Ranking) -> bool:
     """A formation is offered by its item id: its page teaches it."""
     item = ranking.grammar.get(offer)
     return item is not None and item.kind == "formation"
-
-
-def first_card(item: str, ranking: Ranking) -> str | None:
-    """The card an item is first asked by; a formation or a system has none."""
-    grammar = ranking.grammar.get(item)
-    if grammar is None:
-        return Card((item,), ranking.spellings.get(item), LADDERS["word"][0].name).id
-    if grammar.kind != "use":
-        return None
-    return Card((item,), None, LADDERS[LADDER_OF[grammar.kind]][0].name).id
 
 
 def _possible(card: str, situation: Situation) -> bool:
@@ -356,13 +349,13 @@ def _reviews(
         for item in card.items
     }
     for item, mark in state.marks.items():
-        card_id = first_card(item, ranking)
+        card = first_card(item, state, ranking)
         if (
             mark.status != "known"
-            or card_id is None
+            or card is None
             or item in first_held
             or lesson_waits(item, state, ranking)
-            or not showable(Card.parse(card_id), ranking)
+            or not showable(card, ranking)
         ):
             continue
         grammar = ranking.grammar.get(item)
@@ -372,7 +365,7 @@ def _reviews(
         )
         scheduled = starting(item, mark, settings).memory.due < end_of_day
         if made_due or scheduled:
-            due.append((not made_due, -ranking.frequency.get(item, 0), card_id))
+            due.append((not made_due, -ranking.frequency.get(item, 0), card.id))
 
     # A learning step comes once due, so a just-learned card returns with other cards between.
     # One due later in the day waits until the rest is done, then comes early rather than

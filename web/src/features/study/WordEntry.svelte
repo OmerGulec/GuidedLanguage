@@ -28,8 +28,11 @@
 
 	const page = $derived(word.page ?? null);
 	const read = $derived(readings(word, spelling));
-	// The accent is of the first reading; a word with others lists them after it.
-	const [first, ...others] = $derived(read === '' ? [] : word.readings);
+	// How this spelling is read, where the word's first reading is another.
+	const own = $derived(word.written.find((other) => other.spelling === spelling)?.reading ?? null);
+	const [first, ...others] = $derived(
+		read === '' ? [] : own === null ? word.readings : [own, ...word.readings.filter((r) => r !== own)]
+	);
 	const usual = $derived(word.usual === spelling ? null : word.usual);
 	const also = $derived(
 		word.written.map((other) => other.spelling).filter((s) => s !== spelling && s !== usual)
@@ -43,7 +46,8 @@
 			<Japanese size="word">{spelling}</Japanese>
 			{#if first !== undefined}
 				<Text>
-					<Accent reading={first} accent={page?.accent ?? null} />
+					<!-- The accent is of the word's first reading. -->
+					<Accent reading={first} accent={own === null ? (page?.accent ?? null) : null} />
 					{#if others.length > 0}<Japanese size="lead">{others.join('、')}</Japanese>{/if}
 				</Text>
 			{:else if page !== null && page.accent !== null}

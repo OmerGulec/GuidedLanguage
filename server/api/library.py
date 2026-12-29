@@ -48,9 +48,9 @@ type Status = Literal["known", "new", "fading", "partly", "unknown"]
 
 # Memory that lasts less than this many days is new (docs/reading.md).
 NEW_STABILITY_DAYS = 21
-# A word's page names the spelling the library has it in at least this often of all, and any other
-# it has at least so many times.
-USUAL_SHARE = 2 / 3
+# A word's page names the spelling that is more than this share of all the library has, and any
+# other it has at least so many times.
+MOSTLY = 0.5
 FEWEST_WRITTEN = 10
 
 
@@ -73,6 +73,8 @@ class WordPageView(BaseModel):
 
 class SpellingView(BaseModel):
     spelling: str
+    # How it is read, where the word's first reading is another.
+    reading: str | None
     # What tells it from the word's usual spelling; none where they mean the same.
     apart: str | None
 
@@ -84,7 +86,7 @@ class WordView(BaseModel):
     readings: list[str]
     # How texts mostly write it; none where no one spelling is most of them.
     usual: str | None
-    # The spellings in kanji a learner meets it in, the most common first.
+    # The spellings a learner meets it in, kana among them, the most common first.
     written: list[SpellingView]
     # The main meaning, which cards are graded on (004), then the other senses.
     meaning: list[str]
@@ -230,7 +232,9 @@ def gaps(word_pages: WordPages, pack: Pack) -> frozenset[str]:
     )
 
 
-def word_view(library: Library, id: str) -> WordView | None:
+def word_view(library: Library, id: str, unasked: str | None = None) -> WordView | None:
+    """A word's entry. It says nothing of a spelling the learner is yet to be asked in, which it
+    would give away."""
     word = read_word(library.db(), id)
     if word is None:
         return None
@@ -241,48 +245,59 @@ def word_view(library: Library, id: str) -> WordView | None:
         spellings=list(word.spellings),
         readings=list(word.readings),
         usual=_usual(library, id, word),
-        written=_spellings(library, id),
+        written=[one for one in _written_in(library, id, word) if one.spelling != unasked],
         meaning=list(word.glosses) if page is None else [page.means],
         senses=[list(sense) for sense in senses[1:]],
-        page=None if page is None else word_page_view(page, library.word_pages),
+        page=None if page is None else word_page_view(page, library.word_pages, unasked),
     )
 
 
 def _usual(library: Library, id: str, word: Word) -> str | None:
-    counts = library.written.get(id, {})
+    counts, other = library.written.get(id, {}), library.word_pages.spellings.get(id)
     most = next(iter(counts), None)
-    if not counts or counts[most] < USUAL_SHARE * sum(counts.values()):
+    if not counts or counts[most] <= MOSTLY * sum(counts.values()):
+        return None
+    # A word begins with another kanji than the library's most common where that one misleads.
+    if most is not None and other is not None and other.first and most != other.spelling:
         return None
     return word.readings[0] if most is None else most
 
 
-def _spellings(library: Library, id: str) -> list[SpellingView]:
+def _written_in(library: Library, id: str, word: Word) -> list[SpellingView]:
     counts, other = library.written.get(id, {}), library.word_pages.spellings.get(id)
-    often = [s for s, n in counts.items() if s is not None and n >= FEWEST_WRITTEN]
-    apart = (
-        {} if other is None or other.narrower is None else {other.spelling: other.narrower.apart}
-    )
+    often = [s or word.readings[0] for s, n in counts.items() if n >= FEWEST_WRITTEN]
+
+    def view(spelling: str) -> SpellingView:
+        if other is None or spelling != other.spelling:
+            return SpellingView(spelling=spelling, reading=None, apart=None)
+        return SpellingView(
+            spelling=spelling,
+            reading=None if other.reading == word.readings[0] else other.reading,
+            apart=None if other.narrower is None else other.narrower.apart,
+        )
+
     asked = [] if other is None else [other.spelling]
-    return [SpellingView(spelling=s, apart=apart.get(s)) for s in dict.fromkeys([*often, *asked])]
+    return [view(spelling) for spelling in dict.fromkeys([*often, *asked])]
 
 
-def listed(library: Library, id: str) -> tuple[str, str] | None:
-    """How a word with a page is written and read where the course lists it: as its page has it,
-    unless it was given another spelling to begin with."""
+def listed(library: Library, id: str, learned: Set[str | None]) -> tuple[str, str] | None:
+    """How a word with a page is written and read where the course lists it: as its page has it, or
+    where words begin with another spelling, in that if the learner learned it so, else in kana."""
     page, other = library.word_pages.by_word.get(id), library.word_pages.spellings.get(id)
     if other is not None and other.first:
-        return other.spelling, other.reading
+        return other.spelling if other.spelling in learned else other.reading, other.reading
     return None if page is None else (page.word, page.reading)
 
 
-def word_page_view(page: WordPage, pages: WordPages) -> WordPageView:
+def word_page_view(page: WordPage, pages: WordPages, unasked: str | None = None) -> WordPageView:
     cards, other = pages.kanji, pages.spellings.get(page.id)
-    spelled = page.word if other is None else page.word + other.spelling
+    itself = [page.word] if other is None else [page.word, other.spelling]
+    spelled = "".join(spelling for spelling in itself if spelling != unasked)
     kanji = [
         KanjiView(
             kanji=character,
             means=card.means,
-            seen_in=next((seen for seen in card.seen_in if seen.word != page.word), None),
+            seen_in=next((seen for seen in card.seen_in if seen.word not in itself), None),
         )
         for character in dict.fromkeys(spelled)
         if (card := cards.get(character)) is not None
@@ -400,7 +415,8 @@ def _printed(
         forms[o.start, o.end].append(
             (o.item, o.probability, _value(library, viewer.values, column))
         )
-        spellings[o.start, o.end] = None if o.item in library.pack.grammar else column.spelling
+        if o.item not in library.pack.grammar:
+            spellings[o.start, o.end] = column.spelling
     roles = read_roles(library.db(), passage)
     known = {item for item, mark in state.marks.items() if mark.status == "known"}
     taught = state.introduced.keys() | known
@@ -420,7 +436,7 @@ def _printed(
                 status=status,
                 role=role,
                 items=shown,
-                spelling=spellings[start, end],
+                spelling=spellings.get((start, end)),
                 reading=None,
             )
         )

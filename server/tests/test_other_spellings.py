@@ -18,6 +18,7 @@ from core.unknowns import unknowns
 from core.values import values
 from tests.history import TOKYO, at, event
 from tests.packs import everywhere, pack_of
+from tests.test_values import wide
 
 WORDS = tuple(f"w:{n}" for n in range(6))
 WORD, *_ = WORDS
@@ -213,3 +214,53 @@ def test_a_spelling_counts_as_read_at_first_sight_by_its_first_answer_alone() ->
     met_and_missed = [missed(RARE), answer(Card((WORD,), RARE, "spelling"), 41)]
     history = [*learned(), *asked, answer(other, 22, passed=False), *met_and_missed]
     assert read_at_first_sight(history) == [True, False]
+
+
+def test_a_miss_from_before_spellings_were_told_fails_the_word_however_it_is_asked() -> None:
+    both = [*learned(), *learned(spelling=KANJI)]
+    untold = event(at(40, 10), Missed(WORD, "p0", "", ""))
+    cards = derive([*both, untold], TOKYO).cards
+    assert not cards[IN_KANA.id].passed and not cards[IN_KANJI.id].passed
+
+
+def marked(spelling: str | None) -> Event:
+    return event(at(1, 9), Marked(WORD, "known", "hand", spelling))
+
+
+@pytest.mark.parametrize("spelling", [None, KANJI])
+def test_i_know_this_holds_for_the_spelling_it_was_said_of_and_asks_that(
+    spelling: str | None,
+) -> None:
+    pack = pack_of(*[(Column(WORD, KANJI),)] * 3, (Column(WORD, None),), (Column(WORD, RARE),))
+    state = derive([marked(spelling)], TOKYO)
+    usual = {WORD: RARE}
+    held = values(state, pack, usual, TOKYO, at(2, 9), "reading").unaided
+    known = {c.spelling for c, v in zip(pack.columns, held.tolist(), strict=True) if v > 0}
+    assert known == {None, spelling}
+
+    order = ranked(spelled(WORD, first=True), pack)
+    asked = plan(state, pack, order, "reader", Situation(), TOKYO, at(25, 12)).reviews
+    assert asked == (Card((WORD,), spelling, "recognize").id,)
+
+
+def test_a_marked_word_stopped_at_in_another_spelling_is_left_alone() -> None:
+    known = [marked(KANJI)]
+    assert due_on_the_next_day(derive([*known, looked_up(KANJI)], TOKYO)) == {WORD}
+    assert due_on_the_next_day(derive([*known, looked_up(RARE)], TOKYO)) == set()
+
+    missed_once = derive([*known, missed(RARE)], TOKYO)
+    assert due_on_the_next_day(missed_once) == set()
+    assert list(missed_once.cards) == [Card((WORD,), RARE, "spelling").id]
+
+
+def test_a_word_an_import_brought_and_never_asked_is_asked_as_texts_mostly_write_it() -> None:
+    brought = event(at(1, 8), Introduced(WORD, "import"))
+    assert planned([brought], ranked(spelled(WORD, first=True))).new[0] == IN_KANA.id
+
+
+def test_a_word_in_latin_letters_too_is_taught_in_its_other_spelling() -> None:
+    disc, latin = "w:disc", Column("w:disc", wide("CD"))
+    pack = pack_of(*[(latin,)] * 3, (Column(disc, None),))
+    pack = replace(pack, latin=frozenset({latin}))
+    order = ranked([], pack)
+    assert disc in order.teachable and order.spellings[disc] is None

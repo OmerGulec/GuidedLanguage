@@ -65,6 +65,8 @@
 	const item = $derived(shownItem(items, span));
 	// Undefined for an item the learner has met.
 	const offered = $derived(item === null ? undefined : unmet[item]);
+	// Nothing else is known before it is met.
+	const inLatin = $derived(offered !== undefined && span.status === 'known');
 
 	/** The word as the dictionary lists it, in the spelling the passage uses where it can. */
 	function listed(word: Word): string {
@@ -137,7 +139,7 @@
 			{#if known}
 				<Text>Marked as known. A review within three weeks will check it.</Text>
 			{:else}
-				<UnmetWord offered={chosen ? 'chosen' : offered} onlearn={onchoose} {onknow} />
+				<UnmetWord offered={chosen ? 'chosen' : inLatin ? 'latin' : offered} onlearn={onchoose} {onknow} />
 			{/if}
 		{/if}
 	{/if}

@@ -20,6 +20,7 @@ from core.cards import (
 )
 from core.days import end_of, study_day
 from core.events import (
+    NOT_TOLD,
     Chosen,
     Event,
     Exercised,
@@ -57,6 +58,8 @@ class Mark:
     status: Literal["known", "ignored"]
     at: datetime
     reason: Literal["hand", "placement", "course", "import", "lesson"]
+    # The spelling the learner says they know the word in, where it was told.
+    spelling: str | None = NOT_TOLD
 
 
 @dataclass(frozen=True, slots=True)
@@ -128,10 +131,14 @@ class State:
     answers: Mapping[str, Answers]
     # How each word typed into its sentence last went (013).
     typed: Mapping[str, Typed]
+    # Cards that a miss in a text began, which the learner practises and never met as new.
+    begun_by_miss: Set[str]
 
 
 NOTHING_READ: Mapping[Modality, Mapping[str, date]] = {"reading": {}, "listening": {}}
-EMPTY = State({}, {}, {}, {}, NOTHING_READ, NOTHING_READ, {}, {}, {}, (), {}, {}, {}, {}, {})
+EMPTY = State(
+    {}, {}, {}, {}, NOTHING_READ, NOTHING_READ, {}, {}, {}, (), {}, {}, {}, {}, {}, frozenset()
+)
 
 
 def derive(events: Iterable[Event], settings: Settings, gaps: Set[str] = frozenset()) -> State:
@@ -168,6 +175,7 @@ def advance(
     taught = dict(state.taught)
     answers = dict(state.answers)
     typed = dict(state.typed)
+    begun_by_miss = set(state.begun_by_miss)
 
     def longest(card: Card, event: Event) -> timedelta | None:
         """The most a card may be away after an answer. Only words are held to it, and only by
@@ -235,17 +243,23 @@ def advance(
                 if parsed.rung in FIRST_RUNGS and first_answer:
                     for item in parsed.items:
                         made_due.pop(item, None)
+            case Missed(item=item, spelling=spelling) if _is_another(spelling, item, cards, marks):
+                # Asked from now on; of the word itself it says nothing.
+                card = Card((item,), spelling, SPELLING).id
+                cards[card] = answered(None, False, event.at, settings)
+                begun_by_miss.add(card)
+            case LookedUp(item=item, spelling=spelling) if _is_another(
+                spelling, item, cards, marks
+            ):
+                pass
             case Missed(item=item, spelling=spelling) if _first_cards(item, cards):
-                # The learner says they did not know it, which a look-up alone does not say. A
-                # spelling never asked is asked from now on.
-                own = Card((item,), spelling, SPELLING).id
-                missed = _cards_in(spelling, item, cards) or [own]
-                if missed != [own]:
+                # The learner says they did not know it, which a look-up alone does not say.
+                missed = [Card.parse(card) for card in _cards_in(spelling, item, cards)]
+                if any(card.rung in FIRST_RUNGS for card in missed):
                     _record_answer(answers, (item,), False, event.at)
-                for card in missed:
-                    parsed = Card.parse(card)
-                    cards[card] = answered(
-                        cards.get(card),
+                for parsed in missed:
+                    cards[parsed.id] = answered(
+                        cards[parsed.id],
                         False,
                         event.at,
                         settings,
@@ -260,14 +274,14 @@ def advance(
             case Exercised(passed=False, items=items):
                 for item in items:
                     made_due.update(dict.fromkeys(_asked_by(item, cards), day + timedelta(days=1)))
-            case Marked(item=item, status=status, reason=reason):
+            case Marked(item=item, status=status, reason=reason, spelling=spelling):
                 if reason == "lesson" and item not in taught:
                     _begin_anew(item, cards, marks, made_due)
                     taught[item] = Taught(day, "skipped")
                 if status == "unknown":
                     marks.pop(item, None)
                 else:
-                    marks[item] = Mark(status, event.at, reason)
+                    marks[item] = Mark(status, event.at, reason, spelling)
             case Read(passage=passage, modality=modality, text=text) as payload:
                 read[modality][passage] = day
                 if text is not None:
@@ -303,6 +317,7 @@ def advance(
         taught,
         answers,
         typed,
+        frozenset(begun_by_miss),
     )
 
 
@@ -418,12 +433,26 @@ def _first_cards(item: str, cards: Mapping[str, CardState]) -> list[str]:
 
 
 def _cards_in(spelling: str | None, item: str, cards: Mapping[str, CardState]) -> list[str]:
-    """The cards that ask an item in a spelling a learner stopped at. One that writes the sound is
-    known through any first card, so where none asks it those stand for it; a word known only in
-    another spelling has none in this (013)."""
+    """The cards that ask an item in the spelling a learner stopped at. A word is known in kana
+    through any first card, so where none asks it in kana, or the spelling was not told, those
+    stand for it (013)."""
     own = [Card((item,), spelling, rung).id for rung in NEW_RUNGS]
-    held = [card for card in own if card in cards]
-    return held or ([] if spelling is not None else _first_cards(item, cards))
+    return [card for card in own if card in cards] or _first_cards(item, cards)
+
+
+def _is_another(
+    spelling: str | None, item: str, cards: Mapping[str, CardState], marks: Mapping[str, Mark]
+) -> bool:
+    """Whether a learner stopped at a known word in a kanji spelling they are neither asked it in
+    nor marked it known in."""
+    if spelling is None or spelling == NOT_TOLD:
+        return False
+    if any(Card((item,), spelling, rung).id in cards for rung in NEW_RUNGS):
+        return False
+    if _first_cards(item, cards):
+        return True
+    mark = marks.get(item)
+    return mark is not None and mark.status == "known" and mark.spelling not in (NOT_TOLD, spelling)
 
 
 def _asked_by(item: str, cards: Mapping[str, CardState]) -> list[str]:

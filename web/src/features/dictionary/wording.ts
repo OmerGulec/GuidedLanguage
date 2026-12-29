@@ -122,7 +122,7 @@ function broughtAlong({ missed, asked, last }: Item['stands']): string {
 /** How an item stands with the learner, in a few plain sentences; none for what is never asked. */
 export function standing(item: Item): string | null {
 	const { row, stands } = item;
-	if (row.standing === null) return null;
+	if (row.standing === null || (item.kind === 'word' && item.unmet === 'latin')) return null;
 	if (stands.next.when === 'lesson' && row.standing !== 'coming') return broughtAlong(stands);
 	const said = [stands.next.when === 'question' ? null : SAID[row.standing]];
 	if (stands.last !== null) {

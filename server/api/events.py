@@ -43,7 +43,7 @@ class LookedUp(_Payload):
     passage: str
     surface: str
     context: str
-    spelling: str | None = None
+    spelling: str | None = core.NOT_TOLD
 
 
 class Read(_Payload):
@@ -69,7 +69,7 @@ class Missed(_Payload):
     passage: str
     surface: str
     context: str
-    spelling: str | None = None
+    spelling: str | None = core.NOT_TOLD
 
 
 class Skipped(_Payload):
@@ -90,6 +90,7 @@ class Marked(_Payload):
     status: Literal["known", "ignored", "unknown"]
     # lesson: said in Lessons in place of reading the lesson (014).
     reason: Literal["hand", "lesson"] = "hand"
+    spelling: str | None = core.NOT_TOLD
 
 
 class Retracted(_Payload):
@@ -176,8 +177,8 @@ def _payload(
             return core.Skipped(text, reason)
         case Chosen(item=item, passage=passage):
             return core.Chosen(item, passage)
-        case Marked(item=item, status=status, reason=reason):
-            return core.Marked(item, status, reason)
+        case Marked(item=item, status=status, reason=reason, spelling=spelling):
+            return core.Marked(item, status, reason, spelling)
         case Retracted(event=event):
             return core.Retracted(event)
         case _:
