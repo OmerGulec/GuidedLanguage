@@ -1,0 +1,18 @@
+{
+  "kanji": {
+    "吃": {"means": "to stammer; to take in", "word": "吃驚", "reading": "びっくり", "word_means": "surprise"},
+    "呉": {"means": "Wu, an old state in China; to give", "word": "呉服", "reading": "ごふく", "word_means": "cloth for kimono"},
+    "兎": {"means": "rabbit; in some words only the sound と", "word": "兎", "reading": "うさぎ", "word_means": "rabbit"}
+  },
+  "spellings": [
+    {"spelling": "或いは", "fault": "ばあいは is a noun with a particle hanging in the air, no word or phrase that stands by itself", "wrong": ["たいていは", "じっさいは", "こんかいは"]},
+    {"spelling": "因みに", "fault": "かこみに is no word or set phrase, やすみに only a noun with に; ちなみに is the one adverb and gives itself away", "wrong": ["たのしみに", "むやみに", "たくみに"]},
+    {"spelling": "辛うじて", "fault": "there is no word つらうじて", "wrong": ["しょうじて", "おうじて", "つうじて"]},
+    {"spelling": "溜める", "fault": "the sentence teaches 溜める for saving money, which is mostly 貯める, and no line says so", "sentence": 5, "narrower": {"means": "to let something build up", "wrong": ["to use something up", "to pour something out", "to wash something away"], "apart": "溜める is to let something build up: water, stress, work. Saving money is mostly 貯める. ためる, in kana, is right for both."}},
+    {"spelling": "撒く", "fault": "the learner takes it to mean all that まく does, sowing seeds too, which is mostly 蒔く", "narrower": {"means": "to scatter, to sprinkle", "wrong": ["to sweep up", "to pile up", "to wrap around"], "apart": "撒く is to scatter or sprinkle: water, salt, leaflets. Sowing seeds is mostly 蒔く. まく, in kana, is right for both."}},
+    {"spelling": "為", "fault": "odd sentence: being a high school girl forever 'for that' shows nothing of the meaning", "sentence": 5},
+    {"spelling": "お陰", "fault": "the English is in the past, the Japanese (澄み切っている) is not", "sentence": 4},
+    {"spelling": "最早", "fault": "the English is in the past, the Japanese (間違いようもない) is not", "sentence": 2},
+    {"spelling": "但し", "fault": "the English is in the past, the Japanese (楽しんでいるわけでもない) is not, and 'he' comes from nowhere; there is no other sentence", "sentence": null}
+  ]
+}

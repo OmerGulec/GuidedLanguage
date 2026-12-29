@@ -1,0 +1,41 @@
+# Spellings that need a line telling them apart
+
+Each of these is also another word, or mostly says something else than the word's page. Give every one of them that is in your batch a `narrower`, even where brief.md would leave it out: `means` is this word's meaning as written so (short), `wrong` three others close in kind, and `apart` the line that says when the spelling is read or meant so. What stands here is the gist; the wording, and whether it is true every time, is yours to settle.
+
+- 君（くん）: after a name (田中君); by itself 君 is きみ.
+- 振り（ぶり）: after a length of time (三年振り); by itself 振り is ふり.
+- 居る（おる）: in 居ります, 居った, 居らない; 居ます, 居た, 居ない are いる.
+- 如何（どう）: in old books before する, して, いう (如何する); before です or は it is いかが.
+- 止める（やめる）: giving up what you do yourself (a job, smoking); making something else stop is とめる.
+- 吐く（つく）: with a lie or a sigh (嘘を吐く); by itself 吐く is はく, to breathe out or throw up.
+- 空く（すく）: with the stomach (お腹が空く), or a train or shop with few people; a seat or time coming free is あく.
+- 下（もと）: under a person's guidance, a law, a condition; below something is した.
+- 気（げ）: at the end of a word for how somebody looks (悲し気, 得意気); by itself 気 is き.
+- 辛い（づらい）: after a verb (言い辛い); by itself 辛い is つらい or からい.
+- 何方（どなた）: asks who, politely; where it asks which or where it is どちら.
+- 彼方（あちら）: over there, in old books; in songs 彼方 is mostly かなた, far beyond.
+- 捲る（まくる）: rolling up a sleeve, or doing something like mad after a verb; turning a page is めくる.
+- 御（お）: before a Japanese word (御手紙); before a word of Chinese sound mostly ご (御意見).
+- 様（よう）: after の, この or a verb (夢の様); after a name or a person it is さま.
+- 何（なん）: before です, で, の and counters (何ですか); before が, を and も it is なに.
+- 家（うち）: one's own home and family; the building is いえ, and writing alone often can't tell.
+- 等（ら）: after a word for a person, and in これ等, それ等 (僕等, 彼等); after things it is など or とう.
+- 塵（ゴミ）: what is thrown away; a speck of dust is ちり.
+- 真逆（まさか）: said in surprise, in old books and songs; in today's texts 真逆 is まぎゃく, the exact opposite.
+- 直（じき）: soon (もう直); 直に is also じかに, directly.
+- 略（ほぼ）: before what is nearly so (略同じ); in （略） and in compounds it is りゃく, left out.
+- 此間（こないだ）, 先刻（さっき）, 而して（そして）, 吝嗇（ケチ）: read in more formal ways too (このあいだ, せんこく, しかして or しこうして, りんしょく), with the same meaning.
+- 仮令（たとえ）: an old spelling; today たとえ, or 例え, is written.
+- 甲虫（カブトムシ）: also read こうちゅう, any beetle.
+- 兼ねる: mostly being two things at once, or doing two at once; "can't bring oneself to", after a verb, is mostly in kana.
+- 吊る: hanging something from above; a cramp in the leg is mostly in kana.
+- 仕様: mostly how a thing is made, its specifications; しようがない, nothing to be done, is mostly in kana.
+- 適う: meeting a reason, a purpose, a standard (理に適う); a wish coming true is 叶う.
+- 叔父さん, 叔母さん: a parent's younger brother or sister (the older one is 伯父さん, 伯母さん); a stranger is in kana.
+- お婆さん, お爺さん: an old woman or man; one's own grandparent is mostly お祖母さん, お祖父さん.
+- 従兄弟: a male cousin, or cousins in general; female ones are 従姉妹, also いとこ.
+- 何時（いつ）: when, in old books and songs, as in 何時も, 何時か; asking the hour it is なんじ.
+- 彼是（あれこれ）: this and that; before a time or an amount (彼是十年) it is かれこれ, about.
+- 否（いや）: also read いな, stiffer, with the same meaning, no.
+- 其方（そちら）: that way, there; as an old word for you, in period speech, it is そなた.
+- 成吉思汗（ジンギスカン）: the name Genghis Khan first of all; the lamb dish is named after him, and mostly in katakana.

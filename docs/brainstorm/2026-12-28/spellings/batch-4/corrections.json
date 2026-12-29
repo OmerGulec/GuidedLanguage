@@ -1,0 +1,14 @@
+{
+  "kanji": {
+    "儘": {"means": "as it is; as one likes", "word": "儘", "reading": "まま", "word_means": "as it is, unchanged"},
+    "稀": {"means": "rare; thin", "word": "稀", "reading": "まれ", "word_means": "rare, uncommon"},
+    "零": {"means": "zero; tiny; to spill", "word": "零", "reading": "れい", "word_means": "zero"}
+  },
+  "spellings": [
+    {"spelling": "稀", "fault": "へん, むり and まれ all say what something is like, あき (autumn) doesn't", "wrong": ["へん", "むり", "らく"]},
+    {"spelling": "毎", "fault": "うみ (the sea) has nothing to do with 毎, known as 'every' from 毎日; the other three all follow a word", "wrong": ["ずつ", "おき", "だけ"]},
+    {"spelling": "塵", "fault": "ドロ, ゴミ and カビ are all dirt, シカ is a deer; and 塵 for things thrown away is not always ゴミ, it can be ちり there too", "wrong": ["ドロ", "カビ", "サビ"], "narrower": {"means": "things thrown away", "wrong": ["things kept for later", "things sold second-hand", "things to be washed"], "apart": "塵 is mostly ゴミ where it is things thrown away, and mostly ちり where it is specks of dust. Today ゴミ is mostly in kana."}},
+    {"spelling": "栗鼠", "fault": "three animals and a chestnut (くり)", "wrong": ["うさぎ", "ねずみ", "さる"]},
+    {"spelling": "吝嗇", "fault": "'also read りんしょく' misleads: that is the usual reading of 吝嗇, ケチ the rarer one", "narrower": {"means": "stingy", "wrong": ["poor", "wasteful", "lazy"], "apart": "吝嗇 is mostly read りんしょく, a stiffer word with the same meaning. Some books use it for ケチ, which is mostly in kana."}}
+  ]
+}

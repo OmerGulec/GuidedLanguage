@@ -1,0 +1,13 @@
+{
+  "kanji": {},
+  "spellings": [
+    {"spelling": "凡ゆる", "fault": "すべゆる is no word; besides いわゆる no common word of today ends in ゆる, so the other two are old forms, real in songs and old books", "wrong": ["いわゆる", "きこゆる", "おぼゆる"]},
+    {"spelling": "呆んやり", "fault": "どんやり and しんやり are no words; besides ひんやり no common word fits ○んやり, so no second fair wrong reading exists", "left_out": true},
+    {"spelling": "疾っく", "fault": "きっく, ろっく and しっく are only the loanwords キック, ロック and シック, never in hiragana, so とっく stands alone; no common word fits ○っく", "left_out": true},
+    {"spelling": "じゃが芋", "fault": "じゃがまめ, じゃがたけ and じゃがねぎ are no words; only じゃがいも begins with じゃが", "left_out": true},
+    {"spelling": "居らっしゃる", "fault": "くらっしゃる, しらっしゃる and ならっしゃる are no words; only いらっしゃる fits the kana", "left_out": true},
+    {"spelling": "小っちゃい", "fault": "しょっちゃい, ぽっちゃい and でっちゃい are no words; only ちっちゃい fits the kana", "left_out": true},
+    {"spelling": "縫いぐるみ", "fault": "ゆいぐるみ, おいぐるみ and かいぐるみ are no words; only ぬいぐるみ fits the kana", "left_out": true},
+    {"spelling": "行きなり", "fault": "すきなり, つきなり and おきなり are no words; only いきなり fits the kana", "left_out": true}
+  ]
+}

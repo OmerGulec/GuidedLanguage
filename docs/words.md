@@ -1,6 +1,6 @@
 # Learning words
 
-Status: built, 26 December 2026; 6,455 words have a page (**As built**, **The run**, **The next thousand**, **Words 2,001 to 3,000**, **Words 3,001 to 4,000**, **Words 4,001 to 5,000**, **The missing N5 to N3 words** and **The N2 words**, below); 106 words are asked in another spelling too (**Other spellings**). Decisions 004 and 013 say the same since the owner's yes that day.
+Status: built, 26 December 2026; 6,455 words have a page (**As built**, **The run**, **The next thousand**, **Words 2,001 to 3,000**, **Words 3,001 to 4,000**, **Words 4,001 to 5,000**, **The missing N5 to N3 words** and **The N2 words**, below); 465 words are asked in another spelling too (**Other spellings**). Decisions 004 and 013 say the same since the owner's yes that day.
 
 ## Why
 
@@ -360,7 +360,7 @@ Hiding what a meaning says in parentheses had brought the first from 52% to 47%.
 
 **The content** is `content/ja/spellings.json`, read when the server starts, so it needs no pack: a word's id and spelling, its reading, three wrong ones, whether the word begins with it (`first`), where it says less than the word its meaning, three wrong ones and the line that tells it apart (`narrower`), and a sentence to meet it in. It stands in the order the cards come, the most used first.
 
-**Making a batch**, in `docs/brainstorm/2026-12-28/spellings/` by `spellings.py`, whose head says how: `chosen.tsv` lists the spellings with how often each stands in our library and in how many of 4,000 old works; `cut` gives a writer the word, its real readings and sentences in that spelling (`brief.md`); `ask` puts the questions without their answers to a checker, who answers them blind, strikes out what gives itself away and then reads the rest (`check.md`); `keep` writes the content. A wrong reading is a word the learner knows by sound, since the right one is: beside かかる, うかる and あずかる, わかる has to be read from its kanji.
+**Making a batch**, in `docs/brainstorm/2026-12-28/spellings/` by `spellings.py`, whose head says how: `chosen.tsv` lists the spellings with how often each stands in our library and in how many of 4,000 old works; `cut` gives a writer the word, its real readings and sentences in that spelling (`brief.md`); `ask` puts the questions without their answers to a checker, who answers them blind, strikes out what gives itself away and then reads the rest (`check.md`); `keep` writes the content. `two-readings.md` says, for the spellings that are two words' (君 is きみ, and くん after a name) or mostly say something else than the word's page (兼ねる), what the line that tells them apart is about. A wrong reading is a word the learner knows by sound, since the right one is: beside かかる, うかる and あずかる, わかる has to be read from its kanji.
 
 **The first 106** (29 December): every spelling met 100 times or more in the library whose word is among the 6,500 commonest and which isn't more often another word. 76 words now begin with it, 30 are asked in it later; 16 say less than their word. All 122 questions were answered blind as meant; five wrong readings that no one would take for a word, or that all looked alike, and four entries were mended. 未だ is asked as いまだ, not まだ: two in three of ours are 未だに. 明かり begins its word, whose commonest spelling in our library, 灯, is nearly always the name of a girl in a novel.
 
@@ -377,7 +377,16 @@ The cards open no more texts, since a printed reading does that already. They ar
 
 **An account filled from Renshuu before 26 December** has kana words filed in kanji (更に for さらに), from answers given in kana. `uv run python -m integrations.renshuu mend EMAIL`, from `server/`, copies the database beside itself and moves those answers to the kana, a day with a wrong one staying a miss; every event is kept, and so is what was answered here in that spelling. The kanji then comes as any other spelling does.
 
-**Next:** the kanji of the other 464 kana words with a page, in `waiting.tsv` beside the scripts. They are sorted first, as `sort.md` there says, since a script chose their spellings; then they go through batches of about 100 from `batch-2` on. `keep` takes in every batch folder, so one that isn't finished is removed before it runs. The writer of the first 106 took 202,000 tokens and the checker 175,000. The cards need no pack, only the server started again.
+**The kanji of the other kana words** (29 December): all 464 with a page are settled, 359 with a card and 105 left out. With them 465 words are asked in another spelling.
+- **Sorted by `sort.md`,** since a script had chosen the spellings in `waiting.tsv`: 出汁 for だし and not 出し, 只管 for ひたすら and not 一向. A second reader went through all 464 without the reasons and would have settled 12 otherwise; six were followed (何時 is in as いつ; どれ位 is out).
+- **Left out, in `left-out.tsv` with the reason:** mostly longer forms with nothing new to read (其れでも beside 其れ), spellings that alone are another word (今日は, 本の), and curiosities (米突 for メートル). Seven went only when their questions were checked, since the kana in them leave nothing to choose from: 小っちゃい, じゃが芋, 居らっしゃる, 呆んやり, 行きなり, 縫いぐるみ, 疾っく.
+- **306 words begin with their kanji** and 53 are asked in it later, する among them, whose 為る is never written after a noun (勉強する). 60 have a line that tells two readings or two senses apart, and are asked their meaning too: 吐く is つく after 嘘, 振り is ぶり after 三年.
+- **Checked:** four batches, each written by one agent and answered blind by another, all 424 questions as meant. Struck out were 32 choices in 18 questions. Mended were 30 entries and 9 kanji cards; every question whose choices changed was answered blind again, 溜める twice. 136 kanji have a card that had none.
+- **The cost:** the four writers took 506,000 tokens, the four checkers 373,000, the second reader and the last blind answers 217,000: with the session, 26% of a 5-hour window and 4% of the week.
+
+**For the owner to say:** of the 100 commonest words, 31 now begin with a kanji, and 10 of those in one that today's texts hardly use: それ as 其れ, その as 其の, この as 此の, そう as 然う. That is "Kanji first" to the letter, and the page says "Mostly written それ". The other way is to begin these in kana and ask the kanji once the word is well known, as for the 53: `first` in `spellings.json`, one word each.
+
+The cards need no pack, only a pull and the server started again.
 
 ## Where the rest could come from
 

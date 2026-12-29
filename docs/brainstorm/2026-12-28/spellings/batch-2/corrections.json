@@ -1,0 +1,17 @@
+{
+  "kanji": {
+    "兎": {"means": "rabbit; only a sound in 兎に角", "word": "兎", "reading": "うさぎ", "word_means": "rabbit"},
+    "勿": {"means": "not, must not; only a sound in 勿体ない", "word": "勿論", "reading": "もちろん", "word_means": "of course"},
+    "或": {"means": "a certain, some; or", "word": "或る", "reading": "ある", "word_means": "a certain, some"}
+  },
+  "spellings": [
+    {"spelling": "可哀想", "fault": "かわいらしい is an い-adjective, which always shows its い in kana; 可哀想 ends in none", "wrong": ["さびしそう", "かなしそう", "つらそう"]},
+    {"spelling": "遥か", "fault": "とおか is the tenth of the month, a date that has nothing to do with it", "wrong": ["しずか", "わずか", "どこか"]},
+    {"spelling": "若し", "fault": "いし, a stone, has nothing to do with it; the other three open or join sentences", "wrong": ["しかし", "よし", "ただし"]},
+    {"spelling": "何時", "fault": "the line isn't always true: 何時か is as often なんじか (今何時か分かりますか)", "narrower": {"means": "when", "wrong": ["how many", "where", "why"], "apart": "何時 is mostly なんじ, asking the hour; it is いつ, when, in 何時も, always, and in old books and songs."}},
+    {"spelling": "乗り", "fault": "in お乗りになりませんか it is part of the respectful verb, not the noun, a ride; no other sentence does", "sentence": null},
+    {"spelling": "硝子", "fault": "the only sentence is a line of poetry with 永劫 in it, neither easy nor the way people talk", "sentence": null},
+    {"spelling": "如何に", "fault": "the sentence is a fragment that breaks off at を, and so is the other", "sentence": null},
+    {"spelling": "兎に角", "fault": "兎に角紙に runs together so that the word can't be seen, and 'above all' isn't 'anyway'; the other sentence doesn't say it either", "sentence": null}
+  ]
+}

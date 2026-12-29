@@ -1,0 +1,12 @@
+{
+"kanji": {
+"零": {"means": "zero; tiny; to spill", "word": "零", "reading": "れい", "word_means": "zero"},
+"斯": {"means": "this, such; only a sound in 瓦斯", "word": "斯う", "reading": "こう", "word_means": "like this, this way"}
+},
+"spellings": [
+{"spelling": "溜める", "fault": "the kanji says less than the word, so a new learner begins with the kana; and the three wrong meanings all got rid of something", "first": "0", "narrower": {"means": "to let something build up", "wrong": ["to let something cool down", "to let something dry out", "to let something fall"], "apart": "溜める is to let something build up: water, stress, work. Saving money is mostly 貯める. ためる, in kana, is right for both."}},
+{"spelling": "只今", "fault": "the kanji says less than the word, or mostly something else, so a new learner begins with the kana", "first": "0"},
+{"spelling": "可笑しい", "fault": "the kanji says less than the word, or mostly something else, so a new learner begins with the kana", "first": "0"},
+{"spelling": "撒く", "fault": "the kanji says less than the word, or mostly something else, so a new learner begins with the kana", "first": "0"}
+]
+}
