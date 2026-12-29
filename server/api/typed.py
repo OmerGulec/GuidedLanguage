@@ -2,7 +2,7 @@
 (docs/typing.md). What comes of it is an event like any answer, which the client posts."""
 
 import re
-from collections.abc import Callable, Iterable
+from collections.abc import Callable
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -10,8 +10,6 @@ from pydantic import BaseModel, Field
 
 from api.library import Library
 from api.word_pages import Gap, OtherWord, WordPage
-from core.cards import CLOZE, Card
-from core.events import Event, Retracted, Reviewed
 from langs.ja.analyser import is_kana
 from langs.ja.lookup import Lookup
 from langs.ja.typed import AnotherWord, SameWord, Wanted, judge
@@ -102,16 +100,3 @@ def untold(other: OtherWord, page: WordPage, gap: Gap) -> str | None:
     named = [name for name in names if len(name) >= SHORTEST_NAMED or not is_kana(name)]
     told = [s for s in SENTENCE_END.split(other.why) if not any(name in s for name in named)]
     return " ".join(told) or None
-
-
-def at_first_try(events: Iterable[Event]) -> list[bool]:
-    """Whether each word typed so far was right at the first try, in the order they were asked.
-    Once 95 of the first 100 are, the question catches nothing and goes (docs/typing.md)."""
-    events = sorted(events, key=lambda event: (event.at, event.id))
-    undone = {e.payload.event for e in events if isinstance(e.payload, Retracted)}
-    answers = [e.payload for e in events if e.id not in undone and isinstance(e.payload, Reviewed)]
-    return [
-        answer.passed and answer.answer is not None and "\n" not in answer.answer
-        for answer in answers
-        if answer.method == "typed" and Card.parse(answer.card).rung == CLOZE
-    ]

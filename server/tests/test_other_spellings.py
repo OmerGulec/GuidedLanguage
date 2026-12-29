@@ -5,6 +5,7 @@ from dataclasses import replace
 
 import pytest
 
+from api.first_tries import read_at_first_sight
 from core.candidates import OtherSpelling, Ranking, ranking
 from core.cards import Card
 from core.events import Event, Introduced, LookedUp, Marked, Missed, Reviewed
@@ -204,3 +205,11 @@ def test_a_card_shows_its_spelling_while_it_has_a_sentence_not_shown_then_the_wo
 def test_another_spelling_missed_at_first_comes_again_the_same_day() -> None:
     failed = event(at(43, 12), Reviewed(READ_IN_KANJI.id, passed=False, method="choice"))
     assert planned([*learned(), failed], ranked(spelled(WORD))).later == (READ_IN_KANJI.id,)
+
+
+def test_a_spelling_counts_as_read_at_first_sight_by_its_first_answer_alone() -> None:
+    other = Card(("w:1",), KANJI, "spelling")
+    asked = [answer(READ_IN_KANJI, 20), answer(READ_IN_KANJI, 21, passed=False)]
+    met_and_missed = [missed(RARE), answer(Card((WORD,), RARE, "spelling"), 41)]
+    history = [*learned(), *asked, answer(other, 22, passed=False), *met_and_missed]
+    assert read_at_first_sight(history) == [True, False]

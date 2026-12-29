@@ -1,7 +1,9 @@
 """A learner's Renshuu history, fetched through its API and replayed as our events (013).
 
 `uv run python -m integrations.renshuu fetch` saves it, with the read-only key in the environment;
-`... import EMAIL` adds it to that account's history; `... report` shows what it amounts to."""
+`... import EMAIL` adds it to that account's history; `... mend EMAIL` puts right an account that
+was filled when words shown in kana were still filed under a kanji spelling; `... report` shows what
+it amounts to."""
 
 import os
 import sqlite3
@@ -9,6 +11,7 @@ import sys
 import urllib.request
 from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
+from contextlib import closing
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -19,7 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 import console
 from core.cards import Card
-from core.events import Event, Introduced, Reviewed
+from core.events import Event, Introduced, Retracted, Reviewed
 from core.pack import Word
 from core.settings import Settings
 from core.state import derive
@@ -30,7 +33,7 @@ from langs.ja.analyser import is_kana
 from langs.ja.content import rows
 from store.accounts import account_by_email
 from store.database import open_database
-from store.events import append
+from store.events import append, history
 from store.pack import read_pack, read_words
 from store.paths import CONTENT, DATA, PACK, USERS
 
@@ -287,6 +290,50 @@ def add_history(
     return append(db, account, events, now)
 
 
+def misfiled(
+    words: Iterable[RenshuuWord], known: Mapping[str, Word], held: Iterable[Event], now: datetime
+) -> list[Event]:
+    """Retractions of the answers an earlier import filed under a kanji spelling of a word that
+    Renshuu shows in kana (更に for さらに). What was answered here in that spelling stays."""
+    words = [*words]
+    items = ((_item(word, known), word) for word in words)
+    in_kana = {i for i, word in items if i is not None and _spelling(word, known[i]) is None}
+    replayed = {event.id for event in replay(words, known).events}
+
+    def wrong(event: Event) -> bool:
+        if event.origin != ORIGIN or event.id in replayed:
+            return False
+        if not isinstance(event.payload, Reviewed):
+            return False
+        card = Card.parse(event.payload.card)
+        return card.spelling is not None and card.items[0] in in_kana
+
+    # Fixed ids, as an import's are, so that mending again adds nothing.
+    return [
+        Event(f"{ORIGIN}/retracted/{event.id}", now, ORIGIN, Retracted(event.id))
+        for event in held
+        if wrong(event)
+    ]
+
+
+def mend(users: Path, email: str, dump: Path, words: Iterable[Word], now: datetime) -> str:
+    """Adds the answers in kana an account lacks and takes back those misfiled, after copying the
+    database beside itself; says what it did."""
+    db = open_database(users)
+    account = account_by_email(db, email)
+    if account is None:
+        sys.exit(f"no account has {email}")
+    copy = users.with_name(f"{users.stem}-before-mending-{now:%Y%m%d-%H%M%S}{users.suffix}")
+    with closing(sqlite3.connect(copy)) as kept:
+        db.backup(kept)
+
+    renshuu_words, known = read_words_dump(dump), {word.id: word for word in words}
+    added = append(db, account, replay(renshuu_words, known).events, now)
+    held = [event for _, event in history(db, account)]
+    taken_back = append(db, account, misfiled(renshuu_words, known, held, now), now)
+    return f"copied to {copy.name}; {added} answers added in kana, {taken_back} taken back"
+
+
 def report(dump: Path) -> None:
     pack = read_pack(PACK)
     events = replay_dump(dump, read_words(PACK))
@@ -321,7 +368,9 @@ if __name__ == "__main__":
             if added is None:
                 sys.exit(f"no account has {email}; make one with python -m api.accounts")
             print(f"{added} events added, {len(events) - added} already there")
+        case ["mend", email]:
+            print(mend(USERS, email, DUMP, read_words(PACK), datetime.now(UTC)))
         case ["report"]:
             report(DUMP)
         case _:
-            sys.exit("usage: python -m integrations.renshuu fetch|import EMAIL|report")
+            sys.exit("usage: python -m integrations.renshuu fetch|import EMAIL|mend EMAIL|report")

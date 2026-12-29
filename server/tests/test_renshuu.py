@@ -3,15 +3,17 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 
 from core.cards import LADDERS, Card, LadderKind
-from core.events import Introduced, Reviewed
+from core.events import Event, Introduced, Reviewed
 from core.pack import Word
 from core.settings import Settings
 from core.state import derive
 from integrations.renshuu import (
     GRAMMAR_MAP,
+    ORIGIN,
     RenshuuGrammar,
     RenshuuWord,
     add_history,
+    mend,
     read_grammar_map,
     replay,
     replay_dump,
@@ -20,7 +22,7 @@ from integrations.renshuu import (
 from pipeline.lessons import read_lessons
 from store.accounts import create_account
 from store.database import open_database
-from store.events import history
+from store.events import append, history
 from store.paths import GRAMMAR
 
 AU = Word("w:1198180", ("会う", "逢う"), ("あう",), ("to meet",), common=True, role="action")
@@ -197,3 +199,42 @@ def test_the_saved_words_and_grammar_go_into_the_account_named_once(tmp_path: Pa
     cards = {payload.card for payload in added if isinstance(payload, Reviewed)}
     assert cards == {Card((AU.id,), "会う", "recognize").id, "o.object/sentence"}
     assert history(db, other) == []
+
+
+def test_mending_moves_what_was_answered_in_kana_there_and_keeps_every_event(
+    tmp_path: Path,
+) -> None:
+    days = [("2025/01/02", "yes"), ("2025/01/09", "no")]
+    page = {"terms": [word_term({"Kanji > Meaning": days}, spelling="あう")], "total_pg": 1}
+    dump = tmp_path / "renshuu"
+    dump.mkdir()
+    (dump / "vocab-1.json").write_text(json.dumps({"contents": page}), encoding="utf-8")
+    users = tmp_path / "users.sqlite"
+    db = open_database(users)
+    account = create_account(db, "owner@example.com", "password", NOW)
+    assert account is not None
+
+    in_kana, in_kanji = (Card((AU.id,), s, "recognize").id for s in (None, "会う"))
+    misfiled = [
+        Event(f"{ORIGIN}/{in_kanji}/{day}", at, ORIGIN, Reviewed(in_kanji, passed, "import"))
+        for day, passed, at in (
+            ("2025/01/02", True, datetime(2025, 1, 2, 12, tzinfo=UTC)),
+            ("2025/01/09", False, datetime(2025, 1, 9, 12, tzinfo=UTC)),
+        )
+    ]
+    answered_here = Event("here", NOW, "phone", Reviewed(in_kanji, True, "self"))
+    append(db, account, [*misfiled, answered_here], NOW)
+    before = {event.id for _, event in history(db, account)}
+
+    mend(users, "owner@example.com", dump, KNOWN.values(), NOW)
+    after = [event for _, event in history(db, account)]
+    cards = derive(after, Settings()).cards
+    assert before < {event.id for event in after}
+    assert cards[in_kana] == derive(replay_dump(dump, KNOWN.values()), Settings()).cards[in_kana]
+    assert cards[in_kanji] == derive([answered_here], Settings()).cards[in_kanji]
+
+    [copy] = tmp_path.glob("users-before-mending-*.sqlite")
+    assert {event.id for _, event in history(open_database(copy), account)} == before
+    assert "0 answers added in kana, 0 taken back" in mend(
+        users, "owner@example.com", dump, KNOWN.values(), NOW.replace(hour=10)
+    )

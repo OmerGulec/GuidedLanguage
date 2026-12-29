@@ -1,9 +1,10 @@
 """What the app shows an account, to check from the command line:
 `uv run python -m api.overview EMAIL [TEXT] [--pack PACK]`. Without TEXT, what Today asks, how many
-texts have a stretch to read and how often a word typed was right; with TEXT, a text's id
-(rpc-13805) or words from one of its lines, that text line by line: each line's unknowns, each word
-not known as the page underlines it, and the stretch with its share of words known (009). --pack
-reads another pack, such as one just built, for the same account."""
+texts have a stretch to read and how often a word typed, or read in another spelling, was right the
+first time; with TEXT, a text's id (rpc-13805) or words from one of its lines, that text line by
+line: each line's unknowns, each word not known as the page underlines it, and the stretch with its
+share of words known (009). --pack reads another pack, such as one just built, for the same
+account."""
 
 import sys
 from collections import Counter
@@ -13,10 +14,10 @@ import numpy as np
 
 import console
 from api.app import now, serving
+from api.first_tries import read_at_first_sight, typed_at_first_try
 from api.library import Library, grammar_view, text_view, word_view
 from api.study import GOAL, Day, item_of, planned, sequence
 from api.today import today_of
-from api.typed import at_first_try
 from api.word_pages import read_word_pages
 from core.plan import Situation
 from core.reading import lines_read
@@ -146,5 +147,7 @@ if __name__ == "__main__":
             show_text(found[0], day, library)
         case _:
             show_today(day, library)
-            tries = at_first_try(event for _, event in history(server.db(), account))
+            events = [event for _, event in history(server.db(), account)]
+            tries, sights = typed_at_first_try(events), read_at_first_sight(events)
             print(f"typed right at the first try: {sum(tries)} of {len(tries)}")
+            print(f"other spellings read right at first sight: {sum(sights)} of {len(sights)}")

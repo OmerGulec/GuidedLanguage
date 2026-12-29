@@ -4,7 +4,8 @@ from datetime import timedelta
 
 import pytest
 
-from api.typed import at_first_try, untold
+from api.first_tries import typed_at_first_try
+from api.typed import untold
 from api.word_pages import Gap, OtherWord, WordPage
 from core.events import Event, Retracted, Reviewed
 from core.pack import Word
@@ -221,4 +222,4 @@ def test_only_words_right_at_the_first_of_their_tries_count() -> None:
         event(at(6, 9), Reviewed("w:1/cloze", True, "import")),
         event(at(6, 9), Reviewed("w:1/gap", True, "choice", "よい")),
     ]
-    assert at_first_try(history) == [True, False, False, False, False]
+    assert typed_at_first_try(history) == [True, False, False, False, False]
