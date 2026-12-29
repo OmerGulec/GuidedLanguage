@@ -377,7 +377,7 @@ The cards open no more texts, since a printed reading does that already. They ar
 
 **An account filled from Renshuu before 26 December** has kana words filed in kanji (更に for さらに), from answers given in kana. `uv run python -m integrations.renshuu mend EMAIL`, from `server/`, copies the database beside itself and moves those answers to the kana, a day with a wrong one staying a miss; every event is kept, and so is what was answered here in that spelling. The kanji then comes as any other spelling does.
 
-**Next:** the kanji of the other kana words with a page, some 460, sorted by hand first: left out are those nobody writes and those that are more often another word.
+**Next:** the kanji of the other 464 kana words with a page, in `waiting.tsv` beside the scripts. They are sorted first, as `sort.md` there says, since a script chose their spellings; then they go through batches of about 100 from `batch-2` on. `keep` takes in every batch folder, so one that isn't finished is removed before it runs. The writer of the first 106 took 202,000 tokens and the checker 175,000. The cards need no pack, only the server started again.
 
 ## Where the rest could come from
 

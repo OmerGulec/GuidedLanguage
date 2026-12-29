@@ -104,7 +104,16 @@ def finished(batch: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
             kanji |= found.get("kanji", {})
             for one in found["spellings"]:
                 written[one["spelling"]] = written.get(one["spelling"], {}) | one
-    rows = [row | written[row["spelling"]] for row in parsed(batch / "batch.json")]
+    rows = parsed(batch / "batch.json")
+    times = collections.Counter(row["spelling"] for row in rows)
+
+    def answer(row: dict[str, Any]) -> dict[str, Any]:
+        """What was written for it, under its spelling, with its reading where two words share it."""
+        spelling, reading = row["spelling"], row["reading"]
+        name = spelling if times[spelling] == 1 else f"{spelling}（{reading}）"
+        return written[name] | {"spelling": spelling}
+
+    rows = [row | answer(row) for row in rows]
     return [row for row in rows if "left_out" not in row], kanji
 
 

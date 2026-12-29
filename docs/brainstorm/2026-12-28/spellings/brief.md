@@ -3,7 +3,7 @@
 GuidedLanguage teaches Japanese to English readers who know kana. Many words are written in more than one way: わかる and 分かる, 見る and 観る. Each spelling here gets a question: the app shows it alone and
 asks how it is read, with four readings to pick from. The learner answers in their head first. Most of them **know the word already**, in its usual spelling. No model runs in the app, so what you write is what every learner sees.
 
-Read `words.md` in the batch's folder, and write `written.json` beside it with every spelling, in order, one to a line:
+Read `words.md` in the batch's folder, and write `written.json` beside it with every spelling, in order, one to a line. Where two words in the batch share a spelling, name both with the reading: `"spelling": "振り（ぶり）"`.
 
 ```json
 {

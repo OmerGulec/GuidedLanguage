@@ -17,7 +17,7 @@ have put otherwise:
 - a sentence in which the word means something else, that is odd, or whose English is wrong or doesn't say the word;
 - a kanji card that isn't true of every word with that kanji.
 
-Then write `corrections.json`: for each line where you found more than one right choice or none, or struck a choice out, and for each fault of the second part, the spelling with only the fields that change, in the format of `brief.md` (read it now), and the fault in a few words. A list or an object is replaced whole.
+Then write `corrections.json`: for each line where you found more than one right choice or none, or struck a choice out, and for each fault of the second part, the spelling with only the fields that change, in the format of `brief.md` (read it now), and the fault in a few words. A list or an object is replaced whole. Where two words in the batch share a spelling, name it with its reading: `振り（ぶり）`.
 A sentence is changed by its number in `words.md`, where you look up only those spellings.
 
 ```json
