@@ -22,6 +22,8 @@ uv run python -m api --localhost
 - **To watch in use:** whether typing a reading is a chore, and how often a right one is refused. The words added and not written are listed by `uv run python -m api.added_words`, for the next run of pages (`docs/words.md`).
 - **The walkthrough ran on the stick for the first time,** in the Edge that Windows has (Running, below): the two new scenes (`today`, `adding a word`) and those of the first days, Lessons, the Dictionary, Reviews and You pass, on the test pack. Not run: `typing`, the Library's and `learn this`, for which the test pack holds too little. Three faults in the scenes' own helpers are mended, and one in the Dictionary (`docs/dictionary.md`, Closing a part).
 
+**30 December 2026: your progress on You, drawn and waiting for the owner's yes** (`docs/you.md`; the pictures' scripts and a fresh reader's findings in `docs/brainstorm/2026-12-30/you/`). Of 100 lines of real Japanese, in how many the learner knows everything and in how many one thing is missing, for every day since their first here; under it the reviews of each day; and a copy of all answers to keep elsewhere. No code is written. It needs no change to `core/`, no new pack and no new dependency.
+
 **29 December 2026: one update brings the stick everything that waits,** and one build of the pack does for all of it: the mended readings, the 71 N3 lessons and the 82 of N2 and N1, the English of the chosen texts, the words filed anew, the two changes to the Dictionary and the other spellings of known words. In PowerShell on the laptop, about 25 minutes; it asks for the email they sign in to the app with, then needs nobody:
 
 ```powershell
