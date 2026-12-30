@@ -148,6 +148,18 @@ def test_a_pasted_sentence_is_taken_apart_into_words_as_it_spells_them(learner: 
     assert [word.row.id for word in found.sentence][1] == RUINS
 
 
+@pytest.mark.parametrize("typed", ["結界だ", "結界か。", "古かった。", "古いね"])
+def test_a_line_of_one_word_is_a_sentence(typed: str, learner: Learner) -> None:
+    (word,) = learner.search(typed).sentence
+    assert word.spelling == ("結界" if typed.startswith("結") else "古い")
+
+
+@pytest.mark.parametrize("typed", ["古かった", "古くて", "結界の", "静かな"])
+def test_a_form_of_one_word_is_none(typed: str, learner: Learner) -> None:
+    found = learner.search(typed)
+    assert found.made_of and found.sentence == []
+
+
 @pytest.mark.parametrize("typed", ["『結界』", "（結界）", "結界…", "結界。", "けっかいk"])
 def test_marks_around_a_word_and_a_letter_not_finished_change_nothing(
     typed: str, learner: Learner

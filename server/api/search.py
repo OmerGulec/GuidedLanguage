@@ -15,6 +15,7 @@ JAPANESE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff々〆]")
 UNFINISHED = re.compile(r"[a-z]+$")
 # What stands around a word or a sentence that is no part of it.
 MARKS = "。、,.!?…「」『』()【】〈〉《》\"'~♪ "
+SENTENCE_ENDS = re.compile("[。!?]")
 # Of one letter, only what is exactly it: nearly every meaning has a word that starts with it.
 SHORTEST_PART = 2
 CURLY_APOSTROPHE = "\N{RIGHT SINGLE QUOTATION MARK}"
@@ -47,12 +48,13 @@ class Search:
         text = " ".join(unicodedata.normalize("NFKC", typed).split())
         if JAPANESE.search(text) is None:
             return self._in_english(text.lower()) if text else Hits()
+        ends = SENTENCE_ENDS.search(text) is not None
         text = text.strip(MARKS)
         hits = self._in_japanese(text)
         if not (hits.whole or hits.within) and UNFINISHED.search(text):
             text = UNFINISHED.sub("", text)
             hits = self._in_japanese(text)
-        return self._with_its_sentence(hits, text)
+        return self._with_its_sentence(hits, text, ends)
 
     def _in_japanese(self, text: str) -> Hits:
         whole = self._lookup.written_so(text)
@@ -67,14 +69,14 @@ class Search:
         shown = {*whole, *may_be, *made_of}
         return Hits(whole, may_be, list(made_of), [id for id in holding if id not in shown])
 
-    def _with_its_sentence(self, hits: Hits, text: str) -> Hits:
-        """Several words together, or what neither is a word, nor starts one, nor comes apart whole:
-        its words with how it has them. Where it does come apart, that says more, with its
-        grammar."""
+    def _with_its_sentence(self, hits: Hits, text: str, ends: bool) -> Hits:
+        """Several words together, a line of one (結界だ), or what neither is a word, nor starts
+        one, nor comes apart whole: its words with how it has them. Where it does come apart, that
+        says more, with its grammar. `ends` is whether it had the mark of a sentence's end."""
         if hits.whole or hits.may_be or (hits.within and not hits.made_of):
             return hits
         places, lacking = self._lookup.in_sentence(text)
-        if hits.made_of and len(places) < 2:
+        if hits.made_of and len(places) < 2 and not (ends or self._lookup.is_line(text)):
             return hits
         return replace(hits, sentence=places, lacking=lacking)
 

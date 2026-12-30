@@ -50,6 +50,7 @@ STANDS_ALONE = frozenset({"意志推量形", "命令形", "終止形-一般"})
 # The analyser's marks of what leans on the word before it: the いる of 降っている, the そう of
 # 降りそう.
 LEANING = frozenset({"非自立可能", "助動詞語幹"})
+FINAL_PARTICLE = "終助詞"
 KATAKANA = re.compile(r"[ァ-ヺー]+")
 # What stands around a form in how a lesson writes it: V-て, clause + N.
 FRAME = re.compile(r"[A-Za-z+\s-]+")
@@ -173,6 +174,14 @@ class Lookup:
             elif tokens[at].is_word and not tokens[at].is_number:
                 lacking[tokens[at].surface] = None
         return list(places.values()), list(lacking)
+
+    def is_line(self, text: str) -> bool:
+        """Whether it ends as a sentence does, and is more than one word in a form of its own:
+        結界だ, but not 古かった or 静かな."""
+        tokens = self._tokens(text)
+        last = tokens[-1]
+        ends = last.subtype == FINAL_PARTICLE or last.inflection.startswith("終止形")
+        return ends and not _is_inflected(tokens)
 
     def _meant_there(self, words: list[str], tokens: Sequence[Token]) -> list[str]:
         """The words a sentence means where a run of it can be listed as one. With a particle at
