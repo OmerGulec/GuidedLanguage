@@ -3,10 +3,11 @@
 import json
 import sqlite3
 from collections.abc import Iterable
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from datetime import datetime
+from typing import Any
 
-from pydantic import TypeAdapter
+from pydantic import TypeAdapter, ValidationError
 
 from core.events import (
     Chosen,
@@ -46,18 +47,59 @@ _KINDS: tuple[type[Payload], ...] = (
 _ADAPTERS = {kind.__name__: TypeAdapter[Payload](kind) for kind in _KINDS}
 
 
+@dataclass(frozen=True, slots=True)
+class StoredEvent:
+    id: str
+    at: str
+    arrived: str
+    origin: str
+    # The shape it was written in, which also says by which rules it is replayed (013).
+    version: int
+    kind: str
+    payload: dict[str, Any]
+
+
+@dataclass(frozen=True, slots=True)
+class Answers:
+    """How many reviews were answered, and how many of them an import brought along."""
+
+    total: int
+    brought_along: int
+
+
 def append(db: sqlite3.Connection, account: int, events: Iterable[Event], arrived: datetime) -> int:
     """Add events, ignoring any whose id the account already has; returns how many were new."""
+    return write_stored(
+        db,
+        account,
+        (
+            StoredEvent(
+                e.id,
+                e.at.isoformat(),
+                arrived.isoformat(),
+                e.origin,
+                VERSION,
+                type(e.payload).__name__,
+                asdict(e.payload),
+            )
+            for e in events
+        ),
+    )
+
+
+def write_stored(db: sqlite3.Connection, account: int, events: Iterable[StoredEvent]) -> int:
+    """Add events in the shape they were stored in, ignoring any whose id the account already has;
+    returns how many were new."""
     rows = [
         (
             account,
             e.id,
-            e.at.isoformat(),
-            arrived.isoformat(),
+            e.at,
+            e.arrived,
             e.origin,
-            VERSION,
-            type(e.payload).__name__,
-            json.dumps(asdict(e.payload), ensure_ascii=False),
+            e.version,
+            e.kind,
+            json.dumps(e.payload, ensure_ascii=False),
         )
         for e in events
     ]
@@ -70,6 +112,39 @@ def append(db: sqlite3.Connection, account: int, events: Iterable[Event], arrive
             rows,
         )
         return db.total_changes - before
+
+
+def read_stored(db: sqlite3.Connection, account: int) -> list[StoredEvent]:
+    """In the order they arrived in."""
+    rows = db.execute(
+        "SELECT id, at, arrived, origin, version, kind, payload FROM events"
+        " WHERE account = ? ORDER BY sequence",
+        (account,),
+    )
+    return [StoredEvent(*row, payload=json.loads(payload)) for *row, payload in rows]
+
+
+def readable(event: StoredEvent) -> bool:
+    """Whether it is one this version of the app wrote or an earlier one did."""
+    if event.version > VERSION or event.kind not in _ADAPTERS:
+        return False
+    try:
+        _ADAPTERS[event.kind].validate_python(event.payload)
+    except ValidationError:
+        return False
+    return True
+
+
+def count_answers(db: sqlite3.Connection, account: int) -> Answers:
+    """Those undone do not count."""
+    total, brought_along = db.execute(
+        "SELECT COUNT(*), COALESCE(SUM(json_extract(payload, '$.method') = 'import'), 0)"
+        " FROM events WHERE account = :account AND kind = 'Reviewed' AND id NOT IN"
+        " (SELECT json_extract(payload, '$.event') FROM events"
+        " WHERE account = :account AND kind = 'Retracted')",
+        {"account": account},
+    ).fetchone()
+    return Answers(total, brought_along)
 
 
 def history(db: sqlite3.Connection, account: int, after: int = 0) -> list[tuple[int, Event]]:

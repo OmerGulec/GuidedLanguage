@@ -196,6 +196,12 @@ def sample_pack(source: Path, target: Path, every: int, texts: Iterable[str]) ->
         db.execute("VACUUM")
 
 
+def read_built(db: sqlite3.Connection) -> str:
+    """When the pack was built, which tells it from any other."""
+    (built,) = db.execute("SELECT value FROM meta WHERE key = 'built'").fetchone()
+    return built
+
+
 def read_words(path: Path) -> list[Word]:
     with closing(sqlite3.connect(path)) as db:
         rows = db.execute(

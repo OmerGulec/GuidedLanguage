@@ -2,7 +2,18 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 
-	import { saveSettings, settings, SIGNED_OUT, signOut, type Settings } from '../../api/client';
+	import { answered } from '../../api/answered';
+	import {
+		answersKept,
+		progress,
+		saveSettings,
+		settings,
+		SIGNED_OUT,
+		signOut,
+		type AnswersKept,
+		type Progress,
+		type Settings
+	} from '../../api/client';
 	import Amount from '../../ui/Amount.svelte';
 	import Band from '../../ui/Band.svelte';
 	import Checkbox from '../../ui/Checkbox.svelte';
@@ -14,22 +25,29 @@
 	import Section from '../../ui/Section.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
+	import Answers from './Answers.svelte';
 	import { EXAMPLE, EXAMPLE_ENGLISH, EXAMPLE_NOTE, EXAMPLE_WORDS, exampleRuby } from './example';
+	import HowFar from './HowFar.svelte';
 
 	const LAST_HOUR = 23;
 	const device = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
+	const SETTINGS = 'settings';
+
+	let found = $state<{ progress: Progress; answers: AnswersKept } | null>(null);
 	let chosen = $state<Settings | null>(null);
 	// Changes are sent one after another, so the last one made is the one kept.
 	let sending = Promise.resolve();
 
 	onMount(async () => {
-		const found = await settings();
-		if (found === SIGNED_OUT) {
-			await goto('/sign-in');
-			return;
-		}
-		chosen = found;
+		const [far, answers, now] = await Promise.all([
+			answered(progress()),
+			answered(answersKept()),
+			answered(settings())
+		]);
+		if (far === undefined || answers === undefined || now === undefined) return;
+		found = { progress: far, answers };
+		chosen = now;
 	});
 
 	function change(now: Settings, changed: Partial<Settings>): void {
@@ -47,12 +65,15 @@
 	}
 </script>
 
-<Band title="You" />
-{#if chosen !== null}
+<Band title="You" link={{ name: 'Settings', href: `#${SETTINGS}` }} />
+{#if found !== null && chosen !== null}
 	{@const now = chosen}
 	<Content>
-		<Stack gap="loose">
-			<Section title="How Japanese is shown">
+		<Stack gap="loose" wide>
+			<HowFar progress={found.progress} broughtAlong={found.answers.brought_along > 0} />
+			<Answers kept={found.answers} />
+
+			<Section title="How Japanese is shown" id={SETTINGS}>
 				<Choice
 					legend="Colour"
 					note="In the Library. Whatever the colour, a red line under a word means you do not know it well yet: dotted while it is new or fading, solid when it is not known."

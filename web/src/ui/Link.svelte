@@ -7,6 +7,8 @@
 		href?: string;
 		/** Opens the link in a new tab, so the learner keeps their place. */
 		external?: boolean;
+		/** Saves what the link leads to as a file. */
+		download?: boolean;
 		onpress?: () => void;
 		shortcut?: string;
 		/** What pressing it does, where the screen would not show it. */
@@ -14,7 +16,7 @@
 		children: Snippet;
 	}
 
-	let { href, external = false, onpress, shortcut, note, children }: Props = $props();
+	let { href, external = false, download = false, onpress, shortcut, note, children }: Props = $props();
 </script>
 
 <svelte:window
@@ -22,9 +24,17 @@
 />
 
 {#if href !== undefined}
-	<a {href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}
-		>{@render children()}</a
+	<a
+		{href}
+		target={external ? '_blank' : undefined}
+		rel={external ? 'noreferrer' : undefined}
+		{download}
+		class:noted={note !== undefined}
+		onclick={onpress}
 	>
+		<span>{@render children()}</span>
+		{#if note !== undefined}<small>{note}</small>{/if}
+	</a>
 {:else}
 	<button type="button" class:noted={note !== undefined} onclick={onpress}>
 		<span>{@render children()}</span>
@@ -51,7 +61,10 @@
 		cursor: pointer;
 	}
 
-	a,
+	a {
+		text-decoration: none;
+	}
+
 	span,
 	kbd {
 		text-decoration: underline;

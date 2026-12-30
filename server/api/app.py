@@ -1,12 +1,25 @@
 """The server: one process serving the API, and later the built web app (011)."""
 
 from collections.abc import Callable, Mapping
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi import FastAPI
 
-from api import dictionary, events, reader, session, settings, study, today, typed, web
+from api import (
+    copies,
+    dictionary,
+    events,
+    progress,
+    reader,
+    session,
+    settings,
+    study,
+    today,
+    typed,
+    web,
+)
 from api.entries import index
 from api.learners import Learners
 from api.library import Library, load_library
@@ -41,6 +54,9 @@ def create_app(
     word_pages: WordPages = NO_WORD_PAGES,
 ) -> FastAPI:
     server, library = serving(users, pack, clock, secure_cookies, word_pages)
+    days = progress.Days(server.db, library)
+    learners = Learners(server.db, library.ranking.gaps, days.recording)
+    server = replace(server, learners=learners)
     signed_in = session.signed_in(server)
     listed = index(library, read_words(pack))
     asked: Mapping[str, Questions] = {} if questions is None else read_questions(questions)
@@ -49,6 +65,8 @@ def create_app(
     app.include_router(session.routes(server))
     app.include_router(events.routes(server, signed_in))
     app.include_router(settings.routes(server, signed_in))
+    app.include_router(copies.routes(server, signed_in))
+    app.include_router(progress.routes(server, days, signed_in))
     app.include_router(study.routes(server, library, signed_in))
     app.include_router(today.routes(server, library, listed, signed_in))
     app.include_router(reader.routes(server, library, signed_in, asked))

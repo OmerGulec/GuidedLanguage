@@ -2,15 +2,22 @@
 
 import sqlite3
 import threading
-from collections.abc import Callable, Iterable, Sequence, Set
+from collections.abc import Callable, Iterable, Iterator, Sequence, Set
+from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass, replace
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
+from hashlib import blake2b
+from itertools import groupby
 
 from core.days import study_day
-from core.events import Event, Retracted
+from core.events import Event, Introduced, Marked, Retracted, Reviewed
 from core.settings import Settings
 from core.state import EMPTY, State, advance
 from store.events import history
+
+A_DAY = timedelta(days=1)
+# Bytes of a name that no two histories share by chance.
+NAME_SIZE = 16
 
 
 @dataclass(frozen=True, slots=True)
@@ -32,6 +39,10 @@ class Kept:
     # The study day of the last event, and how that day began.
     day: date | None
     began: Morning
+    # The first study day something was done here, and not only brought along by an import.
+    first: date | None
+    # Names the events applied: the same ones in the same order have the same name.
+    applied: str
 
     def morning(self, day: date) -> Morning:
         if self.day is None or self.day < day:
@@ -39,11 +50,31 @@ class Kept:
         return self.began
 
 
+NOTHING = Kept(EMPTY, Settings(), 0, None, None, Morning(EMPTY, ()), None, "")
+
+# Told of a learner as a study day ended, with the first day something was done here and the next
+# day anything happened on.
+type DayEnded = Callable[[Kept, date, date], None]
+# Opened for each account whose history is gone through, and closed once that is done.
+type Recording = Callable[[int], AbstractContextManager[DayEnded]]
+
+
+def unrecorded(account: int) -> AbstractContextManager[DayEnded]:
+    return nullcontext(lambda kept, first, until: None)
+
+
 class Learners:
-    def __init__(self, db: Callable[[], sqlite3.Connection], gaps: Set[str]) -> None:
-        """`gaps` names the words that have a sentence to be typed into."""
+    def __init__(
+        self,
+        db: Callable[[], sqlite3.Connection],
+        gaps: Set[str],
+        recording: Recording = unrecorded,
+    ) -> None:
+        """`gaps` names the words that have a sentence to be typed into. `recording` is told of
+        every day that has ended, on the way to now, so that none needs a replay of its own."""
         self._db = db
         self._gaps = gaps
+        self._recording = recording
         self._held: dict[int, Kept] = {}
         self._lock = threading.Lock()
 
@@ -64,29 +95,64 @@ class Learners:
 
             if held is not None and not _extends(held, [event for _, event in new]):
                 held, new = None, history(self._db(), account)
-            if held is None:
-                held = Kept(EMPTY, settings, 0, None, None, Morning(EMPTY, ()))
-            sequence = new[-1][0] if new else 0
-            kept = self._gone_on(held, not_undone(event for _, event in new))
-            kept = replace(kept, sequence=sequence)
+            kept = replace(NOTHING, settings=settings) if held is None else held
+            with self._recording(account) as day_ended:
+                for after in self._days(kept, not_undone(event for _, event in new)):
+                    assert after.day is not None
+                    if after.first is not None and after.day != kept.day:
+                        day_ended(kept, after.first, after.day)
+                    kept = after
+            kept = replace(kept, sequence=new[-1][0] if new else 0)
             self._held[account] = kept
             return kept
 
-    def _gone_on(self, held: Kept, events: Sequence[Event]) -> Kept:
-        """What is held, advanced with events in order that all come after it."""
+    def _days(self, held: Kept, events: Sequence[Event]) -> Iterator[Kept]:
+        """What is held, advanced with events in order that all come after it, as each study day
+        that has any ended. All that an import brought from before the first day here is one step,
+        since nothing is asked of how those days ended."""
         if not events:
-            return held
-        settings, last = held.settings, events[-1]
-        day = study_day(last.at, settings)
-        since = tuple(event for event in events if study_day(event.at, settings) == day)
-        if day == held.day:
-            before, began = held.state, Morning(held.began.state, (*held.began.events, *since))
-        else:
-            earlier = events[: len(events) - len(since)]
-            before = advance(held.state, earlier, settings, self._gaps)
-            began = Morning(before, since)
-        state = advance(before, since, settings, self._gaps)
-        return replace(held, state=state, latest=_order(last), day=day, began=began)
+            return
+        settings = held.settings
+
+        def day_of(event: Event) -> date:
+            return study_day(event.at, settings)
+
+        first = held.first or next((day_of(e) for e in events if not brought_along(e)), None)
+        # The last day stands apart in any case, since it may be today.
+        apart = first or day_of(events[-1])
+        for _, step in groupby(events, lambda event: max(day_of(event), apart - A_DAY)):
+            happened = tuple(step)
+            day = day_of(happened[-1])
+            if day == held.day:
+                began = Morning(held.began.state, (*held.began.events, *happened))
+            else:
+                began = Morning(held.state, happened)
+            held = replace(
+                held,
+                state=advance(held.state, happened, settings, self._gaps),
+                latest=_order(happened[-1]),
+                day=day,
+                began=began,
+                first=first,
+                applied=_named(held.applied, happened),
+            )
+            yield held
+
+
+def brought_along(event: Event) -> bool:
+    """Whether an import brought it from another app, and it was not done here."""
+    match event.payload:
+        case Reviewed(method="import") | Introduced(reason="import") | Marked(reason="import"):
+            return True
+        case _:
+            return False
+
+
+def _named(before: str, events: Iterable[Event]) -> str:
+    """One event at a time, so that events that arrive together or apart come to the same name."""
+    for event in events:
+        before = blake2b((before + event.id).encode(), digest_size=NAME_SIZE).hexdigest()
+    return before
 
 
 def not_undone(events: Iterable[Event]) -> list[Event]:

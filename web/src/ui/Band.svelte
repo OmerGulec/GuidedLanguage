@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Link from './Link.svelte';
+
 	interface Progress {
 		done: number;
 		total: number;
@@ -8,16 +10,19 @@
 	interface Props {
 		title: string;
 		note?: string | undefined;
+		/** A place further down the page, where most who come for it would have to look. */
+		link?: { name: string; href: string };
 		/** Takes the place of the rule under the title. */
 		progress?: Progress | undefined;
 	}
 
-	let { title, note, progress }: Props = $props();
+	let { title, note, link, progress }: Props = $props();
 </script>
 
 <header class:ruled={progress === undefined}>
 	<h1>{title}</h1>
 	{#if note !== undefined}<span>{note}</span>{/if}
+	{#if link !== undefined}<Link href={link.href}>{link.name}</Link>{/if}
 </header>
 {#if progress !== undefined}
 	<div

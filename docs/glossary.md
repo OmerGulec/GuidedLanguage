@@ -67,7 +67,7 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Re-teaching | Showing a suspended item's lesson again, then resuming its cards. |
 | Value | How well a card is held at an instant, from 0 to 1 (013). Unaided, a word's value in a spelling with no reading printed over it. |
 | Unknowns | A passage's expected number of unknown items, per modality (013). |
-| Coverage | The share of the library a learner can read, shown as progress; derived from unknowns. |
+| Coverage | Of 100 lines of the Library's texts, in how many a learner knows every word and grammar form, and in how many all but one; derived from unknowns (`docs/you.md`). |
 | Memory | What the scheduler knows about a card: stability, difficulty, phase, due and last review. |
 | Mastery | A card's stability: how long its memory lasts without review. |
 | New budget | New items per day, re-teaching included. Unlocked rungs get an equal allowance of their own. |

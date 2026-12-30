@@ -1,0 +1,76 @@
+/** What You says of how far the learner has come. */
+
+import type { Progress, StudyDay } from '../../api/client';
+import { WEEK } from '../../ui/growth';
+
+export type Kind = Progress['kinds'][number]['kind'];
+
+export const KINDS: Record<Kind, string> = {
+	chats: 'Chats',
+	manga: 'Manga',
+	work: 'Talk at work',
+	novels: 'Visual novels',
+	stories: 'Stories'
+};
+
+/** Reviews come when about one in ten will have slipped; far from that, saying so would comfort or
+ * reproach. */
+const AS_PLANNED = { least: 5, most: 15 };
+
+export function said(remark: NonNullable<Progress['remark']>): string {
+	switch (remark.kind) {
+		case 'after-break':
+			return `After ${remark.days} days away you were down to ${remark.left}, counting both. Now you're at ${remark.now}.`;
+		case 'words':
+			return `You know ${remark.known} of every 100 words in them.`;
+		case 'grammar-missing':
+			return `You know every word in ${remark.lines} of them, but not always the grammar yet.`;
+	}
+}
+
+/** The week up to today, today included. */
+export function lastWeek(days: StudyDay[]): string {
+	const week = days.slice(1).slice(-WEEK);
+	const total = (of: 'reviews' | 'missed' | 'new' | 'words_read'): number =>
+		week.reduce((sum, day) => sum + day[of], 0);
+
+	const reviews = total('reviews');
+	const work = `${total('new').toLocaleString('en')} new words and grammar points. ${total('words_read').toLocaleString('en')} words read.`;
+	if (reviews === 0) return `No reviews. ${work}`;
+
+	const missed = 100 - Math.round((100 * (reviews - total('missed'))) / reviews);
+	const answered = `${reviews.toLocaleString('en')} reviews, ${100 - missed} of every 100 right first time.`;
+	const planned = missed >= AS_PLANNED.least && missed <= AS_PLANNED.most;
+	return `${answered} ${work}${planned ? ' About one in ten missed is as planned.' : ''}`;
+}
+
+export function counted(broughtAlong: boolean): string {
+	const lines =
+		"Lines from the Library, as many of each kind, with readings printed over kanji you don't know yet. Words and grammar both count.";
+	const first = broughtAlong
+		? ' The first weeks also show what you still knew from Renshuu.'
+		: '';
+	return `${lines}${first} The app goes by your answers. Whether you understood a line, it can't tell.`;
+}
+
+/** Renshuu is the one app that answers can be brought from. */
+export function answers(total: number, broughtAlong: number): string {
+	const all = `${total.toLocaleString('en')} so far`;
+	return broughtAlong === 0
+		? `${all}.`
+		: `${all}, ${broughtAlong.toLocaleString('en')} of them from Renshuu.`;
+}
+
+export function copied(last: string | null): string {
+	const what =
+		'A file with all of them, to keep somewhere else. One command on the PC puts them back.';
+	if (last === null) return `${what} Not saved yet.`;
+	const saved = new Date(last);
+	const thisYear = saved.getFullYear() === new Date().getFullYear();
+	const day = saved.toLocaleDateString('en-GB', {
+		day: 'numeric',
+		month: 'long',
+		...(thisYear ? {} : { year: 'numeric' })
+	});
+	return `${what} Last saved ${day}.`;
+}

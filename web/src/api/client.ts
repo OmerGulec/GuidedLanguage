@@ -32,6 +32,10 @@ export type Part = 'lessons' | 'reviews' | 'new';
 export type Payload = Schemas['Event']['payload'];
 /** What the server says of a word typed into a sentence. */
 export type Judged = Schemas['Right'] | Schemas['Another'];
+export type Progress = Schemas['Progress'];
+export type StudyDay = Schemas['StudyDay'];
+/** How many answers there are to save, and when they last were. */
+export type AnswersKept = Schemas['AnswersKept'];
 export type Settings = Schemas['LearnerSettings'];
 export type Overview = Schemas['Overview'];
 export type Counts = Schemas['Counts'];
@@ -156,6 +160,18 @@ export function search(typed: string): Promise<Found | SignedOut> {
 export function dictionaryItem(id: string): Promise<Item | null | SignedOut> {
 	return read<Item | null>(`/api/dictionary/items/${encodeURIComponent(id)}`);
 }
+
+/** How far the learner has come. */
+export function progress(): Promise<Progress | SignedOut> {
+	return read<Progress>('/api/progress');
+}
+
+export function answersKept(): Promise<AnswersKept | SignedOut> {
+	return read<AnswersKept>('/api/answers');
+}
+
+/** A file with all the learner's answers. */
+export const COPY = '/api/answers/copy';
 
 export function settings(): Promise<Settings | SignedOut> {
 	return read<Settings>('/api/settings');

@@ -3,16 +3,18 @@
 
 	interface Props {
 		title: string;
+		/** Names it in the address, for a link that leads to it. */
+		id?: string;
 		children: Snippet;
 		/** What the section's choices look like: beside them on a wide screen, before them on a
 		 * phone. */
 		example?: Snippet;
 	}
 
-	let { title, children, example }: Props = $props();
+	let { title, id, children, example }: Props = $props();
 </script>
 
-<section class:beside={example !== undefined}>
+<section {id} class:beside={example !== undefined}>
 	<h2>{title}</h2>
 	<div class="choices">{@render children()}</div>
 	{#if example !== undefined}<aside>{@render example()}</aside>{/if}

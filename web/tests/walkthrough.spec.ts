@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-import type { DayList, Reading, Today, WordItem, WordList } from '../src/api/client';
+import type { DayList, Progress, Reading, Today, WordItem, WordList } from '../src/api/client';
 import { QUESTIONS } from '../src/features/study/wording';
 import { loading, openedOn, stepOf, Walk, ZONE } from './walk';
 
@@ -722,6 +722,49 @@ test("library: sentences on their own before texts open, the day's reading count
 
 	const today = await phone.request.get(new URL('/api/today', phone.url()).href);
 	expect((await today.json()).reading).toBe(0);
+	await walk.end();
+});
+
+test('you: how much of real text is known, day by day, and a copy of the answers', async ({
+	browser
+}, info) => {
+	const walk = await Walk.start(browser, 'three-months', info.outputPath('video'));
+	const phone = walk.phone;
+	const main = phone.locator('main');
+	const far = main.locator('figure');
+
+	await walk.openBoth('/you');
+	const fetched = async <T>(path: string): Promise<T> =>
+		(await (await phone.request.get(new URL(path, walk.base).href)).json()) as T;
+	const { days } = await fetched<Progress>('/api/progress');
+	const today = days.at(-1);
+	if (today === undefined) throw new Error('no days to show');
+	await expect(far.getByRole('listitem')).toHaveText([
+		`${Math.round(today.known)}where you know everything`,
+		`${Math.round(today.one_missing)}more where one thing is missing`
+	]);
+	// A bar for each day with reviews, and what was missed on top of it.
+	await expect(far.locator('rect:not(.missed)')).toHaveCount(
+		days.slice(1).filter((day) => day.reviews > 0).length
+	);
+	await expect(far.locator('rect.missed')).toHaveCount(
+		days.slice(1).filter((day) => day.missed > 0).length
+	);
+	await walk.expectPlainWords();
+	await walk.shot('you-0-how-far');
+
+	await expect(main).toContainText('Not saved yet.');
+	const saving = phone.waitForEvent('download');
+	await phone.getByRole('link', { name: 'Save a copy' }).click();
+	const saved = await saving;
+	expect(saved.suggestedFilename()).toMatch(/^guidedlanguage-\d{4}-\d\d-\d\d\.json$/);
+	expect(await saved.failure()).toBeNull();
+	const copy = await fetched<{ events: unknown[] }>('/api/answers/copy');
+	expect(copy.events.length).toBeGreaterThan(days.reduce((sum, day) => sum + day.reviews, 0));
+	await expect(main).toContainText('Last saved');
+
+	await phone.getByRole('link', { name: 'Settings' }).click();
+	await expect(phone.getByRole('heading', { name: 'How Japanese is shown' })).toBeInViewport();
 	await walk.end();
 });
 
