@@ -69,6 +69,8 @@ Today, 30 December 2026. No change to `core/`, no new dependency, no new pack, n
 
 - **A pasted sentence** is taken apart by `Lookup.in_sentence`. It says what in it is in no dictionary, and a katakana name is one such thing, not the words it happens to hold (ガン and ダル). Seven sentences like those of games came apart as they should. Against the library's own labels, on 2,000 sentences: 2% of the words listed are not the library's word there, and 7% of the sentences have one. What comes apart whole, 勉強した or 古い廃墟, is told as before, with its grammar; nothing half typed is a sentence.
 - **Two words written alike** (辛い, からい and つらい) are both listed, for the learner to say which.
+- **Each is written as the sentence has it, with how it is read,** also one that is listed in kana or that the learner knows in another spelling: からい was listed as 辛い with no reading, and 町 as 街.
+- **Of words that sound alike, one the library never uses is not listed** while it uses another: どう was "whoa", said to a horse, and ラーメン a rigid frame.
 - **The sentence travels in the address** of the word's page (`?sentence=`), so that a reload and Back keep it. It is sent to the server only once the learner presses Learn this.
 - **The spelling:** a word is learned as the sentence spells it, else as the page shows it.
 - **Until a meaning is picked,** all of them stand alike under "One of these". On a list, a word of each.
@@ -79,8 +81,14 @@ Today, 30 December 2026. No change to `core/`, no new dependency, no new pack, n
 - **What is told of a word later** (its meaning, where it is from) is told by the same event, whole.
 - **Words chosen in the Library** are words added too, with the line they were chosen from shown when they are met, as before.
 - **`uv run python -m api.added_words`** lists the words added that have no page, with their spelling, reading and meaning, for whoever writes the next ones. No sentence, no source and no email is in it.
-- **Not done:** a second sentence for a word already added; a word typed into the learner's own sentence before it is away for long, which needs a gap question (013), so it is away for as long as its memory lasts.
+- **Not done:** the sentence of a line with one word in it (結界だ。), which is looked up as a form of the word; a second sentence for a word already added; a word typed into the learner's own sentence before it is away for long, which needs a gap question (013), so it is away for as long as its memory lasts.
 - **Tests:** `tests/test_adding.py`, on a pack with words the library lacks; those of the choice in `test_state.py` and `test_plan.py`; a scene in the walkthrough (`adding a word`).
+
+### Looked over
+
+30 December 2026, on a cloud machine with the full library but no browser: the compiled app in jsdom, against the real server, with its screens drawn by WeasyPrint. The steps of the scenes `today`, `adding a word`, `typing`, the Library's first and `learn this` were gone through by a script, and a whole day to its end as the third-day learner and as the importer; every number held against its list. Four faults, all in adding a word, are mended: the two above, and the word in the learner's sentence, which was marked by its first kanji alone where another kanji follows (辛い過去), and not at all in 結界魔法.
+
+Only a real browser can show scrolling, Back finding its place, touch, and the layout to the pixel. The scenes themselves were run only on the test pack, in Edge.
 
 ## Left out
 
