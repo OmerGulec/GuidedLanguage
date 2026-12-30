@@ -306,7 +306,7 @@ Written on 29 December 2026, on the stick, on the pack built that morning, by th
 - **Only the title of a novel,** or nearly: 坊ちゃん.
 - **No usable sentence:** 斬る.
 
-**To put right before the next pack,** so that these can be taught: 緯度, 紺, 縞, 原産 and 生け花 in kanji, and のり apart from 海苔. And two words are printed with their other reading over every sentence or nearly: 白髪 (しらが) as はくはつ, 船便 (ふなびん) as せんびん. Both are right, and their pages say so, but the app seems to contradict itself; a line each in `content/ja/readings.tsv` would do. **Done on 30 December** (**Words the library mixed up**, below), 生花 aside.
+**To put right before the next pack,** so that these can be taught: 緯度, 紺, 縞, 原産 and 生け花 in kanji, and のり apart from 海苔. And two words are printed with their other reading over every sentence or nearly: 白髪 (しらが) as はくはつ, 船便 (ふなびん) as せんびん. Both are right, and their pages say so, but the app seems to contradict itself; a line each in `content/ja/readings.tsv` would do. **Done on 30 December** (**Words the library mixed up**, below), 生花 and 縞 aside.
 
 Which words these are was settled on 28 December. Of 1,237 on the lists without a page 244 stay out:
 - **Too few sentences,** under two with English (160), or no entry of their own in the library (14): greetings that are made of taught words (おかげさまで, かしこまりました, お大事に), それなのに, とっくに, 応ずる, 五十音, 北極. What a learner would want of them could come as phrases, before a pack is built.
@@ -329,6 +329,7 @@ Measured on two packs built from the same sources, before and after: 17,359 plac
 Left as they are:
 - いただきます, said by itself in 12 places only.
 - 生花 and 生け花, one entry in JMdict.
+- 縞: 30 of its 42 places are the しま of お願いしま～す, cut off by the mark behind it.
 - A native word in katakana stays with its kanji: アリ is mostly あり, ヒレ is 鰭.
 - A few of the rules guess: 米 before a name is America, 側 is そば only before に, で and へ, 辛い is からい near food.
 - Pieces of names written in katakana are no word now, and a few native words written so with them (オカネ).
