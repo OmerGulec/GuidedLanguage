@@ -384,7 +384,7 @@ The cards open no more texts, since a printed reading does that already. They ar
 - **Checked:** four batches, each written by one agent and answered blind by another, all 424 questions as meant. Struck out were 32 choices in 18 questions. Mended were 30 entries and 9 kanji cards; every question whose choices changed was answered blind again, 溜める twice. 136 kanji have a card that had none.
 - **The cost:** the four writers took 506,000 tokens, the four checkers 373,000, the second reader and the last blind answers 217,000: with the session, 26% of a 5-hour window and 4% of the week.
 
-**For the owner to say:** of the 100 commonest words, 31 now begin with a kanji, and 10 of those in one that today's texts hardly use: それ as 其れ, その as 其の, この as 此の, そう as 然う. That is "Kanji first" to the letter, and the page says "Mostly written それ". The other way is to begin these in kana and ask the kanji once the word is well known, as for the 53: `first` in `spellings.json`, one word each.
+**Settled: kanji first stays** (the owner, 30 December 2026), for these too. Of the 100 commonest words, 31 now begin with a kanji, and 10 of those in one that today's texts hardly use: それ as 其れ, その as 其の, この as 此の, そう as 然う. That is "Kanji first" to the letter, and the page says "Mostly written それ". The other way was to begin these in kana and ask the kanji once the word is well known, as for the 53.
 
 The cards need no pack, only a pull and the server started again.
 

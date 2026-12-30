@@ -1,6 +1,6 @@
 # Today, and adding words
 
-Status: a proposal, 28 December 2026. Not agreed, and nothing of it is built: the owner judges the pictures first. Drawn in `docs/brainstorm/2026-12-28/today/`, and looked over by one fresh reader (`review.md` there).
+Status: agreed by the owner on 30 December 2026. "Today" was built that day (As built, below); "Adding a word" is not built yet. Drawn first in `docs/brainstorm/2026-12-28/today/`, and looked over by one fresh reader (`review.md` there).
 
 **Why.** The owner, 28 December: "the Today page we have is very barebones. we can do more probably"; of Renshuu, "you can click those green numbers to see a list. and i like how the cards look"; and "what about words that are not in the 6k? like if the user wants to mine words. how do we handle that?"
 
@@ -46,6 +46,23 @@ Nothing here needs a model at runtime, a new dependency or a new pack.
 - **Today and its lists:** no change to `core/`. The plan, the last ten answers and each item's standing are there already. What was picked is in the stored answers, which nothing reads yet. What came back needs the learner's state as it was this morning, derived once a day and kept. New on the web: the cards, the lists, and Steps with its two links.
 - **Adding a word:** the larger part, with four changes to `core/`: what `Chosen` holds, which words may be new and in which spelling, their place among overdue reviews, and taking one back. Beside it: a search that skips punctuation and what it can't place, where it now gives up on the whole; the meaning and the sentence on a word's page; the typed reading, with the typing box there is; the lasting list; the command for the next run.
 
+## As built
+
+Today, 30 December 2026. No change to `core/`, no new dependency, no new pack, no new kind of event. A fresh reader held it against this page; what they found right is in it.
+
+- **Where things are:** `api/work.py` is the day's work, left and done, as lists, so that each number is a list's length; `api/today.py` the cards and what is sent; `web/src/features/today/` the screens. New primitives: `Count`, a number that opens its list, which `Steps` and `Tally` use too, and `Cards`.
+- **This morning's state is not derived a second time.** The history is replayed in two parts, up to the day's start and from there, and the first is kept (`api/learners.py`).
+- **Time to open,** on a copy of the owner's history (29,000 answers) on the laptop: 0.28 s, and 3.1 s the first time after the server starts. It was 0.46 s and 3.7 s: what the learner could read in every passage was worked out each time and not used; now it is worked out where it is asked for.
+- **Covered in every list,** Known and Fading too, is whatever the reviews may still ask today. That is more than the reviews' own number: an answer lets the word's other spelling wait, and the next word past the day's limit takes the place. The known words that New asks in another spelling (009) are covered too, since how that is read is the whole question.
+- **A word asked in two spellings the same day** (きく and 聞く, common in an imported history) is shown once, in the one that comes first, and the rest are counted: side by side, the one tells how the other is read.
+- **Missed today** is of all three steps, and each step says how many were its own. A word typed wrong is not among them, since the app says "This isn't a fail" and nothing asks it again. "I didn't get this" in a text counts, and says so.
+- **Why a pick was wrong:** what the word's page says of the two words first, then what is said of that choice in the gap question, which is about its sentence.
+- **Back today and new today** open their lists as well, the words and the grammar apart. Back is what was Fading or Missed last time this morning and is Known now; new is what was first met or asked today. A word only marked known is in Known and in neither.
+- **The first line of the next reading** comes a moment after the rest, since finding the next text takes over a second on the laptop.
+- **The first answer to a word marked known** counts among the reviews done; before, it was counted nowhere.
+- **Not done:** when words marked known are missed, their pages take the day's new places (009), and New then says "None today" without saying why.
+- **Tests:** `tests/test_today.py`, on simulated learners, and a scene in the walkthrough (`today`). The sentences on the screens have no test of their own.
+
 ## Left out
 
 - **A list for Reading.** 191 words are not 191 things. The text is picked once the reviews are done, since they change what can be read, so in the morning there is nothing true to show.
@@ -63,4 +80,3 @@ Nothing here needs a model at runtime, a new dependency or a new pack.
 - How well a pasted sentence comes apart: the analyser was not run on any for this.
 - Getting a word off a console's screen, where nothing can be copied: a phone's camera can copy text from a picture, which can then be pasted. Not tried.
 - How often a page can say why a pick was wrong: of 4,823, 1,212 tell the word from another, and 574 of the 12,047 wrong words in gap questions have a reason.
-- How long the morning's state takes to derive from a history of 29,000 answers.
