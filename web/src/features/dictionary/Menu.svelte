@@ -9,7 +9,7 @@
 	import Tally from '../../ui/Tally.svelte';
 	import Text from '../../ui/Text.svelte';
 	import Found from './Found.svelte';
-	import { cameAlong, learned, listHref } from './wording';
+	import { cameAlong, learned, listHref, tooLong } from './wording';
 
 	interface Props {
 		overview: Overview;
@@ -22,8 +22,7 @@
 
 	let { overview, typed = $bindable(), found, current }: Props = $props();
 
-	// As much as the server looks up.
-	const LONGEST_TYPED = 200;
+	const long = $derived(tooLong(typed));
 
 	const MET: Standing[] = ['held', 'fading', 'missed'];
 
@@ -43,10 +42,11 @@
 		<Search
 			label="Find a word or grammar, or paste a sentence"
 			hint="Type it as you saw it, how it is read, or what it means; or a whole sentence, to learn a word from it."
-			longest={LONGEST_TYPED}
 			bind:value={typed}
 		/>
-		{#if found !== null}
+		{#if long !== null}
+			<Text>{long}</Text>
+		{:else if found !== null}
 			<Found typed={found.typed} found={found.rows} />
 		{:else}
 			<Tally

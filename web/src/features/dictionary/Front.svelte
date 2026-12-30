@@ -6,6 +6,7 @@
 	import { dictionary, search, type Found, type Overview } from '../../api/client';
 	import { keptPlace } from '../../ui/kept.svelte';
 	import Menu from './Menu.svelte';
+	import { tooLong } from './wording';
 
 	/** The list open beside it, where there is one. */
 	let { current }: { current?: string | undefined } = $props();
@@ -23,7 +24,7 @@
 
 	$effect(() => {
 		const wanted = typed.trim();
-		if (wanted === '') {
+		if (wanted === '' || tooLong(typed) !== null) {
 			found = null;
 			return;
 		}
@@ -39,7 +40,10 @@
 	});
 
 	snapshot({ id: 'search', capture: () => typed, restore: (left) => (typed = left) });
-	keptPlace('front', () => overview !== null && (typed.trim() === '' || found !== null));
+	keptPlace('front', () => {
+		const searched = typed.trim() !== '' && tooLong(typed) === null;
+		return overview !== null && (!searched || found !== null);
+	});
 </script>
 
 {#if overview !== null}<Menu {overview} bind:typed {found} {current} />{/if}

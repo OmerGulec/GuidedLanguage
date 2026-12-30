@@ -65,6 +65,16 @@ export function entry(row: ItemRow, note?: string) {
 	};
 }
 
+// As much as the server looks up.
+const LONGEST_TYPED = 200;
+
+/** Said of a paste too long to look up; null for any other. */
+export function tooLong(typed: string): string | null {
+	const { length } = typed.trim();
+	if (length <= LONGEST_TYPED) return null;
+	return `That is ${length.toLocaleString('en')} letters, and ${LONGEST_TYPED} is the most. Leave only the sentence with your word in it.`;
+}
+
 /** A word found in a sentence, which its page then knows. */
 export function inSentence({ row, spelling }: Found['sentence'][number], sentence: string) {
 	return { ...entry(row), href: itemHref(row.id, { sentence, spelling }) };

@@ -349,6 +349,11 @@ test('adding a word: found in a pasted sentence, told of, met, and its reading t
 	await walk.open('/');
 	await expect(main).toContainText('Met a word in a game');
 	await loading(phone, () => main.getByRole('link', { name: 'Add a word' }).click());
+	// Longer than is looked up, a paste is left whole and told so.
+	const long = '古い。'.repeat(70);
+	await phone.getByRole('searchbox').fill(long);
+	await expect(main).toContainText('That is 210 letters, and 200 is the most.');
+	await expect(phone.getByRole('searchbox')).toHaveValue(long);
 	const sentence = `古い、${found.row.written}！`;
 	await loading(phone, () => phone.getByRole('searchbox').fill(sentence));
 	await expect(main).toContainText('Words in this sentence:');
