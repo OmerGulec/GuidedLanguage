@@ -28,7 +28,8 @@ from core.passages import only_unknown
 from core.plan import Situation
 from core.reading import lines_read, next_passages, next_text
 from core.state import MOST_WAITING, waiting
-from core.stretches import longest_stretches
+from core.stretches import Stretch, longest_stretches
+from store.texts import read_passage
 
 # What the entry of an item the learner has not met offers (docs/reading.md). A word: Learn this,
 # where a translated sentence shows it as the only unknown and fewer than twenty chosen words wait
@@ -65,6 +66,11 @@ class SentenceOffer(BaseModel):
 type Offer = Annotated[TextOffer | SentenceOffer, Field(discriminator="kind")]
 
 
+class Start(BaseModel):
+    # The first line of what Reading offers next; None once nothing is left that may be shown.
+    line: str | None
+
+
 class Reading(BaseModel):
     # None once nothing is left that may be shown.
     offer: Offer | None
@@ -92,30 +98,54 @@ def routes(
             offer=offer, left=day.plan.reading["reading"], unmet=unmet(_items(offer), day, library)
         )
 
+    @router.get("/start")
+    def start(account: Annotated[int, Depends(signed_in)]) -> Start:
+        """How the next reading starts, for Today to show ahead of it."""
+        day = planned(server, library, account, Situation(sound=False, keyboard=False))
+        return Start(line=_first_line(_next(day, library), library))
+
     return router
+
+
+def _next(day: Day, library: Library) -> Stretch | str | None:
+    """The stretch to read next, or a sentence on its own by its passage."""
+    state, pack = day.state, library.pack
+    stretches = longest_stretches(day.reading, day.unknown, pack, lines_read(state))
+    stretch = next_text(stretches, pack, state, day.study_day)
+    if stretch is not None:
+        return stretch
+    read = state.read["reading"].keys()
+    found = next_passages(day.unknown, pack, read, library.eligible, 1)
+    return found[0] if found else None
+
+
+def _first_line(next: Stretch | str | None, library: Library) -> str | None:
+    if isinstance(next, Stretch):
+        pack = library.pack
+        next = pack.passages[pack.text_lines[pack.text_starts[next.text] + next.first]]
+    passage = None if next is None else read_passage(library.db(), next)
+    return None if passage is None else passage.text
 
 
 def _offer(
     day: Day, library: Library, questions: Mapping[str, Questions]
 ) -> TextOffer | SentenceOffer | None:
-    state = day.state
-    stretches = longest_stretches(day.reading, day.unknown, library.pack, lines_read(state))
-    stretch = next_text(stretches, library.pack, state, day.study_day)
-    if stretch is not None:
-        text = text_view(library, library.pack.texts[stretch.text], day.viewer)
-        if text is None:
-            raise LookupError(f"text {stretch.text} is in the pack's index but not its texts")
-        read_before = text.id in state.texts_read["reading"]
-        return TextOffer(
-            text=text,
-            stretch=StretchView(first=stretch.first, last=stretch.last),
-            questions=None if read_before else questions.get(text.id),
-        )
-
-    read = state.read["reading"].keys()
-    found = next_passages(day.unknown, library.pack, read, library.eligible, 1)
-    view = None if not found else passage_view(library, found[0], day.viewer, None)
-    return None if view is None else SentenceOffer(passage=view)
+    match _next(day, library):
+        case Stretch() as stretch:
+            text = text_view(library, library.pack.texts[stretch.text], day.viewer)
+            if text is None:
+                raise LookupError(f"text {stretch.text} is in the pack's index but not its texts")
+            read_before = text.id in day.state.texts_read["reading"]
+            return TextOffer(
+                text=text,
+                stretch=StretchView(first=stretch.first, last=stretch.last),
+                questions=None if read_before else questions.get(text.id),
+            )
+        case str(passage):
+            view = passage_view(library, passage, day.viewer, None)
+            return None if view is None else SentenceOffer(passage=view)
+        case None:
+            return None
 
 
 def _items(offer: TextOffer | SentenceOffer | None) -> Mapping[str, WordView | GrammarView]:

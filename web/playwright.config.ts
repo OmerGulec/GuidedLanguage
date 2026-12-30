@@ -10,6 +10,10 @@ declare const process: { env: Record<string, string | undefined> };
 const walkers = process.env['WALKERS']?.split(',');
 const started = Object.entries(LEARNERS).filter(([learner]) => walkers?.includes(learner) ?? true);
 
+// A browser the computer has, such as `BROWSER_CHANNEL=msedge` on Windows, where Playwright's own
+// can't be installed.
+const channel = process.env['BROWSER_CHANNEL'];
+
 // Simulating three months and loading the real pack take a minute or two.
 const SERVER_START = 300_000;
 
@@ -20,6 +24,7 @@ export default defineConfig({
 	workers: 1,
 	use: {
 		browserName: 'chromium',
+		...(channel === undefined ? {} : { channel }),
 		trace: 'off',
 		// Scrollbars take their place at desktop width, as they do on Windows.
 		launchOptions: { ignoreDefaultArgs: ['--hide-scrollbars'] }

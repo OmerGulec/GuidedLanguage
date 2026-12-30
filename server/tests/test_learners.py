@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from api.learners import Learners
+from api.learners import Learners, not_undone
 from core.events import Event, Introduced, Payload, Retracted, Reviewed
 from core.state import derive
 from store.accounts import create_account
@@ -52,6 +52,37 @@ def test_the_kept_state_always_equals_deriving_the_whole_history(db: sqlite3.Con
     everything = [event for _, event in history(db, owner)]
     assert learners.state(owner, later_day) == derive(everything, later_day, GAPS)
     assert learners.state(owner, later_day) != derive(everything, TOKYO, GAPS)
+
+
+def test_the_morning_is_all_that_came_before_the_day_whatever_order_it_arrives_in(
+    db: sqlite3.Connection,
+) -> None:
+    owner = create_account(db, "owner@example.com", "pw", at(1, 9))
+    assert owner is not None
+    learners = Learners(lambda: db, GAPS)
+    today = 5
+
+    def arrive(*events: Event) -> None:
+        append(db, owner, events, at(9, 9))
+        everything = not_undone(event for _, event in history(db, owner))
+        for day in (today, today + 1):
+            morning = learners.kept(owner, TOKYO).morning(at(day, 9).date())
+            earlier = [e for e in everything if e.at < at(day, TOKYO.day_start_hour)]
+            assert morning.state == derive(earlier, TOKYO, GAPS)
+            assert morning.events == tuple(e for e in everything if e not in earlier)
+
+    def answered(id: str, day: int, hour: int, passed: bool = True) -> Event:
+        return Event(id, at(day, hour), "ours", Reviewed(CARD, passed, method="self"))
+
+    arrive(Event("met", at(1, 8), "ours", Introduced("w:1", "new")), answered("e1", 1, 9))
+    # Several days at once, as from a device that was offline, then more of the last of them.
+    arrive(answered("e3", 3, 9), answered("e4", 4, 9), answered("e5", today, 9, passed=False))
+    arrive(answered("e6", today, 10))
+    # Before the day starts it is still the day before.
+    arrive(answered("late", today, TOKYO.day_start_hour - 1, passed=False))
+    arrive(Event("undo", at(today, 11), "ours", Retracted("e5")))
+    arrive(Event("undo late", at(today, 12), "ours", Retracted("late")))
+    arrive(answered("e7", today, 13))
 
 
 def test_an_answer_stored_before_words_were_typed_keeps_the_date_it_set(

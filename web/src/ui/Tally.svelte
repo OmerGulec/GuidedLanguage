@@ -1,23 +1,20 @@
 <script lang="ts">
+	import CountLink, { type Count } from './Count.svelte';
 	import Mark, { type Standing } from './Mark.svelte';
-
-	interface Count {
-		amount: number;
-		/** The list of what is counted, opened by the number while it counts anything. */
-		href: string;
-	}
 
 	interface Row {
 		name: string;
-		/** Whose mark is said before the name, set in under the sum it is part of; none for a sum. */
+		/** Whose mark is said before the name, where it is one. */
 		standing?: Standing;
+		/** Set in under the row above, which counts it too. */
+		part?: boolean;
 		counts: Count[];
 	}
 
 	interface Props {
 		label: string;
-		/** Each opens the list of everything its column counts. */
-		columns: { name: string; href: string }[];
+		/** Each opens the list of everything its column counts, where there is one. */
+		columns: { name: string; href?: string }[];
 		/** In groups, a rule between them. */
 		groups: Row[][];
 		/** The list open beside the table, where there is one. */
@@ -27,16 +24,18 @@
 	let { label, columns, groups, current }: Props = $props();
 </script>
 
-{#snippet open(href: string, said: string)}
-	<a {href} aria-current={href === current ? 'page' : undefined}>{said}</a>
-{/snippet}
-
 <table aria-label={label}>
 	<thead>
 		<tr>
 			<td></td>
-			{#each columns as column (column.name)}
-				<th scope="col">{@render open(column.href, column.name)}</th>
+			{#each columns as { name, href } (name)}
+				<th scope="col">
+					{#if href === undefined}
+						{name}
+					{:else}
+						<a {href} aria-current={href === current ? 'page' : undefined}>{name}</a>
+					{/if}
+				</th>
 			{/each}
 		</tr>
 	</thead>
@@ -44,15 +43,11 @@
 		<tbody>
 			{#each rows as row (row.name)}
 				<tr>
-					<th scope="row" class:part={row.standing !== undefined}>
+					<th scope="row" class:part={row.part}>
 						{#if row.standing !== undefined}<Mark standing={row.standing} />{/if}{row.name}
 					</th>
-					{#each row.counts as count (count.href)}
-						<td>
-							{#if count.amount > 0}
-								{@render open(count.href, count.amount.toLocaleString('en'))}
-							{:else}0{/if}
-						</td>
+					{#each row.counts as count, column (column)}
+						<td><CountLink {...count} {current} /></td>
 					{/each}
 				</tr>
 			{/each}
@@ -102,7 +97,6 @@
 		white-space: nowrap;
 	}
 
-	/* A row with a mark is part of the sum above it. */
 	.part {
 		padding-left: var(--space-4);
 	}
@@ -121,10 +115,6 @@
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 4px;
-	}
-
-	tbody a {
-		font-weight: 700;
 	}
 
 	a:hover {

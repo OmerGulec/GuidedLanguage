@@ -51,14 +51,22 @@ def folder(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 
 def client_of(name: str, folder: Path, pages: WordPages, days_on: int = 0) -> TestClient:
-    """The learner on the morning after their history ends, or so many days later. Each client has
-    its own copy: an earlier one may still hold its database open, and Windows won't replace it."""
+    """The learner on the morning after their history ends, or so many days later."""
+    return client_on(users_of(name, folder), pages, days_on)
+
+
+def users_of(name: str, folder: Path) -> Path:
+    """A copy of the learner's database for one test: an earlier client may still hold its own
+    open, and Windows won't replace it."""
     history = folder / f"{name}.sqlite"
     if not history.exists():
         learner_database(name, FIXTURE, folder, NOW)
     users = Path(mkdtemp(dir=folder)) / "users.sqlite"
     users.write_bytes(history.read_bytes())
+    return users
 
+
+def client_on(users: Path, pages: WordPages, days_on: int = 0) -> TestClient:
     now = NOW + timedelta(days=days_on)
     app = create_app(users, FIXTURE, clock=lambda: now, questions=None, word_pages=pages)
     client = TestClient(app)

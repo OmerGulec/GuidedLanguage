@@ -1,10 +1,12 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-import type { Reading } from '../src/api/client';
+import type { DayList, Reading, Today } from '../src/api/client';
 import { QUESTIONS } from '../src/features/study/wording';
-import { loading, openedOn, Walk, ZONE } from './walk';
+import { loading, openedOn, stepOf, Walk, ZONE } from './walk';
 
 const REVIEWS_WALKED = 8;
+// Cards of the list beside the day that a phone shows under it.
+const SHOWN_UNDER = 3;
 // More reviews than come before the first word to be typed.
 const MOST_BEFORE_TYPING = 60;
 // More sentences than a first day's reading holds, at three words or more each.
@@ -87,7 +89,7 @@ test('lessons: grammar brought along is taught, then asked, before its reviews',
 }, info) => {
 	const walk = await Walk.start(browser, 'importer', info.outputPath('video'));
 	const phone = walk.phone;
-	const step = (name: string) => phone.getByRole('listitem').filter({ hasText: name });
+	const step = (name: string) => stepOf(phone, name);
 	const heading = () => phone.locator('main [lang=ja]').first().innerText();
 	await walk.shot('1-today');
 	await expect(step('Lessons')).toContainText(`${LESSONS_A_DAY} lessons`);
@@ -116,12 +118,12 @@ test('lessons: grammar brought along is taught, then asked, before its reviews',
 	}
 	expect(await walk.screen()).toBe('done');
 	await walk.press('Continue');
-	await expect(step('Lessons')).toContainText('Done');
+	await expect(step('Lessons')).toContainText(`${LESSONS_A_DAY} read`);
 	await walk.shot('5-today-after');
 
 	// New opens with every review left.
 	expect(await step('Reviews').innerText()).toBe(reviews);
-	await loading(phone, () => step('New').getByRole('link').click());
+	await loading(phone, () => step('New').getByRole('link', { name: 'New' }).click());
 	expect(await walk.lines()).toContain('New word');
 	await walk.shot('6-new-before-reviews');
 	await walk.end();
@@ -250,11 +252,75 @@ test('reviews: practice only, each card asking its question in words', async ({
 		if (lines.includes(QUESTIONS.word)) await walk.expectNoReadingOverTheWord();
 		if (n === 0) await walk.shot('3-card-answer');
 		await walk.mark(n !== 2);
-		if (n === 4) await walk.phone.getByRole('button', { name: 'Undo' }).click();
+		if (n === 4) {
+			await loading(walk.phone, () => walk.phone.getByRole('button', { name: 'Undo' }).click());
+		}
 	}
 
 	await walk.phone.getByRole('link', { name: 'Today' }).first().click();
 	await walk.shot('4-today-after');
+	await walk.end();
+});
+
+test('today: each number opens its list, covered until answered, and Back finds its place', async ({
+	browser
+}, info) => {
+	const walk = await Walk.start(browser, 'three-months', info.outputPath('video'));
+	const { phone, desktop } = walk;
+	const api = async <T>(path: string): Promise<T> =>
+		(await (await phone.request.get(new URL(path, walk.base).href)).json()) as T;
+	const cards = (page: Page) => page.locator('main ul > li');
+	// The day is still there behind a list, so going back to it asks the server for nothing.
+	const backToTheDay = async (): Promise<void> => {
+		await phone.getByRole('button', { name: 'Back' }).click();
+		await expect(phone.getByRole('heading', { name: 'Today', exact: true })).toBeVisible();
+	};
+	const day = await api<Today>('/api/today');
+	await walk.shot('today-1');
+
+	// A phone shows the first few of the list a laptop has beside the day.
+	await expect(cards(phone)).toHaveCount(SHOWN_UNDER);
+	await expect(cards(desktop)).toHaveCount(day.new);
+	await expect(stepOf(phone, 'Reading').getByRole('link')).toHaveCount(1);
+
+	// What is still to come in the reviews says the word alone, and opens nothing.
+	await loading(phone, () => stepOf(phone, 'Reviews').getByRole('link', { name: 'cards' }).click());
+	const coming = await api<DayList>('/api/today/list?show=reviews');
+	const named = coming.groups.flatMap((group) => group.cards);
+	await expect(phone.getByText(`${day.reviews} to come`)).toBeVisible();
+	await expect(cards(phone)).toHaveCount(named.length);
+	await expect(cards(phone).getByRole('link')).toHaveCount(0);
+	await walk.expectPlainWords();
+	await walk.shot('today-2-reviews');
+	await walk.open('/');
+
+	// Once missed, it is in a list of its own, which says why, and its card opens its page.
+	await loading(phone, () => stepOf(phone, 'Reviews').getByRole('link', { name: 'Reviews' }).click());
+	await walk.turn(false);
+	await walk.mark(false);
+	await walk.open('/');
+	const reviewed = stepOf(phone, 'Reviews');
+	await expect(reviewed).toContainText('1 missed so far.');
+	await expect(phone.getByRole('row', { name: 'back today' })).toBeVisible();
+	await loading(phone, () => reviewed.getByRole('link', { name: '1', exact: true }).click());
+	await expect(phone.getByText('1 of 1')).toBeVisible();
+	await expect(cards(phone)).toHaveCount(1);
+	await walk.shot('today-3-missed');
+	await loading(phone, () => cards(phone).getByRole('link').click());
+	await walk.press('Back');
+	await expect(phone.getByRole('heading', { name: 'Missed today' })).toBeVisible();
+	await backToTheDay();
+
+	// Back finds a long list where it was left, and the day where the number was pressed.
+	const scrolled = () => phone.locator('main').evaluate((main) => main.scrollTop);
+	const known = phone.getByRole('row', { name: 'Known' }).getByRole('link').first();
+	await loading(phone, () => known.click());
+	await cards(phone).last().scrollIntoViewIfNeeded();
+	const left = await scrolled();
+	expect(left).toBeGreaterThan(0);
+	await loading(phone, () => cards(phone).last().getByRole('link').click());
+	await walk.press('Back');
+	await expect.poll(scrolled).toBe(left);
 	await walk.end();
 });
 
@@ -642,7 +708,7 @@ test('you: how Japanese is shown, the day\'s amounts, then signing out', async (
 	await saving(() => phone.getByRole('button', { name: `Use this device's, ${ZONE}` }).click());
 	await expect(phone.getByText(ZONE, { exact: true })).toBeVisible();
 	await walk.open('/');
-	await expect(phone.getByRole('listitem').filter({ hasText: 'New' })).toContainText('3 items');
+	await expect(stepOf(phone, 'New')).toContainText('3 items');
 	await walk.shot('you-5-today');
 
 	// Signing out ends the session for good.

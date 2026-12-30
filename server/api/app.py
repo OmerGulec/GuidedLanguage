@@ -50,7 +50,7 @@ def create_app(
     app.include_router(events.routes(server, signed_in))
     app.include_router(settings.routes(server, signed_in))
     app.include_router(study.routes(server, library, signed_in))
-    app.include_router(today.routes(server, library, signed_in))
+    app.include_router(today.routes(server, library, listed, signed_in))
     app.include_router(reader.routes(server, library, signed_in, asked))
     app.include_router(typed.routes(library, listed.lookup, signed_in))
     app.include_router(dictionary.routes(server, library, listed, signed_in))

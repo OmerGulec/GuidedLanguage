@@ -2,9 +2,9 @@
 	import { snapshot } from '$app/navigation';
 	import { onMount } from 'svelte';
 
+	import { answered } from '../../api/answered';
 	import { dictionary, search, type Found, type Overview } from '../../api/client';
-	import { answered } from './answered';
-	import { keptPlace } from './kept.svelte';
+	import { keptPlace } from '../../ui/kept.svelte';
 	import Menu from './Menu.svelte';
 
 	/** The list open beside it, where there is one. */

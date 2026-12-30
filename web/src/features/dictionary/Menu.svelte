@@ -61,6 +61,7 @@
 						...MET.map((standing) => ({
 							name: MARK_NAMES[standing],
 							standing,
+							part: true,
 							counts: counts(standing)
 						}))
 					],

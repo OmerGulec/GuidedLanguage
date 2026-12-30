@@ -1,8 +1,8 @@
 <script lang="ts">
+	import { answered } from '../../api/answered';
 	import { wordList, type Show, type WordList } from '../../api/client';
 	import { back } from '../../ui/back';
-	import { answered } from './answered';
-	import { KeptFolds, keptPlace } from './kept.svelte';
+	import { KeptFolds, keptPlace } from '../../ui/kept.svelte';
 	import Words from './Words.svelte';
 
 	let { show }: { show: Show } = $props();

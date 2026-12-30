@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { answered } from '../../api/answered';
 	import {
 		grammarList,
 		type GrammarList,
@@ -7,9 +8,8 @@
 	} from '../../api/client';
 	import { back } from '../../ui/back';
 	import { phone } from '../../ui/narrow';
-	import { answered } from './answered';
 	import Course from './Course.svelte';
-	import { KeptFolds, keptPlace } from './kept.svelte';
+	import { KeptFolds, keptPlace } from '../../ui/kept.svelte';
 
 	interface Props {
 		show: Show;

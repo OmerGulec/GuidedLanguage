@@ -4,6 +4,12 @@ import type { components } from './schema';
 
 type Schemas = components['schemas'];
 export type Today = Schemas['Today'];
+export type DayList = Schemas['DayList'];
+export type DayCard = DayList['groups'][number]['cards'][number];
+export type DayPart = DayList['groups'][number]['name'];
+/** The list behind a number of Today. */
+export type DayShow = DayList['show'];
+export type Miss = Schemas['Miss'];
 export type Next = Schemas['Next'];
 export type Reading = Schemas['Reading'];
 export type TextOffer = Schemas['TextOffer'];
@@ -77,6 +83,14 @@ export function today(): Promise<Today | SignedOut> {
 	return read<Today>('/api/today');
 }
 
+/** The list behind a number of Today, or the words or the grammar of it alone. */
+export function dayList(
+	show: DayShow,
+	of: 'words' | 'grammar' | null
+): Promise<DayList | SignedOut> {
+	return read<DayList>(`/api/today/list?show=${show}${of === null ? '' : `&of=${of}`}`);
+}
+
 export function nextStep(part: Part): Promise<Next | SignedOut> {
 	return read<Next>(`/api/study/next?part=${part}`);
 }
@@ -92,6 +106,11 @@ export async function judge(word: string, typed: string): Promise<Judged | Signe
 
 export function nextReading(): Promise<Reading | SignedOut> {
 	return read<Reading>('/api/reader/next');
+}
+
+/** How the next reading starts. */
+export function readingStart(): Promise<Schemas['Start'] | SignedOut> {
+	return read<Schemas['Start']>('/api/reader/start');
 }
 
 export function dictionary(): Promise<Overview | SignedOut> {

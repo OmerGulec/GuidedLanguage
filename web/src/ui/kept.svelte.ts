@@ -1,6 +1,6 @@
 import { snapshot } from '$app/navigation';
 
-import { scrollDownTo, scrolled } from '../../ui/scrolling';
+import { scrollDownTo, scrolled } from './scrolling';
 
 /** Keeps where a screen was left, so that Back returns to the same place in it. What it shows comes
  * from the server after it opens, and only once that is `shown` is there anything to scroll. */

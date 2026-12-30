@@ -1,6 +1,6 @@
 import { goto } from '$app/navigation';
 
-import { SIGNED_OUT, type SignedOut } from '../../api/client';
+import { SIGNED_OUT, type SignedOut } from './client';
 
 /** What the server answers; undefined once the learner is on the way to sign in. */
 export async function answered<T>(request: Promise<T | SignedOut>): Promise<T | undefined> {

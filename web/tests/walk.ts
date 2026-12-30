@@ -65,9 +65,11 @@ export class Walk {
 	) {}
 
 	static async start(browser: Browser, learner: Learner, videos: string): Promise<Walk> {
+		// Only Playwright's own browsers come with what a recording takes.
+		const own = process.env['BROWSER_CHANNEL'] === undefined;
 		const phone = await browser.newContext({
 			...PHONE,
-			recordVideo: { dir: videos, size: PHONE.viewport }
+			...(own ? { recordVideo: { dir: videos, size: PHONE.viewport } } : {})
 		});
 		const desktop = await browser.newContext(DESKTOP);
 		for (const context of [phone, desktop]) await prepare(context);
@@ -145,8 +147,8 @@ export class Walk {
 
 	async screen(page: Page = this.phone): Promise<Screen> {
 		const keys = await page.getByRole('button').allInnerTexts();
-		if (keys.some((key) => key.startsWith('Show') || key.startsWith('Check'))) return 'card';
-		if (keys.some((key) => key.startsWith('Pass'))) return 'answer';
+		if (keys.some((key) => /^(Show|Check)\b/.test(key))) return 'card';
+		if (keys.some((key) => /^Pass\b/.test(key))) return 'answer';
 		if ((await page.getByRole('status').count()) > 0) return 'answer';
 		const text = await page.locator('main').innerText();
 		return Object.values(DONE).some((done) => text.includes(done)) ? 'done' : 'page';
@@ -169,7 +171,8 @@ export class Walk {
 	/** Presses a key on the phone and waits for the next screen it asks the server for. */
 	async press(name: string): Promise<void> {
 		await this.phone.waitForTimeout(LOOK);
-		const key = this.phone.getByRole('button', { name }).first();
+		// What another button says of itself may have the name inside it.
+		const key = this.phone.getByRole('button', { name: new RegExp(`^${name}`) }).first();
 		await loading(this.phone, () => key.click());
 	}
 
@@ -250,6 +253,12 @@ async function prepare(context: BrowserContext): Promise<void> {
 		await context.route('**/japanese-font', (route) => route.fulfill({ path: font }));
 		await context.addInitScript(JAPANESE_FONT);
 	}
+}
+
+/** One of the day's steps on Today. */
+export function stepOf(page: Page, name: string): Locator {
+	const steps = page.getByRole('list', { name: "The day's work" });
+	return steps.getByRole('listitem').filter({ hasText: name });
 }
 
 /** Whether the screen opened on an element: as near its top as the page lets it come. */

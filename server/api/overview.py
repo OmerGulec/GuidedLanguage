@@ -16,9 +16,9 @@ import console
 from api.app import now, serving
 from api.first_tries import read_at_first_sight, typed_at_first_try
 from api.library import Library, grammar_view, text_view, word_view
-from api.study import GOAL, Day, item_of, planned, sequence
-from api.today import today_of
+from api.study import GOAL, Day, planned
 from api.word_pages import read_word_pages
+from api.work import Work
 from core.plan import Situation
 from core.reading import lines_read
 from core.state import asked, due_on
@@ -68,16 +68,14 @@ def word_share(stretch: Stretch, day: Day, library: Library) -> tuple[float, flo
 
 
 def show_today(day: Day, library: Library) -> None:
-    today = today_of(day, library)
-    state = day.state
+    work, state = Work(day), day.state
     due = asked(due_on(day.study_day, state, library.ranking.gaps, day.settings), GOAL)
-    first = dict.fromkeys(item_of(step, library) for step in sequence("new", day, library))
-    print(f"study day {today.day}: {due} cards due")
+    print(f"study day {day.study_day}: {due} cards due")
     print(
-        f"Today asks {today.lessons} lessons, {today.reviews} reviews, {today.new} new items,"
-        f" {today.reading} words read"
+        f"Today asks {len(work.lessons)} lessons, {len(work.reviews)} reviews, {len(work.new)} new"
+        f" items, {work.reading} words read"
     )
-    names = [label(library, item, day) for item in list(first)[:FIRST_NEW_SHOWN]]
+    names = [label(library, item, day) for item in list(work.new)[:FIRST_NEW_SHOWN]]
     print("first new: " + ", ".join(names))
 
     pack = library.pack

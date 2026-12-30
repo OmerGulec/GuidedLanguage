@@ -9,7 +9,7 @@
 		 * and on a phone a sheet over the keys while it shows anything. */
 		aside?: Snippet | undefined;
 		/** The screen's keys: after the content, and on a phone held at the bottom. */
-		actions?: Snippet;
+		actions?: Snippet | undefined;
 		/** Said first, with the keys beside it on a wide screen, where long content would otherwise
 		 * push them out of sight. */
 		heading?: Snippet | undefined;

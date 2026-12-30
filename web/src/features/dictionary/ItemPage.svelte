@@ -1,15 +1,15 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
+	import { answered } from '../../api/answered';
 	import { dictionaryItem, NOT_TOLD, recordAll, type Item, type Payload } from '../../api/client';
 	import { back } from '../../ui/back';
 	import Band from '../../ui/Band.svelte';
 	import Content from '../../ui/Content.svelte';
 	import Key from '../../ui/Key.svelte';
 	import Text from '../../ui/Text.svelte';
-	import { answered } from './answered';
 	import ItemScreen from './Item.svelte';
-	import { keptPlace } from './kept.svelte';
+	import { keptPlace } from '../../ui/kept.svelte';
 
 	interface Props {
 		id: string;

@@ -18,8 +18,8 @@ from api.standing import Standing, Standings, WhatNext
 from api.study import GOAL, Day, Example, planned, shown_examples
 from core.candidates import offered_item, offers
 from core.cards import FIRST_RUNGS, Card
-from core.days import next_boundary, study_day
-from core.plan import Plan, Situation, plan
+from core.days import study_day
+from core.plan import Plan, Situation
 
 # The parts words are listed in: from one place among the most common to another, then the words
 # past the course's last.
@@ -261,11 +261,7 @@ def next_words(day: Day, library: Library) -> list[str]:
         first = [card.items[0] for card in cards if card.rung in FIRST_RUNGS]
         return [item for item in first if item not in library.pack.grammar]
 
-    tomorrow = next_boundary(day.now, day.settings)
-    pack, ranking = library.pack, library.ranking
-    return words(day.plan) or words(
-        plan(day.state, pack, ranking, GOAL, SITUATION, day.settings, tomorrow)
-    )
+    return words(day.plan) or words(day.tomorrow().plan)
 
 
 def _next_lessons(shelf: Shelf) -> list[str]:

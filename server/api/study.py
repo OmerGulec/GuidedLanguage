@@ -12,8 +12,9 @@ member that every handler must take.
 
 import re
 from collections.abc import Callable, Sequence, Set
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime
+from functools import cached_property
 from typing import Annotated, Literal
 
 import numpy as np
@@ -21,6 +22,7 @@ from fastapi import APIRouter, Depends
 from numpy.typing import NDArray
 from pydantic import BaseModel, Field
 
+from api.learners import Morning
 from api.library import (
     GrammarView,
     Library,
@@ -163,18 +165,29 @@ def routes(server: Server, library: Library, signed_in: Callable[..., int]) -> A
     return router
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True)
 class Day:
     """A learner's plan now, with what it was made from."""
 
     plan: Plan
     state: State
     settings: Settings
+    situation: Situation
     now: datetime
     study_day: date
-    # Values and unknowns for reading, at the next study-day boundary (013).
-    values: Values
-    unknown: NDArray[np.float64]
+    morning: Morning
+    library: Library
+
+    @cached_property
+    def values(self) -> Values:
+        """For reading, at the next study-day boundary, as the unknowns are (013)."""
+        pack, spellings = self.library.pack, self.library.ranking.spellings
+        at = next_boundary(self.now, self.settings)
+        return values(self.state, pack, spellings, self.settings, at, "reading")
+
+    @cached_property
+    def unknown(self) -> NDArray[np.float64]:
+        return unknowns(self.values.counted, self.library.pack)
 
     @property
     def reading(self) -> NDArray[np.float64]:
@@ -192,21 +205,56 @@ class Day:
         return self.first_asked_today(card) and not by_lesson
 
     def first_asked_today(self, card: str) -> bool:
-        held = self.state.cards.get(card)
-        new = Card.parse(card).rung in NEW_RUNGS and card not in self.state.begun_by_miss
-        return new and held is not None and held.learned == self.study_day
+        held, parsed = self.state.cards.get(card), Card.parse(card)
+        new = parsed.rung in NEW_RUNGS and card not in self.state.begun_by_miss
+        first_today = held is not None and held.learned == self.study_day
+        return new and first_today and not self._checks_mark(parsed)
+
+    def _checks_mark(self, card: Card) -> bool:
+        """Whether a card's first answer checked what the learner had marked known, which makes it a
+        review and not a new item's (014). One that failed withdrew the mark."""
+        if card.rung not in FIRST_RUNGS or begun_by_lesson(card, self.state):
+            return False
+        marks, withdrawn = self.state.marks, self.state.withdrawn
+        return any(
+            withdrawn.get(item) == self.study_day
+            or (item in marks and marks[item].status == "known")
+            for item in card.items
+        )
+
+    @cached_property
+    def may_ask(self) -> Sequence[str]:
+        """The cards the reviews may still ask today, those past the day's limit too that may move
+        in: an answer lets its item's other cards wait, and the next in line takes the place."""
+        limit = self.settings.review_cap + len(self.plan.reviews)
+        further = replace(self.settings, review_cap=limit)
+        return _plan(self.state, self.library, self.situation, further, self.now).reviews
+
+    def tomorrow(self) -> Day:
+        """The next study day as it begins, if nothing more is done on this one."""
+        begins = next_boundary(self.now, self.settings)
+        return replace(
+            self,
+            plan=_plan(self.state, self.library, self.situation, self.settings, begins),
+            now=begins,
+            study_day=study_day(begins, self.settings),
+            morning=Morning(self.state, ()),
+        )
 
 
 def planned(server: Server, library: Library, account: int, situation: Situation) -> Day:
     settings = core_settings(learner_settings(server, account))
-    state = server.learners.state(account, settings)
+    kept = server.learners.kept(account, settings)
     now = server.clock()
-    pack, spellings = library.pack, library.ranking.spellings
-    reading = values(state, pack, spellings, settings, next_boundary(now, settings), "reading")
-    unknown = unknowns(reading.counted, pack)
-    today = plan(state, library.pack, library.ranking, GOAL, situation, settings, now)
+    today = _plan(kept.state, library, situation, settings, now)
     day = study_day(now, settings)
-    return Day(today, state, settings, now, day, reading, unknown)
+    return Day(today, kept.state, settings, situation, now, day, kept.morning(day), library)
+
+
+def _plan(
+    state: State, library: Library, situation: Situation, settings: Settings, now: datetime
+) -> Plan:
+    return plan(state, library.pack, library.ranking, GOAL, situation, settings, now)
 
 
 @dataclass(frozen=True, slots=True)

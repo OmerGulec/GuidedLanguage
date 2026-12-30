@@ -62,6 +62,8 @@
 	--type-word: 7.3rem;
 	/* A kanji beside what it means. */
 	--type-kanji: 2.4rem;
+	/* A row of ○ and ×, one for each answer. */
+	--type-answers: 0.8rem;
 	/* Readings over kanji, against the text they are printed over. */
 	--type-ruby: 0.5em;
 	--tracking-label: 0.05em;
