@@ -1,6 +1,6 @@
 # Today, and adding words
 
-Status: agreed by the owner on 30 December 2026. "Today" was built that day (As built, below); "Adding a word" is not built yet. Drawn first in `docs/brainstorm/2026-12-28/today/`, and looked over by one fresh reader (`review.md` there).
+Status: agreed by the owner on 30 December 2026. Both halves were built that day (As built, below). Drawn first in `docs/brainstorm/2026-12-28/today/`, and looked over by one fresh reader (`review.md` there).
 
 **Why.** The owner, 28 December: "the Today page we have is very barebones. we can do more probably"; of Renshuu, "you can click those green numbers to see a list. and i like how the cards look"; and "what about words that are not in the 6k? like if the user wants to mine words. how do we handle that?"
 
@@ -63,6 +63,25 @@ Today, 30 December 2026. No change to `core/`, no new dependency, no new pack, n
 - **Not done:** when words marked known are missed, their pages take the day's new places (009), and New then says "None today" without saying why.
 - **Tests:** `tests/test_today.py`, on simulated learners, and a scene in the walkthrough (`today`). The sentences on the screens have no test of their own.
 
+### Adding a word
+
+30 December 2026. Four changes to `core/`, as named above, and one kind of event more, `Unchosen`: a server from before can't read it, so go back to one only with a copy of the database from before. What the owner's database held gives the same screens as before, compared on a copy for that day and 1, 30 and 200 days on.
+
+- **A pasted sentence** is taken apart by `Lookup.in_sentence`. It says what in it is in no dictionary, and a katakana name is one such thing, not the words it happens to hold (ガン and ダル). Seven sentences like those of games came apart as they should. Against the library's own labels, on 2,000 sentences: 2% of the words listed are not the library's word there, and 7% of the sentences have one. What comes apart whole, 勉強した or 古い廃墟, is told as before, with its grammar; nothing half typed is a sentence.
+- **Two words written alike** (辛い, からい and つらい) are both listed, for the learner to say which.
+- **The sentence travels in the address** of the word's page (`?sentence=`), so that a reload and Back keep it. It is sent to the server only once the learner presses Learn this.
+- **The spelling:** a word is learned as the sentence spells it, else as the page shows it.
+- **Until a meaning is picked,** all of them stand alike under "One of these". On a list, a word of each.
+- **A right reading** is any the dictionary gives the word, to the kana. `tanni` is たんい too, since a Japanese keyboard takes it so; たに for it is "nearly", and gets the other try.
+- **A word taken back** does not come by itself the same day, though it may be among the most common; it comes in its turn after that.
+- **The meaning picked is kept in the dictionary's words,** not by its number, so that a newer dictionary can't change it silently: put otherwise there, it is to be picked again.
+- **The server no longer prints the address of each request,** since a sentence looked up is in it. The browser's own history has it, as it has any search.
+- **What is told of a word later** (its meaning, where it is from) is told by the same event, whole.
+- **Words chosen in the Library** are words added too, with the line they were chosen from shown when they are met, as before.
+- **`uv run python -m api.added_words`** lists the words added that have no page, with their spelling, reading and meaning, for whoever writes the next ones. No sentence, no source and no email is in it.
+- **Not done:** a second sentence for a word already added; a word typed into the learner's own sentence before it is away for long, which needs a gap question (013), so it is away for as long as its memory lasts.
+- **Tests:** `tests/test_adding.py`, on a pack with words the library lacks; those of the choice in `test_state.py` and `test_plan.py`; a scene in the walkthrough (`adding a word`).
+
 ## Left out
 
 - **A list for Reading.** 191 words are not 191 things. The text is picked once the reviews are done, since they change what can be read, so in the morning there is nothing true to show.
@@ -77,6 +96,5 @@ Today, 30 December 2026. No change to `core/`, no new dependency, no new pack, n
 
 ## Not known
 
-- How well a pasted sentence comes apart: the analyser was not run on any for this.
 - Getting a word off a console's screen, where nothing can be copied: a phone's camera can copy text from a picture, which can then be pasted. Not tried.
 - How often a page can say why a pick was wrong: of 4,823, 1,212 tell the word from another, and 574 of the 12,047 wrong words in gap questions have a reason.

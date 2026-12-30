@@ -15,19 +15,20 @@ Each event has an id made by the client (duplicates are ignored), a server seque
 | LookedUp(item, passage, surface, context, spelling) | Tapped in the reader, in the spelling the dictionary lists for it there; none for one that writes the sound. |
 | Read(passage, text, modality, seconds) | Read a passage in a text (none for a sentence read alone, as Tatoeba's), so that a sentence in thousands of texts (はい) marks only the one it was read in; and how long it was on screen, the clock stopped while the window is hidden or out of focus. Kept for study; the plan never uses it. |
 | Skipped(text, reason) | Skip this chat, or This reads wrong; either way the text is not offered again. |
-| Chosen(item, passage) | Learn this, on a word not met yet (009). |
+| Chosen(item, passage, spelling, sentence, meaning, source) | Learn this, on a word not met yet (009): the line of ours it was looked up in, if any; the spelling it was met in; and what the learner told of it, their own sentence, which of the dictionary's meanings it had there and where it is from. Told again of the same word, it says all that now holds, and keeps the word's place (30 December 2026, by the owner). |
+| Unchosen(item) | Don't learn this, on a word chosen and not asked yet: it leaves the word as if it had never been chosen, nor its page seen. |
 | Exercised(passage, kind, passed, answer) | Dictation or a passage question. |
 | Missed(item, passage, surface, context, spelling) | "I didn't get this word here." |
 | Marked(item, status, reason, spelling) | Known, ignored or unknown; by hand, placement or import, or in Lessons in place of reading the lesson (014). |
 | Retracted(event) | Undo. |
 
-LookedUp, Missed and Marked say which spelling they are of; a spelling that is not told, in older events and in marks made outside a text, is kept apart from kana: such a miss or look-up is of every first card of the item, such a mark of the word's most common spelling.
+LookedUp, Missed, Marked and Chosen say which spelling they are of; a spelling that is not told, in older events and in marks made outside a text, is kept apart from kana: such a miss or look-up is of every first card of the item, such a mark of the word's most common spelling.
 
 An import emits Introduced and Reviewed events for the cards it maps; reviews of cards outside the current goals are kept but unused. Settings, accounts and corrections to the shared pipeline are plain rows, not events.
 
 ## Settings
 
-One versioned input: scheduler (FSRS via py-fsrs) parameters and version, retention target (default 0.9), time zone, study-day start, and the named settings: new budget, grammar cap, lessons per day, kanji cap, review cap, reading words per day by words known, the step reading grows and shrinks by, due cards that halve reading, words chosen per day, effort per item kind, source cap, spacing between cards of one item, other spellings per day, the stability of a word well known, which readings are printed, the longest interval before a word was typed and ever, words typed per day, the days a word waits to be typed, lapses before suspension, starting memory and spread for marked items, the doubtful period. Defaults live in one settings file. Derivation applies the current settings to the whole history, so changing them is deliberate. Randomness is seeded. Elapsed time is measured between instants.
+One versioned input: scheduler (FSRS via py-fsrs) parameters and version, retention target (default 0.9), time zone, study-day start, and the named settings: new budget, grammar cap, lessons per day, kanji cap, review cap, reading words per day by words known, the step reading grows and shrinks by, due cards that halve reading, words chosen per day (the learner's to set in You), effort per item kind, source cap, spacing between cards of one item, other spellings per day, the stability of a word well known, which readings are printed, the longest interval before a word was typed and ever, words typed per day, the days a word waits to be typed, lapses before suspension, starting memory and spread for marked items, the doubtful period. Defaults live in one settings file. Derivation applies the current settings to the whole history, so changing them is deliberate. Randomness is seeded. Elapsed time is measured between instants.
 
 ## Memory
 

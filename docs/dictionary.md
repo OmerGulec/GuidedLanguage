@@ -14,6 +14,7 @@ Status: built on 27 December 2026, on the owner's yes that day ("If you want to 
    - Japanese: a word or a form written or read exactly so; then what an inflected word is made of (手伝ってもらった is 手伝う, てもらう and た); then the words it is part of, such as those with one kanji. Where a form comes apart, the three are told from each other: した is a word read so (下), is made of する and た, and is part of 明日. Where kana fits more than one word, all of them stand together as what it is one of: かって is a form of 買う, 飼う or 勝つ. Nothing is said to come apart that does so only by chance (がくせい into 額 and せい), or that holds something not listed, such as a name.
    - Latin letters: English that is a word's whole meaning, on its page or in the dictionary, or a grammar point's name; then the reading they spell (`taberu`); then English that is part of a meaning.
    - At most 30 words and 30 grammar points show at once, and how many more there are.
+   - A whole sentence, pasted: its words in the order they stand, each once and as it is spelled there, and what in it is in no dictionary (30 December 2026, `docs/today.md`). A word opened from there brings the sentence along.
 6. **An item's page:** the word's page or the lesson as Today shows them, what the learner's answers were and what comes next in two or three sentences, and real sentences. A lesson adds what it builds on, what it leads to, and the other uses of its form that were met, with how many are to come (006).
 
 On a laptop the front stays on the left with the open list beside it. On a phone each list has the way back above its title and a key to the marks. An item's page takes the whole screen; Back returns to the same place in the list, with the same parts open. Closing a part moves nothing else on the screen.
@@ -44,7 +45,8 @@ The value is that of the end of the study day, as the day's reviews count it, so
 ## What a page offers
 
 - **Opening it changes nothing.** It is no lookup, or an evening's browsing would fill the next day's reviews. A lesson read here still comes in its turn, with its question after it.
-- **A word not met:** what the reader offers, by the same rule (`Unmet`): Learn this where it can be taught and fewer than twenty wait, and I know this.
+- **A word not met:** what the reader offers, by the same rule (`Unmet`): Learn this, for any word with a meaning, and I know this.
+- **A word the learner chose** (30 December 2026, `docs/today.md`): when it comes, Don't learn this until its first question is answered, their sentence, which of the dictionary's meanings it had there, and where it is from.
 - **Grammar not met:** nothing but the lesson. I know this, which v1 has here, is how 25 points were ticked before their lessons were ever seen, and a learner would press it to say "I have read it".
 - **Each button says what it does,** in a line under its name (the owner, 28 December: "it would be nice to have a explanation of what the buttons do"), always there, since a phone has nothing to hover with. They stand under how the item stands, not in the bar at the bottom, which two of them with their lines would fill on a phone.
 - **I forgot this,** on what stands as Known and is not due: a failed answer to its card, with no sentence. It comes back in Reviews that day; a word known only by a mark loses the mark and is taught again (014). Tried on the test pack. Nothing else needs it, since it is in the reviews already.

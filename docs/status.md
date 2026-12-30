@@ -5,10 +5,12 @@ Where things stand, for whoever picks up the work next. Decisions are in `docs/d
 **27 December 2026. Start here.** Everything is on GitHub's `main`, by the owner's word: pull before going on from the stick. No long run is going.
 
 **30 December 2026: the new Today is built** (`docs/today.md`, As built; 005; agreed by the owner that day, with the changes that page names in 004, 005, 009 and 013). Every number opens its list as cards; what the reviews may still ask today shows the word alone; what was missed says what was picked instead; Known and Fading stand under the steps, and the day ends with what tomorrow brings. No `core/` change, no new pack. It opens faster than before on the owner's history (0.28 s against 0.46).
-- **To see it,** the web app must be built and the server started again. Ctrl+C in the server's window, then:
+- **To see it,** the web app must be built and the server started again. Ctrl+C in the server's window, then this, which copies the history first:
 
 ```powershell
 $env:Path = "F:\Tools\Node;F:\Tools\Git\cmd;F:\Tools\uv;$env:Path"; $env:PYTHONUTF8 = '1'; $env:npm_config_cache = 'F:\Projects\_npm-cache'
+$data = 'F:\Projects\GuidedLanguage\data'
+Copy-Item "$data\users.sqlite" "$data\users-$(Get-Date -Format yyyy-MM-dd-HHmm).sqlite"
 Set-Location F:\Projects\GuidedLanguage\web
 npm.cmd run build
 if ($LASTEXITCODE) { 'The web app was not built: this is the app as it was.' }
@@ -16,8 +18,9 @@ Set-Location F:\Projects\GuidedLanguage\server
 uv run python -m api --localhost
 ```
 
-- **Next: adding any word,** the second half of `docs/today.md`, which is agreed and not begun. It takes four changes to `core/` (What it takes, there) and must read what the owner's database already holds as before: try it on a copy.
-- **The walkthrough ran on the stick for the first time,** in the Edge that Windows has (Running, below): the new scene and those of the first days, Lessons, the Dictionary, Reviews and You pass, on the test pack. Not run: `typing`, the Library's and `learn this`, for which the test pack holds too little. Three faults in the scenes' own helpers are mended, and one in the Dictionary (`docs/dictionary.md`, Closing a part).
+- **Any word can be added too,** the second half of that page, built the same day (004, 009, 013). The Dictionary's search takes a pasted sentence apart, any word with a meaning can be learned from there or from the Library, with the learner's own sentence, and one without a page is asked by typing how it is read. On a copy, the owner's history gives the same screens as before. A server from before 30 December can't read a word taken back, so go back to one only with a copy of the database from before.
+- **To watch in use:** whether typing a reading is a chore, and how often a right one is refused. The words added and not written are listed by `uv run python -m api.added_words`, for the next run of pages (`docs/words.md`).
+- **The walkthrough ran on the stick for the first time,** in the Edge that Windows has (Running, below): the two new scenes (`today`, `adding a word`) and those of the first days, Lessons, the Dictionary, Reviews and You pass, on the test pack. Not run: `typing`, the Library's and `learn this`, for which the test pack holds too little. Three faults in the scenes' own helpers are mended, and one in the Dictionary (`docs/dictionary.md`, Closing a part).
 
 **29 December 2026: one update brings the stick everything that waits,** and one build of the pack does for all of it: the mended readings, the 71 N3 lessons and the 82 of N2 and N1, the English of the chosen texts, the words filed anew, the two changes to the Dictionary and the other spellings of known words. In PowerShell on the laptop, about 25 minutes; it asks for the email they sign in to the app with, then needs nobody:
 
