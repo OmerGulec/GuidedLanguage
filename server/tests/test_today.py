@@ -377,6 +377,23 @@ def test_the_first_answer_to_a_word_marked_known_is_a_review(
     assert (day.reviewed, day.missed.reviews, day.met) == (1, 1, 0)
 
 
+def test_new_says_when_what_was_missed_has_its_places(folder: Path, pages: WordPages) -> None:
+    client = client_of("importer", folder, pages, days_on=200)
+    places, missed = today(client).new, 0
+    for n in range(2 * places):
+        step = next_step(client, "reviews")
+        assert not isinstance(step, DoneStep)
+        asked = isinstance(step, CardStep)
+        said = answer(step, passed=not asked)
+        record(client, said, last=NOW + timedelta(days=200, seconds=n - 60))
+        missed += asked
+        # A word missed has one place, before its page comes up again as after.
+        day = today(client)
+        assert (day.missed.reviews, day.new) == (missed, places - missed)
+        assert day.retaught_instead == (missed == places)
+    assert missed == places
+
+
 def test_what_is_known_since_this_morning_is_told_apart_as_back_or_new(
     folder: Path, pages: WordPages
 ) -> None:

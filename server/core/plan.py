@@ -1,5 +1,5 @@
 from collections import Counter
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Collection, Iterable, Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from itertools import chain, islice
@@ -95,7 +95,7 @@ def plan(
             situation,
             settings,
             now,
-            reteaching=len(reteach),
+            reteach=reteach,
             lessons=len(lessons),
         ),
         reading=reading,
@@ -139,7 +139,7 @@ def _new(
     settings: Settings,
     now: datetime,
     *,
-    reteaching: int,
+    reteach: Collection[str],
     lessons: int,
 ) -> tuple[str, ...]:
     """New items and other spellings of known words spend the new budget; rungs that unlocked get an
@@ -158,6 +158,9 @@ def _new(
         for item, lesson in state.taught.items()
     )
     started = Counter(card.rung in NEW_RUNGS for card in learned_today)
+    # What was marked known and missed today has its place already, by that answer.
+    answered = {item for card in learned_today for item in card.items}
+    reteaching = sum(item not in answered for item in reteach)
     later_rungs = any(len(ladder(kind, goal)) > 1 for kind in LADDERS)
     allowance = {
         True: max(0, settings.new_budget - started[True] - formations_today - reteaching),

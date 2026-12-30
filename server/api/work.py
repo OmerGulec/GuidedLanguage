@@ -65,6 +65,16 @@ class Work:
         return [*self._pages("new"), *(card for card in spellings if card.rung == SPELLING)]
 
     @property
+    def retaught_instead(self) -> bool:
+        """Whether New holds nothing all day because what was missed, and is taught again, has its
+        places (009)."""
+        if self.new or self.met:
+            return False
+        withdrawn = self.day.state.withdrawn.items()
+        today = {item for item, day in withdrawn if day == self.day.study_day}
+        return len(today.union(self.day.plan.reteach)) >= self.day.settings.new_budget > 0
+
+    @property
     def reading(self) -> int:
         return self.day.plan.reading["reading"]
 

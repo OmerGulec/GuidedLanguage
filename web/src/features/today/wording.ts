@@ -143,6 +143,7 @@ export function amount(list: DayList, of: Open['of'], day: Today | null): string
 }
 
 const NONE_TODAY = 'None today';
+const RETAUGHT_INSTEAD = 'What you missed is taught again today, in place of anything new.';
 
 function step(
 	name: string,
@@ -199,7 +200,7 @@ export function stepsOf(day: Today, starts: string | null): Step[] {
 		{ ...reviews, note: missed(day.missed.reviews, day.reviews) },
 		{
 			...step('New', '/new', day.new, 'item', met, 'new'),
-			note: missed(day.missed.new, day.new)
+			note: day.retaught_instead ? [RETAUGHT_INSTEAD] : missed(day.missed.new, day.new)
 		},
 		{ ...reading, note: starts === null ? undefined : [`It starts: ${starts}`] }
 	];

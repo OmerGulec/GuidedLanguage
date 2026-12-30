@@ -143,6 +143,8 @@ class Today(BaseModel):
     reviewed: int
     met: int
     words_read: int
+    # Whether there is nothing new because what was missed is taught again in its place.
+    retaught_instead: bool
     # The cards answered in all three steps, and those missed.
     answered: int
     missed: Misses
@@ -181,6 +183,7 @@ def routes(
             reviewed=len(work.answered["reviews"]),
             met=len(work.met),
             words_read=work.words_read,
+            retaught_instead=work.retaught_instead,
             answered=sum(map(len, work.answered.values())),
             missed=Misses(**{part: len(cards) for part, cards in work.missed.items()}),
             stands=lists.stands,
