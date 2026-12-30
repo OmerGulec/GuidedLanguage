@@ -1,5 +1,5 @@
 /** A sound of a reading with its small kana, as じょ is one: what the voice rises and drops on. */
-const MORA = /.[ゃゅょぁぃぅぇぉ]?/g;
+const MORA = /.[ゃゅょぁぃぅぇぉャュョァィゥェォ]?/g;
 
 interface Said {
 	before: string;
