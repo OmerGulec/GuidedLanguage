@@ -1,8 +1,86 @@
-# Readings the analyser gives that differ from the usual modern reading.
-# lemma	analyser reading	usual reading
+# Readings the analyser gives, or that come of joining those of a word's parts, that differ from the
+# usual modern reading. A word that inflects goes in homographs.tsv, which reads all its forms.
+# Where both are alike, it is the sound over the word that would be another (捏造 でつぞう).
+# word as written, or for kana the analyser's lemma	its reading there	usual reading
 私	わたくし	わたし
+貴女	きじょ	あなた
 日本	にっぽん	にほん
-明日	あす	あした
-一昨年	いっさくねん	おととし
+富士山	ふじやま	ふじさん
 # also said ゆう, which the analyser gives behind some words, but written いう
 言う	いう	いう
+# Days and years
+明日	あす	あした
+明後日	みょうごにち	あさって
+一昨日	いっさくじつ	おととい
+一昨年	いっさくねん	おととし
+近々	きんきん	ちかぢか
+この後	このご	このあと
+# People
+兄さん	あにさん	にいさん
+兄ちゃん	あんちゃん	にいちゃん
+兄様	あにさま	にいさま
+兄さま	あにさま	にいさま
+姉さん	あねさん	ねえさん
+白髪	はくはつ	しらが
+食いしん坊	くいしんぼう	くいしんぼう
+大金持ち	おおかねもち	おおがねもち
+阿呆	あほう	あほ
+馬主	ばしゅ	うまぬし
+生者	しょうじゃ	せいじゃ
+皇女	おうじょ	こうじょ
+皇女	みこ	こうじょ
+素性	そせい	すじょう
+正気	せいき	しょうき
+私的	わたくしてき	してき
+# The body and its health
+肋骨	あばらぼね	ろっこつ
+腹痛	はらいた	ふくつう
+容態	ようたい	ようだい
+疫病	やくびょう	えきびょう
+施術	しじゅつ	せじゅつ
+嚥下	えんか	えんげ
+# Animals and food
+柴犬	しばけん	しばいぬ
+蛙	かわず	かえる
+蝙蝠	こうもり	こうもり
+鶏肉	けいにく	とりにく
+生魚	せいぎょ	なまざかな
+生魚	なまうお	なまざかな
+塩水	えんすい	しおみず
+昼飯	ちゅうはん	ひるめし
+杏仁豆腐	きょうにんどうふ	あんにんどうふ
+回転寿司	かいてんすし	かいてんずし
+# Places
+階	きざはし	かい
+山道	さんどう	やまみち
+家中	かちゅう	いえじゅう
+研究所	けんきゅうしょ	けんきゅうじょ
+教習所	きょうしゅうしょ	きょうしゅうじょ
+停留所	ていりゅうしょ	ていりゅうじょ
+喫煙所	きつえんしょ	きつえんじょ
+保健所	ほけんしょ	ほけんじょ
+甘味処	あまみどころ	かんみどころ
+甘味処	かんみしょ	かんみどころ
+修羅場	しゅらじょう	しゅらば
+# The rest
+船便	せんびん	ふなびん
+初対面	はつたいめん	しょたいめん
+転生	てんせい	てんせい
+前世	ぜんせい	ぜんせ
+生業	せいぎょう	なりわい
+口喧嘩	くちけんか	くちげんか
+和太鼓	わたいこ	わだいこ
+韓流	かんりゅう	はんりゅう
+鉄製	てつせい	てっせい
+戯言	ざれごと	たわごと
+呪詛	じゅそ	じゅそ
+捏造	ねつぞう	ねつぞう
+弔い	とむらい	とむらい
+座右	ざゆう	ざゆう
+闇夜	あんや	やみよ
+奇怪	きかい	きかい
+獰猛	ねいもう	どうもう
+洒落	しゃらく	しゃれ
+艶やか	あでやか	つややか
+軽々	けいけい	かるがる
+数多	すうた	あまた

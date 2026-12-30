@@ -209,6 +209,11 @@ def _season(before: Around, after: Around) -> str:
     return "いちご" if surface_at(after, 0) == "一会" else "いっき"
 
 
+def _how_many(before: Around, after: Around) -> str:
+    """何人 is なんにん, and なんぴと, "anyone", in 何人たりとも."""
+    return "なんぴと" if surface_at(after, 0) == "たり" else "なんにん"
+
+
 def _always(kana: str) -> Callable[[Around, Around], str]:
     return lambda before, after: kana
 
@@ -217,10 +222,8 @@ def _always(kana: str) -> Callable[[Around, Around], str]:
 SETTLED_WHOLE: Mapping[str, Callable[[Around, Around], str | None]] = {
     "十分": _ten_minutes,
     "何時": _what_time,
-    "何時ごろ": _always("なんじごろ"),
-    "何時頃": _always("なんじごろ"),
     "何分": _what_minute,
-    "何人": _always("なんにん"),
+    "何人": _how_many,
     "一足": _pair_or_step,
     "一行": _line_or_party,
     "一期": _season,

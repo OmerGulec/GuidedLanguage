@@ -43,6 +43,7 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Script | A text as its source gives it to the build: who says each line and what they say, nobody for narration. |
 | Stretch | Consecutive sentences of one text the learner can read now: 95% of the words known, names and numbers left out, at most one unknown word or grammar form per sentence; lines read before in the text neither break it nor count in its length (`docs/reading.md`). |
 | Register | Whether a text is spoken or written, and casual, polite, formal or casual and polite (`mixed`). |
+| Homograph | Kanji that write two words, such as 空く, すく of a stomach and あく of a seat. Told apart by the words around them, by the rules in `content/ja/homographs.tsv`. |
 | Name | A person, a place or the like in a passage: a proper noun to the analyser that no dictionary word takes in. Shown with its reading and counted as known (013, `docs/reading.md`). |
 | Counter | What stands behind a number and says what is counted: 本, 日, 人. Listed in `content/ja/counters.tsv` with how it and a number are read together (`docs/words.md`). |
 | Ruby | A reading printed over the kanji of a word, never over the kana around them, and over digits only where they and their counter are one word (2日). The learner's readings setting chooses which are printed (v1, Library). |

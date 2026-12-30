@@ -1,7 +1,26 @@
-# Words the analyser takes for a rarer one when they are written in kana: its lemma and reading,
-# then the JMdict entry meant.
+# Words written in kana that the analyser takes for one that only sounds alike: its katakana or
+# the analyser's lemma, the analyser's reading, then the JMdict entry meant.
 つく	つく	1495740
 # 帰る in kana
 返る	かえる	1221270
 # the す of すべき
 為る	する	1157170
+# the とう of とうに and とっくのとうに
+父	とう	1633370
+# seaweed, and glue mostly in kanji
+糊	のり	1201620
+# corn rather than an ice cream's cone
+コーン	こーん	2860959
+# written in katakana, a word of its own
+オタク	おたく	1034420
+ナン	なに	2186070
+シャリ	しゃり	1005690
+コク	こく	2830456
+コツ	こつ	1288540
+サビ	さび	2174360
+バツ	ばつ	2197150
+ヒビ	ひび	1010590
+ベット	べっと	2842105
+# パッ with its と, which has a page; JMdict lists it twice
+パッと	ぱっと	2003620
+ぱっと	ぱっと	2003620

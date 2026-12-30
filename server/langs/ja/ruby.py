@@ -2,15 +2,16 @@
 so 食べる reads た over 食 alone."""
 
 import re
+import unicodedata
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 
-from langs.ja.alignment import divided
+from langs.ja.alignment import divided, shared_start
 from langs.ja.analyser import Lexicon, Link, hiragana
 from langs.ja.counters import Counters
 from langs.ja.dictionary import Entry
 from langs.ja.numbers import heard_together
-from langs.ja.tokens import Token
+from langs.ja.tokens import SUFFIX, Token
 
 # ヶ and ヵ stand for 箇 (一ヶ月), so they are read as kanji are.
 KANJI = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff々〆ヵヶ]+")
@@ -51,10 +52,10 @@ def ruby(
         beside = [by_number[part.start] for part in parts if part.start in by_number]
         link: Link | None = lexicon.link(word, entry)
         if not beside:
-            kana = _kana(word, entry, "".join(map(heard, parts)))
+            kana = _kana(word, entry, "".join(map(heard, parts)), lexicon)
         elif rest and not any(part.start in by_number for part in rest):
             # A word that ends in a number, as the 第一 of 第一回.
-            listed = _kana(word, entry, "".join(map(lexicon.reading_here, parts)))
+            listed = _kana(word, entry, "".join(map(lexicon.reading_here, parts)), lexicon)
             *before, _ = divided(listed, [*map(heard, rest), heard(last)])
             kana = "".join(before) + heard(last)
         else:
@@ -76,23 +77,43 @@ def ruby(
     return sorted(found, key=lambda r: r.start)
 
 
-def _kana(word: Token, entry: Entry | None, heard: str) -> str:
+def _kana(word: Token, entry: Entry | None, heard: str, lexicon: Lexicon) -> str:
     """How a word is read where it stands, given how its parts are heard. A word written as the
     dictionary lists it is read as listed, since sounds change where words join (日曜日 is
     にちようび, not にちようひ)."""
-    if entry is None or word.surface not in entry.spellings:
+    if entry is None:
         return heard
     listed = [hiragana(r) for r in entry.readings]
-    if heard in listed:
+    if word.surface not in entry.spellings:
+        return _inflected(word, listed, heard) if word.base in entry.spellings else heard
+    if heard not in listed and not (word.part_of_speech == SUFFIX and _is_voiced(heard, listed)):
+        heard = max(listed, key=lambda r: shared_start(r, heard), default=heard)
+    return lexicon.usual_reading(word.surface, heard)
+
+
+def _inflected(word: Token, listed: Sequence[str], heard: str) -> str:
+    """The same for a form of a word: 注意深く is ちゅういぶかく, as 注意深い is ちゅういぶかい."""
+    if word.reading in listed:
         return heard
-    return max(listed, key=lambda r: _shared_start(r, heard), default=heard)
+    voiced = next((r for r in listed if _is_voicing_of(r, word.reading)), None)
+    stem = shared_start(word.reading, heard)
+    return heard if voiced is None else voiced[:stem] + heard[stem:]
 
 
-def _shared_start(a: str, b: str) -> int:
-    shared = 0
-    while shared < min(len(a), len(b)) and a[shared] == b[shared]:
-        shared += 1
-    return shared
+def _is_voicing_of(voiced: str, plain: str) -> bool:
+    return len(voiced) == len(plain) and all(
+        sound in (other, _unvoiced(other)) for sound, other in zip(plain, voiced, strict=True)
+    )
+
+
+def _is_voiced(heard: str, listed: Sequence[str]) -> bool:
+    """Whether it is a listed reading as it sounds behind another word: 島 in 石垣島 is じま."""
+    return heard[:1] != _unvoiced(heard[:1]) and _unvoiced(heard[:1]) + heard[1:] in listed
+
+
+def _unvoiced(kana: str) -> str:
+    """Kana without its voicing marks: ふか for ぶか."""
+    return unicodedata.normalize("NFD", kana).replace("\u3099", "").replace("\u309a", "")
 
 
 def _over(surface: str, kana: str, start: int, word: Link | None) -> list[Ruby]:

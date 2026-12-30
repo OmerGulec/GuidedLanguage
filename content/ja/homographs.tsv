@@ -1,0 +1,154 @@
+# Kanji that write two words: how the analyser reads one, how it is read where the conditions behind
+# it all hold, with what it sounds like there where that differs (しま/じま), and those conditions. The first line that holds wins, and one without conditions always
+# does; where none holds, the analyser's reading stays.
+#
+# behind: right behind one of these, joined to it. before: right before one.
+# of: behind one of these and の. to: behind one and に.
+# subject: said of one (が, は, も, or no particle at all). object: done to one (を).
+# then: what stands right behind the particle after it. soon: one of the next four words.
+# near: one of the eight on either side. Both stop at a full stop, and count particles and marks.
+# With "not" in front it must not hold. A name is a word as listed or as written, 〜 what one ends
+# in, : a part of speech, * anything.
+
+# 開く: a door or a shop that opens is あく. What somebody opens is ひらく, and so is a flower, a book
+# or a gap that widens.
+開く	ひらく	あく	subject: ドア 戸 扉 窓 門 蓋 鍵 穴 口 シャッター 店 銀行 図書館 郵便局 スーパー コンビニ レストラン 薬局 美術館 博物館	not before: れる せる
+# 空く: a stomach and a place without its crowd are すく, a seat, a hole and an hour あく.
+空く	あく	すく	subject: 御腹 お腹 おなか 腹 小腹 電車 列車 車内 バス 道 道路 高速 店 店内 映画館 会場 公園 動物園 遊園地 パーク ディズニー 平日
+空く	あく	すく	object: 御腹 お腹 おなか 腹 小腹
+# 抱く: what is held in the mind is いだく, in the arms だく.
+抱く	いだく	いだく	object: 〜感 〜心 〜念 〜欲 〜意 〜観 さ 夢 希望 期待 野望 大志 大望 理想 幻想 空想 感情 気持ち 気持 思い 想い 印象 感想 感覚 予感 興味 疑問 疑惑 疑い 誤解 偏見 考え イメージ 愛着 愛情 愛 恋 憧れ 誇り 羨望 情 不安 恐怖 恐れ 畏怖 不満 怒り 恨み 憎しみ 憎悪 嫌悪 嫉妬 願望 欲望 願い 意識 思想 悩み 絶望 問題 焦り 執着 親しみ 同情 狂気 妄想 好奇 確信 衝動 苦しみ 悲しみ 心配 辟易 諦め
+抱く	いだく	いだく	subject: 〜感 〜心 〜念 〜欲 〜意 さ 夢 希望 期待 感情 気持ち 思い 印象 感想 興味 疑問 疑い 考え 不安 恐怖 不満 怒り 恨み 憧れ 愛情 罪悪
+抱く	いだく	いだく	soon: 〜感 〜心 〜念 〜欲 〜意 諦め 夢 希望 期待 感情 気持ち 思い 想い 印象 感想 感覚 疑問 不安 恐怖 不満 怒り 恨み 憧れ 愛情 願い 理想 幻想 嫌悪	not object: *
+抱く	いだく	だく
+# 辛い: hot to the tongue, or hard to bear.
+辛い	つらい	つらい	before: 物	soon: が	soon: 有る
+辛い	つらい	つらい	before: 事 思い 時 経験 過去 人生 別れ 立場 現実 記憶 目 気持ち 仕事 世の中
+辛い	つらい	からい	near: カレー ラーメン キムチ 麺 スープ 麻婆 豆腐 担々 坦々 唐辛子 山葵 わさび ワサビ 胡椒 生姜 大根 ソース スパイス 七味 明太子 味噌 タレ たれ チップス 辛口 中辛 激辛 塩辛い しょっぱい 甘い 甘口 韓国 四川
+辛い	つらい	つらい	near: 花粉 花粉症 仕事 暑い 寒い 寒さ 暑さ 生きる 死ぬ 泣く 病気 腰 腰痛 頭痛 眠い 寝る 痛い 痛み 苦しい 悲しい マスク 起きる 早起き 残業 通勤 失恋 別れ 寂しい 介護 運動
+辛い	つらい	からい	near: 鍋 料理 チキン 肉 卵 御飯 飯 ポテト 食べ物 飲み物 味 舌 美味しい 苦い 酸っぱい タイ インド カップ インスタント メニュー 旨み 旨味 程よい ビール 中華
+辛い	つらい	からい	before: 物
+辛い	つらい	からい	soon: 好き 苦手 得意 平気
+辛い	づらい	からい	not behind: :動詞 :助動詞
+# 止める: a habit is given up, やめる; what moves is stopped, とめる.
+止める	とめる	やめる	object: タバコ 煙草 酒 喫煙 飲酒 仕事 会社 学校 バイト 冗談 ゲーム ダイエット
+止める	とめる	やめる	before: 為さる	behind: は
+# 市場: a market to walk round is いちば.
+市場	しじょう	いちば	behind: 水上 唐戸 魚 青物 朝 錦 近江町 生鮮
+市場	しじょう	いちば	soon: 買う 買い物 売る 行く 出掛ける 食べる 見付ける	not behind: :名詞	not near: 株 株式 国債 為替 商品
+# 米: rice, but for what is America's.
+米	べい	べい	before: 軍 軍人 海軍 空軍 陸軍 海兵 国防 国務 政府 大統領 議会 ドル 経済 文学 航空 中 ソ 英 仏 日 韓 ・ 雨 風 企業 メディア 主導 本部 大陸 :固有名詞
+米	べい	べい	behind: ・ 英 日 仏
+米	べい	こめ
+# 家: いえ, but け behind the name or the rank of a family, か behind what somebody does, や for one house
+# by itself (一軒家), and うち in お家.
+家	か	や	behind: 吉野 すき
+家	か	け	behind: :固有名詞 公爵 侯爵 伯爵 子爵 男爵 貴族 大名 将軍 天皇 王 ■ █ ██
+家	か	いえ	behind: 日中 日 基本 中 毎日 普段 最近 週末 結局 周り
+家	か	いえ	not behind: *
+家	や	か	behind: 発明
+家	や	いえ	not behind: 軒 :固有名詞
+家	いえ	うち	behind: 御 お
+# 巻: a volume, not a roll.
+巻	まき	かん	behind: :数詞 最終 全 各 同 前 次 今 何 数 単行
+# 主: the master of a place or the source of a voice is ぬし.
+主	ぬし	しゅ	behind: 救世 召喚 を が	before: だ です と
+主	ぬし	しゅ	behind: 救世
+主	ぬし	しゅ	before: たり
+主	ぬし	しゅ	before: と	then: 為る	not of: *
+主	ぬし	しゅ	before: よ	not behind: :名詞
+# 性: 性に合う is しょう, what somebody can't help さが.
+性	せい	しょう	before: に	then: 合う
+性	せい	さが	of: 人 人間 者 妖怪 獣 生き物	not before: に
+# 味: a taste, but for the quality of 人間味.
+味	み	あじ	behind: :名詞	not behind: 醍醐 野生 野性 現実 真実 新鮮 人情 具体 親近 円熟 人間 正 真剣
+# 盛り: at the height of something, さかり, and heaped, もり.
+盛り	もり	もり	before: だくさん 沢山
+盛り	もり	さかり	behind: :形容詞 たい やんちゃ 育ち 食べ 伸び 働き	not behind: ごつい でかい
+盛り	もり	さかり	of: 夏 冬 花 桜 人生 青春 暑い 寒い さ 酒場
+# 体: たい is only the end of a longer word.
+体	たい	からだ	not behind: :名詞 :接尾辞 :接頭辞 :形状詞 :動詞 :記号
+# 殿: a hall is でん, and Lord So-and-so どの.
+殿	でん	どの	behind: :名詞 :接尾辞	not behind: 神 宮 本 拝 御 正 伏魔 魔 礼拝 寝 仏
+# 間: かん joins what is behind it, and あいだ stands by itself.
+間	あいだ	ま	behind: 瞬く 見る	before: に
+間	ま	ま	behind: 瞬く 見る	before: に
+間	あいだ	ま	soon: 惜しむ 削る
+間	ま	ま	soon: 惜しむ 削る
+間	あいだ	ま	of: 何時 束
+間	あいだ	ま	behind: 言う ず ぬ
+間	あいだ	ま	before: も	then: 無い
+間	かん	あいだ	behind: :連体詞 :動詞 :助動詞 :助詞 :形容詞
+間	ま	あいだ	behind: :連体詞
+間	ま	あいだ	behind: :動詞 :助動詞 :形容詞	not behind: 言う ず ぬ つく	not soon: 無い
+# 島: とう behind most names, しま behind those of Japan.
+島	とう	しま/じま	behind: 石垣 イシガキ 軍艦 宮古 西表 桜 竹富 久米
+島	とう	しま	behind: 淡路 アワジ 屋久 ヤク 小豆 角 江の 江ノ
+島	とう	しま	not behind: *
+# 側: one of two sides is がわ, near そば.
+側	がわ	そば	behind: 直ぐ すぐ
+側	がわ	そば	behind: の	before: に で へ を	not then: 付く 着く つく 立つ 回る	not of: どちら こちら そちら あちら どっち こっち そっち あっち 両方 右 左 反対 向こう 逆 方 片方 者 内 外 表 裏 敵 上 下 奥 手前 他 別 もの 我々 等 人間 会社 企業 政府 国
+# 気味: a feeling, and behind another word "a little": 風邪気味.
+気味	きみ	ぎみ	behind: :名詞 :動詞 :形容詞 :形状詞 :接尾辞	not behind: 薄い 薄 小
+# 素振り: a sign of something, and swings of a sword or a bat.
+素振り	すぶり	そぶり	behind: :動詞 :助動詞 :連体詞 :形容詞
+素振り	すぶり	そぶり	soon: 見せる
+# 心中: in the heart, and dying together.
+心中	しんちゅう	しんじゅう	behind: 無理 曽根崎 一家 落語
+心中	しんじゅう	しんじゅう	behind: 無理 曽根崎 一家 落語
+心中	しんじゅう	しんじゅう	before: 為る 事件 立て 物 未遂
+心中	しんじゅう	しんじゅう	behind: と	before: だ です
+心中	しんじゅう	しんじゅう	before: を	then: 図る 遂げる
+心中	しんじゅう	しんちゅう
+# 額: the forehead, and a sum or a frame.
+額	がく	がく	behind: :名詞
+額	がく	ひたい	near: 汗 冷や汗 脂汗 血 血管 青筋 皺 しわ 傷 古傷 髪 前髪 眉 鼻 掌 手のひら 指 指先 拳 唇 キス 口付け 頭突き 熱 タオル ハンカチ サングラス ゴーグル 銃口 銃 拳銃 ピストル 弾 弾丸 猫 拭う 拭く 擦る 擦り付ける 押さえる 当てる 押し当てる 撃ち抜く 叩く 触る 触れる 突く 寄せる 浮かべる 滲む 流れる 汗水 落書き 痛い 痛む 目掛ける 角 小突く 弾く 伝う
+# 角: a corner, and an animal's horn.
+角	かど	つの	behind: 鹿 シカ 牛 鬼 悪魔 羊 竜 龍 山羊 犀
+角	かど	つの	of: 鹿 シカ 牛 鬼 悪魔 羊 竜 龍 山羊 犀
+角	かど	つの	near: 生える 生やす 尻尾 牙 翼
+# 表: the front, and a list.
+表	ひょう	おもて	before: 舞台 社会 玄関 参道 沙汰 世界 通り 門
+表	ひょう	ひょう	behind: :名詞	not behind: 表 裏 表裏 裏表
+表	ひょう	おもて	near: 裏 裏表 表裏 コイン
+表	ひょう	おもて	before: に へ と	then: 出る 出す 現れる 現す 漏れる 立つ
+# 空: empty, and the sky.
+空	そら	から	before: の	soon: 箱 瓶 缶 ペットボトル ボトル コップ グラス カップ 皿 茶碗 容器 器 財布 鞄 袋 タンク 棚 棺 冷蔵庫 ベッド 椅子 部屋 弁当 樽 ケース バケツ 籠 檻 封筒
+空	そら	から	subject: 箱 瓶 缶 ペットボトル ボトル コップ グラス カップ 皿 容器 財布 鞄 袋 タンク 冷蔵庫 部屋 中 中身 樽 棺 ベッド	before: だ です に で
+空	そら	から	before: に	then: 為る 成る	not subject: 私 僕 俺	not behind: だ :形容詞
+# 実: the fruit of something, and the truth of it.
+実	じつ	み	behind: の	not of: その 其の 私 彼 彼女 僕 俺 自分 名 有名無 お前 あなた	not before: に :名詞	not then: 父 母 親 兄 姉 弟 妹 娘 息子 子
+実	じつ	み	behind: :形容詞
+実	じつ	み	before: が を	soon: 成る 生る 付く 付ける 結ぶ 食べる 落ちる 入る
+# 床: a floor, and a bed.
+床	ゆか	とこ	before: に	then: 就く 臥せる 臥す
+床	ゆか	とこ	behind: 早い 直ぐ	soon: 着く 付く 入る
+床	ゆか	とこ	of: 病 死
+# 汚す: a name is けがす, clothes and floors よごす.
+汚す	けがす	けがす	object: 名 名誉 誇り 体面 魂 聖域 神聖 尊厳
+汚す	けがす	よごす
+# 何気ない is なにげない.
+何	なん	なに	before: 気
+# 一途: single-minded, but for 一途をたどる.
+一途	いっと	いちず	not of: *
+# 通り: a street and "the way" are とおり, and behind what something goes by どおり: ルール通り.
+通り	とおり	どおり	behind: :名詞 :代名詞	not behind: :数詞 :固有名詞 何
+# 中: in the middle of doing something, and all through a place or a time.
+中	ちゅう	じゅう	behind: 体 身体 部屋 学園 学校 城 町 街 村 国 島 家 館 屋敷 世界 日本 顔 頭 夏 冬 春 秋 夜 晩 そこら
+# 振り: a swing or a pretence, and "after so long" or "the way of" behind another word.
+振り	ふり	ぶり	behind: 年 月 日 ヶ月 ヵ月 か月 時間 週間 久方 話す 言う 暮らす 生活 混雑
+# 人前: in front of people, and food for so many.
+人前	ひとまえ	にんまえ	behind: :数詞 何
+# 上手: good at something. The stage's left, かみて, is hardly met.
+上手	かみて	じょうず
+# 入る: 気に入る is いる.
+入る	はいる	いる	to: 気
+# 吐く: a lie and a sigh are つく.
+吐く	はく	つく	object: 嘘 溜息 溜め息 ため息 悪態
+# 罰: 罰が当たる is ばち.
+罰	ばつ	ばち	then: 当たる 当てる
+# 年: 年をとる is とし.
+年	ねん	とし	then: 取る 越す 明ける 重ねる	not behind: :数詞 何 数
+# Verbs the analyser reads as an older word written alike.
+瞬く	しばたたく	またたく
+漁る	すなどる	あさる

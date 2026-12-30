@@ -6,14 +6,19 @@ from collections import Counter
 import console
 from langs.ja.analyser import Analyser
 from langs.ja.grammar import Grammar, check_grammar, read_rules
+from langs.ja.homographs import read_homographs
 from pipeline.lessons import read_lessons
 from store.pack import read_passages
-from store.paths import GRAMMAR, GRAMMAR_RULES, PACK
+from store.paths import GRAMMAR, GRAMMAR_RULES, HOMOGRAPHS, PACK
 
 CHECKS = GRAMMAR / "checks.tsv"
 # Particles and endings are grammar; when no rule takes one, a rule is missing.
 MARKERS = ("助詞", "助動詞")
 SHOWN = 30
+
+
+def _analyser() -> Analyser:
+    return Analyser(read_homographs(HOMOGRAPHS))
 
 
 def check() -> list[str]:
@@ -22,7 +27,7 @@ def check() -> list[str]:
     rules = read_rules(GRAMMAR_RULES)
     named = {use for rule in rules for use in rule.uses}
     problems = [f"rules name {use}, which is not a use" for use in sorted(named - uses)]
-    return problems + check_grammar(Analyser(), Grammar(rules), CHECKS)
+    return problems + check_grammar(_analyser(), Grammar(rules), CHECKS)
 
 
 def report() -> None:
@@ -31,7 +36,7 @@ def report() -> None:
         print(problem)
 
     uses = {i for i, lesson in read_lessons(GRAMMAR).items() if lesson.header.kind == "use"}
-    analyser, grammar = Analyser(), Grammar(read_rules(GRAMMAR_RULES))
+    analyser, grammar = _analyser(), Grammar(read_rules(GRAMMAR_RULES))
     passages = read_passages(PACK)
     forms: Counter[tuple[str, ...]] = Counter()
     missed: Counter[str] = Counter()

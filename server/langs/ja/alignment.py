@@ -51,3 +51,11 @@ def _distance(kana: str, alone: str) -> float:
         for m, other in enumerate(alone, start=1):
             row.append(min(above[m] + 1, row[m - 1] + 1, above[m - 1] + (sound != other)))
     return row[-1] + (OTHER_START if kana[:1] != alone[:1] else 0)
+
+
+def shared_start(a: str, b: str) -> int:
+    """How many characters two readings begin with alike."""
+    shared = 0
+    while shared < min(len(a), len(b)) and a[shared] == b[shared]:
+        shared += 1
+    return shared

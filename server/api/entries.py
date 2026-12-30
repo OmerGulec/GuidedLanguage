@@ -16,8 +16,9 @@ from core.state import Choice
 from langs.ja.analyser import Analyser
 from langs.ja.content import Section, read_sections
 from langs.ja.grammar import Grammar, read_rules
+from langs.ja.homographs import read_homographs
 from langs.ja.lookup import Lookup
-from store.paths import GRAMMAR_RULES, SEED_ORDER
+from store.paths import GRAMMAR_RULES, HOMOGRAPHS, SEED_ORDER
 from store.texts import read_page
 
 # The most common words, all of which the course teaches (001).
@@ -85,7 +86,11 @@ def index(library: Library, words: Iterable[Word]) -> Index:
     }
     written = {id: named.written for id, named in grammar.items() if named.written is not None}
     lookup = Lookup(
-        list(listed.values()), len(used), written, Analyser(), Grammar(read_rules(GRAMMAR_RULES))
+        list(listed.values()),
+        len(used),
+        written,
+        Analyser(read_homographs(HOMOGRAPHS)),
+        Grammar(read_rules(GRAMMAR_RULES)),
     )
     pages = library.word_pages.by_word
     meanings = {id: _found_by(word, pages.get(id)) for id, word in listed.items()}

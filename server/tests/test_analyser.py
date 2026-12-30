@@ -6,15 +6,17 @@ from core.pack import passage_id
 from langs.ja.analyser import Analyser, Lexicon, Link, names, read_readings, word
 from langs.ja.checks import check_links
 from langs.ja.dictionary import Entry, read_jmdict
+from langs.ja.homographs import read_homographs
 from langs.ja.tokens import Token
 
 ENTRIES = list(read_jmdict(Path(__file__).parent / "fixtures" / "jmdict.xml"))
-READINGS = read_readings(Path(__file__).parents[2] / "content" / "ja" / "readings.tsv")
+CONTENT = Path(__file__).parents[2] / "content" / "ja"
+READINGS = read_readings(CONTENT / "readings.tsv")
 
 
 @pytest.fixture(scope="module")
 def analyser() -> Analyser:
-    return Analyser()
+    return Analyser(read_homographs(CONTENT / "homographs.tsv"))
 
 
 @pytest.fixture(scope="module")
@@ -240,6 +242,74 @@ def test_kana_the_analyser_takes_for_a_rarer_word_links_to_the_one_meant(
     assert lexicon.entry(token) == meant
 
 
+def named(id: int, spelling: str, reading: str, part_of_speech: str = "n") -> Entry:
+    spellings = (spelling,) if spelling else ()
+    meaning = (("something",),)
+    return Entry(
+        id,
+        spellings,
+        (reading,),
+        meaning,
+        frozenset({part_of_speech}),
+        False,
+        "thing",
+        kana=not spelling,
+    )
+
+
+def test_a_foreign_word_or_a_name_is_no_native_word_that_sounds_like_it(
+    analyser: Analyser,
+) -> None:
+    rich, favour, eco = named(1, "富む", "とむ"), named(2, "依怙", "えこ"), named(3, "", "エコ")
+    new, acid = named(4, "新た", "あらた"), named(5, "有機酸", "ゆうきさん")
+    lexicon = Lexicon([rich, favour, eco, new, acid], READINGS)
+    found = links(analyser, lexicon, "トムとアラタとユウキさんのエコな車。")
+    assert found["エコ"].item == word(eco).id
+    others = {link.item for surface, link in found.items() if surface != "エコ"}
+    assert others.isdisjoint({word(rich).id, word(new).id, word(acid).id})
+
+
+def test_a_sound_is_the_word_it_makes_with_its_to(analyser: Analyser) -> None:
+    dish, smoothly = named(1, "皿", "さら"), named(2, "", "さらっと", "adv")
+    lexicon = Lexicon([dish, smoothly], READINGS)
+    assert links(analyser, lexicon, "さらっと書いた。")["さらっ"] == Link(
+        word(smoothly).id, "さらっと", phonetic=True
+    )
+    assert links(analyser, lexicon, "さらっ。")["さらっ"].item != word(dish).id
+
+
+def test_a_sound_listed_without_its_to_is_that_word(analyser: Analyser) -> None:
+    suddenly, at_once = named(1, "", "パッ", "adv"), named(2, "", "パッと", "adv")
+    lexicon = Lexicon([suddenly, at_once], READINGS)
+    assert links(analyser, lexicon, "明かりがパッとついた。")["パッ"].item == word(suddenly).id
+
+
+def test_a_sound_is_no_noun_that_sounds_like_it(analyser: Analyser) -> None:
+    credit = named(1, "", "クリット")
+    found = links(analyser, Lexicon([credit], READINGS), "くりっとした目だ。")
+    assert word(credit).id not in {link.item for link in found.values()}
+
+
+def test_a_number_in_figures_is_no_word(analyser: Analyser) -> None:
+    lexicon = Lexicon([named(1, "", "テン"), named(2, "", "フィフティー")], READINGS)
+    assert links(analyser, lexicon, "１０のうち５０は。").keys() == {"うち"}
+
+
+def test_around_what_time_is_not_the_word_for_when(analyser: Analyser) -> None:
+    when, about = named(1, "何時頃", "いつごろ"), named(2, "頃", "ころ")
+    found = links(analyser, Lexicon([when, about], READINGS), "何時頃に寝ますか。")
+    assert found["頃"].item == word(about).id
+    assert "何時頃" not in found
+
+
+def test_a_welcome_is_no_form_of_the_verb(analyser: Analyser) -> None:
+    welcome, be = named(1, "", "いらっしゃい", "int"), named(2, "", "いらっしゃる", "v5aru")
+    lexicon = Lexicon([welcome, be], READINGS)
+    for text in ("いらっしゃい。", "いらっしゃいませ。"):
+        assert links(analyser, lexicon, text)["いらっしゃい"].item == word(welcome).id
+    assert links(analyser, lexicon, "中にいらっしゃいます。")["いらっしゃい"].item == word(be).id
+
+
 def heard(analyser: Analyser, text: str, surface: str) -> tuple[str, str]:
     """How a word of a text is read, and what kind of word it is."""
     token = next(t for t in analyser.tokens(text) if t.surface == surface)
@@ -267,6 +337,29 @@ def heard(analyser: Analyser, text: str, surface: str) -> tuple[str, str]:
         ("ドアを開いた。", "開い", "ひらく"),
         ("差が開いた。", "開い", "ひらく"),
         ("店が開かれた。", "開か", "ひらく"),
+        ("店は何時まで開いていますか。", "開い", "あく"),
+        ("トムがお腹空いた。", "空い", "すく"),
+        ("お腹を空かせている。", "空か", "すく"),
+        ("席が空いた。", "空い", "あく"),
+        ("辛い物が好きだ。", "辛い", "からい"),
+        ("辛いものがある。", "辛い", "つらい"),
+        ("彼は疑問を抱いた。", "抱い", "いだく"),
+        ("猫を抱いた。", "抱い", "だく"),
+        ("猫だ。抱いた。不安だった。", "抱い", "だく"),
+        ("暑い日は辛いカレーだ。", "辛い", "からい"),
+        ("瞬く間に終わった。", "間", "ま"),
+        ("気に入った。", "入っ", "いる"),
+        ("部屋に入った。", "入っ", "はいる"),
+        ("いつの間にか寝た。", "間", "ま"),
+        ("この間会った。", "間", "あいだ"),
+        ("彼の側にいた。", "側", "そば"),
+        ("彼の側に付いた。", "側", "がわ"),
+        ("箱が空になった。", "空", "から"),
+        ("空を見た。", "空", "そら"),
+        ("予定通りだ。", "通り", "どおり"),
+        ("その通りだ。", "通り", "とおり"),
+        ("今何時ですか。", "何時", "なんじ"),
+        ("何時も遅い。", "何時", "いつ"),
     ],
 )
 def test_the_words_around_a_word_settle_how_it_is_read(

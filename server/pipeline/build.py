@@ -32,6 +32,7 @@ from langs.ja.checks import check_links, check_readings
 from langs.ja.counters import Counters, read_counters
 from langs.ja.dictionary import Entry, read_jmdict, read_meanings, with_meanings
 from langs.ja.grammar import Found, Grammar, read_rules
+from langs.ja.homographs import read_homographs
 from langs.ja.phrases import phrase_link, phrase_rules, read_phrases
 from langs.ja.register import Politeness, politeness, register
 from langs.ja.tokens import Token
@@ -42,7 +43,7 @@ from pipeline.lessons import Lesson, read_lessons, read_seed_order
 from pipeline.scripts import Script, misaligned, named
 from pipeline.splits import SPLITS, read_splits, split
 from store.pack import write_pack
-from store.paths import CONTENT, DATA, GRAMMAR, GRAMMAR_RULES, PACK, SEED_ORDER
+from store.paths import CONTENT, DATA, GRAMMAR, GRAMMAR_RULES, HOMOGRAPHS, PACK, SEED_ORDER
 from store.texts import Name, Page, Ruby, write_texts
 
 JMDICT_URL = "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz"
@@ -176,7 +177,7 @@ def build() -> None:
         read_links(CONTENT / "links.tsv"),
     )
     counters = read_counters(CONTENT / "counters.tsv")
-    analyser = Analyser()
+    analyser = Analyser(read_homographs(HOMOGRAPHS))
     phrases = read_phrases(CONTENT / "phrases.tsv")
     lessons = read_lessons(GRAMMAR).values()
     position = {item: n for n, item in enumerate(read_seed_order(SEED_ORDER))}

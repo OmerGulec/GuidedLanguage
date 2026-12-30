@@ -5,7 +5,7 @@ A rule stands here where it is nearly always right on the library's texts; elsew
 reading stays."""
 
 import unicodedata
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import replace
 
 from langs.ja.tokens import (
@@ -16,6 +16,7 @@ from langs.ja.tokens import (
     COMMON_NOUN,
     INTERJECTION,
     NOUN,
+    NUMBER,
     PARTICLE,
     PREFIX,
     PRONOUN,
@@ -29,7 +30,6 @@ NO_SUBTYPE = "*"
 FULL_STOP = "句点"
 COMMA = "読点"
 TOPIC = "係助詞"
-CLAUSE_END = "接続助詞"
 SENTENCE_END = "終助詞"
 
 # What the あの of あの人 points at; a pronoun or an apology only follows a pause.
@@ -41,19 +41,11 @@ SAID_AFTER = frozenset({PRONOUN, ADVERB, PARTICLE, INTERJECTION})
 IN_KA = frozenset(
     {*map(str, range(2, 11)), "14", "20", "24", *"二三四五六七八九十", "十四", "二十", "二十四"}
 )
-# What stands open or shut: said of these, 開く is あく.
-OPENS = frozenset(
-    {
-        *("ドア", "戸", "扉", "窓", "門", "蓋", "鍵", "穴", "口", "シャッター"),
-        *("店", "銀行", "図書館", "郵便局", "スーパー", "コンビニ", "レストラン", "薬局"),
-        *("美術館", "博物館"),
-    }
-)
 # Before these 今 is こん, the one going on; elsewhere it is now (今病院にいる).
 GOING_ON = frozenset({"学期", "大会", "世紀", "シーズン", "会期", "国会", "年度", "期", "回"})
-SUBJECT = frozenset({"が", "は", "も"})
-OBJECT = "を"
-PASSIVE_OR_CAUSATIVE = frozenset({"れる", "せる"})
+IMPERATIVE = "命令形"
+# How a word for a sound or a sudden movement ends before と.
+CUT_SHORT = ("っ", "ッ")
 CLASSICAL_SURU = ("サ行変格", "上一段")
 
 
@@ -63,13 +55,25 @@ def settled(tokens: Sequence[Token]) -> list[Token]:
     for index, token in enumerate(tokens):
         after = tokens[index + 1] if index + 1 < len(tokens) else None
         read = _READ.get(token.surface)
-        found += [_modern(token)] if read is None else read(token, found, after)
-    return [
-        _opening(token, found[:index], found[index + 1 : index + 2])
-        if token.lemma == "開く"
-        else token
-        for index, token in enumerate(found)
-    ]
+        if token.part_of_speech == ADVERB and token.surface.endswith(CUT_SHORT):
+            found.append(_sound(token, after))
+        else:
+            found += [_modern(token)] if read is None else read(token, found, after)
+    return found
+
+
+def _sound(token: Token, after: Token | None) -> Token:
+    """The さらっ of さらっと, which the analyser files as さら, as the word it is with its と."""
+    if token.surface_reading not in (token.reading, token.reading + CUT_SHORT[0]):
+        return token
+    ending = "と" if after is not None and after.surface == "と" else ""
+    return replace(
+        token,
+        lemma=token.surface + ending,
+        base=token.surface,
+        reading=token.surface_reading + ending,
+        written_reading=token.surface_reading,
+    )
 
 
 def _heard(token: Token, kana: str, part_of_speech: str, subtype: str) -> Token:
@@ -195,6 +199,51 @@ def _this_evening(token: Token, before: Sequence[Token], after: Token | None) ->
     ]
 
 
+def _come(token: Token, before: Sequence[Token], after: Token | None) -> list[Token]:
+    """いらっしゃい by itself is a word of welcome, not a form of いらっしゃる."""
+    goes_on = after is not None and after.lemma == "ます" and after.inflection != IMPERATIVE
+    if token.part_of_speech != VERB or goes_on:
+        return [token]
+    welcome = _heard(token, token.surface, INTERJECTION, NO_SUBTYPE)
+    return [replace(welcome, lemma=token.surface, base=token.surface)]
+
+
+def _congratulations(token: Token, before: Sequence[Token], after: Token | None) -> list[Token]:
+    """The めでとう of おめでとう, which the analyser takes for a form of めでたい."""
+    said = _heard(token, token.surface, INTERJECTION, NO_SUBTYPE)
+    return [replace(said, lemma=token.surface, base=token.surface)]
+
+
+def _with(token: Token, before: Sequence[Token], after: Token | None) -> list[Token]:
+    """The 以 of 以て, which the analyser takes for a form of 持つ."""
+    return [replace(token, lemma="以て", base="以て", reading="もって", written_reading="もって")]
+
+
+def _around_what_time(token: Token, before: Sequence[Token], after: Token | None) -> list[Token]:
+    """何時頃 as ７時頃 is analysed; the analyser has it for いつごろ, a word of its own."""
+    what, hour = token.start + 1, token.start + len("何時")
+    around = token.surface.removeprefix("何時")
+    return [
+        replace(_heard(token, "なん", NOUN, NUMBER), surface="何", lemma="何", base="何", end=what),
+        replace(
+            _heard(token, "じ", NOUN, COMMON_NOUN),
+            surface="時",
+            lemma="時",
+            base="時",
+            start=what,
+            end=hour,
+        ),
+        replace(
+            _heard(token, "ころ", NOUN, COMMON_NOUN),
+            surface=around,
+            lemma="頃",
+            base=around,
+            surface_reading="ごろ",
+            start=hour,
+        ),
+    ]
+
+
 type Reader = Callable[[Token, Sequence[Token], Token | None], list[Token]]
 _READ: dict[str, Reader] = {
     "あの": _that,
@@ -208,6 +257,11 @@ _READ: dict[str, Reader] = {
     "さ": _said,
     "笑": _laughed,
     "今晩は": _this_evening,
+    "いらっしゃい": _come,
+    "めでとう": _congratulations,
+    "以": _with,
+    "何時頃": _around_what_time,
+    "何時ごろ": _around_what_time,
 }
 
 
@@ -229,36 +283,3 @@ def _modern(token: Token) -> Token:
         reading=reading,
         written_reading=reading,
     )
-
-
-def _opening(token: Token, before: Sequence[Token], after: Sequence[Token]) -> Token:
-    """開く of a door or a shop that opens is あく. What somebody opens is ひらく, and so is a
-    flower, a book or a gap that widens, where the analyser is right."""
-    passive = bool(after) and after[0].lemma in PASSIVE_OR_CAUSATIVE
-    if token.reading != "ひらく" or token.is_potential or passive or not _opens(before):
-        return token
-    return replace(
-        token,
-        reading="あく",
-        written_reading="あく",
-        surface_reading="あ" + token.surface_reading.removeprefix("ひら"),
-    )
-
-
-def _opens(before: Sequence[Token]) -> bool:
-    for noun, particle in _marked(before):
-        if particle.lemma == OBJECT:
-            return False
-        if particle.lemma in SUBJECT:
-            return noun.lemma in OPENS
-    return bool(before) and before[-1].lemma in OPENS
-
-
-def _marked(clause: Sequence[Token]) -> Iterator[tuple[Token, Token]]:
-    """The words a clause marks with a particle, each with it, the last first."""
-    for n in range(len(clause) - 1, 0, -1):
-        token = clause[n]
-        if token.part_of_speech == SYMBOL or token.subtype == CLAUSE_END:
-            return
-        if token.part_of_speech == PARTICLE:
-            yield clause[n - 1], token

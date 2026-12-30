@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 from langs.ja.analyser import Analyser, Lexicon, read_readings
-from langs.ja.dictionary import read_jmdict
+from langs.ja.dictionary import Entry, read_jmdict
 from langs.ja.ruby import Ruby, japanese, ruby
 from langs.ja.tokens import Token
 
@@ -51,6 +51,25 @@ def test_the_readings_table_overrides_the_analyser(analyser: Analyser, lexicon: 
     assert read(analyser, lexicon, "私達は行く。")["私達"].kana == "わたしたち"
     assert read(analyser, lexicon, "と言うか。")["言"].kana == "い"
     assert read(analyser, lexicon, "相手にも言える事だ。")["言"].kana == "い"
+
+
+def test_a_word_of_several_parts_is_read_as_usual(analyser: Analyser) -> None:
+    mountain = _entry(1, "富士山", "ふじやま", "ふじさん")
+    lexicon = Lexicon([mountain], READINGS)
+    assert read(analyser, lexicon, "富士山に登る。")["富士山"].kana == "ふじさん"
+
+
+def test_a_form_of_a_compound_keeps_the_sound_that_changed(analyser: Analyser) -> None:
+    careful = _entry(1, "注意深い", "ちゅういぶかい")
+    good = _entry(2, "格好良い", "かっこういい")
+    lexicon = Lexicon([careful, good], READINGS)
+    assert read(analyser, lexicon, "注意深く読む。")["注意深"].kana == "ちゅういぶか"
+    assert read(analyser, lexicon, "格好良く見える。")["格好良"].kana == "かっこうよ"
+
+
+def _entry(id: int, spelling: str, *readings: str) -> Entry:
+    meaning = (("something",),)
+    return Entry(id, (spelling,), readings, meaning, frozenset({"n", "adj-i"}), True, "thing")
 
 
 def test_a_name_has_a_reading_and_no_word(analyser: Analyser, lexicon: Lexicon) -> None:
