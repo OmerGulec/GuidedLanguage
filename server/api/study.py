@@ -423,15 +423,27 @@ def told(written: str, choice: Choice | None) -> Met | None:
 
 
 def _found_in(sentence: str, written: str) -> list[Mark]:
-    """Where a sentence has a word, or as much of it as doesn't inflect: the 食べ of 食べた."""
-    stems = (written[:end] for end in range(len(written), 0, -1))
-    for stem in stems:
-        if stem != written and is_kana(stem):
-            break
-        # Inside a longer run of kanji it is another word: 見 in 意見.
-        if place := re.search(rf"(?<!{KANJI}){re.escape(stem)}(?!{KANJI})", sentence):
-            return [Mark(start=place.start(), end=place.end())]
-    return []
+    """Where a sentence has a word: by itself, within a longer run of kanji (結界 in 結界魔法), or
+    as much of it as doesn't inflect, the 食べ of 食べた."""
+    if written == "":
+        return []
+    ways = [_by_itself(written)]
+    # One kanji within a run is another word: 見 in 意見.
+    if len(written) > 1:
+        ways.append(re.escape(written))
+    stems = (written[:end] for end in range(len(written) - 1, 0, -1))
+    ways += [
+        _by_itself(stem) for stem in stems if is_kana(written[len(stem) :]) and not is_kana(stem)
+    ]
+    found = next(filter(None, (re.search(way, sentence) for way in ways)), None)
+    return [] if found is None else [Mark(start=found.start(), end=found.end())]
+
+
+def _by_itself(written: str) -> str:
+    """A pattern for a word where no kanji beside one of its own makes it a part of another."""
+    before = rf"(?<!{KANJI})" if re.match(KANJI, written) else ""
+    after = rf"(?!{KANJI})" if re.match(KANJI, written[-1]) else ""
+    return f"{before}{re.escape(written)}{after}"
 
 
 def _card_passage(card: str, day: Day, library: Library) -> str | None:

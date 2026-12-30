@@ -274,14 +274,22 @@ def test_a_word_chosen_from_a_line_of_ours_is_listed_with_it(learner: Learner) -
 
 
 @pytest.mark.parametrize(
-    ("sentence", "written", "start"),
-    [("意見を見た。", "見る", 3), ("大人は人だ。", "人", 3), ("よく食べた。", "食べる", 2)],
+    ("sentence", "written", "marked"),
+    [
+        ("意見を見た。", "見る", (3, "見")),
+        ("大人は人だ。", "人", (3, "人")),
+        ("よく食べた。", "食べる", (2, "食べ")),
+        ("とても辛い過去だ。", "辛い", (3, "辛い")),
+        ("お前の結界魔法だ。", "結界", (3, "結界")),
+        ("結んだ結界魔法だ。", "結界", (3, "結界")),
+    ],
 )
 def test_the_word_is_marked_and_no_other_with_a_kanji_of_it(
-    sentence: str, written: str, start: int
+    sentence: str, written: str, marked: tuple[int, str]
 ) -> None:
     found = met_as_told(written, Choice(NOW.date(), None, written, sentence, None, None))
-    assert found is not None and [mark.start for mark in found.marks] == [start]
+    assert found is not None
+    assert [(mark.start, sentence[mark.start : mark.end]) for mark in found.marks] == [marked]
 
 
 def test_a_long_sentence_is_kept_whole(learner: Learner) -> None:
