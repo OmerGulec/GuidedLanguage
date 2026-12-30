@@ -58,9 +58,13 @@ WORDS = [
     ("割る", "わる"),
     ("私", "わたし"),
     ("富む", "とむ"),
+    ("如何", "どう"),
     ("奏する", "そうする"),
+    # "Whoa", to a horse.
+    ("どう", "どう"),
     ("孵る", "かえる"),
 ]
+USED = WORDS.index(("奏する", "そうする")) + 1
 GRAMMAR = {
     "te-morau": "てもらう",
     "ta": "た",
@@ -76,7 +80,7 @@ def word(*forms: str) -> Word:
 
 LOOKUP = Lookup(
     [word(*forms) for forms in WORDS],
-    len(WORDS) - 1,
+    USED,
     GRAMMAR,
     Analyser(),
     Grammar(read_rules(GRAMMAR_RULES)),
@@ -97,6 +101,7 @@ def parts(typed: str) -> list[list[str]]:
         ("気がした", [["気がする"], ["ta"]]),
         ("自転車で行った", [["自転車"], ["de.place", "de.means", "de.cause", "de.scope", "da"]]),
         ("学生さん", [["学生"], ["さん"]]),
+        ("どうした", [["如何"], ["する"], ["ta"]]),
     ],
 )
 def test_what_is_typed_comes_apart_into_its_words_and_forms(

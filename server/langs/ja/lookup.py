@@ -342,9 +342,9 @@ class Lookup:
         order = (filed_under, written) if token.is_potential else (written, filed_under)
         for forms in order:
             alike = [id for form in forms for id in self._by_form.get(filed(form), ())]
-            found = [id for id in dict.fromkeys(alike) if self._may_be(id, token)]
+            found = self._best(id for id in alike if self._may_be(id, token))
             if found:
-                return self._best(self._filed_under(token, found) or found)
+                return self._filed_under(token, found) or found
         return []
 
     def _filed_under(self, token: Token, words: Iterable[str]) -> list[str]:
