@@ -81,16 +81,17 @@ class Learners:
     def state(self, account: int, settings: Settings) -> State:
         return self.kept(account, settings).state
 
-    def kept(self, account: int, settings: Settings) -> Kept:
+    def kept(self, account: int, settings: Settings, today: date | None = None) -> Kept:
         """Advanced with new events only when they all come after what it holds and retract
         nothing; an undo, an import of older history, a late event or other settings re-derive
-        (013)."""
+        (013). Where today is given, every day before it is told of as ended, also those since
+        anything happened, which only a clock can tell."""
         with self._lock:
             held = self._held.get(account)
             if held is not None and held.settings != settings:
                 held = None
             new = history(self._db(), account, 0 if held is None else held.sequence)
-            if held is not None and not new:
+            if held is not None and not new and today is None:
                 return held
 
             if held is not None and not _extends(held, [event for _, event in new]):
@@ -102,7 +103,9 @@ class Learners:
                     if after.first is not None and after.day != kept.day:
                         day_ended(kept, after.first, after.day)
                     kept = after
-            kept = replace(kept, sequence=new[-1][0] if new else 0)
+                if today is not None and kept.first is not None:
+                    day_ended(kept, kept.first, today)
+            kept = replace(kept, sequence=new[-1][0] if new else kept.sequence)
             self._held[account] = kept
             return kept
 

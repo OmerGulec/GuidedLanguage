@@ -61,7 +61,6 @@ def test_an_empty_account_shows_the_same_once_a_copy_is_put_back(
 ) -> None:
     client = signed_in(owner)
     saved = client.get("/api/answers/copy")
-    assert "guidedlanguage-2026-11-01.json" in saved.headers["content-disposition"]
     assert EMAIL not in saved.text and "argon2" not in saved.text
     copy = Copy.model_validate_json(saved.content)
 
@@ -117,6 +116,7 @@ def test_answers_are_counted_without_those_undone_and_the_last_copy_is_told_of(o
         },
         {"kind": "Danced", "version": 2, "payload": {}},
         {"kind": "Reviewed", "version": 2, "payload": {"card": "a"}},
+        {"kind": "Unchosen", "version": 2, "payload": {"item": "a"}, "at": "2026-11-01T09:00"},
     ],
 )
 def test_a_file_with_an_event_the_app_cannot_read_is_no_copy(event: dict[str, object]) -> None:

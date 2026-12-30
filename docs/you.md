@@ -1,8 +1,8 @@
 # You: how far you've come
 
-Status: proposed, 30 December 2026. Drawn in `docs/brainstorm/2026-12-30/you/`, and looked over by one fresh reader (`review.md` there). Nothing of it is written yet.
+Status: agreed by the owner and built, 30 December 2026 ("saw those pics now. looks fine."). Drawn in `docs/brainstorm/2026-12-30/you/`, and looked over by one fresh reader (`review.md` there). What was settled while building it is under As built.
 
-**Why.** v1 promised "coverage (fully known, one unknown) over time; reviews per day" and "export of all events", and You has only the settings. Today says what to do and where you stand this morning. Nothing says whether months of it are getting you anywhere. That is what reading measures and a count of answers doesn't, so reading comes first and largest here.
+**Why.** v1 promised "coverage (fully known, one unknown) over time; reviews per day" and "export of all events", and You had only the settings. Today says what to do and where you stand this morning. Nothing says whether months of it are getting you anywhere. That is what reading measures and a count of answers doesn't, so reading comes first and largest here.
 
 It is a page to look at once a week. It asks for nothing and starts nothing: Today stays the only guide (005).
 
@@ -45,8 +45,8 @@ Four made-up histories on the real library (`days.json`). Of 100 lines, with eve
 Forty days away took 8 lines of 49 by the scheduler's reckoning; seven were back after the first day's reviews and all after the third. Twice a week the line rises slowly and never falls by more than two between two days of study. The simulator answers as its rule says, so these show how the page behaves and promise nobody anything.
 
 - **From a sample.** The numbers come from 8,992 lines, 2,000 of each kind (all 992 of the five manga), the first by passage id, which is a hash. Against all 555,732 lines they were at most 3 of 100 off for any kind.
-- **What it costs.** A day's numbers take 0.03 s from the sample and 0.4 s from the whole library. Replaying the owner-sized history with a stop at each day's end took 20 s in the cloud for 96 days, 3.5 s of it for the answers brought along. The laptop replays the owner's real history in about 3 s, so it is about as fast. So a finished day is worked out once and kept in a table of its own, which can be thrown away at any time. It is done behind Today, once the day's work has been sent, so that the page finds it ready; a week without the app costs one replay, some 5 s, that nobody waits for.
-- **What empties the table:** the time zone and the hour a day starts, a new library or other word pages, and an event that comes late or undoes one of a finished day. A change to how many new words a day does not.
+- **What it costs.** A day's numbers take 0.03 s from the sample and 0.4 s from the whole library. Replaying the owner-sized history with a stop at each day's end took 20 s in the cloud for 96 days, 3.5 s of it for the answers brought along. The laptop replays the owner's real history in about 3 s, so it is about as fast. So a finished day is worked out once and kept in a table of its own, which can be thrown away at any time (As built).
+- **What has days worked out again:** the time zone and the hour a day starts, a new library, a change to the code that works a state or a number out, and, from its day on, an event that comes late or undoes one of a finished day. A change to how many new words a day does not, and neither do new word pages.
 
 **Why this holds where Today dropped it.** `docs/today.md` left out how many sentences the learner knows all of: a learner with the 16 commonest words had 639, one with 238 words from all over 489. Those were Tatoeba's short sentences, counted between two learners. Here a line has three words and forms or more, comes from a real text, and is held against the same learner's days before. That common words weigh more is right: they are what the lines are made of.
 
@@ -72,6 +72,19 @@ No change to `core/`, no new kind of event, no new pack, no new dependency.
 - **Tests:** a simulated learner's past day gives the same numbers as that day gave when it was today; a break, an undo and an import of older answers change what they should; a copy put into an empty account gives the same screens, answers from before the limits on long intervals among them. One scene in the walkthrough.
 
 It is less than the new Today was, and fits one chat.
+
+## As built
+
+- **No second replay.** Whenever the server goes through a history, at its start or as answers come, it stops as each study day ends (`api/learners.py`), and that day's numbers are worked out from there (`api/progress.py`, `api/coverage.py`), on a thread of their own: Today neither waits for them nor fails with them. The first opening after a new library works every day out again, about 0.03 s for each.
+- **A kept day names what it was worked out from:** its events, the library, the settings that move a day, and the code itself. A day whose name no longer fits is worked out again, so nothing has to be emptied by hand.
+- **Reviews, missed, new and read** are Today's own counts of that day, by the same code.
+- **Opening it,** on the full library with a made-up learner of the owner's size, in the cloud: You in 0.04 s, 0.3 s the first time. Today as before: 0.25 s, and its first opening after a start 7 to 8 s before and after.
+- **Save a copy** fetches the whole file before it says so. 32,700 answers make 8.5 MB. The settings show at once, and the graph a moment later.
+- **After a break,** the sentence comes only where lines were lost and some are back. The words sentence stays away while the number is 0.
+- **Before the first answer here** the page says that the graph starts on the first day of study, and shows the kinds of text.
+- **No screen shows the mastery distribution,** so it went from the list of later things in v1 too.
+
+A fresh reader of the code found ten things, and all are mended. Three mattered: every link in the app would have saved a file in place of opening its page; Today could wait for the table, and fail with it; and a week only just begun had no bar. The compiled page was gone through in a simulated page, not a browser; the walkthrough's scene (`you: how much of real text is known`) is written and has not been run.
 
 ## Left out
 

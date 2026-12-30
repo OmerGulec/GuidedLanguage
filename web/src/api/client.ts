@@ -171,7 +171,10 @@ export function answersKept(): Promise<AnswersKept | SignedOut> {
 }
 
 /** A file with all the learner's answers. */
-export const COPY = '/api/answers/copy';
+export async function copyOfAnswers(): Promise<Blob | SignedOut> {
+	const response = await call('/api/answers/copy');
+	return response === SIGNED_OUT ? response : await response.blob();
+}
 
 export function settings(): Promise<Settings | SignedOut> {
 	return read<Settings>('/api/settings');

@@ -291,3 +291,37 @@ def test_words_are_told_of_until_lines_move_and_grammar_where_only_it_is_missing
     now = progress(client)
     assert isinstance(now.remark, GrammarMissing)
     assert now.remark.lines == 100 > now.days[-1].known
+
+
+def test_a_day_that_cannot_be_kept_yet_holds_up_nothing_and_is_kept_later(
+    histories: Histories, learner: WithHistory
+) -> None:
+    kept = learner(histories("third-day"))
+    client = kept.app(lambda: NOW)
+    kept.db.execute(
+        "CREATE TRIGGER full BEFORE INSERT ON progress BEGIN SELECT RAISE(ABORT, 'full'); END"
+    )
+    assert client.get("/api/today").status_code == 200
+    kept.db.execute("DROP TRIGGER full")
+    days = progress(client).days
+    assert days == progress(learner(histories("third-day")).app(lambda: NOW)).days
+    assert len(kept.kept()) == len(days) - 1
+
+
+def test_nothing_done_here_is_counted_on_the_eve_of_the_first_day(
+    histories: Histories, learner: WithHistory
+) -> None:
+    here = histories("third-day")
+    eve = end_of(study_day(here[0].at, SETTINGS), SETTINGS) - timedelta(days=1, hours=2)
+    cards = list(dict.fromkeys(e.payload.card for e in here if isinstance(e.payload, Reviewed)))
+    brought = [
+        Event(f"old/{card}", eve, "elsewhere", Reviewed(card, True, "import")) for card in cards
+    ]
+    at_once = learner([*brought, *here])
+    one_by_one = learner(brought)
+    client = one_by_one.app(lambda: NOW)
+    progress(client)
+    one_by_one.add(here)
+    assert progress(client).days == progress(at_once.app(lambda: NOW)).days
+    assert one_by_one.kept() == at_once.kept()
+    assert progress(client).days[0].reviews == 0

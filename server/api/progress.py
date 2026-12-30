@@ -3,8 +3,9 @@ of the work, on every study day since their first here."""
 
 import sqlite3
 from collections.abc import Callable, Generator, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from datetime import date
 from functools import cache, cached_property
 from hashlib import blake2b
@@ -95,31 +96,60 @@ class Progress(BaseModel):
     remark: Remark | None
 
 
+@dataclass(frozen=True, slots=True)
+class Ended:
+    """A day that has ended and is not kept yet."""
+
+    account: int
+    day: date
+    basis: str
+    kept: Kept
+
+
 class Days:
-    """Works out what each day came to, once, and keeps it."""
+    """Works out what each day came to, once, and keeps it. That is done apart from the request
+    the day was found to have ended in, which neither waits for it nor fails with it."""
 
     def __init__(self, db: Callable[[], sqlite3.Connection], library: Library) -> None:
         self._db = db
         self._library = library
         self._sample = Sample(library)
+        self._ended: list[Ended] = []
+        # One worker, so that of two histories of a day the one told of last is kept.
+        self._worker = ThreadPoolExecutor(max_workers=1)
 
     @contextmanager
     def recording(self, account: int) -> Generator[DayEnded]:
-        """Keeps the days it is told have ended, but for those already kept."""
-        found: list[tuple[date, str, str]] = []
+        found: list[Ended] = []
 
         def ended(kept: Kept, first: date, until: date) -> None:
             basis = f"{self._rests_on(kept.settings)}/{kept.applied}"
             eve = first - A_DAY
             day = max(kept.day or eve, eve)
             while day < until:
-                if not has_day(self._db(), account, day, basis):
-                    found.append((day, basis, self.day(kept, day)[0].model_dump_json()))
+                # While others wait to be written, one of them may be another history of this day.
+                if self._ended or not has_day(self._db(), account, day, basis):
+                    found.append(Ended(account, day, basis, kept))
                 day += A_DAY
 
         yield ended
         if found:
-            write_days(self._db(), account, found)
+            self._ended.extend(found)
+            self._worker.submit(self._keep)
+
+    def settled(self) -> None:
+        """Returns once every day told of is kept."""
+        self._worker.submit(self._keep).result()
+
+    def _keep(self) -> None:
+        """What fails to be written waits for the next time."""
+        waiting = tuple(self._ended)
+        if waiting:
+            write_days(self._db(), ((e.account, e.day, e.basis, self._value(e)) for e in waiting))
+            del self._ended[: len(waiting)]
+
+    def _value(self, ended: Ended) -> str:
+        return self.day(ended.kept, ended.day)[0].model_dump_json()
 
     def day(self, kept: Kept, day: date) -> tuple[StudyDay, Coverage]:
         """A day on which nothing happened that is not in what is kept."""
@@ -130,7 +160,7 @@ class Days:
             "one_missing": round(coverage.known.one_missing, DECIMALS),
         }
         # Before the first day here, all there is was brought along.
-        if kept.first is None:
+        if kept.first is None or day < kept.first:
             return StudyDay(day=day, **counts, reviews=0, missed=0, new=0, words_read=0), coverage
         work = Work(
             Day(
@@ -192,8 +222,8 @@ def routes(server: Server, days: Days, signed_in: Callable[..., int]) -> APIRout
 
 def progress(server: Server, days: Days, account: int) -> Progress:
     settings = core_settings(learner_settings(server, account))
-    kept = server.learners.kept(account, settings)
     today = study_day(server.clock(), settings)
+    kept = server.learners.kept(account, settings, today)
     now, coverage = days.day(kept, today)
     kinds = [
         KindCoverage(
@@ -206,9 +236,7 @@ def progress(server: Server, days: Days, account: int) -> Progress:
     if kept.first is None:
         return Progress(days=[], kinds=kinds, remark=None)
 
-    # The days since anything happened have ended too, which only the clock can tell.
-    with days.recording(account) as ended:
-        ended(kept, kept.first, today)
+    days.settled()
     stored = read_days(server.db(), account, kept.first - A_DAY, today)
     found = [*map(StudyDay.model_validate_json, stored), now]
     return Progress(days=found, kinds=kinds, remark=_remark(found, coverage))
@@ -220,10 +248,10 @@ def _remark(days: Sequence[StudyDay], today: Coverage) -> Remark | None:
     if after_break is not None:
         return after_break
     if _both(days[-1]) < FEW_LINES:
-        words = round(today.words)
+        words = _shown(today.words)
         return WordsOnly(known=words) if words else None
-    lines = round(today.every_word)
-    if lines - round(today.known.everything) >= ONLY_GRAMMAR:
+    lines = _shown(today.every_word)
+    if lines - _shown(days[-1].known) >= ONLY_GRAMMAR:
         return GrammarMissing(lines=lines)
     return None
 
@@ -240,4 +268,10 @@ def _after_break(days: Sequence[StudyDay]) -> AfterBreak | None:
 
 
 def _both(day: StudyDay) -> int:
-    return round(day.known + day.one_missing)
+    """The two numbers as the page shows them, added."""
+    return _shown(day.known) + _shown(day.one_missing)
+
+
+def _shown(number: float) -> int:
+    """A half goes up, as it does in the web app."""
+    return int(number + 0.5)

@@ -16,9 +16,9 @@ def has_day(db: sqlite3.Connection, account: int, day: date, basis: str) -> bool
     return row is not None
 
 
-def write_days(db: sqlite3.Connection, account: int, days: Iterable[tuple[date, str, str]]) -> None:
-    """Each day with its basis and its value, in place of what was kept of it."""
-    rows = [(account, day.isoformat(), basis, value) for day, basis, value in days]
+def write_days(db: sqlite3.Connection, days: Iterable[tuple[int, date, str, str]]) -> None:
+    """Each account's day with its basis and its value, in place of what was kept of it."""
+    rows = [(account, day.isoformat(), basis, value) for account, day, basis, value in days]
     with transaction(db):
         db.executemany("INSERT OR REPLACE INTO progress VALUES (?, ?, ?, ?)", rows)
 

@@ -61,13 +61,16 @@ export function answers(total: number, broughtAlong: number): string {
 		: `${all}, ${broughtAlong.toLocaleString('en')} of them from Renshuu.`;
 }
 
-export function copied(last: string | null): string {
+export function copyName(saved: Date): string {
+	return `guidedlanguage-${saved.toISOString().slice(0, 10)}.json`;
+}
+
+export function copied(last: Date | null): string {
 	const what =
 		'A file with all of them, to keep somewhere else. One command on the PC puts them back.';
 	if (last === null) return `${what} Not saved yet.`;
-	const saved = new Date(last);
-	const thisYear = saved.getFullYear() === new Date().getFullYear();
-	const day = saved.toLocaleDateString('en-GB', {
+	const thisYear = last.getFullYear() === new Date().getFullYear();
+	const day = last.toLocaleDateString('en-GB', {
 		day: 'numeric',
 		month: 'long',
 		...(thisYear ? {} : { year: 'numeric' })

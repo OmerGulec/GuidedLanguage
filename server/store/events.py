@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass
 from datetime import datetime
 from typing import Any
 
-from pydantic import TypeAdapter, ValidationError
+from pydantic import TypeAdapter
 
 from core.events import (
     Chosen,
@@ -129,10 +129,11 @@ def readable(event: StoredEvent) -> bool:
     if event.version > VERSION or event.kind not in _ADAPTERS:
         return False
     try:
+        instants = datetime.fromisoformat(event.at), datetime.fromisoformat(event.arrived)
         _ADAPTERS[event.kind].validate_python(event.payload)
-    except ValidationError:
+    except ValueError:
         return False
-    return True
+    return all(instant.tzinfo is not None for instant in instants)
 
 
 def count_answers(db: sqlite3.Connection, account: int) -> Answers:

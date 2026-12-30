@@ -55,11 +55,6 @@ def routes(server: Server, signed_in: Callable[..., int]) -> APIRouter:
         chosen = None if read_settings(db, account) is None else learner_settings(server, account)
         content = Copy(saved=saved, settings=chosen, events=read_stored(db, account))
         record_copy(db, account, saved)
-        name = f"guidedlanguage-{saved:%Y-%m-%d}.json"
-        return Response(
-            content.model_dump_json(),
-            media_type="application/json",
-            headers={"Content-Disposition": f'attachment; filename="{name}"'},
-        )
+        return Response(content.model_dump_json(), media_type="application/json")
 
     return router

@@ -78,9 +78,18 @@
 		return `M${AXIS} ${high} L${top} L${width} ${high} Z`;
 	}
 
-	function bar(done: number, missed: number, n: number): { x: number; right: number; all: number } {
+	/** The last week may have only begun, and then has the room of its days alone. */
+	function bar(
+		done: number,
+		missed: number,
+		n: number
+	): { x: number; wide: number; right: number; all: number } {
+		const from = AXIS + n * room;
+		const own = Math.min(room, width - from);
+		const wide = Math.min(thick, own);
 		return {
-			x: AXIS + n * room + (room - thick) / 2,
+			x: from + (own - wide) / 2,
+			wide,
 			right: ((done - missed) / most) * low,
 			all: (done / most) * low
 		};
@@ -121,8 +130,7 @@
 				<line class="grid" x1={AXIS} x2={width} y1="0" y2="0" />
 				{#each drawn.bars as { done, missed }, n (n)}
 					{#if done > 0}
-						{@const { x, right, all } = bar(done, missed, n)}
-						{@const wide = Math.min(thick, width - x)}
+						{@const { x, wide, right, all } = bar(done, missed, n)}
 						<rect {x} y={low - right} width={wide} height={right} />
 						{#if missed > 0}
 							<rect class="missed" {x} y={low - all} width={wide} height={Math.max(all - right - 1, 1)} />

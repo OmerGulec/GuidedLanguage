@@ -755,7 +755,7 @@ test('you: how much of real text is known, day by day, and a copy of the answers
 
 	await expect(main).toContainText('Not saved yet.');
 	const saving = phone.waitForEvent('download');
-	await phone.getByRole('link', { name: 'Save a copy' }).click();
+	await phone.getByRole('button', { name: 'Save a copy' }).click();
 	const saved = await saving;
 	expect(saved.suggestedFilename()).toMatch(/^guidedlanguage-\d{4}-\d\d-\d\d\.json$/);
 	expect(await saved.failure()).toBeNull();

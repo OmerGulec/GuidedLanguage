@@ -40,14 +40,13 @@
 	let sending = Promise.resolve();
 
 	onMount(async () => {
-		const [far, answers, now] = await Promise.all([
-			answered(progress()),
-			answered(answersKept()),
-			answered(settings())
-		]);
-		if (far === undefined || answers === undefined || now === undefined) return;
-		found = { progress: far, answers };
-		chosen = now;
+		chosen = (await answered(settings())) ?? null;
+	});
+
+	// The settings don't wait for it.
+	onMount(async () => {
+		const [far, answers] = await Promise.all([answered(progress()), answered(answersKept())]);
+		if (far !== undefined && answers !== undefined) found = { progress: far, answers };
 	});
 
 	function change(now: Settings, changed: Partial<Settings>): void {
@@ -66,12 +65,14 @@
 </script>
 
 <Band title="You" link={{ name: 'Settings', href: `#${SETTINGS}` }} />
-{#if found !== null && chosen !== null}
+{#if chosen !== null}
 	{@const now = chosen}
 	<Content>
 		<Stack gap="loose" wide>
-			<HowFar progress={found.progress} broughtAlong={found.answers.brought_along > 0} />
-			<Answers kept={found.answers} />
+			{#if found !== null}
+				<HowFar progress={found.progress} broughtAlong={found.answers.brought_along > 0} />
+				<Answers kept={found.answers} />
+			{/if}
 
 			<Section title="How Japanese is shown" id={SETTINGS}>
 				<Choice
