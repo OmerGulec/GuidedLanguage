@@ -39,7 +39,7 @@
 	<Stack>
 		{#if NOTES[show] !== null}<Text>{NOTES[show]}</Text>{/if}
 		{#if show === 'all' || show === 'learned'}<MarkKey unmet={show === 'all'} />{/if}
-		<Stack gap="tight">
+		<Stack gap="tight" wide>
 			{#each parts as part (part.first)}
 				{@const title = among(part)}
 				<Fold

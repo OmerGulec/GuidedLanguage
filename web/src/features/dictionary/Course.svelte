@@ -50,7 +50,7 @@
 	<Stack>
 		{#if cameAlong}<Text>{CAME_ALONG}</Text>{/if}
 		{#if show === 'all' || show === 'learned'}<MarkKey unmet={show === 'all'} />{/if}
-		<Stack gap="tight">
+		<Stack gap="tight" wide>
 			{#each sections as section (section.title)}
 				<Fold
 					title={section.title}

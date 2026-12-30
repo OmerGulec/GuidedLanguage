@@ -5,13 +5,15 @@
 		gap?: 'tight' | 'normal' | 'loose';
 		/** No wider than a form reads well. */
 		narrow?: boolean;
+		/** As wide as there is room, where what it holds would not fill it by itself. */
+		wide?: boolean;
 		children: Snippet;
 	}
 
-	let { gap = 'normal', narrow = false, children }: Props = $props();
+	let { gap = 'normal', narrow = false, wide = false, children }: Props = $props();
 </script>
 
-<div class={gap} class:narrow>{@render children()}</div>
+<div class={gap} class:narrow class:wide>{@render children()}</div>
 
 <style>
 	div {
@@ -31,6 +33,10 @@
 
 	.loose {
 		gap: var(--space-5);
+	}
+
+	.wide {
+		width: 100%;
 	}
 
 	.narrow {
