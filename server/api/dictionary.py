@@ -10,16 +10,18 @@ from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 
 from api.entries import COURSE_WORDS, GrammarRow, Index, ItemRow, Shelf, WordRow
-from api.library import GrammarView, Library, WordView, item_view
+from api.library import GrammarView, Library, WordView, item_view, meanings
 from api.reader import Unmet, unmet
 from api.server import Server
 from api.settings import core_settings, learner_settings
 from api.standing import Standing, Standings, WhatNext
-from api.study import GOAL, Day, Example, planned, shown_examples
+from api.study import GOAL, Day, Example, Met, met, planned, shown_examples
 from core.candidates import offered_item, offers
 from core.cards import FIRST_RUNGS, Card
 from core.days import study_day
 from core.plan import Plan, Situation
+from core.state import waiting
+from langs.ja.lookup import Place
 
 # The parts words are listed in: from one place among the most common to another, then the words
 # past the course's last.
@@ -30,7 +32,7 @@ MOST_MISSED = 50
 # Words found that are shown at once, and grammar points.
 MOST_FOUND = 30
 # Longer than any word, and as long a sentence as is read at once.
-LONGEST_TYPED = 100
+LONGEST_TYPED = 200
 # A tap and a glance need neither sound nor a keyboard.
 SITUATION = Situation(sound=False, keyboard=False)
 
@@ -88,6 +90,13 @@ class OftenMissed(BaseModel):
     missed: int
 
 
+class WordThere(BaseModel):
+    """A word of a sentence, and the spelling it has there; None where that is kana."""
+
+    row: WordRow
+    spelling: str | None
+
+
 class Found(BaseModel):
     # Written, read or meaning exactly what was typed.
     whole: list[ItemRow]
@@ -99,6 +108,27 @@ class Found(BaseModel):
     within: list[ItemRow]
     # How many more there are than are shown.
     more: int
+    # Of a sentence, its words in the order they stand, and what in it is in no dictionary.
+    sentence: list[WordThere]
+    lacking: list[str]
+
+
+# When New brings a word the learner chose; "paused" while they have set it to bring none.
+type Comes = Literal["today", "tomorrow", "later", "paused"]
+
+
+class Added(BaseModel):
+    """A word the learner chose to learn, as they last told of it."""
+
+    passage: str | None
+    spelling: str | None
+    sentence: str | None
+    meaning: str | None
+    source: str | None
+    met: Met | None
+    # When New brings it; None once it was asked, or marked known, after which it can't be taken
+    # back.
+    comes: Comes | None
 
 
 class Stands(BaseModel):
@@ -121,6 +151,11 @@ class WordItem(BaseModel):
     examples: list[Example]
     # What a word not met offers, as in the reader; None once met.
     unmet: Unmet | None
+    # None for a word that came by itself.
+    added: Added | None
+    # What the dictionary says it means, for the learner to say which it was where they met it; none
+    # where there is one meaning, or a page that says which matters.
+    meanings: list[str]
 
 
 class GrammarItem(BaseModel):
@@ -318,7 +353,55 @@ def _found(typed: str, shelf: Shelf) -> Found:
         made_of=[shelf.row(item) for item in made_of],
         within=[shelf.row(item) for item in within if item in shown],
         more=len(words) + len(grammar) - len(shown),
+        sentence=[
+            WordThere(row=shelf.word_row(word), spelling=place.spelling)
+            for place in hits.sentence
+            for word in _alike(place, shelf)
+        ],
+        lacking=hits.lacking,
     )
+
+
+def _alike(place: Place, shelf: Shelf) -> list[str]:
+    """The word a sentence has, with every other that is written so: 辛い is からい and つらい. In
+    kana there are too many, so the most common stands for them."""
+    words = [id for id in place.words if shelf.lists(id)]
+    written = [id for id in words if place.spelling in shelf.index.words[id].spellings]
+    return written or words[:1]
+
+
+def _added(id: str, shelf: Shelf, day: Day) -> Added | None:
+    state = day.state
+    choice = state.chosen.get(id)
+    if choice is None:
+        return None
+    return Added(
+        passage=choice.passage,
+        spelling=choice.spelling,
+        sentence=choice.sentence,
+        meaning=choice.meaning,
+        source=choice.source,
+        met=met(shelf.library, shelf.word_row(id).written, choice),
+        comes=_comes(id, day) if id in waiting(state) else None,
+    )
+
+
+def _comes(id: str, day: Day) -> Comes:
+    def holds(plan: Plan) -> bool:
+        return any(id in Card.parse(offer).items for offer in plan.new if "/" in offer)
+
+    if holds(day.plan):
+        return "today"
+    if day.settings.chosen_per_day == 0 or day.settings.new_budget == 0:
+        return "paused"
+    return "tomorrow" if holds(day.tomorrow().plan) else "later"
+
+
+def _meanings(id: str, shelf: Shelf) -> list[str]:
+    if id in shelf.library.word_pages.by_word:
+        return []
+    every = ["; ".join(meaning) for meaning in meanings(shelf.library, shelf.index.words[id])]
+    return every if len(every) > 1 else []
 
 
 def _item(id: str, shelf: Shelf, day: Day) -> WordItem | GrammarItem:
@@ -333,6 +416,8 @@ def _item(id: str, shelf: Shelf, day: Day) -> WordItem | GrammarItem:
                 stands=stands,
                 examples=examples,
                 unmet=None if shelf.standings.met(id) else unmet({id: view}, day, library)[id],
+                added=_added(id, shelf, day),
+                meanings=_meanings(id, shelf),
             )
         case GrammarView():
             grammar = library.pack.grammar

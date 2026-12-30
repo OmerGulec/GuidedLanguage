@@ -45,6 +45,9 @@ class Ranking:
     # without an example, but for words the dictionary lacks, which have no meaning, and those in
     # Latin letters, which every learner reads.
     teachable: frozenset[str]
+    # The words that can be learned once a learner chooses them: any that has a meaning, whether or
+    # not the library holds it.
+    choosable: Set[str]
     # Every ranked item, highest rank first, ties by id (009).
     order: tuple[str, ...]
     # The words a gap question is written for; no other word is asked one.
@@ -57,9 +60,11 @@ def ranking(
     eligible: NDArray[np.bool_],
     gaps: Set[str] = frozenset(),
     other_spellings: Sequence[OtherSpelling] = (),
+    choosable: Set[str] | None = None,
 ) -> Ranking:
     """Eligible passages are those the shell may show: translated, and allowed by their
-    source's display policy."""
+    source's display policy. Without the words of a dictionary, those that can be taught can be
+    chosen."""
     items = sorted({column.item for column in pack.columns})
     index = {item: i for i, item in enumerate(items)}
     item_of_column = np.array([index[c.item] for c in pack.columns], dtype=np.int64)
@@ -103,6 +108,7 @@ def ranking(
         asked,
         pack.grammar,
         teachable,
+        teachable - pack.grammar.keys() if choosable is None else choosable - latin,
         order,
         frozenset(gaps),
     )
@@ -228,6 +234,9 @@ def first_card(item: str, state: State, ranking: Ranking) -> Card | None:
     usual, mark = ranking.spellings.get(item), state.marks.get(item)
     if mark is not None:
         return Card((item,), usual if mark.spelling == NOT_TOLD else mark.spelling, RECOGNIZE)
+    choice = state.chosen.get(item)
+    if choice is not None and choice.spelling != NOT_TOLD:
+        return Card((item,), choice.spelling, RECOGNIZE)
     # A word that came with the learner was met as texts mostly write it.
     brought_along = item in state.introduced and item not in state.taught
     begins = usual if brought_along else ranking.first_spellings.get(item, usual)

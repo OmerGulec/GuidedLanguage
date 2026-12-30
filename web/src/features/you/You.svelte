@@ -129,6 +129,13 @@
 					onchange={(grammar_cap) => change(now, { grammar_cap })}
 				/>
 				<Amount
+					label="Words you added among them, at most"
+					note="They come first, in the order you added them."
+					min={0}
+					value={now.chosen_per_day}
+					onchange={(chosen_per_day) => change(now, { chosen_per_day })}
+				/>
+				<Amount
 					label="Reviews a day, at most"
 					note="The rest wait for the next day."
 					min={0}

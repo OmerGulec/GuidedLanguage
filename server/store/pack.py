@@ -245,6 +245,12 @@ def read_grammar(path: Path) -> dict[str, GrammarItem]:
         return _grammar(db)
 
 
+def read_words_with_a_meaning(path: Path) -> frozenset[str]:
+    """Every word of the dictionary, whether or not a passage holds it, that says what it means."""
+    with closing(sqlite3.connect(path)) as db:
+        return frozenset(id for (id,) in db.execute("SELECT id FROM words WHERE glosses != '[]'"))
+
+
 def read_eligible(path: Path) -> NDArray[np.bool_]:
     """Per passage, in the pack's order: whether the app may show it, being translated and
     allowed by its source's display policy (011)."""

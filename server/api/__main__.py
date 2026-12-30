@@ -30,4 +30,5 @@ if __name__ == "__main__":
             raise SystemExit("usage: python -m api [PORT] [--localhost]")
     built_web = BUILD if BUILD.is_dir() else None
     app = create_app(USERS, PACK, now, built_web=built_web, word_pages=read_word_pages())
-    uvicorn.run(app, host=host, port=port)
+    # What a learner looks up, their own sentences among it, is in the addresses it would print.
+    uvicorn.run(app, host=host, port=port, access_log=False)

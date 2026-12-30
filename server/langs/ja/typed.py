@@ -5,7 +5,10 @@ import re
 import unicodedata
 from collections.abc import Iterator, Sequence, Set
 from dataclasses import dataclass
+from typing import Literal
 
+from core.pack import Word
+from langs.ja.analyser import is_kana
 from langs.ja.lookup import Lookup, filed
 from langs.ja.romaji import kana
 
@@ -84,6 +87,32 @@ def judge(typed: str, wanted: Wanted, lookup: Lookup) -> SameWord | AnotherWord:
             return SameWord(as_asked=False)
         warned_of = _formed_among(others, wanted.others, lookup)
     return AnotherWord(warned_of, _start(form, wanted.read, lookup))
+
+
+# How what was typed reads a word. Nearly: but for an ん before a vowel, easily typed as な.
+# Another: as a word spelled alike is read. Unreadable: with something left that is no kana.
+type ReadAs = Literal["right", "nearly", "another", "unreadable", "wrong"]
+
+
+def judge_reading(typed: str, word: Word, spelling: str, lookup: Lookup) -> ReadAs:
+    form = _japanese(typed)
+    if is_read_so(typed, word):
+        return "right"
+    if form.strip("ー") == "" or not is_kana(form):
+        return "unreadable"
+    if any(_said(form) == _said(reading) for reading in word.readings):
+        return "nearly"
+    alike = (other for other in lookup.words_written(spelling) if other.id != word.id)
+    return "another" if any(is_read_so(typed, other) for other in alike) else "wrong"
+
+
+def is_read_so(typed: str, word: Word) -> bool:
+    """Whether it is one of a word's readings, to the kana. A Japanese keyboard takes nn for ん
+    alone, so tanni is たんい too."""
+    form = _japanese(typed)
+    doubled = (form.replace(meant, written) for written, meant in NN.items() if meant in form)
+    typed_so = {_without_bars(filed(one)) for one in (*_meant(form), *doubled)}
+    return any(_without_bars(filed(reading)) in typed_so for reading in word.readings)
 
 
 def _japanese(typed: str) -> str:

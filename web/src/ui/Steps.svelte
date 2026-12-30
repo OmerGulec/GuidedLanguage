@@ -15,8 +15,8 @@
 </script>
 
 <script lang="ts">
-	import Bilingual from './Bilingual.svelte';
 	import CountLink from './Count.svelte';
+	import Pieces from './Pieces.svelte';
 
 	interface Props {
 		label: string;
@@ -46,11 +46,7 @@
 				<span class="unit">{step.unit}</span>
 			</span>
 			{#if step.note !== undefined}
-				<small>
-					{#each step.note as piece, i (i)}{#if typeof piece === 'string'}<Bilingual
-								text={piece}
-							/>{:else}<CountLink {...piece} current={open} />{/if}{/each}
-				</small>
+				<small><Pieces pieces={step.note} current={open} /></small>
 			{/if}
 		</li>
 	{/each}

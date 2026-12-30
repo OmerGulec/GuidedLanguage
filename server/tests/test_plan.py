@@ -4,7 +4,7 @@ from typing import Literal
 
 from core.candidates import Ranking, candidates, ranking
 from core.cards import Card
-from core.events import Chosen, Event, Introduced, LookedUp, Marked, Reviewed
+from core.events import Chosen, Event, Introduced, LookedUp, Marked, Reviewed, Unchosen
 from core.pack import Column, GrammarItem
 from core.plan import Plan, Situation, plan
 from core.settings import Settings
@@ -260,6 +260,63 @@ def test_a_word_the_dictionary_lacks_is_never_taught_however_frequent_or_chosen(
 
     offered = plan(state, pack, lacking, "reader", Situation(), TOKYO, at(2, 20)).new
     assert offered == tuple(map(first_card, WORDS[1:]))
+
+
+def test_a_chosen_word_needs_no_sentence_and_is_learned_as_it_was_spelled() -> None:
+    known = ranking(PACK, TOKYO, everywhere(PACK), choosable={"w:barrier", *WORDS})
+    history = [event(at(1, 9), Chosen("w:barrier", spelling="結界"))]
+
+    def offered(order: Ranking) -> tuple[str, ...]:
+        return plan(derive(history, TOKYO), PACK, order, "reader", Situation(), TOKYO, at(2, 9)).new
+
+    assert offered(known)[0] == Card(("w:barrier",), "結界", "recognize").id
+    # A word with no meaning, or that no dictionary has, is not.
+    unlisted = offered(ranking(PACK, TOKYO, everywhere(PACK)))
+    assert all("w:barrier" not in offer for offer in unlisted)
+
+
+def test_a_word_taken_back_does_not_come_by_itself_the_same_day() -> None:
+    first = WORDS[0]
+    chosen = [event(at(1, 9), Chosen(first)), event(at(2, 9), Introduced(first, "new"))]
+    back = [*chosen, event(at(2, 10), Unchosen(first))]
+    assert words_plan(chosen, 2)[0] == first_card(first)
+    assert first_card(first) not in words_plan(back, 2)
+    assert first_card(first) in words_plan(back, 3)
+    assert first_card(first) in words_plan([*back, event(at(2, 11), Chosen(first))], 3)
+
+
+def test_words_to_be_typed_come_with_the_chosen_first() -> None:
+    settings = replace(TOKYO, typed_per_day=1)
+    order = ranking(PACK, settings, everywhere(PACK), gaps=set(WORDS))
+    days = (1, 2, 6, 20, 60)
+    learned = [review(first_card(word), day) for word in WORDS for day in days]
+    chosen = event(at(0, 9), Chosen(WORDS[-1]))
+
+    def typed(history: list[Event]) -> list[str]:
+        state = derive(history, settings, order.gaps)
+        found = plan(state, PACK, order, "reader", Situation(), settings, at(125, 9)).reviews
+        return [card for card in found if card.endswith("/cloze")]
+
+    assert typed(learned) == [f"{WORDS[0]}/cloze"]
+    assert typed([chosen, *learned]) == [f"{WORDS[-1]}/cloze"]
+
+
+def test_past_the_days_limit_a_chosen_word_comes_before_every_other_but_one_looked_up() -> None:
+    settings = replace(TOKYO, review_cap=2)
+    learned = [review(first_card(word), 1) for word in WORDS]
+    chosen = [
+        event(at(0, 9), Chosen("w:rare", spelling=None)),
+        event(at(1, 8), Introduced("w:rare", "new")),
+        review("w:rare/recognize", 1),
+    ]
+    looked = event(at(39, 9), LookedUp(WORDS[-1], "p0", "", ""))
+
+    def asked(history: list[Event]) -> tuple[str, ...]:
+        state = derive(history, settings)
+        return plan(state, PACK, RANKING, "reader", Situation(), settings, at(40, 9)).reviews
+
+    assert asked([*learned, *chosen]) == ("w:rare/recognize", first_card(WORDS[0]))
+    assert asked([*learned, *chosen, looked]) == (first_card(WORDS[-1]), "w:rare/recognize")
 
 
 def test_a_chosen_word_met_but_not_yet_asked_keeps_its_place() -> None:

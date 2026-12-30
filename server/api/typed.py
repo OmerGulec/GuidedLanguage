@@ -1,5 +1,6 @@
-"""Telling a learner whether what they typed into a sentence is the word it asks for
-(docs/typing.md). What comes of it is an event like any answer, which the client posts."""
+"""Telling a learner whether what they typed is the word a sentence asks for (docs/typing.md), or
+how a word is read (docs/today.md). What comes of it is an event like any answer, which the client
+posts."""
 
 import re
 from collections.abc import Callable
@@ -12,8 +13,8 @@ from api.library import Library
 from api.word_pages import Gap, OtherWord, WordPage
 from langs.ja.analyser import is_kana
 from langs.ja.lookup import Lookup
-from langs.ja.typed import AnotherWord, SameWord, Wanted, judge
-from store.texts import read_passage, read_ruby
+from langs.ja.typed import AnotherWord, ReadAs, SameWord, Wanted, judge, judge_reading
+from store.texts import read_passage, read_ruby, read_word
 
 NOT_FOUND = 404
 LONGEST_TYPED = 100
@@ -45,6 +46,18 @@ class Another(BaseModel):
     starts: str | None
 
 
+class ReadingTry(BaseModel):
+    word: str
+    spelling: str
+    typed: Annotated[str, Field(min_length=1, max_length=LONGEST_TYPED)]
+
+
+class ReadSo(BaseModel):
+    """How what was typed reads the word."""
+
+    read: ReadAs
+
+
 type Judged = Annotated[Right | Another, Field(discriminator="kind")]
 
 
@@ -62,6 +75,13 @@ def routes(library: Library, lookup: Lookup, signed_in: Callable[..., int]) -> A
             case AnotherWord(other=other, starts=starts):
                 why = None if other is None else untold(page.gap.others[other], page, page.gap)
                 return Another(why=why, starts=starts)
+
+    @router.post("/reading")
+    def reading(sent: ReadingTry) -> ReadSo:
+        word = read_word(library.db(), sent.word)
+        if word is None:
+            raise HTTPException(NOT_FOUND, f"the dictionary has no {sent.word}")
+        return ReadSo(read=judge_reading(sent.typed, word, sent.spelling, lookup))
 
     return router
 

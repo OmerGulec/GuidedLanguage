@@ -16,7 +16,7 @@ from itertools import chain, product
 from core.pack import Word
 from langs.ja.analyser import SURU, Analyser, hiragana, is_kana
 from langs.ja.grammar import Grammar
-from langs.ja.tokens import SUFFIX, Token
+from langs.ja.tokens import PARTICLE, SUFFIX, Token
 
 GODAN = "五段"
 UNINFLECTED = "*"
@@ -50,6 +50,7 @@ STANDS_ALONE = frozenset({"意志推量形", "命令形", "終止形-一般"})
 # The analyser's marks of what leans on the word before it: the いる of 降っている, the そう of
 # 降りそう.
 LEANING = frozenset({"非自立可能", "助動詞語幹"})
+KATAKANA = re.compile(r"[ァ-ヺー]+")
 # What stands around a form in how a lesson writes it: V-て, clause + N.
 FRAME = re.compile(r"[A-Za-z+\s-]+")
 
@@ -78,6 +79,16 @@ class Part:
 
     items: Sequence[str]
     is_word: bool
+
+
+@dataclass(frozen=True, slots=True)
+class Place:
+    """A word where a sentence has it."""
+
+    # It, or where kana fits several, all it may be, the most common first.
+    words: Sequence[str]
+    # The first as the dictionary lists it in the spelling it has there; None where it is in kana.
+    spelling: str | None
 
 
 class Lookup:
@@ -115,6 +126,9 @@ class Lookup:
         """The words and forms written or read exactly so."""
         return list(self._by_form.get(filed(typed), ()))
 
+    def words_written(self, spelling: str) -> list[Word]:
+        return [self._words[id] for id in self.written_so(spelling) if id in self._words]
+
     def holding(self, typed: str) -> Iterator[str]:
         """The words and forms it is part of."""
         part = filed(typed)
@@ -133,6 +147,54 @@ class Lookup:
             if any(self.holding(typed)):
                 return []
         return self._parts(self._tokens(typed))
+
+    def in_sentence(self, text: str) -> tuple[list[Place], list[str]]:
+        """The words of a sentence in the order they stand, each once, past its marks and its
+        grammar; and what in it is no word listed here, such as a name."""
+        tokens = self._tokens(text)
+        runs = list(self._runs(tokens, self._in_forms(tokens)))
+        unlisted = [tokens[at].start for at, _, words in runs if not words]
+        # A name in katakana is torn into words by chance, with something left over: ガン and ダル.
+        names = [
+            name
+            for name in KATAKANA.finditer(text)
+            if any(name.start() <= start < name.end() for start in unlisted)
+        ]
+        places: dict[str, Place] = {}
+        lacking: dict[str, None] = {}
+        for at, end, joined in runs:
+            start = tokens[at].start
+            words = self._meant_there(joined, tokens[at:end])
+            if name := next((n for n in names if n.start() <= start < n.end()), None):
+                lacking[name[0]] = None
+            elif words:
+                spelling = self._spelling(words[0], tokens[at:end])
+                places.setdefault(words[0], Place(words, spelling))
+            elif tokens[at].is_word and not tokens[at].is_number:
+                lacking[tokens[at].surface] = None
+        return list(places.values()), list(lacking)
+
+    def _meant_there(self, words: list[str], tokens: Sequence[Token]) -> list[str]:
+        """The words a sentence means where a run of it can be listed as one. With a particle at
+        its end, that is so only where the whole is the commoner: 実は, but not 今日は, which is
+        also こんにちは; and never with の, since 彼の is not あの. And a name is no word that only
+        sounds like it: トム, 富む."""
+        first, last = tokens[0], tokens[-1]
+        if len(tokens) > 1 and last.part_of_speech == PARTICLE:
+            alone = self._words_of(first)
+            if words and alone:
+                commoner = self._place[alone[0]] < self._place[words[0]]
+                return alone if commoner or last.surface == "の" else words
+        if len(tokens) == 1 and first.is_name:
+            forms = {id: (*self._words[id].spellings, *self._words[id].readings) for id in words}
+            return [id for id in words if first.surface in forms[id]]
+        return words
+
+    def _spelling(self, id: str, tokens: Sequence[Token]) -> str | None:
+        *head, last = tokens
+        before = "".join(token.surface for token in head)
+        written = {filed(before + form) for form in (last.base, *_dictionary_forms(last))}
+        return next((s for s in self._words[id].spellings if filed(s) in written), None)
 
     def reading(self, typed: str) -> str:
         return filed("".join(token.surface_reading for token in self._tokens(typed)))
@@ -223,26 +285,38 @@ class Lookup:
             return self._analyser.tokens(text)
 
     def _parts(self, tokens: Sequence[Token]) -> list[Part]:
-        forms = self._rules.find(tokens)
-        in_forms = {i for form in forms for i in form.tokens if i not in form.words}
-
+        forms, in_forms = self._rules.find(tokens), self._in_forms(tokens)
         found: list[tuple[int, Part]] = []
         joined: set[int] = set()
-        at = 0
-        while at < len(tokens):
-            end, words = self._word_from(tokens, at, in_forms)
+        for at, end, words in self._runs(tokens, in_forms):
             if words:
                 found.append((tokens[at].start, Part(words, True)))
                 if end > at + 1:
                     joined.update(range(at, end))
-            elif at not in in_forms:
+            else:
                 return []
-            at = end
         found += [
             (form.start, Part(form.uses, False)) for form in forms if joined.isdisjoint(form.tokens)
         ]
         found.sort(key=lambda part: part[0])
         return [part for _, part in found]
+
+    def _in_forms(self, tokens: Sequence[Token]) -> set[int]:
+        """The tokens that are part of a form and no word by themselves."""
+        forms = self._rules.find(tokens)
+        return {i for form in forms for i in form.tokens if i not in form.words}
+
+    def _runs(
+        self, tokens: Sequence[Token], in_forms: set[int]
+    ) -> Iterator[tuple[int, int, list[str]]]:
+        """Each word from the token it starts at to where it ends; and with no words, each token
+        that is neither one nor part of a form."""
+        at = 0
+        while at < len(tokens):
+            end, words = self._word_from(tokens, at, in_forms)
+            if words or at not in in_forms:
+                yield at, end, words
+            at = end
 
     def _word_from(
         self, tokens: Sequence[Token], at: int, in_forms: set[int]

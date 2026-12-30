@@ -32,6 +32,10 @@ def account_by_email(db: sqlite3.Connection, email: str) -> int | None:
     return None if row is None else row[0]
 
 
+def every_account(db: sqlite3.Connection) -> list[int]:
+    return [id for (id,) in db.execute("SELECT id FROM accounts ORDER BY id")]
+
+
 def sign_in(db: sqlite3.Connection, email: str, password: str, now: datetime) -> str | None:
     """A new session's token, or None when the email or password is wrong."""
     row = db.execute(

@@ -1,5 +1,5 @@
 from collections import Counter
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from itertools import chain, islice
@@ -175,7 +175,11 @@ def _new(
     spellings_started = sum(card.rung == SPELLING for card in learned_today)
 
     chosen = _chosen(state, ranking, today, settings.chosen_per_day - chosen_started)
-    ranked = (offer for offer in offers(state, ranking, goal) if offer not in chosen)
+    ranked = (
+        offer
+        for offer in offers(state, ranking, goal)
+        if offer not in chosen and state.unchosen.get(offered_item(offer, ranking)) != today
+    )
     rested = _rested(state, today, settings)
     carrying = _carrying(state, now, settings)
     # A word that was asked lately, or is to be today, lets its other spelling wait.
@@ -215,15 +219,15 @@ def _new(
 
 def _chosen(state: State, ranking: Ranking, today: date, room: int) -> list[str]:
     """First cards of words chosen with Learn this on an earlier study day, in the order chosen,
-    as many as the day has room for: they come first among new words (009)."""
+    as many as the day has room for: they come first among new words, and need no sentence of the
+    library's (009)."""
     cards: list[str] = []
     for item in waiting(state):
         if len(cards) >= room:
             break
         earlier = state.chosen[item].day < today
         first = first_card(item, state, ranking)
-        teachable = item in ranking.teachable and item not in ranking.grammar
-        if earlier and teachable and first is not None:
+        if earlier and item in ranking.choosable and first is not None:
             cards.append(first.id)
     return cards
 
@@ -303,7 +307,14 @@ def _reviews(
         for held in state.cards.values()
     )
     steps: list[tuple[datetime, str]] = []
-    due: list[tuple[bool, float, str]] = []
+    # A look-up's first, then words the learner chose, which the library may hardly have, then by
+    # how common the item is (009).
+    due: list[tuple[bool, bool, float, str]] = []
+
+    def place(items: Iterable[str]) -> tuple[bool, float]:
+        chosen = any(item in state.chosen for item in items)
+        return not chosen, -max(ranking.frequency.get(item, 0) for item in items)
+
     to_type: set[str] = set()
     for card_id, held in state.cards.items():
         card = Card.parse(card_id)
@@ -331,13 +342,12 @@ def _reviews(
         if scheduled and stepping:
             steps.append((held.due, card_id))
         elif made_due or scheduled:
-            frequency = max(ranking.frequency.get(item, 0) for item in card.items)
-            due.append((not made_due, -frequency, card_id))
+            due.append((not made_due, *place(card.items), card_id))
 
     # Every device the app runs on can type, so no situation rules a typing question out.
-    by_place = sorted((-ranking.frequency.get(item, 0), item) for item in to_type)
-    asked = ((place, item, Card((item,), None, CLOZE).id) for place, item in by_place)
-    ready = [(True, place, card_id) for place, item, card_id in asked if rested(item, card_id)]
+    by_place = sorted(to_type, key=lambda item: (*place((item,)), item))
+    asked = ((item, Card((item,), None, CLOZE).id) for item in by_place)
+    ready = [(True, *place((item,)), card_id) for item, card_id in asked if rested(item, card_id)]
     due += ready[: max(0, settings.typed_per_day - typed_today)]
 
     # A marked item's first card comes due from its starting memory (013, 014). It comes the
@@ -365,7 +375,7 @@ def _reviews(
         )
         scheduled = starting(item, mark, settings).memory.due < end_of_day
         if made_due or scheduled:
-            due.append((not made_due, -ranking.frequency.get(item, 0), card.id))
+            due.append((not made_due, *place((item,)), card.id))
 
     # A learning step comes once due, so a just-learned card returns with other cards between.
     # One due later in the day waits until the rest is done, then comes early rather than
@@ -373,5 +383,5 @@ def _reviews(
     steps.sort()
     due.sort()
     capped = due[: max(0, settings.review_cap - reviewed_today)]
-    reviews = tuple(card for at, card in steps if at <= now) + tuple(c for _, _, c in capped)
+    reviews = tuple(card for at, card in steps if at <= now) + tuple(c for *_, c in capped)
     return reviews, tuple(card for at, card in steps if at > now)

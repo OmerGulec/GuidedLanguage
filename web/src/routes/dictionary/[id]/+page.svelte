@@ -7,11 +7,13 @@
 	import Examples from '../../../features/study/Examples.svelte';
 	import Lesson from '../../../features/study/Lesson.svelte';
 	import WordEntry from '../../../features/study/WordEntry.svelte';
+	import { metIn } from '../../../ui/address';
 </script>
 
 {#snippet entry(found: Item, stands: Snippet)}
 	{#if found.kind === 'word'}
-		<WordEntry word={found.item} spelling={found.row.written} passage={null} marks={[]}>
+		{@const asked = found.added !== null && found.meanings.length > 0}
+		<WordEntry word={found.item} spelling={found.row.written} passage={null} marks={[]} {asked}>
 			{@render stands()}
 		</WordEntry>
 	{:else}
@@ -20,4 +22,4 @@
 	<Examples examples={found.examples} />
 {/snippet}
 
-<ItemPage id={page.params.id ?? ''} page={entry} />
+<ItemPage id={page.params.id ?? ''} page={entry} met={metIn(page.url.searchParams)} />

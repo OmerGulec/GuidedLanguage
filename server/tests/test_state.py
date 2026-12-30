@@ -12,10 +12,11 @@ from core.events import (
     Read,
     Retracted,
     Reviewed,
+    Unchosen,
 )
 from core.memory import recall, review
 from core.settings import Settings
-from core.state import LAST_ANSWERS, MOST_WAITING, Answers, State, derive, waiting
+from core.state import LAST_ANSWERS, Answers, Choice, State, derive, waiting
 from core.values import value
 from tests.history import TOKYO, at, event
 
@@ -179,31 +180,57 @@ def test_lookup_makes_the_item_due_next_study_day_until_reviewed() -> None:
     assert SUBJECT not in reviewed.made_due
 
 
-def test_twenty_chosen_words_wait_at_most_and_a_word_already_met_is_never_chosen() -> None:
-    words = [f"w:{n}" for n in range(MOST_WAITING + 2)]
+def chose(item: str, when: datetime) -> Event:
+    return event(when, Chosen(item))
+
+
+def test_every_chosen_word_waits_but_one_already_met() -> None:
+    words = [f"w:{n}" for n in range(30)]
     met = [
         event(at(1, 8), Introduced(words[0], "new")),
         event(at(1, 8), Marked(words[1], "known", "hand")),
     ]
-    chosen = [
-        event(at(1, 9) + timedelta(minutes=n), Chosen(word, "p0")) for n, word in enumerate(words)
-    ]
-    assert waiting(derive([*met, *chosen], TOKYO)) == words[2 : MOST_WAITING + 2]
+    chosen = [chose(word, at(1, 9) + timedelta(minutes=n)) for n, word in enumerate(words)]
+    assert waiting(derive([*met, *chosen], TOKYO)) == words[2:]
 
-    full = [
-        event(at(1, 9) + timedelta(minutes=n), Chosen(word, "p0")) for n, word in enumerate(words)
-    ]
-    assert waiting(derive(full, TOKYO)) == words[:MOST_WAITING]
+    begun = [passed_card(words[2], at(2, 9)), event(at(2, 9), Marked(words[3], "known", "hand"))]
+    state = derive([*met, *chosen, *begun], TOKYO)
+    assert waiting(state) == words[4:]
+    assert set(state.chosen) == set(words[2:])
 
-    begun = [
-        *full,
-        passed_card(words[0], at(2, 9)),
-        event(at(2, 9), Marked(words[1], "known", "hand")),
-    ]
-    assert waiting(derive([*begun, event(at(2, 10), Chosen(words[-1], "p0"))], TOKYO)) == [
-        *words[2:MOST_WAITING],
-        words[-1],
-    ]
+
+def test_what_is_told_of_a_chosen_word_later_keeps_its_place_and_its_day() -> None:
+    sentence = "古い結界がある。"
+    told = Chosen("w:1", None, "結界", sentence, meaning="barrier", source="A game")
+    first = [chose("w:1", at(1, 9)), chose("w:2", at(1, 10))]
+    state = derive([*first, event(at(2, 9), told)], TOKYO)
+    assert waiting(state) == ["w:1", "w:2"]
+    assert state.chosen["w:1"] == Choice(
+        at(1, 9).date(), None, "結界", sentence, "barrier", "A game"
+    )
+    # Also once it is learned, since the list of words added lasts.
+    learned = [*first, passed_card("w:1", at(2, 9)), event(at(3, 9), told)]
+    assert derive(learned, TOKYO).chosen["w:1"].source == "A game"
+
+
+def test_a_word_chosen_again_from_a_line_keeps_what_was_told_of_it() -> None:
+    told = event(at(1, 9), Chosen("w:1", None, "結界", "古い結界がある。", source="A game"))
+    again = event(at(1, 10), Chosen("w:1", "p7", "結界"))
+    assert derive([told, again], TOKYO).chosen == derive([told], TOKYO).chosen
+
+
+def test_a_chosen_word_can_be_taken_back_until_it_was_asked() -> None:
+    chosen = [chose("w:1", at(1, 9)), event(at(2, 9), Introduced("w:1", "new"))]
+    back = event(at(2, 10), Unchosen("w:1"))
+    state = derive([*chosen, back], TOKYO)
+    assert (state.chosen, state.introduced, state.taught) == ({}, {}, {})
+    assert waiting(derive([*chosen, back, chose("w:1", at(2, 11))], TOKYO)) == ["w:1"]
+
+    asked = derive([*chosen, passed_card("w:1", at(2, 9)), back], TOKYO)
+    assert "w:1" in asked.chosen and "w:1" in asked.introduced
+    # Nor does it touch a word that came by itself.
+    by_itself = [event(at(1, 9), Introduced("w:1", "new")), back]
+    assert "w:1" in derive(by_itself, TOKYO).introduced
 
 
 def passed_card(item: str, when: datetime) -> Event:

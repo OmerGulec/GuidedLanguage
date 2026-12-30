@@ -80,11 +80,27 @@ class Skipped:
 
 @dataclass(frozen=True, slots=True)
 class Chosen:
-    """Learn this, on a word not met yet (009)."""
+    """Learn this, on a word not met yet (009); or, of a word chosen before, all that is now said of
+    it."""
 
     item: str
-    # The line it was looked up in, a second example when it is taught.
-    passage: str
+    # The line of a text it was looked up in, a second example when it is taught.
+    passage: str | None = None
+    # As of a look-up: it is learned as it was spelled where it was met.
+    spelling: str | None = NOT_TOLD
+    # The learner's own sentence, for a word met elsewhere than in the library.
+    sentence: str | None = None
+    # Which of its meanings it had there, as the dictionary puts it; None until picked.
+    meaning: str | None = None
+    # Where it is from, in the learner's words.
+    source: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class Unchosen:
+    """Don't learn this, on a word chosen and not asked yet."""
+
+    item: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -112,6 +128,7 @@ type Payload = (
     | Missed
     | Skipped
     | Chosen
+    | Unchosen
     | Marked
     | Retracted
 )

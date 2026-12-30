@@ -13,6 +13,7 @@
 	import Terms from '../../ui/Terms.svelte';
 	import Text from '../../ui/Text.svelte';
 	import { readings } from './marks';
+	import Meanings from './Meanings.svelte';
 
 	interface Props {
 		word: Word;
@@ -20,11 +21,13 @@
 		passage: PassageView | null;
 		/** Where the word stands in the passage. */
 		marks: Span[];
+		/** Whether what it means is asked of the learner below, and so not said here. */
+		asked?: boolean;
 		/** More about how the word is met, after its sentence. */
 		children?: Snippet;
 	}
 
-	let { word, spelling, passage, marks, children }: Props = $props();
+	let { word, spelling, passage, marks, asked = false, children }: Props = $props();
 
 	const page = $derived(word.page ?? null);
 	const read = $derived(readings(word, spelling));
@@ -53,7 +56,11 @@
 			{:else if page !== null && page.accent !== null}
 				<Text><Accent reading={spelling} accent={page.accent} /></Text>
 			{/if}
-			<Text size="title">{word.meaning.join('; ')}</Text>
+			{#if page === null}
+				{#if !asked}<Meanings {word} />{/if}
+			{:else}
+				<Text size="title">{word.meaning.join('; ')}</Text>
+			{/if}
 			{#if usual !== null}
 				<Text size="small">Mostly written <Japanese>{usual}</Japanese></Text>
 			{/if}

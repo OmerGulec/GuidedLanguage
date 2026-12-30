@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-import type { DayList, Reading, Today } from '../src/api/client';
+import type { DayList, Reading, Today, WordItem, WordList } from '../src/api/client';
 import { QUESTIONS } from '../src/features/study/wording';
 import { loading, openedOn, stepOf, Walk, ZONE } from './walk';
 
@@ -65,7 +65,7 @@ for (const learner of FIRST_DAYS) {
 			expect(screen).toBe('card');
 			if (!seen.includes('card')) await walk.shot('3-check');
 			seen.push('card');
-			const asksWord = (await walk.lines()).includes(QUESTIONS.word);
+			const asksWord = (await walk.lines()).includes(QUESTIONS.typedReading);
 			// The first check is missed once, so its retry shows at the end.
 			await walk.turn(missed);
 			if (asksWord) await walk.expectNoReadingOverTheWord();
@@ -229,39 +229,7 @@ test('the dictionary: closing a part of a list moves nothing else on the screen'
 	await walk.end();
 });
 
-test('reviews: practice only, each card asking its question in words', async ({
-	browser
-}, info) => {
-	const walk = await Walk.start(browser, 'three-months', info.outputPath('video'));
-	await walk.shot('1-today');
-	await walk.press('Continue');
-
-	for (let n = 0; n < REVIEWS_WALKED; n++) {
-		expect(await walk.screen()).toBe('card');
-		await walk.expectPlainWords();
-		const lines = await walk.lines();
-		expect(lines).not.toContain('New word');
-		expect(lines).not.toContain('New grammar');
-		expect(Object.values(QUESTIONS).some((asked) => lines.includes(asked))).toBe(true);
-		if (n === 0) await walk.shot('2-card');
-		// Once a grammar card has graduated, only its answer marks the form.
-		const unmarked = lines.includes(QUESTIONS.sentence);
-		if (unmarked) await expect(walk.phone.locator('main mark')).toHaveCount(0);
-		await walk.turn(n !== 2);
-		if (unmarked) await expect(walk.phone.locator('main mark')).not.toHaveCount(0);
-		if (lines.includes(QUESTIONS.word)) await walk.expectNoReadingOverTheWord();
-		if (n === 0) await walk.shot('3-card-answer');
-		await walk.mark(n !== 2);
-		if (n === 4) {
-			await loading(walk.phone, () => walk.phone.getByRole('button', { name: 'Undo' }).click());
-		}
-	}
-
-	await walk.phone.getByRole('link', { name: 'Today' }).first().click();
-	await walk.shot('4-today-after');
-	await walk.end();
-});
-
+// Before the reviews, which the same learner answers.
 test('today: each number opens its list, covered until answered, and Back finds its place', async ({
 	browser
 }, info) => {
@@ -321,6 +289,123 @@ test('today: each number opens its list, covered until answered, and Back finds 
 	await loading(phone, () => cards(phone).last().getByRole('link').click());
 	await walk.press('Back');
 	await expect.poll(scrolled).toBe(left);
+	await walk.end();
+});
+
+test('reviews: practice only, each card asking its question in words', async ({
+	browser
+}, info) => {
+	const walk = await Walk.start(browser, 'three-months', info.outputPath('video'));
+	await walk.shot('1-today');
+	await walk.press('Continue');
+
+	for (let n = 0; n < REVIEWS_WALKED; n++) {
+		expect(await walk.screen()).toBe('card');
+		await walk.expectPlainWords();
+		const lines = await walk.lines();
+		expect(lines).not.toContain('New word');
+		expect(lines).not.toContain('New grammar');
+		expect(Object.values(QUESTIONS).some((asked) => lines.includes(asked))).toBe(true);
+		if (n === 0) await walk.shot('2-card');
+		// Once a grammar card has graduated, only its answer marks the form.
+		const unmarked = lines.includes(QUESTIONS.sentence);
+		if (unmarked) await expect(walk.phone.locator('main mark')).toHaveCount(0);
+		await walk.turn(n !== 2);
+		if (unmarked) await expect(walk.phone.locator('main mark')).not.toHaveCount(0);
+		if (lines.includes(QUESTIONS.typedReading)) await walk.expectNoReadingOverTheWord();
+		if (n === 0) await walk.shot('3-card-answer');
+		await walk.mark(n !== 2);
+		if (n === 4) {
+			await loading(walk.phone, () => walk.phone.getByRole('button', { name: 'Undo' }).click());
+		}
+	}
+
+	await walk.phone.getByRole('link', { name: 'Today' }).first().click();
+	await walk.shot('4-today-after');
+	await walk.end();
+});
+
+test('adding a word: found in a pasted sentence, told of, met, and its reading typed', async ({
+	browser
+}, info) => {
+	const walk = await Walk.start(browser, 'third-day', info.outputPath('video'));
+	const phone = walk.phone;
+	const main = phone.locator('main');
+	const api = async <T>(path: string): Promise<T> =>
+		(await (await phone.request.get(new URL(path, walk.base).href)).json()) as T;
+
+	// Words to come that nothing was written for, one for each half of the scene.
+	const coming = await api<WordList>('/api/dictionary/words?show=coming');
+	const rows = coming.parts.flatMap((part) => part.rows).filter((row) => row.reading !== null);
+	const unwritten: WordItem[] = [];
+	for (const row of rows.reverse()) {
+		const item = await api<WordItem>(`/api/dictionary/items/${encodeURIComponent(row.id)}`);
+		if (item.item.page === null && item.item.spellings.includes(row.written)) unwritten.push(item);
+		if (unwritten.length === 2) break;
+	}
+	const [found, added] = unwritten;
+	if (found === undefined || added === undefined) throw new Error('every word has a page');
+
+	await walk.open('/');
+	await expect(main).toContainText('Met a word in a game');
+	await loading(phone, () => main.getByRole('link', { name: 'Add a word' }).click());
+	const sentence = `古い、${found.row.written}！`;
+	await loading(phone, () => phone.getByRole('searchbox').fill(sentence));
+	await expect(main).toContainText('Words in this sentence:');
+	await walk.expectPlainWords();
+	await phone.screenshot({ path: 'screenshots/third-day/adding-1-sentence-phone.png' });
+	await loading(phone, () => main.getByRole('link', { name: found.row.written }).click());
+	await loading(phone, () => main.getByRole('button', { name: 'Learn this' }).click());
+	await expect(main).toContainText('It comes tomorrow, first among your new words.');
+	await expect(main.locator('mark').first()).toHaveText(found.row.written);
+
+	const told = phone.waitForRequest((r) => r.url().endsWith('/api/events'));
+	const source = main.getByLabel('Where it is from, if you like');
+	await source.fill("The game I'm playing");
+	await loading(phone, () => source.blur());
+	expect((await told).postData()).toContain(sentence);
+	await walk.expectPlainWords();
+	await phone.screenshot({ path: 'screenshots/third-day/adding-2-chosen-phone.png', fullPage: true });
+
+	await walk.open('/');
+	await loading(phone, () => main.getByText('You have added').getByRole('link').first().click());
+	await expect(phone.getByRole('heading', { name: 'Words you added' })).toBeVisible();
+	await expect(main).toContainText("The game I'm playing");
+	await phone.screenshot({ path: 'screenshots/third-day/adding-3-list-phone.png' });
+	await loading(phone, () => main.locator('ul a').first().click());
+	await loading(phone, () => main.getByRole('button', { name: "Don't learn this" }).click());
+	await expect(main.getByRole('button', { name: 'Learn this', exact: false })).toBeVisible();
+
+	// Time does not pass in the walkthrough, so the other was added yesterday.
+	const chosen = {
+		kind: 'chosen',
+		item: added.row.id,
+		passage: null,
+		spelling: added.row.written,
+		sentence: `${added.row.written}だ。`,
+		meaning: null,
+		source: 'A song'
+	};
+	const yesterday = new Date(Date.now() - DAY).toISOString();
+	await phone.request.post(new URL('/api/events', walk.base).href, {
+		data: [{ id: 'added-yesterday', at: yesterday, payload: chosen }]
+	});
+	await walk.open('/new');
+	await expect(main).toContainText('Where you met it:');
+	await expect(main.getByRole('button', { name: "Don't learn this" })).toBeVisible();
+	await walk.shot('adding-4-met');
+	while ((await walk.screen()) === 'page') await walk.press('Continue');
+
+	// Letters left over are no reading, and get one more try.
+	expect(await walk.lines()).toContain(QUESTIONS.typedReading);
+	await walk.type('xq');
+	await expect(phone.getByRole('status')).toContainText('That is no reading. Try once more.');
+	await phone.screenshot({ path: 'screenshots/third-day/adding-5-once-more-phone.png' });
+	await walk.type(added.item.readings[0] ?? '');
+	await expect(phone.getByRole('status')).toContainText('Read right.');
+	await expect(main).toContainText('A song');
+	await phone.screenshot({ path: 'screenshots/third-day/adding-6-read-phone.png' });
+	await walk.press('Pass');
 	await walk.end();
 });
 

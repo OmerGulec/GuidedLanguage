@@ -38,17 +38,18 @@ from api.server import Server
 from api.settings import core_settings, learner_settings
 from api.word_pages import Narrower, Spelling, WordPage, as_choices
 from core.candidates import learned_in, offered_item
-from core.cards import CLOZE, FIRST_RUNGS, GAP, NEW_RUNGS, SPELLING, Card, Goal
+from core.cards import CLOZE, FIRST_RUNGS, GAP, NEW_RUNGS, RECOGNIZE, SPELLING, Card, Goal
 from core.days import next_boundary, study_day
 from core.events import Event, Reviewed
 from core.pack import Column
 from core.passages import card_passages, columns_showing, examples, showing
 from core.plan import Plan, Situation, plan
 from core.settings import Settings
-from core.state import State, advance, begun_by_lesson
+from core.state import Choice, State, advance, begun_by_lesson
 from core.unknowns import unknowns
 from core.values import Values, values
-from store.texts import read_page
+from langs.ja.analyser import is_kana
+from store.texts import read_page, read_passage
 
 # v1 has the Reader goal only (docs/v1.md); other goals arrive as a setting, and their rungs as
 # new members here. `cloze` is asked of every learner before a word is away for long (013).
@@ -57,6 +58,9 @@ type ReaderRung = Literal["recognize", "spelling", "gap", "cloze", "sentence"]
 EXAMPLES = 3
 # Sentences weighed for a word's first meeting, to find one that shows it as listed.
 MEETING_CHOICES = 10
+
+# One letter of a word in kanji.
+KANJI = "[\u3400-\u9fff々]"
 
 type Part = Literal["lessons", "reviews", "new"]
 
@@ -84,6 +88,16 @@ class Mark(BaseModel):
     end: int
 
 
+class Met(BaseModel):
+    """Where the learner met a word they added."""
+
+    # Their own sentence, and where the word stands in it.
+    sentence: str | None
+    marks: list[Mark]
+    # Where it is from, as they put it.
+    source: str | None
+
+
 class CardStep(BaseModel):
     kind: Literal["card"] = "card"
     card: str
@@ -99,11 +113,15 @@ class CardStep(BaseModel):
     # What the learner picks, all of it right for a pass; none where they type the word, or mark
     # themselves (004).
     picks: list[Pick]
+    # What the learner types: the word, into its sentence; or how it is read, of a word nothing was
+    # written for, after which they mark its meaning themselves (004). None where they type nothing.
+    types: Literal["word", "reading"] | None
     # Where the word is left out of the passage.
     gap: Mark | None
     # Days until the card comes back if it is passed now; of a typing question, until the word can
     # be read, whatever was typed.
     back_in: int
+    met: Met | None
 
 
 class Example(BaseModel):
@@ -130,8 +148,12 @@ class MeetingStep(BaseModel):
     passage: PassageView | None
     # How the passage writes the word, when not as the dictionary lists it: しろ for する.
     form: str | None
-    # The line the learner chose to learn it from with Learn this, a second example (009).
+    # The line the learner chose to learn it from with Learn this, a second example (009); or where
+    # they met it outside the library.
     chosen_in: PassageView | None
+    met: Met | None
+    # Whether they chose it, which can still be taken back.
+    added: bool
 
 
 class DoneStep(BaseModel):
@@ -340,6 +362,8 @@ def _step(
                 passage=passage,
                 form=None if passage is None else _form(passage, view),
                 chosen_in=_chosen_in(view, passage, day, library),
+                met=told(card.spelling or view.readings[0], day.state.chosen.get(view.id)),
+                added=view.id in day.state.chosen,
             )
         case None:
             return DoneStep()
@@ -353,6 +377,7 @@ def _card_step(id: str, day: Day, library: Library) -> CardStep:
     page, other = library.word_pages.by_word.get(item), library.word_pages.spellings.get(item)
     gap = page.gap if page is not None and card.rung in (GAP, CLOZE) else None
     chosen = _card_passage(id, day, library) if gap is None else gap.passage
+    offered = picks(card, page, other)
     return CardStep(
         card=id,
         rung=_reader_rung(card),
@@ -360,10 +385,53 @@ def _card_step(id: str, day: Day, library: Library) -> CardStep:
         item=view,
         passage=None if chosen is None else passage_view(library, chosen, day.viewer, item),
         marked=grammar and (held is None or not held.graduated),
-        picks=picks(card, page, other),
+        picks=offered,
+        types=None if grammar else _types(card, offered),
         gap=None if gap is None else Mark(start=gap.start, end=gap.end),
         back_in=_back_in(id, day, library),
+        met=None
+        if isinstance(view, GrammarView)
+        else met(library, card.spelling or view.readings[0], day.state.chosen.get(item)),
     )
+
+
+def _types(card: Card, offered: Sequence[Pick]) -> Literal["word", "reading"] | None:
+    if card.rung == CLOZE:
+        return "word"
+    unwritten = card.rung == RECOGNIZE and not offered
+    return "reading" if unwritten and card.spelling is not None else None
+
+
+def met(library: Library, written: str, choice: Choice | None) -> Met | None:
+    """Where a learner met a word they added, in a line of ours or as they told; None where neither
+    is known."""
+    said = told(written, choice)
+    if choice is None or choice.passage is None or choice.sentence is not None:
+        return said
+    line = read_passage(library.db(), choice.passage)
+    if line is None:
+        return said
+    return Met(sentence=line.text, marks=_found_in(line.text, written), source=choice.source)
+
+
+def told(written: str, choice: Choice | None) -> Met | None:
+    """What a learner said of where they met a word; None where they said nothing."""
+    if choice is None or (choice.sentence is None and choice.source is None):
+        return None
+    marks = [] if choice.sentence is None else _found_in(choice.sentence, written)
+    return Met(sentence=choice.sentence, marks=marks, source=choice.source)
+
+
+def _found_in(sentence: str, written: str) -> list[Mark]:
+    """Where a sentence has a word, or as much of it as doesn't inflect: the 食べ of 食べた."""
+    stems = (written[:end] for end in range(len(written), 0, -1))
+    for stem in stems:
+        if stem != written and is_kana(stem):
+            break
+        # Inside a longer run of kanji it is another word: 見 in 意見.
+        if place := re.search(rf"(?<!{KANJI}){re.escape(stem)}(?!{KANJI})", sentence):
+            return [Mark(start=place.start(), end=place.end())]
+    return []
 
 
 def _card_passage(card: str, day: Day, library: Library) -> str | None:
@@ -442,7 +510,9 @@ def _chosen_in(
 ) -> PassageView | None:
     """The line a word was chosen from with Learn this, unless it is met there anyway."""
     choice = day.state.chosen.get(word.id)
-    if choice is None or (meeting is not None and choice.passage == meeting.id):
+    if choice is None or choice.passage is None:
+        return None
+    if meeting is not None and choice.passage == meeting.id:
         return None
     return passage_view(library, choice.passage, day.viewer, None)
 
@@ -533,7 +603,8 @@ def _view(library: Library, item: str, spelling: str | None, day: Day) -> WordVi
     if item in library.pack.grammar:
         view = item_view(library, item, day.viewer)
     else:
-        view = word_view(library, item, _unasked(item, spelling, day, library))
+        unasked = _unasked(item, spelling, day, library)
+        view = word_view(library, item, unasked, day.state.chosen.get(item))
     assert view is not None, f"the plan offered {item}, which the pack lacks"
     return view
 

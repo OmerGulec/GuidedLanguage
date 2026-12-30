@@ -23,7 +23,7 @@
 	let { overview, typed = $bindable(), found, current }: Props = $props();
 
 	// As much as the server looks up.
-	const LONGEST_TYPED = 100;
+	const LONGEST_TYPED = 200;
 
 	const MET: Standing[] = ['held', 'fading', 'missed'];
 
@@ -41,8 +41,8 @@
 <Content>
 	<Stack gap="loose">
 		<Search
-			label="Find a word or grammar"
-			hint="Type it as you saw it, how it is read, or what it means."
+			label="Find a word or grammar, or paste a sentence"
+			hint="Type it as you saw it, how it is read, or what it means; or a whole sentence, to learn a word from it."
 			longest={LONGEST_TYPED}
 			bind:value={typed}
 		/>

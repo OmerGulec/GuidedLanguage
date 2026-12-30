@@ -21,6 +21,7 @@ from core.events import (
     Retracted,
     Reviewed,
     Skipped,
+    Unchosen,
 )
 from store.database import transaction
 
@@ -38,6 +39,7 @@ _KINDS: tuple[type[Payload], ...] = (
     Missed,
     Skipped,
     Chosen,
+    Unchosen,
     Marked,
     Retracted,
 )

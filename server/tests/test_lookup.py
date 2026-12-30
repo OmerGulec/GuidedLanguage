@@ -57,6 +57,7 @@ WORDS = [
     ("冷たい", "つめたい"),
     ("割る", "わる"),
     ("私", "わたし"),
+    ("富む", "とむ"),
     ("奏する", "そうする"),
     ("孵る", "かえる"),
 ]
@@ -192,3 +193,13 @@ def test_a_kanji_finds_the_words_it_is_in() -> None:
 )
 def test_latin_letters_spell_kana_or_nothing(latin: str, said: str | None) -> None:
     assert kana(latin) == said
+
+
+def test_a_sentence_gives_its_words_as_it_spells_them_and_what_is_no_word_listed() -> None:
+    places, lacking = LOOKUP.in_sentence("トムは、自転車を借りて、ガンダルで高い魚を食べた。")
+    assert [place.words[0] for place in places] == ["自転車", "借りる", "高い", "魚", "食べる"]
+    assert [place.spelling for place in places] == ["自転車", "借りる", "高い", "魚", "食べる"]
+    # A name is no word that only sounds like it: 富む.
+    assert lacking == ["トム", "ガンダル"]
+    kana, _ = LOOKUP.in_sentence("たかいさかなを、たべた。")
+    assert [place.spelling for place in kana] == [None, None, None]

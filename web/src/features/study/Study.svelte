@@ -18,6 +18,7 @@
 	import Key from '../../ui/Key.svelte';
 	import Link from '../../ui/Link.svelte';
 	import Notice from '../../ui/Notice.svelte';
+	import OwnSentence from '../../ui/OwnSentence.svelte';
 	import { scrollDownTo } from '../../ui/scrolling';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
@@ -27,6 +28,9 @@
 	import NewWord from './NewWord.svelte';
 	import Outcome from './Outcome.svelte';
 	import { allRight, type Asked, shuffled } from './picking';
+	import { Reading } from './reading.svelte';
+	import ReadingOutcome from './ReadingOutcome.svelte';
+	import ReadingQuestion from './ReadingQuestion.svelte';
 	import TypedOutcome from './TypedOutcome.svelte';
 	import { Typing } from './typing.svelte';
 	import TypingQuestion from './TypingQuestion.svelte';
@@ -46,8 +50,10 @@
 	let asked = $state<Asked[]>([]);
 	let choosing = $state(false);
 	let picked = $state<string[]>([]);
-	// The word being typed into its sentence; null for any other card.
-	let typing = $state.raw<Typing | null>(null);
+	// The word being typed into its sentence, or how a word is read; null for any other card.
+	let typing = $state.raw<Typing | Reading | null>(null);
+	// Read right, a word's meaning is left for the learner to mark.
+	const half = $derived(typing instanceof Reading && typing.right);
 	let busy = $state(false);
 	let clockAhead = $state(false);
 	// The last answer's event, which Undo retracts.
@@ -63,9 +69,20 @@
 		shown = false;
 		const card = found.step.kind === 'card' ? found.step : null;
 		asked = card === null ? [] : shuffled(card.picks);
-		typing = card?.rung === 'cloze' ? new Typing(card.item.id) : null;
+		typing = card === null ? null : typed(card);
 		choosing = false;
 		picked = [];
+	}
+
+	function typed(card: Card): Typing | Reading | null {
+		switch (card.types) {
+			case 'word':
+				return new Typing(card.item.id);
+			case 'reading':
+				return new Reading(card.item.id, card.spelling ?? '');
+			case null:
+				return null;
+		}
 	}
 
 	onMount(load);
@@ -155,7 +172,9 @@
 	{@const marked = step.kind === 'card' && (typing !== null || asked.length > 0) ? step : null}
 	{@const right = typing?.right ?? allRight(asked, picked)}
 	{#snippet outcome()}
-		{#if marked !== null && typing !== null}
+		{#if typing instanceof Reading}
+			<ReadingOutcome reading={typing} />
+		{:else if marked !== null && typing !== null}
 			<TypedOutcome card={marked} {typing} />
 		{:else if marked !== null}
 			<Outcome card={marked} {asked} {picked} {right} />
@@ -179,8 +198,12 @@
 						: step.passage === null
 							? []
 							: marks(step.passage, step.item.id)}
-				/>
-			{:else if step.kind === 'card' && typing !== null}
+				>
+					{#if step.met !== null}<OwnSentence {...step.met} />{/if}
+				</WordEntry>
+			{:else if step.kind === 'card' && typing instanceof Reading}
+				<ReadingQuestion card={step} reading={typing} oncheck={check} />
+			{:else if step.kind === 'card' && typing instanceof Typing}
 				<TypingQuestion card={step} {typing} oncheck={check} />
 			{:else if step.kind === 'card'}
 				<WordQuestion card={step} {asked} {picked} open={choosing} onpick={pick} />
@@ -200,7 +223,10 @@
 
 		{#snippet actions()}
 			{#if step.kind === 'card'}
-				{#if marked !== null && shown}
+				{#if shown && (marked === null || half)}
+					<Key shortcut="p" disabled={busy} onpress={() => mark(step, true)}>Pass</Key>
+					<Key quiet shortcut="f" disabled={busy} onpress={() => mark(step, false)}>Fail</Key>
+				{:else if marked !== null && shown}
 					<Key shortcut="Enter" disabled={busy} onpress={() => mark(step, right)}>Continue</Key>
 					{#if right && typing === null}
 						<Key quiet shortcut="g" disabled={busy} onpress={() => mark(step, false)}>I guessed</Key>
@@ -213,9 +239,6 @@
 						<Key shortcut="Enter" onpress={() => (choosing = true)}>Show choices</Key>
 					{/if}
 					<Key quiet shortcut="d" onpress={reveal}>I don't know</Key>
-				{:else if shown}
-					<Key shortcut="p" disabled={busy} onpress={() => mark(step, true)}>Pass</Key>
-					<Key quiet shortcut="f" disabled={busy} onpress={() => mark(step, false)}>Fail</Key>
 				{:else}
 					<Key shortcut="Enter" onpress={() => (shown = true)}>Show</Key>
 				{/if}
@@ -231,6 +254,13 @@
 							passage: step.passage?.id ?? null
 						})}>Continue</Key
 				>
+				{#if step.added}
+					<Key
+						quiet
+						disabled={busy}
+						onpress={() => answer({ kind: 'unchosen', item: step.item.id })}>Don't learn this</Key
+					>
+				{/if}
 			{:else if step.kind === 'page'}
 				<Key
 					shortcut="Enter"

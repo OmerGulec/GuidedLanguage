@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Step } from '../../api/client';
 	import Label from '../../ui/Label.svelte';
+	import OwnSentence from '../../ui/OwnSentence.svelte';
 	import Passage from '../../ui/Passage.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
@@ -34,6 +35,12 @@
 			{#if meeting.chosen_in.translation !== null}
 				<Text italic>{meeting.chosen_in.translation}</Text>
 			{/if}
+		</Stack>
+	{/if}
+	{#if meeting.met !== null}
+		<Stack gap="tight">
+			<Text size="small">Where you met it:</Text>
+			<OwnSentence {...meeting.met} />
 		</Stack>
 	{/if}
 </WordEntry>

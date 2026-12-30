@@ -10,11 +10,12 @@
 	import Link from '../../ui/Link.svelte';
 	import { MARK_NAMES } from '../../ui/Mark.svelte';
 	import { phone } from '../../ui/narrow';
+	import Pieces from '../../ui/Pieces.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Steps from '../../ui/Steps.svelte';
 	import Tally from '../../ui/Tally.svelte';
 	import Text from '../../ui/Text.svelte';
-	import { dated, drawn, listHref, size, stepsOf, TITLES, tomorrow } from './wording';
+	import { addedSoFar, dated, drawn, listHref, size, stepsOf, TITLES, tomorrow } from './wording';
 
 	interface Props {
 		day: Today;
@@ -87,6 +88,10 @@
 			groups={[stands]}
 			current={open}
 		/>
+		<Stack gap="tight">
+			<Text><Pieces pieces={addedSoFar(day)} current={open} /></Text>
+			<Link href="/dictionary">Add a word</Link>
+		</Stack>
 		{#if under !== null && first.length > 0}
 			<Stack gap="tight" wide>
 				<Label>{TITLES[under.show]}</Label>

@@ -1,4 +1,4 @@
-import type { Counts, Item, ItemRow, Show, Standing } from '../../api/client';
+import type { Added, Counts, Found, Item, ItemRow, Show, Standing } from '../../api/client';
 import { itemHref } from '../../ui/address';
 import { MARK_NAMES } from '../../ui/Mark.svelte';
 
@@ -65,6 +65,30 @@ export function entry(row: ItemRow, note?: string) {
 	};
 }
 
+/** A word found in a sentence, which its page then knows. */
+export function inSentence({ row, spelling }: Found['sentence'][number], sentence: string) {
+	const href = itemHref(row.id, { sentence, spelling });
+	// One not met yet is learned as it is spelled there.
+	if (row.standing !== 'coming' || spelling === null) return { ...entry(row), href };
+	return { ...entry(row), href, written: spelling, reading: row.reading ?? null };
+}
+
+/** When a word the learner chose comes. */
+export function comes(when: NonNullable<Added['comes']>): string {
+	switch (when) {
+		case 'today':
+			return "It is among today's new words.";
+		case 'tomorrow':
+			return 'It comes tomorrow, first among your new words.';
+		case 'later':
+			return 'It comes first among your new words, after those you added before it.';
+		case 'paused':
+			return 'It waits: in You, the words you added are set to none a day.';
+	}
+}
+
+export const NOT_SURE = 'Not sure';
+
 function dated(day: string): string {
 	return new Date(`${day}T12:00`).toLocaleDateString('en-GB', {
 		day: 'numeric',
@@ -122,6 +146,8 @@ function broughtAlong({ missed, asked, last }: Item['stands']): string {
 /** How an item stands with the learner, in a few plain sentences; none for what is never asked. */
 export function standing(item: Item): string | null {
 	const { row, stands } = item;
+	// Of a word the learner chose, its page says when it comes.
+	if (item.kind === 'word' && (item.added?.comes ?? null) !== null) return null;
 	if (row.standing === null || (item.kind === 'word' && item.unmet === 'latin')) return null;
 	if (stands.next.when === 'lesson' && row.standing !== 'coming') return broughtAlong(stands);
 	const said = [stands.next.when === 'question' ? null : SAID[row.standing]];

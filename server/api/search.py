@@ -4,15 +4,17 @@ heard it, English, or Japanese in Latin letters."""
 import re
 import unicodedata
 from collections.abc import Iterator, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from api.word_pages import ASIDE, SEPARATOR
-from langs.ja.lookup import Lookup
+from langs.ja.lookup import Lookup, Place
 from langs.ja.romaji import kana
 
 JAPANESE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff々〆]")
 # What a Japanese keyboard leaves of a syllable half typed: たb.
 UNFINISHED = re.compile(r"[a-z]+$")
+# What stands around a word or a sentence that is no part of it.
+MARKS = "。、,.!?…「」『』()【】〈〉《》\"'~♪ "
 # Of one letter, only what is exactly it: nearly every meaning has a word that starts with it.
 SHORTEST_PART = 2
 CURLY_APOSTROPHE = "\N{RIGHT SINGLE QUOTATION MARK}"
@@ -31,6 +33,9 @@ class Hits:
     made_of: list[str] = field(default_factory=list[str])
     # What it is a part of.
     within: list[str] = field(default_factory=list[str])
+    # The words of a sentence, in the order they stand, and what in it the dictionary lacks.
+    sentence: list[Place] = field(default_factory=list[Place])
+    lacking: list[str] = field(default_factory=list[str])
 
 
 class Search:
@@ -42,10 +47,12 @@ class Search:
         text = " ".join(unicodedata.normalize("NFKC", typed).split())
         if JAPANESE.search(text) is None:
             return self._in_english(text.lower()) if text else Hits()
+        text = text.strip(MARKS)
         hits = self._in_japanese(text)
-        if hits.whole or hits.within or UNFINISHED.search(text) is None:
-            return hits
-        return self._in_japanese(UNFINISHED.sub("", text))
+        if not (hits.whole or hits.within) and UNFINISHED.search(text):
+            text = UNFINISHED.sub("", text)
+            hits = self._in_japanese(text)
+        return self._with_its_sentence(hits, text)
 
     def _in_japanese(self, text: str) -> Hits:
         whole = self._lookup.written_so(text)
@@ -59,6 +66,17 @@ class Search:
         made_of = dict.fromkeys(id for part in parts for id in part.items if id not in may_be)
         shown = {*whole, *may_be, *made_of}
         return Hits(whole, may_be, list(made_of), [id for id in holding if id not in shown])
+
+    def _with_its_sentence(self, hits: Hits, text: str) -> Hits:
+        """Several words together, or what neither is a word, nor starts one, nor comes apart whole:
+        its words with how it has them. Where it does come apart, that says more, with its
+        grammar."""
+        if hits.whole or hits.may_be or (hits.within and not hits.made_of):
+            return hits
+        places, lacking = self._lookup.in_sentence(text)
+        if hits.made_of and len(places) < 2:
+            return hits
+        return replace(hits, sentence=places, lacking=lacking)
 
     def _in_english(self, text: str) -> Hits:
         """What means it, then what is read as it spells (taberu), then what has it in its

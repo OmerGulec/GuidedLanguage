@@ -127,7 +127,8 @@ class Standings:
         if due is not None:
             days = (due - self.today).days
             return Back(days=days) if days > 0 else Coming(when="reviews")
-        if item in self.learned or item not in self.ranking.teachable:
+        comes = item in self.ranking.teachable or item in self.state.chosen
+        if item in self.learned or not comes:
             return Coming(when="never")
         return Coming(when="question" if item in self.state.taught else "new")
 

@@ -20,7 +20,8 @@ export const TITLES: Record<DayShow, string> = {
 	held: MARK_NAMES.held,
 	back: 'Back today',
 	learned: 'Known since today',
-	fading: MARK_NAMES.fading
+	fading: MARK_NAMES.fading,
+	added: 'Words you added'
 };
 
 /** What a list holds, where its title does not say. */
@@ -34,6 +35,8 @@ export function note(show: DayShow, of: Open['of']): string | null {
 			const said = 'You may have forgotten these, the first ones most likely.';
 			return of === 'words' ? `${said} Reviews will bring them all back.` : said;
 		}
+		case 'added':
+			return 'Those to come are first among your new words, in this order.';
 		default:
 			return null;
 	}
@@ -58,7 +61,8 @@ const PARTS: Record<DayPart, string> = {
 
 export function partTitle(part: DayPart, show: DayShow): string {
 	if (part !== 'done') return PARTS[part];
-	return show === 'new' ? 'Met' : show === 'lessons' ? 'Read' : PARTS.done;
+	const said: Partial<Record<DayShow, string>> = { new: 'Met', lessons: 'Read', added: 'Learned' };
+	return said[show] ?? PARTS.done;
 }
 
 /** Why some cards of a list say the word alone. */
@@ -129,6 +133,8 @@ export function amount(list: DayList, of: Open['of'], day: Today | null): string
 			return all > done ? `${all - done} to come` : `${done} done`;
 		case 'new':
 			return counted(all, 'item');
+		case 'added':
+			return counted(all, 'word');
 		case 'missed':
 			return day === null ? undefined : `${all} of ${day.answered}`;
 		default:
@@ -211,12 +217,22 @@ export function tomorrow(day: NonNullable<Today['tomorrow']>): string | null {
 	return `Tomorrow: ${brings.length === 0 ? last : `${brings.join(', ')} and ${last}`}.`;
 }
 
+/** What is said of the words the learner added, their numbers opening the list of them. */
+export function addedSoFar({ added, waiting }: Today): (string | Count)[] {
+	if (added === 0) return ['Met a word in a game, a song or a book?'];
+	const href = listHref('added');
+	const said = ['You have added ', { amount: added, href }, added === 1 ? ' word' : ' words'];
+	return waiting === 0 ? [...said, '.'] : [...said, ', ', { amount: waiting, href }, ' still to come.'];
+}
+
 function why({ how, picked, apart }: Miss): (string | { picked: string })[] {
 	switch (how) {
 		case 'picked': {
 			const said = picked.flatMap((choice, n) => [n === 0 ? 'You picked ' : ' and ', { picked: choice }]);
 			return [...said, ['.', ...apart].join(' ')];
 		}
+		case 'typed':
+			return ['You typed ', ...picked.map((typed) => ({ picked: typed })), '.'];
 		case 'guessed':
 			return ['You said you guessed.'];
 		case 'unknown':
@@ -232,7 +248,7 @@ export function drawn(card: DayCard) {
 		const { key, written, answers } = card;
 		return { key, written, reading: null, accent: null, means: null, answers };
 	}
-	const { key, written, reading, accent, means, answers, miss } = card;
+	const { key, written, reading, accent, means, answers, miss, met } = card;
 	return {
 		key,
 		href: itemHref(card.item),
@@ -242,6 +258,7 @@ export function drawn(card: DayCard) {
 		means,
 		answers,
 		why: miss === null ? undefined : why(miss),
-		note: card.grammar ? 'grammar' : undefined
+		note: card.grammar ? 'grammar' : card.added && met === null ? 'you added this' : undefined,
+		met: met ?? undefined
 	};
 }

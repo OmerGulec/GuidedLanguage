@@ -15,6 +15,9 @@ from store.events import append
 ORIGIN = "ours"
 # Clocks drift; an instant further ahead than this is a wrong clock, not a fast answer.
 LARGEST_LEAD = timedelta(minutes=1)
+# What a learner types of a word they add: the sentence it was met in, and where that is from.
+LONGEST_SENTENCE = 200
+LONGEST_SOURCE = 100
 
 
 class _Payload(BaseModel):
@@ -81,7 +84,16 @@ class Skipped(_Payload):
 class Chosen(_Payload):
     kind: Literal["chosen"]
     item: str
-    passage: str
+    passage: str | None = None
+    spelling: str | None = core.NOT_TOLD
+    sentence: Annotated[str | None, Field(max_length=LONGEST_SENTENCE)] = None
+    meaning: str | None = None
+    source: Annotated[str | None, Field(max_length=LONGEST_SOURCE)] = None
+
+
+class Unchosen(_Payload):
+    kind: Literal["unchosen"]
+    item: str
 
 
 class Marked(_Payload):
@@ -107,6 +119,7 @@ type Payload = Annotated[
     | Missed
     | Skipped
     | Chosen
+    | Unchosen
     | Marked
     | Retracted,
     Field(discriminator="kind"),
@@ -151,6 +164,7 @@ def _payload(
     | Missed
     | Skipped
     | Chosen
+    | Unchosen
     | Marked
     | Retracted,
 ) -> core.Payload:
@@ -175,8 +189,12 @@ def _payload(
             return core.Missed(item, passage, surface, context, spelling)
         case Skipped(text=text, reason=reason):
             return core.Skipped(text, reason)
-        case Chosen(item=item, passage=passage):
-            return core.Chosen(item, passage)
+        case Chosen(item=item) as said:
+            return core.Chosen(
+                item, said.passage, said.spelling, said.sentence, said.meaning, said.source
+            )
+        case Unchosen(item=item):
+            return core.Unchosen(item)
         case Marked(item=item, status=status, reason=reason, spelling=spelling):
             return core.Marked(item, status, reason, spelling)
         case Retracted(event=event):

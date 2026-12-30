@@ -24,20 +24,17 @@ from api.questions import Questions
 from api.server import Server
 from api.study import Day, planned
 from core.pack import Column
-from core.passages import only_unknown
 from core.plan import Situation
 from core.reading import lines_read, next_passages, next_text
-from core.state import MOST_WAITING, waiting
 from core.stretches import Stretch, longest_stretches
 from store.texts import read_passage
 
-# What the entry of an item the learner has not met offers (docs/reading.md). A word: Learn this,
-# where a translated sentence shows it as the only unknown and fewer than twenty chosen words wait
-# ("learnable"); that it was chosen; that twenty wait ("full"); or no sentence to teach it from
-# ("unteachable"); and I know this in every case. Neither for grammar, which is taught in its
-# authored order and placed by its own check (009, 014), nor for a word in Latin letters, which
-# counts as known (013).
-type Unmet = Literal["learnable", "chosen", "full", "unteachable", "grammar", "latin"]
+# What the entry of an item the learner has not met offers (docs/reading.md). A word: Learn this
+# ("learnable"); that it was chosen; or neither, where the dictionary lacks it or a meaning of it
+# ("unlisted"); and I know this in every case. Neither for grammar, which is taught in its authored
+# order and placed by its own check (009, 014), nor for a word in Latin letters, which counts as
+# known (013).
+type Unmet = Literal["learnable", "chosen", "unlisted", "grammar", "latin"]
 
 
 class StretchView(BaseModel):
@@ -168,20 +165,7 @@ def unmet(
         for id, view in items.items()
         if id not in state.introduced and id not in state.marks
     }
-    # A sentence must show a word in the spelling it is taught in, or in the one it sounds like.
     spellings = library.ranking.spellings
-    columns = {
-        id: {
-            library.columns[column]
-            for column in (Column(id, spellings.get(id)), Column(id, None))
-            if column in library.columns
-        }
-        for id, view in views.items()
-        if isinstance(view, WordView) and id in library.ranking.teachable
-    }
-    shown = [column for found in columns.values() for column in found]
-    can_teach = only_unknown(shown, day.reading, day.unknown, library.pack, library.eligible)
-    full = len(waiting(state)) >= MOST_WAITING
 
     def offered(id: str, view: WordView | GrammarView) -> Unmet:
         if isinstance(view, GrammarView):
@@ -190,8 +174,6 @@ def unmet(
             return "latin"
         if id in state.chosen:
             return "chosen"
-        if can_teach.isdisjoint(columns.get(id, ())):
-            return "unteachable"
-        return "full" if full else "learnable"
+        return "learnable" if id in library.ranking.choosable else "unlisted"
 
     return {id: offered(id, view) for id, view in views.items()}

@@ -32,6 +32,7 @@ class LearnerSettings(BaseModel):
     day_start_hour: Annotated[int, Field(ge=0, lt=HOURS_IN_DAY)] = _DEFAULTS.day_start_hour
     new_budget: Annotated[int, Field(ge=0)] = _DEFAULTS.new_budget
     grammar_cap: Annotated[int, Field(ge=0)] = _DEFAULTS.grammar_cap
+    chosen_per_day: Annotated[int, Field(ge=0)] = _DEFAULTS.chosen_per_day
     review_cap: Annotated[int, Field(ge=0)] = _DEFAULTS.review_cap
     # A tap is a lookup whichever is chosen.
     readings: Readings = _DEFAULTS.readings
@@ -52,6 +53,7 @@ def core_settings(settings: LearnerSettings) -> Settings:
         day_start_hour=settings.day_start_hour,
         new_budget=settings.new_budget,
         grammar_cap=settings.grammar_cap,
+        chosen_per_day=settings.chosen_per_day,
         review_cap=settings.review_cap,
         readings=settings.readings,
     )

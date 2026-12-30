@@ -34,6 +34,7 @@ from core.events import (
     Reviewed,
     Skipped,
     SkipReason,
+    Unchosen,
 )
 from core.memory import Memory, review
 from core.settings import Settings
@@ -42,9 +43,6 @@ from core.settings import Settings
 STARTING_DIFFICULTY = 5.0
 # Marks nobody has checked: their first review comes sooner (014).
 DOUBTFUL = frozenset({"hand", "course", "lesson"})
-# Words chosen with Learn this wait at most this many at once; frequency keeps the rest of each
-# day (009).
-MOST_WAITING = 20
 # How many of an item's answers are kept, to say how often it was missed lately.
 LAST_ANSWERS = 10
 
@@ -72,11 +70,15 @@ class Taught:
 
 @dataclass(frozen=True, slots=True)
 class Choice:
-    """A word chosen with Learn this (009)."""
+    """A word chosen with Learn this, with what was last said of it (009)."""
 
-    # The line it was looked up in.
-    passage: str
+    # The study day it was first chosen on.
     day: date
+    passage: str | None
+    spelling: str | None
+    sentence: str | None
+    meaning: str | None
+    source: str | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -124,6 +126,9 @@ class State:
     due: Mapping[date, Due]
     # Words chosen with Learn this, in the order chosen (009).
     chosen: Mapping[str, Choice]
+    # The study day each word that was chosen was last taken back on, when it is not to come after
+    # all.
+    unchosen: Mapping[str, date]
     # Items whose page came up here, in the order they first did.
     taught: Mapping[str, Taught]
     # Of the cards every goal asks, so an import's typing and listening do not count; a lesson,
@@ -137,7 +142,7 @@ class State:
 
 NOTHING_READ: Mapping[Modality, Mapping[str, date]] = {"reading": {}, "listening": {}}
 EMPTY = State(
-    {}, {}, {}, {}, NOTHING_READ, NOTHING_READ, {}, {}, {}, (), {}, {}, {}, {}, {}, frozenset()
+    {}, {}, {}, {}, NOTHING_READ, NOTHING_READ, {}, {}, {}, (), {}, {}, {}, {}, {}, {}, frozenset()
 )
 
 
@@ -172,6 +177,7 @@ def advance(
     reads = list(state.reads)
     due = dict(state.due)
     chosen = dict(state.chosen)
+    unchosen = dict(state.unchosen)
     taught = dict(state.taught)
     answers = dict(state.answers)
     typed = dict(state.typed)
@@ -289,14 +295,27 @@ def advance(
                 reads.append((day, payload))
             case Skipped(text=text, reason=reason):
                 skipped[text] = Skip(day, reason)
-            case Chosen(item=item, passage=passage) if (
-                item not in introduced
-                and item not in marks
-                and item not in chosen
-                and len(_waiting(chosen, cards, marks)) < MOST_WAITING
+            case Chosen(item=item, passage=passage) if item in chosen and passage not in (
+                None,
+                chosen[item].passage,
             ):
-                chosen[item] = Choice(passage, day)
-            case Exercised() | Chosen() | Retracted():
+                # Learn this on a page opened before the word was chosen: what was told stands.
+                pass
+            case Chosen(item=item) as said if item in chosen or (
+                item not in introduced and item not in marks
+            ):
+                first = chosen[item].day if item in chosen else day
+                unchosen.pop(item, None)
+                chosen[item] = Choice(
+                    first, said.passage, said.spelling, said.sentence, said.meaning, said.source
+                )
+            case Unchosen(item=item) if item in chosen and not _first_cards(item, cards):
+                # As if it had never been chosen, nor its page seen.
+                del chosen[item]
+                unchosen[item] = day
+                introduced.pop(item, None)
+                taught.pop(item, None)
+            case Exercised() | Chosen() | Unchosen() | Retracted():
                 pass
             case _:
                 assert_never(event.payload)
@@ -314,6 +333,7 @@ def advance(
         tuple(reads),
         due,
         chosen,
+        unchosen,
         taught,
         answers,
         typed,
@@ -323,14 +343,8 @@ def advance(
 
 def waiting(state: State) -> list[str]:
     """Words chosen with Learn this whose cards have not begun, in the order chosen (009)."""
-    return _waiting(state.chosen, state.cards, state.marks)
-
-
-def _waiting(
-    chosen: Mapping[str, Choice], cards: Mapping[str, CardState], marks: Mapping[str, Mark]
-) -> list[str]:
-    learned = {item for card in cards for item in Card.parse(card).items}
-    return [item for item in chosen if item not in learned and item not in marks]
+    learned = {item for card in state.cards for item in Card.parse(card).items}
+    return [item for item in state.chosen if item not in learned and item not in state.marks]
 
 
 def begun_by_lesson(card: Card, state: State) -> bool:

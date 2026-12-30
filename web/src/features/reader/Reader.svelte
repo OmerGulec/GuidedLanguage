@@ -88,8 +88,9 @@
 	// Spans looked up or missed in what is shown, so each is recorded once.
 	let looked = $state(new Set<string>());
 	let missed = $state(new Set<string>());
-	// Words chosen with Learn this or marked known in what is shown.
-	let chosenWords = $state(new Set<string>());
+	// Words chosen with Learn this in what is shown, or false for one taken back.
+	let choices = $state(new Map<string, boolean>());
+	// Words marked known in it.
 	let knownWords = $state(new Set<string>());
 	// Lines whose English is shown under them.
 	let translated = $state(new Set<number>());
@@ -130,7 +131,7 @@
 		hidden = false;
 		looked = new Set();
 		missed = new Set();
-		chosenWords = new Set();
+		choices = new Map();
 		knownWords = new Set();
 		translated = new Set();
 		asking = null;
@@ -220,10 +221,20 @@
 	function choose(line: number, span: Span): void {
 		const shown = lineAt(line);
 		const item = shownItem(items, span);
-		if (shown === null || item === null || chosenWords.has(item)) return;
+		if (shown === null || item === null || choices.get(item) === true) return;
 
-		chosenWords = new Set([...chosenWords, item]);
-		void tell([{ kind: 'chosen', item, passage: shown.passage }]);
+		choices = new Map([...choices, [item, true]]);
+		const { spelling } = span;
+		void tell([{ kind: 'chosen', item, passage: shown.passage, spelling }]);
+	}
+
+	/** Don't learn this, before the word was ever asked. */
+	function takeBack(span: Span): void {
+		const item = shownItem(items, span);
+		if (item === null) return;
+
+		choices = new Map([...choices, [item, false]]);
+		void tell([{ kind: 'unchosen', item }]);
 	}
 
 	/** I know this: the word is marked known, to be checked by a review (014). */
@@ -379,9 +390,10 @@
 					missed={missed.has(where(line, span))}
 					onmiss={() => miss(line, span)}
 					unmet={reading?.unmet ?? {}}
-					chosen={span.items.some((item) => chosenWords.has(item))}
+					choice={span.items.map((item) => choices.get(item)).find((made) => made !== undefined)}
 					known={span.items.some((item) => knownWords.has(item))}
 					onchoose={() => choose(line, span)}
+					ontakeback={() => takeBack(span)}
 					onknow={() => know(span)}
 					translation={offer?.kind === 'text'
 						? (offer.text.lines[line]?.translation ?? null)

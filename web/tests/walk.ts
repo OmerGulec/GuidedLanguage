@@ -176,9 +176,15 @@ export class Walk {
 		await loading(this.phone, () => key.click());
 	}
 
+	/** How the word on the phone's card is read, where that is asked to be typed. */
+	private reading(): string | undefined {
+		if (this.step?.kind !== 'card' || this.step.types !== 'reading') return undefined;
+		return this.step.item.kind === 'word' ? this.step.item.readings[0] : undefined;
+	}
+
 	/** The word the phone's card asks to be typed, as its sentence has it; none for any other step. */
 	wanted(): string | undefined {
-		if (this.step?.kind !== 'card' || this.step.rung !== 'cloze') return undefined;
+		if (this.step?.kind !== 'card' || this.step.types !== 'word') return undefined;
 		const { gap, passage } = this.step;
 		return gap === null ? undefined : passage?.text.slice(gap.start, gap.end);
 	}
@@ -202,6 +208,14 @@ export class Walk {
 			return;
 		}
 
+		const reading = this.reading();
+		if (reading !== undefined) {
+			if (right) await this.type(reading);
+			else await this.phone.getByRole('button', { name: "I don't know" }).click();
+			await expect(this.phone.getByRole('status')).toContainText(right ? 'Read right.' : 'comes back');
+			return;
+		}
+
 		await this.phone.waitForTimeout(LOOK);
 		const picks = this.step?.kind === 'card' ? this.step.picks : [];
 		await expect(this.phone.locator('main .picker')).toHaveCount(0);
@@ -222,8 +236,9 @@ export class Walk {
 
 	/** Goes on from a card's answer: the learner's own mark, or what the app made of the picks. */
 	async mark(passed: boolean): Promise<void> {
-		const picked = (await this.phone.getByRole('status').count()) > 0;
-		await this.press(picked ? 'Continue' : passed ? 'Pass' : 'Fail');
+		const read = this.reading() !== undefined && passed;
+		const told = (await this.phone.getByRole('status').count()) > 0 && !read;
+		await this.press(told ? 'Continue' : passed ? 'Pass' : 'Fail');
 	}
 
 	/** The things no screen may show a learner: names from the code, source numbers and the
@@ -286,7 +301,7 @@ async function signIn(page: Page, base: string): Promise<void> {
 /** Does what leads to a new screen, then waits until the screen has drawn what the server sent. */
 export async function loading(page: Page, action: () => Promise<unknown>): Promise<void> {
 	const answered = page.waitForResponse((r) =>
-		/\/api\/(study\/(next|typed)|today|reader\/next|dictionary|settings)/.test(r.url())
+		/\/api\/(study\/(next|typed|reading)|today|reader\/next|dictionary|settings)/.test(r.url())
 	);
 	await action();
 	await answered;

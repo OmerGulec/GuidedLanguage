@@ -2,7 +2,7 @@
 
 import sqlite3
 from collections import defaultdict
-from collections.abc import Callable, Mapping, Set
+from collections.abc import Callable, Mapping, Sequence, Set
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -20,11 +20,11 @@ from core.cards import FIRST_RUNGS, Card
 from core.pack import Column, Pack, Register, Role, Source, Word
 from core.passages import SETTLED
 from core.settings import Settings
-from core.state import State
+from core.state import Choice, State
 from core.values import Values
 from langs.ja.ruby import japanese
 from store.database import per_thread
-from store.pack import read_eligible, read_pack
+from store.pack import read_eligible, read_pack, read_words_with_a_meaning
 from store.texts import (
     open_texts,
     read_line_translations,
@@ -91,6 +91,9 @@ class WordView(BaseModel):
     # The main meaning, which cards are graded on (004), then the other senses.
     meaning: list[str]
     senses: list[list[str]]
+    # Whether the learner chose it without saying which of them it had where they met it, so that no
+    # one meaning is the main one.
+    undecided: bool = False
     page: WordPageView | None = None
 
 
@@ -198,7 +201,14 @@ def load_library(path: Path, settings: Settings, word_pages: WordPages = NO_WORD
     return Library(
         texts,
         pack,
-        ranking(pack, settings, eligible, gaps(word_pages, pack), other_spellings(word_pages)),
+        ranking(
+            pack,
+            settings,
+            eligible,
+            gaps(word_pages, pack),
+            other_spellings(word_pages),
+            read_words_with_a_meaning(path),
+        ),
         eligible,
         columns,
         read_sources(texts()),
@@ -232,23 +242,44 @@ def gaps(word_pages: WordPages, pack: Pack) -> frozenset[str]:
     )
 
 
-def word_view(library: Library, id: str, unasked: str | None = None) -> WordView | None:
+def word_view(
+    library: Library, id: str, unasked: str | None = None, choice: Choice | None = None
+) -> WordView | None:
     """A word's entry. It says nothing of a spelling the learner is yet to be asked in, which it
-    would give away."""
+    would give away. Of a word they chose that has no page, the main meaning is the one they
+    picked."""
     word = read_word(library.db(), id)
     if word is None:
         return None
-    senses = read_senses(library.db(), id)
     page = library.word_pages.by_word.get(id)
+    every = meanings(library, word)
+    picked = None if page is not None or choice is None else picked_among(every, choice)
+    several = page is None and len(every) > 1
+    main = every.pop(picked or 0)
     return WordView(
         id=id,
         spellings=list(word.spellings),
         readings=list(word.readings),
         usual=_usual(library, id, word),
         written=[one for one in _written_in(library, id, word) if one.spelling != unasked],
-        meaning=list(word.glosses) if page is None else [page.means],
-        senses=[list(sense) for sense in senses[1:]],
+        meaning=main if page is None else [page.means],
+        senses=every,
+        undecided=several and choice is not None and picked is None,
         page=None if page is None else word_page_view(page, library.word_pages, unasked),
+    )
+
+
+def meanings(library: Library, word: Word) -> list[list[str]]:
+    """What the dictionary says a word means, each meaning in its glosses, the main one first."""
+    _, *others = read_senses(library.db(), word.id) or [()]
+    return [list(word.glosses), *map(list, others)]
+
+
+def picked_among(every: Sequence[Sequence[str]], choice: Choice) -> int | None:
+    """Which of a word's meanings the learner picked; None where they did not, or where the
+    dictionary has since put it otherwise."""
+    return next(
+        (n for n, glosses in enumerate(every) if "; ".join(glosses) == choice.meaning), None
     )
 
 
@@ -335,7 +366,7 @@ def grammar_view(library: Library, id: str, viewer: Viewer) -> GrammarView | Non
 def item_view(library: Library, id: str, viewer: Viewer) -> WordView | GrammarView | None:
     if id in library.pack.grammar:
         return grammar_view(library, id, viewer)
-    return word_view(library, id)
+    return word_view(library, id, choice=viewer.state.chosen.get(id))
 
 
 def page_ruby(library: Library, text: str, viewer: Viewer) -> list[Ruby]:

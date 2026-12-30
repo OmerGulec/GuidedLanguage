@@ -23,6 +23,8 @@
 		/** Why the last one failed. */
 		why?: (string | Picked)[] | undefined;
 		note?: string | undefined;
+		/** Where the learner met it: their sentence, and what it is from. */
+		met?: { sentence: string | null; source: string | null } | undefined;
 	}
 
 	let { cards }: { cards: Card[] } = $props();
@@ -57,6 +59,12 @@
 			{#each card.why as piece, n (n)}{#if typeof piece === 'string'}<Bilingual
 						text={piece}
 					/>{:else}<s><Bilingual text={piece.picked} /></s>{/if}{/each}
+		</span>
+	{/if}
+	{#if card.met !== undefined}
+		<span class="why">
+			{#if card.met.sentence !== null}<span class="sentence" lang="ja">{card.met.sentence}</span>{/if}
+			{card.met.source ?? ''}
 		</span>
 	{/if}
 	{#if card.answers.length > 0 || card.note !== undefined}
@@ -155,6 +163,11 @@
 		margin-top: var(--space-2);
 		font-size: var(--type-small);
 		line-height: 1.35;
+	}
+
+	.sentence {
+		display: block;
+		font-family: var(--mincho);
 	}
 
 	.foot {

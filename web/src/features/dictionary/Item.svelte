@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	import type { GrammarRow, Item } from '../../api/client';
+	import type { Added, GrammarRow, Item } from '../../api/client';
 	import Band from '../../ui/Band.svelte';
 	import Content from '../../ui/Content.svelte';
 	import Entries from '../../ui/Entries.svelte';
@@ -13,6 +13,7 @@
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
 	import UnmetWord from '../../ui/UnmetWord.svelte';
+	import AddedWord from './AddedWord.svelte';
 	import { entry, standing } from './wording';
 
 	interface Props {
@@ -27,13 +28,28 @@
 		onback: () => void;
 		onforgot: () => void;
 		onlearn: () => void;
+		onleave: () => void;
 		onknow: () => void;
+		/** What the learner says of a word they chose. */
+		ontell: (told: Partial<Pick<Added, 'meaning' | 'source'>>) => void;
 	}
 
-	let { found, page, noted, clockAhead, onback, onforgot, onlearn, onknow }: Props = $props();
+	let {
+		found,
+		page,
+		noted,
+		clockAhead,
+		onback,
+		onforgot,
+		onlearn,
+		onleave,
+		onknow,
+		ontell
+	}: Props = $props();
 
 	const said = $derived(standing(found));
-	const unmet = $derived(found.kind === 'word' ? found.unmet : null);
+	const added = $derived(found.kind === 'word' ? found.added : null);
+	const unmet = $derived(found.kind === 'word' && added === null ? found.unmet : null);
 </script>
 
 {#snippet stands()}
@@ -47,7 +63,10 @@
 		</Text>
 	{/if}
 	{#if unmet !== null && unmet !== 'grammar'}
-		<Stack><UnmetWord offered={unmet} {onlearn} {onknow} /></Stack>
+		<Stack><UnmetWord offered={unmet} {onlearn} {onleave} {onknow} /></Stack>
+	{/if}
+	{#if found.kind === 'word' && added !== null}
+		<AddedWord {added} meanings={found.meanings} {ontell} {onleave} />
 	{/if}
 	{#if found.stands.forgotten_by.length > 0}
 		<Link note="It counts as a miss and comes back in today's reviews." onpress={onforgot}>

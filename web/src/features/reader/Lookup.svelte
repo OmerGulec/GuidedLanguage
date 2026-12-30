@@ -21,10 +21,13 @@
 		onmiss: () => void;
 		/** What the entry offers for each item shown that the learner has not met. */
 		unmet: Record<string, Unmet>;
-		/** Whether the learner has chosen to learn the word here, or said they know it. */
-		chosen: boolean;
+		/** Whether the learner has just chosen to learn the word here, or taken that back; undefined
+		 * where they did neither. */
+		choice: boolean | undefined;
+		/** Whether they said they know it. */
 		known: boolean;
 		onchoose: () => void;
+		ontakeback: () => void;
 		onknow: () => void;
 		/** The English of the span's line in a text, shown on request; none until the text is
 		 * translated. A sentence on its own shows its translation on the page instead. */
@@ -39,9 +42,10 @@
 		missed,
 		onmiss,
 		unmet,
-		chosen,
+		choice,
 		known,
 		onchoose,
+		ontakeback,
 		onknow,
 		translation,
 		onclose
@@ -64,7 +68,10 @@
 	const written = $derived(text.slice(span.start, span.end));
 	const item = $derived(shownItem(items, span));
 	// Undefined for an item the learner has met.
-	const offered = $derived(item === null ? undefined : unmet[item]);
+	const offered = $derived.by(() => {
+		const before = item === null ? undefined : unmet[item];
+		return before === undefined || choice === undefined ? before : choice ? 'chosen' : 'learnable';
+	});
 	// Nothing else is known before it is met.
 	const inLatin = $derived(offered !== undefined && span.status === 'known');
 
@@ -139,7 +146,12 @@
 			{#if known}
 				<Text>Marked as known. A review within three weeks will check it.</Text>
 			{:else}
-				<UnmetWord offered={chosen ? 'chosen' : inLatin ? 'latin' : offered} onlearn={onchoose} {onknow} />
+				<UnmetWord
+					offered={inLatin ? 'latin' : offered}
+					onlearn={onchoose}
+					onleave={ontakeback}
+					{onknow}
+				/>
 			{/if}
 		{/if}
 	{/if}

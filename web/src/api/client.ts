@@ -10,6 +10,11 @@ export type DayPart = DayList['groups'][number]['name'];
 /** The list behind a number of Today. */
 export type DayShow = DayList['show'];
 export type Miss = Schemas['Miss'];
+/** Where a learner met a word they added. */
+export type Met = Schemas['Met'];
+export type Added = Schemas['Added'];
+/** How what was typed reads a word. */
+export type ReadAs = Schemas['ReadSo']['read'];
 export type Next = Schemas['Next'];
 export type Reading = Schemas['Reading'];
 export type TextOffer = Schemas['TextOffer'];
@@ -102,6 +107,20 @@ export async function judge(word: string, typed: string): Promise<Judged | Signe
 		body: JSON.stringify({ word, typed })
 	});
 	return response === SIGNED_OUT ? response : ((await response.json()) as Judged);
+}
+
+export async function judgeReading(
+	word: string,
+	spelling: string,
+	typed: string
+): Promise<ReadAs | SignedOut> {
+	const response = await call('/api/study/reading', {
+		method: 'POST',
+		headers: JSON_HEADERS,
+		body: JSON.stringify({ word, spelling, typed })
+	});
+	if (response === SIGNED_OUT) return response;
+	return ((await response.json()) as { read: ReadAs }).read;
 }
 
 export function nextReading(): Promise<Reading | SignedOut> {

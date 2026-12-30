@@ -1,6 +1,6 @@
 /** What each step says to the learner: the question a card asks, and when to pass it. */
 
-import type { Judged, Part, Step } from '../../api/client';
+import type { Judged, Part, ReadAs, Step } from '../../api/client';
 
 type Card = Extract<Step, { kind: 'card' }>;
 type Page = Extract<Step, { kind: 'page' }>;
@@ -15,9 +15,10 @@ export const DONE: Record<Part, string> = {
 };
 
 export const QUESTIONS = {
-	word: 'What does this word mean, and how is it read?',
 	readAndMeaning: 'How is this read, and what does it mean?',
 	meaning: 'What does this word mean?',
+	typedReading:
+		'What does it mean, and how is it read? Answer in your head first, then type how it is read.',
 	gap: 'Which word goes in the gap?',
 	typed: 'Which word goes in the gap? Type it.',
 	spelling: 'You know this word in another spelling. How is it read here?',
@@ -53,6 +54,24 @@ export function typedAgain(days: number): string {
 	return `This isn't a fail. You'll read it in about ${days} days, and type it again in about two months.`;
 }
 
+export const HOW_IT_IS_READ = 'How it is read';
+export const READ_RIGHT = 'Read right. Pass if you had the meaning too.';
+
+/** What is said of a try that gets another; null for one that ends the question. */
+export function onceMore(judged: ReadAs): string | null {
+	switch (judged) {
+		case 'nearly':
+			return "Nearly. Before a vowel or y, type ん as n'. Try once more.";
+		case 'another':
+			return 'Another word written so is read like that. Try once more.';
+		case 'unreadable':
+			return 'That is no reading. Try once more.';
+		case 'right':
+		case 'wrong':
+			return null;
+	}
+}
+
 export const FIRST_IN_YOUR_HEAD = 'Answer in your head first.';
 export const COMES_BACK = 'It comes back before you finish today.';
 
@@ -63,8 +82,8 @@ export function backIn(days: number): string {
 export function question(card: Card): string {
 	switch (card.rung) {
 		case 'recognize':
-			if (card.picks.length === 0) return QUESTIONS.word;
-			return card.picks.length === 1 ? QUESTIONS.meaning : QUESTIONS.readAndMeaning;
+			if (card.types === 'reading') return QUESTIONS.typedReading;
+			return card.picks.length > 1 ? QUESTIONS.readAndMeaning : QUESTIONS.meaning;
 		case 'spelling':
 			return card.picks.length > 1 ? QUESTIONS.spellingAndMeaning : QUESTIONS.spelling;
 		case 'gap':
@@ -80,6 +99,8 @@ export function question(card: Card): string {
 export function passWhen(card: Card): string {
 	switch (card.rung) {
 		case 'recognize':
+			// Only a word in kana is marked without its reading typed.
+			return 'Pass if you had the meaning.';
 		case 'gap':
 		case 'cloze':
 			return 'Pass if you had both the reading and the main meaning.';

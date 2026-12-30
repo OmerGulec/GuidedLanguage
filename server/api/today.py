@@ -14,17 +14,21 @@ from api.entries import Index, Shelf
 from api.library import Library
 from api.server import Server
 from api.standing import Standing, Standings
-from api.study import Day, Pick, picks, planned
+from api.study import Day, Met, Pick, met, picks, planned
 from api.word_pages import WordPage, parts
 from api.work import Subject, Work, item_in
 from core.cards import CLOZE, GAP, NEW_RUNGS, Card
 from core.events import Missed, Reviewed
 from core.plan import Situation
+from core.state import waiting
+from langs.ja.typed import is_read_so
 
 # The list behind each number of Today: of the day's steps, of what was missed in them, and of what
 # is known or fading, with those known that were not as the day began: words that came back,
 # and words learned today.
-type Show = Literal["lessons", "reviews", "new", "missed", "held", "back", "learned", "fading"]
+type Show = Literal[
+    "lessons", "reviews", "new", "missed", "held", "back", "learned", "fading", "added"
+]
 type Kind = Literal["words", "grammar"]
 # To come; missed today and to be asked again; to come, by how it stands; done today; missed in one
 # of the day's steps; or all of a list that has no parts.
@@ -36,8 +40,8 @@ type GroupName = Literal[
 class Miss(BaseModel):
     """Why an answer counts as a miss."""
 
-    how: Literal["picked", "guessed", "unknown", "in a text"]
-    # What was picked in place of the right choice, for each question that was missed.
+    how: Literal["picked", "typed", "guessed", "unknown", "in a text"]
+    # What was picked in place of the right choice, for each question that was missed, or typed.
     picked: list[str]
     # How what was picked differs from what was asked, where the word's page says so.
     apart: list[str]
@@ -61,6 +65,9 @@ class OpenCard(BaseModel):
     # Its last answers, right or not, the newest last.
     answers: list[bool]
     miss: Miss | None
+    # Whether the learner added the word, and in the list of those, where they met it.
+    added: bool
+    met: Met | None
 
 
 class CoveredCard(BaseModel):
@@ -140,6 +147,9 @@ class Today(BaseModel):
     answered: int
     missed: Misses
     stands: Tally
+    # Words the learner added, and those of them still to come.
+    added: int
+    waiting: int
     # What a laptop shows beside the day before a number is pressed; none where there is nothing.
     beside: DayList | None
     # Once nothing is left of today.
@@ -174,6 +184,8 @@ def routes(
             answered=sum(map(len, work.answered.values())),
             missed=Misses(**{part: len(cards) for part, cards in work.missed.items()}),
             stands=lists.stands,
+            added=len(work.day.state.chosen),
+            waiting=len(waiting(work.day.state)),
             beside=None if beside is None else lists.show(beside),
             tomorrow=_tomorrow(work.day) if nothing_left else None,
         )
@@ -248,7 +260,7 @@ class Lists:
         for part, subjects in parts.items():
             cards: list[DayCard] = []
             for subject in subjects:
-                card = self._card(subject, missed=show == "missed")
+                card = self._card(subject, show)
                 if card is None:
                     unnamed += 1
                 elif card.kind == "covered" and item_in(subject) in listed:
@@ -278,6 +290,10 @@ class Lists:
                 return self._reviews()
             case "missed":
                 return {**work.missed}
+            case "added":
+                coming = waiting(work.day.state)
+                learned = [item for item in work.day.state.chosen if item not in coming]
+                return {"coming": coming, "done": learned}
             case "held" | "back" | "learned" | "fading":
                 kinds: list[Kind] = ["words", "grammar"] if of is None else [of]
                 return {"all": [item for kind in kinds for item in self._standing(show, kind)]}
@@ -345,14 +361,14 @@ class Lists:
                 found.setdefault(item_in(subject), subject)
         return found
 
-    def _card(self, subject: Subject, *, missed: bool) -> OpenCard | CoveredCard | None:
+    def _card(self, subject: Subject, show: Show) -> OpenCard | CoveredCard | None:
         """Covered where its question, or another of its item's, is still to come; None where even
         the word would say too much, or the pack has lost it since it was learned."""
         if not self.shelf.lists(item_in(subject)):
             return None
         asked = isinstance(subject, Card) and not self._answered(subject)
         coming = subject if asked else self._to_come.get(item_in(subject))
-        return self._open(subject, missed=missed) if coming is None else self._covered(coming)
+        return self._open(subject, show) if coming is None else self._covered(coming)
 
     def _covered(self, subject: Subject) -> CoveredCard | None:
         """The word alone, as its question shows it; None where that asks for the word."""
@@ -362,7 +378,7 @@ class Lists:
         item = item_in(subject)
         return CoveredCard(key=_key(subject), written=written, answers=self._answers(item))
 
-    def _open(self, subject: Subject, *, missed: bool) -> OpenCard:
+    def _open(self, subject: Subject, show: Show) -> OpenCard:
         item, shelf = item_in(subject), self.shelf
         page = shelf.library.word_pages.by_word.get(item)
         row, written = shelf.row(item), self._written(subject)
@@ -371,6 +387,7 @@ class Lists:
             reading, means = self._in_spelling(item, written, means)
         # The accent is of the reading its page has.
         accented = page is not None and page.reading == (reading or written)
+        choice = self.shelf.standings.state.chosen.get(item)
         return OpenCard(
             key=_key(subject),
             item=item,
@@ -380,7 +397,9 @@ class Lists:
             accent=page.accent if page is not None and accented else None,
             means=means,
             answers=self._answers(item),
-            miss=self._miss(subject) if missed and isinstance(subject, Card) else None,
+            miss=self._miss(subject) if show == "missed" and isinstance(subject, Card) else None,
+            added=choice is not None,
+            met=met(shelf.library, written or "", choice) if show == "added" else None,
         )
 
     def _written(self, subject: Subject) -> str | None:
@@ -419,6 +438,14 @@ class Lists:
             case Reviewed(method="choice", answer=str(answer)):
                 asked = picks(card, page, pages.spellings.get(item))
                 return missed_by(answer.split("\n"), asked, page)
+            case Reviewed(method="typed", answer=None):
+                return Miss(how="unknown", picked=[], apart=[])
+            case Reviewed(method="typed", answer=str(answer)):
+                *_, last = answer.split("\n")
+                # Read right, it was missed by its meaning, which the learner marks.
+                if is_read_so(last, self.index.words[item]):
+                    return None
+                return Miss(how="typed", picked=[last], apart=[])
             case _:
                 return None
 

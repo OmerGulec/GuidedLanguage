@@ -6,11 +6,13 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
-from api.library import Library, listed
+from api.library import Library, listed, meanings, picked_among
 from api.search import Search
 from api.standing import Standing, Standings
 from api.word_pages import WordPage
+from core.events import NOT_TOLD
 from core.pack import Word
+from core.state import Choice
 from langs.ja.analyser import Analyser
 from langs.ja.content import Section, read_sections
 from langs.ja.grammar import Grammar, read_rules
@@ -144,7 +146,11 @@ class Shelf:
         word, page = self.index.words[id], self.library.word_pages.by_word.get(id)
         as_listed = listed(self.library, id, self.standings.learned_in(id))
         written, reading = as_listed or (self._spelling(word), word.readings[0])
-        means = "; ".join(word.glosses[:GLOSSES_LISTED]) if page is None else page.means
+        choice = self.standings.state.chosen.get(id)
+        if choice is not None and choice.spelling != NOT_TOLD:
+            # As the learner met it.
+            written = choice.spelling or word.readings[0]
+        means = self._meaning(word, choice) if page is None else page.means
         return WordRow(
             id=id,
             standing=self.standings.standing(id),
@@ -152,6 +158,17 @@ class Shelf:
             reading=None if written in (reading, *word.readings) else reading,
             means=means,
         )
+
+    def _meaning(self, word: Word, choice: Choice | None) -> str:
+        """The start of its main meaning; of a word the learner chose, that of the meaning they
+        picked, or until they do, a word of each."""
+        if choice is None:
+            return "; ".join(word.glosses[:GLOSSES_LISTED])
+        every = meanings(self.library, word)
+        picked = 0 if len(every) == 1 else picked_among(every, choice)
+        if picked is not None:
+            return "; ".join(every[picked][:GLOSSES_LISTED])
+        return "; ".join(meaning[0] for meaning in every)
 
     def _spelling(self, word: Word) -> str:
         """The spelling it is taught in, or the dictionary's first of a word the library lacks."""

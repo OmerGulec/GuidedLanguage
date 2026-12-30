@@ -13,7 +13,7 @@ from api.reader import Reading, SentenceOffer, TextOffer
 from api.study import MeetingStep, Next
 from core.events import Exercised, Read
 from core.settings import Settings
-from core.state import EMPTY, MOST_WAITING
+from core.state import EMPTY
 from core.values import Values
 from store.database import open_database
 from store.events import history
@@ -323,25 +323,17 @@ def test_the_sentence_a_word_was_chosen_in_is_shown_beside_the_one_it_is_met_in(
     assert second.chosen_in is not None and second.chosen_in.id == elsewhere
 
 
-def test_learn_this_is_offered_only_for_a_word_with_a_meaning_and_a_sentence_to_teach_it(
-    reader: TestClient,
-) -> None:
+def test_learn_this_is_offered_for_every_word_with_a_meaning(reader: TestClient) -> None:
     offer = reading(reader)
     assert isinstance(offer.offer, TextOffer)
-    items = offer.offer.text.items
-
-    def offered(kind: str) -> list[WordView]:
-        return [
-            view
-            for item, unmet in offer.unmet.items()
-            if unmet == kind and isinstance(view := items[item], WordView)
-        ]
-
-    assert offered("learnable") and all(word.meaning for word in offered("learnable"))
-    assert any(word.meaning for word in offered("unteachable"))
-    assert all(
-        offer.unmet[item] == "grammar" for item in offer.unmet if item in LIBRARY.pack.grammar
-    )
+    views = {item: offer.offer.text.items[item] for item in offer.unmet}
+    words = {item: view for item, view in views.items() if isinstance(view, WordView)}
+    latin = {column.item for column in LIBRARY.pack.latin}
+    assert words
+    for item, word in words.items():
+        offered = "learnable" if word.meaning else "unlisted"
+        assert offer.unmet[item] == ("latin" if item in latin else offered)
+    assert all(offer.unmet[item] == "grammar" for item in views.keys() - words)
 
 
 def test_a_word_marked_known_in_the_reader_is_met(reader: TestClient) -> None:
@@ -358,18 +350,6 @@ def test_a_word_marked_known_in_the_reader_is_met(reader: TestClient) -> None:
     assert all(span.status == "known" for span in spans)
 
 
-def test_with_twenty_chosen_words_waiting_no_more_can_be_chosen(reader: TestClient) -> None:
-    before = reading(reader)
-    learnable = {item for item, offered in before.unmet.items() if offered == "learnable"}
-    rarest = [item for item in reversed(LIBRARY.ranking.order) if item not in LIBRARY.pack.grammar]
-    yesterday = NOW - timedelta(days=1)
-    for word in rarest[:MOST_WAITING]:
-        tell(reader, {"kind": "chosen", "item": word, "passage": "p"}, yesterday)
-
-    after = reading(reader)
-    assert learnable and {i for i, o in after.unmet.items() if o == "full"} == learnable
-
-
 def test_a_word_the_dictionary_lacks_is_never_offered_learn_this(reader: TestClient) -> None:
     seen: dict[str, str] = {}
     for _ in LIBRARY.pack.texts:
@@ -382,4 +362,4 @@ def test_a_word_the_dictionary_lacks_is_never_offered_learn_this(reader: TestCli
 
     latin = {column.item for column in LIBRARY.pack.latin}
     assert seen.keys() - latin
-    assert all(seen[i] == ("latin" if i in latin else "unteachable") for i in seen)
+    assert all(seen[i] == ("latin" if i in latin else "unlisted") for i in seen)
