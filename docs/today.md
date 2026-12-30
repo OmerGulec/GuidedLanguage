@@ -60,7 +60,7 @@ Today, 30 December 2026. No change to `core/`, no new dependency, no new pack, n
 - **Back today and new today** open their lists as well, the words and the grammar apart. Back is what was Fading or Missed last time this morning and is Known now; new is what was first met or asked today. A word only marked known is in Known and in neither.
 - **The first line of the next reading** comes a moment after the rest, since finding the next text takes over a second on the laptop.
 - **The first answer to a word marked known** counts among the reviews done; before, it was counted nowhere.
-- **Not done:** when words marked known are missed, their pages take the day's new places (009), and New then says "None today" without saying why.
+- **When what was missed has the day's new places,** New says so under "None today": words marked known and missed are taught again out of the new budget (009). Each takes one place. It took two from its answer until its page was read, so that New fell by two and rose by one; mended in `core/plan.py`.
 - **Tests:** `tests/test_today.py`, on simulated learners, and a scene in the walkthrough (`today`). The sentences on the screens have no test of their own.
 
 ### Adding a word
@@ -81,7 +81,9 @@ Today, 30 December 2026. No change to `core/`, no new dependency, no new pack, n
 - **What is told of a word later** (its meaning, where it is from) is told by the same event, whole.
 - **Words chosen in the Library** are words added too, with the line they were chosen from shown when they are met, as before.
 - **`uv run python -m api.added_words`** lists the words added that have no page, with their spelling, reading and meaning, for whoever writes the next ones. No sentence, no source and no email is in it.
-- **Not done:** the sentence of a line with one word in it (結界だ。), which is looked up as a form of the word; a second sentence for a word already added; a word typed into the learner's own sentence before it is away for long, which needs a gap question (013), so it is away for as long as its memory lasts.
+- **A line of one word** (結界だ, 食べた。) is kept with it as its sentence. With no mark at its end, 古かった or 静かな is a form of a word, and only looked up.
+- **A paste of more than 200 letters** stays in the field whole, with how long it is and that 200 is the most. It was cut there without a word.
+- **Not done:** a second sentence for a word already added; a word typed into the learner's own sentence before it is away for long, which needs a gap question (013), so it is away for as long as its memory lasts.
 - **Tests:** `tests/test_adding.py`, on a pack with words the library lacks; those of the choice in `test_state.py` and `test_plan.py`; a scene in the walkthrough (`adding a word`).
 
 ### Looked over
