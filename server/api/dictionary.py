@@ -354,12 +354,21 @@ def _found(typed: str, shelf: Shelf) -> Found:
         within=[shelf.row(item) for item in within if item in shown],
         more=len(words) + len(grammar) - len(shown),
         sentence=[
-            WordThere(row=shelf.word_row(word), spelling=place.spelling)
+            _there(shelf.word_row(word), place.spelling)
             for place in hits.sentence
             for word in _alike(place, shelf)
         ],
         lacking=hits.lacking,
     )
+
+
+def _there(row: WordRow, spelling: str | None) -> WordThere:
+    """Written as the sentence has it, though the word is listed in kana or was learned in another
+    spelling: 辛い is からい there, and 先 is no word of 三年前."""
+    if spelling is not None:
+        read = row.reading or row.written
+        row = row.model_copy(update={"written": spelling, "reading": read})
+    return WordThere(row=row, spelling=spelling)
 
 
 def _alike(place: Place, shelf: Shelf) -> list[str]:

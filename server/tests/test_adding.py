@@ -179,6 +179,20 @@ def test_a_sentence_has_only_the_words_it_means(learner: Learner) -> None:
     assert sorted(markets) == sorted([MARKET, "w:9999991"])
 
 
+def test_words_are_written_as_the_sentence_has_them_with_how_each_is_read(
+    learner: Learner,
+) -> None:
+    def there(typed: str) -> dict[str, tuple[str | None, str | None]]:
+        rows = [word.row for word in learner.search(typed).sentence]
+        return {row.id: (row.written, row.reading) for row in rows}
+
+    # One is listed in kana, and only how each is read tells the two apart.
+    hard = there("辛いのは、昨日だけ。")
+    assert (hard["w:1365860"], hard["w:2096480"]) == (("辛い", "つらい"), ("辛い", "づらい"))
+    # Listed as 言う.
+    assert there("と云うのは、昨日だけ。")["w:1587040"] == ("云う", "いう")
+
+
 def test_a_form_of_one_word_keeps_its_grammar(learner: Learner) -> None:
     found = learner.search("勉強した")
     assert [row.kind for row in found.made_of] == ["word", "word", "grammar"]

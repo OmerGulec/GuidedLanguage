@@ -67,10 +67,7 @@ export function entry(row: ItemRow, note?: string) {
 
 /** A word found in a sentence, which its page then knows. */
 export function inSentence({ row, spelling }: Found['sentence'][number], sentence: string) {
-	const href = itemHref(row.id, { sentence, spelling });
-	// One not met yet is learned as it is spelled there.
-	if (row.standing !== 'coming' || spelling === null) return { ...entry(row), href };
-	return { ...entry(row), href, written: spelling, reading: row.reading ?? null };
+	return { ...entry(row), href: itemHref(row.id, { sentence, spelling }) };
 }
 
 /** When a word the learner chose comes. */
