@@ -1,0 +1,6 @@
+{"kanji": {}, "words": [
+{"word": "どうも", "fault": "accepted いいえ as well: いいえ、ちょっと見るだけ is a natural answer to a shop assistant", "wrong": ["どうぞ", "ごめん", "お願い"], "forms": ["どうぞ", "ごめん", "お願い"], "wrong_means": {"どうぞ": "please, go ahead", "ごめん": "sorry", "お願い": "please, I beg you"}},
+{"word": "抱く", "fault": "stiff beside 持つ, and the page doesn't say so", "hook": "Your arms hold a child or a cat: 抱く (だく). Your heart holds a hope or a doubt: 抱く (いだく). Stiff: in speech 持つ (もつ)."},
+{"word": "紺", "fault": "the English of the sentence shown says only blue, not navy", "shown": 3},
+{"word": "ばつ", "left_out": "Two sentences, both of a divorce and not of the mark."}
+]}

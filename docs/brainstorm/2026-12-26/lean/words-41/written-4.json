@@ -1,0 +1,192 @@
+{
+ "kanji": {
+  "糊": {
+   "means": "paste, glue",
+   "word": "糊",
+   "reading": "のり",
+   "word_means": "paste, glue"
+  }
+ },
+ "words": [
+  {
+   "word": "生魚",
+   "hook": "生 (なま) is raw, as in 生ビール (なまビール), draft beer. Behind it 魚 (さかな) turns into ざかな.",
+   "means": "raw fish",
+   "shown": 2,
+   "asked": 1,
+   "wrong": [
+    "生卵",
+    "焼き魚",
+    "生肉"
+   ],
+   "wrong_means": {
+    "生卵": "raw egg",
+    "焼き魚": "grilled fish",
+    "生肉": "raw meat"
+   },
+   "wrong_readings": [
+    "きざかな",
+    "やきざかな",
+    "しょうぎょ"
+   ]
+  },
+  {
+   "word": "こく",
+   "hook": "Curry on its second day has more こく: deeper, rounder, richer. Mostly written コク.",
+   "means": "richness of taste, body (of food and drink)",
+   "shown": 2,
+   "asked": 1,
+   "wrong": [
+    "甘み",
+    "香り",
+    "後味"
+   ],
+   "answer": "コク",
+   "forms": [
+    "甘み",
+    "香り",
+    "後味"
+   ],
+   "wrong_means": {
+    "甘み": "sweetness",
+    "香り": "aroma, smell",
+    "後味": "aftertaste"
+   }
+  },
+  {
+   "word": "ぐるっと",
+   "hook": "ぐるぐる goes round and round; ぐるっと goes round once, all the way.",
+   "means": "all the way round, in a circle",
+   "shown": 2,
+   "asked": 4,
+   "wrong": [
+    "一人で",
+    "のんびり",
+    "こっそり"
+   ],
+   "answer": "ぐるっと",
+   "forms": [
+    "一人で",
+    "のんびり",
+    "こっそり"
+   ],
+   "wrong_means": {
+    "一人で": "alone, by oneself",
+    "のんびり": "at leisure, in a relaxed way",
+    "こっそり": "in secret"
+   }
+  },
+  {
+   "word": "カリッと",
+   "hook": "カリッ is the sound of the first bite: bacon, toast, the skin of fried chicken.",
+   "means": "crisp, with a light crunch",
+   "shown": 3,
+   "asked": 2,
+   "wrong": [
+    "しっとり",
+    "ふわっと",
+    "さっぱり"
+   ],
+   "answer": "かりっと",
+   "forms": [
+    "しっとり",
+    "ふわっと",
+    "さっぱり"
+   ],
+   "wrong_means": {
+    "しっとり": "moist",
+    "ふわっと": "soft and fluffy",
+    "さっぱり": "light and refreshing"
+   }
+  },
+  {
+   "word": "ささっと",
+   "hook": "さっと with one more さ, like hands that move even faster: done in no time.",
+   "means": "quickly, in no time",
+   "shown": 3,
+   "asked": 1,
+   "wrong": [
+    "ゆっくり",
+    "ちゃんと",
+    "こっそり"
+   ],
+   "answer": "ササっと",
+   "forms": [
+    "ゆっくり",
+    "ちゃんと",
+    "こっそり"
+   ],
+   "wrong_means": {
+    "ゆっくり": "slowly",
+    "ちゃんと": "properly",
+    "こっそり": "in secret"
+   }
+  },
+  {
+   "word": "糊",
+   "hook": "Two sticky のり: 海苔 (のり) wraps your rice, 糊 (のり) glues your paper. 糊 has 米 (こめ), rice, in it: paste was made from it.",
+   "means": "glue, paste (for paper)",
+   "shown": 1,
+   "asked": null,
+   "mixed": [
+    {
+     "word": "海苔",
+     "reading": "のり",
+     "means": "edible seaweed",
+     "apart": "You eat 海苔, round rice balls and sushi; with 糊 you stick paper."
+    }
+   ],
+   "wrong": [
+    "はさみ",
+    "封筒",
+    "切手"
+   ],
+   "wrong_means": {
+    "はさみ": "scissors",
+    "封筒": "envelope",
+    "切手": "postage stamp"
+   },
+   "wrong_readings": [
+    "はり",
+    "こな",
+    "ひも"
+   ]
+  },
+  {
+   "word": "緯度",
+   "hook": "How far north is the well, 井戸 (いど)? That's its 緯度 (いど). East and west is 経度 (けいど).",
+   "means": "latitude (how far north or south)",
+   "shown": 1,
+   "asked": 3,
+   "mixed": [
+    {
+     "word": "経度",
+     "reading": "けいど",
+     "means": "longitude",
+     "apart": "緯度 says how far north or south, 経度 how far east or west."
+    },
+    {
+     "word": "温度",
+     "reading": "おんど",
+     "means": "temperature",
+     "apart": "緯度 is a place on the map, 温度 what a thermometer shows."
+    }
+   ],
+   "wrong": [
+    "経度",
+    "標高",
+    "気温"
+   ],
+   "wrong_means": {
+    "経度": "longitude",
+    "標高": "altitude, height above the sea",
+    "気温": "air temperature"
+   },
+   "wrong_readings": [
+    "けいど",
+    "おんど",
+    "えいど"
+   ]
+  }
+ ]
+}

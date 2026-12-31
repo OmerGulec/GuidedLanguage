@@ -331,11 +331,17 @@ Left as they are:
 - 生花 and 生け花, one entry in JMdict.
 - 縞: 30 of its 42 places are the しま of お願いしま～す, cut off by the mark behind it.
 - A native word in katakana stays with its kanji: アリ is mostly あり, ヒレ is 鰭.
-- A few of the rules guess: 米 before a name is America, 側 is そば only before に, で and へ, 辛い is からい near food.
+- A few of the rules guess: 米 before a name or a word of the news is America, 側 is そば only before に, で and へ, 辛い is からい near food.
 - Pieces of names written in katakana are no word now, and a few native words written so with them (オカネ).
 - Numbers, days and counters, which are the owner's to decide (above).
 
-**Not written yet:** the pages of the words this frees, some 60 with sentences enough: からい, どうも, 知らせる, お家, 表 (おもて), 抱く (だく), 米 (こめ), 額 (ひたい), 巻 (かん), 市場 (いちば), 空 (から), 海苔, コーン, オタク, おめでとう, いらっしゃい and more, to be cut with `material.py` once the owner's pack is built.
+**Their pages** (31 December, in the night, on a library built with these mends): batches `words-41` and `words-42`, 74 words chosen by id (`word-run/freed.tsv`): 72 pages, 3 kanji cards, 50 gap questions. With them 6,527 words have a page, 5,358 of them a gap question.
+- **The judges** sent back 3 of 53 questions, two of them both; asked again with two that the checker had changed, two passed and two did not. 家 (け), どうも and ちょびっと have none now. 31 of the 32 known faulty questions hidden among them were found, and 15 of 16 the second time. All 50 were answered blind as meant and passed by both as they stand, and 40 were read here.
+- **The wrong readings** of 33 words: all answered as meant, none replaced; 19 of 20 known bad ones were found. In none does the right reading stand in the middle.
+- **22 words have no gap question:** 間 (ま), とうに, 実, 家, ナン, からっと, ふっと, たかが, 軽々, 艶やか, チヂミ, 糊, どうも, 通り, 漁る, マイ, コーン, ひび, エコ, 闇夜, キュッと, ちょびっと: loanwords, or without two fair sentences that differ.
+- **Left out:** 主 (しゅ), only in 主として and 主たる; ばつ (×), whose two sentences are of a divorce; 殿, 皇女 and 以て, nearly only in stories; 心中 (しんちゅう), 原産, 角 (つの) and おいでになる, without two usable sentences; ベット, ベッド misspelled; ドキッと, ピリッと, ニコッと and other sounds past the 14,700 commonest; pieces of names (サン, レイ, オブ, メイ); and 巻 (かん), 何時 (なんじ), 何人, 何分 and 一足, which wait with the numbers and counters.
+- **Mended on the way,** where the writers found another word's sentence: 米 is べい before 消費者 and some 20 more words of the news, どのくらい was under 殿 behind a noun, 昨日通りで is the street, a child in somebody's 腕 is だく, and とうに is spelled in kana.
+- **What it took:** nine agents, some 1,300,000 tokens.
 
 ## The choices of a question
 

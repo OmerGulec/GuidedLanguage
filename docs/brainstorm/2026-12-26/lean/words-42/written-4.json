@@ -1,0 +1,179 @@
+{
+ "kanji": {
+  "紺": {
+   "means": "navy blue",
+   "word": "紺色",
+   "reading": "こんいろ",
+   "word_means": "navy blue"
+  }
+ },
+ "words": [
+  {
+   "word": "キュッと",
+   "hook": "A smaller, quicker ぎゅっと: just before the exam your stomach goes きゅっと.",
+   "means": "with a quick tight squeeze",
+   "shown": 2,
+   "asked": null,
+   "wrong": [
+    "そっと",
+    "ふわっと",
+    "ざっと"
+   ],
+   "wrong_means": {
+    "そっと": "softly, gently",
+    "ふわっと": "lightly, as if floating",
+    "ざっと": "roughly, in outline"
+   }
+  },
+  {
+   "word": "戯言",
+   "hook": "寝言 (ねごと) is talk in your sleep; 戯言 (たわごと) makes no more sense, and you are awake. A harsh word.",
+   "means": "nonsense, silly talk",
+   "shown": 2,
+   "asked": 1,
+   "wrong": [
+    "わがまま",
+    "言い訳",
+    "文句"
+   ],
+   "answer": "たわごと",
+   "forms": [
+    "わがまま",
+    "いいわけ",
+    "文句"
+   ],
+   "wrong_means": {
+    "わがまま": "selfishness",
+    "言い訳": "excuse",
+    "文句": "complaint"
+   },
+   "wrong_readings": [
+    "ねごと",
+    "ひとりごと",
+    "だわごと"
+   ]
+  },
+  {
+   "word": "性",
+   "hook": "相性 (あいしょう) is how well two natures match; what suits yours is 性に合う (しょうにあう). Read 性 (せい), it is sex or gender.",
+   "means": "one's nature (mostly in 性に合う, to suit one)",
+   "shown": 6,
+   "asked": 3,
+   "mixed": [
+    {
+     "word": "性",
+     "reading": "せい",
+     "means": "sex, gender",
+     "apart": "せい is male or female; しょう is what you are like, and nearly always stands in 性に合う (しょうにあう), to suit one."
+    },
+    {
+     "word": "気",
+     "reading": "き",
+     "means": "mind, mood",
+     "apart": "Two people who get on: 気が合う (きがあう). A job or a town that suits you: 性に合う (しょうにあう)."
+    }
+   ],
+   "wrong": [
+    "趣味",
+    "立場",
+    "目的"
+   ],
+   "wrong_means": {
+    "趣味": "one's taste, hobby",
+    "立場": "one's position",
+    "目的": "one's purpose"
+   },
+   "wrong_readings": [
+    "じょう",
+    "くせ",
+    "しょ"
+   ]
+  },
+  {
+   "word": "パリッと",
+   "hook": "One bite of fresh 海苔 (のり): パリッと. A new shirt or a good suit can be パリッと too.",
+   "means": "crisp, with a crackle",
+   "shown": 3,
+   "asked": 2,
+   "wrong": [
+    "もちもち",
+    "ふわふわ",
+    "あっさり"
+   ],
+   "answer": "パリッと",
+   "forms": [
+    "モチモチ",
+    "フワフワ",
+    "あっさり"
+   ],
+   "wrong_means": {
+    "もちもち": "chewy, springy",
+    "ふわふわ": "fluffy",
+    "あっさり": "light, not greasy"
+   }
+  },
+  {
+   "word": "ばつ",
+   "hook": "× on a test is wrong, ○ is right. × on your family record was a marriage crossed out: バツイチ, divorced once.",
+   "means": "cross, the mark × (also a divorce in one's past: バツイチ)",
+   "shown": 1,
+   "asked": null,
+   "wrong": [
+    "丸",
+    "点",
+    "矢印"
+   ],
+   "wrong_means": {
+    "丸": "circle, the mark ○",
+    "点": "dot",
+    "矢印": "arrow"
+   },
+   "left_out": "Two sentences, both of a divorce and not of the mark."
+  },
+  {
+   "word": "ちょびっと",
+   "hook": "ちょっと, only smaller and cuter. A ちょびひげ is a tiny moustache.",
+   "means": "a little bit (playful, casual)",
+   "shown": 2,
+   "asked": 1,
+   "wrong": [
+    "ずっと",
+    "すごく",
+    "かなり"
+   ],
+   "answer": "ちょびっと",
+   "forms": [
+    "ずっと",
+    "すごく",
+    "かなり"
+   ],
+   "wrong_means": {
+    "ずっと": "all along",
+    "すごく": "terribly, very",
+    "かなり": "quite, considerably"
+   }
+  },
+  {
+   "word": "紺",
+   "hook": "こんばんは, good evening: the sky has just gone 紺 (こん).",
+   "means": "navy blue",
+   "shown": 2,
+   "asked": 1,
+   "wrong": [
+    "黒",
+    "緑",
+    "紫"
+   ],
+   "wrong_means": {
+    "黒": "black",
+    "緑": "green",
+    "紫": "purple"
+   },
+   "wrong_readings": [
+    "かん",
+    "あい",
+    "べに"
+   ]
+  }
+ ]
+}

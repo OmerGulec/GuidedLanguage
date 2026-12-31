@@ -1,0 +1,237 @@
+{
+ "kanji": {},
+ "words": [
+  {
+   "word": "数多",
+   "hook": "余る (あまる), to be left over: so many that there are some to spare, 数多 (あまた). Stiff: in speech たくさん.",
+   "means": "a great many, a multitude",
+   "shown": 1,
+   "asked": 2,
+   "mixed": [
+    {
+     "word": "数多い",
+     "reading": "かずおおい",
+     "means": "many, numerous",
+     "apart": "数多い ends in い and goes straight before a noun; 数多 (あまた) needs の: 数多の国 (あまたのくに)."
+    }
+   ],
+   "wrong": [
+    "少数",
+    "最新",
+    "共通"
+   ],
+   "wrong_means": {
+    "少数": "a small number",
+    "最新": "the latest",
+    "共通": "shared, in common"
+   },
+   "wrong_readings": [
+    "たすう",
+    "あまだ",
+    "たしょう"
+   ]
+  },
+  {
+   "word": "くれぐれも",
+   "hook": "くれ, くれ: do it for me, do! I ask you twice over. くれぐれもよろしく sends your very best regards.",
+   "means": "earnestly, I do ask you (with a wish, thanks or a warning)",
+   "shown": 3,
+   "asked": 1,
+   "mixed": [
+    {
+     "word": "なるべく",
+     "reading": "なるべく",
+     "means": "as far as possible",
+     "apart": "なるべく leaves you room, as far as you can; くれぐれも leaves none, I really ask you."
+    }
+   ],
+   "wrong": [
+    "なるべく",
+    "とりあえず",
+    "一応"
+   ],
+   "wrong_means": {
+    "なるべく": "as far as possible",
+    "とりあえず": "for now, first of all",
+    "一応": "just in case"
+   }
+  },
+  {
+   "word": "ひび",
+   "hook": "Day by day, 日々 (ひび), the crack in the cup grows: ひび.",
+   "means": "crack (in a cup, a wall, a bone)",
+   "shown": 1,
+   "asked": null,
+   "wrong": [
+    "穴",
+    "しわ",
+    "しみ"
+   ],
+   "wrong_means": {
+    "穴": "hole",
+    "しわ": "wrinkle",
+    "しみ": "stain"
+   }
+  },
+  {
+   "word": "前世",
+   "hook": "前 (まえ), before, and 世 (よ), world: the one you lived in before this, 前世 (ぜんせ).",
+   "means": "past life, one's life before this one",
+   "shown": 4,
+   "asked": 1,
+   "mixed": [
+    {
+     "word": "来世",
+     "reading": "らいせ",
+     "means": "the next life",
+     "apart": "前 is before, 来 is to come: 前世 is behind you, 来世 ahead."
+    }
+   ],
+   "wrong": [
+    "来世",
+    "先祖",
+    "運命"
+   ],
+   "wrong_means": {
+    "来世": "the next life",
+    "先祖": "ancestor",
+    "運命": "fate"
+   },
+   "wrong_readings": [
+    "ぜんよ",
+    "まえよ",
+    "せんせ"
+   ]
+  },
+  {
+   "word": "エコ",
+   "hook": "The eco of ecology: an エコバッグ is the bag you bring to the shop yourself.",
+   "means": "kind to the environment, eco-friendly",
+   "shown": 5,
+   "asked": null,
+   "wrong": [
+    "便利",
+    "安全",
+    "新鮮"
+   ],
+   "wrong_means": {
+    "便利": "convenient, handy",
+    "安全": "safe",
+    "新鮮": "fresh"
+   }
+  },
+  {
+   "word": "ふわっと",
+   "hook": "ふわふわ is a cloud, or a fresh pancake; ふわっと is one soft puff of it.",
+   "means": "softly, lightly, as if floating",
+   "shown": 3,
+   "asked": 4,
+   "wrong": [
+    "だんだん",
+    "ちょっと",
+    "すぐに"
+   ],
+   "answer": "ふわーっと",
+   "forms": [
+    "だんだん",
+    "ちょっと",
+    "すぐに"
+   ],
+   "wrong_means": {
+    "だんだん": "gradually",
+    "ちょっと": "a little",
+    "すぐに": "at once"
+   }
+  },
+  {
+   "word": "がち",
+   "hook": "ガチンコ is a sumo bout fought in earnest: ガチ, for real. Slang, and not the がち of 忘れがち (わすれがち), apt to forget.",
+   "means": "serious, for real (slang)",
+   "shown": 2,
+   "asked": 1,
+   "wrong": [
+    "上手",
+    "好き",
+    "暇"
+   ],
+   "answer": "ガチ",
+   "forms": [
+    "上手",
+    "好き",
+    "ヒマ"
+   ],
+   "wrong_means": {
+    "上手": "good at it, skilled",
+    "好き": "fond of it",
+    "暇": "free, with time to spare"
+   }
+  },
+  {
+   "word": "闇夜",
+   "hook": "月夜 (つきよ) is a night with a moon; take it away and only 闇 (やみ), darkness, is left: 闇夜 (やみよ).",
+   "means": "dark night, night with no moon",
+   "shown": 1,
+   "asked": null,
+   "wrong": [
+    "月夜",
+    "夜中",
+    "夕暮れ"
+   ],
+   "wrong_means": {
+    "月夜": "moonlit night",
+    "夜中": "the middle of the night",
+    "夕暮れ": "dusk"
+   },
+   "wrong_readings": [
+    "つきよ",
+    "やみや",
+    "こんや"
+   ]
+  },
+  {
+   "word": "市場",
+   "hook": "市場 (いちば) has stalls you can walk round. The market that rises and falls in the news is 市場 (しじょう).",
+   "means": "market, marketplace with stalls",
+   "shown": 3,
+   "asked": 4,
+   "wrong": [
+    "広場",
+    "工場",
+    "市役所"
+   ],
+   "wrong_means": {
+    "広場": "town square",
+    "工場": "factory",
+    "市役所": "city hall"
+   },
+   "wrong_readings": [
+    "ひろば",
+    "うりば",
+    "しちば"
+   ]
+  },
+  {
+   "word": "スカッと",
+   "hook": "The bat meets the ball and it's out of the park: スカッと, and all that weighed on you flies off with it.",
+   "means": "refreshingly, with everything blown clear",
+   "shown": 1,
+   "asked": 5,
+   "wrong": [
+    "びっくり",
+    "どきどき",
+    "ぐったり"
+   ],
+   "answer": "スカッと",
+   "forms": [
+    "ビックリ",
+    "ドキドキ",
+    "ぐったり"
+   ],
+   "wrong_means": {
+    "びっくり": "with surprise",
+    "どきどき": "with a pounding heart",
+    "ぐったり": "limply, worn out"
+   }
+  }
+ ]
+}

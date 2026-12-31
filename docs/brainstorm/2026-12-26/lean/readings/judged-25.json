@@ -1,0 +1,22 @@
+{"answers": ["caddcababc", "daaaccaaab", "abbcacbcdb", "bbccbaacbb", "cbcbbdbcad", "bcd"],
+ "struck": {
+  "5": {"b": "impossible: no verb sounds like ふとうる, a う pushed into the stem"},
+  "11": {"a": "stranger: つね is 常, always; the others are of the body"},
+  "13": {"d": "stranger: くび is 首, a neck; the others are parts of a room"},
+  "15": {"b": "stranger: ち is 血, blood; the others are weapons"},
+  "18": {"b": "stranger: すわる is 座る, to sit"},
+  "20": {"d": "stranger: ゆめ is 夢, a dream; the others are animals"},
+  "21": {"c": "impossible: no adjective sounds like やすうい"},
+  "25": {"c": "stranger: なみだ is 涙, a tear"},
+  "26": {"a": "impossible: no verb sounds like ふうく"},
+  "27": {"c": "impossible: no verb sounds like かくうれる, a う pushed into the stem"},
+  "29": {"b": "stranger: ちから is 力, strength; the others are women"},
+  "31": {"c": "impossible: no verb sounds like いのうる, a う pushed into the stem"},
+  "36": {"b": "impossible: no word sounds like かいもうの, a う pushed into もの"},
+  "43": {"d": "stranger: けん is no season and no sound of 春"},
+  "44": {"c": "stranger: てん is 点 or 天, a point or the heavens, no landform"},
+  "45": {"c": "stranger: つね is 常, always; no animal and nothing like 鳥"},
+  "48": {"d": "stranger: つくえ is 机, a desk; the others are amounts"},
+  "51": {"c": "impossible: よく never sounds like ようく in a word, a う pushed in"},
+  "52": {"d": "stranger: しょうじき is 正直, honest; the others all end in ねん"}
+ }}

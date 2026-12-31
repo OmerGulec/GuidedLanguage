@@ -1,0 +1,1340 @@
+[
+ {
+  "id": "w:1365850",
+  "word": "辛い",
+  "reading": "からい",
+  "accent": null,
+  "means": "spicy, hot (to the tongue)",
+  "hook": "Curry in the mouth is からい. A hard life, written with the same 辛い, is つらい.",
+  "passage": "5de86a219f8cc025",
+  "wrong_readings": [
+   "にがい",
+   "あまい",
+   "しぶい"
+  ],
+  "wrong_meanings": [
+   "sweet",
+   "bitter",
+   "sour"
+  ],
+  "mixed": [
+   {
+    "word": "辛い",
+    "reading": "つらい",
+    "means": "hard to bear, painful",
+    "apart": "Food is からい; work, a parting or an illness is つらい."
+   }
+  ],
+  "gap": {
+   "passage": "4430995ee7f3408f",
+   "start": 7,
+   "end": 9,
+   "answer": "辛い",
+   "others": [
+    {
+     "form": "甘い",
+     "why": null
+    },
+    {
+     "form": "苦い",
+     "why": null
+    },
+    {
+     "form": "酸っぱい",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1215240",
+  "word": "間",
+  "reading": "ま",
+  "accent": 0,
+  "means": "a gap in time, a pause; a moment (いつの間に, 瞬く間に)",
+  "hook": "Between two trains there is a ま, a gap. Between two people it is あいだ, with the same kanji.",
+  "passage": "7cd3d4f3bd675915",
+  "wrong_readings": [
+   "もん",
+   "と",
+   "すき"
+  ],
+  "wrong_meanings": [
+   "order, one's turn",
+   "place, spot",
+   "the end, the last"
+  ],
+  "mixed": [
+   {
+    "word": "間",
+    "reading": "あいだ",
+    "means": "between; while",
+    "apart": "あいだ lies between two things or lasts as long as something does: 夏休みの間 (なつやすみのあいだ). ま is the gap itself: 間があく (まがあく)."
+   }
+  ],
+  "gap": null
+ },
+ {
+  "id": "w:2213230",
+  "word": "お家",
+  "reading": "おうち",
+  "accent": null,
+  "means": "home, house (a soft, friendly word)",
+  "hook": "Ouch! A scraped knee, and you run to your おうち. The soft word for home, much used with children.",
+  "passage": "91e3bcf5c1e6726a",
+  "wrong_readings": [
+   "おたく",
+   "おみせ",
+   "おにわ"
+  ],
+  "wrong_meanings": [
+   "shop",
+   "garden, yard",
+   "room"
+  ],
+  "mixed": [
+   {
+    "word": "お宅",
+    "reading": "おたく",
+    "means": "your home (polite)",
+    "apart": "お宅 is only ever somebody else's home, said politely; お家 is warm, and can be your own."
+   },
+   {
+    "word": "家",
+    "reading": "いえ",
+    "means": "house, home",
+    "apart": "家 is the plain word, for the building too; お家 is the soft one."
+   }
+  ],
+  "gap": {
+   "passage": "d0018e122dd0925f",
+   "start": 5,
+   "end": 7,
+   "answer": "お家",
+   "others": [
+    {
+     "form": "お店",
+     "why": null
+    },
+    {
+     "form": "お庭",
+     "why": null
+    },
+    {
+     "form": "お部屋",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1420410",
+  "word": "知らせる",
+  "reading": "しらせる",
+  "accent": null,
+  "means": "to let someone know, to inform",
+  "hook": "知る (しる) is to know; 知らせる (しらせる) makes somebody know: you bring them the news.",
+  "passage": "f4c9e8a335e89142",
+  "wrong_readings": [
+   "ちらせる",
+   "わからせる",
+   "かたらせる"
+  ],
+  "wrong_meanings": [
+   "to ask a favor, to request",
+   "to ask a question, to inquire",
+   "to apologize, to say sorry"
+  ],
+  "mixed": [
+   {
+    "word": "教える",
+    "reading": "おしえる",
+    "means": "to teach, to tell",
+    "apart": "教える passes on what you know: a lesson, a way, a phone number. 知らせる brings news: something has happened or will."
+   },
+   {
+    "word": "知る",
+    "reading": "しる",
+    "means": "to get to know",
+    "apart": "The one who hears the news 知る, the one who brings it 知らせる."
+   }
+  ],
+  "gap": {
+   "passage": "b810ed29b17c210e",
+   "start": 7,
+   "end": 13,
+   "answer": "知らせました",
+   "others": [
+    {
+     "form": "頼みました",
+     "why": null
+    },
+    {
+     "form": "尋ねました",
+     "why": null
+    },
+    {
+     "form": "謝りました",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2083570",
+  "word": "中",
+  "reading": "じゅう",
+  "accent": null,
+  "means": "all through, the whole of (after a word: 一日中, 世界中)",
+  "hook": "Juice all day long: 一日中 (いちにちじゅう). Stuck to a word, じゅう is the whole of it; alone, 中 (なか) is its inside.",
+  "passage": "b876f7d37eb072ad",
+  "wrong_readings": [
+   "じょう",
+   "ちょう",
+   "しょう"
+  ],
+  "wrong_meanings": [
+   "outside",
+   "in front of, before",
+   "behind, the back of"
+  ],
+  "mixed": [
+   {
+    "word": "中",
+    "reading": "なか",
+    "means": "inside",
+    "apart": "なか stands by itself or after の: 部屋の中 (へやのなか), in the room. じゅう sticks to the word: 部屋中 (へやじゅう), all over the room."
+   }
+  ],
+  "gap": {
+   "passage": "1215e2dfd241b234",
+   "start": 8,
+   "end": 9,
+   "answer": "中",
+   "others": [
+    {
+     "form": "外",
+     "why": null
+    },
+    {
+     "form": "前",
+     "why": null
+    },
+    {
+     "form": "裏",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2844997",
+  "word": "抱く",
+  "reading": "だく",
+  "accent": null,
+  "means": "to hold in one's arms, to hug",
+  "hook": "だく sounds like duck: scoop the duck up in your arms. A hope or a doubt, held in the heart, is いだく.",
+  "passage": "f05ae44386acf5be",
+  "wrong_readings": [
+   "たく",
+   "ほうく",
+   "かかく"
+  ],
+  "wrong_meanings": [
+   "to touch",
+   "to let go of, to part from",
+   "to wake someone up"
+  ],
+  "mixed": [
+   {
+    "word": "抱く",
+    "reading": "いだく",
+    "means": "to have (a feeling, a hope)",
+    "apart": "だく is done with the arms: a baby, a cat. いだく is done in the heart: a dream, a doubt."
+   },
+   {
+    "word": "抱える",
+    "reading": "かかえる",
+    "means": "to carry in or under the arms",
+    "apart": "抱える is for a load, a box or a problem; 抱く is for somebody you hold close."
+   }
+  ],
+  "gap": {
+   "passage": "5eebdc5d4f6e3510",
+   "start": 2,
+   "end": 5,
+   "answer": "抱いた",
+   "others": [
+    {
+     "form": "触った",
+     "why": null
+    },
+    {
+     "form": "離した",
+     "why": null
+    },
+    {
+     "form": "起こした",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1341200",
+  "word": "瞬く",
+  "reading": "またたく",
+  "accent": null,
+  "means": "to twinkle, to blink (瞬く間に: in the blink of an eye)",
+  "hook": "また, また: the star is gone, and there it is again: またたく. A written word: of eyes, in speech まばたきする.",
+  "passage": "e2843ee3a1e5eaaf",
+  "wrong_readings": [
+   "かがやく",
+   "ひらめく",
+   "きらめく"
+  ],
+  "wrong_meanings": [
+   "to float",
+   "to line up, to stand in a row",
+   "to flow, to stream"
+  ],
+  "mixed": [
+   {
+    "word": "輝く",
+    "reading": "かがやく",
+    "means": "to shine brightly",
+    "apart": "What 輝く shines on and on; what 瞬く flickers, on and off."
+   },
+   {
+    "word": "光る",
+    "reading": "ひかる",
+    "means": "to give off light, to flash",
+    "apart": "光る is any light, steady or not; 瞬く is only the quick on and off of a star, a lamp or an eye."
+   }
+  ],
+  "gap": {
+   "passage": "3b00dbed6fa72aff",
+   "start": 5,
+   "end": 8,
+   "answer": "瞬いて",
+   "others": [
+    {
+     "form": "浮かんで",
+     "why": null
+    },
+    {
+     "form": "並んで",
+     "why": null
+    },
+    {
+     "form": "流れて",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1633370",
+  "word": "とうに",
+  "reading": "とうに",
+  "accent": null,
+  "means": "long since, a long time ago already",
+  "hook": "とっくに in its Sunday suit: over and done long ago. Nearly always in kana. Stiff: in speech とっくに.",
+  "passage": "3ea021c479dae68a",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "suddenly",
+   "recently, lately",
+   "before long, soon"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1320810",
+  "word": "実",
+  "reading": "み",
+  "accent": null,
+  "means": "fruit, a nut or berry (on the plant)",
+  "hook": "\"Eat み,\" says the fruit on the tree: 木の実 (きのみ), nuts and berries. Read じつ, the same kanji is the truth.",
+  "passage": "350a5983cb48d0a0",
+  "wrong_readings": [
+   "ね",
+   "は",
+   "め"
+  ],
+  "wrong_meanings": [
+   "flower",
+   "seed",
+   "leaf"
+  ],
+  "mixed": [
+   {
+    "word": "果物",
+    "reading": "くだもの",
+    "means": "fruit (to eat)",
+    "apart": "果物 is fruit in a shop or on a plate; 実 is what a plant bears, nuts and berries too."
+   },
+   {
+    "word": "実",
+    "reading": "じつ",
+    "means": "truth, reality",
+    "apart": "み hangs on a tree; じつ is in 実は (じつは), to tell the truth."
+   }
+  ],
+  "gap": null
+ },
+ {
+  "id": "w:1034420",
+  "word": "オタク",
+  "reading": "オタク",
+  "accent": 0,
+  "means": "nerd, geek, someone mad about one thing",
+  "hook": "From お宅 (おたく), a stiff \"you\" that fans once called each other. What they are mad about goes in front: アニメオタク.",
+  "passage": "ddfafc18b4693be6",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "teacher",
+   "professor",
+   "coach, trainer"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "3e6f895d3c57dfa5",
+   "start": 5,
+   "end": 8,
+   "answer": "オタク",
+   "others": [
+    {
+     "form": "教師",
+     "why": null
+    },
+    {
+     "form": "教授",
+     "why": null
+    },
+    {
+     "form": "コーチ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1005200",
+  "word": "さっと",
+  "reading": "さっと",
+  "accent": null,
+  "means": "quickly, in a flash",
+  "hook": "さっ, a broom's one light sweep, and it's done. ざっと, with its two rough dots, is only roughly done.",
+  "passage": "37cbe2bd0cc281d6",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "slowly",
+   "at last, finally",
+   "completely"
+  ],
+  "mixed": [
+   {
+    "word": "ざっと",
+    "reading": "ざっと",
+    "means": "roughly",
+    "apart": "さっと says how fast, ざっと how roughly: さっと読む (さっとよむ) is quick, ざっと読む (ざっとよむ) skips the details."
+   },
+   {
+    "word": "じっと",
+    "reading": "じっと",
+    "means": "still, without moving",
+    "apart": "さっと is one quick move, じっと no move at all."
+   }
+  ],
+  "gap": {
+   "passage": "99fb4b34ed32b4ba",
+   "start": 6,
+   "end": 9,
+   "answer": "さっと",
+   "others": [
+    {
+     "form": "ゆっくり",
+     "why": null
+    },
+    {
+     "form": "やっと",
+     "why": null
+    },
+    {
+     "form": "すっかり",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1006140",
+  "word": "すっと",
+  "reading": "すっと",
+  "accent": null,
+  "means": "smoothly and quickly, in one go",
+  "hook": "Swoosh, up and gone: すっと, with nothing in the way. Two dots make it ずっと, which goes on and on.",
+  "passage": "01cc2db38e782233",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "softly, quietly",
+   "slowly",
+   "at last, finally"
+  ],
+  "mixed": [
+   {
+    "word": "ずっと",
+    "reading": "ずっと",
+    "means": "all the time; by far",
+    "apart": "すっと is over in a moment; ずっと goes on the whole time."
+   },
+   {
+    "word": "そっと",
+    "reading": "そっと",
+    "means": "softly, quietly",
+    "apart": "そっと takes care that nobody notices or nothing breaks; すっと is quick and smooth."
+   }
+  ],
+  "gap": {
+   "passage": "a1a8e58643ae7f2f",
+   "start": 6,
+   "end": 9,
+   "answer": "すっと",
+   "others": [
+    {
+     "form": "そっと",
+     "why": null
+    },
+    {
+     "form": "ゆっくり",
+     "why": null
+    },
+    {
+     "form": "やっと",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1004080",
+  "word": "ぐっと",
+  "reading": "ぐっと",
+  "accent": null,
+  "means": "a lot, all at once; firmly, with force",
+  "hook": "ぐっと, \"good and\": it gets good and cold, you hold on good and tight. One strong push.",
+  "passage": "97bc7d1ca2f9cf27",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "a little",
+   "surely, certainly",
+   "at last, finally"
+  ],
+  "mixed": [
+   {
+    "word": "ずっと",
+    "reading": "ずっと",
+    "means": "all the time; by far",
+    "apart": "ずっと lasts the whole time, or compares two things; ぐっと is one strong change or one strong effort."
+   },
+   {
+    "word": "ぎゅっと",
+    "reading": "ぎゅっと",
+    "means": "tightly, with a squeeze",
+    "apart": "ぎゅっと squeezes or ties something; ぐっと pushes, pulls or holds back, and is also for a big change."
+   }
+  ],
+  "gap": {
+   "passage": "3d7c00d262eece18",
+   "start": 7,
+   "end": 10,
+   "answer": "ぐっと",
+   "others": [
+    {
+     "form": "ちょっと",
+     "why": null
+    },
+    {
+     "form": "きっと",
+     "why": null
+    },
+    {
+     "form": "やっと",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1007920",
+  "word": "ちらっと",
+  "reading": "ちらっと",
+  "accent": null,
+  "means": "with a quick glance, for just an instant",
+  "hook": "ちら: the eyes dart over and back before anyone notices. Just one quick glance.",
+  "passage": "c8c364581c1e75d3",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "fixedly, without moving",
+   "the whole time",
+   "clearly"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "b7af68533367555d",
+   "start": 5,
+   "end": 9,
+   "answer": "ちらっと",
+   "others": [
+    {
+     "form": "じっと",
+     "why": null
+    },
+    {
+     "form": "ずっと",
+     "why": null
+    },
+    {
+     "form": "はっきり",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1191750",
+  "word": "家",
+  "reading": "け",
+  "accent": null,
+  "means": "family, the house of (after a surname)",
+  "hook": "Alone, 家 is いえ, a house. Behind a surname it is け, the whole family: 徳川家 (とくがわけ).",
+  "passage": "d4f6cc1423151f52",
+  "wrong_readings": [
+   "ぞく",
+   "し",
+   "たく"
+  ],
+  "wrong_meanings": [
+   "army, the troops of",
+   "unit, squad",
+   "faction, the supporters of"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1005390",
+  "word": "ざっと",
+  "reading": "ざっと",
+  "accent": null,
+  "means": "roughly, without the details",
+  "hook": "さっと is light and quick. Put two rough dots on it: ざっと, quick and rough, the details left out.",
+  "passage": "a8f922a723e10e8c",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "surely",
+   "still",
+   "exactly"
+  ],
+  "mixed": [
+   {
+    "word": "さっと",
+    "reading": "さっと",
+    "means": "quickly, in a flash",
+    "apart": "さっと says how fast, ざっと how roughly. Before a number only ざっと: ざっと百人 (ざっとひゃくにん), some hundred people."
+   },
+   {
+    "word": "ずっと",
+    "reading": "ずっと",
+    "means": "all the time; by far",
+    "apart": "ずっと goes on the whole time; ざっと is a quick once-over."
+   }
+  ],
+  "gap": {
+   "passage": "8ed63feec00d1b3e",
+   "start": 5,
+   "end": 8,
+   "answer": "ざっと",
+   "others": [
+    {
+     "form": "きっと",
+     "why": null
+    },
+    {
+     "form": "まだ",
+     "why": null
+    },
+    {
+     "form": "ちょうど",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2186070",
+  "word": "ナン",
+  "reading": "ナン",
+  "accent": 1,
+  "means": "naan (flat bread with Indian curry)",
+  "hook": "何 (なん)? ナン! The flat bread you tear up and dip in your curry.",
+  "passage": "38797ac33e7820fc",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "rice cake",
+   "thick wheat noodles",
+   "miso soup"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1003020",
+  "word": "からっと",
+  "reading": "からっと",
+  "accent": null,
+  "means": "bright and dry, crisp (of weather, or of fried food)",
+  "hook": "As if the sky were 空 (から), empty: no cloud, no damp. Fried food without a trace of grease is からっと too.",
+  "passage": "b2a4dd56f8352059",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "damp and clammy",
+   "gray and heavy",
+   "moist, slightly wet"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1005690",
+  "word": "しゃり",
+  "reading": "しゃり",
+  "accent": 2,
+  "means": "sushi rice, rice seasoned with vinegar",
+  "hook": "The sushi cook's word: しゃり is the rice below, ネタ what lies on top. At home rice is ご飯 (ごはん).",
+  "passage": "a1593f8c3c1371e2",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "sushi topping",
+   "miso soup",
+   "tea"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "14d19c627a34bdb5",
+   "start": 0,
+   "end": 3,
+   "answer": "しゃり",
+   "others": [
+    {
+     "form": "ネタ",
+     "why": null
+    },
+    {
+     "form": "味噌汁",
+     "why": null
+    },
+    {
+     "form": "お茶",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1516480",
+  "word": "ほっとく",
+  "reading": "ほっとく",
+  "accent": null,
+  "means": "to leave alone, not to bother with",
+  "hook": "Leave that hot dog alone! ほっとく is 放っておく (ほうっておく) said fast: let it be.",
+  "passage": "be033e6148bde1a3",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "to forget",
+   "to believe, to trust",
+   "to know, to find out"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "7a17170197350cf8",
+   "start": 9,
+   "end": 14,
+   "answer": "ほっといて",
+   "others": [
+    {
+     "form": "忘れて",
+     "why": null
+    },
+    {
+     "form": "信じて",
+     "why": null
+    },
+    {
+     "form": "知って",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1632500",
+  "word": "ふっと",
+  "reading": "ふっと",
+  "accent": null,
+  "means": "suddenly and lightly, as if by itself",
+  "hook": "Blow on a candle, ふっ: the flame is gone. ふっと, suddenly and without a sound.",
+  "passage": "9fe1dd62d47ab689",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "slowly",
+   "at last, finally",
+   "firmly, tightly"
+  ],
+  "mixed": [
+   {
+    "word": "ふと",
+    "reading": "ふと",
+    "means": "suddenly, by chance",
+    "apart": "ふと is for a thought or a look that comes by chance; ふっと is also for what goes out, ends or vanishes."
+   },
+   {
+    "word": "ずっと",
+    "reading": "ずっと",
+    "means": "all the time; by far",
+    "apart": "ふっと is over in a moment; ずっと goes on the whole time."
+   }
+  ],
+  "gap": null
+ },
+ {
+  "id": "w:1007180",
+  "word": "たかが",
+  "reading": "たかが",
+  "accent": null,
+  "means": "only, nothing more than (looking down on it)",
+  "hook": "It sits up 高い (たかい), high, and looks down its nose: only that, a mere nothing.",
+  "passage": "f26e10fe027932d9",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "at least",
+   "exactly, precisely",
+   "probably"
+  ],
+  "mixed": [
+   {
+    "word": "せめて",
+    "reading": "せめて",
+    "means": "at least",
+    "apart": "せめて asks for at least that much; たかが says that it isn't much."
+   },
+   {
+    "word": "たった",
+    "reading": "たった",
+    "means": "only, just",
+    "apart": "たった only counts how few: たった三人 (たったさんにん). たかが says that the thing doesn't matter."
+   }
+  ],
+  "gap": null
+ },
+ {
+  "id": "w:1011050",
+  "word": "ふらっと",
+  "reading": "ふらっと",
+  "accent": null,
+  "means": "on a whim, with no plan or aim",
+  "hook": "ふらっと, flat out of plans: your feet wander in somewhere all by themselves.",
+  "passage": "6f0529935246d666",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "specially, going to the trouble",
+   "at last, finally",
+   "for the first time"
+  ],
+  "mixed": [
+   {
+    "word": "わざわざ",
+    "reading": "わざわざ",
+    "means": "specially, going to the trouble",
+    "apart": "Who comes わざわざ made the trip for it; who comes ふらっと just happened to feel like it."
+   },
+   {
+    "word": "ふわっと",
+    "reading": "ふわっと",
+    "means": "softly, lightly",
+    "apart": "ふわっと is for soft and airy things: a cushion, bread, a smell. ふらっと is for wandering somewhere."
+   }
+  ],
+  "gap": {
+   "passage": "ca431ad3521a1580",
+   "start": 7,
+   "end": 11,
+   "answer": "ふらっと",
+   "others": [
+    {
+     "form": "わざわざ",
+     "why": null
+    },
+    {
+     "form": "やっと",
+     "why": null
+    },
+    {
+     "form": "初めて",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2842028",
+  "word": "イラっと",
+  "reading": "イラっと",
+  "accent": null,
+  "means": "with a flash of irritation (イラっとする: to get annoyed)",
+  "hook": "いらいら is irritated all day long; イラっと is one hot flash of it.",
+  "passage": "d8354986f50c6521",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "with a sigh of relief",
+   "with a start of surprise",
+   "with a shiver of horror"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "f9624dcc8ecf2848",
+   "start": 2,
+   "end": 6,
+   "answer": "イラッと",
+   "others": [
+    {
+     "form": "ホッと",
+     "why": null
+    },
+    {
+     "form": "ハッと",
+     "why": null
+    },
+    {
+     "form": "ゾッと",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1590690",
+  "word": "軽々",
+  "reading": "かるがる",
+  "accent": null,
+  "means": "lightly, with no effort",
+  "hook": "軽い (かるい), light, said twice, and the second か turns into が: かるがる. So light that it's easy.",
+  "passage": "ce905c5dab1283bd",
+  "wrong_readings": [
+   "かるかる",
+   "かろかろ",
+   "おもおも"
+  ],
+  "wrong_meanings": [
+   "one after another",
+   "grandly, with dignity",
+   "sometimes"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:2020560",
+  "word": "わっと",
+  "reading": "わっと",
+  "accent": null,
+  "means": "in a loud burst, all at once",
+  "hook": "ワッ! A whole room bursts out at once, in laughter, tears or cheers: わっと is the noise itself.",
+  "passage": "65f0ee64fe98939a",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "softly, quietly",
+   "with quiet sobs",
+   "whimpering, sniffling"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "2ff5c7e2cf402882",
+   "start": 7,
+   "end": 10,
+   "answer": "わっと",
+   "others": [
+    {
+     "form": "そっと",
+     "why": null
+    },
+    {
+     "form": "しくしく",
+     "why": null
+    },
+    {
+     "form": "めそめそ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2682080",
+  "word": "艶やか",
+  "reading": "つややか",
+  "accent": null,
+  "means": "glossy, with a healthy shine (hair, skin)",
+  "hook": "Shiny hair is つやつや, and stiffly 艶やか (つややか). Read あでやか, it is the dazzling charm of a woman in a kimono.",
+  "passage": "56b12b6bd6face86",
+  "wrong_readings": [
+   "つやか",
+   "あざやか",
+   "しなやか"
+  ],
+  "wrong_meanings": [
+   "vivid, bright in color",
+   "soft, tender",
+   "calm, gentle"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:2827691",
+  "word": "チヂミ",
+  "reading": "チヂミ",
+  "accent": 0,
+  "means": "Korean pancake (thin and savory)",
+  "hook": "チヂ, チヂ, it sizzles in the pan: チヂミ, Korea's thin savory pancake, often with leeks in it.",
+  "passage": "6b59289ae613d441",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "fried dumplings",
+   "fried noodles",
+   "fried chicken"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1188380",
+  "word": "何でもかんでも",
+  "reading": "なんでもかんでも",
+  "accent": null,
+  "means": "anything and everything, no matter what",
+  "hook": "何でも (なんでも) with a rhyming tail: かんでも means nothing itself, it only heaps on more. Mostly a complaint.",
+  "passage": "f84b830c694ef6fe",
+  "wrong_readings": [
+   "なにでもかんでも",
+   "だれでもかんでも",
+   "いつでもかんでも"
+  ],
+  "wrong_meanings": [
+   "many times, over and over",
+   "at any time",
+   "as ever, the same as before"
+  ],
+  "mixed": [
+   {
+    "word": "何もかも",
+    "reading": "なにもかも",
+    "means": "everything, all of it",
+    "apart": "何もかも is all there is, to the last bit: 何もかも忘れる (なにもかもわすれる). 何でもかんでも is whatever comes, without picking."
+   },
+   {
+    "word": "何でも",
+    "reading": "なんでも",
+    "means": "anything",
+    "apart": "何でも is neutral, often kind: 何でもいい (なんでもいい). 何でもかんでも mostly complains that it's too much."
+   }
+  ],
+  "gap": {
+   "passage": "a89e67a162424784",
+   "start": 3,
+   "end": 10,
+   "answer": "何でもかんでも",
+   "others": [
+    {
+     "form": "何度も",
+     "why": null
+    },
+    {
+     "form": "いつでも",
+     "why": null
+    },
+    {
+     "form": "相変わらず",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1650760",
+  "word": "生魚",
+  "reading": "なまざかな",
+  "accent": null,
+  "means": "raw fish",
+  "hook": "生 (なま) is raw, as in 生ビール (なまビール), draft beer. Behind it 魚 (さかな) turns into ざかな.",
+  "passage": "0e36555b890e3b32",
+  "wrong_readings": [
+   "きざかな",
+   "やきざかな",
+   "しょうぎょ"
+  ],
+  "wrong_meanings": [
+   "raw egg",
+   "grilled fish",
+   "raw meat"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "b7daa2a91d5e65f6",
+   "start": 2,
+   "end": 4,
+   "answer": "生魚",
+   "others": [
+    {
+     "form": "生卵",
+     "why": null
+    },
+    {
+     "form": "焼き魚",
+     "why": null
+    },
+    {
+     "form": "生肉",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2830456",
+  "word": "こく",
+  "reading": "こく",
+  "accent": 2,
+  "means": "richness of taste, body (of food and drink)",
+  "hook": "Curry on its second day has more こく: deeper, rounder, richer. Mostly written コク.",
+  "passage": "914e7be06e65eafd",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "sweetness",
+   "aroma, smell",
+   "aftertaste"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "e5668cb53f0761e1",
+   "start": 12,
+   "end": 14,
+   "answer": "コク",
+   "others": [
+    {
+     "form": "甘み",
+     "why": null
+    },
+    {
+     "form": "香り",
+     "why": null
+    },
+    {
+     "form": "後味",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2007960",
+  "word": "ぐるっと",
+  "reading": "ぐるっと",
+  "accent": null,
+  "means": "all the way round, in a circle",
+  "hook": "ぐるぐる goes round and round; ぐるっと goes round once, all the way.",
+  "passage": "398e304331701c5b",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "alone, by oneself",
+   "at leisure, in a relaxed way",
+   "in secret"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "579ac64d7ebaa64d",
+   "start": 9,
+   "end": 13,
+   "answer": "ぐるっと",
+   "others": [
+    {
+     "form": "一人で",
+     "why": null
+    },
+    {
+     "form": "のんびり",
+     "why": null
+    },
+    {
+     "form": "こっそり",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2413680",
+  "word": "カリッと",
+  "reading": "カリッと",
+  "accent": null,
+  "means": "crisp, with a light crunch",
+  "hook": "カリッ is the sound of the first bite: bacon, toast, the skin of fried chicken.",
+  "passage": "056b987e643c527b",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "moist",
+   "soft and fluffy",
+   "light and refreshing"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "6924c686844e97af",
+   "start": 9,
+   "end": 13,
+   "answer": "かりっと",
+   "others": [
+    {
+     "form": "しっとり",
+     "why": null
+    },
+    {
+     "form": "ふわっと",
+     "why": null
+    },
+    {
+     "form": "さっぱり",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2768090",
+  "word": "ささっと",
+  "reading": "ささっと",
+  "accent": null,
+  "means": "quickly, in no time",
+  "hook": "さっと with one more さ, like hands that move even faster: done in no time.",
+  "passage": "2842899c335124cf",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "slowly",
+   "properly",
+   "in secret"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "b19cbad38d9b1d71",
+   "start": 12,
+   "end": 16,
+   "answer": "ササっと",
+   "others": [
+    {
+     "form": "ゆっくり",
+     "why": null
+    },
+    {
+     "form": "ちゃんと",
+     "why": null
+    },
+    {
+     "form": "こっそり",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1267400",
+  "word": "糊",
+  "reading": "のり",
+  "accent": 2,
+  "means": "glue, paste (for paper)",
+  "hook": "Two sticky のり: 海苔 (のり) wraps your rice, 糊 (のり) glues your paper. 糊 has 米 (こめ), rice, in it: paste was made from it.",
+  "passage": "5499e65d05c5512b",
+  "wrong_readings": [
+   "はり",
+   "こな",
+   "ひも"
+  ],
+  "wrong_meanings": [
+   "scissors",
+   "envelope",
+   "postage stamp"
+  ],
+  "mixed": [
+   {
+    "word": "海苔",
+    "reading": "のり",
+    "means": "edible seaweed",
+    "apart": "You eat 海苔, round rice balls and sushi; with 糊 you stick paper."
+   }
+  ],
+  "gap": null
+ },
+ {
+  "id": "w:1158490",
+  "word": "緯度",
+  "reading": "いど",
+  "accent": 1,
+  "means": "latitude (how far north or south)",
+  "hook": "How far north is the well, 井戸 (いど)? That's its 緯度 (いど). East and west is 経度 (けいど).",
+  "passage": "27d63fd4b1c4763b",
+  "wrong_readings": [
+   "けいど",
+   "おんど",
+   "えいど"
+  ],
+  "wrong_meanings": [
+   "longitude",
+   "altitude, height above the sea",
+   "air temperature"
+  ],
+  "mixed": [
+   {
+    "word": "経度",
+    "reading": "けいど",
+    "means": "longitude",
+    "apart": "緯度 says how far north or south, 経度 how far east or west."
+   },
+   {
+    "word": "温度",
+    "reading": "おんど",
+    "means": "temperature",
+    "apart": "緯度 is a place on the map, 温度 what a thermometer shows."
+   }
+  ],
+  "gap": {
+   "passage": "c3f196122b3c36c1",
+   "start": 3,
+   "end": 5,
+   "answer": "緯度",
+   "others": [
+    {
+     "form": "経度",
+     "why": null
+    },
+    {
+     "form": "標高",
+     "why": null
+    },
+    {
+     "form": "気温",
+     "why": null
+    }
+   ]
+  }
+ }
+]

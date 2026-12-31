@@ -1,0 +1,1951 @@
+{
+ "kanji": [
+  "苔",
+  "紺"
+ ],
+ "words": [
+  {
+   "id": "w:1009000",
+   "word": "どうも",
+   "reading": "どうも",
+   "means": "thank you, thanks",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "71ff0b2ebbb66e0c",
+     "text": "どうも、ちょっと見るだけ。",
+     "english": "I'm just looking, thank you.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "5b196096af8ff97b",
+     "text": "どうもありがとうございました。",
+     "english": "Thank you very much.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "8141ed433088e6fc",
+     "text": "どうもありがとうございます！",
+     "english": "Thank you very much!",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "8628ed75f4da293a",
+     "text": "どうも、元気か？",
+     "english": "Hi, how are you?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "2a403fec460f1086",
+     "text": "お手紙どうもありがとうございます。",
+     "english": "Thank you very much for your letter.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "ef39384917d67027",
+     "text": "どうもありがとう。",
+     "english": "Many thanks.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "c951551b5714852d",
+     "text": "おいしいコーヒー、どうもありがとう。",
+     "english": "Thank you very much for the excellent coffee.",
+     "start": 9,
+     "end": 12
+    },
+    {
+     "passage": "0388b80c4982fdc2",
+     "text": "会いに来ていただいてどうもありがとう。",
+     "english": "It is nice of you to come and see me.",
+     "start": 10,
+     "end": 13
+    },
+    {
+     "passage": "c796fdfa8f3f56a1",
+     "text": "先生、どうもありがとうございました。",
+     "english": "Thank you, Doctor.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "3765c53d3585a610",
+     "text": "どうもありがとうございます。",
+     "english": "Thank you very much.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "1def652eec6d5150",
+     "text": "どうも、お元気ですか？",
+     "english": "Hello, how are you?",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "0c45b7a78b3bdbd2",
+     "text": "電話、どうもありがとう。",
+     "english": "Thank you for calling.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "3c98f9d19ca079cc",
+     "text": "今日はどうもありがとう。",
+     "english": "Thank you for today.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "eb23ffccdeaf0015",
+     "text": "お手紙、どうもありがとう。",
+     "english": "Thank you for writing.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "3622b7f4acc2711f",
+     "text": "来てくださってどうもありがとう。",
+     "english": "Thank you for coming.",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "passage": "cc75b0eb07ae1355",
+     "text": "約束を思い出させてくれてどうもありがとう。",
+     "english": "It is thoughtful of you to remind me of my promise.",
+     "start": 12,
+     "end": 15
+    }
+   ]
+  },
+  {
+   "id": "w:1489340",
+   "word": "表",
+   "reading": "おもて",
+   "means": "surface",
+   "wrong_readings": [
+    "ひょうり",
+    "おもで",
+    "ひょうじ"
+   ],
+   "sentences": [
+    {
+     "passage": "8c0f380975dc2b54",
+     "text": "表に出ようか。",
+     "english": "Shall we take this outside?",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "2ef358905f5e7bc0",
+     "text": "表に出てはいけません、ひどく雨が降っているよ。",
+     "english": "Don't go outside. It's raining hard.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "25881411e83f624c",
+     "text": "感情を表に出さないようにしなさい。",
+     "english": "Don't let your feelings show.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "0eeafdbe0671f9d8",
+     "text": "ものにはたいてい表と裏がある。",
+     "english": "With most things there's both what you see and what's behind it.",
+     "start": 8,
+     "end": 9
+    },
+    {
+     "passage": "9fd308d6f9987451",
+     "text": "表が出たら僕の勝ち、裏が出たら君の勝ち。",
+     "english": "Heads I win, tails you win.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "0793fb4242d1034e",
+     "text": "コインの一方は「表」で、もう一方は「裏」と呼ばれる。",
+     "english": "One side of a coin is called 'heads' and the other side is called 'tails'.",
+     "start": 8,
+     "end": 9
+    },
+    {
+     "passage": "ec5e34c0b8137b49",
+     "text": "彼女は新鮮な空気を一息吸いに表へ出た。",
+     "english": "She went outside to get a breath of fresh air.",
+     "start": 14,
+     "end": 15
+    },
+    {
+     "passage": "e727d5e7b12b586b",
+     "text": "内面の欠点は必ず表に現れる。",
+     "english": "An inner defect never fails to express itself outwardly.",
+     "start": 8,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:1584090",
+   "word": "抱く",
+   "reading": "いだく",
+   "means": "to have (a feeling)",
+   "wrong_readings": [
+    "いたく"
+   ],
+   "sentences": [
+    {
+     "passage": "2290df2558fc7d50",
+     "text": "その子供は母親の腕の中に抱かれて安心した。",
+     "english": "That child felt secure in his mother's arms.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "f39810992c6ce237",
+     "text": "その小さな男の子は父親の腕に抱かれて安心した。",
+     "english": "The little boy felt secure in his father's arms.",
+     "start": 14,
+     "end": 16
+    },
+    {
+     "passage": "bb371164d3e772fe",
+     "text": "お金がなければ夢を抱くことも難しいです。",
+     "english": "Without money, it's hard to even have dreams.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "338563d7988e4020",
+     "text": "そう心の中に不安を抱いた瞬間、",
+     "english": "The moment that anxiety took hold in my heart,",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "6cf7acc7beec622f",
+     "text": "どんな感情を抱いているのか、考える暇はなかった。",
+     "english": "I had no time to think about what emotion I was feeling.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "f264bfd5c4b5a622",
+     "text": "彼女は彼に間違った印象を抱いた。",
+     "english": "She got a false impression of him.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "5ce511c631054744",
+     "text": "春は私たちに未来への希望を抱かせる。",
+     "english": "Spring makes us hopeful about the future.",
+     "start": 13,
+     "end": 15
+    },
+    {
+     "passage": "09d5247220aecd81",
+     "text": "彼女は彼が戻ってくるという希望を心に抱いている。",
+     "english": "She cherishes the hope that he will return.",
+     "start": 18,
+     "end": 20
+    }
+   ]
+  },
+  {
+   "id": "w:1432930",
+   "word": "通り",
+   "reading": "どおり",
+   "means": "in accordance with",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "0720834c5a4f1aab",
+     "text": "昨日通りでメアリーにあった。",
+     "english": "Yesterday I met Mary on the street.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "27f3194a4091e115",
+     "text": "昨日通りで友人に会った。",
+     "english": "I met my friend on the street.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "030818e4666c9adc",
+     "text": "私が今朝通りで会ったのはジョージだった。",
+     "english": "It was George that I met in the street this morning.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "cfdab1eb8207c887",
+     "text": "私なら、彼のアドバイス通りにするだろうな。",
+     "english": "If I were you, I'd follow his advice.",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "4875e3238f251f91",
+     "text": "列車は時刻通りに出ますか。",
+     "english": "Will the train leave on time?",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "e6aa69a72e0abe44",
+     "text": "その列車はいつも時刻通りだ。",
+     "english": "The train is always on time.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "ac2534b09fe051e4",
+     "text": "飛行機は時刻通り伊丹空港に着いた。",
+     "english": "The plane touched down at Itami Airport on time.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "bebebde8d86a8a9c",
+     "text": "電車はスケジュール通りに駅を出た。",
+     "english": "The train left the station on time.",
+     "start": 9,
+     "end": 11
+    }
+   ]
+  },
+  {
+   "id": "w:1188360",
+   "word": "なんだかんだ",
+   "reading": "なんだかんだ",
+   "means": "something or other",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "da06dc740c06750e",
+     "text": "彼は、なんだかんだ言って支払いを延期した。",
+     "english": "He delayed payment on some pretext or other.",
+     "start": 3,
+     "end": 9
+    },
+    {
+     "passage": "40b8e3de12b1d741",
+     "text": "なんだかんだYouTube見ちゃいます",
+     "english": "One way or another we end up watching YouTube",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "passage": "16b3e5ffb206aa45",
+     "text": "寝るのはなんだかんだ2時くらいになっちゃいます。",
+     "english": "One way or another, I end up going to bed at around 2.",
+     "start": 4,
+     "end": 10
+    },
+    {
+     "passage": "cadf354ec68c471a",
+     "text": "なんだかんだ、４、５年かかりそうですよね",
+     "english": "All told, it'll probably take another four or five years, won't it?",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "passage": "9193787eb9e62207",
+     "text": "そうですね．なんだかんだ2年くらい帰っていないです",
+     "english": "It is. One way or another, I haven't been back for about two years.",
+     "start": 6,
+     "end": 12
+    },
+    {
+     "passage": "8eb037a40360d1fe",
+     "text": "そうですよね。なんだかんだ猫もいるので。。",
+     "english": "They are, aren't they? And I've got a cat as well, what with one thing and another...",
+     "start": 7,
+     "end": 13
+    },
+    {
+     "passage": "6ab8be29ac5304dc",
+     "text": "なんだかんだ続いてます。",
+     "english": "One way or another, we're still together.",
+     "start": 0,
+     "end": 6
+    },
+    {
+     "passage": "01b692c08a67e5e5",
+     "text": "そうですね。なんだかんだ毎日開いてます！",
+     "english": "Yes. One way or another, I open it every day!",
+     "start": 6,
+     "end": 12
+    }
+   ]
+  },
+  {
+   "id": "w:1012770",
+   "word": "やけに",
+   "reading": "やけに",
+   "means": "awfully, frightfully",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "65c4b7bfb0bc4d50",
+     "text": "今日はやけに暑い。",
+     "english": "It's awfully hot today.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "d180958a3dff9cf7",
+     "text": "今日のトムって、やけに静かだよね？",
+     "english": "Tom is awfully quiet today, isn't he?",
+     "start": 8,
+     "end": 11
+    },
+    {
+     "passage": "9d18668afa3e53fb",
+     "text": "あの晩はやけに寒かった。",
+     "english": "It was awfully cold that night.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "04f7400aeed056c1",
+     "text": "今日はやけにご機嫌じゃん。何かいいことあったの？",
+     "english": "You're in awfully good spirits today, aren't you? Did something good happen?",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "89b6d46c6b53c03b",
+     "text": "そこなんですよね。やけに長い。。",
+     "english": "That's the thing. They're awfully long...",
+     "start": 9,
+     "end": 12
+    },
+    {
+     "passage": "e1af82d480ee4474",
+     "text": "誰もいない、という言葉がやけに軽い。",
+     "english": "The words \"nobody here\" sounded awfully light.",
+     "start": 12,
+     "end": 15
+    },
+    {
+     "passage": "279c78b33bae4244",
+     "text": "って、なによ。やけに落ち着いてるじゃん、姫さん達",
+     "english": "Hey, what's this? You girls are awfully calm, Princess.",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "passage": "ed93d7bd93bfd4bd",
+     "text": "おはようヴェル、どうしたんだやけに眠そうだな",
+     "english": "Morning, ヴェル. What's up? You look awfully sleepy.",
+     "start": 14,
+     "end": 17
+    }
+   ]
+  },
+  {
+   "id": "w:1207510",
+   "word": "額",
+   "reading": "ひたい",
+   "means": "forehead, brow",
+   "wrong_readings": [
+    "ひだい",
+    "びたい"
+   ],
+   "sentences": [
+    {
+     "passage": "d82a292bf8c6b375",
+     "text": "額は熱でひどく熱かった。",
+     "english": "My forehead burned with fever.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "bdc614ceb069da9f",
+     "text": "彼は額に手を当てた。",
+     "english": "He put his hand to his forehead.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "50c4b70e274345ad",
+     "text": "彼女の額は汗でぬれていた。",
+     "english": "Sweat bathed her brow.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "a3073fb24dee5900",
+     "text": "彼の額の傷は目立つ。",
+     "english": "The scar on his forehead is conspicuous.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "4ea36466efbf8ec0",
+     "text": "彼は娘の額にキスした。",
+     "english": "He kissed his daughter on the forehead.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "849c0227d66c44f9",
+     "text": "彼の額に玉のような汗が出ていた。",
+     "english": "Beads of sweat stood on his forehead.",
+     "start": 2,
+     "end": 3
+    },
+    {
+     "passage": "3c910e4af8e352d9",
+     "text": "額の汗をふきなさい。",
+     "english": "Wipe the sweat from your brow.",
+     "start": 0,
+     "end": 1
+    },
+    {
+     "passage": "55e0bda0b4a5d086",
+     "text": "額にさわらせてちょうだい。",
+     "english": "Come feel my forehead.",
+     "start": 0,
+     "end": 1
+    }
+   ]
+  },
+  {
+   "id": "w:1201620",
+   "word": "海苔",
+   "reading": "のり",
+   "means": "nori, laver",
+   "wrong_readings": [
+    "うみ"
+   ],
+   "sentences": [
+    {
+     "passage": "faad6bc8c7a10fe2",
+     "text": "海苔は食べたことないな。",
+     "english": "I've never eaten seaweed.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "3bff16479d0a5283",
+     "text": "うちの猫は大変海苔が好きである。",
+     "english": "Our cat is very fond of seaweed.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "cd55d8146826c3d1",
+     "text": "海苔って、身体にいいの？",
+     "english": "Is seaweed good for you?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "27efecfd65d6e1fc",
+     "text": "確かに、海苔が残っちゃいます。",
+     "english": "True, the seaweed gets left on you.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "ae0734bd7823f2f8",
+     "text": "意外と海苔の味が好きなんですよ。",
+     "english": "You might not expect it, but I like the seaweed flavor.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "d0f93ebe5613c6ac",
+     "text": "いいですね！海苔と醤油は間違いない。",
+     "english": "Sounds good! You can't go wrong with nori and soy sauce.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "03e5e162ee152bcf",
+     "text": "ただ、海苔のせて肉のせて上からたれかけると、",
+     "english": "But when you put nori on it, put meat on that and pour sauce over the top,",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "406bd965a0792aba",
+     "text": "ですねー！　でも海苔の天ぷらもおいしいですよね！",
+     "english": "It is! But nori tempura is delicious too, isn't it!",
+     "start": 8,
+     "end": 10
+    }
+   ]
+  },
+  {
+   "id": "w:1580850",
+   "word": "正気",
+   "reading": "しょうき",
+   "means": "sanity, consciousness",
+   "wrong_readings": [
+    "しょうたい",
+    "しょき",
+    "しょうぎ"
+   ],
+   "sentences": [
+    {
+     "passage": "e1f4e2e9b910811a",
+     "text": "正気に戻り始めている",
+     "english": "oh no ... he's gaining back his sanity",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "45a26421d734d9cb",
+     "text": "僕も正気を保ってられる自信がありません。",
+     "english": "I'm not confident I could keep my sanity, either.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "43919f72e7e49baf",
+     "text": "それが正気を保つ術であるように思うのです。",
+     "english": "I feel that it is a way of keeping my sanity.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "76d607cec9fae584",
+     "text": "狂気と正気の違いとは一体何なのだろうか。",
+     "english": "What exactly is the difference between madness and sanity?",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "d694b65ac928b2de",
+     "text": "トムは正気なんだろうか。",
+     "english": "Is Tom sane?",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "733cd379c8ba2865",
+     "text": "彼は正気ではない。",
+     "english": "He's not all there.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "12b3d7f74043b755",
+     "text": "あなた、正気なの？",
+     "english": "Are you insane?",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "ecf6ace4c5508557",
+     "text": "世界に正気な人は僕だけです。",
+     "english": "I'm the last sane man in the world.",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1000920",
+   "word": "いらっしゃい",
+   "reading": "いらっしゃい",
+   "means": "come, go",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "0467ee366113730d",
+     "text": "早くいらっしゃい。",
+     "english": "Come quick!",
+     "start": 2,
+     "end": 8
+    },
+    {
+     "passage": "49063b85d7261044",
+     "text": "よかったら一緒にいらっしゃい。",
+     "english": "Come along with us if you like.",
+     "start": 8,
+     "end": 14
+    },
+    {
+     "passage": "219ee881d95c2fc2",
+     "text": "明日またいらっしゃい。",
+     "english": "Come again tomorrow.",
+     "start": 4,
+     "end": 10
+    },
+    {
+     "passage": "4df7a3ac9c191796",
+     "text": "いつでも好きなときにいらっしゃい。",
+     "english": "Come whenever you like.",
+     "start": 10,
+     "end": 16
+    },
+    {
+     "passage": "7c830caad9502411",
+     "text": "明日遊びにいらっしゃい。",
+     "english": "Come and see me tomorrow.",
+     "start": 5,
+     "end": 11
+    },
+    {
+     "passage": "c1347733e243006a",
+     "text": "いつでも遊びにいらっしゃい。",
+     "english": "Come and see me any time you like.",
+     "start": 7,
+     "end": 13
+    },
+    {
+     "passage": "90f8818bc850d732",
+     "text": "いつか私たちの町へいらっしゃい。",
+     "english": "Please come to our town some day.",
+     "start": 9,
+     "end": 15
+    },
+    {
+     "passage": "c61d1513d751cc0b",
+     "text": "時々遊びにいらっしゃい。",
+     "english": "Come and see me from time to time.",
+     "start": 5,
+     "end": 11
+    }
+   ]
+  },
+  {
+   "id": "w:1270400",
+   "word": "おいで",
+   "reading": "おいで",
+   "means": "coming, going",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "450df24f6ad1b299",
+     "text": "私たちは映画に行くんですよ。一緒においでなさい。",
+     "english": "We are going to the movies. Come with us.",
+     "start": 17,
+     "end": 20
+    },
+    {
+     "passage": "de40ccfd6fd4f48b",
+     "text": "あなたのおいでをみんなで首を長くして待っています。",
+     "english": "We are all looking forward to your coming.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "c721b5043806b541",
+     "text": "はるばるおいでいただいて深く感謝いたします。",
+     "english": "I deeply appreciate your coming all the way.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "6e3441e2e42ac3c8",
+     "text": "中央線においでのお客様は次の駅でお乗り換えください。",
+     "english": "Passengers going to the Chuo Line, please change trains at the next stop.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "2389807e1a75269c",
+     "text": "わざわざ当社までお出でいただくには及びません。",
+     "english": "Please don't go to the trouble of coming to our office.",
+     "start": 8,
+     "end": 11
+    },
+    {
+     "passage": "5815d39cd94bd2a1",
+     "text": "ジョンソンさんはおいででしょうか。",
+     "english": "Is Mr Johnson in?",
+     "start": 8,
+     "end": 11
+    },
+    {
+     "passage": "414de505cf820d23",
+     "text": "あなたもおいでよ。",
+     "english": "You come, too.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "094d85d6c321b19c",
+     "text": "家においでよ。",
+     "english": "Come over!",
+     "start": 2,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1245280",
+   "word": "空",
+   "reading": "から",
+   "means": "emptiness, being empty",
+   "wrong_readings": [
+    "くうき",
+    "がら"
+   ],
+   "sentences": [
+    {
+     "passage": "65c8fa48f7699278",
+     "text": "箱は全て空だった。",
+     "english": "We found all the boxes empty.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "2c5a30ef0d962faa",
+     "text": "その箱はほとんど空です。",
+     "english": "The box is almost empty.",
+     "start": 8,
+     "end": 9
+    },
+    {
+     "passage": "e32678bac85200d0",
+     "text": "私はその箱が空だと分かった。",
+     "english": "I found the box empty.",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "passage": "4d474bed6248e504",
+     "text": "この箱は空だ。中には何も入っていない。",
+     "english": "This box is empty. It has nothing in it.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "060b2bec8ba6d6d9",
+     "text": "財布をあらためて見たら中は空だった。",
+     "english": "I examined the purse again, and found it empty.",
+     "start": 13,
+     "end": 14
+    },
+    {
+     "passage": "9341c20df0600ab2",
+     "text": "ポケットの中は空にしてね。",
+     "english": "Empty your pockets.",
+     "start": 7,
+     "end": 8
+    },
+    {
+     "passage": "94f348e378163b67",
+     "text": "この瓶は空だよ。",
+     "english": "This bottle is empty.",
+     "start": 4,
+     "end": 5
+    },
+    {
+     "passage": "d06dfcce2409c6ab",
+     "text": "そのグラスは空だった。",
+     "english": "I found the glass empty.",
+     "start": 6,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1232970",
+   "word": "漁る",
+   "reading": "あさる",
+   "means": "to look for, to search for",
+   "wrong_readings": [
+    "あざる"
+   ],
+   "sentences": [
+    {
+     "passage": "81fb10e695280c5b",
+     "text": "そうなんですね！漁ります！",
+     "english": "Oh, I see! I'll dig through them!",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "03962cf679254ed5",
+     "text": "最近のも、少し前の作品を漁るのも楽しいですもんね！",
+     "english": "Digging through recent works and slightly older ones are both fun, aren't they!",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "fe09137795e065c9",
+     "text": "暗く、沼の底を漁って生まれたような、低い声だった。",
+     "english": "It was a dark, low voice, as if it had been dredged up from the bottom of a swamp.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "65092c11a6a0468c",
+     "text": "そしてごそごそとスカートの中を漁ると、",
+     "english": "Then she rummaged around in her skirt, and",
+     "start": 15,
+     "end": 17
+    },
+    {
+     "passage": "f000b69d37829af7",
+     "text": "あさって来てください。",
+     "english": "Come the day after tomorrow.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "0811a593ce0a0848",
+     "text": "彼にはあさってここに来てもらいましょう。",
+     "english": "I will have him come here the day after tomorrow.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "fea4b8977c46f1f5",
+     "text": "古本屋と古着屋をあさるのが好きです。",
+     "english": "I like shopping in used-book stores and in used-clothing shops.",
+     "start": 8,
+     "end": 11
+    },
+    {
+     "passage": "d5f1f7214f9785d4",
+     "text": "バンドあさってます！",
+     "english": "I'm always digging for bands!",
+     "start": 3,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:1397260",
+   "word": "素振り",
+   "reading": "そぶり",
+   "means": "behavior, behaviour",
+   "wrong_readings": [
+    "そふり",
+    "ぞぶり"
+   ],
+   "sentences": [
+    {
+     "passage": "e98f0fd457191b1a",
+     "text": "ジェーンはいつもとても金持ちのようなそぶりだった。",
+     "english": "Jane always made out that she was very rich.",
+     "start": 18,
+     "end": 21
+    },
+    {
+     "passage": "16d31d789ce0b983",
+     "text": "彼女の純真げなそぶりは見せかけで本物ではない。",
+     "english": "Her air of innocence is apparent, not real.",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "passage": "38624bbd41707d25",
+     "text": "気に掛けるそぶりはあっても、干渉はしてこなかった。",
+     "english": "They made a show of concern, but they didn't interfere.",
+     "start": 5,
+     "end": 8
+    },
+    {
+     "passage": "3c7af09e02789835",
+     "text": "野澤は顎に指を添えて、考えるようなそぶりを見せた。",
+     "english": "野澤 put his fingers to his chin and made a show of thinking.",
+     "start": 17,
+     "end": 20
+    }
+   ]
+  },
+  {
+   "id": "w:1270700",
+   "word": "おめでとう",
+   "reading": "おめでとう",
+   "means": "congratulations!",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "acee08c62f242220",
+     "text": "ご結婚おめでとう。",
+     "english": "I would like to extend our best wishes on your marriage.",
+     "start": 3,
+     "end": 8
+    },
+    {
+     "passage": "adfdb7dd49ce170d",
+     "text": "二人ともおめでとう。",
+     "english": "Congratulations to both of you.",
+     "start": 4,
+     "end": 9
+    },
+    {
+     "passage": "ff2b30d08daf1729",
+     "text": "優勝おめでとう。",
+     "english": "Congratulations on the victory!",
+     "start": 2,
+     "end": 7
+    },
+    {
+     "passage": "fc148e391b33a08e",
+     "text": "「初めての優勝だね。おめでとう」「ありがとう」",
+     "english": "\"That's your first time winning a championship, right? Congratulations.\" \"Thank you.\"",
+     "start": 10,
+     "end": 15
+    },
+    {
+     "passage": "a3cdbf08d4371b21",
+     "text": "入学試験に合格したそうですね。おめでとう。",
+     "english": "I hear you passed the entrance exam. Congratulations!",
+     "start": 15,
+     "end": 20
+    }
+   ]
+  },
+  {
+   "id": "w:1907980",
+   "word": "放っておく",
+   "reading": "ほうっておく",
+   "means": "to leave alone",
+   "wrong_readings": [
+    "ぼうっておく"
+   ],
+   "sentences": [
+    {
+     "passage": "38da0d15d88a31a8",
+     "text": "放っておいてくれ！",
+     "english": "Leave me alone!",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "b12ab8b9b5000fdf",
+     "text": "シスコのこと、放っておけません。",
+     "english": "I can't leave Sysko alone.",
+     "start": 7,
+     "end": 12
+    },
+    {
+     "passage": "bdd376a9bd61fc27",
+     "text": "今行ってくれ、放っておいてくれ。",
+     "english": "Now, please, leave ... leave me alone!",
+     "start": 7,
+     "end": 12
+    },
+    {
+     "passage": "f22d046a5b8326bd",
+     "text": "放っておけば落ち着くよ。",
+     "english": "Let him alone. He'll soon come around by himself.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "8bf6df807fa20496",
+     "text": "「私の事は放っておいてよ」と彼女は怒って言った。",
+     "english": "\"Let me alone,\" she said angrily.",
+     "start": 5,
+     "end": 10
+    },
+    {
+     "passage": "3c65cdea1dd7d6a3",
+     "text": "私は返事をせずに放っておくのは好きではありません。",
+     "english": "I don't like to leave people hanging.",
+     "start": 8,
+     "end": 13
+    },
+    {
+     "passage": "610d4bacc9ac6e2c",
+     "text": "子供は放っておいても育つものだ。",
+     "english": "Children will grow even if you leave them alone.",
+     "start": 3,
+     "end": 8
+    },
+    {
+     "passage": "c439f0a214b26078",
+     "text": "彼女は何事もやり終えないで放っておくのが嫌いだ。",
+     "english": "She doesn't like to leave anything unfinished.",
+     "start": 13,
+     "end": 18
+    }
+   ]
+  },
+  {
+   "id": "w:1003620",
+   "word": "ぎゅっと",
+   "reading": "ぎゅっと",
+   "means": "tightly, firmly",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "5613bcd5750dbe60",
+     "text": "彼女をぎゅっと抱きしめた。",
+     "english": "I hugged her tightly.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "7f7b7b0c548a6614",
+     "text": "でも、しっかりギュッと握ってくれる。",
+     "english": "But she did give my hand a good, firm squeeze.",
+     "start": 7,
+     "end": 10
+    },
+    {
+     "passage": "5d656e30fbb0139c",
+     "text": "だけど、私が話し終えるとギュッと手を握ってくれる。",
+     "english": "But when I finished talking, she would squeeze my hand.",
+     "start": 12,
+     "end": 15
+    },
+    {
+     "passage": "70fae52a129d5eb5",
+     "text": "ぎゅっと自分を抱きしめる。",
+     "english": "She hugged herself tightly.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "f20e8c0a8e44d128",
+     "text": "俺の体にぎゅっと抱きついてくる。",
+     "english": "She threw her arms tightly around me.",
+     "start": 4,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1126560",
+   "word": "マイ",
+   "reading": "マイ",
+   "means": "my, one's own",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "d3df19aef5b6b35b",
+     "text": "マイ包丁など用意して！それではまたお話しましょう。",
+     "english": "Get them their very own kitchen knives and so on! Well then, let's talk again.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "715bcf6a7d8e8fb7",
+     "text": "マイリストに挙げておきますね・・・！",
+     "english": "I'll add it to my list...!",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "18dcfa3b309d9b39",
+     "text": "面白そうです。マイリストに追加します。",
+     "english": "Sounds interesting. I'll add it to my list.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "d4fced97fcb91441",
+     "text": "ですね！ちなみに、マイコタツは持ってますか？",
+     "english": "It is! By the way, do you have a kotatsu of your own?",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "1388765088514834",
+     "text": "そうです！マイファミリー",
+     "english": "Yes! My Family",
+     "start": 5,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:2860959",
+   "word": "コーン",
+   "reading": "コーン",
+   "means": "corn, maize",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "08b9b53d5f89a552",
+     "text": "隣のコーンはあまい。",
+     "english": "Our neighbor's ground yields better corn than our own.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "f60a682481780dc0",
+     "text": "冷凍コーンをひと袋、買ったよ。",
+     "english": "I bought a bag of frozen corn.",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "4e24e2eca34894ac",
+     "text": "でも、コーンは食べない",
+     "english": "But he doesn't eat corn.",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "passage": "da523cff2789199b",
+     "text": "塩バターコーンとか最高です",
+     "english": "Shio butter corn is the best.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "264f8089df4773a3",
+     "text": "バターコーン味噌が好きなんですよね",
+     "english": "I like butter corn miso, you see.",
+     "start": 3,
+     "end": 6
+    }
+   ]
+  },
+  {
+   "id": "w:2735780",
+   "word": "さらっと",
+   "reading": "さらっと",
+   "means": "smoothly, swimmingly",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "f86f0ab10b0027f6",
+     "text": "確かに、さらっと受け答えできるといいですよね。",
+     "english": "True, it'd be nice to be able to respond smoothly.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "ed9a641c30be11e4",
+     "text": "彼女はニコッとしながらきついことをさらっと言う。",
+     "english": "Her words are blunt and harsh, and yet said with a sweet smile.",
+     "start": 17,
+     "end": 20
+    },
+    {
+     "passage": "6111d02689d05de8",
+     "text": "さらっと言ってますけど、それってすごいことです！",
+     "english": "You say it so casually, but that's an amazing thing!",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "2b54288b35050136",
+     "text": "そうなんですね、朝はサラッとしたものがよいですよね",
+     "english": "I see, something light is good in the morning, isn't it.",
+     "start": 10,
+     "end": 13
+    },
+    {
+     "passage": "77f236e1023130fb",
+     "text": "南だと、さらっとしてて、お米で出ます",
+     "english": "In the south, it's thin and comes with rice.",
+     "start": 4,
+     "end": 7
+    },
+    {
+     "passage": "e56021d98ead4c6a",
+     "text": "イラストとかサラッと描ける人羨ましいです",
+     "english": "I'm jealous of people who can just dash off illustrations.",
+     "start": 6,
+     "end": 9
+    },
+    {
+     "passage": "562eab38284a8ec3",
+     "text": "ですね！ぶっかけうどんでさらっといきました。",
+     "english": "You do! I had a nice light bukkake udon.",
+     "start": 12,
+     "end": 15
+    }
+   ]
+  },
+  {
+   "id": "w:1373130",
+   "word": "数多",
+   "reading": "あまた",
+   "means": "many, a lot of",
+   "wrong_readings": [
+    "たしょう",
+    "あまだ",
+    "たぶん"
+   ],
+   "sentences": [
+    {
+     "passage": "3cfc7ebc78592d31",
+     "text": "先人たちは数多の障害を乗り越えてきました。",
+     "english": "The ancestors overcame many obstacles.",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "18c4d8cdd653a03b",
+     "text": "そして我々の世界には数多の創作物が存在します。",
+     "english": "And in our world, there exist a great many creative works.",
+     "start": 10,
+     "end": 12
+    },
+    {
+     "passage": "5a727d6ff7cd55e6",
+     "text": "数多の手が、私の背にあるのがわかる。",
+     "english": "I could tell that countless hands were at my back.",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "58383583e6b6c8af",
+     "text": "富はあまたの苦痛を覆う。",
+     "english": "Riches cover a multitude of woes.",
+     "start": 2,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1269140",
+   "word": "くれぐれも",
+   "reading": "くれぐれも",
+   "means": "sincerely, earnestly",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "fac8ae0ff7f61249",
+     "text": "くれぐれも、ここだけの話にしておいてくれよ。",
+     "english": "This is strictly between us.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "1b293a6f63bcd598",
+     "text": "夫からもくれぐれもよろしくとのことです。",
+     "english": "My husband sends his best regards to you.",
+     "start": 4,
+     "end": 9
+    },
+    {
+     "passage": "faf6d2a1af585059",
+     "text": "お父さんにくれぐれもよろしくお伝え下さい。",
+     "english": "Best regards to your father.",
+     "start": 5,
+     "end": 10
+    },
+    {
+     "passage": "906d09c0427e0a81",
+     "text": "彼女にくれぐれも御礼を言っておいてください。",
+     "english": "Please give my best thanks to her.",
+     "start": 3,
+     "end": 8
+    },
+    {
+     "passage": "cb6441f5b13aaa03",
+     "text": "お母様にくれぐれもよろしく。",
+     "english": "Please give my kindest regards to your mother.",
+     "start": 4,
+     "end": 9
+    },
+    {
+     "passage": "463ce72705977ae0",
+     "text": "くれぐれもお体をお大事に。",
+     "english": "Take good care of yourself.",
+     "start": 0,
+     "end": 5
+    },
+    {
+     "passage": "d33541e9acf247cb",
+     "text": "あの方にくれぐれもよろしく。",
+     "english": "Give him my best regards.",
+     "start": 4,
+     "end": 9
+    },
+    {
+     "passage": "94fca705ac53dfbe",
+     "text": "くれぐれもご自愛くださいませ。",
+     "english": "Please take care of yourself.",
+     "start": 0,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:1010590",
+   "word": "ひび",
+   "reading": "ひび",
+   "means": "crack, fissure",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "81547d0462f32c9b",
+     "text": "まあ、すぐ治るような軽いヒビだったんだけどね。",
+     "english": "Well, it was only a small crack, the kind that heals right away.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "226c809819e96d04",
+     "text": "突然の地響きが、その時間にヒビをいれた。",
+     "english": "A sudden rumbling of the earth put a crack in that time.",
+     "start": 13,
+     "end": 15
+    }
+   ]
+  },
+  {
+   "id": "w:1393430",
+   "word": "前世",
+   "reading": "ぜんせ",
+   "means": "one's previous life",
+   "wrong_readings": [
+    "ごぜん",
+    "ぜんぜ",
+    "せんせ"
+   ],
+   "sentences": [
+    {
+     "passage": "2da78950d027b768",
+     "text": "前世は何だといわれましたか。",
+     "english": "What did they say you were in your past life?",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "20c98cc8f0439bd4",
+     "text": "えー！前世とかですかね？",
+     "english": "Whoa! Maybe it was a past life?",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "0214fbe9992364cb",
+     "text": "確かに何度も見れば前世かと思っちゃいますね。",
+     "english": "If you have it over and over, you certainly would start to think it was a past life.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "57836a4eb67918b3",
+     "text": "きっと前世はえらいひとだったと思います。",
+     "english": "I bet they were someone great in a past life.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "951ad410bad2e012",
+     "text": "ありますよ！前世占いとか。",
+     "english": "I have! For a past-life reading, for example.",
+     "start": 6,
+     "end": 8
+    },
+    {
+     "passage": "1a1c89789c213b62",
+     "text": "前世などのスピリチュアルは信じますか？",
+     "english": "Do you believe in spiritual things, like past lives?",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:2249100",
+   "word": "エコ",
+   "reading": "エコ",
+   "means": "ecological, eco-",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "2ed75b611f4dad46",
+     "text": "そうですか、よかったです。エコですよね",
+     "english": "Is that so? That's a relief. It's eco-friendly, isn't it?",
+     "start": 13,
+     "end": 15
+    },
+    {
+     "passage": "6d1ef5b889b7783e",
+     "text": "うんうん、確かにエコですね。",
+     "english": "Mm-hmm, it certainly is eco-friendly.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "380fddd9e79752ee",
+     "text": "たしかにね！最近は次々とエコなのが出てますからね。",
+     "english": "That's true! Eco-friendly ones keep coming out one after another these days.",
+     "start": 12,
+     "end": 14
+    },
+    {
+     "passage": "8318168e5ee66cd9",
+     "text": "図書館ってエコですね！そして節約にもなる！",
+     "english": "Libraries are eco-friendly, aren't they! And they save you money, too!",
+     "start": 5,
+     "end": 7
+    },
+    {
+     "passage": "5580fc6a729b2113",
+     "text": "風力発電はエコですね",
+     "english": "Wind power is eco-friendly",
+     "start": 5,
+     "end": 7
+    }
+   ]
+  },
+  {
+   "id": "w:1011080",
+   "word": "ふわっと",
+   "reading": "ふわっと",
+   "means": "floatingly, driftingly",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "0c1cbd6ecc98d0b8",
+     "text": "ふわっとしてる",
+     "english": "That's pretty vague",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "e4ce5619e554f30c",
+     "text": "日常生活の話とかフワっとした話が好きです。",
+     "english": "I like the parts about everyday life and the light, fluffy parts.",
+     "start": 8,
+     "end": 11
+    },
+    {
+     "passage": "f530e1b58c96e897",
+     "text": "フェスでも、ふわーっとした雰囲気になりますね",
+     "english": "Even at festivals, the mood goes all soft and floaty.",
+     "start": 6,
+     "end": 10
+    },
+    {
+     "passage": "b9db72611c08d2c9",
+     "text": "なんか、ふわーっと全身が緩みますよね？",
+     "english": "It's like your whole body just softly loosens up, right?",
+     "start": 4,
+     "end": 8
+    }
+   ]
+  },
+  {
+   "id": "w:2653620",
+   "word": "がち",
+   "reading": "がち",
+   "means": "serious, earnest",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "1bf0e0ca2d7883ac",
+     "text": "そんなにガチではないですが、やってるみたいです。",
+     "english": "They're not all that serious about it, but they do seem to be doing it.",
+     "start": 4,
+     "end": 6
+    },
+    {
+     "passage": "e00ee7f79d3a1d12",
+     "text": "外はガチで寒い。",
+     "english": "It's pretty freaking cold outside.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "0f0d13e4cd03cb70",
+     "text": "トムって、私にガチでキレてる？",
+     "english": "Is Tom very mad at me?",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "06a77af6d457ccbb",
+     "text": "そうですね！結構ガチなやつです。",
+     "english": "I am! I'm pretty hardcore.",
+     "start": 8,
+     "end": 10
+    },
+    {
+     "passage": "c237b294d522431a",
+     "text": "そうなんですね！これはガチファンだー！",
+     "english": "Oh, really! Now that's a hardcore fan!",
+     "start": 11,
+     "end": 13
+    },
+    {
+     "passage": "6a8d825786d035e0",
+     "text": "ガチエリアかなぁ。",
+     "english": "Splat Zones, I guess.",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1575850",
+   "word": "闇夜",
+   "reading": "やみよ",
+   "means": "dark night, moonless night",
+   "wrong_readings": [
+    "こんや"
+   ],
+   "sentences": [
+    {
+     "passage": "201bac086462fd50",
+     "text": "月も出ていない闇夜だった。",
+     "english": "It was a dark night, with no moon.",
+     "start": 7,
+     "end": 9
+    },
+    {
+     "passage": "1225cff8b1e0a9a5",
+     "text": "闇夜の帳が払われるとて",
+     "english": "The veil of night is swept away",
+     "start": 0,
+     "end": 2
+    }
+   ]
+  },
+  {
+   "id": "w:1308300",
+   "word": "市場",
+   "reading": "いちば",
+   "means": "(town) market, (street) market",
+   "wrong_readings": [
+    "ばあい",
+    "いぢば",
+    "いちは"
+   ],
+   "sentences": [
+    {
+     "passage": "4c4c2d614632af96",
+     "text": "私は市場に行きます。",
+     "english": "I will go to the market.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "ac39d223a300f9e9",
+     "text": "彼女と市場に行きたいです。",
+     "english": "I want to go to the market with her.",
+     "start": 3,
+     "end": 5
+    },
+    {
+     "passage": "cdd36ff7c3378641",
+     "text": "私は市場で野菜を買うのが好きだ。",
+     "english": "I like to buy vegetables from the town market.",
+     "start": 2,
+     "end": 4
+    },
+    {
+     "passage": "961c3776e6468b4b",
+     "text": "彼女は週に１回その市場へ行った。",
+     "english": "She went to the market once a week.",
+     "start": 9,
+     "end": 11
+    },
+    {
+     "passage": "ff4c95657267a4b7",
+     "text": "彼女は新鮮な野菜を買いに市場へ行った。",
+     "english": "She went to the market to buy fresh vegetables.",
+     "start": 12,
+     "end": 14
+    }
+   ]
+  },
+  {
+   "id": "w:1006130",
+   "word": "スカッと",
+   "reading": "スカッと",
+   "means": "refreshingly",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "71ae924c01b87c13",
+     "text": "言いたかった事を全部言ったら胸がすかっとした。",
+     "english": "I felt quite relieved after I had said all I wanted to say.",
+     "start": 16,
+     "end": 19
+    },
+    {
+     "passage": "fe344e2a9de3bad6",
+     "text": "スカッとしそうですね！探してみます。",
+     "english": "That sounds exhilarating! I'll look for it.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "df6095641d25e4d3",
+     "text": "スカッとするというか",
+     "english": "it's refreshing, or rather,",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "5ad2a6501c1f951b",
+     "text": "ですです！めっちゃいい音するし、スカッとします！",
+     "english": "Yep, yep! It makes such a great sound, and it feels so satisfying!",
+     "start": 16,
+     "end": 19
+    },
+    {
+     "passage": "aa8465f52a20c0dd",
+     "text": "負けるとすごく悔しいですけど勝つとスカッとしますね。",
+     "english": "It's really frustrating when you lose, but it feels great when you win.",
+     "start": 17,
+     "end": 20
+    }
+   ]
+  },
+  {
+   "id": "w:1003480",
+   "word": "キュッと",
+   "reading": "キュッと",
+   "means": "creakingly, squeakingly",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "2dadae527590bbb0",
+     "text": "胃がきゅっとする感じになるからですか？",
+     "english": "Is it because it makes your stomach clench up?",
+     "start": 2,
+     "end": 5
+    },
+    {
+     "passage": "8c487a10202318a6",
+     "text": "心臓が重くなり、胃がきゅっとなりました。",
+     "english": "My heart grew heavy, and my stomach tightened.",
+     "start": 10,
+     "end": 13
+    },
+    {
+     "passage": "60d64c12c81d7528",
+     "text": "あー、本当はダメらしいんですけど、ツメでキュッと。",
+     "english": "Ah, apparently you're not really supposed to, but I press my nail into it.",
+     "start": 20,
+     "end": 23
+    }
+   ]
+  },
+  {
+   "id": "w:1577830",
+   "word": "戯言",
+   "reading": "たわごと",
+   "means": "nonsense, silly talk",
+   "wrong_readings": [
+    "いいわけ",
+    "たわごど",
+    "だわごと"
+   ],
+   "sentences": [
+    {
+     "passage": "160cc1ae454ca47a",
+     "text": "ぼくは君のたわごとにうんざりしている。",
+     "english": "I am fed up with your nonsense.",
+     "start": 5,
+     "end": 9
+    },
+    {
+     "passage": "2b85d9c35b52f124",
+     "text": "そんなものは、戯言だああっ！！！",
+     "english": "That's nothing but nonsenseeee!!!",
+     "start": 7,
+     "end": 9
+    }
+   ]
+  },
+  {
+   "id": "w:2443200",
+   "word": "性",
+   "reading": "しょう",
+   "means": "nature, disposition",
+   "wrong_readings": [
+    "だんせい",
+    "しょ",
+    "じょう"
+   ],
+   "sentences": [
+    {
+     "passage": "fa518bc5ba53a423",
+     "text": "もったいない精神は僕の性に合いませんでした。",
+     "english": "Thriftiness was against my nature.",
+     "start": 11,
+     "end": 12
+    },
+    {
+     "passage": "6da846f731576d59",
+     "text": "貧乏は彼女の性に合わない。",
+     "english": "Poverty is alien to her nature.",
+     "start": 6,
+     "end": 7
+    },
+    {
+     "passage": "a211f48119fb5099",
+     "text": "他人の悪口を言うのは彼の性に合わなかった。",
+     "english": "It was not in his nature to speak ill of others.",
+     "start": 12,
+     "end": 13
+    },
+    {
+     "passage": "a15f5368d57f43ad",
+     "text": "他のどんな職業よりも演劇が彼女の性に合っている。",
+     "english": "Her nature takes more kindly to acting than to any other kind of job.",
+     "start": 16,
+     "end": 17
+    },
+    {
+     "passage": "54c5586d71e48b10",
+     "text": "東京は私の性に合わない。",
+     "english": "Tokyo doesn't agree with me.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "da2600c223a56a6d",
+     "text": "机でする仕事はどうも性に合わない。",
+     "english": "Desk work is just not my cup of tea.",
+     "start": 10,
+     "end": 11
+    },
+    {
+     "passage": "e6f754fa0aaaab76",
+     "text": "この土地の空気は私の性に合わない。",
+     "english": "The climate here does not agree with me.",
+     "start": 10,
+     "end": 11
+    },
+    {
+     "passage": "37e533b2e463b10f",
+     "text": "そうですね、意外と得意なので結構性に合っています！",
+     "english": "It is, but I'm surprisingly good at it, so it suits me pretty well!",
+     "start": 16,
+     "end": 17
+    }
+   ]
+  },
+  {
+   "id": "w:2258790",
+   "word": "パリッと",
+   "reading": "パリッと",
+   "means": "stylish, smart",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "60d9106dae24095f",
+     "text": "パリッとした感じがしますね！",
+     "english": "They seem to come out crispier!",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "09da22037def3418",
+     "text": "餃子美味しいですよね。パリッとしていると特に",
+     "english": "Gyoza are delicious, aren't they? Especially when they're crispy.",
+     "start": 11,
+     "end": 14
+    },
+    {
+     "passage": "9bcb7ce026cd7fd4",
+     "text": "パリッと乾くと気持ちいい",
+     "english": "and it dries nice and crisp",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "e23fbc3fb0d49d45",
+     "text": "パリッと感を保つ工夫があるんでしょうね。",
+     "english": "There must be some trick to keeping it crisp.",
+     "start": 0,
+     "end": 3
+    },
+    {
+     "passage": "0930db6d2129cc92",
+     "text": "衣がパリッとしていそうです！",
+     "english": "The coating must be nice and crispy!",
+     "start": 2,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:2197150",
+   "word": "ばつ",
+   "reading": "ばつ",
+   "means": "x (mark), cross",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "a2ee74717fb34319",
+     "text": "バツがついても、最終的に幸せになれば問題ないかなと！",
+     "english": "Even if you've been divorced, I think it's fine as long as you end up happy!",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "passage": "c729323f1424aeaf",
+     "text": "うちらバツ同士なんですよー",
+     "english": "We've both been divorced before.",
+     "start": 3,
+     "end": 5
+    }
+   ]
+  },
+  {
+   "id": "w:2210760",
+   "word": "ちょびっと",
+   "reading": "ちょびっと",
+   "means": "a little",
+   "wrong_readings": [],
+   "sentences": [
+    {
+     "passage": "c19b044d9ccb2639",
+     "text": "「僕のこと怒ってる？」「うん。ちょびっと」",
+     "english": "\"Are you angry with me?\" \"Yes, a little bit.\"",
+     "start": 15,
+     "end": 19
+    },
+    {
+     "passage": "7894db05ab3bfae6",
+     "text": "ちょびっと緊張してる。",
+     "english": "I'm a little bit nervous.",
+     "start": 0,
+     "end": 4
+    }
+   ]
+  },
+  {
+   "id": "w:1290590",
+   "word": "紺",
+   "reading": "こん",
+   "means": "navy blue, deep blue",
+   "wrong_readings": [
+    "ごん"
+   ],
+   "sentences": [
+    {
+     "passage": "61d3a69e9d4b6ae2",
+     "text": "メアリーは紺のワンピースを着ていた。",
+     "english": "Mary was wearing a navy blue dress.",
+     "start": 5,
+     "end": 6
+    },
+    {
+     "passage": "286ef459874ac819",
+     "text": "医者は紺のスーツの上に白衣を着ていた。",
+     "english": "The doctor was wearing a white coat over a blue suit.",
+     "start": 3,
+     "end": 4
+    },
+    {
+     "passage": "13d91f71d21f9ca4",
+     "text": "そればかりだと飽きるので、紺や黒も着ます",
+     "english": "I'd get bored with only that, so I wear navy and black too.",
+     "start": 13,
+     "end": 14
+    }
+   ]
+  }
+ ]
+}

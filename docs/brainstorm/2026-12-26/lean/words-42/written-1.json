@@ -1,0 +1,316 @@
+{
+ "kanji": {
+  "苔": {
+   "means": "moss",
+   "word": "苔",
+   "reading": "こけ",
+   "word_means": "moss"
+  }
+ },
+ "words": [
+  {
+   "word": "どうも",
+   "hook": "The どうも of どうもありがとう: say that much, drop the rest, and it is thanks already.",
+   "means": "thanks; very much (before ありがとう)",
+   "shown": 6,
+   "asked": 1,
+   "mixed": [
+    {
+     "word": "どうぞ",
+     "reading": "どうぞ",
+     "means": "please, go ahead",
+     "apart": "どうも takes, with thanks; どうぞ gives: here you are, go ahead."
+    }
+   ],
+   "wrong": [
+    "どうぞ",
+    "ごめん",
+    "いいえ"
+   ],
+   "wrong_means": {
+    "どうぞ": "please, go ahead",
+    "ごめん": "sorry",
+    "いいえ": "no"
+   }
+  },
+  {
+   "word": "表",
+   "hook": "表 (おもて) is the side that faces you, or the street outside; 裏 (うら) is the back. Rows and columns are 表 (ひょう).",
+   "means": "outside, out of doors; the front, the face of a thing",
+   "shown": 2,
+   "asked": 7,
+   "mixed": [
+    {
+     "word": "裏",
+     "reading": "うら",
+     "means": "the back, the reverse",
+     "apart": "表 is the side people see, 裏 the side they don't."
+    },
+    {
+     "word": "表",
+     "reading": "ひょう",
+     "means": "table, chart",
+     "apart": "Rows and columns are ひょう; the front of a thing or the street outside is おもて."
+    }
+   ],
+   "wrong": [
+    "裏",
+    "廊下",
+    "屋上"
+   ],
+   "wrong_means": {
+    "裏": "the back, the reverse",
+    "廊下": "corridor",
+    "屋上": "rooftop"
+   },
+   "wrong_readings": [
+    "あらわ",
+    "うわべ",
+    "おもで"
+   ]
+  },
+  {
+   "word": "抱く",
+   "hook": "Your heart holds a hope or a doubt: 抱く (いだく). Your arms hold a child or a cat: 抱く (だく).",
+   "means": "to hold in your heart (a hope, a doubt, a dream)",
+   "shown": 8,
+   "asked": 3,
+   "mixed": [
+    {
+     "word": "抱く",
+     "reading": "だく",
+     "means": "to hold in your arms, to hug",
+     "apart": "Arms だく, a child or a cat; the heart いだく, a hope or a doubt."
+    },
+    {
+     "word": "抱える",
+     "reading": "かかえる",
+     "means": "to carry in your arms; to be burdened with",
+     "apart": "抱える is a load, a big box or a problem; 抱く (いだく) is a feeling or an idea."
+    }
+   ],
+   "wrong": [
+    "語る",
+    "追う",
+    "忘れる"
+   ],
+   "wrong_means": {
+    "語る": "to talk about",
+    "追う": "to chase",
+    "忘れる": "to forget"
+   },
+   "wrong_readings": [
+    "えがく",
+    "いただく",
+    "いたく"
+   ]
+  },
+  {
+   "word": "通り",
+   "hook": "A street is 通り (とおり). Stuck to a noun it is どおり, and you walk just where the noun leads: 予定通り (よていどおり), as planned.",
+   "means": "just as, in accordance with (after a noun)",
+   "shown": 4,
+   "asked": null,
+   "mixed": [
+    {
+     "word": "通り",
+     "reading": "とおり",
+     "means": "street",
+     "apart": "どおり is stuck to the end of a noun, 予定通り (よていどおり), as planned; the street you walk on is とおり."
+    }
+   ],
+   "wrong": [
+    "ずつ",
+    "ごと",
+    "次第"
+   ],
+   "wrong_means": {
+    "ずつ": "at a time, each",
+    "ごと": "every, each time",
+    "次第": "depending on"
+   },
+   "wrong_readings": [
+    "つうり",
+    "かより",
+    "まわり"
+   ]
+  },
+  {
+   "word": "なんだかんだ",
+   "hook": "なんだ, what's this, かんだ, what's that: whatever gets said on the way, it comes out the same.",
+   "means": "one way or another, when all is said and done",
+   "shown": 3,
+   "asked": 2,
+   "mixed": [
+    {
+     "word": "いろいろ",
+     "reading": "いろいろ",
+     "means": "all sorts of, various",
+     "apart": "いろいろ counts many kinds of things; なんだかんだ says that whatever they are, it ends up so."
+    }
+   ],
+   "wrong": [
+    "いろいろ",
+    "とりあえず",
+    "しょっちゅう"
+   ],
+   "wrong_means": {
+    "いろいろ": "all sorts of things",
+    "とりあえず": "for now, first of all",
+    "しょっちゅう": "all the time"
+   }
+  },
+  {
+   "word": "やけに",
+   "hook": "日焼け (ひやけ) is sunburn: today the sun is やけに hot, and you wonder what got into it.",
+   "means": "awfully, strangely so",
+   "shown": 1,
+   "asked": 2,
+   "mixed": [
+    {
+     "word": "やたら",
+     "reading": "やたら",
+     "means": "excessively, at random",
+     "apart": "やたら is too much, with no limit; やけに is more than you expected, so that you wonder why."
+    }
+   ],
+   "wrong": [
+    "ちょっと",
+    "わりと",
+    "たしかに"
+   ],
+   "wrong_means": {
+    "ちょっと": "a little",
+    "わりと": "relatively",
+    "たしかに": "certainly"
+   }
+  },
+  {
+   "word": "額",
+   "hook": "Your forehead is the picture frame, 額 (がく), over your face, but there it is read 額 (ひたい). In speech often おでこ.",
+   "means": "forehead, brow",
+   "shown": 2,
+   "asked": 5,
+   "mixed": [
+    {
+     "word": "額",
+     "reading": "がく",
+     "means": "amount of money; picture frame",
+     "apart": "On a face it is ひたい; a sum of money or a frame on the wall is がく."
+    }
+   ],
+   "wrong": [
+    "顔",
+    "頬",
+    "肩"
+   ],
+   "wrong_means": {
+    "顔": "face",
+    "頬": "cheek",
+    "肩": "shoulder"
+   },
+   "wrong_readings": [
+    "ひだい",
+    "まぶた",
+    "みけん"
+   ]
+  },
+  {
+   "word": "海苔",
+   "hook": "海 (うみ), sea, and 苔 (こけ), moss, are read together as 海苔 (のり). It sticks to your teeth like 糊 (のり), glue.",
+   "means": "dried seaweed in thin sheets, nori",
+   "shown": 6,
+   "asked": 3,
+   "mixed": [
+    {
+     "word": "昆布",
+     "reading": "こんぶ",
+     "means": "kelp",
+     "apart": "昆布 is thick and goes into the pot for stock; 海苔 is a paper-thin sheet round rice."
+    },
+    {
+     "word": "糊",
+     "reading": "のり",
+     "means": "glue, paste",
+     "apart": "The same sound: you eat 海苔, and stick paper with 糊."
+    }
+   ],
+   "wrong": [
+    "納豆",
+    "梅干し",
+    "生姜"
+   ],
+   "wrong_means": {
+    "納豆": "fermented soybeans",
+    "梅干し": "pickled plum",
+    "生姜": "ginger"
+   },
+   "wrong_readings": [
+    "かいそう",
+    "わかめ",
+    "こけ"
+   ]
+  },
+  {
+   "word": "正気",
+   "hook": "正しい (ただしい), right, and 気 (き), mind: in your right mind, 正気 (しょうき).",
+   "means": "sanity, one's right mind",
+   "shown": 4,
+   "asked": 5,
+   "mixed": [
+    {
+     "word": "正直",
+     "reading": "しょうじき",
+     "means": "honest",
+     "apart": "正直 people tell the truth; 正気 people are in their right mind."
+    },
+    {
+     "word": "狂気",
+     "reading": "きょうき",
+     "means": "madness",
+     "apart": "Opposites: 狂気 has lost its mind, 正気 has it."
+    }
+   ],
+   "wrong": [
+    "正直",
+    "本気",
+    "平気"
+   ],
+   "wrong_means": {
+    "正直": "honesty",
+    "本気": "seriousness, being in earnest",
+    "平気": "calm, not minding"
+   },
+   "wrong_readings": [
+    "しょうじき",
+    "ほんき",
+    "しょき"
+   ]
+  },
+  {
+   "word": "いらっしゃい",
+   "hook": "いらっしゃいませ, says the shop: welcome, come in. Without ませ it calls a friend or a child: come.",
+   "means": "come, do come (said warmly); welcome",
+   "shown": 5,
+   "asked": 1,
+   "mixed": [
+    {
+     "word": "いらっしゃる",
+     "reading": "いらっしゃる",
+     "means": "to come, to go, to be (respectful)",
+     "apart": "いらっしゃい asks someone to come; いらっしゃる tells of someone you look up to, who comes, goes or is there."
+    }
+   ],
+   "wrong": [
+    "ください",
+    "ごらん",
+    "なさい"
+   ],
+   "wrong_means": {
+    "ください": "give me, please give me",
+    "ごらん": "look, do look",
+    "なさい": "do it, please do it"
+   }
+  }
+ ]
+}

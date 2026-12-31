@@ -1,0 +1,327 @@
+{
+ "kanji": {},
+ "words": [
+  {
+   "word": "辛い",
+   "hook": "Curry in the mouth is からい. A hard life, written with the same 辛い, is つらい.",
+   "means": "spicy, hot (to the tongue)",
+   "shown": 8,
+   "asked": 4,
+   "mixed": [
+    {
+     "word": "辛い",
+     "reading": "つらい",
+     "means": "hard to bear, painful",
+     "apart": "Food is からい; work, a parting or an illness is つらい."
+    }
+   ],
+   "wrong": [
+    "甘い",
+    "苦い",
+    "酸っぱい"
+   ],
+   "wrong_means": {
+    "甘い": "sweet",
+    "苦い": "bitter",
+    "酸っぱい": "sour"
+   },
+   "wrong_readings": [
+    "にがい",
+    "あまい",
+    "しぶい"
+   ]
+  },
+  {
+   "word": "間",
+   "hook": "Between two trains there is a ま, a gap. Between two people it is あいだ, with the same kanji.",
+   "means": "a gap in time, a pause; a moment (いつの間に, 瞬く間に)",
+   "shown": 4,
+   "asked": null,
+   "mixed": [
+    {
+     "word": "間",
+     "reading": "あいだ",
+     "means": "between; while",
+     "apart": "あいだ lies between two things or lasts as long as something does: 夏休みの間 (なつやすみのあいだ). ま is the gap itself: 間があく (まがあく)."
+    }
+   ],
+   "wrong": [
+    "順番",
+    "場所",
+    "最後"
+   ],
+   "wrong_means": {
+    "順番": "order, one's turn",
+    "場所": "place, spot",
+    "最後": "the end, the last"
+   },
+   "wrong_readings": [
+    "もん",
+    "と",
+    "すき"
+   ]
+  },
+  {
+   "word": "お家",
+   "hook": "Ouch! A scraped knee, and you run to your おうち. The soft word for home, much used with children.",
+   "means": "home, house (a soft, friendly word)",
+   "shown": 1,
+   "asked": 4,
+   "mixed": [
+    {
+     "word": "お宅",
+     "reading": "おたく",
+     "means": "your home (polite)",
+     "apart": "お宅 is only ever somebody else's home, said politely; お家 is warm, and can be your own."
+    },
+    {
+     "word": "家",
+     "reading": "いえ",
+     "means": "house, home",
+     "apart": "家 is the plain word, for the building too; お家 is the soft one."
+    }
+   ],
+   "wrong": [
+    "お店",
+    "お庭",
+    "お部屋"
+   ],
+   "wrong_means": {
+    "お店": "shop",
+    "お庭": "garden, yard",
+    "お部屋": "room"
+   },
+   "wrong_readings": [
+    "おたく",
+    "おみせ",
+    "おにわ"
+   ]
+  },
+  {
+   "word": "知らせる",
+   "hook": "知る (しる) is to know; 知らせる (しらせる) makes somebody know: you bring them the news.",
+   "means": "to let someone know, to inform",
+   "shown": 2,
+   "asked": 3,
+   "mixed": [
+    {
+     "word": "教える",
+     "reading": "おしえる",
+     "means": "to teach, to tell",
+     "apart": "教える passes on what you know: a lesson, a way, a phone number. 知らせる brings news: something has happened or will."
+    },
+    {
+     "word": "知る",
+     "reading": "しる",
+     "means": "to get to know",
+     "apart": "The one who hears the news 知る, the one who brings it 知らせる."
+    }
+   ],
+   "wrong": [
+    "頼む",
+    "尋ねる",
+    "謝る"
+   ],
+   "answer": "知らせました",
+   "forms": [
+    "頼みました",
+    "尋ねました",
+    "謝りました"
+   ],
+   "wrong_means": {
+    "頼む": "to ask a favor, to request",
+    "尋ねる": "to ask a question, to inquire",
+    "謝る": "to apologize, to say sorry"
+   },
+   "wrong_readings": [
+    "ちらせる",
+    "わからせる",
+    "かたらせる"
+   ]
+  },
+  {
+   "word": "中",
+   "hook": "Juice all day long: 一日中 (いちにちじゅう). Stuck to a word, じゅう is the whole of it; alone, 中 (なか) is its inside.",
+   "means": "all through, the whole of (after a word: 一日中, 世界中)",
+   "shown": 2,
+   "asked": 1,
+   "mixed": [
+    {
+     "word": "中",
+     "reading": "なか",
+     "means": "inside",
+     "apart": "なか stands by itself or after の: 部屋の中 (へやのなか), in the room. じゅう sticks to the word: 部屋中 (へやじゅう), all over the room."
+    }
+   ],
+   "wrong": [
+    "外",
+    "前",
+    "裏"
+   ],
+   "wrong_means": {
+    "外": "outside",
+    "前": "in front of, before",
+    "裏": "behind, the back of"
+   },
+   "wrong_readings": [
+    "じょう",
+    "ちょう",
+    "しょう"
+   ]
+  },
+  {
+   "word": "抱く",
+   "hook": "だく sounds like duck: scoop the duck up in your arms. A hope or a doubt, held in the heart, is いだく.",
+   "means": "to hold in one's arms, to hug",
+   "shown": 3,
+   "asked": 2,
+   "mixed": [
+    {
+     "word": "抱く",
+     "reading": "いだく",
+     "means": "to have (a feeling, a hope)",
+     "apart": "だく is done with the arms: a baby, a cat. いだく is done in the heart: a dream, a doubt."
+    },
+    {
+     "word": "抱える",
+     "reading": "かかえる",
+     "means": "to carry in or under the arms",
+     "apart": "抱える is for a load, a box or a problem; 抱く is for somebody you hold close."
+    }
+   ],
+   "wrong": [
+    "触る",
+    "離す",
+    "起こす"
+   ],
+   "answer": "抱いた",
+   "forms": [
+    "触った",
+    "離した",
+    "起こした"
+   ],
+   "wrong_means": {
+    "触る": "to touch",
+    "離す": "to let go of, to part from",
+    "起こす": "to wake someone up"
+   },
+   "wrong_readings": [
+    "たく",
+    "ほうく",
+    "かかく"
+   ]
+  },
+  {
+   "word": "瞬く",
+   "hook": "また, また: the star is gone, and there it is again. また and again また: またたく.",
+   "means": "to twinkle, to blink (瞬く間に: in the blink of an eye)",
+   "shown": 6,
+   "asked": 2,
+   "mixed": [
+    {
+     "word": "輝く",
+     "reading": "かがやく",
+     "means": "to shine brightly",
+     "apart": "What 輝く shines on and on; what 瞬く flickers, on and off."
+    },
+    {
+     "word": "光る",
+     "reading": "ひかる",
+     "means": "to give off light, to flash",
+     "apart": "光る is any light, steady or not; 瞬く is only the quick on and off of a star, a lamp or an eye."
+    }
+   ],
+   "wrong": [
+    "浮かぶ",
+    "並ぶ",
+    "流れる"
+   ],
+   "answer": "瞬いて",
+   "forms": [
+    "浮かんで",
+    "並んで",
+    "流れて"
+   ],
+   "wrong_means": {
+    "浮かぶ": "to float",
+    "並ぶ": "to line up, to stand in a row",
+    "流れる": "to flow, to stream"
+   },
+   "wrong_readings": [
+    "かがやく",
+    "ひらめく",
+    "きらめく"
+   ]
+  },
+  {
+   "word": "とうに",
+   "hook": "とっくに in its Sunday suit: over and done long ago. Nearly always in kana. Stiff: in speech とっくに.",
+   "means": "long since, a long time ago already",
+   "shown": 1,
+   "asked": null,
+   "wrong": [
+    "急に",
+    "最近",
+    "今に"
+   ],
+   "wrong_means": {
+    "急に": "suddenly",
+    "最近": "recently, lately",
+    "今に": "before long, soon"
+   }
+  },
+  {
+   "word": "実",
+   "hook": "\"Eat み,\" says the fruit on the tree: 木の実 (きのみ), nuts and berries. Read じつ, the same kanji is the truth.",
+   "means": "fruit, a nut or berry (on the plant)",
+   "shown": 2,
+   "asked": null,
+   "mixed": [
+    {
+     "word": "果物",
+     "reading": "くだもの",
+     "means": "fruit (to eat)",
+     "apart": "果物 is fruit in a shop or on a plate; 実 is what a plant bears, nuts and berries too."
+    },
+    {
+     "word": "実",
+     "reading": "じつ",
+     "means": "truth, reality",
+     "apart": "み hangs on a tree; じつ is in 実は (じつは), to tell the truth."
+    }
+   ],
+   "wrong": [
+    "花",
+    "種",
+    "葉"
+   ],
+   "wrong_means": {
+    "花": "flower",
+    "種": "seed",
+    "葉": "leaf"
+   },
+   "wrong_readings": [
+    "ね",
+    "は",
+    "め"
+   ]
+  },
+  {
+   "word": "オタク",
+   "hook": "From お宅 (おたく), a stiff \"you\" that fans once called each other. What they are mad about goes in front: アニメオタク.",
+   "means": "nerd, geek, someone mad about one thing",
+   "shown": 1,
+   "asked": 3,
+   "wrong": [
+    "教師",
+    "教授",
+    "コーチ"
+   ],
+   "wrong_means": {
+    "教師": "teacher",
+    "教授": "professor",
+    "コーチ": "coach, trainer"
+   }
+  }
+ ]
+}

@@ -1,0 +1,270 @@
+{
+ "kanji": {},
+ "words": [
+  {
+   "word": "ほっとく",
+   "hook": "Leave that hot dog alone! ほっとく is 放っておく (ほうっておく) said fast: let it be.",
+   "means": "to leave alone, not to bother with",
+   "shown": 5,
+   "asked": 4,
+   "wrong": [
+    "忘れる",
+    "信じる",
+    "知る"
+   ],
+   "answer": "ほっといて",
+   "forms": [
+    "忘れて",
+    "信じて",
+    "知って"
+   ],
+   "wrong_means": {
+    "忘れる": "to forget",
+    "信じる": "to believe, to trust",
+    "知る": "to know, to find out"
+   }
+  },
+  {
+   "word": "ふっと",
+   "hook": "Blow on a candle, ふっ: the flame is gone. ふっと, suddenly and without a sound.",
+   "means": "suddenly and lightly, as if by itself",
+   "shown": 3,
+   "asked": null,
+   "mixed": [
+    {
+     "word": "ふと",
+     "reading": "ふと",
+     "means": "suddenly, by chance",
+     "apart": "ふと is for a thought or a look that comes by chance; ふっと is also for what goes out, ends or vanishes."
+    },
+    {
+     "word": "ずっと",
+     "reading": "ずっと",
+     "means": "all the time; by far",
+     "apart": "ふっと is over in a moment; ずっと goes on the whole time."
+    }
+   ],
+   "wrong": [
+    "ゆっくり",
+    "やっと",
+    "しっかり"
+   ],
+   "wrong_means": {
+    "ゆっくり": "slowly",
+    "やっと": "at last, finally",
+    "しっかり": "firmly, tightly"
+   }
+  },
+  {
+   "word": "たかが",
+   "hook": "It sits up 高い (たかい), high, and looks down its nose: only that, a mere nothing.",
+   "means": "only, nothing more than (looking down on it)",
+   "shown": 3,
+   "asked": null,
+   "mixed": [
+    {
+     "word": "せめて",
+     "reading": "せめて",
+     "means": "at least",
+     "apart": "せめて asks for at least that much; たかが says that it isn't much."
+    },
+    {
+     "word": "たった",
+     "reading": "たった",
+     "means": "only, just",
+     "apart": "たった only counts how few: たった三人 (たったさんにん). たかが says that the thing doesn't matter."
+    }
+   ],
+   "wrong": [
+    "せめて",
+    "まさに",
+    "たぶん"
+   ],
+   "wrong_means": {
+    "せめて": "at least",
+    "まさに": "exactly, precisely",
+    "たぶん": "probably"
+   }
+  },
+  {
+   "word": "ふらっと",
+   "hook": "ふらっと, flat out of plans: your feet wander in somewhere all by themselves.",
+   "means": "on a whim, with no plan or aim",
+   "shown": 3,
+   "asked": 1,
+   "mixed": [
+    {
+     "word": "わざわざ",
+     "reading": "わざわざ",
+     "means": "specially, going to the trouble",
+     "apart": "Who comes わざわざ made the trip for it; who comes ふらっと just happened to feel like it."
+    },
+    {
+     "word": "ふわっと",
+     "reading": "ふわっと",
+     "means": "softly, lightly",
+     "apart": "ふわっと is for soft and airy things: a cushion, bread, a smell. ふらっと is for wandering somewhere."
+    }
+   ],
+   "wrong": [
+    "わざわざ",
+    "やっと",
+    "初めて"
+   ],
+   "answer": "ふらっと",
+   "forms": [
+    "わざわざ",
+    "やっと",
+    "初めて"
+   ],
+   "wrong_means": {
+    "わざわざ": "specially, going to the trouble",
+    "やっと": "at last, finally",
+    "初めて": "for the first time"
+   }
+  },
+  {
+   "word": "イラっと",
+   "hook": "いらいら is irritated all day long; イラっと is one hot flash of it.",
+   "means": "with a flash of irritation (イラっとする: to get annoyed)",
+   "shown": 1,
+   "asked": 2,
+   "wrong": [
+    "ほっと",
+    "はっと",
+    "ぞっと"
+   ],
+   "answer": "イラッと",
+   "forms": [
+    "ホッと",
+    "ハッと",
+    "ゾッと"
+   ],
+   "wrong_means": {
+    "ほっと": "with a sigh of relief",
+    "はっと": "with a start of surprise",
+    "ぞっと": "with a shiver of horror"
+   }
+  },
+  {
+   "word": "軽々",
+   "hook": "軽い (かるい), light, said twice, and the second か turns into が: かるがる. So light that it's easy.",
+   "means": "lightly, with no effort",
+   "shown": 2,
+   "asked": null,
+   "wrong": [
+    "次々",
+    "堂々",
+    "時々"
+   ],
+   "wrong_means": {
+    "次々": "one after another",
+    "堂々": "grandly, with dignity",
+    "時々": "sometimes"
+   },
+   "wrong_readings": [
+    "かるかる",
+    "かろかろ",
+    "おもおも"
+   ]
+  },
+  {
+   "word": "わっと",
+   "hook": "ワッ! A whole room bursts out at once, in laughter, tears or cheers: わっと is the noise itself.",
+   "means": "in a loud burst, all at once",
+   "shown": 1,
+   "asked": 2,
+   "wrong": [
+    "そっと",
+    "やっと",
+    "しくしく"
+   ],
+   "answer": "わっと",
+   "forms": [
+    "そっと",
+    "やっと",
+    "しくしく"
+   ],
+   "wrong_means": {
+    "そっと": "softly, quietly",
+    "やっと": "at last, finally",
+    "しくしく": "with quiet sobs"
+   }
+  },
+  {
+   "word": "艶やか",
+   "hook": "Shiny hair is つやつや, and stiffly 艶やか (つややか). Read あでやか, it is the dazzling charm of a woman in a kimono.",
+   "means": "glossy, with a healthy shine (hair, skin)",
+   "shown": 1,
+   "asked": null,
+   "wrong": [
+    "鮮やか",
+    "柔らか",
+    "穏やか"
+   ],
+   "wrong_means": {
+    "鮮やか": "vivid, bright in color",
+    "柔らか": "soft, tender",
+    "穏やか": "calm, gentle"
+   },
+   "wrong_readings": [
+    "つやか",
+    "あざやか",
+    "しなやか"
+   ]
+  },
+  {
+   "word": "チヂミ",
+   "hook": "チヂ, チヂ, it sizzles in the pan: チヂミ, Korea's thin savory pancake, often with leeks in it.",
+   "means": "Korean pancake (thin and savory)",
+   "shown": 3,
+   "asked": null,
+   "wrong": [
+    "餃子",
+    "焼きそば",
+    "唐揚げ"
+   ],
+   "wrong_means": {
+    "餃子": "fried dumplings",
+    "焼きそば": "fried noodles",
+    "唐揚げ": "fried chicken"
+   }
+  },
+  {
+   "word": "何でもかんでも",
+   "hook": "何でも (なんでも) with a rhyming tail: かんでも means nothing itself, it only heaps on more. Mostly a complaint.",
+   "means": "anything and everything, no matter what",
+   "shown": 7,
+   "asked": 5,
+   "mixed": [
+    {
+     "word": "何もかも",
+     "reading": "なにもかも",
+     "means": "everything, all of it",
+     "apart": "何もかも is all there is, to the last bit: 何もかも忘れる (なにもかもわすれる). 何でもかんでも is whatever comes, without picking."
+    },
+    {
+     "word": "何でも",
+     "reading": "なんでも",
+     "means": "anything",
+     "apart": "何でも is neutral, often kind: 何でもいい (なんでもいい). 何でもかんでも mostly complains that it's too much."
+    }
+   ],
+   "wrong": [
+    "何度も",
+    "いつでも",
+    "相変わらず"
+   ],
+   "wrong_means": {
+    "何度も": "many times, over and over",
+    "いつでも": "at any time",
+    "相変わらず": "as ever, the same as before"
+   },
+   "wrong_readings": [
+    "なにでもかんでも",
+    "だれでもかんでも",
+    "いつでもかんでも"
+   ]
+  }
+ ]
+}

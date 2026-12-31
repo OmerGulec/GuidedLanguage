@@ -1,0 +1,286 @@
+{
+ "kanji": {},
+ "words": [
+  {
+   "word": "さっと",
+   "hook": "さっ, a broom's one light sweep, and it's done. ざっと, with its two rough dots, is only roughly done.",
+   "means": "quickly, in a flash",
+   "shown": 4,
+   "asked": 8,
+   "mixed": [
+    {
+     "word": "ざっと",
+     "reading": "ざっと",
+     "means": "roughly",
+     "apart": "さっと says how fast, ざっと how roughly: さっと読む (さっとよむ) is quick, ざっと読む (ざっとよむ) skips the details."
+    },
+    {
+     "word": "じっと",
+     "reading": "じっと",
+     "means": "still, without moving",
+     "apart": "さっと is one quick move, じっと no move at all."
+    }
+   ],
+   "wrong": [
+    "ゆっくり",
+    "やっと",
+    "すっかり"
+   ],
+   "answer": "さっと",
+   "forms": [
+    "ゆっくり",
+    "やっと",
+    "すっかり"
+   ],
+   "wrong_means": {
+    "ゆっくり": "slowly",
+    "やっと": "at last, finally",
+    "すっかり": "completely"
+   }
+  },
+  {
+   "word": "すっと",
+   "hook": "Swoosh, up and gone: すっと, with nothing in the way. Two dots make it ずっと, which goes on and on.",
+   "means": "smoothly and quickly, in one go",
+   "shown": 1,
+   "asked": 3,
+   "mixed": [
+    {
+     "word": "ずっと",
+     "reading": "ずっと",
+     "means": "all the time; by far",
+     "apart": "すっと is over in a moment; ずっと goes on the whole time."
+    },
+    {
+     "word": "そっと",
+     "reading": "そっと",
+     "means": "softly, quietly",
+     "apart": "そっと takes care that nobody notices or nothing breaks; すっと is quick and smooth."
+    }
+   ],
+   "wrong": [
+    "そっと",
+    "ゆっくり",
+    "やっと"
+   ],
+   "answer": "すっと",
+   "forms": [
+    "そっと",
+    "ゆっくり",
+    "やっと"
+   ],
+   "wrong_means": {
+    "そっと": "softly, quietly",
+    "ゆっくり": "slowly",
+    "やっと": "at last, finally"
+   }
+  },
+  {
+   "word": "ぐっと",
+   "hook": "ぐっと, \"good and\": it gets good and cold, you hold on good and tight. One strong push.",
+   "means": "a lot, all at once; firmly, with force",
+   "shown": 8,
+   "asked": 7,
+   "mixed": [
+    {
+     "word": "ずっと",
+     "reading": "ずっと",
+     "means": "all the time; by far",
+     "apart": "ずっと lasts the whole time, or compares two things; ぐっと is one strong change or one strong effort."
+    },
+    {
+     "word": "ぎゅっと",
+     "reading": "ぎゅっと",
+     "means": "tightly, with a squeeze",
+     "apart": "ぎゅっと squeezes or ties something; ぐっと pushes, pulls or holds back, and is also for a big change."
+    }
+   ],
+   "wrong": [
+    "ちょっと",
+    "きっと",
+    "やっと"
+   ],
+   "answer": "ぐっと",
+   "forms": [
+    "ちょっと",
+    "きっと",
+    "やっと"
+   ],
+   "wrong_means": {
+    "ちょっと": "a little",
+    "きっと": "surely, certainly",
+    "やっと": "at last, finally"
+   }
+  },
+  {
+   "word": "ちらっと",
+   "hook": "ちら: the eyes dart over and back before anyone notices. Just one quick glance.",
+   "means": "with a quick glance, for just an instant",
+   "shown": 3,
+   "asked": 2,
+   "wrong": [
+    "じっと",
+    "ずっと",
+    "はっきり"
+   ],
+   "answer": "ちらっと",
+   "forms": [
+    "じっと",
+    "ずっと",
+    "はっきり"
+   ],
+   "wrong_means": {
+    "じっと": "fixedly, without moving",
+    "ずっと": "the whole time",
+    "はっきり": "clearly"
+   }
+  },
+  {
+   "word": "家",
+   "hook": "Alone, 家 is いえ, a house. Behind a surname it is け, the whole family: 徳川家 (とくがわけ).",
+   "means": "family, the house of (after a surname)",
+   "shown": 1,
+   "asked": 2,
+   "wrong": [
+    "軍",
+    "組",
+    "派"
+   ],
+   "wrong_means": {
+    "軍": "army, the troops of",
+    "組": "group, gang",
+    "派": "faction, the supporters of"
+   },
+   "wrong_readings": [
+    "ぞく",
+    "し",
+    "たく"
+   ]
+  },
+  {
+   "word": "主",
+   "hook": "主人 (しゅじん) is the head of the house, 主 (しゅ) the main thing. Stiff 主として (しゅとして): in speech 主に (おもに).",
+   "means": "the main thing, the chief part (mostly in 主として, mainly, and 主たる, main)",
+   "shown": 5,
+   "asked": null,
+   "mixed": [
+    {
+     "word": "主に",
+     "reading": "おもに",
+     "means": "mainly",
+     "apart": "Both say mainly: 主に is the everyday word, 主として the stiff one, and there 主 is read しゅ."
+    },
+    {
+     "word": "主",
+     "reading": "ぬし",
+     "means": "owner, master",
+     "apart": "ぬし is a person, the one something belongs to; しゅ is what matters most."
+    }
+   ],
+   "wrong": [
+    "例",
+    "一部",
+    "結果"
+   ],
+   "wrong_means": {
+    "例": "an example",
+    "一部": "a part, a portion",
+    "結果": "a result, an outcome"
+   },
+   "wrong_readings": [
+    "ちゅう",
+    "じゅ",
+    "おう"
+   ],
+   "left_out": "Its sentences hold it only inside 主として and 主たる."
+  },
+  {
+   "word": "ざっと",
+   "hook": "さっと is light and quick. Put two rough dots on it: ざっと, quick and rough, the details left out.",
+   "means": "roughly, without the details",
+   "shown": 2,
+   "asked": 8,
+   "mixed": [
+    {
+     "word": "さっと",
+     "reading": "さっと",
+     "means": "quickly, in a flash",
+     "apart": "さっと says how fast, ざっと how roughly. Before a number only ざっと: ざっと百人 (ざっとひゃくにん), some hundred people."
+    },
+    {
+     "word": "ずっと",
+     "reading": "ずっと",
+     "means": "all the time; by far",
+     "apart": "ずっと goes on the whole time; ざっと is a quick once-over."
+    }
+   ],
+   "wrong": [
+    "ちゃんと",
+    "じっくり",
+    "やっと"
+   ],
+   "answer": "ざっと",
+   "forms": [
+    "ちゃんと",
+    "じっくり",
+    "やっと"
+   ],
+   "wrong_means": {
+    "ちゃんと": "properly",
+    "じっくり": "carefully, taking one's time",
+    "やっと": "at last, finally"
+   }
+  },
+  {
+   "word": "ナン",
+   "hook": "何 (なん)? ナン! The flat bread you tear up and dip in your curry.",
+   "means": "naan (flat bread with Indian curry)",
+   "shown": 1,
+   "asked": null,
+   "wrong": [
+    "餅",
+    "うどん",
+    "味噌汁"
+   ],
+   "wrong_means": {
+    "餅": "rice cake",
+    "うどん": "thick wheat noodles",
+    "味噌汁": "miso soup"
+   }
+  },
+  {
+   "word": "からっと",
+   "hook": "As if the sky were 空 (から), empty: no cloud, no damp. Fried food without a trace of grease is からっと too.",
+   "means": "bright and dry, crisp (of weather, or of fried food)",
+   "shown": 1,
+   "asked": null,
+   "wrong": [
+    "じめじめ",
+    "どんより",
+    "しっとり"
+   ],
+   "wrong_means": {
+    "じめじめ": "damp and clammy",
+    "どんより": "gray and heavy",
+    "しっとり": "moist, slightly wet"
+   }
+  },
+  {
+   "word": "しゃり",
+   "hook": "The sushi cook's word: しゃり is the rice below, ネタ what lies on top. At home rice is ご飯 (ごはん).",
+   "means": "sushi rice, rice seasoned with vinegar",
+   "shown": 1,
+   "asked": 2,
+   "wrong": [
+    "ネタ",
+    "味噌汁",
+    "お茶"
+   ],
+   "wrong_means": {
+    "ネタ": "sushi topping",
+    "味噌汁": "miso soup",
+    "お茶": "tea"
+   }
+  }
+ ]
+}

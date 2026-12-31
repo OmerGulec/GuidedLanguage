@@ -1,0 +1,1364 @@
+[
+ {
+  "id": "w:1009000",
+  "word": "どうも",
+  "reading": "どうも",
+  "accent": null,
+  "means": "thanks; very much (before ありがとう)",
+  "hook": "The どうも of どうもありがとう: say that much, drop the rest, and it is thanks already.",
+  "passage": "ef39384917d67027",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "please, go ahead",
+   "sorry",
+   "please, I beg you"
+  ],
+  "mixed": [
+   {
+    "word": "どうぞ",
+    "reading": "どうぞ",
+    "means": "please, go ahead",
+    "apart": "どうも takes, with thanks; どうぞ gives: here you are, go ahead."
+   }
+  ],
+  "gap": null
+ },
+ {
+  "id": "w:1489340",
+  "word": "表",
+  "reading": "おもて",
+  "accent": null,
+  "means": "outside, out of doors; the front, the face of a thing",
+  "hook": "表 (おもて) is the side that faces you, or the street outside; 裏 (うら) is the back. Rows and columns are 表 (ひょう).",
+  "passage": "2ef358905f5e7bc0",
+  "wrong_readings": [
+   "あらわ",
+   "うわべ",
+   "おもで"
+  ],
+  "wrong_meanings": [
+   "the back, the reverse",
+   "corridor",
+   "rooftop"
+  ],
+  "mixed": [
+   {
+    "word": "裏",
+    "reading": "うら",
+    "means": "the back, the reverse",
+    "apart": "表 is the side people see, 裏 the side they don't."
+   },
+   {
+    "word": "表",
+    "reading": "ひょう",
+    "means": "table, chart",
+    "apart": "Rows and columns are ひょう; the front of a thing or the street outside is おもて."
+   }
+  ],
+  "gap": {
+   "passage": "ec5e34c0b8137b49",
+   "start": 14,
+   "end": 15,
+   "answer": "表",
+   "others": [
+    {
+     "form": "裏",
+     "why": null
+    },
+    {
+     "form": "廊下",
+     "why": null
+    },
+    {
+     "form": "屋上",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1584090",
+  "word": "抱く",
+  "reading": "いだく",
+  "accent": 2,
+  "means": "to hold in your heart (a hope, a doubt, a dream)",
+  "hook": "Your arms hold a child or a cat: 抱く (だく). Your heart holds a hope or a doubt: 抱く (いだく). Stiff: in speech 持つ (もつ).",
+  "passage": "09d5247220aecd81",
+  "wrong_readings": [
+   "えがく",
+   "いただく",
+   "いたく"
+  ],
+  "wrong_meanings": [
+   "to talk about",
+   "to chase",
+   "to forget"
+  ],
+  "mixed": [
+   {
+    "word": "抱く",
+    "reading": "だく",
+    "means": "to hold in your arms, to hug",
+    "apart": "Arms だく, a child or a cat; the heart いだく, a hope or a doubt."
+   },
+   {
+    "word": "抱える",
+    "reading": "かかえる",
+    "means": "to carry in your arms; to be burdened with",
+    "apart": "抱える is a load, a big box or a problem; 抱く (いだく) is a feeling or an idea."
+   }
+  ],
+  "gap": {
+   "passage": "bb371164d3e772fe",
+   "start": 9,
+   "end": 11,
+   "answer": "抱く",
+   "others": [
+    {
+     "form": "語る",
+     "why": null
+    },
+    {
+     "form": "追う",
+     "why": null
+    },
+    {
+     "form": "忘れる",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1432930",
+  "word": "通り",
+  "reading": "どおり",
+  "accent": null,
+  "means": "just as, in accordance with (after a noun)",
+  "hook": "A street is 通り (とおり). Stuck to a noun it is どおり, and you walk just where the noun leads: 予定通り (よていどおり), as planned.",
+  "passage": "cfdab1eb8207c887",
+  "wrong_readings": [
+   "つうり",
+   "かより",
+   "まわり"
+  ],
+  "wrong_meanings": [
+   "at a time, each",
+   "every, each time",
+   "depending on"
+  ],
+  "mixed": [
+   {
+    "word": "通り",
+    "reading": "とおり",
+    "means": "street",
+    "apart": "どおり is stuck to the end of a noun, 予定通り (よていどおり), as planned; the street you walk on is とおり."
+   }
+  ],
+  "gap": null
+ },
+ {
+  "id": "w:1188360",
+  "word": "なんだかんだ",
+  "reading": "なんだかんだ",
+  "accent": null,
+  "means": "one way or another, when all is said and done",
+  "hook": "なんだ, what's this, かんだ, what's that: whatever gets said on the way, it comes out the same.",
+  "passage": "16b3e5ffb206aa45",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "all sorts of things",
+   "for now, first of all",
+   "all the time"
+  ],
+  "mixed": [
+   {
+    "word": "いろいろ",
+    "reading": "いろいろ",
+    "means": "all sorts of, various",
+    "apart": "いろいろ counts many kinds of things; なんだかんだ says that whatever they are, it ends up so."
+   }
+  ],
+  "gap": {
+   "passage": "40b8e3de12b1d741",
+   "start": 0,
+   "end": 6,
+   "answer": "なんだかんだ",
+   "others": [
+    {
+     "form": "いろいろ",
+     "why": null
+    },
+    {
+     "form": "とりあえず",
+     "why": null
+    },
+    {
+     "form": "しょっちゅう",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1012770",
+  "word": "やけに",
+  "reading": "やけに",
+  "accent": null,
+  "means": "awfully, strangely so",
+  "hook": "日焼け (ひやけ) is sunburn: today the sun is やけに hot, and you wonder what got into it.",
+  "passage": "65c4b7bfb0bc4d50",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "a little",
+   "relatively",
+   "certainly"
+  ],
+  "mixed": [
+   {
+    "word": "やたら",
+    "reading": "やたら",
+    "means": "excessively, at random",
+    "apart": "やたら is too much, with no limit; やけに is more than you expected, so that you wonder why."
+   }
+  ],
+  "gap": {
+   "passage": "d180958a3dff9cf7",
+   "start": 8,
+   "end": 11,
+   "answer": "やけに",
+   "others": [
+    {
+     "form": "ちょっと",
+     "why": null
+    },
+    {
+     "form": "わりと",
+     "why": null
+    },
+    {
+     "form": "たしかに",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1207510",
+  "word": "額",
+  "reading": "ひたい",
+  "accent": null,
+  "means": "forehead, brow",
+  "hook": "Your forehead is the picture frame, 額 (がく), over your face, but there it is read 額 (ひたい). In speech often おでこ.",
+  "passage": "bdc614ceb069da9f",
+  "wrong_readings": [
+   "ひだい",
+   "まぶた",
+   "みけん"
+  ],
+  "wrong_meanings": [
+   "face",
+   "cheek",
+   "shoulder"
+  ],
+  "mixed": [
+   {
+    "word": "額",
+    "reading": "がく",
+    "means": "amount of money; picture frame",
+    "apart": "On a face it is ひたい; a sum of money or a frame on the wall is がく."
+   }
+  ],
+  "gap": {
+   "passage": "4ea36466efbf8ec0",
+   "start": 4,
+   "end": 5,
+   "answer": "額",
+   "others": [
+    {
+     "form": "顔",
+     "why": null
+    },
+    {
+     "form": "頬",
+     "why": null
+    },
+    {
+     "form": "肩",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1201620",
+  "word": "海苔",
+  "reading": "のり",
+  "accent": 2,
+  "means": "dried seaweed in thin sheets, nori",
+  "hook": "海 (うみ), sea, and 苔 (こけ), moss, are read together as 海苔 (のり). It sticks to your teeth like 糊 (のり), glue.",
+  "passage": "d0f93ebe5613c6ac",
+  "wrong_readings": [
+   "かいそう",
+   "わかめ",
+   "こけ"
+  ],
+  "wrong_meanings": [
+   "fermented soybeans",
+   "pickled plum",
+   "ginger"
+  ],
+  "mixed": [
+   {
+    "word": "昆布",
+    "reading": "こんぶ",
+    "means": "kelp",
+    "apart": "昆布 is thick and goes into the pot for stock; 海苔 is a paper-thin sheet round rice."
+   },
+   {
+    "word": "糊",
+    "reading": "のり",
+    "means": "glue, paste",
+    "apart": "The same sound: you eat 海苔, and stick paper with 糊."
+   }
+  ],
+  "gap": {
+   "passage": "cd55d8146826c3d1",
+   "start": 0,
+   "end": 2,
+   "answer": "海苔",
+   "others": [
+    {
+     "form": "納豆",
+     "why": null
+    },
+    {
+     "form": "梅干し",
+     "why": null
+    },
+    {
+     "form": "生姜",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1580850",
+  "word": "正気",
+  "reading": "しょうき",
+  "accent": null,
+  "means": "sanity, one's right mind",
+  "hook": "正しい (ただしい), right, and 気 (き), mind: in your right mind, 正気 (しょうき).",
+  "passage": "76d607cec9fae584",
+  "wrong_readings": [
+   "しょうじき",
+   "ほんき",
+   "しょき"
+  ],
+  "wrong_meanings": [
+   "honesty",
+   "seriousness, being in earnest",
+   "calm, not minding"
+  ],
+  "mixed": [
+   {
+    "word": "正直",
+    "reading": "しょうじき",
+    "means": "honest",
+    "apart": "正直 people tell the truth; 正気 people are in their right mind."
+   },
+   {
+    "word": "狂気",
+    "reading": "きょうき",
+    "means": "madness",
+    "apart": "Opposites: 狂気 has lost its mind, 正気 has it."
+   }
+  ],
+  "gap": {
+   "passage": "d694b65ac928b2de",
+   "start": 3,
+   "end": 5,
+   "answer": "正気",
+   "others": [
+    {
+     "form": "正直",
+     "why": null
+    },
+    {
+     "form": "本気",
+     "why": null
+    },
+    {
+     "form": "平気",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1000920",
+  "word": "いらっしゃい",
+  "reading": "いらっしゃい",
+  "accent": null,
+  "means": "come, do come (said warmly); welcome",
+  "hook": "いらっしゃいませ, says the shop: welcome, come in. Without ませ it calls a friend or a child: come.",
+  "passage": "7c830caad9502411",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "give me, please give me",
+   "look, do look",
+   "do it, please do it"
+  ],
+  "mixed": [
+   {
+    "word": "いらっしゃる",
+    "reading": "いらっしゃる",
+    "means": "to come, to go, to be (respectful)",
+    "apart": "いらっしゃい asks someone to come; いらっしゃる tells of someone you look up to, who comes, goes or is there."
+   }
+  ],
+  "gap": {
+   "passage": "0467ee366113730d",
+   "start": 2,
+   "end": 8,
+   "answer": "いらっしゃい",
+   "others": [
+    {
+     "form": "ください",
+     "why": null
+    },
+    {
+     "form": "ごらん",
+     "why": null
+    },
+    {
+     "form": "なさい",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1270400",
+  "word": "おいで",
+  "reading": "おいで",
+  "accent": null,
+  "means": "come, do come (to a child or a friend)",
+  "hook": "おいで、おいで, you call to a small child, or to a cat that isn't coming.",
+  "passage": "450df24f6ad1b299",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "look, do look",
+   "give me, please give me",
+   "do it, please do it"
+  ],
+  "mixed": [
+   {
+    "word": "いらっしゃい",
+    "reading": "いらっしゃい",
+    "means": "come, do come; welcome",
+    "apart": "Both ask someone to come. おいで is closer, for a child, a friend or a pet; いらっしゃい also welcomes a guest or a customer."
+   }
+  ],
+  "gap": {
+   "passage": "414de505cf820d23",
+   "start": 4,
+   "end": 7,
+   "answer": "おいで",
+   "others": [
+    {
+     "form": "ごらん",
+     "why": null
+    },
+    {
+     "form": "ください",
+     "why": null
+    },
+    {
+     "form": "なさい",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1245280",
+  "word": "空",
+  "reading": "から",
+  "accent": null,
+  "means": "empty, with nothing in it",
+  "hook": "What does the sky, 空 (そら), have in it? Nothing: 空 (から), empty. カラオケ is an empty orchestra.",
+  "passage": "060b2bec8ba6d6d9",
+  "wrong_readings": [
+   "くうき",
+   "がら",
+   "むな"
+  ],
+  "wrong_meanings": [
+   "full",
+   "transparent",
+   "brand-new"
+  ],
+  "mixed": [
+   {
+    "word": "空",
+    "reading": "そら",
+    "means": "sky",
+    "apart": "Overhead it is そら; a box, a bottle or a purse with nothing in it is から."
+   }
+  ],
+  "gap": {
+   "passage": "94f348e378163b67",
+   "start": 4,
+   "end": 5,
+   "answer": "空",
+   "others": [
+    {
+     "form": "いっぱい",
+     "why": null
+    },
+    {
+     "form": "透明",
+     "why": null
+    },
+    {
+     "form": "新品",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1232970",
+  "word": "漁る",
+  "reading": "あさる",
+  "accent": null,
+  "means": "to rummage through, to dig about for finds",
+  "hook": "Up in the morning, 朝 (あさ), to be first at the flea market: 漁る (あさる), fishing through every box.",
+  "passage": "03962cf679254ed5",
+  "wrong_readings": [
+   "さぐる",
+   "あざる",
+   "つる"
+  ],
+  "wrong_meanings": [
+   "to wreck, to lay waste",
+   "to collect",
+   "to hide something"
+  ],
+  "mixed": [
+   {
+    "word": "探す",
+    "reading": "さがす",
+    "means": "to look for",
+    "apart": "探す looks for a thing you have in mind; 漁る goes through heaps to see what turns up."
+   }
+  ],
+  "gap": null
+ },
+ {
+  "id": "w:1397260",
+  "word": "素振り",
+  "reading": "そぶり",
+  "accent": null,
+  "means": "manner, the air someone puts on",
+  "hook": "手振り (てぶり) is what your hands say, 素振り (そぶり) what all of you lets show. With a bat, 素振り (すぶり) is a practice swing.",
+  "passage": "38624bbd41707d25",
+  "wrong_readings": [
+   "みぶり",
+   "てぶり",
+   "すふり"
+  ],
+  "wrong_meanings": [
+   "way of living",
+   "way of speaking",
+   "clothes, way of dressing"
+  ],
+  "mixed": [
+   {
+    "word": "素振り",
+    "reading": "すぶり",
+    "means": "practice swing",
+    "apart": "With a bat or a sword it is すぶり, a swing at nothing; how somebody acts is そぶり."
+   },
+   {
+    "word": "様子",
+    "reading": "ようす",
+    "means": "state, how things look",
+    "apart": "様子 is how anything looks, a town or a patient; 素振り is only what a person lets show."
+   }
+  ],
+  "gap": {
+   "passage": "e98f0fd457191b1a",
+   "start": 18,
+   "end": 21,
+   "answer": "そぶり",
+   "others": [
+    {
+     "form": "くらし",
+     "why": null
+    },
+    {
+     "form": "話し方",
+     "why": null
+    },
+    {
+     "form": "服装",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1270700",
+  "word": "おめでとう",
+  "reading": "おめでとう",
+  "accent": null,
+  "means": "congratulations",
+  "hook": "めでたい, worth celebrating, turned into a cheer, just as ありがたい, welcome and rare, turned into ありがとう.",
+  "passage": "ff2b30d08daf1729",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "thank you",
+   "good night",
+   "I'm sorry"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "adfdb7dd49ce170d",
+   "start": 4,
+   "end": 9,
+   "answer": "おめでとう",
+   "others": [
+    {
+     "form": "ありがとう",
+     "why": null
+    },
+    {
+     "form": "おやすみ",
+     "why": null
+    },
+    {
+     "form": "ごめんなさい",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1907980",
+  "word": "放っておく",
+  "reading": "ほうっておく",
+  "accent": null,
+  "means": "to leave alone, to let be",
+  "hook": "放送 (ほうそう) sends it out into the air and lets it go; 放っておく (ほうっておく) lets it be. In speech often ほっとく.",
+  "passage": "8bf6df807fa20496",
+  "wrong_readings": [
+   "とっておく",
+   "はらっておく",
+   "ぼうっておく"
+  ],
+  "wrong_meanings": [
+   "to scold",
+   "to spoil, to pamper",
+   "to be apart, to move away"
+  ],
+  "mixed": [
+   {
+    "word": "置く",
+    "reading": "おく",
+    "means": "to put, to place",
+    "apart": "You 置く a thing where you want it; you 放っておく someone or something you do nothing about."
+   },
+   {
+    "word": "放す",
+    "reading": "はなす",
+    "means": "to let go of",
+    "apart": "放す opens your hand, and the bird is free; 放っておく never lifts a hand."
+   }
+  ],
+  "gap": {
+   "passage": "610d4bacc9ac6e2c",
+   "start": 3,
+   "end": 9,
+   "answer": "放っておいて",
+   "others": [
+    {
+     "form": "叱って",
+     "why": null
+    },
+    {
+     "form": "甘やかして",
+     "why": null
+    },
+    {
+     "form": "離れて",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1003620",
+  "word": "ぎゅっと",
+  "reading": "ぎゅっと",
+  "accent": null,
+  "means": "tightly, with a firm squeeze",
+  "hook": "ぎゅっ is a hug that squeezes the air out of you.",
+  "passage": "7f7b7b0c548a6614",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "softly, gently",
+   "quickly",
+   "at last"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "5613bcd5750dbe60",
+   "start": 3,
+   "end": 7,
+   "answer": "ぎゅっと",
+   "others": [
+    {
+     "form": "そっと",
+     "why": null
+    },
+    {
+     "form": "さっと",
+     "why": null
+    },
+    {
+     "form": "やっと",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1126560",
+  "word": "マイ",
+  "reading": "マイ",
+  "accent": 1,
+  "means": "one's own, personal (マイカー: a car of one's own)",
+  "hook": "English my, but for anybody's own: your マイカー is your car, not mine.",
+  "passage": "d4fced97fcb91441",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "shared, joint",
+   "second-hand",
+   "brand-new"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:2860959",
+  "word": "コーン",
+  "reading": "コーン",
+  "accent": 1,
+  "means": "corn",
+  "hook": "Corn, off the cob: on a pizza, in a soup. On the cob it is とうもろこし.",
+  "passage": "f60a682481780dc0",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "beans",
+   "potato",
+   "carrot"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:2735780",
+  "word": "さらっと",
+  "reading": "さらっと",
+  "accent": null,
+  "means": "lightly, without effort or fuss",
+  "hook": "さらさら is dry, silky hair, or a small stream: さらっと, said or done just as lightly.",
+  "passage": "e56021d98ead4c6a",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "softly, in secret",
+   "all along",
+   "properly"
+  ],
+  "mixed": [
+   {
+    "word": "さっと",
+    "reading": "さっと",
+    "means": "quickly",
+    "apart": "さっと is quick, over in a moment; さらっと is light, as if it were nothing."
+   },
+   {
+    "word": "からっと",
+    "reading": "からっと",
+    "means": "crisp and dry",
+    "apart": "からっと is dry, like good tempura or a clear sky; さらっと is light and smooth."
+   }
+  ],
+  "gap": {
+   "passage": "6111d02689d05de8",
+   "start": 0,
+   "end": 4,
+   "answer": "さらっと",
+   "others": [
+    {
+     "form": "そっと",
+     "why": null
+    },
+    {
+     "form": "ずっと",
+     "why": null
+    },
+    {
+     "form": "ちゃんと",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1373130",
+  "word": "数多",
+  "reading": "あまた",
+  "accent": 1,
+  "means": "a great many, a multitude",
+  "hook": "余る (あまる), to be left over: so many that there are some to spare, 数多 (あまた). Stiff: in speech たくさん.",
+  "passage": "3cfc7ebc78592d31",
+  "wrong_readings": [
+   "たすう",
+   "あまだ",
+   "たしょう"
+  ],
+  "wrong_meanings": [
+   "a small number",
+   "the latest",
+   "shared, in common"
+  ],
+  "mixed": [
+   {
+    "word": "数多い",
+    "reading": "かずおおい",
+    "means": "many, numerous",
+    "apart": "数多い ends in い and goes straight before a noun; 数多 (あまた) needs の: 数多の国 (あまたのくに)."
+   }
+  ],
+  "gap": {
+   "passage": "18c4d8cdd653a03b",
+   "start": 10,
+   "end": 12,
+   "answer": "数多",
+   "others": [
+    {
+     "form": "少数",
+     "why": null
+    },
+    {
+     "form": "最新",
+     "why": null
+    },
+    {
+     "form": "共通",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1269140",
+  "word": "くれぐれも",
+  "reading": "くれぐれも",
+  "accent": null,
+  "means": "earnestly, I do ask you (with a wish, thanks or a warning)",
+  "hook": "くれ, くれ: do it for me, do! I ask you twice over. くれぐれもよろしく sends your very best regards.",
+  "passage": "faf6d2a1af585059",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "as far as possible",
+   "for now, first of all",
+   "just in case"
+  ],
+  "mixed": [
+   {
+    "word": "なるべく",
+    "reading": "なるべく",
+    "means": "as far as possible",
+    "apart": "なるべく leaves you room, as far as you can; くれぐれも leaves none, I really ask you."
+   }
+  ],
+  "gap": {
+   "passage": "fac8ae0ff7f61249",
+   "start": 0,
+   "end": 5,
+   "answer": "くれぐれも",
+   "others": [
+    {
+     "form": "なるべく",
+     "why": null
+    },
+    {
+     "form": "とりあえず",
+     "why": null
+    },
+    {
+     "form": "一応",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1010590",
+  "word": "ひび",
+  "reading": "ひび",
+  "accent": 2,
+  "means": "crack (in a cup, a wall, a bone)",
+  "hook": "Day by day, 日々 (ひび), the crack in the cup grows: ひび.",
+  "passage": "81547d0462f32c9b",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "hole",
+   "wrinkle",
+   "stain"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1393430",
+  "word": "前世",
+  "reading": "ぜんせ",
+  "accent": null,
+  "means": "past life, one's life before this one",
+  "hook": "前 (まえ), before, and 世 (よ), world: the one you lived in before this, 前世 (ぜんせ).",
+  "passage": "57836a4eb67918b3",
+  "wrong_readings": [
+   "ぜんよ",
+   "まえよ",
+   "せんせ"
+  ],
+  "wrong_meanings": [
+   "the next life",
+   "ancestor",
+   "fate"
+  ],
+  "mixed": [
+   {
+    "word": "来世",
+    "reading": "らいせ",
+    "means": "the next life",
+    "apart": "前 is before, 来 is to come: 前世 is behind you, 来世 ahead."
+   }
+  ],
+  "gap": {
+   "passage": "2da78950d027b768",
+   "start": 0,
+   "end": 2,
+   "answer": "前世",
+   "others": [
+    {
+     "form": "来世",
+     "why": null
+    },
+    {
+     "form": "先祖",
+     "why": null
+    },
+    {
+     "form": "運命",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2249100",
+  "word": "エコ",
+  "reading": "エコ",
+  "accent": 1,
+  "means": "kind to the environment, eco-friendly",
+  "hook": "The eco of ecology: an エコバッグ is the bag you bring to the shop yourself.",
+  "passage": "5580fc6a729b2113",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "convenient, handy",
+   "safe",
+   "fresh"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1011080",
+  "word": "ふわっと",
+  "reading": "ふわっと",
+  "accent": null,
+  "means": "softly, lightly, as if floating",
+  "hook": "ふわふわ is a cloud, or a fresh pancake; ふわっと is one soft puff of it.",
+  "passage": "f530e1b58c96e897",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "gradually",
+   "a little",
+   "at once"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "b9db72611c08d2c9",
+   "start": 4,
+   "end": 9,
+   "answer": "ふわーっと",
+   "others": [
+    {
+     "form": "だんだん",
+     "why": null
+    },
+    {
+     "form": "ちょっと",
+     "why": null
+    },
+    {
+     "form": "すぐに",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2653620",
+  "word": "がち",
+  "reading": "がち",
+  "accent": null,
+  "means": "serious, for real (slang)",
+  "hook": "ガチンコ is a sumo bout fought in earnest: ガチ, for real. Slang, and not the がち of 忘れがち (わすれがち), apt to forget.",
+  "passage": "e00ee7f79d3a1d12",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "good at it, skilled",
+   "fond of it",
+   "free, with time to spare"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "1bf0e0ca2d7883ac",
+   "start": 4,
+   "end": 6,
+   "answer": "ガチ",
+   "others": [
+    {
+     "form": "上手",
+     "why": null
+    },
+    {
+     "form": "好き",
+     "why": null
+    },
+    {
+     "form": "ヒマ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1575850",
+  "word": "闇夜",
+  "reading": "やみよ",
+  "accent": null,
+  "means": "dark night, night with no moon",
+  "hook": "月夜 (つきよ) is a night with a moon; take it away and only 闇 (やみ), darkness, is left: 闇夜 (やみよ).",
+  "passage": "201bac086462fd50",
+  "wrong_readings": [
+   "つきよ",
+   "やみや",
+   "こんや"
+  ],
+  "wrong_meanings": [
+   "moonlit night",
+   "the middle of the night",
+   "dusk"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1308300",
+  "word": "市場",
+  "reading": "いちば",
+  "accent": null,
+  "means": "market, marketplace with stalls",
+  "hook": "市場 (いちば) has stalls you can walk round. The market that rises and falls in the news is 市場 (しじょう).",
+  "passage": "cdd36ff7c3378641",
+  "wrong_readings": [
+   "ひろば",
+   "うりば",
+   "しちば"
+  ],
+  "wrong_meanings": [
+   "town square",
+   "factory",
+   "city hall"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "961c3776e6468b4b",
+   "start": 9,
+   "end": 11,
+   "answer": "市場",
+   "others": [
+    {
+     "form": "広場",
+     "why": null
+    },
+    {
+     "form": "工場",
+     "why": null
+    },
+    {
+     "form": "市役所",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1006130",
+  "word": "スカッと",
+  "reading": "スカッと",
+  "accent": null,
+  "means": "refreshingly, with everything blown clear",
+  "hook": "The bat meets the ball and it's out of the park: スカッと, and all that weighed on you flies off with it.",
+  "passage": "71ae924c01b87c13",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "with surprise",
+   "with a pounding heart",
+   "limply, worn out"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "aa8465f52a20c0dd",
+   "start": 17,
+   "end": 21,
+   "answer": "スカッと",
+   "others": [
+    {
+     "form": "ビックリ",
+     "why": null
+    },
+    {
+     "form": "ドキドキ",
+     "why": null
+    },
+    {
+     "form": "ぐったり",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1003480",
+  "word": "キュッと",
+  "reading": "キュッと",
+  "accent": null,
+  "means": "with a quick tight squeeze",
+  "hook": "A smaller, quicker ぎゅっと: just before the exam your stomach goes きゅっと.",
+  "passage": "8c487a10202318a6",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "softly, gently",
+   "lightly, as if floating",
+   "roughly, in outline"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1577830",
+  "word": "戯言",
+  "reading": "たわごと",
+  "accent": null,
+  "means": "nonsense, silly talk",
+  "hook": "寝言 (ねごと) is talk in your sleep; 戯言 (たわごと) makes no more sense, and you are awake. A harsh word.",
+  "passage": "2b85d9c35b52f124",
+  "wrong_readings": [
+   "ねごと",
+   "ひとりごと",
+   "だわごと"
+  ],
+  "wrong_meanings": [
+   "selfishness",
+   "excuse",
+   "complaint"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "160cc1ae454ca47a",
+   "start": 5,
+   "end": 9,
+   "answer": "たわごと",
+   "others": [
+    {
+     "form": "わがまま",
+     "why": null
+    },
+    {
+     "form": "いいわけ",
+     "why": null
+    },
+    {
+     "form": "文句",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2443200",
+  "word": "性",
+  "reading": "しょう",
+  "accent": null,
+  "means": "one's nature (mostly in 性に合う, to suit one)",
+  "hook": "相性 (あいしょう) is how well two natures match; what suits yours is 性に合う (しょうにあう). Read 性 (せい), it is sex or gender.",
+  "passage": "da2600c223a56a6d",
+  "wrong_readings": [
+   "じょう",
+   "くせ",
+   "しょ"
+  ],
+  "wrong_meanings": [
+   "one's taste, hobby",
+   "one's position",
+   "one's purpose"
+  ],
+  "mixed": [
+   {
+    "word": "性",
+    "reading": "せい",
+    "means": "sex, gender",
+    "apart": "せい is male or female; しょう is what you are like, and nearly always stands in 性に合う (しょうにあう), to suit one."
+   },
+   {
+    "word": "気",
+    "reading": "き",
+    "means": "mind, mood",
+    "apart": "Two people who get on: 気が合う (きがあう). A job or a town that suits you: 性に合う (しょうにあう)."
+   }
+  ],
+  "gap": {
+   "passage": "a211f48119fb5099",
+   "start": 12,
+   "end": 13,
+   "answer": "性",
+   "others": [
+    {
+     "form": "趣味",
+     "why": null
+    },
+    {
+     "form": "立場",
+     "why": null
+    },
+    {
+     "form": "目的",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2258790",
+  "word": "パリッと",
+  "reading": "パリッと",
+  "accent": null,
+  "means": "crisp, with a crackle",
+  "hook": "One bite of fresh 海苔 (のり): パリッと. A new shirt or a good suit can be パリッと too.",
+  "passage": "9bcb7ce026cd7fd4",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "chewy, springy",
+   "fluffy",
+   "light, not greasy"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "09da22037def3418",
+   "start": 11,
+   "end": 15,
+   "answer": "パリッと",
+   "others": [
+    {
+     "form": "モチモチ",
+     "why": null
+    },
+    {
+     "form": "フワフワ",
+     "why": null
+    },
+    {
+     "form": "あっさり",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2210760",
+  "word": "ちょびっと",
+  "reading": "ちょびっと",
+  "accent": null,
+  "means": "a little bit (playful, casual)",
+  "hook": "ちょっと, only smaller and cuter. A ちょびひげ is a tiny moustache.",
+  "passage": "7894db05ab3bfae6",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "all along",
+   "terribly, very",
+   "quite, considerably"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1290590",
+  "word": "紺",
+  "reading": "こん",
+  "accent": 1,
+  "means": "navy blue",
+  "hook": "こんばんは, good evening: the sky has just gone 紺 (こん).",
+  "passage": "13d91f71d21f9ca4",
+  "wrong_readings": [
+   "かん",
+   "あい",
+   "べに"
+  ],
+  "wrong_meanings": [
+   "black",
+   "green",
+   "purple"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "61d3a69e9d4b6ae2",
+   "start": 5,
+   "end": 6,
+   "answer": "紺",
+   "others": [
+    {
+     "form": "黒",
+     "why": null
+    },
+    {
+     "form": "緑",
+     "why": null
+    },
+    {
+     "form": "紫",
+     "why": null
+    }
+   ]
+  }
+ }
+]

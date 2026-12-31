@@ -1,0 +1,285 @@
+{
+ "kanji": {},
+ "words": [
+  {
+   "word": "おいで",
+   "hook": "おいで、おいで, you call to a small child, or to a cat that isn't coming.",
+   "means": "come, do come (to a child or a friend)",
+   "shown": 1,
+   "asked": 7,
+   "mixed": [
+    {
+     "word": "いらっしゃい",
+     "reading": "いらっしゃい",
+     "means": "come, do come; welcome",
+     "apart": "Both ask someone to come. おいで is closer, for a child, a friend or a pet; いらっしゃい also welcomes a guest or a customer."
+    }
+   ],
+   "wrong": [
+    "ごらん",
+    "ください",
+    "なさい"
+   ],
+   "wrong_means": {
+    "ください": "give me, please give me",
+    "ごらん": "look, do look",
+    "なさい": "do it, please do it"
+   }
+  },
+  {
+   "word": "空",
+   "hook": "What does the sky, 空 (そら), have in it? Nothing: 空 (から), empty. カラオケ is an empty orchestra.",
+   "means": "empty, with nothing in it",
+   "shown": 5,
+   "asked": 7,
+   "mixed": [
+    {
+     "word": "空",
+     "reading": "そら",
+     "means": "sky",
+     "apart": "Overhead it is そら; a box, a bottle or a purse with nothing in it is から."
+    }
+   ],
+   "wrong": [
+    "いっぱい",
+    "透明",
+    "新品"
+   ],
+   "wrong_means": {
+    "いっぱい": "full",
+    "透明": "transparent",
+    "新品": "brand-new"
+   },
+   "wrong_readings": [
+    "くうき",
+    "がら",
+    "むな"
+   ]
+  },
+  {
+   "word": "漁る",
+   "hook": "Up in the morning, 朝 (あさ), to be first at the flea market: 漁る (あさる), fishing through every box.",
+   "means": "to rummage through, to dig about for finds",
+   "shown": 2,
+   "asked": null,
+   "mixed": [
+    {
+     "word": "探す",
+     "reading": "さがす",
+     "means": "to look for",
+     "apart": "探す looks for a thing you have in mind; 漁る goes through heaps to see what turns up."
+    }
+   ],
+   "wrong": [
+    "荒らす",
+    "集める",
+    "隠す"
+   ],
+   "wrong_means": {
+    "荒らす": "to wreck, to lay waste",
+    "集める": "to collect",
+    "隠す": "to hide something"
+   },
+   "wrong_readings": [
+    "さぐる",
+    "あざる",
+    "つる"
+   ]
+  },
+  {
+   "word": "素振り",
+   "hook": "手振り (てぶり) is what your hands say, 素振り (そぶり) what all of you lets show. With a bat, 素振り (すぶり) is a practice swing.",
+   "means": "manner, the air someone puts on",
+   "shown": 3,
+   "asked": 1,
+   "mixed": [
+    {
+     "word": "素振り",
+     "reading": "すぶり",
+     "means": "practice swing",
+     "apart": "With a bat or a sword it is すぶり, a swing at nothing; how somebody acts is そぶり."
+    },
+    {
+     "word": "様子",
+     "reading": "ようす",
+     "means": "state, how things look",
+     "apart": "様子 is how anything looks, a town or a patient; 素振り is only what a person lets show."
+    }
+   ],
+   "wrong": [
+    "暮らし",
+    "話し方",
+    "服装"
+   ],
+   "answer": "そぶり",
+   "forms": [
+    "くらし",
+    "話し方",
+    "服装"
+   ],
+   "wrong_means": {
+    "暮らし": "way of living",
+    "話し方": "way of speaking",
+    "服装": "clothes, way of dressing"
+   },
+   "wrong_readings": [
+    "みぶり",
+    "てぶり",
+    "すふり"
+   ]
+  },
+  {
+   "word": "おめでとう",
+   "hook": "めでたい, worth celebrating, turned into a cheer, just as ありがたい, welcome and rare, turned into ありがとう.",
+   "means": "congratulations",
+   "shown": 3,
+   "asked": 2,
+   "wrong": [
+    "ありがとう",
+    "おやすみ",
+    "ごめんなさい"
+   ],
+   "wrong_means": {
+    "ありがとう": "thank you",
+    "おやすみ": "good night",
+    "ごめんなさい": "I'm sorry"
+   }
+  },
+  {
+   "word": "放っておく",
+   "hook": "放送 (ほうそう) sends it out into the air and lets it go; 放っておく (ほうっておく) lets it be. In speech often ほっとく.",
+   "means": "to leave alone, to let be",
+   "shown": 5,
+   "asked": 7,
+   "mixed": [
+    {
+     "word": "置く",
+     "reading": "おく",
+     "means": "to put, to place",
+     "apart": "You 置く a thing where you want it; you 放っておく someone or something you do nothing about."
+    },
+    {
+     "word": "放す",
+     "reading": "はなす",
+     "means": "to let go of",
+     "apart": "放す opens your hand, and the bird is free; 放っておく never lifts a hand."
+    }
+   ],
+   "wrong": [
+    "叱る",
+    "甘やかす",
+    "離れる"
+   ],
+   "answer": "放っておいて",
+   "forms": [
+    "叱って",
+    "甘やかして",
+    "離れて"
+   ],
+   "wrong_means": {
+    "叱る": "to scold",
+    "甘やかす": "to spoil, to pamper",
+    "離れる": "to be apart, to move away"
+   },
+   "wrong_readings": [
+    "とっておく",
+    "はらっておく",
+    "ぼうっておく"
+   ]
+  },
+  {
+   "word": "ぎゅっと",
+   "hook": "ぎゅっ is a hug that squeezes the air out of you.",
+   "means": "tightly, with a firm squeeze",
+   "shown": 2,
+   "asked": 1,
+   "wrong": [
+    "そっと",
+    "さっと",
+    "やっと"
+   ],
+   "answer": "ぎゅっと",
+   "forms": [
+    "そっと",
+    "さっと",
+    "やっと"
+   ],
+   "wrong_means": {
+    "そっと": "softly, gently",
+    "さっと": "quickly",
+    "やっと": "at last"
+   }
+  },
+  {
+   "word": "マイ",
+   "hook": "English my, but for anybody's own: your マイカー is your car, not mine.",
+   "means": "one's own, personal (マイカー: a car of one's own)",
+   "shown": 4,
+   "asked": null,
+   "wrong": [
+    "共同",
+    "中古",
+    "新品"
+   ],
+   "wrong_means": {
+    "共同": "shared, joint",
+    "中古": "second-hand",
+    "新品": "brand-new"
+   }
+  },
+  {
+   "word": "コーン",
+   "hook": "Corn, off the cob: on a pizza, in a soup. On the cob it is とうもろこし.",
+   "means": "corn",
+   "shown": 2,
+   "asked": null,
+   "wrong": [
+    "豆",
+    "じゃがいも",
+    "にんじん"
+   ],
+   "wrong_means": {
+    "豆": "beans",
+    "じゃがいも": "potato",
+    "にんじん": "carrot"
+   }
+  },
+  {
+   "word": "さらっと",
+   "hook": "さらさら is dry, silky hair, or a small stream: さらっと, said or done just as lightly.",
+   "means": "lightly, without effort or fuss",
+   "shown": 6,
+   "asked": 3,
+   "mixed": [
+    {
+     "word": "さっと",
+     "reading": "さっと",
+     "means": "quickly",
+     "apart": "さっと is quick, over in a moment; さらっと is light, as if it were nothing."
+    },
+    {
+     "word": "からっと",
+     "reading": "からっと",
+     "means": "crisp and dry",
+     "apart": "からっと is dry, like good tempura or a clear sky; さらっと is light and smooth."
+    }
+   ],
+   "wrong": [
+    "そっと",
+    "ずっと",
+    "ちゃんと"
+   ],
+   "answer": "さらっと",
+   "forms": [
+    "そっと",
+    "ずっと",
+    "ちゃんと"
+   ],
+   "wrong_means": {
+    "そっと": "softly, in secret",
+    "ずっと": "all along",
+    "ちゃんと": "properly"
+   }
+  }
+ ]
+}

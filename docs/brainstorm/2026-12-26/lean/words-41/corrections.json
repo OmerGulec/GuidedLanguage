@@ -1,0 +1,5 @@
+{"kanji": {}, "words": [
+{"word": "瞬く", "fault": "a written word beside まばたきする for the eyes, and the page doesn't say so", "hook": "また, また: the star is gone, and there it is again: またたく. A written word: of eyes, in speech まばたきする."},
+{"word": "家", "fault": "織田組 could stand too: a yakuza 組 is a 'family' in English", "wrong": ["軍", "隊", "派"], "wrong_means": {"軍": "army, the troops of", "隊": "unit, squad", "派": "faction, the supporters of"}},
+{"word": "主", "left_out": "Its sentences hold it only inside 主として and 主たる."}
+]}
