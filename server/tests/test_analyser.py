@@ -428,3 +428,10 @@ def test_a_laugh_behind_a_message_is_not_the_noun(analyser: Analyser) -> None:
     lexicon = Lexicon([laugh, lol], READINGS)
     assert links(analyser, lexicon, "そうなんだ笑")["笑"].item == word(lol).id
     assert links(analyser, lexicon, "笑をこらえる。")["笑"].item == word(laugh).id
+
+
+def test_a_linked_word_is_spelled_as_the_dictionary_has_it(analyser: Analyser) -> None:
+    father, long_ago = named(1, "父", "とう"), named(2, "疾うに", "とうに", "adv")
+    token = next(t for t in analyser.tokens("とうに過ぎた。") if t.surface == "とう")
+    lexicon = Lexicon([father, long_ago], READINGS, {(token.lemma, token.reading): 2})
+    assert lexicon.link(token, lexicon.entry(token)).spelling == "とうに"

@@ -428,7 +428,7 @@ class Lexicon:
             written = next(
                 (r for r in entry.readings if hiragana(r) == hiragana(token.surface)), None
             )
-            spelling = heard or written or token.base
+            spelling = heard or written or entry.readings[0]
         else:
             spelling = token.base if token.base in entry.spellings else token.lemma
         return Link(word(entry).id, spelling, phonetic)
