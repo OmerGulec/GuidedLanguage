@@ -1,0 +1,843 @@
+{
+ "beginner": {
+  "lines": 104,
+  "missing": [
+   "トム",
+   "たなかさん",
+   "わたしはがくせいです"
+  ],
+  "again": 0,
+  "sure": 90,
+  "doubtful": [
+   [
+    "き",
+    [
+     [
+      "気",
+      "き",
+      "feeling, mind"
+     ],
+     [
+      "木",
+      "き",
+      "tree, wood"
+     ]
+    ]
+   ],
+   [
+    "はな",
+    [
+     [
+      "花",
+      "はな",
+      "flower, blossom"
+     ],
+     [
+      "鼻",
+      "はな",
+      "nose"
+     ]
+    ]
+   ],
+   [
+    "かわ",
+    [
+     [
+      "川",
+      "かわ",
+      "river, stream"
+     ],
+     [
+      "皮",
+      "かわ",
+      "skin, hide"
+     ]
+    ]
+   ],
+   [
+    "ひ",
+    [
+     [
+      "日",
+      "ひ",
+      "day, sun"
+     ],
+     [
+      "火",
+      "ひ",
+      "fire, flame"
+     ]
+    ]
+   ],
+   [
+    "つき",
+    [
+     [
+      "月",
+      "つき",
+      "moon, month"
+     ],
+     [
+      "付き",
+      "つき",
+      "with, including (after a noun)"
+     ]
+    ]
+   ],
+   [
+    "よる",
+    [
+     [
+      "夜",
+      "よる",
+      "night, evening"
+     ],
+     [
+      "依る",
+      "よる",
+      "to depend on (によって)"
+     ],
+     [
+      "寄る",
+      "よる",
+      "to come closer; to drop by"
+     ]
+    ]
+   ],
+   [
+    "きのう",
+    [
+     [
+      "昨日",
+      "きのう",
+      "yesterday"
+     ],
+     [
+      "機能",
+      "きのう",
+      "function, facility"
+     ]
+    ]
+   ],
+   [
+    "かえる",
+    [
+     [
+      "帰る",
+      "かえる",
+      "to return, to come home"
+     ],
+     [
+      "変える",
+      "かえる",
+      "to change something, alter, convert"
+     ],
+     [
+      "返る",
+      "かえる",
+      "to come back (of a thing)"
+     ]
+    ]
+   ],
+   [
+    "かく",
+    [
+     [
+      "書く",
+      "かく",
+      "to write"
+     ],
+     [
+      "掻く",
+      "かく",
+      "to scratch, to sweat (汗をかく)"
+     ]
+    ]
+   ],
+   [
+    "かう",
+    [
+     [
+      "買う",
+      "かう",
+      "to buy, to purchase"
+     ],
+     [
+      "飼う",
+      "かう",
+      "to keep a pet, to have an animal"
+     ]
+    ]
+   ],
+   [
+    "はし",
+    [
+     [
+      "橋",
+      "はし",
+      "bridge"
+     ],
+     [
+      "端",
+      "はし",
+      "end; edge"
+     ],
+     [
+      "箸",
+      "はし",
+      "chopsticks"
+     ]
+    ]
+   ]
+  ]
+ },
+ "textbook": {
+  "lines": 1255,
+  "missing": [],
+  "again": 30,
+  "sure": 1208,
+  "doubtful": [
+   [
+    "日",
+    [
+     [
+      "日",
+      "ひ",
+      "day, sun"
+     ],
+     [
+      "日",
+      "にち",
+      "day (after a number)"
+     ]
+    ]
+   ],
+   [
+    "人",
+    [
+     [
+      "人",
+      "ひと",
+      "person, people"
+     ],
+     [
+      "人",
+      "にん",
+      "counter for people"
+     ]
+    ]
+   ],
+   [
+    "年",
+    [
+     [
+      "年",
+      "ねん",
+      "year"
+     ],
+     [
+      "年",
+      "とし",
+      "year, age"
+     ]
+    ]
+   ],
+   [
+    "時",
+    [
+     [
+      "時",
+      "じ",
+      "o'clock"
+     ],
+     [
+      "時",
+      "とき",
+      "when, time"
+     ]
+    ]
+   ],
+   [
+    "中",
+    [
+     [
+      "中",
+      "なか",
+      "inside, among"
+     ],
+     [
+      "中",
+      "ちゅう",
+      "during, while, medium"
+     ]
+    ]
+   ],
+   [
+    "先",
+    [
+     [
+      "先",
+      "さき",
+      "ahead, first, before"
+     ],
+     [
+      "先",
+      "さっき",
+      "a short while ago"
+     ]
+    ]
+   ],
+   [
+    "分",
+    [
+     [
+      "分",
+      "ぶん",
+      "part, share, amount"
+     ],
+     [
+      "分",
+      "ふん",
+      "minute (unit of time)"
+     ]
+    ]
+   ],
+   [
+    "後",
+    [
+     [
+      "後",
+      "あと",
+      "after, later, the rest"
+     ],
+     [
+      "後",
+      "ご",
+      "after"
+     ]
+    ]
+   ],
+   [
+    "側",
+    [
+     [
+      "側",
+      "がわ",
+      "side, part"
+     ],
+     [
+      "側",
+      "そば",
+      "beside, near"
+     ]
+    ]
+   ],
+   [
+    "方",
+    [
+     [
+      "方",
+      "ほう",
+      "direction, side, the one (of two)"
+     ],
+     [
+      "方",
+      "かた",
+      "person (polite)"
+     ]
+    ]
+   ],
+   [
+    "下",
+    [
+     [
+      "下",
+      "した",
+      "under, below, down"
+     ],
+     [
+      "下",
+      "もと",
+      "under (someone's guidance, the law)"
+     ]
+    ]
+   ],
+   [
+    "何",
+    [
+     [
+      "何",
+      "なに",
+      "what"
+     ],
+     [
+      "何",
+      "なん",
+      "what, how many"
+     ]
+    ]
+   ],
+   [
+    "風",
+    [
+     [
+      "風",
+      "かぜ",
+      "wind, breeze"
+     ],
+     [
+      "風",
+      "ふう",
+      "style, way, -style"
+     ]
+    ]
+   ],
+   [
+    "うん",
+    [
+     [
+      "うん",
+      "",
+      "yes, yeah"
+     ],
+     [
+      "運",
+      "うん",
+      "fortune, luck"
+     ]
+    ]
+   ],
+   [
+    "彼",
+    [
+     [
+      "彼",
+      "かれ",
+      "he, him"
+     ],
+     [
+      "彼",
+      "あれ",
+      "that, that thing"
+     ]
+    ]
+   ],
+   [
+    "君",
+    [
+     [
+      "君",
+      "きみ",
+      "you"
+     ],
+     [
+      "君",
+      "くん",
+      "ending for the name of a boy or a younger man"
+     ]
+    ]
+   ],
+   [
+    "止める",
+    [
+     [
+      "止める",
+      "やめる",
+      "to stop, quit, to give up on"
+     ],
+     [
+      "止める",
+      "とめる",
+      "to stop, to park"
+     ]
+    ]
+   ]
+  ]
+ },
+ "long": {
+  "lines": 4787,
+  "missing": [
+   "お元気で",
+   "しいんと"
+  ],
+  "again": 200,
+  "sure": 4560,
+  "doubtful": [
+   [
+    "日",
+    [
+     [
+      "日",
+      "ひ",
+      "day, sun"
+     ],
+     [
+      "日",
+      "にち",
+      "day (after a number)"
+     ]
+    ]
+   ],
+   [
+    "人",
+    [
+     [
+      "人",
+      "ひと",
+      "person, people"
+     ],
+     [
+      "人",
+      "にん",
+      "counter for people"
+     ]
+    ]
+   ],
+   [
+    "年",
+    [
+     [
+      "年",
+      "ねん",
+      "year"
+     ],
+     [
+      "年",
+      "とし",
+      "year, age"
+     ]
+    ]
+   ],
+   [
+    "時",
+    [
+     [
+      "時",
+      "じ",
+      "o'clock"
+     ],
+     [
+      "時",
+      "とき",
+      "when, time"
+     ]
+    ]
+   ],
+   [
+    "中",
+    [
+     [
+      "中",
+      "なか",
+      "inside, among"
+     ],
+     [
+      "中",
+      "ちゅう",
+      "during, while, medium"
+     ]
+    ]
+   ],
+   [
+    "先",
+    [
+     [
+      "先",
+      "さき",
+      "ahead, first, before"
+     ],
+     [
+      "先",
+      "さっき",
+      "a short while ago"
+     ]
+    ]
+   ],
+   [
+    "分",
+    [
+     [
+      "分",
+      "ぶん",
+      "part, share, amount"
+     ],
+     [
+      "分",
+      "ふん",
+      "minute (unit of time)"
+     ]
+    ]
+   ],
+   [
+    "後",
+    [
+     [
+      "後",
+      "あと",
+      "after, later, the rest"
+     ],
+     [
+      "後",
+      "ご",
+      "after"
+     ]
+    ]
+   ],
+   [
+    "側",
+    [
+     [
+      "側",
+      "がわ",
+      "side, part"
+     ],
+     [
+      "側",
+      "そば",
+      "beside, near"
+     ]
+    ]
+   ],
+   [
+    "方",
+    [
+     [
+      "方",
+      "ほう",
+      "direction, side, the one (of two)"
+     ],
+     [
+      "方",
+      "かた",
+      "person (polite)"
+     ]
+    ]
+   ],
+   [
+    "下",
+    [
+     [
+      "下",
+      "した",
+      "under, below, down"
+     ],
+     [
+      "下",
+      "もと",
+      "under (someone's guidance, the law)"
+     ]
+    ]
+   ],
+   [
+    "何",
+    [
+     [
+      "何",
+      "なに",
+      "what"
+     ],
+     [
+      "何",
+      "なん",
+      "what, how many"
+     ]
+    ]
+   ],
+   [
+    "風",
+    [
+     [
+      "風",
+      "かぜ",
+      "wind, breeze"
+     ],
+     [
+      "風",
+      "ふう",
+      "style, way, -style"
+     ]
+    ]
+   ],
+   [
+    "うん",
+    [
+     [
+      "うん",
+      "",
+      "yes, yeah"
+     ],
+     [
+      "運",
+      "うん",
+      "fortune, luck"
+     ]
+    ]
+   ],
+   [
+    "彼",
+    [
+     [
+      "彼",
+      "かれ",
+      "he, him"
+     ],
+     [
+      "彼",
+      "あれ",
+      "that, that thing"
+     ]
+    ]
+   ],
+   [
+    "君",
+    [
+     [
+      "君",
+      "きみ",
+      "you"
+     ],
+     [
+      "君",
+      "くん",
+      "ending for the name of a boy or a younger man"
+     ]
+    ]
+   ],
+   [
+    "止める",
+    [
+     [
+      "止める",
+      "やめる",
+      "to stop, quit, to give up on"
+     ],
+     [
+      "止める",
+      "とめる",
+      "to stop, to park"
+     ]
+    ]
+   ],
+   [
+    "数",
+    [
+     [
+      "数",
+      "かず",
+      "number, how many there are"
+     ],
+     [
+      "数",
+      "すう",
+      "several (before a noun); number of (after one)"
+     ]
+    ]
+   ],
+   [
+    "品",
+    [
+     [
+      "品",
+      "ひん",
+      "goods; article (ending a word)"
+     ],
+     [
+      "品",
+      "しな",
+      "goods, an article, an item"
+     ]
+    ]
+   ],
+   [
+    "末",
+    [
+     [
+      "末",
+      "まつ",
+      "the end (of)"
+     ],
+     [
+      "末",
+      "すえ",
+      "end"
+     ]
+    ]
+   ],
+   [
+    "そうそう",
+    [
+     [
+      "葬送",
+      "そうそう",
+      "hardly ever, not that often (with ない)"
+     ],
+     [
+      "早々",
+      "そうそう",
+      "right after; early in"
+     ]
+    ]
+   ],
+   [
+    "月",
+    [
+     [
+      "月",
+      "がつ",
+      "month (of the year)"
+     ],
+     [
+      "月",
+      "つき",
+      "moon, month"
+     ]
+    ]
+   ],
+   [
+    "吐く",
+    [
+     [
+      "吐く",
+      "はく",
+      "to throw up, to breathe out"
+     ],
+     [
+      "吐く",
+      "つく",
+      "to tell a lie; to let out a sigh"
+     ]
+    ]
+   ],
+   [
+    "羽",
+    [
+     [
+      "羽",
+      "はね",
+      "feather; wing"
+     ],
+     [
+      "羽",
+      "わ",
+      "counter for birds or rabbits"
+     ]
+    ]
+   ],
+   [
+    "正面",
+    [
+     [
+      "正面",
+      "しょうめん",
+      "front, the side facing you"
+     ],
+     [
+      "正面",
+      "まとも",
+      "decent; proper"
+     ]
+    ]
+   ]
+  ]
+ }
+}
