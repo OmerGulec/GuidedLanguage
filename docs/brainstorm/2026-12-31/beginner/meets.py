@@ -11,7 +11,7 @@ from core.cards import GAP, RECOGNIZE, Card
 from core.days import next_boundary
 from core.pack import Column
 from core.passages import examples
-from core.plan import plan
+from core.plan import plan, readable_gaps
 from core.unknowns import unknowns
 from core.values import values
 
@@ -44,8 +44,9 @@ def main():
         by = next_boundary(now, w.settings)
         value = values(learner.state, pack, spellings, w.settings, by, "reading").counted
         unknown = unknowns(value, pack)
+        readable = readable_gaps(unknown, pack, w.ranking.gaps)
         today = plan(
-            learner.state, pack, w.ranking, "reader", learner.learner.situation, w.settings, now
+            learner.state, pack, w.ranking, "reader", learner.learner.situation, w.settings, now, readable
         )
         for card in (Card.parse(offer) for offer in today.new if offer not in pack.grammar):
             item = card.items[0]

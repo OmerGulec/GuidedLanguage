@@ -11,7 +11,7 @@ from core.cards import Card
 from core.days import next_boundary
 from core.pack import Column
 from core.passages import card_passages
-from core.plan import plan
+from core.plan import plan, readable_gaps
 from core.unknowns import unknowns
 from core.values import values
 
@@ -25,8 +25,9 @@ def main():
     for day in range(1, int(sys.argv[1]) + 1):
         now = learner._study_time()
         by = next_boundary(now, w.settings)
+        readable = ranking.gaps.keys()
         today = plan(
-            learner.state, pack, ranking, "reader", learner.learner.situation, w.settings, now
+            learner.state, pack, ranking, "reader", learner.learner.situation, w.settings, now, readable
         )
         cards = [offer for offer in today.new if offer not in pack.grammar]
         cards = [offer for offer in cards if Card.parse(offer).items[0] in pack.grammar]

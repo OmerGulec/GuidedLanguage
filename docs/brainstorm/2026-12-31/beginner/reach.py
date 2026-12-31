@@ -8,6 +8,8 @@ from collections import Counter
 from common import OUT, world
 from lists import items
 
+from core.candidates import ranked
+
 PLACES = (1000, 2000, 3000, 5000, 6500, 8000, 10000)
 
 
@@ -21,7 +23,8 @@ def main():
     print("grammar", Counter(g.kind for g in grammar.values()))
     print("never a step for want of a sentence:", [i for i in never if grammar[i].kind != "system"])
 
-    words = [i for i in ranking.order if i not in grammar and i in ranking.teachable]
+    common = ranked(ranking.frequency, grammar.keys())
+    words = [i for i in common if i in ranking.teachable]
     place = {item: n for n, item in enumerate(words, 1)}
     paged = {item: n for n, item in enumerate((i for i in words if i in pages), 1)}
     print(len(words), "words can be taught,", len(paged), "of them with a page")
@@ -33,7 +36,7 @@ def main():
         print(level, len(rows), dict(Counter(kind for *_, kind in rows)))
         print("  with a page", sum(item in pages for _, item in listed), "of", len(listed))
         print("  cannot be taught:", [word for word, item in listed if item not in place])
-        for name, order in (("today's order", place), ("pages first", paged)):
+        for name, order in (("by how common", place), ("pages first", paged)):
             share = [sum(order.get(i, 10**6) <= n for _, i in listed) / len(listed) for n in PLACES]
             print(" ", name, dict(zip(PLACES, (round(100 * s) for s in share), strict=True)))
         late = sorted((place[item], word) for word, item in listed if place.get(item, 0) > 3000)

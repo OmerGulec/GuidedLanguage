@@ -1,18 +1,15 @@
-"""The beginner for years: `years.py NAME DAYS [NEW_A_DAY] [ORDER]`.
+"""A learner for years: `years.py NAME DAYS [beginner|returning] [now|before]`.
 
 At days 14, 30 and 60 and every 91 days, what they know goes to `NAME.json` and the day each item
-was first met to `NAME-first.json`. ORDER is `pages-first`, the words with a page before the rest;
-`one-lesson`, the same with one lesson a day instead of two from the end of N4 on; or
-`everyday-first`, the words of the N5 list, then of the N4 list, then as `pages-first`."""
+was first met to `NAME-first.json`. `before` is the plan as it was before the four changes of
+31 December 2026 (common.py, as_before)."""
 
 import json
 import sys
 import time
-from dataclasses import replace
 from types import SimpleNamespace
 
-from common import OUT, START, beginner, world
-from halves import band
+from common import OUT, START, as_before, beginner, returning, world
 from quick import FastSimulation
 
 from api.coverage import Sample
@@ -22,40 +19,16 @@ QUARTER = 91
 EARLY = (14, 30, 60)
 
 
-def ordered(w, variant):
-    order, pages = w.ranking, w.pages.by_word
-    if not variant:
-        return order
-    level_of = {}
-    if variant == "everyday-first":
-        lists = json.loads((OUT / "lists.json").read_text())
-        for number, level in enumerate(("N5", "N4")):
-            for _, item, _ in lists[level]:
-                level_of.setdefault(item, number)
-
-    def place(item):
-        if item in order.grammar:
-            return 0
-        return 4 if item not in pages else 1 + level_of.get(item, 2)
-
-    return replace(order, order=tuple(sorted(order.order, key=place)))
-
-
 def main():
     name, days = sys.argv[1], int(sys.argv[2])
-    new_a_day = int(sys.argv[3]) if len(sys.argv) > 3 else 10
-    variant = sys.argv[4] if len(sys.argv) > 4 else ""
+    who, rules = [*sys.argv[3:], *("beginner", "now")[len(sys.argv) - 3 :]]
     w = world()
-    order, settings = ordered(w, variant), replace(w.settings, new_budget=new_a_day)
-    learner = beginner(w, FastSimulation, settings, order)
+    settings, order = w.settings, as_before(w) if rules == "before" else w.ranking
+    learner = {"beginner": beginner, "returning": returning}[who](w, FastSimulation, None, order)
     sample = Sample(SimpleNamespace(pack=w.pack, ranking=order))
     shots, began = [], time.time()
 
-    basics = {item for item, point in order.grammar.items() if band(point.position) == "N5 and N4"}
-    basics &= order.teachable
     while len(learner.days) < days:
-        if variant == "one-lesson" and basics <= learner.state.introduced.keys():
-            learner.settings = replace(settings, grammar_cap=1)
         learner.run(1)
         day = len(learner.days)
         if day % QUARTER and day not in EARLY and day != days:

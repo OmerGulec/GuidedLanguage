@@ -67,19 +67,20 @@ class Stretches:
         return [self.best[t] for t in sorted(self.best)]
 
     def _best(self, text, read, margin, readable):
-        best, run, counted, pack = None, [], self.counted, self.pack
+        best, run, said, counted, pack = None, [], set(), self.counted, self.pack
         lines = self.lines[self.starts[text] : self.starts[text + 1]]
         before = {pack.passage_index.get(p) for p in read.get(pack.texts[text], ())}
         for number, passage in [*enumerate(lines), (len(lines), -1)]:
-            if passage >= 0 and (not counted[passage] or passage in before):
+            if passage >= 0 and (not counted[passage] or passage in before or passage in said):
                 continue
             if passage >= 0 and readable[passage]:
                 run.append(number)
+                said.add(passage)
                 continue
             candidate = _longest(run, lines, margin)
             if candidate and (best is None or candidate[2] > best.sentences):
                 best = Stretch(text, *candidate)
-            run = []
+            run, said = [], set()
         return best
 
 
