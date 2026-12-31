@@ -175,6 +175,10 @@ class Lookup:
                 lacking[tokens[at].surface] = None
         return list(places.values()), list(lacking)
 
+    def is_name(self, text: str) -> bool:
+        """Whether the analyser takes it, or what it starts with, for a name."""
+        return self._tokens(text)[0].is_name
+
     def is_line(self, text: str) -> bool:
         """Whether it ends as a sentence does, and is more than one word in a form of its own:
         結界だ, but not 古かった or 静かな."""
@@ -231,6 +235,11 @@ class Lookup:
         if self._meant(written_so):
             return inflects and id in self.may_be(typed)
         return inflects or (as_typed is not None and all(map(_leans, as_typed[1:])))
+
+    def is_read(self, form: str, said: str, id: str) -> bool:
+        """Whether a form in kanji is read so where it is of this word: 開きます is あきます of あく
+        and ひらきます of ひらく."""
+        return filed(form) in _with_kanji(said, self._words[id])
 
     def is_wrong_form_of(self, typed: str, id: str) -> bool:
         """Whether it is this word with an ending nobody gives it: まちて, 食べりたい."""

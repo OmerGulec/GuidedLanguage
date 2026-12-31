@@ -4,7 +4,8 @@ from core.candidates import ranking
 from core.pack import Word
 from core.settings import Settings
 from core.state import derive
-from integrations.wordlist import SHOWN, match, next_words, read_word_list
+from integrations.wordlist import SHOWN, next_words, read_word_list
+from langs.ja.wordlist import match
 from store.pack import read_eligible, read_pack, read_words
 from tests.packs import FIXTURE
 

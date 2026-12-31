@@ -28,9 +28,9 @@ from core.settings import Settings
 from core.state import derive
 from core.unknowns import unknowns
 from core.values import values
-from integrations.wordlist import match
 from langs.ja.analyser import is_kana
 from langs.ja.content import rows
+from langs.ja.wordlist import match
 from store.accounts import account_by_email
 from store.database import open_database
 from store.events import append, history
