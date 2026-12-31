@@ -194,7 +194,7 @@ def result(name: str, checked: str, pairs: bool = False, not_found: str = "") ->
         parts.fold(
             "Could be another word",
             f"{len(alike)}",
-            stack(text("The most common one is ticked. Leave it so, or tick what you meant.", "small"), rows, gap="tight"),
+            stack(text("The most common one is ticked. Tick every one you know.", "small"), rows, gap="tight"),
         )
     ]
     if missing:

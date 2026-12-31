@@ -7,7 +7,7 @@ One agent, 31 December 2026, first as a sixteen-year-old who reads kana and noth
 1. **"I'd type neko", and was told to copy a spreadsheet's column.** Right: a list all in Latin letters is read as it sounds, and the notice says so.
 2. **The first question asks 食べる, "which nobody taught me".** Right that it comes without a word: it is headed From your list. That it comes in kanji is settled.
 3. **I know this, pressed because the lesson was just read.** Right, and 014 says the same of the Dictionary: it is I knew this now, in Lessons too.
-4. **箸 ticked, 橋 left ticked.** Right: the learner's tick takes the app's own off.
+4. **箸 ticked, 橋 left ticked.** Mended at first by letting the learner's tick take the app's own off. The owner then asked what somebody does who knows several, and the page now asks which words you know, not which one you meant: each box counts by itself, and one ticked wrongly is caught by its first check.
 5. **"Manga" promises pictures.** Right: chats and stories.
 
 **On the proposal**

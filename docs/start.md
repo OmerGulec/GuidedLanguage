@@ -10,8 +10,8 @@ Status: a proposal, 31 December 2026. Drawn, not built, and not yet agreed by th
    - **Not yet** says why the app can't do without hiragana and katakana, and when to come back. It keeps nothing.
 2. **Make an account:** email, and the password twice. Passwords that differ, and an email that has an account here, are told so on the spot, the second with a link to Sign in. The browser's time zone is kept with the account and nothing is asked about it.
 3. **Words you know:** one box to paste or type into, a word on each line. **Skip** goes straight to Today; the box stays under You.
-4. **What was found:** how many words, and what happens to them.
-   - **Could be another word** stands open: what the app took is ticked, with the other words it may be under it. It can be left as it is. A tick on another takes the app's own off; whoever knows both ticks both.
+4. **What was found:** how many words, which follows the ticks, and what happens to them.
+   - **Could be another word** stands open: the most common word is ticked, with the others it may be under it. The learner ticks every one they know, はし the bridge and the chopsticks. Each box counts by itself: a tick takes no other off, and the common one stays ticked until it is unticked. The page can be left as it is, since a wrong one left ticked is caught by its first check.
    - **Not found** names the lines that are left out.
    - **Found** is closed, and opens to take a tick off.
    - **Start learning** marks everything ticked as known, in one press. **Change the list** goes back with the list still in the box.
