@@ -24,7 +24,7 @@ class Stretch:
     # The text's lines it spans, the last included.
     first: int
     last: int
-    # Those not read before.
+    # Those not read before, one said again counted once.
     sentences: int
 
 
@@ -35,9 +35,9 @@ def longest_stretches(
     read: Mapping[str, Set[str]] = NOTHING_READ,
 ) -> list[Stretch]:
     """The longest stretch of each text that has one, given the passages read before in each text:
-    like a short sentence, a line read before neither breaks a stretch nor lengthens it. Names and
-    numbers make no words, and grammar stays out of the share known: it is nearly as many items as
-    words, and most of it is known within two weeks."""
+    like a short sentence, a line read before, or said earlier in the stretch, neither breaks it nor
+    lengthens it. Names and numbers make no words, and grammar stays out of the share known: it is
+    nearly as many items as words, and most of it is known within two weeks."""
     is_word = np.array([c.item not in pack.grammar for c in pack.columns], dtype=np.float64)
     word_appearances = is_word[pack.appearance_columns]
     passages = len(pack.passages)
@@ -59,18 +59,20 @@ def longest_stretches(
     for text in range(len(pack.texts)):
         best: Stretch | None = None
         run: list[int] = []
+        said: set[int] = set()
         text_lines = lines[starts[text] : starts[text + 1]]
         before = {pack.passage_index.get(p) for p in read.get(pack.texts[text], ())}
         for number, passage in [*enumerate(text_lines), (len(text_lines), -1)]:
-            if passage >= 0 and (not counted[passage] or passage in before):
+            if passage >= 0 and (not counted[passage] or passage in before or passage in said):
                 continue
             if passage >= 0 and readable[passage]:
                 run.append(number)
+                said.add(passage)
                 continue
             candidate = _longest(run, text_lines, margin)
             if candidate and (best is None or candidate[2] > best.sentences):
                 best = Stretch(text, *candidate)
-            run = []
+            run, said = [], set()
         if best is not None:
             found.append(best)
     return found

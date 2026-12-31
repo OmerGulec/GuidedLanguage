@@ -25,14 +25,17 @@ def texts(*sources: int) -> Pack:
     return replace(pack, text_sources=np.array(sources, dtype=np.int32))
 
 
-def test_real_texts_take_over_once_enough_are_readable() -> None:
-    pack = texts(*[0] * OPEN_TEXTS)
-    few = [Stretch(t, 0, 2, 3 + t) for t in range(OPEN_TEXTS - 1)]
-    enough = [*few, Stretch(OPEN_TEXTS - 1, 0, 2, 3)]
+def test_real_texts_take_over_once_enough_say_something_of_their_own() -> None:
+    lines = [sentence(n, n + 1, n + 2) for n in range(3 * OPEN_TEXTS)]
+    apart = [range(3 * t, 3 * t + 3) for t in range(OPEN_TEXTS)]
+    # The last text says a line of the first.
+    alike = [*apart[:-1], (0, *apart[-1][1:])]
+    found = [Stretch(t, 0, 2, 3) for t in range(OPEN_TEXTS)]
     nothing = derive([], TOKYO)
 
-    assert next_text(few, pack, nothing, FIRST_DAY) is None
-    assert next_text(enough, pack, nothing, FIRST_DAY) == few[-1]
+    assert next_text(found, pack_of(*lines, texts=apart), nothing, FIRST_DAY) == found[0]
+    assert next_text(found[1:], pack_of(*lines, texts=apart), nothing, FIRST_DAY) is None
+    assert next_text(found, pack_of(*lines, texts=alike), nothing, FIRST_DAY) is None
 
 
 def test_a_text_read_waits_for_another_day_and_one_skipped_never_comes_back() -> None:

@@ -56,6 +56,16 @@ def test_lines_read_before_in_the_text_neither_break_nor_lengthen_a_stretch() ->
     assert found == [Stretch(0, 0, 2, 2), Stretch(1, 2, 3, 2)]
 
 
+def test_a_line_said_again_lengthens_a_stretch_once() -> None:
+    plain, hard = (KNOWN, OTHER, ALSO), (NEW, NEWER, KNOWN)
+    pack = pack_of(plain, plain, hard, texts=[(0, 0, 1, 0), (0, 0, 2, 0, 0, 1, 1)])
+    values = np.array([0.0 if c in (NEW, NEWER) else 1.0 for c in pack.columns])
+
+    found = longest_stretches(values, unknowns(values, pack), pack)
+
+    assert found == [Stretch(0, 0, 2, 2), Stretch(1, 3, 5, 2)]
+
+
 def test_a_form_with_two_possible_uses_is_one_word_of_a_sentences_three() -> None:
     plain = (KNOWN, OTHER, ALSO)
     two_uses = (FORM, Column("form.other", None), NEW)

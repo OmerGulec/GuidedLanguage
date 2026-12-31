@@ -49,7 +49,7 @@ def next_text(
         and pack.texts[s.text] not in state.skipped
         and read.get(pack.texts[s.text]) != today
     ]
-    if not offered or (len(offered) < OPEN_TEXTS and not read):
+    if not offered or (not read and _readable_texts(offered, pack) < OPEN_TEXTS):
         return None
 
     index = {text: i for i, text in enumerate(pack.texts)}
@@ -64,6 +64,21 @@ def next_text(
             best[source] = stretch
     source = min(best, key=lambda s: (read_per_source[s], -best[s].sentences, s))
     return best[source]
+
+
+def _readable_texts(stretches: Iterable[Stretch], pack: Pack) -> int:
+    """How many texts can be read, each counted by the lines that none counted before it has: in the
+    first days the same few (いいですね！) open one text after another."""
+    said: set[int] = set()
+    texts = 0
+    for stretch in stretches:
+        start = int(pack.text_starts[stretch.text])
+        lines = pack.text_lines[start + stretch.first : start + stretch.last + 1]
+        own = set(lines[pack.passage_words[lines] >= FEWEST_WORDS].tolist()) - said
+        if len(own) >= READABLE:
+            said |= own
+            texts += 1
+    return texts
 
 
 def next_passages(
