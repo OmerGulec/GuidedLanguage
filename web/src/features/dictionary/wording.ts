@@ -12,7 +12,7 @@ export const NOTES: Record<Show, string | null> = {
 	fading:
 		'You may have forgotten these. The top ones in each group are the likeliest. Reviews will bring them all back.',
 	missed: 'Reviews ask these again.',
-	coming: 'You get these in Today, under New: words you chose, then the most common.'
+	coming: 'You get these in Today, under New: words you chose, then those with a page of their own, the most common first.'
 };
 
 /** Of grammar the learner knew before the app had taught it, by an import or a tick (014). */
@@ -112,7 +112,7 @@ function next(item: Item): string | null {
 	switch (stands.next.when) {
 		case 'new':
 			return kind === 'word'
-				? 'You get it in Today, under New, the most common words first.'
+				? 'You get it in Today, under New: words with a page of their own first, the most common ahead.'
 				: 'You get its lesson in Today, under New. You can read it here before that.';
 		case 'lesson':
 			return 'You get its lesson in Today, under Lessons, before you are asked about it.';

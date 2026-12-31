@@ -146,6 +146,7 @@
 				/>
 				<Amount
 					label="Grammar among them, at most"
+					note="From N3 on, one a day."
 					min={0}
 					value={now.grammar_cap}
 					onchange={(grammar_cap) => change(now, { grammar_cap })}

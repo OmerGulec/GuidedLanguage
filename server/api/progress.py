@@ -197,7 +197,9 @@ class Days:
 def _rules() -> str:
     """The code a state and a day's numbers are worked out by, as it is written."""
     here = Path(__file__).parent
-    counting = (here / f"{name}.py" for name in ("coverage", "progress", "study", "work"))
+    counting = (
+        here / f"{name}.py" for name in ("coverage", "library", "progress", "study", "work")
+    )
     files = [*sorted(Path(core.__file__).parent.glob("*.py")), *counting]
     return _named(b"".join(file.read_bytes() for file in files))
 

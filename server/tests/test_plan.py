@@ -465,10 +465,11 @@ def test_a_day_holds_one_lesson_of_the_advanced_grammar_beside_the_others() -> N
     past = Authored(advanced={"use-1", "use-2", "shape", "built"})
     order = ranking(pack, TOKYO, everywhere(pack), past)
 
-    def lessons(history: list[Event], day: int = 1) -> list[str]:
-        state = derive(history, TOKYO)
+    def lessons(history: list[Event], day: int = 1, cap: int = 2) -> list[str]:
+        settings = replace(TOKYO, grammar_cap=cap)
+        state = derive(history, settings)
         now = at(day, 20)
-        new = plan(state, pack, order, "reader", Situation(), TOKYO, now, order.gaps).new
+        new = plan(state, pack, order, "reader", Situation(), settings, now, order.gaps).new
         return [offered_item(offer, order) for offer in new]
 
     def read(item: str) -> list[Event]:
@@ -477,6 +478,7 @@ def test_a_day_holds_one_lesson_of_the_advanced_grammar_beside_the_others() -> N
 
     assert lessons([]) == ["use-0", "use-1"]
     assert lessons(read("use-1")) == ["use-0"]
+    assert lessons(read("use-1"), cap=3) == ["use-0", "use-3"]
     assert lessons([*read("use-0"), *read("use-3")]) == []
     assert lessons([*read("use-0"), *read("use-3")], day=2) == ["use-1"]
     assert lessons([event(at(1, 8), Introduced("shape", "new"))]) == ["use-0"]

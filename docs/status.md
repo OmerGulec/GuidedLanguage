@@ -4,9 +4,14 @@ Where things stand, for whoever picks up the work next. Decisions are in `docs/d
 
 **27 December 2026. Start here.** Everything is on GitHub's `main`, by the owner's word: pull before going on from the stick. No long run is going.
 
-**31 December 2026: whether a beginner gets to N2 was measured, and a plan waits for the owner's word** (`docs/beginner.md`). Nothing is built. From kana and 100 words: no. After two years of today's plan they know 41 of 100 N2 words, and the app has no sound for the exam's listening part.
-- **First in the plan, and for the owner too:** New takes the words that have a page before the rest. After two years that is 88 of 100. It changes 009 and `core/`, needs no new pack and loses no history.
-- **The owner is to say:** which steps, and whether the goal is to read at N2 or to pass the exam.
+**31 December 2026: a beginner's way to N2 was measured, and the owner said "Fix all eight"** (gaps 1 to 8 of `docs/beginner.md`). Four are written, in `core/` and the decisions 009 and 013, with no new library and no change to how old answers are read:
+- **New takes the words that have a page first** (1). After two years a beginner knows 88 of 100 N2 words and not 41.
+- **One lesson a day from N3 on** (8), two before it; grammar brought from elsewhere keeps its three.
+- **Real texts open by lines that differ** (7), so on the second day and not the first.
+- **A gap question waits until its sentence can be read** (the gap half of 2), judged as the study day begins. One asked before goes on as it was.
+- **Left of the eight:** easier sentences for the first 500 words (the rest of 2, after the next library, which they come from); linking words, numbers and days, the names of the verb classes (3 to 5, one library compile together); the start screen (6, drawn first).
+- **Not on the laptop yet.** One update brings all eight at the end. These four need a pull, the web app compiled (three lines of wording) and a restart; they run on the library that is there.
+- **To say later:** whether the goal is to read at N2 or to pass the exam (gaps 9 to 12).
 
 **30 December 2026: the new Today is built** (`docs/today.md`, As built; 005; agreed by the owner that day, with the changes that page names in 004, 005, 009 and 013). Every number opens its list as cards; what the reviews may still ask today shows the word alone; what was missed says what was picked instead; Known and Fading stand under the steps, and the day ends with what tomorrow brings. No `core/` change, no new pack. It opens faster than before on the owner's history (0.28 s against 0.46).
 - **To see it,** the web app must be built and the server started again. Ctrl+C in the server's window, then this, which copies the history first:

@@ -1,6 +1,6 @@
 # From kana to N2
 
-Status: measured on 31 December 2026, on the library of a82c021. A proposal: nothing here is built, and the owner has said yes to none of it.
+Status: measured on 31 December 2026, on the library of a82c021. The owner, that day: "Fix all eight", gaps 1 to 8 of the plan below. **Written:** 1, 7, 8, and of 2 the gap questions (Four gaps closed, below). **Left:** the easier sentences of 2, and 3 to 6. The rest of this page is the app as it was before.
 
 **Why.** The owner, 31 December: "can a person who only knows kana and maybe say.. 100 or so starter words use the app to get to n2?"
 
@@ -82,6 +82,35 @@ Four lines of 100 are the price, words that novels are full of and no list has, 
 
 **The grammar runs ahead of the words.** Two lessons a day end the whole course on day 172. The 82 lessons of N2 and N1 come between day 132 and 172, to somebody who has met 1,100 to 1,400 words. Their questions can be read all the same: in 99 of 100 nothing else is unknown.
 
+## Four gaps closed
+
+Gaps 1, 7, 8 and the gap questions of 2, on 31 December 2026, simulated together for the same person. Old figure, then new:
+
+| | 3 months | Half a year | A year | 2 years |
+|---|---|---|---|---|
+| Of 100 words on the N5 list, known | 48, 48 | 65, 66 | 82, 83 | 90, 93 |
+| N4 | 28, 28 | 46, 48 | 72, 74 | 88, 96 |
+| N3 | 11, 11 | 26, 28 | 57, 60 | 85, 95 |
+| N2 | 1, 1 | 4, 5 | 16, 17 | 41, 88 |
+| Of 100 lines of real Japanese, everything known | 16, 16 | 27, 27 | 41, 40 | 58, 54 |
+| Cards a day | 97, 99 | 127, 128 | 167, 173 | 186, 203 |
+| Minutes a day before reading | 34, 34 | 36, 31 | 29, 29 | 31, 34 |
+
+- **The prices:** at two years 4 lines of 100 fewer, 17 cards a day more, and 21 of the last 91 days with reviews full, against 4 before and 18 foreseen.
+- **The last lesson** comes on day 247 and not 172. N2's and N1's grammar isn't through at half a year: 15 of 82.
+- **The first day** reads 33 whole sentences of 3.1 words, none twice (それ、新しい車？, 高いですね。), where it read 52 lines of 2.7 words, 20 of them said before. Real texts open on the second day. One of its texts, the story scp-i-am, says 私は 19 times, as it did on the first day before.
+- **Gap questions:** all have at most one other thing unknown. In the first week nothing else is unknown in 15 of 100, against 10. 72 of the 5,358 wait until past the last word with a page, since two or more words of their sentence have none; another sentence would free them.
+- **New words are met in the same sentences as before:** in the first week at most one other thing is unknown in 27 of 100. That is the half of gap 2 still open. For every one of those words the library has a sentence with at most one.
+
+**Somebody who brings 1,400 words** of the 2,500 most common and 85 of 100 points of the N5 and N4 grammar, as the owner about does, after a year in the old plan and the new:
+
+| Known, of 100 on the list | N5 | N4 | N3 | N2 | Of 100 lines, everything known | Cards a day |
+|---|---|---|---|---|---|---|
+| Before | 87 | 79 | 73 | 27 | 49 | 185 |
+| Now | 88 | 82 | 76 | 31 | 48 | 185 |
+
+333 of the words met in the second half of that year had no page before, none now. The lessons from N3 on end on day 219 and not 143.
+
 ## What the library can't teach
 
 - **Numbers, days and most counting.** 36 words of the N5 list, 一つ and 二日 among them (`docs/words.md`, Not built).
@@ -106,14 +135,14 @@ In the order that matters most to this person. "Owner" says whether it matters t
 
 | | Gap | What it takes | Changes | Compile | Owner |
 |---|---|---|---|---|---|
-| 1 | N2's words come too late | Words with a page first, by how common they are; then the rest. Waiting for the owner's word since `docs/words.md`, New in which order | 009, Rank; `core/candidates.py`, told by `api/library.py` which words have a page | no | yes, most of all |
-| 2 | New words and gap questions in sentences they can't read | An easier sentence chosen for the pages of the first 500 words; a gap question waits until at most one other thing in it is unknown | `content/ja/words/`; 013 and `core/plan.py` for the gap | no | hardly |
+| 1, done | N2's words come too late | Words with a page first, by how common they are; then the rest. `docs/words.md`, New in which order | 009, Rank; `core/candidates.py`, told by `api/library.py` which words have a page | no | yes, most of all |
+| 2, gap questions done | New words and gap questions in sentences they can't read | An easier sentence chosen for the pages of the first 500 words; a gap question waits until at most one other thing in it is unknown | `content/ja/words/`; 013 and `core/plan.py` for the gap | no | hardly |
 | 3 | The two names of verbs, and the numbers | A section in the lessons on the verb stem and on て and た: what the names mean and how to tell. One to twelve in the lesson on に for a time | the lessons, as 009 has it | with 4 | no |
 | 4 | Words that link sentences | The eight above and their like as words, where they open a sentence, and their pages | the analyser, `phrases.tsv` | yes | yes |
 | 5 | Numbers, days, counters | As `docs/words.md` has it: number and counter joined where the word is read in its own way, some 40 pages | 007, 013; the analyser | with 4 | a little |
 | 6 | Getting in | Start: what the app is, that it needs kana, a list of words pasted and ticked at once; the time zone taken from the browser. And a place to run it, once somebody else is to use it | v1 has Start; `web/`, `api/` | no | only the zone, to check on You |
-| 7 | The first days' reading | A text counts toward opening the Library by lines that differ | 009; `core/stretches.py`, `core/reading.py` | no | no |
-| 8 | Long days in months 4 to 6 | One lesson a day from N3 on. Tried: some five minutes a day less, and the same lines read | 009; `core/plan.py` | no | no |
+| 7, done | The first days' reading | A text counts toward opening the Library by lines that differ | 009; `core/stretches.py`, `core/reading.py` | no | no |
+| 8, done | Long days in months 4 to 6 | One lesson a day from N3 on. Tried: some five minutes a day less, and the same lines read | 009; `core/plan.py` | no | no |
 | 9 | N2's kinds of text | Articles and essays that may be shown, with their English, and the grammar of reports. `docs/sources.md` has some: 政府広報オンライン, modern essays on Aozora, Wikipedia | the pipeline, a reader for each source | yes | yes, later |
 | 10 | More words than the lists | 1,500 to 2,000 pages, chosen after 9, since the articles change which words are common | none | no | yes, later |
 | 11 | Listening | A voice for every word and sentence, and a step for listening. 001, 004 and 011 foresee it and `core/` has the card | which voice is a decision of its own | no, but the sound has to be made and kept | for the exam, or to understand speech |
@@ -130,4 +159,4 @@ In the order that matters most to this person. "Owner" says whether it matters t
 - The simulator answers by a rule. It forgets as people do on average, never stops for a month, and doesn't find a lesson hard.
 - How long a real beginner takes for a lesson, and whether two a day are too many: nobody has tried.
 - "Known" is the app's word for it, not a test of understanding.
-- What the plan's steps 2 to 7 bring was not simulated.
+- What the plan's steps 3 to 6, and easier sentences, bring was not simulated.

@@ -243,7 +243,7 @@ What is still missing of N5 is nearly all numbers, days and counters (**Numbers,
 
 ### New in which order
 
-Since 31 December 2026 New brings the words that have a page first, the most common first, and then the rest in the same way (009; the owner, that day: "Fix all eight", `docs/beginner.md`). Before it, a page made no difference. That hardly showed in the first 5,000 words, of which 194 had none. Past them nearly none has one: of the next 1,000 words 177, of the next 3,000 378. Half of the 675 paged words past place 5,000 stood before place 7,532, a tenth of them past 17,659, the last at 40,435. So a learner that far marked mostly words without a page, and in effect never met the rarer N3 and N2 ones.
+Since 31 December 2026 New brings the words that have a page first, the most common first, and then the rest in the same way (009; the owner, that day: "Fix all eight", `docs/beginner.md`). Before it, a page made no difference. On the library of that day 103 of the 3,000 most common words have none, 545 of the 5,000, 2,464 of the 8,000 and 8,815 of the 15,000, while 2,070 pages are of words past place 5,000. So a learner that far marked mostly words without a page, and in effect never met the rarer N3 and N2 ones.
 
 A page written later puts its word ahead of all that have none from the next start of the server on. The Dictionary still lists words by how common they are, page or no page.
 

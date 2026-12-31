@@ -13,7 +13,7 @@ They keep what they make in `data/beginner/`, which is not in the repository. Af
 | Script | What it answers |
 |---|---|
 | `reach.py` | What of the study lists can be taught, and how late it comes. Run it first: the next ones read its `lists.json` |
-| `years.py NAME DAYS [NEW_A_DAY] [ORDER]` | The person for years, in today's order or another. Half a year takes 5 minutes, two years 25 |
+| `years.py NAME DAYS [beginner\|returning] [now\|before]` | The person for years, or one who brings 1,400 words, by the plan as it is or as it was before its four changes of 31 December. Half a year takes 5 minutes, two years 25. The first tables of `docs/beginner.md` were made with the scripts of 97b9eac |
 | `halves.py NAME` | That run, half year by half year |
 | `fortnight.py DAYS` | The first days one by one: lessons, words, cards, minutes |
 | `meets.py DAYS` | Whether the sentence a new word comes in can be read, and its gap question |

@@ -1,14 +1,15 @@
 from dataclasses import replace
 
+from api.entries import index
 from api.library import Viewer, authored, grammar_view, load_library, passage_view
 from api.ruby import Printed
-from api.word_pages import NO_WORD_PAGES
+from api.word_pages import NO_WORD_PAGES, read_word_pages
 from core.events import Event, Marked
 from core.settings import Readings
 from core.state import derive
 from core.values import values
 from pipeline.lessons import read_seed_order
-from store.pack import UnsettledForm, read_unsettled_forms
+from store.pack import UnsettledForm, read_unsettled_forms, read_words
 from store.paths import SEED_ORDER
 from store.texts import Name, Ruby, read_names, read_occurrences, read_ruby
 from tests.history import TOKYO, at, event
@@ -32,6 +33,19 @@ def test_the_advanced_grammar_is_all_from_the_first_of_n3_on() -> None:
     order = read_seed_order(SEED_ORDER)
     advanced = authored(NO_WORD_PAGES, LIBRARY.pack).advanced
     assert advanced == set(order[order.index("te-request") :])
+
+
+def test_new_takes_words_with_a_page_first_and_the_dictionary_places_them_by_how_common() -> None:
+    pages = read_word_pages()
+    library = load_library(FIXTURE, TOKYO, pages)
+    ranking = library.ranking
+    paged = [i in pages.by_word for i in ranking.order if i not in library.pack.grammar]
+    assert paged == sorted(paged, reverse=True)
+
+    common = [ranking.frequency[word] for word in index(library, read_words(FIXTURE)).place]
+    in_new = [ranking.frequency[i] for i in ranking.order if i not in library.pack.grammar]
+    assert common == sorted(common, reverse=True)
+    assert in_new != sorted(in_new, reverse=True)
 
 
 def test_an_unsettled_form_lists_the_uses_taught_never_one_marked_ignored() -> None:
