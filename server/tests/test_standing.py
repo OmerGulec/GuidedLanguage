@@ -254,7 +254,7 @@ def test_what_comes_next_is_what_the_days_plan_holds(name: str, days: int) -> No
     settings, order = simulation.settings, simulation.ranking
     state = derive([*simulation.events, *misread(simulation)], settings, order.gaps.keys())
     now = max(e.at for e in simulation.events) + days * (at(2, 0) - at(1, 0))
-    today = plan(state, simulation.pack, order, "reader", READER, settings, now)
+    today = plan(state, simulation.pack, order, "reader", READER, settings, now, order.gaps)
     found = Standings(state, order, settings, now)
 
     waiting = {i for card in (*today.reviews, *today.later) for i in Card.parse(card).items}

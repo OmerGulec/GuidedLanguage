@@ -11,7 +11,7 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Main meaning | The meaning on a word's card, and what an answer is graded by. JMdict's first sense, unless `content/ja/meanings.tsv` gives another. |
 | Word page | What is written ahead of time for one word: its main meaning, a hook, its kanji, the words it is mixed up with, and what its questions offer. In `content/ja/words/` (`docs/words.md`). |
 | Hook | The line on a word page to remember the word by. |
-| Gap question | A real sentence with a word left out and its English; the learner picks the word. Asked by a word's `gap` card. |
+| Gap question | A real sentence with a word left out and its English; the learner picks the word. Asked by a word's `gap` card, for the first time once at most one other thing in the sentence is unknown (013). |
 | Typing question | The same sentence, the word typed into it: asked at the end of a long interval, before the word is read (`docs/typing.md`). |
 | Pick | A question answered by choosing one of a few choices, shown only when asked for. |
 | Aside | What a meaning says in parentheses: what it is said of, or when. Left out while the meaning is a choice in a pick (`docs/words.md`, The choices of a question). |

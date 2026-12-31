@@ -4,6 +4,9 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from itertools import chain, islice
 
+import numpy as np
+from numpy.typing import NDArray
+
 from core.candidates import (
     Ranking,
     first_card,
@@ -33,6 +36,7 @@ from core.pack import Pack
 from core.reading import words_left
 from core.settings import Settings
 from core.state import State, begun_by_lesson, starting, typed_first, waiting
+from core.stretches import MOST_UNKNOWNS
 
 LISTENING_GOALS: frozenset[Goal] = frozenset({"listener", "complete"})
 
@@ -61,6 +65,17 @@ class Plan:
     reading: Mapping[Modality, int]
 
 
+def readable_gaps(
+    unknown: NDArray[np.float64], pack: Pack, gaps: Mapping[str, str]
+) -> frozenset[str]:
+    """The words whose gap question can be asked for the first time: at most one thing in its
+    sentence is unknown, or the learner could not tell what is missing (013). The word itself is
+    known by the time it is asked."""
+    return frozenset(
+        word for word, line in gaps.items() if unknown[pack.passage_index[line]] < MOST_UNKNOWNS
+    )
+
+
 def plan(
     state: State,
     pack: Pack,
@@ -69,7 +84,10 @@ def plan(
     situation: Situation,
     settings: Settings,
     now: datetime,
+    readable: Collection[str],
 ) -> Plan:
+    """`readable` names the words whose gap question the learner could read as the study day began:
+    by now, what New taught would let more through once the reviews are done."""
     today = study_day(now, settings)
     reteach = _reteach(state, ranking)
     lessons = lessons_waiting(state, ranking)[: _lessons_left(state, ranking, today, settings)]
@@ -95,6 +113,7 @@ def plan(
             situation,
             settings,
             now,
+            readable,
             reteach=reteach,
             lessons=len(lessons),
         ),
@@ -138,6 +157,7 @@ def _new(
     situation: Situation,
     settings: Settings,
     now: datetime,
+    readable: Collection[str],
     *,
     reteach: Collection[str],
     lessons: int,
@@ -217,7 +237,8 @@ def _new(
         # A rung that unlocked waits as the item's other cards do.
         if not first and card is not None:
             asked_soon = card.rung == GAP and not carrying.isdisjoint(card.items)
-            if asked_soon or not all(rested(item, offer) for item in card.items):
+            unreadable = card.rung == GAP and not all(item in readable for item in card.items)
+            if asked_soon or unreadable or not all(rested(item, offer) for item in card.items):
                 continue
         if card is None or _possible(offer, situation):
             new.append(offer)

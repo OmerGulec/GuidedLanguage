@@ -61,7 +61,7 @@ def planned(
     history: Sequence[Event], order: Ranking, day: int = 43, settings: Settings = TOKYO
 ) -> Plan:
     state = derive(history, settings)
-    return plan(state, PACK, order, "reader", Situation(), settings, at(day, 12))
+    return plan(state, PACK, order, "reader", Situation(), settings, at(day, 12), order.gaps)
 
 
 def spellings_in(new: Sequence[str]) -> list[str]:
@@ -239,7 +239,7 @@ def test_i_know_this_holds_for_the_spelling_it_was_said_of_and_asks_that(
     assert known == {None, spelling}
 
     order = ranked(spelled(WORD, first=True), pack)
-    asked = plan(state, pack, order, "reader", Situation(), TOKYO, at(25, 12)).reviews
+    asked = plan(state, pack, order, "reader", Situation(), TOKYO, at(25, 12), order.gaps).reviews
     assert asked == (Card((WORD,), spelling, "recognize").id,)
 
 

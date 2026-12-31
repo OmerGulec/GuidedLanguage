@@ -43,7 +43,7 @@ from core.days import next_boundary, study_day
 from core.events import Event, Reviewed
 from core.pack import Column
 from core.passages import card_passages, columns_showing, examples, showing
-from core.plan import Plan, Situation, plan
+from core.plan import Plan, Situation, plan, readable_gaps
 from core.settings import Settings
 from core.state import Choice, State, advance, begun_by_lesson
 from core.unknowns import unknowns
@@ -189,9 +189,8 @@ def routes(server: Server, library: Library, signed_in: Callable[..., int]) -> A
 
 @dataclass(frozen=True)
 class Day:
-    """A learner's plan now, with what it was made from."""
+    """A learner's day as it stands now."""
 
-    plan: Plan
     state: State
     settings: Settings
     situation: Situation
@@ -199,6 +198,32 @@ class Day:
     study_day: date
     morning: Morning
     library: Library
+
+    @cached_property
+    def plan(self) -> Plan:
+        return self._planned(self.settings)
+
+    def _planned(self, settings: Settings) -> Plan:
+        library, readable = self.library, self._readable_gaps
+        return plan(
+            self.state,
+            library.pack,
+            library.ranking,
+            GOAL,
+            self.situation,
+            settings,
+            self.now,
+            readable,
+        )
+
+    @cached_property
+    def _readable_gaps(self) -> Set[str]:
+        lines, ranking = self.library.gap_lines, self.library.ranking
+        at = next_boundary(self.now, self.settings)
+        held = values(
+            self.morning.state, lines, ranking.spellings, self.settings, at, "reading"
+        ).counted
+        return readable_gaps(unknowns(held, lines), lines, ranking.gaps)
 
     @cached_property
     def values(self) -> Values:
@@ -249,15 +274,13 @@ class Day:
         """The cards the reviews may still ask today, those past the day's limit too that may move
         in: an answer lets its item's other cards wait, and the next in line takes the place."""
         limit = self.settings.review_cap + len(self.plan.reviews)
-        further = replace(self.settings, review_cap=limit)
-        return _plan(self.state, self.library, self.situation, further, self.now).reviews
+        return self._planned(replace(self.settings, review_cap=limit)).reviews
 
     def tomorrow(self) -> Day:
         """The next study day as it begins, if nothing more is done on this one."""
         begins = next_boundary(self.now, self.settings)
         return replace(
             self,
-            plan=_plan(self.state, self.library, self.situation, self.settings, begins),
             now=begins,
             study_day=study_day(begins, self.settings),
             morning=Morning(self.state, ()),
@@ -268,15 +291,8 @@ def planned(server: Server, library: Library, account: int, situation: Situation
     settings = core_settings(learner_settings(server, account))
     kept = server.learners.kept(account, settings)
     now = server.clock()
-    today = _plan(kept.state, library, situation, settings, now)
     day = study_day(now, settings)
-    return Day(today, kept.state, settings, situation, now, day, kept.morning(day), library)
-
-
-def _plan(
-    state: State, library: Library, situation: Situation, settings: Settings, now: datetime
-) -> Plan:
-    return plan(state, library.pack, library.ranking, GOAL, situation, settings, now)
+    return Day(kept.state, settings, situation, now, day, kept.morning(day), library)
 
 
 @dataclass(frozen=True, slots=True)

@@ -181,7 +181,7 @@ def test_a_word_whose_question_asks_for_it_is_counted_and_named_nowhere(
     unnamed = [listed(before, show, "words").unnamed for show in ("held", "fading")]
 
     done = go_through(before, "reviews", today(before).reviews, days_on=days_on)
-    asked = {step.item.id for step in done if step.rung == "cloze"}
+    asked = {step.item.id for step in done if step.rung in ("cloze", "gap")}
     assert len(asked) == found.unnamed == sum(unnamed) > 0
     assert named.isdisjoint(asked)
 

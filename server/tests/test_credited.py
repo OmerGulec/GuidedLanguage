@@ -78,7 +78,7 @@ def answered(item: GrammarItem, day: int, passed: bool = True, hour: int = 10) -
 
 def planned(history: list[Event], day: int, settings: Settings = TOKYO) -> Plan:
     state = derive(history, settings)
-    return plan(state, PACK, RANKING, "reader", Situation(), settings, at(day, 20))
+    return plan(state, PACK, RANKING, "reader", Situation(), settings, at(day, 20), RANKING.gaps)
 
 
 def test_a_credited_items_card_waits_for_its_lesson_however_often_it_was_answered_before() -> None:

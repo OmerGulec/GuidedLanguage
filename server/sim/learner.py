@@ -11,7 +11,7 @@ from core.cards import CLOZE, GAP, RECOGNIZE, SPELLING, Card, Goal
 from core.days import study_day
 from core.events import Event, Introduced, LookedUp, Marked, Modality, Payload, Read, Reviewed
 from core.pack import Column, Pack
-from core.plan import Situation, plan
+from core.plan import Situation, plan, readable_gaps
 from core.reading import lines_read, next_passages, next_text
 from core.settings import Settings
 from core.state import EMPTY, advance
@@ -133,6 +133,7 @@ class Simulation:
         now = self._study_time()
         value = {m: self._values(now, m) for m in MODALITIES}
         unknown = {m: unknowns(value[m], self.pack) for m in MODALITIES}
+        readable = readable_gaps(unknown["reading"], self.pack, self.ranking.gaps)
         reviews = failed = new = 0
 
         for session in range(SESSIONS_PER_DAY):
@@ -144,6 +145,7 @@ class Simulation:
                 self.learner.situation,
                 self.settings,
                 now,
+                readable,
             )
             payloads: list[Payload] = [Introduced(item, "lesson") for item in today.lessons]
             payloads += [Introduced(item, "reteach") for item in today.reteach]

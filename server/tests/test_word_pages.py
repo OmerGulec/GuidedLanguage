@@ -1,8 +1,10 @@
 import re
 from collections.abc import Mapping
+from dataclasses import replace
 from datetime import datetime, timedelta
 from pathlib import Path
 
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
@@ -24,6 +26,8 @@ from api.word_pages import (
 from api.word_pages import read_word_pages as read
 from core.cards import Card
 from core.settings import Settings
+from store.pack import read_pack
+from tests.packs import FIXTURE
 from tests.server import NOW, OWNER, app_client, owner_database
 from tests.test_study import answer, next_step, session
 
@@ -320,6 +324,35 @@ def test_the_gap_question_is_a_review_days_after_the_word_was_read(
     first_gap = next(day for day, rungs in asked.items() if rungs == ["gap"])
     assert first_gap >= first_read + Settings().spacing_days
     assert all(len(rungs) <= 1 for rungs in asked.values())
+
+
+def test_the_gap_question_waits_until_a_day_begins_on_which_its_sentence_can_be_read(
+    users: Path, pages: WordPages
+) -> None:
+    (page,) = pages.by_word.values()
+    assert page.gap is not None
+    pack = read_pack(FIXTURE)
+    columns = [i for i, column in enumerate(pack.columns) if column.item == page.id]
+    holding = pack.appearance_passages[np.isin(pack.appearance_columns, columns)]
+    longest = int(holding[np.argmax(pack.passage_words[holding])])
+    gap = page.gap.model_copy(update={"passage": pack.passages[longest]})
+    hard = replace(pages, by_word={page.id: page.model_copy(update={"gap": gap})})
+
+    def asked(*days: int) -> set[str]:
+        steps = [step for day in days for step in practise(users, hard, day)]
+        return {step.rung for step in steps if step.item.id == page.id}
+
+    session(signed_in(app_client(users, word_pages=hard)), "new")
+    assert asked(*range(1, 12)) == {"recognize"}
+
+    evening = NOW + timedelta(days=12)
+    client = signed_in(app_client(users, word_pages=hard, now=evening))
+    inside: list[int] = pack.appearance_columns[pack.appearance_passages == longest].tolist()
+    for item in sorted({pack.columns[column].item for column in inside} - {page.id}):
+        known = {"kind": "marked", "item": item, "status": "known", "reason": "hand"}
+        post(client, f"known-{item}", evening - timedelta(minutes=9), known)
+    assert "gap" not in asked(12)
+    assert "gap" in asked(*range(13, 18))
 
 
 def test_the_gap_question_shows_its_own_sentence_and_says_why_a_wrong_word_is_wrong(

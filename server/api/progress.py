@@ -25,7 +25,7 @@ from api.settings import core_settings, learner_settings
 from api.study import Day
 from api.work import Work
 from core.days import end_of, study_day
-from core.plan import Plan, Situation
+from core.plan import Situation
 from core.settings import Settings
 from store.pack import read_built
 from store.progress import has_day, read_days, write_days
@@ -38,9 +38,6 @@ FEW_LINES = 10
 # So many lines where only the grammar is missing are worth saying so.
 ONLY_GRAMMAR = 5
 DECIMALS = 2
-
-# What is counted of a day is what was done, whatever was planned.
-NO_PLAN = Plan((), (), (), (), (), (), {})
 
 
 class StudyDay(BaseModel):
@@ -164,7 +161,6 @@ class Days:
             return StudyDay(day=day, **counts, reviews=0, missed=0, new=0, words_read=0), coverage
         work = Work(
             Day(
-                NO_PLAN,
                 kept.state,
                 kept.settings,
                 Situation(),

@@ -2,13 +2,16 @@ from dataclasses import replace
 from datetime import timedelta
 from typing import Literal
 
+import numpy as np
+
 from core.candidates import Authored, Ranking, candidates, ranking
 from core.cards import Card
 from core.events import Chosen, Event, Introduced, LookedUp, Marked, Reviewed, Unchosen
 from core.pack import Column, GrammarItem
-from core.plan import Plan, Situation, plan
+from core.plan import Plan, Situation, plan, readable_gaps
 from core.settings import Settings
 from core.state import derive
+from core.unknowns import unknowns
 from tests.history import TOKYO, at, event
 from tests.packs import everywhere, pack_of
 
@@ -51,12 +54,13 @@ def planned(history: list[Event], day: int, settings: Settings = TOKYO, **situat
         Situation(**situation),
         settings,
         at(day, 20),
+        RANKING.gaps.keys(),
     )
 
 
 def reader(history: list[Event], day: int, ranking: Ranking = ASKED_BOTH_WAYS) -> Plan:
     state = derive(history, TOKYO)
-    return plan(state, PACK, ranking, "reader", Situation(), TOKYO, at(day, 20))
+    return plan(state, PACK, ranking, "reader", Situation(), TOKYO, at(day, 20), ranking.gaps)
 
 
 def test_new_items_start_in_their_most_common_spelling_most_frequent_first() -> None:
@@ -148,6 +152,26 @@ def test_only_a_word_with_a_gap_question_is_asked_from_its_meaning() -> None:
     assert GAP not in reader(asked, RESTED + 1, RANKING).reviews
 
 
+def test_a_gap_question_waits_until_one_other_thing_at_most_is_unknown_in_its_sentence() -> None:
+    held, new, newer, fading = (Column(f"w:{n}", None) for n in ("held", "new", "newer", "fading"))
+    pack = pack_of((held, new), (held, new, fading), (held, new, newer))
+    value = {new: 0.0, newer: 0.0, fading: 0.8}
+    unknown = unknowns(np.array([value.get(column, 1.0) for column in pack.columns]), pack)
+    lines = {"one unknown": "p0", "and one fading": "p1", "two unknown": "p2"}
+    assert readable_gaps(unknown, pack, lines) == {"one unknown", "and one fading"}
+
+
+def test_only_the_first_time_does_a_gap_question_wait_to_be_readable() -> None:
+    def planned(history: list[Event], day: int) -> Plan:
+        state, now = derive(history, TOKYO), at(day, 20)
+        return plan(state, PACK, ASKED_BOTH_WAYS, "reader", Situation(), TOKYO, now, readable=())
+
+    history = learned(RECOGNIZE)
+    assert GAP not in planned(history, RESTED).new
+    asked = [*history, review(GAP, RESTED, passed=False)]
+    assert GAP in planned(asked, RESTED + 1).reviews
+
+
 def test_a_word_due_from_its_spelling_is_not_asked_from_its_meaning_the_same_day() -> None:
     history = [*learned(RECOGNIZE), review(GAP, RESTED)]
     cards = derive(history, TOKYO).cards
@@ -205,7 +229,7 @@ def test_a_missed_new_card_comes_first_once_due_and_waits_to_last_until_then() -
 
     def minutes_after(minutes: int) -> Plan:
         now = at(30, 9) + timedelta(minutes=minutes)
-        return plan(state, PACK, RANKING, "reader", Situation(), TOKYO, now)
+        return plan(state, PACK, RANKING, "reader", Situation(), TOKYO, now, RANKING.gaps)
 
     soon, later = minutes_after(1), minutes_after(60)
     assert (soon.reviews, soon.later) == ((RECOGNIZE,), (KOTO_RECOGNIZE,))
@@ -246,6 +270,7 @@ def words_plan(history: list[Event], day: int, hour: int = 20) -> tuple[str, ...
         Situation(),
         settings,
         at(day, hour),
+        WORDS_RANKING.gaps.keys(),
     ).new
 
 
@@ -272,7 +297,7 @@ def test_a_word_the_dictionary_lacks_is_never_taught_however_frequent_or_chosen(
     history = [event(at(1, 9), Chosen(WORDS[0], "p0"))]
     state = derive(history, TOKYO)
 
-    offered = plan(state, pack, lacking, "reader", Situation(), TOKYO, at(2, 20)).new
+    offered = plan(state, pack, lacking, "reader", Situation(), TOKYO, at(2, 20), lacking.gaps).new
     assert offered == tuple(map(first_card, WORDS[1:]))
 
 
@@ -282,7 +307,7 @@ def test_a_chosen_word_needs_no_sentence_and_is_learned_as_it_was_spelled() -> N
 
     def offered(order: Ranking) -> tuple[str, ...]:
         state = derive(history, TOKYO)
-        return plan(state, PACK, order, "reader", Situation(), TOKYO, at(2, 9)).new
+        return plan(state, PACK, order, "reader", Situation(), TOKYO, at(2, 9), order.gaps).new
 
     assert offered(known)[0] == Card(("w:barrier",), "結界", "recognize").id
     # A word with no meaning, or that no dictionary has, is not.
@@ -309,7 +334,9 @@ def test_words_to_be_typed_come_with_the_chosen_first() -> None:
 
     def typed(history: list[Event]) -> list[str]:
         state = derive(history, settings, order.gaps.keys())
-        found = plan(state, PACK, order, "reader", Situation(), settings, at(125, 9)).reviews
+        found = plan(
+            state, PACK, order, "reader", Situation(), settings, at(125, 9), order.gaps
+        ).reviews
         return [card for card in found if card.endswith("/cloze")]
 
     assert typed(learned) == [f"{WORDS[0]}/cloze"]
@@ -328,7 +355,9 @@ def test_past_the_days_limit_a_chosen_word_comes_before_every_other_but_one_look
 
     def asked(history: list[Event]) -> tuple[str, ...]:
         state = derive(history, settings)
-        return plan(state, PACK, RANKING, "reader", Situation(), settings, at(40, 9)).reviews
+        return plan(
+            state, PACK, RANKING, "reader", Situation(), settings, at(40, 9), RANKING.gaps
+        ).reviews
 
     assert asked([*learned, *chosen]) == ("w:rare/recognize", first_card(WORDS[0]))
     assert asked([*learned, *chosen, looked]) == (first_card(WORDS[-1]), "w:rare/recognize")
@@ -367,6 +396,7 @@ def grammar_plan(history: list[Event], day: int, settings: Settings = TOKYO) -> 
         Situation(),
         settings,
         at(day, 20),
+        GRAMMAR_RANKING.gaps.keys(),
     )
 
 

@@ -9,7 +9,7 @@ from typing import Literal
 import numpy as np
 from numpy.typing import NDArray
 
-from api.library import Library
+from api.library import Library, with_only
 from core.pack import Pack
 from core.settings import Settings
 from core.state import State
@@ -64,7 +64,7 @@ class Sample:
     def __init__(self, library: Library) -> None:
         lines = _lines(library.pack)
         chosen = np.unique(np.concatenate([np.empty(0, np.int64), *lines.values()]))
-        self._pack = _with_only(library.pack, chosen)
+        self._pack = with_only(library.pack, chosen)
         self._spellings = library.ranking.spellings
         # Each kind's lines, by their place in the pack cut down to the sample.
         self._places: Mapping[Kind, NDArray[np.int64]] = {
@@ -113,23 +113,6 @@ def _lines(pack: Pack) -> dict[Kind, NDArray[np.int64]]:
             by_id = sorted(map(int, lines), key=pack.passages.__getitem__)
             found[kind] = np.array(sorted(by_id[:LINES]))
     return found
-
-
-def _with_only(pack: Pack, lines: NDArray[np.int64]) -> Pack:
-    """The pack with these passages alone, as far as values and unknowns read it."""
-    place = np.full(len(pack.passages), -1, dtype=np.int32)
-    place[lines] = np.arange(len(lines), dtype=np.int32)
-    passages = place[pack.appearance_passages]
-    kept = passages >= 0
-    columns, renumbered = np.unique(pack.appearance_columns[kept], return_inverse=True)
-    return replace(
-        pack,
-        passages=tuple(pack.passages[line] for line in map(int, lines)),
-        columns=tuple(pack.columns[column] for column in map(int, columns)),
-        appearance_passages=passages[kept],
-        appearance_columns=renumbered.astype(np.int32),
-        appearance_probabilities=pack.appearance_probabilities[kept],
-    )
 
 
 def _of_100(true: NDArray[np.bool_]) -> float:

@@ -3,7 +3,7 @@
 import sqlite3
 from collections import defaultdict
 from collections.abc import Callable, Mapping, Sequence, Set
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
 from typing import Literal
@@ -176,6 +176,8 @@ class Library:
     # The calling thread's connection to the pack.
     db: Callable[[], sqlite3.Connection]
     pack: Pack
+    # The pack with the sentences of the gap questions alone.
+    gap_lines: Pack
     ranking: Ranking
     eligible: NDArray[np.bool_]
     columns: dict[Column, int]
@@ -198,17 +200,37 @@ def load_library(path: Path, settings: Settings, word_pages: WordPages = NO_WORD
     pack, eligible = read_pack(path), read_eligible(path)
     columns = {column: i for i, column in enumerate(pack.columns)}
     texts = per_thread(lambda: open_texts(path))
+    course = authored(word_pages, pack)
+    asked_in = {pack.passage_index[line] for line in course.gaps.values()}
     return Library(
         texts,
         pack,
-        ranking(
-            pack, settings, eligible, authored(word_pages, pack), read_words_with_a_meaning(path)
-        ),
+        with_only(pack, np.array(sorted(asked_in), dtype=np.int64)),
+        ranking(pack, settings, eligible, course, read_words_with_a_meaning(path)),
         eligible,
         columns,
         read_sources(texts()),
         word_pages,
         _written(pack),
+    )
+
+
+def with_only(pack: Pack, lines: NDArray[np.int64]) -> Pack:
+    """The pack with these passages alone, as far as values and unknowns read it."""
+    place = np.full(len(pack.passages), -1, dtype=np.int32)
+    place[lines] = np.arange(len(lines), dtype=np.int32)
+    passages = place[pack.appearance_passages]
+    kept = passages >= 0
+    columns, renumbered = np.unique(pack.appearance_columns[kept], return_inverse=True)
+    ids = tuple(pack.passages[line] for line in map(int, lines))
+    return replace(
+        pack,
+        passages=ids,
+        passage_index={id: n for n, id in enumerate(ids)},
+        columns=tuple(pack.columns[column] for column in map(int, columns)),
+        appearance_passages=passages[kept],
+        appearance_columns=renumbered.astype(np.int32),
+        appearance_probabilities=pack.appearance_probabilities[kept],
     )
 
 
