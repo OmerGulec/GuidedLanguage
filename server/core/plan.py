@@ -164,8 +164,8 @@ def _new(
 ) -> tuple[str, ...]:
     """New items and other spellings of known words spend the new budget; rungs that unlocked get an
     equal allowance of their own, so a goal with more rungs adds cards without slowing the pace of
-    new words. New grammar also spends the grammar cap, and the lessons left of
-    the day's."""
+    new words. New grammar also spends the grammar cap, that from N3 on a smaller one within it, and
+    the lessons left of the day's."""
     today = study_day(now, settings)
     learned_today = [
         card
@@ -197,6 +197,8 @@ def _new(
         ),
     ]
     grammar_left = max(0, settings.grammar_cap - len(grammar_started))
+    advanced_started = sum(item in ranking.advanced for item in grammar_started)
+    advanced_left = max(0, settings.advanced_grammar_cap - advanced_started)
     lessons_left = _lessons_left(state, ranking, today, settings) - lessons
     chosen_started = sum(
         card.rung in FIRST_RUNGS and card.items[0] in state.chosen for card in learned_today
@@ -227,10 +229,12 @@ def _new(
         card = None if _formation(offer, ranking) else Card.parse(offer)
         first = card is None or card.rung in NEW_RUNGS
         grammar = first and (card is None or card.items[0] in ranking.grammar)
+        advanced = grammar and offered_item(offer, ranking) in ranking.advanced
         lesson = grammar and offered_item(offer, ranking) not in state.introduced
         if (
             allowance[first] == 0
             or (grammar and grammar_left == 0)
+            or (advanced and advanced_left == 0)
             or (lesson and lessons_left == 0)
         ):
             continue
@@ -244,6 +248,7 @@ def _new(
             new.append(offer)
             allowance[first] -= 1
             grammar_left -= grammar
+            advanced_left -= advanced
             lessons_left -= lesson
     return tuple(new)
 

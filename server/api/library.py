@@ -22,9 +22,11 @@ from core.passages import SETTLED
 from core.settings import Settings
 from core.state import Choice, State
 from core.values import Values
+from langs.ja.content import read_sections
 from langs.ja.ruby import japanese
 from store.database import per_thread
 from store.pack import read_eligible, read_pack, read_words_with_a_meaning
+from store.paths import SEED_ORDER
 from store.texts import (
     open_texts,
     read_line_translations,
@@ -52,6 +54,8 @@ NEW_STABILITY_DAYS = 21
 # other it has at least so many times.
 MOSTLY = 0.5
 FEWEST_WRITTEN = 10
+# The sections of the order grammar is taught in that are past N4, by how their titles begin.
+ADVANCED = ("N3", "N2")
 
 
 class KanjiView(BaseModel):
@@ -257,6 +261,12 @@ def authored(word_pages: WordPages, pack: Pack) -> Authored:
             OtherSpelling(other.id, other.spelling, other.first)
             for other in word_pages.spellings.values()
         ],
+        advanced=frozenset(
+            item
+            for section in read_sections(SEED_ORDER)
+            if section.title.startswith(ADVANCED)
+            for item in section.items
+        ),
     )
 
 

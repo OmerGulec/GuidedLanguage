@@ -35,6 +35,8 @@ class Authored:
     # The passage each gap question takes its word out of; no other word is asked one.
     gaps: Mapping[str, str] = field(default_factory=dict[str, str])
     other_spellings: Sequence[OtherSpelling] = ()
+    # Grammar from N3 on, of which a day teaches less.
+    advanced: Set[str] = frozenset()
 
 
 NOTHING_AUTHORED = Authored()
@@ -66,6 +68,7 @@ class Ranking:
     order: tuple[str, ...]
     # The passage of each gap question, by its word.
     gaps: Mapping[str, str]
+    advanced: Set[str]
 
 
 def ranking(
@@ -124,6 +127,7 @@ def ranking(
         teachable - pack.grammar.keys() if choosable is None else choosable - latin,
         order,
         authored.gaps,
+        authored.advanced,
     )
 
 

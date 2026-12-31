@@ -4,7 +4,7 @@ from typing import Literal
 
 import numpy as np
 
-from core.candidates import Authored, Ranking, candidates, ranking
+from core.candidates import Authored, Ranking, candidates, offered_item, ranking
 from core.cards import Card
 from core.events import Chosen, Event, Introduced, LookedUp, Marked, Reviewed, Unchosen
 from core.pack import Column, GrammarItem
@@ -454,6 +454,32 @@ def test_new_grammar_spends_the_new_budget_and_stops_at_the_grammar_cap() -> Non
     assert grammar_plan([], 1, settings).new == (RECOGNIZE, TE.id, KOTO_RECOGNIZE)
     shown = [event(at(1, 9), Introduced(TE.id, "new"))]
     assert grammar_plan(shown, 1, settings).new == (RECOGNIZE, KOTO_RECOGNIZE)
+
+
+def test_a_day_holds_one_lesson_of_the_advanced_grammar_beside_the_others() -> None:
+    uses = [GrammarItem(f"use-{n}", "use", (), nuance=False, position=n) for n in range(4)]
+    shape = GrammarItem("shape", "formation", (), nuance=False, position=4)
+    built = GrammarItem("built", "use", ("shape",), nuance=False, position=5)
+    items = [*uses, shape, built]
+    pack = pack_of(tuple(Column(item.id, None) for item in items), graph=items)
+    past = Authored(advanced={"use-1", "use-2", "shape", "built"})
+    order = ranking(pack, TOKYO, everywhere(pack), past)
+
+    def lessons(history: list[Event], day: int = 1) -> list[str]:
+        state = derive(history, TOKYO)
+        now = at(day, 20)
+        new = plan(state, pack, order, "reader", Situation(), TOKYO, now, order.gaps).new
+        return [offered_item(offer, order) for offer in new]
+
+    def read(item: str) -> list[Event]:
+        card = Card((item,), None, "sentence").id
+        return [event(at(1, 8), Introduced(item, "new")), review(card, 1)]
+
+    assert lessons([]) == ["use-0", "use-1"]
+    assert lessons(read("use-1")) == ["use-0"]
+    assert lessons([*read("use-0"), *read("use-3")]) == []
+    assert lessons([*read("use-0"), *read("use-3")], day=2) == ["use-1"]
+    assert lessons([event(at(1, 8), Introduced("shape", "new"))]) == ["use-0"]
 
 
 def test_a_marked_item_comes_up_for_review_sooner_when_nobody_checked_it() -> None:

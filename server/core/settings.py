@@ -24,6 +24,8 @@ class Settings:
     new_budget: int = 10
     # Grammar uses, formations and systems a day, within the new budget (009).
     grammar_cap: int = 2
+    # How many of them may be from N3 on, whose lessons would otherwise run far ahead of the words.
+    advanced_grammar_cap: int = 1
     # Grammar lessons a day, those that come before reviews first and new grammar in what they
     # leave (014). A higher grammar cap raises it.
     lessons_per_day: int = 3

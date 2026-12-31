@@ -31,7 +31,7 @@ KINDS: tuple[Kind, ...] = ("words", "grammar")
 LONGEST_PART = 300
 STARTS_BEFORE: Mapping[Part, int] = {"lessons": 900, "reviews": 600, "new": 300}
 # Learners on a day with words to be typed, and on one with a known word in another spelling.
-TYPING = ("three-months", 20)
+TYPING = ("three-months", 22)
 SPELLING = ("back-after-months", 5)
 LEARNERS = [("importer", 0), ("third-day", 0), ("third-day", 40), TYPING, SPELLING]
 
