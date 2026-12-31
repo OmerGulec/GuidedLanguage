@@ -2,7 +2,7 @@ from dataclasses import replace
 from datetime import timedelta
 from typing import Literal
 
-from core.candidates import Ranking, candidates, ranking
+from core.candidates import Authored, Ranking, candidates, ranking
 from core.cards import Card
 from core.events import Chosen, Event, Introduced, LookedUp, Marked, Reviewed, Unchosen
 from core.pack import Column, GrammarItem
@@ -28,7 +28,7 @@ RECOGNIZE = Card((WAKARU,), "分かる", "recognize").id
 LISTEN = Card((WAKARU,), None, "listen").id
 KOTO_RECOGNIZE = Card((KOTO,), None, "recognize").id
 GAP = Card((WAKARU,), None, "gap").id
-ASKED_BOTH_WAYS = ranking(PACK, TOKYO, everywhere(PACK), gaps={WAKARU})
+ASKED_BOTH_WAYS = ranking(PACK, TOKYO, everywhere(PACK), Authored(gaps={WAKARU: "p0"}))
 # The first day an item's other cards may come after its card was answered on day 2.
 RESTED = 2 + TOKYO.spacing_days
 
@@ -43,7 +43,15 @@ def learned(card: str, item: str = WAKARU) -> list[Event]:
 
 def planned(history: list[Event], day: int, settings: Settings = TOKYO, **situation: bool) -> Plan:
     state = derive(history, settings)
-    return plan(state, PACK, RANKING, "listener", Situation(**situation), settings, at(day, 20))
+    return plan(
+        state,
+        PACK,
+        RANKING,
+        "listener",
+        Situation(**situation),
+        settings,
+        at(day, 20),
+    )
 
 
 def reader(history: list[Event], day: int, ranking: Ranking = ASKED_BOTH_WAYS) -> Plan:
@@ -231,7 +239,13 @@ def words_plan(history: list[Event], day: int, hour: int = 20) -> tuple[str, ...
     settings = replace(TOKYO, new_budget=4)
     state = derive(history, settings)
     return plan(
-        state, WORDS_PACK, WORDS_RANKING, "reader", Situation(), settings, at(day, hour)
+        state,
+        WORDS_PACK,
+        WORDS_RANKING,
+        "reader",
+        Situation(),
+        settings,
+        at(day, hour),
     ).new
 
 
@@ -267,7 +281,8 @@ def test_a_chosen_word_needs_no_sentence_and_is_learned_as_it_was_spelled() -> N
     history = [event(at(1, 9), Chosen("w:barrier", spelling="結界"))]
 
     def offered(order: Ranking) -> tuple[str, ...]:
-        return plan(derive(history, TOKYO), PACK, order, "reader", Situation(), TOKYO, at(2, 9)).new
+        state = derive(history, TOKYO)
+        return plan(state, PACK, order, "reader", Situation(), TOKYO, at(2, 9)).new
 
     assert offered(known)[0] == Card(("w:barrier",), "結界", "recognize").id
     # A word with no meaning, or that no dictionary has, is not.
@@ -287,13 +302,13 @@ def test_a_word_taken_back_does_not_come_by_itself_the_same_day() -> None:
 
 def test_words_to_be_typed_come_with_the_chosen_first() -> None:
     settings = replace(TOKYO, typed_per_day=1)
-    order = ranking(PACK, settings, everywhere(PACK), gaps=set(WORDS))
+    order = ranking(PACK, settings, everywhere(PACK), Authored(gaps=dict.fromkeys(WORDS, "p0")))
     days = (1, 2, 6, 20, 60)
     learned = [review(first_card(word), day) for word in WORDS for day in days]
     chosen = event(at(0, 9), Chosen(WORDS[-1]))
 
     def typed(history: list[Event]) -> list[str]:
-        state = derive(history, settings, order.gaps)
+        state = derive(history, settings, order.gaps.keys())
         found = plan(state, PACK, order, "reader", Situation(), settings, at(125, 9)).reviews
         return [card for card in found if card.endswith("/cloze")]
 
@@ -344,7 +359,15 @@ TE_UNDO = Card((TE.id,), None, "undo").id
 
 def grammar_plan(history: list[Event], day: int, settings: Settings = TOKYO) -> Plan:
     state = derive(history, settings)
-    return plan(state, GRAMMAR_PACK, GRAMMAR_RANKING, "reader", Situation(), settings, at(day, 20))
+    return plan(
+        state,
+        GRAMMAR_PACK,
+        GRAMMAR_RANKING,
+        "reader",
+        Situation(),
+        settings,
+        at(day, 20),
+    )
 
 
 def test_rank_is_frequency_over_effort_and_building_blocks_take_their_best_dependent() -> None:
@@ -369,6 +392,21 @@ def test_grammar_the_authored_order_lists_comes_first_in_that_order_whatever_its
     pack = pack_of(everyday, everyday, (Column("rare", None),), graph=[rare, common, unlisted])
 
     assert ranking(pack, TOKYO, everywhere(pack)).order == ("rare", "common", "word", "unlisted")
+
+
+def test_words_with_a_page_come_after_grammar_and_before_the_rest_each_the_most_common_first() -> (
+    None
+):
+    topic = GrammarItem("topic", "use", (), nuance=False, position=0)
+    pack = pack_of(
+        *((Column(word, None),) for n, word in enumerate(WORDS) for _ in range(5 - n)),
+        (Column("topic", None),),
+        graph=[topic],
+    )
+    paged = Authored(pages={WORDS[1], WORDS[3], "w:not in the library"})
+    order = ranking(pack, TOKYO, everywhere(pack), paged).order
+
+    assert order == ("topic", WORDS[1], WORDS[3], WORDS[0], WORDS[2], WORDS[4])
 
 
 def test_grammar_waits_for_its_formation_page_and_never_for_a_system() -> None:

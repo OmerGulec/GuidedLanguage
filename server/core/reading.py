@@ -110,7 +110,7 @@ def words_left(
         words = settings.reading_start + settings.reading_per_word * bisect_left(met, day)
         due = state.due.get(day)
         if due is None:
-            due = due_on(day, state, ranking.gaps, settings)
+            due = due_on(day, state, ranking.gaps.keys(), settings)
         return round(words * factor / (2 if asked(due, goal) > settings.halving_due else 1))
 
     factor = 1.0

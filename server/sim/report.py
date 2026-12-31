@@ -9,7 +9,7 @@ from core.settings import Settings
 from core.unknowns import unknowns
 from core.values import values
 from sim.learner import Learner, Simulation
-from sim.learners import HEAVY_NEW_BUDGET, START
+from sim.learners import HEAVY_NEW_BUDGET, START, gap_for_every_word
 from store.pack import read_eligible, read_pack
 from store.paths import PACK
 
@@ -22,11 +22,13 @@ def report() -> None:
     settings = Settings()
     eligible = read_eligible(PACK)
     pack_ranking = ranking(pack, settings, eligible)
-    words = frozenset(column.item for column in pack.columns if column.item not in pack.grammar)
     learners: list[tuple[Learner, Settings, Ranking]] = [
         (Learner("regular", seed=3), settings, pack_ranking),
-        # As if every word had a gap question written, so was asked from its meaning too.
-        (Learner("both ways", seed=3), settings, replace(pack_ranking, gaps=words)),
+        (
+            Learner("both ways", seed=3),
+            settings,
+            replace(pack_ranking, gaps=gap_for_every_word(pack)),
+        ),
         (
             Learner("heavy", seed=4, goal="listener", situation=Situation()),
             replace(settings, new_budget=HEAVY_NEW_BUDGET),

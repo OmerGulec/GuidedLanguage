@@ -493,7 +493,7 @@ def _back_in(card: str, day: Day, library: Library) -> int:
     if Card.parse(card).rung == CLOZE:
         return day.settings.spacing_days
     passed = Event("passed now", day.now, "ours", Reviewed(card, passed=True, method="self"))
-    due = advance(day.state, [passed], day.settings, library.ranking.gaps).cards[card].due
+    due = advance(day.state, [passed], day.settings, library.ranking.gaps.keys()).cards[card].due
     return (study_day(due, day.settings) - day.study_day).days
 
 

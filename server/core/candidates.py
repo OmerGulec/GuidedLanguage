@@ -1,5 +1,5 @@
 from collections.abc import Iterable, Iterator, Mapping, Sequence, Set
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cache
 
 import numpy as np
@@ -26,6 +26,20 @@ class OtherSpelling:
     first: bool
 
 
+@dataclass(frozen=True, slots=True)
+class Authored:
+    """What was written ahead of time for the course, and decides what it teaches when."""
+
+    # The words with a page.
+    pages: Set[str] = frozenset()
+    # The passage each gap question takes its word out of; no other word is asked one.
+    gaps: Mapping[str, str] = field(default_factory=dict[str, str])
+    other_spellings: Sequence[OtherSpelling] = ()
+
+
+NOTHING_AUTHORED = Authored()
+
+
 @dataclass(frozen=True, slots=True, eq=False)
 class Ranking:
     # Passages holding the item: a word counts each passage once, a grammar use by its highest
@@ -48,18 +62,17 @@ class Ranking:
     # The words that can be learned once a learner chooses them: any that has a meaning, whether or
     # not the library holds it.
     choosable: Set[str]
-    # Every ranked item, highest rank first, ties by id (009).
+    # Every ranked item in the order it is taught in (009).
     order: tuple[str, ...]
-    # The words a gap question is written for; no other word is asked one.
-    gaps: frozenset[str]
+    # The passage of each gap question, by its word.
+    gaps: Mapping[str, str]
 
 
 def ranking(
     pack: Pack,
     settings: Settings,
     eligible: NDArray[np.bool_],
-    gaps: Set[str] = frozenset(),
-    other_spellings: Sequence[OtherSpelling] = (),
+    authored: Authored = NOTHING_AUTHORED,
     choosable: Set[str] | None = None,
 ) -> Ranking:
     """Eligible passages are those the shell may show: translated, and allowed by their
@@ -93,12 +106,12 @@ def ranking(
         if column.item not in best or rank > best[column.item]:
             best[column.item], spellings[column.item] = rank, column.spelling
     latin = {item for item, spelling in spellings.items() if Column(item, spelling) in pack.latin}
-    asked = tuple(other for other in other_spellings if other.item in spellings)
+    asked = tuple(other for other in authored.other_spellings if other.item in spellings)
     first_spellings = {other.item: other.spelling for other in asked if other.first}
 
     frequency = {item: n for item, n in zip(items, totals.tolist(), strict=True) if n}
     ranks = _ranks(frequency, pack.grammar, settings)
-    order = tuple(sorted(ranks, key=lambda item: _place(item, ranks, pack.grammar)))
+    order = tuple(sorted(ranks, key=lambda item: _place(item, ranks, pack.grammar, authored.pages)))
     teachable = exemplified(pack, eligible) - pack.unlisted - latin
     return Ranking(
         frequency,
@@ -110,7 +123,7 @@ def ranking(
         teachable,
         teachable - pack.grammar.keys() if choosable is None else choosable - latin,
         order,
-        frozenset(gaps),
+        authored.gaps,
     )
 
 
@@ -134,15 +147,15 @@ def _ranks(
 
 
 def _place(
-    item: str, ranks: Mapping[str, float], grammar: Mapping[str, GrammarItem]
+    item: str, ranks: Mapping[str, float], grammar: Mapping[str, GrammarItem], pages: Set[str]
 ) -> tuple[int, float, str]:
     """Grammar the authored order lists comes first, in that order, so that grammar is taught
-    as a system rather than as the library happens to use it; everything else follows by rank
-    (009)."""
+    as a system rather than as the library happens to use it; then the words with a page, since
+    those are the ones the course is made of; then everything else, both by rank (009)."""
     position = grammar[item].position if item in grammar else None
     if position is not None:
         return (0, position, item)
-    return (1, -ranks[item], item)
+    return (1 if item in pages else 2, -ranks[item], item)
 
 
 def ranked(frequency: Mapping[str, float], excluded: Set[str]) -> list[str]:
@@ -274,7 +287,7 @@ def showable(card: Card, ranking: Ranking) -> bool:
     """A gap card needs its question written, a grammar use's cards a passage that settles it
     (013)."""
     if card.rung == GAP:
-        return ranking.gaps.issuperset(card.items)
+        return ranking.gaps.keys() >= set(card.items)
     uses = (i for i in card.items if i in ranking.grammar and ranking.grammar[i].kind == "use")
     return ranking.teachable.issuperset(uses)
 

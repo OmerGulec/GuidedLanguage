@@ -121,7 +121,15 @@ def test_a_use_no_passage_settles_is_neither_offered_nor_brought_due() -> None:
 
         def due(history: list[Event]) -> bool:
             state = derive(history, TOKYO)
-            today = plan(state, pack, pack_ranking, "reader", Situation(), TOKYO, later)
+            today = plan(
+                state,
+                pack,
+                pack_ranking,
+                "reader",
+                Situation(),
+                TOKYO,
+                later,
+            )
             return TOPIC_SENTENCE in today.reviews
 
         offered = TOPIC_SENTENCE in candidates(derive([], TOKYO), pack_ranking, "reader")

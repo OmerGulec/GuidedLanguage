@@ -10,6 +10,7 @@ from api.library import Library, listed, meanings, picked_among
 from api.search import Search
 from api.standing import Standing, Standings
 from api.word_pages import WordPage
+from core.candidates import ranked
 from core.events import NOT_TOLD
 from core.pack import Word
 from core.state import Choice
@@ -77,7 +78,7 @@ class Index:
 def index(library: Library, words: Iterable[Word]) -> Index:
     ranking = library.ranking
     meant = {word.id: word for word in words if word.glosses}
-    used = [item for item in ranking.order if item in meant]
+    used = [w for w in ranked(ranking.frequency, ranking.grammar.keys()) if w in meant]
     listed = {id: meant[id] for id in used} | meant
     taught = [item for item in used if item in ranking.teachable]
 

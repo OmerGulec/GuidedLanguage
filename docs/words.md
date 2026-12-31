@@ -241,18 +241,11 @@ What is still missing of N5 is nearly all numbers, days and counters (**Numbers,
 - **Checked besides:** each of the 524 typed as its sentence has it and as that is read is right, and none of the 1,571 wrong words beside them passes. The Dictionary was read through the server on the app's own pack: 5,675 words, the last part "past 5,000" with 675. Not looked at in a browser.
 - **What it took:** 37 agents, some 6,000,000 tokens.
 
-### Not built: New in which order, past the 5,000
+### New in which order
 
-New brings words by how common they are in the library (009), with or without a page. In the first 5,000 that hardly shows: 194 have none. Past it nearly none has one:
+Since 31 December 2026 New brings the words that have a page first, the most common first, and then the rest in the same way (009; the owner, that day: "Fix all eight", `docs/beginner.md`). Before it, a page made no difference. That hardly showed in the first 5,000 words, of which 194 had none. Past them nearly none has one: of the next 1,000 words 177, of the next 3,000 378. Half of the 675 paged words past place 5,000 stood before place 7,532, a tenth of them past 17,659, the last at 40,435. So a learner that far marked mostly words without a page, and in effect never met the rarer N3 and N2 ones.
 
-| The next | Have a page |
-|---|---|
-| 500 | 100 |
-| 1,000 | 177 |
-| 2,000 | 280 |
-| 3,000 | 378 |
-
-Half of the 675 paged words past the 5,000 stand before place 7,532, a tenth of them past 17,659, the last at 40,435. So a learner who gets that far marks mostly words without a page, and in effect never meets the rarer N3 ones unless they choose them. With paged words first, all 675 would come as words 5,001 to 5,675. It changes the Rank of 009, the ranking in `core/candidates.py`, which would have to know the words with a page, and its tests. The owner decides.
+A page written later puts its word ahead of all that have none from the next start of the server on. The Dictionary still lists words by how common they are, page or no page.
 
 ### Not built: numbers, days and counters
 

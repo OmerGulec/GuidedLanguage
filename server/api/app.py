@@ -55,7 +55,7 @@ def create_app(
 ) -> FastAPI:
     server, library = serving(users, pack, clock, secure_cookies, word_pages)
     days = progress.Days(server.db, library)
-    learners = Learners(server.db, library.ranking.gaps, days.recording)
+    learners = Learners(server.db, library.ranking.gaps.keys(), days.recording)
     server = replace(server, learners=learners)
     signed_in = session.signed_in(server)
     listed = index(library, read_words(pack))
@@ -90,7 +90,7 @@ def serving(
     open_database(users).close()
     db = per_thread(lambda: connect(users))
     library = load_library(pack, Settings(), word_pages)
-    server = Server(db, Learners(db, library.ranking.gaps), clock, secure_cookies)
+    server = Server(db, Learners(db, library.ranking.gaps.keys()), clock, secure_cookies)
     return server, library
 
 

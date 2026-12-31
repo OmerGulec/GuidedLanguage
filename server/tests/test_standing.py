@@ -6,7 +6,7 @@ from functools import cache
 import pytest
 
 from api.standing import Back, Coming, Standings
-from core.candidates import offered_item, ranking
+from core.candidates import Authored, offered_item, ranking
 from core.cards import Card
 from core.events import (
     Chosen,
@@ -23,7 +23,13 @@ from core.plan import Situation, plan
 from core.settings import Settings
 from core.state import derive
 from sim.learner import Simulation
-from sim.learners import back_after_months, importer, second_day, third_day
+from sim.learners import (
+    back_after_months,
+    gap_for_every_word,
+    importer,
+    second_day,
+    third_day,
+)
 from store.pack import read_eligible, read_pack
 from tests.history import TOKYO, at, event
 from tests.packs import FIXTURE, everywhere, pack_of
@@ -39,7 +45,7 @@ PACK = pack_of(
     *[(Column(WORD, "分かる"), Column(WORD, None), Column(AND.id, None), Column(NE.id, None))] * 3,
     graph=(LINK, TE, AND, NE),
 )
-RANKING = ranking(PACK, TOKYO, everywhere(PACK), gaps={WORD})
+RANKING = ranking(PACK, TOKYO, everywhere(PACK), Authored(gaps={WORD: "p0"}))
 NEW, LESSON, QUESTION, AGAIN, REVIEWS, NEVER = (
     Coming(when=when) for when in ("new", "lesson", "question", "again", "reviews", "never")
 )
@@ -215,8 +221,7 @@ def test_only_what_held_a_word_fails_when_it_is_forgotten() -> None:
 @cache
 def simulated(name: str) -> Simulation:
     pack, eligible = read_pack(FIXTURE), read_eligible(FIXTURE)
-    words = {column.item for column in pack.columns} - pack.grammar.keys()
-    order = ranking(pack, TOKYO, eligible, gaps=words)
+    order = ranking(pack, TOKYO, eligible, Authored(gaps=gap_for_every_word(pack)))
     # The plan caps a day's reviews and typing; without the caps it says all that waits.
     settings = replace(TOKYO, review_cap=100_000, typed_per_day=100_000)
     match name:
@@ -247,7 +252,7 @@ def misread(simulation: Simulation) -> list[Event]:
 def test_what_comes_next_is_what_the_days_plan_holds(name: str, days: int) -> None:
     simulation = simulated(name)
     settings, order = simulation.settings, simulation.ranking
-    state = derive([*simulation.events, *misread(simulation)], settings, order.gaps)
+    state = derive([*simulation.events, *misread(simulation)], settings, order.gaps.keys())
     now = max(e.at for e in simulation.events) + days * (at(2, 0) - at(1, 0))
     today = plan(state, simulation.pack, order, "reader", READER, settings, now)
     found = Standings(state, order, settings, now)

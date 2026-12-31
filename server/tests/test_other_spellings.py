@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 
 from api.first_tries import read_at_first_sight
-from core.candidates import OtherSpelling, Ranking, ranking
+from core.candidates import Authored, OtherSpelling, Ranking, ranking
 from core.cards import Card
 from core.events import Event, Introduced, LookedUp, Marked, Missed, Reviewed
 from core.pack import Column, Pack
@@ -35,7 +35,7 @@ def spelled(*words: str, first: bool = False) -> list[OtherSpelling]:
 
 
 def ranked(others: Sequence[OtherSpelling], pack: Pack = PACK) -> Ranking:
-    return ranking(pack, TOKYO, everywhere(pack), other_spellings=others)
+    return ranking(pack, TOKYO, everywhere(pack), Authored(other_spellings=others))
 
 
 def answer(card: Card, day: int, passed: bool = True, hour: int = 9) -> Event:

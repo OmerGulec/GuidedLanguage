@@ -22,7 +22,7 @@ from numpy.typing import NDArray
 
 import console
 from api.app import address, create_app, now
-from api.library import gaps, other_spellings
+from api.library import authored
 from api.web import BUILD
 from api.word_pages import read_word_pages
 from core.candidates import Ranking, ranking
@@ -45,7 +45,7 @@ from store.accounts import create_account
 from store.database import open_database
 from store.events import append
 from store.pack import read_eligible, read_pack
-from store.paths import DATA, PACK
+from store.paths import DATA, PACK, SEED_ORDER
 
 LEARNERS: dict[str, Callable[[Pack, Ranking, NDArray[np.bool_], Settings], Simulation]] = {
     "day-zero": day_zero,
@@ -78,16 +78,17 @@ def ending_yesterday(events: list[Event], today: datetime, settings: Settings) -
 
 
 def fingerprint(name: str, pack: Path) -> str:
-    """Changes whenever the learner's simulation could: another pack, other words with a gap
-    question or another spelling, or other code."""
+    """Changes whenever the learner's simulation could: another pack, other words with a page, a
+    gap question or another spelling, another order of the grammar, or other code."""
     stat = pack.stat()
     pages = read_word_pages()
-    asked = sorted(page.id for page in pages.by_word.values() if page.gap is not None)
-    others = other_spellings(pages)
+    asked = sorted((id, page.gap and page.gap.passage) for id, page in pages.by_word.items())
+    others = [(other.id, other.spelling, other.first) for other in pages.spellings.values()]
     digest = hashlib.sha256(
         f"{name}:{pack.resolve()}:{stat.st_size}:{stat.st_mtime_ns}:{asked}:{others}".encode()
     )
     digest.update(LOCKED.read_bytes())
+    digest.update(SEED_ORDER.read_bytes())
     for package in SIMULATED_BY:
         for source in sorted((SERVER / package).rglob("*.py")):
             digest.update(source.read_bytes())
@@ -102,7 +103,7 @@ def simulated(name: str, pack: Path, folder: Path, settings: Settings) -> list[E
 
     read, eligible = read_pack(pack), read_eligible(pack)
     pages = read_word_pages()
-    order = ranking(read, settings, eligible, gaps(pages, read), other_spellings(pages))
+    order = ranking(read, settings, eligible, authored(pages, read))
     events = LEARNERS[name](read, order, eligible, settings).events
     kept.parent.mkdir(parents=True, exist_ok=True)
     for stale in kept.parent.glob(f"{name}-*.pickle"):

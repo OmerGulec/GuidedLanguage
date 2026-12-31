@@ -324,5 +324,5 @@ class Simulation:
             events.append(Event(f"{self.learner.name}-{len(self.events)}", at, "sim", payload))
             self.events.append(events[-1])
             at += ANSWER_TIME
-        self.state = advance(self.state, events, self.settings, self.ranking.gaps)
+        self.state = advance(self.state, events, self.settings, self.ranking.gaps.keys())
         return at

@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from core.candidates import Ranking, ranking
+from core.candidates import Authored, Ranking, ranking
 from core.card_state import CardState
 from core.cards import Card
 from core.days import study_day
@@ -23,7 +23,7 @@ WORD, OTHER = WORDS[0], WORDS[1]
 # The first word is the most common, the last the least.
 PACK = pack_of(*((Column(word, "字"),) for n, word in enumerate(WORDS) for _ in range(9 - n)))
 GAPS = frozenset(WORDS)
-RANKING = ranking(PACK, TOKYO, everywhere(PACK), gaps=GAPS)
+RANKING = ranking(PACK, TOKYO, everywhere(PACK), Authored(gaps=dict.fromkeys(WORDS, "p0")))
 UNTYPED = timedelta(days=TOKYO.untyped_interval_days)
 YEAR = timedelta(days=TOKYO.longest_interval_days)
 DAY = timedelta(days=1)
@@ -59,7 +59,7 @@ def reviews(
     settings: Settings = TOKYO,
     order: Ranking = RANKING,
 ) -> tuple[str, ...]:
-    state = derive(history, settings, order.gaps)
+    state = derive(history, settings, order.gaps.keys())
     return plan(state, PACK, order, "reader", Situation(), settings, when).reviews
 
 

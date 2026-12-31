@@ -4,7 +4,7 @@ from datetime import date, datetime, time
 
 import pytest
 
-from core.candidates import Ranking, candidates, offered_item, ranking
+from core.candidates import Authored, Ranking, candidates, offered_item, ranking
 from core.cards import Card
 from core.days import study_day
 from core.events import Read, Reviewed
@@ -16,7 +16,15 @@ from core.stretches import longest_stretches
 from core.unknowns import unknowns
 from core.values import values
 from sim.learner import STUDY_HOUR, Learner, Simulation
-from sim.learners import START, back_after_months, day_zero, heavy_user, importer, three_months
+from sim.learners import (
+    START,
+    back_after_months,
+    day_zero,
+    gap_for_every_word,
+    heavy_user,
+    importer,
+    three_months,
+)
 from store.pack import read_eligible, read_pack
 from tests.packs import FIXTURE
 
@@ -53,11 +61,10 @@ def test_replaying_a_simulated_history_gives_the_state_built_along_the_way(
 def test_words_with_a_gap_question_are_asked_both_ways_and_each_day_fewer_from_the_meaning() -> (
     None
 ):
-    words = {column.item for column in PACK.columns if column.item not in PACK.grammar}
-    both = ranking(PACK, SETTINGS, ELIGIBLE, gaps=words)
+    both = ranking(PACK, SETTINGS, ELIGIBLE, Authored(gaps=gap_for_every_word(PACK)))
     simulation = Simulation(Learner("both ways", 3), PACK, both, ELIGIBLE, SETTINGS, START)
     simulation.run(40)
-    assert derive(simulation.events, SETTINGS, both.gaps) == simulation.state
+    assert derive(simulation.events, SETTINGS, both.gaps.keys()) == simulation.state
 
     asked: defaultdict[str, list[date]] = defaultdict(list)
     for event in simulation.events:
@@ -127,9 +134,8 @@ def test_a_listening_card_starts_only_after_its_word_graduated(heavy: Simulation
 def test_words_brought_along_are_typed_only_once_their_next_intervals_end() -> None:
     """Until the first of them, each day asks just what it would without typing."""
     settings = replace(SETTINGS, new_budget=2, typed_per_day=3)
-    words = {column.item for column in PACK.columns if column.item not in PACK.grammar}
     without = replace(settings, untyped_interval_days=NEVER, longest_interval_days=NEVER)
-    order = ranking(PACK, settings, ELIGIBLE, gaps=words)
+    order = ranking(PACK, settings, ELIGIBLE, Authored(gaps=gap_for_every_word(PACK)))
     typing, reading = (
         back_after_months(PACK, order, ELIGIBLE, chosen) for chosen in (settings, without)
     )

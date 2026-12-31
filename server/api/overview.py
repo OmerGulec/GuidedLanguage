@@ -69,7 +69,7 @@ def word_share(stretch: Stretch, day: Day, library: Library) -> tuple[float, flo
 
 def show_today(day: Day, library: Library) -> None:
     work, state = Work(day), day.state
-    due = asked(due_on(day.study_day, state, library.ranking.gaps, day.settings), GOAL)
+    due = asked(due_on(day.study_day, state, library.ranking.gaps.keys(), day.settings), GOAL)
     print(f"study day {day.study_day}: {due} cards due")
     print(
         f"Today asks {len(work.lessons)} lessons, {len(work.reviews)} reviews, {len(work.new)} new"

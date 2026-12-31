@@ -29,6 +29,20 @@ HEAVY_NEW_BUDGET = 15
 TEXTS_OPEN_BY = 365
 
 
+def gap_for_every_word(pack: Pack) -> dict[str, str]:
+    """As if every word had a gap question written, on the shortest passage that has it."""
+    sizes = np.bincount(pack.appearance_passages, minlength=len(pack.passages))
+    longest_first = np.argsort(-sizes[pack.appearance_passages], kind="stable")
+    columns: list[int] = pack.appearance_columns[longest_first].tolist()
+    passages: list[int] = pack.appearance_passages[longest_first].tolist()
+    items = [column.item for column in pack.columns]
+    return {
+        items[column]: pack.passages[passage]
+        for column, passage in zip(columns, passages, strict=True)
+        if items[column] not in pack.grammar
+    }
+
+
 def day_zero(
     pack: Pack, ranking: Ranking, eligible: NDArray[np.bool_], settings: Settings
 ) -> Simulation:

@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 from api.prose import Block, blocks, taught
 from api.ruby import Printed, Ruby, chosen
 from api.word_pages import NO_WORD_PAGES, MixedUp, SeenIn, WordPage, WordPages
-from core.candidates import OtherSpelling, Ranking, ranking
+from core.candidates import Authored, OtherSpelling, Ranking, ranking
 from core.cards import FIRST_RUNGS, Card
 from core.pack import Column, Pack, Register, Role, Source, Word
 from core.passages import SETTLED
@@ -202,12 +202,7 @@ def load_library(path: Path, settings: Settings, word_pages: WordPages = NO_WORD
         texts,
         pack,
         ranking(
-            pack,
-            settings,
-            eligible,
-            gaps(word_pages, pack),
-            other_spellings(word_pages),
-            read_words_with_a_meaning(path),
+            pack, settings, eligible, authored(word_pages, pack), read_words_with_a_meaning(path)
         ),
         eligible,
         columns,
@@ -226,19 +221,20 @@ def _written(pack: Pack) -> Mapping[str, Mapping[str | None, int]]:
     return words
 
 
-def other_spellings(word_pages: WordPages) -> list[OtherSpelling]:
-    return [
-        OtherSpelling(other.id, other.spelling, other.first)
-        for other in word_pages.spellings.values()
-    ]
-
-
-def gaps(word_pages: WordPages, pack: Pack) -> frozenset[str]:
-    """The words whose gap question can be asked: the pack has its sentence."""
-    return frozenset(
-        page.id
-        for page in word_pages.by_word.values()
-        if page.gap is not None and page.gap.passage in pack.passage_index
+def authored(word_pages: WordPages, pack: Pack) -> Authored:
+    pages = word_pages.by_word
+    return Authored(
+        pages=pages.keys(),
+        # A question can be asked where the pack has its sentence.
+        gaps={
+            id: page.gap.passage
+            for id, page in pages.items()
+            if page.gap is not None and page.gap.passage in pack.passage_index
+        },
+        other_spellings=[
+            OtherSpelling(other.id, other.spelling, other.first)
+            for other in word_pages.spellings.values()
+        ],
     )
 
 

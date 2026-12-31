@@ -144,7 +144,8 @@ def _new(
 ) -> tuple[str, ...]:
     """New items and other spellings of known words spend the new budget; rungs that unlocked get an
     equal allowance of their own, so a goal with more rungs adds cards without slowing the pace of
-    new words. New grammar also spends the grammar cap, and the lessons left of the day's."""
+    new words. New grammar also spends the grammar cap, and the lessons left of
+    the day's."""
     today = study_day(now, settings)
     learned_today = [
         card
@@ -153,23 +154,29 @@ def _new(
         and card.id not in state.begun_by_miss
         and not begun_by_lesson(card, state)
     ]
-    formations_today = sum(
-        lesson.day == today and lesson.reason == "new" and _formation(item, ranking)
+    formations_today = [
+        item
         for item, lesson in state.taught.items()
-    )
+        if lesson.day == today and lesson.reason == "new" and _formation(item, ranking)
+    ]
     started = Counter(card.rung in NEW_RUNGS for card in learned_today)
     # What was marked known and missed today has its place already, by that answer.
     answered = {item for card in learned_today for item in card.items}
     reteaching = sum(item not in answered for item in reteach)
     later_rungs = any(len(ladder(kind, goal)) > 1 for kind in LADDERS)
     allowance = {
-        True: max(0, settings.new_budget - started[True] - formations_today - reteaching),
+        True: max(0, settings.new_budget - started[True] - len(formations_today) - reteaching),
         False: max(0, settings.new_budget - started[False]) if later_rungs else 0,
     }
-    grammar_started = sum(
-        card.rung in FIRST_RUNGS and card.items[0] in ranking.grammar for card in learned_today
-    )
-    grammar_left = max(0, settings.grammar_cap - grammar_started - formations_today)
+    grammar_started = [
+        *formations_today,
+        *(
+            card.items[0]
+            for card in learned_today
+            if card.rung in FIRST_RUNGS and card.items[0] in ranking.grammar
+        ),
+    ]
+    grammar_left = max(0, settings.grammar_cap - len(grammar_started))
     lessons_left = _lessons_left(state, ranking, today, settings) - lessons
     chosen_started = sum(
         card.rung in FIRST_RUNGS and card.items[0] in state.chosen for card in learned_today
@@ -334,7 +341,7 @@ def _reviews(
         ):
             continue
         if held.due < end_of_day and typed_first(
-            card, held, state.made_due, state.typed, ranking.gaps, today, settings
+            card, held, state.made_due, state.typed, ranking.gaps.keys(), today, settings
         ):
             to_type.update(card.items)
             continue
