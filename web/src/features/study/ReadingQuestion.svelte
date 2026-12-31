@@ -6,8 +6,9 @@
 	import Japanese from '../../ui/Japanese.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
+	import Question from './Question.svelte';
 	import type { Reading } from './reading.svelte';
-	import { HOW_IT_IS_READ, onceMore, question, TYPE_AS_IT_SOUNDS } from './wording';
+	import { HOW_IT_IS_READ, onceMore, TYPE_AS_IT_SOUNDS } from './wording';
 
 	interface Props {
 		card: Extract<Step, { kind: 'card' }>;
@@ -20,7 +21,7 @@
 	const again = $derived(reading.judged === null ? null : onceMore(reading.judged));
 </script>
 
-<Text>{question(card)}</Text>
+<Question {card} />
 <Japanese size="word">{card.spelling}</Japanese>
 <Stack gap="tight">
 	<Answer

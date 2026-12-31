@@ -15,6 +15,7 @@
 		type TextOffer,
 		type TextView
 	} from '../../api/client';
+	import { enter } from '../../api/entrance';
 	import Band from '../../ui/Band.svelte';
 	import Content from '../../ui/Content.svelte';
 	import Hint from '../../ui/Hint.svelte';
@@ -121,7 +122,7 @@
 	async function load(): Promise<void> {
 		const found = await nextReading();
 		if (found === SIGNED_OUT) {
-			await goto('/sign-in');
+			await enter();
 			return;
 		}
 		reading = found;
@@ -148,7 +149,7 @@
 	async function toggleBoundaries(now: Settings): Promise<void> {
 		chosen = { ...now, boundaries: !now.boundaries };
 		const saved = await saveSettings(chosen);
-		if (saved === SIGNED_OUT) await goto('/sign-in');
+		if (saved === SIGNED_OUT) await enter();
 	}
 
 	function count(now: number): void {
@@ -159,7 +160,7 @@
 	async function tell(payloads: Payload[]): Promise<void> {
 		const outcome = await recordAll(payloads);
 		if (outcome === SIGNED_OUT) {
-			await goto('/sign-in');
+			await enter();
 			return;
 		}
 		clockAhead = outcome.length === 0;

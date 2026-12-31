@@ -72,6 +72,9 @@ export function onceMore(judged: ReadAs): string | null {
 	}
 }
 
+/** Over the first question on a word of a list the learner pasted. */
+export const FROM_YOUR_LIST = 'From your list';
+
 export const FIRST_IN_YOUR_HEAD = 'Answer in your head first.';
 export const COMES_BACK = 'It comes back before you finish today.';
 

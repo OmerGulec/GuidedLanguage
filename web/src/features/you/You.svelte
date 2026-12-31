@@ -8,7 +8,6 @@
 		progress,
 		saveSettings,
 		settings,
-		SIGNED_OUT,
 		signOut,
 		type AnswersKept,
 		type Progress,
@@ -28,6 +27,7 @@
 	import Answers from './Answers.svelte';
 	import { EXAMPLE, EXAMPLE_ENGLISH, EXAMPLE_NOTE, EXAMPLE_WORDS, exampleRuby } from './example';
 	import HowFar from './HowFar.svelte';
+	import WordLists from './WordLists.svelte';
 
 	const LAST_HOUR = 23;
 	const device = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -53,7 +53,7 @@
 		const next = { ...now, ...changed };
 		chosen = next;
 		sending = sending.then(async () => {
-			if ((await saveSettings(next)) === SIGNED_OUT) await goto('/sign-in');
+			await answered(saveSettings(next));
 		});
 	}
 
@@ -73,6 +73,8 @@
 				<HowFar progress={found.progress} broughtAlong={found.answers.brought_along > 0} />
 				<Answers kept={found.answers} />
 			{/if}
+
+			<WordLists />
 
 			<Section title="How Japanese is shown" id={SETTINGS}>
 				<Choice

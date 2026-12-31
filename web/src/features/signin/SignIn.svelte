@@ -27,7 +27,8 @@
 	}
 </script>
 
-<Band title="Sign in" />
+<!-- A browser that has been signed in here opens on this screen, also for somebody new to it. -->
+<Band title="Sign in" link={{ name: 'New here?', href: '/start' }} />
 <form onsubmit={submit}>
 	<Content>
 		<Stack narrow>

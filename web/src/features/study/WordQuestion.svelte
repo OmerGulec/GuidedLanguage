@@ -6,7 +6,8 @@
 	import Text from '../../ui/Text.svelte';
 	import GapSentence from './GapSentence.svelte';
 	import type { Asked } from './picking';
-	import { FIRST_IN_YOUR_HEAD, PICKS, question } from './wording';
+	import Question from './Question.svelte';
+	import { FIRST_IN_YOUR_HEAD, PICKS } from './wording';
 
 	interface Props {
 		card: Extract<Step, { kind: 'card' }>;
@@ -21,7 +22,7 @@
 	let { card, asked, picked, open, onpick }: Props = $props();
 </script>
 
-<Text>{question(card)}</Text>
+<Question {card} />
 {#if card.gap !== null}
 	<GapSentence {card} />
 {:else}

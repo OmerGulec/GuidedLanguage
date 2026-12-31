@@ -98,7 +98,7 @@ test('lessons: grammar brought along is taught, then asked, before its reviews',
 
 	// One already known is skipped, and the next takes its place among the day's three.
 	const skipped = await heading();
-	await walk.press('I know this');
+	await walk.press('I knew this');
 	expect(await heading()).not.toBe(skipped);
 
 	for (let n = 0; n < LESSONS_A_DAY; n++) {

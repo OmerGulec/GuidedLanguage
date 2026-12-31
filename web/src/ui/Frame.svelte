@@ -7,6 +7,7 @@
 	}
 
 	interface Props {
+		/** None on a screen that stands before the app's places. */
 		places: Place[];
 		current: string;
 		children: Snippet;
@@ -16,13 +17,15 @@
 </script>
 
 <div class="frame">
-	<nav aria-label="Main">
-		{#each places as place (place.href)}
-			<a href={place.href} aria-current={place.href === current ? 'page' : undefined}>
-				{place.name}
-			</a>
-		{/each}
-	</nav>
+	{#if places.length > 0}
+		<nav aria-label="Main">
+			{#each places as place (place.href)}
+				<a href={place.href} aria-current={place.href === current ? 'page' : undefined}>
+					{place.name}
+				</a>
+			{/each}
+		</nav>
+	{/if}
 	<main>
 		<div class="page">{@render children()}</div>
 	</main>

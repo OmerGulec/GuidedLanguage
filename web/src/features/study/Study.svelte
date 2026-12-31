@@ -12,6 +12,7 @@
 		type Payload,
 		type Step
 	} from '../../api/client';
+	import { enter } from '../../api/entrance';
 	import { itemHref } from '../../ui/address';
 	import Band from '../../ui/Band.svelte';
 	import Content from '../../ui/Content.svelte';
@@ -62,7 +63,7 @@
 	async function load(): Promise<void> {
 		const found = await nextStep(part);
 		if (found === SIGNED_OUT) {
-			await goto('/sign-in');
+			await enter();
 			return;
 		}
 		next = found;
@@ -91,7 +92,7 @@
 		busy = true;
 		const outcome = await record(payload);
 		if (outcome === SIGNED_OUT) {
-			await goto('/sign-in');
+			await enter();
 			return;
 		}
 		clockAhead = outcome === 'clock ahead';
@@ -101,6 +102,23 @@
 		}
 		await load();
 		busy = false;
+	}
+
+	/** I knew this, on a page not met before: a word in the spelling it shows, and a grammar point as
+	 * in Lessons, so that its lesson has come. Either is checked within three weeks (014). */
+	function known(page: Exclude<Step, { kind: 'card' | 'done' }>): Payload {
+		const { item } = page;
+		if (page.kind === 'page' || item.kind !== 'word') {
+			return {
+				kind: 'marked',
+				item: item.id,
+				status: 'known',
+				reason: 'lesson',
+				spelling: NOT_TOLD
+			};
+		}
+		const spelling = item.spellings.includes(page.spelling) ? page.spelling : null;
+		return { kind: 'marked', item: item.id, status: 'known', reason: 'hand', spelling };
 	}
 
 	function mark(card: Card, passed: boolean): Promise<void> {
@@ -122,7 +140,7 @@
 		if (checked === null || busy) return;
 		busy = true;
 		if ((await checked.check()) === SIGNED_OUT) {
-			await goto('/sign-in');
+			await enter();
 			return;
 		}
 		if (checked.over) reveal();
@@ -145,7 +163,7 @@
 		busy = true;
 		const outcome = await record({ kind: 'retracted', event: last });
 		if (outcome === SIGNED_OUT) {
-			await goto('/sign-in');
+			await enter();
 			return;
 		}
 		last = null;
@@ -158,6 +176,10 @@
 		throw new Error(`no screen for the step ${JSON.stringify(step)}`);
 	}
 </script>
+
+{#snippet knew(page: Exclude<Step, { kind: 'card' | 'done' }>)}
+	<Key quiet shortcut="k" disabled={busy} onpress={() => answer(known(page))}>I knew this</Key>
+{/snippet}
 
 <Band
 	title={TITLES[part]}
@@ -254,6 +276,7 @@
 							passage: step.passage?.id ?? null
 						})}>Continue</Key
 				>
+				{@render knew(step)}
 				{#if step.added}
 					<Key
 						quiet
@@ -268,21 +291,7 @@
 					onpress={() => answer({ kind: 'introduced', item: step.item.id, reason: step.reason })}
 					>Continue</Key
 				>
-				{#if step.reason === 'lesson'}
-					<Key
-						quiet
-						shortcut="k"
-						disabled={busy}
-						onpress={() =>
-							answer({
-								kind: 'marked',
-								item: step.item.id,
-								status: 'known',
-								reason: 'lesson',
-								spelling: NOT_TOLD
-							})}>I know this</Key
-					>
-				{/if}
+				{#if step.reason !== 'reteach'}{@render knew(step)}{/if}
 			{:else}
 				<Key shortcut="Enter" onpress={() => goto('/')}>Continue</Key>
 			{/if}

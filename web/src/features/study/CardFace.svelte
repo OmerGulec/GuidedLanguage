@@ -8,7 +8,8 @@
 	import Text from '../../ui/Text.svelte';
 	import { marks, readings } from './marks';
 	import Meanings from './Meanings.svelte';
-	import { passWhen, question } from './wording';
+	import Question from './Question.svelte';
+	import { passWhen } from './wording';
 
 	interface Props {
 		/** A card the learner marks themselves. */
@@ -23,7 +24,7 @@
 </script>
 
 <Stack gap="tight">
-	<Text>{question(card)}</Text>
+	<Question {card} />
 	{#if shown}<Text size="small">{passWhen(card)}</Text>{/if}
 </Stack>
 {#if item.kind === 'word'}

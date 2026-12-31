@@ -1,6 +1,6 @@
 /** What You says of how far the learner has come. */
 
-import type { Progress, StudyDay } from '../../api/client';
+import type { PastedBefore, Progress, StudyDay } from '../../api/client';
 import { WEEK } from '../../ui/growth';
 
 export type Kind = Progress['kinds'][number]['kind'];
@@ -59,6 +59,34 @@ export function answers(total: number, broughtAlong: number): string {
 	return broughtAlong === 0
 		? `${all}.`
 		: `${all}, ${broughtAlong.toLocaleString('en')} of them from Renshuu.`;
+}
+
+export const WORDS_YOU_KNOW =
+	"Words you know from elsewhere, an app or a textbook, can be pasted as a list, so that New doesn't bring them.";
+
+const words = (count: number): string =>
+	`${count.toLocaleString('en')} ${count === 1 ? 'word' : 'words'}`;
+
+export function listed(list: PastedBefore): string {
+	const day = new Date(`${list.day}T12:00`).toLocaleDateString('en-GB', {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric'
+	});
+	const asked = list.words - list.unasked;
+	const so = asked === 0 ? 'none asked yet' : `${asked.toLocaleString('en')} asked so far`;
+	return `Your list of ${day}: ${words(list.words)}, ${so}.`;
+}
+
+/** What taking a list back does. */
+export function newAgain(list: PastedBefore): string {
+	if (list.unasked === list.words) return 'Its words are new again.';
+	const rest = list.unasked === 1 ? 'The one word' : `The ${words(list.unasked)}`;
+	return `${rest} no question has asked yet ${list.unasked === 1 ? 'is' : 'are'} new again.`;
+}
+
+export function takenBack(count: number): string {
+	return `Taken back: ${words(count)} ${count === 1 ? 'is' : 'are'} new again.`;
 }
 
 export function copyName(saved: Date): string {

@@ -21,6 +21,8 @@
 
 	// Lessons, Reviews and New are steps of the day's work, so they stay under Today.
 	const STEPS = ['/lessons', '/reviews', '/new'];
+	// What comes before there is a day to go to.
+	const ENTRANCES = ['/start', '/sign-in'];
 	const place = $derived(`/${page.url.pathname.split('/')[1]}`);
 	const current = $derived(STEPS.includes(place) ? '/' : place);
 
@@ -37,9 +39,11 @@
 
 <svelte:window onunhandledrejection={() => (failed = true)} />
 
-<Frame places={page.url.pathname === '/sign-in' ? [] : PLACES} {current}>
+<Frame places={ENTRANCES.includes(place) ? [] : PLACES} {current}>
 	{#if failed}
-		<Notice>The server did not answer as expected. Check that it is running, then reload.</Notice>
+		<Notice>
+			The server did not answer as expected. Check that it is running, then try again, or reload.
+		</Notice>
 	{/if}
 	{@render children()}
 </Frame>

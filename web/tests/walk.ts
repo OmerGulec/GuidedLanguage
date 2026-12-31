@@ -65,6 +65,13 @@ export class Walk {
 	) {}
 
 	static async start(browser: Browser, learner: Learner, videos: string): Promise<Walk> {
+		const walk = await Walk.newcomer(browser, learner, videos);
+		for (const page of [walk.phone, walk.desktop]) await signIn(page, walk.base);
+		return walk;
+	}
+
+	/** Somebody who opens a learner's server for the first time, in a browser it has never met. */
+	static async newcomer(browser: Browser, learner: Learner, videos: string): Promise<Walk> {
 		// Only Playwright's own browsers come with what a recording takes.
 		const own = process.env['BROWSER_CHANNEL'] === undefined;
 		const phone = await browser.newContext({
@@ -86,7 +93,6 @@ export class Walk {
 				walk.step = ((await response.json()) as Next).step;
 			}
 		});
-		for (const page of [walk.phone, walk.desktop]) await signIn(page, address(learner));
 		return walk;
 	}
 

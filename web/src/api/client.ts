@@ -1,5 +1,6 @@
 /** The server's API. Expected outcomes are in the return types; a failed request throws. */
 
+import { rememberSignedIn } from './entrance';
 import type { components } from './schema';
 
 type Schemas = components['schemas'];
@@ -51,6 +52,10 @@ export type Found = Schemas['Found'];
 export type WordItem = Schemas['WordItem'];
 export type GrammarItem = Schemas['GrammarItem'];
 export type Item = WordItem | GrammarItem;
+/** What became of a pasted list of words. */
+export type ListRead = Schemas['ListRead'];
+/** A list whose words count as known. */
+export type PastedBefore = Schemas['PastedBefore'];
 /** What a list of the Dictionary holds: everything, all that was learned, or one standing. */
 export type Show = 'all' | 'learned' | Standing;
 
@@ -70,9 +75,12 @@ async function call(path: string, init: RequestInit = {}): Promise<Response | Si
 	return response;
 }
 
+/** Everything that is read here takes being signed in. */
 async function read<T>(path: string): Promise<T | SignedOut> {
 	const response = await call(path);
-	return response === SIGNED_OUT ? response : ((await response.json()) as T);
+	if (response === SIGNED_OUT) return response;
+	rememberSignedIn();
+	return (await response.json()) as T;
 }
 
 export async function signIn(email: string, password: string): Promise<'signed in' | 'refused'> {
@@ -82,6 +90,22 @@ export async function signIn(email: string, password: string): Promise<'signed i
 		body: JSON.stringify({ email, password })
 	});
 	return response === SIGNED_OUT ? 'refused' : 'signed in';
+}
+
+/** Makes an account whose days are those of this device, and signs in to it; or says that the email
+ * has one here already. */
+export async function signUp(
+	email: string,
+	password: string
+): Promise<Schemas['SignedUp']['outcome']> {
+	const { timeZone: zone } = Intl.DateTimeFormat().resolvedOptions();
+	const response = await call('/api/account', {
+		method: 'POST',
+		headers: JSON_HEADERS,
+		body: JSON.stringify({ email, password, zone })
+	});
+	if (response === SIGNED_OUT) throw new Error('making an account took being signed in');
+	return ((await response.json()) as Schemas['SignedUp']).outcome;
 }
 
 export async function signOut(): Promise<void> {
@@ -189,6 +213,41 @@ export async function saveSettings(changed: Settings): Promise<Settings | Signed
 	return response === SIGNED_OUT ? response : ((await response.json()) as Settings);
 }
 
+/** Reads a pasted list of words, of which nothing is kept yet. */
+export async function readList(
+	text: string
+): Promise<ListRead | Schemas['NoJapanese'] | SignedOut> {
+	const response = await call('/api/word-lists/read', {
+		method: 'POST',
+		headers: JSON_HEADERS,
+		body: JSON.stringify({ text })
+	});
+	return response === SIGNED_OUT
+		? response
+		: ((await response.json()) as ListRead | Schemas['NoJapanese']);
+}
+
+export function pastedLists(): Promise<PastedBefore[] | SignedOut> {
+	return read<PastedBefore[]>('/api/word-lists');
+}
+
+/** Makes the words of a list new again, but for those a question has asked. */
+export async function takeBack(list: string): Promise<void | SignedOut> {
+	const response = await call(`/api/word-lists/${list}`, { method: 'DELETE' });
+	if (response === SIGNED_OUT) return response;
+}
+
+/** Marks words of a list known, by hand and in the spelling texts mostly have; returns the events'
+ * ids as `recordAll` does. */
+export function markList(list: string, words: string[]): Promise<string[] | SignedOut> {
+	return send(
+		words.map((item) => ({
+			id: `${list}/${item}`,
+			payload: { kind: 'marked', item, status: 'known', reason: 'hand', spelling: NOT_TOLD }
+		}))
+	);
+}
+
 /** Records what the learner did; returns the event's id, or that the server's clock disagrees. */
 export async function record(payload: Payload): Promise<string | 'clock ahead' | SignedOut> {
 	const ids = await recordAll([payload]);
@@ -198,16 +257,19 @@ export async function record(payload: Payload): Promise<string | 'clock ahead' |
 
 /** Records several things the learner did at once, such as the lines of a text read; returns
  * the events' ids, none if the server's clock disagrees. */
-export async function recordAll(payloads: Payload[]): Promise<string[] | SignedOut> {
+export function recordAll(payloads: Payload[]): Promise<string[] | SignedOut> {
+	return send(payloads.map((payload) => ({ id: crypto.randomUUID(), payload })));
+}
+
+async function send(said: { id: string; payload: Payload }[]): Promise<string[] | SignedOut> {
 	const at = new Date().toISOString();
-	const events = payloads.map((payload) => ({ id: crypto.randomUUID(), at, payload }));
 	const response = await call('/api/events', {
 		method: 'POST',
 		headers: JSON_HEADERS,
-		body: JSON.stringify(events)
+		body: JSON.stringify(said.map((one) => ({ ...one, at })))
 	});
 	if (response === SIGNED_OUT) return response;
 
 	const received = (await response.json()) as Schemas['Received'];
-	return received.refused.length > 0 ? [] : events.map((event) => event.id);
+	return received.refused.length > 0 ? [] : said.map((one) => one.id);
 }
