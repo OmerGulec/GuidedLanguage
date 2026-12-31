@@ -8,23 +8,43 @@ from datetime import datetime, timedelta
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError
 
+from store.database import transaction
+from store.settings import write_settings
+
 SESSION_LENGTH = timedelta(days=90)
 TOKEN_BYTES = 32
 
 _hasher = PasswordHasher()
 
 
-def create_account(db: sqlite3.Connection, email: str, password: str, now: datetime) -> int | None:
-    """The new account's id, or None when the email already has one."""
-    try:
-        cursor = db.execute(
-            "INSERT INTO accounts (email, password, created) VALUES (?, ?, ?)",
-            (_normal(email), _hasher.hash(password), now.isoformat()),
-        )
-    except sqlite3.IntegrityError:
-        return None
-    assert cursor.lastrowid is not None
-    return cursor.lastrowid
+def create_account(
+    db: sqlite3.Connection, email: str, password: str, now: datetime, settings: str | None = None
+) -> int | None:
+    """The new account's id, or None when the email already has one. It is made with the settings
+    given, or with none."""
+    # Slow by design, so it comes before anybody else's writes have to wait.
+    hashed = _hasher.hash(password)
+    with transaction(db):
+        try:
+            cursor = db.execute(
+                "INSERT INTO accounts (email, password, created) VALUES (?, ?, ?)",
+                (_normal(email), hashed, now.isoformat()),
+            )
+        except sqlite3.IntegrityError:
+            return None
+        account = cursor.lastrowid
+        assert account is not None
+        if settings is not None:
+            write_settings(db, account, settings)
+    return account
+
+
+def set_password(db: sqlite3.Connection, account: int, password: str) -> None:
+    """Whoever was signed in with the old one is signed out."""
+    hashed = _hasher.hash(password)
+    with transaction(db):
+        db.execute("UPDATE accounts SET password = ? WHERE id = ?", (hashed, account))
+        db.execute("DELETE FROM sessions WHERE account = ?", (account,))
 
 
 def account_by_email(db: sqlite3.Connection, email: str) -> int | None:
@@ -48,6 +68,11 @@ def sign_in(db: sqlite3.Connection, email: str, password: str, now: datetime) ->
         _hasher.verify(stored, password)
     except VerificationError:
         return None
+    return open_session(db, account, now)
+
+
+def open_session(db: sqlite3.Connection, account: int, now: datetime) -> str:
+    """The token of a new session, which signs its holder in to the account."""
     token = secrets.token_urlsafe(TOKEN_BYTES)
     db.execute(
         "INSERT INTO sessions VALUES (?, ?, ?)",

@@ -41,6 +41,20 @@ class LearnerSettings(BaseModel):
     boundaries: bool = False
 
 
+def in_zone(zone: str) -> str:
+    """The settings an account made on a device in a time zone starts with, as they are stored: the
+    zone alone, and the rest as the app has it. A name of a zone we lack is left out."""
+    known = LearnerSettings(zone=zone) if zone in available_timezones() else LearnerSettings()
+    return known.model_dump_json(exclude_unset=True)
+
+
+def as_made(stored: str | None) -> bool:
+    """Whether an account's settings are still those it was made with."""
+    return stored is None or LearnerSettings.model_validate_json(stored).model_fields_set <= {
+        "zone"
+    }
+
+
 def learner_settings(server: Server, account: int) -> LearnerSettings:
     stored = read_settings(server.db(), account)
     return LearnerSettings() if stored is None else LearnerSettings.model_validate_json(stored)

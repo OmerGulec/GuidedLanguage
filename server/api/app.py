@@ -15,10 +15,12 @@ from api import (
     reader,
     session,
     settings,
+    sign_up,
     study,
     today,
     typed,
     web,
+    word_lists,
 )
 from api.entries import index
 from api.learners import Learners
@@ -63,6 +65,7 @@ def create_app(
 
     app = FastAPI(title="GuidedLanguage")
     app.include_router(session.routes(server))
+    app.include_router(sign_up.routes(server))
     app.include_router(events.routes(server, signed_in))
     app.include_router(settings.routes(server, signed_in))
     app.include_router(copies.routes(server, signed_in))
@@ -72,6 +75,7 @@ def create_app(
     app.include_router(reader.routes(server, library, signed_in, asked))
     app.include_router(typed.routes(library, listed.lookup, signed_in))
     app.include_router(dictionary.routes(server, library, listed, signed_in))
+    app.include_router(word_lists.routes(server, library, listed, signed_in))
     if built_web is not None:
         app.include_router(web.routes(built_web))
     return app

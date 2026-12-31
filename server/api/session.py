@@ -30,6 +30,17 @@ def signed_in(server: Server) -> Callable[..., int]:
     return account
 
 
+def keep_signed_in(response: Response, token: str, server: Server) -> None:
+    response.set_cookie(
+        COOKIE,
+        token,
+        max_age=int(SESSION_LENGTH.total_seconds()),
+        httponly=True,
+        samesite="lax",
+        secure=server.secure_cookies,
+    )
+
+
 def routes(server: Server) -> APIRouter:
     router = APIRouter(prefix="/api/session")
 
@@ -38,14 +49,7 @@ def routes(server: Server) -> APIRouter:
         token = sign_in(server.db(), body.email, body.password, server.clock())
         if token is None:
             raise HTTPException(status.HTTP_401_UNAUTHORIZED)
-        response.set_cookie(
-            COOKIE,
-            token,
-            max_age=int(SESSION_LENGTH.total_seconds()),
-            httponly=True,
-            samesite="lax",
-            secure=server.secure_cookies,
-        )
+        keep_signed_in(response, token, server)
 
     @router.delete("", status_code=status.HTTP_204_NO_CONTENT)
     def close_session(response: Response, session: Annotated[str | None, Cookie()] = None) -> None:

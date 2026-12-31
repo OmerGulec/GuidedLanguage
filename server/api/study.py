@@ -14,7 +14,7 @@ import re
 from collections.abc import Callable, Sequence, Set
 from dataclasses import dataclass, replace
 from datetime import date, datetime
-from functools import cached_property
+from functools import cached_property, partial
 from typing import Annotated, Literal
 
 import numpy as np
@@ -50,6 +50,7 @@ from core.unknowns import unknowns
 from core.values import Values, values
 from langs.ja.analyser import is_kana
 from store.texts import read_page, read_passage
+from store.word_lists import is_from_list
 
 # v1 has the Reader goal only (docs/v1.md); other goals arrive as a setting, and their rungs as
 # new members here. `cloze` is asked of every learner before a word is away for long (013).
@@ -107,6 +108,8 @@ class CardStep(BaseModel):
     spelling: str | None
     item: WordView | GrammarView
     passage: PassageView | None
+    # Whether it is the first question on a word of a list the learner pasted.
+    from_list: bool
     # Whether a grammar card's question marks its form, as it does until the card graduates; its
     # answer always does (004).
     marked: bool
@@ -182,7 +185,8 @@ def routes(server: Server, library: Library, signed_in: Callable[..., int]) -> A
         day = planned(server, library, account, Situation(sound, keyboard))
         steps = sequence(part, day, library)
         first = steps[0] if steps else None
-        return Next(step=_step(first, day, library), left=len(steps))
+        listed = partial(is_from_list, server.db(), account)
+        return Next(step=_step(first, day, library, listed), left=len(steps))
 
     return router
 
@@ -353,11 +357,12 @@ def item_of(step: Ask | Teach | Meet, library: Library) -> str:
 
 
 def _step(
-    first: Ask | Teach | Meet | None, day: Day, library: Library
+    first: Ask | Teach | Meet | None, day: Day, library: Library, listed: Callable[[str], bool]
 ) -> CardStep | PageStep | MeetingStep | DoneStep:
+    """`listed` tells whether a word came from a list the learner pasted."""
     match first:
         case Ask(card=card):
-            return _card_step(card, day, library)
+            return _card_step(card, day, library, listed)
         case Teach(item=item, reason=reason):
             spelling = None if item in library.pack.grammar else _missed_in(item, day, library)
             view = _view(library, item, spelling, day)
@@ -385,7 +390,7 @@ def _step(
             return DoneStep()
 
 
-def _card_step(id: str, day: Day, library: Library) -> CardStep:
+def _card_step(id: str, day: Day, library: Library, listed: Callable[[str], bool]) -> CardStep:
     card, held = Card.parse(id), day.state.cards.get(id)
     item = card.items[0]
     view = _view(library, item, card.spelling, day)
@@ -400,6 +405,7 @@ def _card_step(id: str, day: Day, library: Library) -> CardStep:
         spelling=None if isinstance(view, GrammarView) else _spelling(card, view, day, library),
         item=view,
         passage=None if chosen is None else passage_view(library, chosen, day.viewer, item),
+        from_list=card.rung == RECOGNIZE and held is None and listed(item),
         marked=grammar and (held is None or not held.graduated),
         picks=offered,
         types=None if grammar else _types(card, offered),

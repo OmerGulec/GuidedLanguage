@@ -69,6 +69,8 @@ class Index:
     words: Mapping[str, Word]
     # The place of each word that can be taught among the most common.
     place: Mapping[str, int]
+    # The English each word is found by.
+    meanings: Mapping[str, str]
     grammar: Mapping[str, Named]
     sections: Sequence[Section]
     search: Search
@@ -99,6 +101,7 @@ def index(library: Library, words: Iterable[Word]) -> Index:
     return Index(
         words=listed,
         place={item: n for n, item in enumerate(taught, 1)},
+        meanings=meanings,
         grammar=grammar,
         sections=sections(list(grammar), read_sections(SEED_ORDER)),
         search=Search(lookup, meanings | names),

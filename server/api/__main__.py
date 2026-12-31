@@ -1,9 +1,9 @@
 """Running the server: `uv run python -m api [PORT] [--localhost]`.
 
 It listens on every address of this computer, so a phone on the same network can reach it
-(docs/v1.md: local hosting), or with `--localhost` on this computer alone. Make an account first
-with `uv run python -m api.accounts EMAIL`, and build the web app with `npm run build` in `web/`;
-without it only the API is served.
+(docs/v1.md: local hosting), or with `--localhost` on this computer alone. Whoever can reach it can
+make an account of their own. Build the web app first with `npm run build` in `web/`; without it
+only the API is served.
 """
 
 import sys

@@ -1,6 +1,6 @@
 """Puts a saved copy of a learner's answers into an account:
 `uv run python -m api.restore EMAIL FILE`. Events have ids, so doing it twice changes nothing
-(013), and settings are taken only where the account has none of its own."""
+(013), and settings are taken only where the learner has not changed any in the account."""
 
 import sqlite3
 import sys
@@ -12,6 +12,7 @@ from pydantic import ValidationError
 
 import console
 from api.copies import Copy
+from api.settings import as_made
 from store.accounts import account_by_email
 from store.database import open_database
 from store.events import write_stored
@@ -37,7 +38,7 @@ def restore(db: sqlite3.Connection, email: str, copy: Copy) -> Restored | NoAcco
     if account is None:
         return NoAccount()
     added = write_stored(db, account, copy.events)
-    taken = copy.settings is not None and read_settings(db, account) is None
+    taken = copy.settings is not None and as_made(read_settings(db, account))
     if copy.settings is not None and taken:
         write_settings(db, account, copy.settings.model_dump_json())
     return Restored(added, len(copy.events) - added, taken)

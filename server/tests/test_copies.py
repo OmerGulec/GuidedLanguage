@@ -77,6 +77,20 @@ def test_an_empty_account_shows_the_same_once_a_copy_is_put_back(
     assert restore(db, "nobody@example.com", copy) == NoAccount()
 
 
+def test_an_account_made_on_the_first_screen_takes_the_settings_of_a_copy(
+    owner: Path, tmp_path: Path
+) -> None:
+    copy = Copy.model_validate_json(signed_in(owner).get("/api/answers/copy").content)
+    users = tmp_path / "elsewhere.sqlite"
+    elsewhere = app_client(users)
+    made = {**OWNER, "zone": "Europe/Istanbul"}
+    assert elsewhere.post("/api/account", json=made).json() == {"outcome": "made"}
+
+    db = open_database(users)
+    assert restore(db, OWNER["email"], copy) == Restored(len(copy.events), 0, settings=True)
+    assert elsewhere.get("/api/settings").json() == CHOSEN.model_dump()
+
+
 def test_a_copy_leaves_what_the_account_has(owner: Path) -> None:
     client = signed_in(owner)
     copy = Copy.model_validate_json(client.get("/api/answers/copy").content)
