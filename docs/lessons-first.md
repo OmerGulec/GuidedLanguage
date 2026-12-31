@@ -14,7 +14,7 @@ Status: agreed with the owner on 27 December 2026 and built that day. The plan a
 - **Three lessons a day in all,** or as many as the learner's grammar cap where that is higher. Lessons take them first and new grammar gets what they leave, within its own cap.
 - **Then the question.** Once the day's pages are read, each one's card is asked, in the order read, as in New. A miss comes back in Reviews. The pages on forms (だ, い-adjectives, the ます stem, て) have no question, since a formation has no card yet (013).
 - **The card begins as just taught.** Earlier answers, here or in another app, stay in the events but no longer schedule it: one pass minutes after the lesson would otherwise count as recall over two years, and the card would be gone for two more.
-- **I know this** skips a lesson and takes none of the three, so the next one comes up at once. The item is marked known as of now: its card comes within three weeks, and a failed first answer brings the lesson after all (014).
+- **I knew this** (I know this until 1 January 2027) skips a lesson and takes none of the three, so the next one comes up at once. The item is marked known as of now: its card comes within three weeks, and a failed first answer brings the lesson after all (014).
 - Until its lesson has come up, a credited item still counts as known in what the learner can read, but not for the grammar that builds on it, which waits.
 
 ## With it

@@ -15,7 +15,7 @@ Status: accepted.
 
 **3. The result as a list,** collapsed by stage, defaults set from the check: an untested item takes its stage's result (mostly passed: marked; mostly failed: taught; mixed: marked and reviewed early). Each item shows an example sentence rather than its name. The learner adjusts the list; ticked items become Marked known, with the source in the reason (placement, a course, an import), unticked ones are taught. Ticked ones are taught too, once, before their first review (step 5).
 
-**4. Corrections afterwards.** A lookup or miss in the reader makes a grammar item due (013); every lesson that comes up in Lessons has "I know this". A lesson only read in the Dictionary does not: pressed to say "I have read it", it would bring the lesson, and what it builds on, ahead of the reviews (27 December 2026, by the owner). Placement only needs to be roughly right, because:
+**4. Corrections afterwards.** A lookup or miss in the reader makes a grammar item due (013); every lesson that comes up in Lessons, and every page of New, has "I knew this" (1 January 2027, by the owner). It says knew, because it is read after the page: "I know this" would also fit somebody who has just learned it. A lesson only read in the Dictionary does not: pressed to say "I have read it", it would bring the lesson, and what it builds on, ahead of the reviews (27 December 2026, by the owner). Placement only needs to be roughly right, because:
 
 - First reviews of marks come in order of doubt: untested marks within about three weeks; marks passed in the check later.
 - A failed first review of a mark withdraws it, so memory restarts from real reviews, and re-teaches the item; the item's marked dependents become due the next study day.
@@ -24,11 +24,11 @@ Status: accepted.
 **5. Credited grammar is taught before it is reviewed** (27 December 2026, by the owner). Grammar is credited when an import or a tick says the learner knows it before anything here has shown it. Until then a tick or an import was never new, so its lesson never came up, and the learner was asked about grammar nobody had taught them.
 
 - Its lesson comes up once, before any review of it here, three a day (013, Plan). What counts is that the lesson never came up here, not that the card was never answered. What it builds on comes before it where the learner never met that.
-- "I know this" skips it. The item is then a mark nobody has checked: its card comes within the doubtful period, and a failed first answer brings the lesson.
+- "I knew this" skips it. The item is then a mark nobody has checked: its card comes within the doubtful period, and a failed first answer brings the lesson.
 - Once the lesson is read, the item goes on as one just taught here (013, Memory).
 - While its lesson waits, a credited item counts as known in passages, as before, and not as a prerequisite: what builds on it waits.
 
-**Scope.** Grammar uses and formations are marked known; systems are introduced (009). Words come from imports and "I already know this word". Placement covers reading; production rungs come with the goals that have them. An answer in the check on an item that already has reviews (an import that has faded) is recorded as a review of its sentence card, since it is the same card under the same rule.
+**Scope.** Grammar uses and formations are marked known; systems are introduced (009). Words come from imports, from a list the learner pastes (1 January 2027, by the owner; `docs/start.md`), and from I know this and I knew this. The first question, the reading check and the list of grammar stay for later: until then a learner says so of a grammar point when its lesson comes up. Placement covers reading; production rungs come with the goals that have them. An answer in the check on an item that already has reviews (an import that has faded) is recorded as a review of its sentence card, since it is the same card under the same rule.
 
 **Sentences.** For forms with several uses, sentences come from the 006 test set, labelled by two models; translations from Tatoeba. Until both exist, step 3 stands alone, with the key's own example.
 

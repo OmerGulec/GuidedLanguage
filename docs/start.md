@@ -1,8 +1,8 @@
 # Start: from opening the app to the first lesson
 
-Status: a proposal, 31 December 2026. Drawn, not built, and not yet agreed by the owner. It is gap 6 of `docs/beginner.md`. The drawings and how they were made: `docs/brainstorm/2026-12-31/start/`. One fresh reader has gone through both (`review.md` there).
+Status: agreed by the owner and built on 1 January 2027 (As built, at the end). It is gap 6 of `docs/beginner.md`. The drawings and how they were made: `docs/brainstorm/2026-12-31/start/`. One fresh reader has gone through both (`review.md` there).
 
-**Why.** Today an account takes a typed command. Nothing says what the app is or that it needs kana. Each known word has to be looked up in the Dictionary and marked there, a hundred times for a hundred words. And a new account's day begins at 4 in the morning in UTC, 7 in Istanbul.
+**Why.** Before it, an account took a typed command. Nothing said what the app is or that it needs kana. Each known word had to be looked up in the Dictionary and marked there, a hundred times for a hundred words. And a new account's day began at 4 in the morning in UTC, 7 in Istanbul.
 
 ## The screens
 
@@ -22,7 +22,7 @@ Whoever is signed in sees none of this. Signed out, a browser that has signed in
 
 ## The list
 
-- **What it reads.** One word on each line, in kanji, in kana, or in Latin letters as it sounds where the whole list is so (neko). A reading may follow in brackets, after a slash, a space or a tab, or as Anki keeps it (食[た]べる), and is taken for one only where the dictionary reads the word so: 水、おちゃ、パン are three words. English and further columns are skipped. A form is taken for its word: たべます is 食べる.
+- **What it reads.** One word on each line, in kanji, in kana, or in Latin letters as it sounds where the whole list is so (neko). A reading may follow in brackets, after a slash, a space or a tab, or as Anki keeps it (食[た]べる), or stand before the kanji as in textbooks and dictionaries (はし 橋, はし【橋】), and is taken for one only where the dictionary reads the word so: 水、おちゃ、パン are three words. English and further columns are skipped. A form is taken for its word: たべます is 食べる.
 - **What it picks where several fit.** The word written or read exactly so; among those the one whose meaning is on the line (はし bridge is 橋), else the most common in our library.
 - **What it shows as doubtful.** Only another word that is mainly written or read so, is one of the 6,000 commonest, and is at least a tenth as common as the one taken. Without that rule 68 of 100 everyday words typed in kana had another match, nearly all of them words nobody means: 人 beside 匪徒, bandit.
 - **Marked known by hand (014),** with no spelling told, so each is asked as our texts mostly write it (013): ひと as 人, それ as それ, with 其れ as a card of its own later, as for any word known already. Each comes up within three weeks. One missed is taught, takes one of that day's new places, and stays in Reviews like any word. So a wrong pick brings a common word a little early and costs nothing worse, and the learner may leave the page unread.
@@ -36,7 +36,7 @@ Tried on the full dictionary, with the library of 27 December (`match.py`):
 | N5 and N4, in kanji | 1,254 | 1,225 | 17 | 0 | 1.5 s |
 | N5 to N2, in kanji | 4,785 | 4,585 | 25 | 2 | 1.6 s |
 
-A dozen lines in the shapes above were read as they should be. No real export of Anki or Renshuu was at hand: one of each is to be tried when this is written. An Anki note that starts with a sentence would land under Not found.
+A dozen lines in the shapes above were read as they should be. No real export of Anki or Renshuu was at hand, nor when this was written: see As built. An Anki note that starts with a sentence would land under Not found.
 
 Of the beginner's 100 words the first pick was right for 98; き was meant as 木 and ひ as 火, and both show under Could be another word. Of 850 N5 and N4 words typed in kana alone, it was right for 811.
 
@@ -44,13 +44,13 @@ Of the beginner's 100 words the first pick was right for 98; き was meant as �
 
 ## I knew this, on New's own pages
 
-Lessons and the Dictionary have a key I know this, and New has none. So whoever knows a word that wasn't on their list, or the first fifty grammar points, would spend a day's places on them. In New the key marks a word known by hand in the spelling shown, and a grammar point as Lessons does (reason `lesson`), to be checked within three weeks, and the next one comes up in its place. Tried on the test pack: neither took a place. With `hand`, a grammar point would come back in Lessons.
+Lessons and the Dictionary had a key I know this, and New had none. So whoever knew a word that wasn't on their list, or the first fifty grammar points, spent a day's places on them. In New the key marks a word known by hand in the spelling shown, and a grammar point as Lessons does (reason `lesson`), to be checked within three weeks, and the next one comes up in its place. Tried on the test pack: neither took a place. With `hand`, a grammar point would come back in Lessons.
 
 It says **knew**, there and in Lessons, because it is read after the lesson: I know this would also fit somebody who has just learned it, which 014 keeps off the Dictionary's lessons for that reason.
 
 It takes the place of two things: v1's list of all grammar to tick through before the first day, and I know this on a hundred pages of the Dictionary. Nobody has to judge themselves up front, only say so when the thing is in front of them.
 
-## What it changes in the decisions
+## What it changed in the decisions
 
 - **v1.** Accounts are made on the first screen; the command stays, and also gives an account a new password, since nothing here sends mail. Start's three steps become these screens: no Renshuu key, no grammar list, no result page.
 - **005, First run.** "Beginners start with kana" becomes: beginners are told that they need kana first. Importing cards from another app stays there, for later.
@@ -60,13 +60,11 @@ It takes the place of two things: v1's list of all grammar to tick through befor
 
 No change to `core/`, no new kind of event, no new pack, no new dependency.
 
-## What it takes
+## What it took, as planned
 
 - **Server:** making an account with its zone and its first session; reading a list and matching it, which moves from `integrations/wordlist.py` to `langs/ja/`, where the API may use it. The marks go in as events, by the route there is; taking a list back retracts them.
 - **Web:** a folder `features/start/` with four screens; two new primitives, a box for many lines and words to tick; the key in New; From your list over the check of a word marked known; the box on You.
 - **Tests:** lists as Anki, Renshuu and textbooks write them, each with what must be found; a list pasted twice; an account made at 1 AM in Istanbul has Istanbul's day; I knew this in New takes no place, and its lesson doesn't come back. One scene in the walkthrough.
-
-About as much as You was: one chat.
 
 ## Left out
 
@@ -83,3 +81,39 @@ About as much as You was: one chat.
 
 - **Whether a teenager reads the first screen.** If not, the three words in kana are what stops them, or doesn't.
 - **How the first day feels after a list in kana.** Most of its words come back in kanji, so many of the first checks will be missed, and then taught. At the moment ten questions in a gap come on top of the three in the drawing; gap 2 of `docs/beginner.md` holds those back until they can be read.
+
+## As built (1 January 2027)
+
+- **Where it is.** The screens are in `web/src/features/start/`, the box for many lines and the words to tick in `ui/Lines` and `ui/Ticks`. The server has `api/sign_up.py`, `api/word_lists.py` and `store/word_lists.py`; a list is read by `langs/ja/wordlist.py`. No change to `core/`, no new kind of event, no new table, no new dependency.
+- **The box under You has a page of its own,** `/you/words`, which You leads to: what was found needs a screen and its keys, and You is long already. The lists themselves, each with Take this list back, stand on You.
+- **A list's marks carry its name in their ids** (`word-list/LIST/WORD`). That is how From your list knows its words from one marked in the Dictionary, and how a list is taken back.
+- **A word met here before** keeps its tick, greyed, with Yours already beside it, where its line could mean another word too. Lines with nothing new are only counted.
+- **A word written out is always taken,** whatever an earlier line may have meant: はし, then 箸, ticks the bridge and the chopsticks. And はし after 箸 still asks. A line is told under In your list twice where an earlier one was taken for the same word.
+- **Several words on a line** are each taken, with English beside them or without: 猫 cat, 犬 dog. Of a line with tabs, only the first cell with Japanese.
+- **In Latin letters** the English may stand behind the word or in another column (neko cat), several may share a line, and long vowels may be doubled (koohii).
+- **What the learner ticked or unticked holds** when they change the list and have it read again.
+- **Another word is offered** by how our texts mostly write it, not by the dictionary's first spelling: 彼 no longer offers あれ.
+- **A form in kana** (たべます) takes 30 ms to find, so of one list 500 are tried at most. Pasting a book by mistake takes some 20 seconds, not ten minutes, and no single line holds the server up, however long. Forms with kanji have no such limit.
+- **The browser remembers** that somebody was signed in, and nothing of whom.
+- **Sign in has a link New here?** to the first screen, for a second person on a browser that is known here.
+- **The screen with the box, `/start/words`,** opens for whoever is signed in, as somebody new already is there. The three before it lead them to Today.
+- **An unknown time zone,** which some browsers name, leaves the account in UTC, as the command does.
+- **The command** `api.accounts EMAIL` gives an account that is there a new password, and signs it out everywhere.
+- **A saved copy** put back into an account made on the first screen brings its settings too, as it does into one made by the command (`docs/you.md`).
+
+**Who can make an account:** whoever can open the app's address. Started with `--localhost`, that is this computer alone. Started without, it is everybody on the same network. A new account sees and changes nothing of another: a test holds every screen of one against that of an account on an empty server.
+
+**Tried on 1 January 2027,** on the full library of 31 December and a copy of the owner's database, in Edge:
+
+| List | Lines | Words found | Could be another | Not found | Read in |
+|---|---|---|---|---|---|
+| The beginner's, in kana | 104 | 101 | 11 | 3 | 0.1 s |
+| Every word with a page, in kanji | 6,527 | 6,444 | 60 | 2 | 1.2 s |
+| 20,300 lines, 300 of them left over | 20,300 | 2 different | 0 | 0 | 0.9 s |
+
+- **Marking 6,443 words** takes 1.2 seconds, opening Reviews after that as long, and taking them back a third of one.
+- **With its reading and its English beside it** a word with a page is taken for the right one in 6,517 of 6,527 lines; in kana alone, 963 of the first 1,000, and 23 more show it under Could be another word.
+- **The owner's own screens** were compared before and after, on two copies of their database: Today with its nine lists, the three steps, the Library, the Dictionary with all its lists, You and the settings; then again after thirty answers, and nine days on. Nothing differs but that a card now says it is from no list.
+- **Anki and Renshuu:** the shapes their exports have, with Anki's head lines, its decks and tags, its furigana and its HTML, are read in the tests. A real export of either is still to be tried.
+- **A fresh agent** held it against this page and the owner's rules, and found twelve things: words of a list lost where an earlier line could mean them, or where several shared a line with English, the learner's ticks forgotten by Change the list, and a key left dead after one failed request were the ones that mattered. Those are mended, each with a test or a scene, and so are the smaller ones, but that `/start/words` stays open to whoever is signed in.
+- **The walkthrough** has two scenes for it (`web/tests/start.spec.ts`). On a day that is nearly over the Reviews after a list may hold none yet: the first words come by chance over three weeks.

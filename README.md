@@ -26,8 +26,9 @@ the pack, `data\packs\ja\pack.sqlite` (about 6 minutes at home, 12 on the trip s
 are kept, so a rebuild skips them). `npm run api` writes the API's types for the web app;
 `npm run build` writes the web app to `web\build\`.
 
-Make your account once, from `server\` (it asks for a password twice; nothing shows as you
-type). The email is only a name to sign in with; nothing is sent to it:
+Your account is made on the app's first screen, once the server runs. The email is only a name to
+sign in with; nothing is sent to it. A forgotten password is replaced from `server\` (it asks twice;
+nothing shows as you type), which also makes an account where there is none:
 
 ```powershell
 uv run python -m api.accounts you@example.com
@@ -41,7 +42,8 @@ uv run python -m api
 
 It loads the pack (about 40 seconds) and listens on every address of this PC. The first time,
 Windows asks whether Python may use the network: allow it on private networks only, and a phone
-on the home network can open `http://<this PC's address>:8000`. With no phone to serve, start it
+on the home network can open `http://<this PC's address>:8000`. So can anybody else on it, and make an
+account of their own, which sees nothing of yours. With no phone to serve, start it
 as `uv run python -m api --localhost`: it listens on this PC alone, and Windows doesn't ask.
 
 Checks, before every commit (from `server\`): `uv run ruff check .`, `uv run ruff format --check .`,

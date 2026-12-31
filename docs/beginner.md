@@ -1,6 +1,6 @@
 # From kana to N2
 
-Status: measured on 31 December 2026, on the library of a82c021. The owner, that day: "Fix all eight", gaps 1 to 8 of the plan below. **Written:** 1, 7, 8, and of 2 the gap questions (Four gaps closed, below). **Left:** the easier sentences of 2, and 3 to 6. The rest of this page is the app as it was before.
+Status: measured on 31 December 2026, on the library of a82c021. The owner, that day: "Fix all eight", gaps 1 to 8 of the plan below. **Written:** 1, 7, 8, of 2 the gap questions (Four gaps closed, below), and on 1 January 2027 the start screen of 6 (`docs/start.md`). **Left:** the easier sentences of 2, and 3 to 5. The rest of this page is the app as it was before.
 
 **Why.** The owner, 31 December: "can a person who only knows kana and maybe say.. 100 or so starter words use the app to get to n2?"
 
@@ -140,7 +140,7 @@ In the order that matters most to this person. "Owner" says whether it matters t
 | 3 | The two names of verbs, and the numbers | A section in the lessons on the verb stem and on て and た: what the names mean and how to tell. One to twelve in the lesson on に for a time | the lessons, as 009 has it | with 4 | no |
 | 4 | Words that link sentences | The eight above and their like as words, where they open a sentence, and their pages | the analyser, `phrases.tsv` | yes | yes |
 | 5 | Numbers, days, counters | As `docs/words.md` has it: number and counter joined where the word is read in its own way, some 40 pages | 007, 013; the analyser | with 4 | a little |
-| 6 | Getting in | Start: what the app is, that it needs kana, a list of words pasted and ticked at once; the time zone taken from the browser. And a place to run it, once somebody else is to use it | v1 has Start; `web/`, `api/` | no | only the zone, to check on You |
+| 6, done but for a place to run it | Getting in | Start: what the app is, that it needs kana, a list of words pasted and ticked at once; the time zone taken from the browser (`docs/start.md`). And a place to run it, once somebody else is to use it | v1, 005, 013, 014; `web/`, `api/` | no | the zone, to check on You; I knew this in New |
 | 7, done | The first days' reading | A text counts toward opening the Library by lines that differ | 009; `core/stretches.py`, `core/reading.py` | no | no |
 | 8, done | Long days in months 4 to 6 | One lesson a day from N3 on. Tried: some five minutes a day less, and the same lines read | 009; `core/plan.py` | no | no |
 | 9 | N2's kinds of text | Articles and essays that may be shown, with their English, and the grammar of reports. `docs/sources.md` has some: 政府広報オンライン, modern essays on Aozora, Wikipedia | the pipeline, a reader for each source | yes | yes, later |
@@ -159,4 +159,4 @@ In the order that matters most to this person. "Owner" says whether it matters t
 - The simulator answers by a rule. It forgets as people do on average, never stops for a month, and doesn't find a lesson hard.
 - How long a real beginner takes for a lesson, and whether two a day are too many: nobody has tried.
 - "Known" is the app's word for it, not a test of understanding.
-- What the plan's steps 3 to 6, and easier sentences, bring was not simulated.
+- What the plan's steps 3 to 6, and easier sentences, bring was not simulated. Of 6, whether a pasted list spares a beginner's first weeks shows only in use.

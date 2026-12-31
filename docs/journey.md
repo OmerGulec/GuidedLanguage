@@ -36,7 +36,7 @@ Listening, when it comes, is a fourth step and a sound key on every page, card a
 
 ## First run
 
-One screen says what the app does and what it needs: "This app teaches you to read Japanese. You need to read hiragana and katakana; the app does not teach them yet." Then: "Do you know some Japanese already?" Import from Renshuu or a word list, or tick the grammar you know, or start from the beginning. Then Today.
+One screen says what the app does and that it needs hiragana and katakana. Then an account, then a list of the words known already, or none. Then Today (`docs/start.md`).
 
 ## How it goes
 
@@ -76,7 +76,7 @@ What the path still lacks to reach it:
 2. Grammar teaching: only ている has a lesson. Every other point has a one-line summary.
 3. Formations (the verb forms) have no practice card that works. Until they do, their page teaches them, and the grammar built on them practises them.
 4. Reading: the Library was built on 5 December as one Tatoeba sentence at a time, the shortest known ones first, and the owner reopened it the same day: reading is meant to be the core of the app. Measured since: a simulated learner reads real chats in stretches of five to seven messages from the first month, ten or more from the second, and a page by about month six (`docs/status.md`, Findings).
-5. First run: not built. The Dictionary was, on 27 December 2026 (`docs/dictionary.md`); of You, the settings.
+5. First run: built on 1 January 2027 (`docs/start.md`). The Dictionary was, on 27 December 2026 (`docs/dictionary.md`); of You, the settings.
 6. Grammar and texts beyond N4.
 
 ## Open
