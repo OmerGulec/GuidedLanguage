@@ -175,7 +175,7 @@
   "accent": 0,
   "means": "train, electric train",
   "hook": "The でん of 電話 (でんわ), phone, is electricity. Give it wheels, 車 (しゃ): an electric train.",
-  "passage": "3a591253aeca409a",
+  "passage": "4667c830aa97129e",
   "wrong_readings": [
    "でんわ",
    "でんき",
@@ -618,7 +618,7 @@
   "accent": 2,
   "means": "flower, blossom",
   "hook": "花見 (はなみ) is going out to see the cherry trees in 花 (はな), in flower.",
-  "passage": "df523a959f41dad7",
+  "passage": "73fae6cf47980c46",
   "wrong_readings": [
    "くさ",
    "えだ",
@@ -1538,7 +1538,7 @@
   ],
   "mixed": [],
   "gap": {
-   "passage": "35fe127486e7f727",
+   "passage": "60729f48e5ffe789",
    "start": 0,
    "end": 3,
    "answer": "しかも",
@@ -2557,7 +2557,7 @@
   "accent": 2,
   "means": "river, stream",
   "hook": "Three lines of water running downhill: 川 (かわ), a river.",
-  "passage": "bb7027ab939bb15a",
+  "passage": "c9ff80a0a943a057",
   "wrong_readings": [
    "うみ",
    "やま",
