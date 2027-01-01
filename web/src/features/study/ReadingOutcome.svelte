@@ -17,8 +17,8 @@
 </script>
 
 <Verdict right={reading.right}>
-	{#if reading.judged === 'usual' && last !== undefined && asked !== undefined}
-		<Bilingual text={readAsUsual(card.spelling ?? '', last, asked)} />
+	{#if reading.usual !== null && asked !== undefined}
+		<Bilingual text={readAsUsual(card.spelling ?? '', reading.usual, asked)} />
 	{:else if reading.right}
 		{READ_RIGHT}
 	{:else}

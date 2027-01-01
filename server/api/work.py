@@ -77,9 +77,15 @@ class Work:
         places (009)."""
         if self.new or self.met:
             return False
-        withdrawn = self.day.state.withdrawn.items()
-        today = {item for item, day in withdrawn if day == self.day.study_day}
-        return len(today.union(self.day.plan.reteach)) >= self.day.settings.new_budget > 0
+        state, today = self.day.state, self.day.study_day
+        withdrawn = {item for item, day in state.withdrawn.items() if day == today}
+        retaught = {
+            item
+            for item, page in state.taught.items()
+            if page.day == today and page.reason == "reteach"
+        }
+        places = withdrawn.union(retaught, self.day.plan.reteach)
+        return len(places) >= self.day.settings.new_budget > 0
 
     @property
     def reading(self) -> int:

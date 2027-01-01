@@ -11,6 +11,8 @@ export class Reading {
 	tries = $state<string[]>([]);
 	/** What was said of the last try. */
 	judged = $state<ReadAs | null>(null);
+	/** How the spelling is read nearly always, where it was read so. */
+	usual = $state<string | null>(null);
 
 	readonly right = $derived(this.judged === 'right' || this.judged === 'usual');
 	readonly over = $derived(
@@ -28,7 +30,8 @@ export class Reading {
 		const judged = await judgeReading(this.word, this.spelling, typed);
 		if (judged === SIGNED_OUT) return judged;
 
-		this.judged = judged;
+		this.judged = judged.read;
+		this.usual = judged.usual ?? null;
 		this.tries = [...this.tries, typed];
 		this.text = '';
 	}

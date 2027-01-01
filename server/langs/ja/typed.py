@@ -3,7 +3,7 @@
 
 import re
 import unicodedata
-from collections.abc import Iterable, Iterator, Sequence, Set
+from collections.abc import Iterator, Sequence, Set
 from dataclasses import dataclass
 from typing import Literal
 
@@ -115,10 +115,9 @@ def is_read_so(typed: str, word: Word) -> bool:
     return any(_without_bars(filed(reading)) in typed_so for reading in word.readings)
 
 
-def sounds_so(typed: str, readings: Iterable[str]) -> bool:
-    """Whether it is one of some readings to the ear: きょうわ is きょうは."""
-    heard = {*map(_said, _meant(_japanese(typed)))}
-    return not heard.isdisjoint(map(_said, readings))
+def sounds_so(typed: str, reading: str) -> bool:
+    """Whether it is a reading to the ear: きょうわ is きょうは."""
+    return _said(reading) in map(_said, _meant(_japanese(typed)))
 
 
 def _japanese(typed: str) -> str:

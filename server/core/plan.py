@@ -188,9 +188,15 @@ def _new(
         if lesson.day == today and lesson.reason == "new" and is_formation(item, ranking)
     ]
     started = Counter(card.rung in NEW_RUNGS for card in learned_today)
-    # What was marked known and missed today has its place already, by that answer.
-    answered = {item for card in learned_today for item in card.items}
-    reteaching = sum(item not in answered for item in reteach)
+    # What is taught again keeps its place once its page was read. What was marked known and missed
+    # today has one already, by that answer.
+    retaught = {
+        item
+        for item, page in state.taught.items()
+        if page.day == today and page.reason == "reteach"
+    }
+    answered = {item for card in learned_today if card.rung in NEW_RUNGS for item in card.items}
+    reteaching = len({*reteach, *retaught} - answered)
     later_rungs = any(len(ladder(kind, goal)) > 1 for kind in LADDERS)
     budget = settings.new_budget - started[True] - len(formations_today) - reteaching
     rungs_left = settings.new_budget - started[False] if later_rungs else 0
@@ -217,7 +223,7 @@ def _new(
         if offer not in chosen and state.unchosen.get(offered_item(offer, ranking)) != today
     )
     rested = _rested(state, today, settings)
-    carrying = _coming(state, FIRST_RUNGS, now, settings)
+    carrying = _coming(state, now, settings, lambda card: card.rung in FIRST_RUNGS)
     practice = [
         card
         for card in unlocked(state, ranking, goal)
@@ -226,9 +232,10 @@ def _new(
     practice = in_order(practice, ranking)[: max(0, rungs_left)]
 
     in_goal = {rung.name for rung in RUNGS.values() if goal in rung.goals}
-    asked_today = _coming(state, in_goal, now, settings) | {
-        item for card in practice for item in Card.parse(card).items
-    }
+    due_today = _coming(
+        state, now, settings, lambda card: card.rung in in_goal and showable(card, ranking)
+    )
+    asked_today = due_today | {item for card in practice for item in Card.parse(card).items}
     spellings_started = sum(card.rung == SPELLING for card in learned_today)
     spellings = _other_spellings(state, ranking, settings, asked_today, rested, spellings_started)
     ahead = [*chosen, *spellings]
@@ -335,9 +342,9 @@ def _rested(state: State, today: date, settings: Settings) -> Callable[[str, str
 
 
 def _coming(
-    state: State, rungs: Collection[str], now: datetime, settings: Settings
+    state: State, now: datetime, settings: Settings, counts: Callable[[Card], bool]
 ) -> frozenset[str]:
-    """Items that a card on some rungs is about to ask or teach again."""
+    """Items that one of the cards that count is about to ask or teach again."""
     today, end_of_day = study_day(now, settings), next_boundary(now, settings)
 
     def coming(card: Card, held: CardState) -> bool:
@@ -346,10 +353,7 @@ def _coming(
 
     cards = ((Card.parse(card_id), held) for card_id, held in state.cards.items())
     return frozenset(
-        item
-        for card, held in cards
-        if card.rung in rungs and coming(card, held)
-        for item in card.items
+        item for card, held in cards if counts(card) and coming(card, held) for item in card.items
     )
 
 
@@ -367,7 +371,7 @@ def _reviews(
     rested = _rested(state, today, settings)
     # The answer to a word's first card counts for its gap card too, which would otherwise ask the
     # same word twice (013).
-    carrying = _coming(state, FIRST_RUNGS, now, settings)
+    carrying = _coming(state, now, settings, lambda card: card.rung in FIRST_RUNGS)
     typed_today = sum(study_day(typed.at, settings) == today for typed in state.typed.values())
 
     # The cap limits reviews of learned cards. Same-day learning steps are never capped, or

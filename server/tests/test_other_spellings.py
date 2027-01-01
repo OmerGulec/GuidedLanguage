@@ -14,7 +14,6 @@ from core.passages import card_passages
 from core.plan import Plan, Situation, plan
 from core.settings import Settings
 from core.state import State, derive
-from core.unknowns import unknowns
 from core.values import values
 from tests.history import TOKYO, at, event
 from tests.packs import everywhere, pack_of
@@ -191,7 +190,6 @@ def test_a_card_shows_its_spelling_while_it_has_a_sentence_not_shown_then_the_wo
     def shown(card: Card, history: Sequence[Event]) -> str | None:
         state = derive(history, TOKYO)
         held = values(state, pack, {}, TOKYO, at(2, 9), "reading").counted
-        unknowns(held, pack)
         found = card_passages([card.id], state, held, pack, index, everywhere(pack))
         return found[card.id]
 

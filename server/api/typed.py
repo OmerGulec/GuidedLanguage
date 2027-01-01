@@ -3,7 +3,7 @@ how a word is read (docs/today.md). What comes of it is an event like any answer
 posts."""
 
 import re
-from collections.abc import Callable, Sequence
+from collections.abc import Callable
 from operator import itemgetter
 from typing import Annotated, Literal
 
@@ -62,7 +62,7 @@ class Another(BaseModel):
 
 class ReadingTry(BaseModel):
     word: str
-    spelling: str
+    spelling: Annotated[str, Field(min_length=1, max_length=LONGEST_TYPED)]
     typed: Annotated[str, Field(min_length=1, max_length=LONGEST_TYPED)]
 
 
@@ -74,6 +74,8 @@ class ReadSo(BaseModel):
     """How what was typed reads the word."""
 
     read: Judgement
+    # How the spelling is read nearly always, where it was read so.
+    usual: str | None = None
 
 
 type Judged = Annotated[Right | Another, Field(discriminator="kind")]
@@ -99,43 +101,43 @@ def routes(library: Library, lookup: Lookup, signed_in: Callable[..., int]) -> A
         word = read_word(library.db(), sent.word)
         if word is None:
             raise HTTPException(NOT_FOUND, f"the dictionary has no {sent.word}")
-        return ReadSo(read=read_as(sent.typed, word, sent.spelling, library, lookup))
+        return read_as(sent.typed, word, sent.spelling, library, lookup)
 
     return router
 
 
-def read_as(typed: str, word: Word, spelling: str, library: Library, lookup: Lookup) -> Judgement:
+def read_as(typed: str, word: Word, spelling: str, library: Library, lookup: Lookup) -> ReadSo:
     """A spelling read as it nearly always is, is no miss. Where the word asked is one that people
     write in kana, as あの is, though 彼の lists as it too, nobody could have read it otherwise."""
     judged = judge_reading(typed, word, spelling, lookup)
     if judged not in ("another", "wrong"):
-        return judged
-    usual = _usual_readings(word, spelling, library, lookup)
-    if not sounds_so(typed, usual):
-        return judged
+        return ReadSo(read=judged)
+    usual = _usual_reading(word, spelling, library, lookup)
+    if usual is None or not sounds_so(typed, usual):
+        return ReadSo(read=judged)
     in_kana = library.ranking.spellings.get(word.id, spelling) is None
-    return "usual" if in_kana else "another"
+    return ReadSo(read="usual", usual=usual) if in_kana else ReadSo(read="another")
 
 
-def _usual_readings(word: Word, spelling: str, library: Library, lookup: Lookup) -> Sequence[str]:
+def _usual_reading(word: Word, spelling: str, library: Library, lookup: Lookup) -> str | None:
     """How a spelling is read where it stands for another word than the one asked, as it nearly
-    always does in the library; none where it does not. That may be a word with a particle or an
-    ending: 彼の, 正しく."""
+    always does in the library; None where it does not. That may be a word with a particle: 彼の.
+    Of the readings a dictionary lists, the first is the one most people give it."""
 
     def times(id: str, spelling: str | None) -> int:
         return library.written.get(id, {}).get(spelling, 0)
 
     others = [
-        (times(other.id, spelling), other.readings)
+        (times(other.id, spelling), other.readings[0])
         for other in lookup.words_written(spelling)
         if other.id != word.id
     ]
-    alone = lookup.read_alone(spelling)
-    if alone is not None and alone.spelling is not None and word.id not in alone.words:
-        others.append((times(alone.words[0], alone.spelling), (lookup.reading(spelling),)))
-    most, readings = max(others, key=itemgetter(0), default=(0, ()))
+    before = lookup.before_particle(spelling)
+    if before is not None and before.spelling is not None and word.id not in before.words:
+        others.append((times(before.words[0], before.spelling), lookup.reading(spelling)))
+    most, reading = max(others, key=itemgetter(0), default=(0, None))
     often = most >= OFTEN and times(word.id, spelling) * SELDOM <= most
-    return readings if often else ()
+    return reading if often else None
 
 
 def _wanted(page: WordPage, gap: Gap, library: Library) -> Wanted:

@@ -20,6 +20,7 @@ from api.settings import LearnerSettings
 from api.study import CardStep, Mark, MeetingStep, PageStep
 from api.study import told as met_as_told
 from api.today import DayList, Miss, OpenCard, Today
+from api.typed import ReadSo
 from core.events import NOT_TOLD, Chosen
 from core.settings import Settings
 from core.state import Choice, derive
@@ -113,8 +114,11 @@ class Learner:
         return {g.name: [c for c in g.cards if isinstance(c, OpenCard)] for g in groups}
 
     def reads(self, typed: str, word: str = BARRIER, spelling: str = "結界") -> str:
+        return self.judged(typed, word, spelling).read
+
+    def judged(self, typed: str, word: str, spelling: str) -> ReadSo:
         sent = {"word": word, "spelling": spelling, "typed": typed}
-        return self.client.post("/api/study/reading", json=sent).json()["read"]
+        return ReadSo.model_validate(self.client.post("/api/study/reading", json=sent).json())
 
     def meet_new(self) -> CardStep:
         """The pages of the day's New, to its first question."""
@@ -275,21 +279,27 @@ def test_its_reading_is_typed_and_what_is_no_reading_or_another_words_is_told_ap
 
 
 @pytest.mark.parametrize(
-    ("word", "spelling", "own", "usual", "no_reading_of_it"),
+    ("word", "spelling", "own", "typed", "usual", "no_reading_of_it"),
     [
-        (ANO, "彼の", "あの", "かれの", "かの"),
-        (ARE, "彼", "あれ", "かれ", "かの"),
-        (DONO, "何の", "どの", "なんの", "いくの"),
-        (KONNICHIWA, "今日は", "こんにちは", "きょうは", "きょう"),
+        (ANO, "彼の", "あの", "かれの", "かれの", "かの"),
+        (ARE, "彼", "あれ", "かれ", "かれ", "かの"),
+        (DONO, "何の", "どの", "なんの", "なんの", "いくの"),
+        (KONNICHIWA, "今日は", "こんにちは", "きょうは", "きょうは", "きょう"),
         # As it sounds, which is how the question asks for it.
-        (KONNICHIWA, "今日は", "こんにちは", "きょうわ", "きょう"),
+        (KONNICHIWA, "今日は", "こんにちは", "きょうわ", "きょうは", "きょう"),
     ],
 )
 def test_a_word_hardly_written_so_is_no_miss_to_who_reads_the_spelling_as_everybody_does(
-    word: str, spelling: str, own: str, usual: str, no_reading_of_it: str, learner: Learner
+    word: str,
+    spelling: str,
+    own: str,
+    typed: str,
+    usual: str,
+    no_reading_of_it: str,
+    learner: Learner,
 ) -> None:
     assert learner.reads(own, word, spelling) == "right"
-    assert learner.reads(usual, word, spelling) == "usual"
+    assert learner.judged(typed, word, spelling) == ReadSo(read="usual", usual=usual)
     assert learner.reads(no_reading_of_it, word, spelling) == "wrong"
 
 

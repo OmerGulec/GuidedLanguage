@@ -175,12 +175,13 @@ class Lookup:
                 lacking[tokens[at].surface] = None
         return list(places.values()), list(lacking)
 
-    def read_alone(self, spelling: str) -> Place | None:
-        """The word a spelling is taken for with nothing around it, where it is one in some form,
-        or one with particles: 彼 in 彼の, though the dictionary lists the whole as あの."""
+    def before_particle(self, spelling: str) -> Place | None:
+        """The word in a spelling that reads as one with の or は after it: 彼 in 彼の, though the
+        dictionary lists the whole as あの."""
         first, *after = self._tokens(spelling)
+        particles = all(token.part_of_speech == PARTICLE for token in after)
         words = self._words_of(first)
-        if not words or any(token.part_of_speech != PARTICLE for token in after):
+        if not words or not particles or not after or after[0].surface not in ("の", "は"):
             return None
         return Place(words, self._spelling(words[0], [first]))
 

@@ -130,6 +130,24 @@ def test_suspended_items_are_retaught_first_out_of_the_new_budget() -> None:
     assert len(today.new) == 1
 
 
+def test_what_is_taught_again_keeps_its_place_once_its_page_was_read() -> None:
+    settings = replace(TOKYO, lapses_before_suspension=1, new_budget=3)
+    forgotten, words = "w:forgotten", [f"w:new-{n}" for n in range(4)]
+    pack = pack_of(*((Column(word, None),) for word in (forgotten, *words)))
+    order = ranking(pack, settings, everywhere(pack))
+    answers = learned(first_card(forgotten))
+    due = derive(answers, settings).cards[first_card(forgotten)].memory.due
+    answers.append(event(due, Reviewed(first_card(forgotten), passed=False, method="self")))
+
+    def day(*pages: Event) -> Plan:
+        state, now = derive([*answers, *pages], settings), at(40, 20)
+        return plan(state, pack, order, "reader", Situation(), settings, now, state, order.gaps)
+
+    page_read = day(event(at(40, 9), Introduced(forgotten, "reteach")))
+    assert (day().reteach, page_read.reteach) == ((forgotten,), ())
+    assert len(day().new) == len(page_read.new) == 2
+
+
 def test_unlocked_rungs_get_their_own_allowance_beside_the_new_items() -> None:
     settings = replace(TOKYO, new_budget=1)
     history = learned(RECOGNIZE)
@@ -555,6 +573,22 @@ def test_what_the_learner_says_they_know_brings_what_builds_on_it_at_once() -> N
     knew_it = [event(at(1, 9), Marked(FIRST, "known", "lesson"))]
     assert course([], [], 1) == [FIRST, SHAPE_OF_IT]
     assert course([], knew_it, 1) == ["on-first", SHAPE_OF_IT]
+
+
+def test_what_was_marked_known_long_ago_is_judged_as_the_day_began_too() -> None:
+    marked = [event(at(1, 9), Marked(FIRST, "known", "lesson")), asked_of(FIRST, 1)]
+    morning = course(marked, [], 5)
+    assert morning[0] == "on-first"
+    missed = asked_of(FIRST, 5, passed=False)
+    assert course(marked, [missed], 5) == morning
+    assert "on-first" not in course([*marked, missed], [], 6)
+
+    marked_only = marked[:1]
+    assert course(marked_only, [], 5) == morning
+    # By that miss it has taken a place of the day's itself.
+    assert course(marked_only, [missed], 5) == morning[:1]
+    taken_back = event(at(5, 9), Marked(FIRST, "unknown", "hand"))
+    assert "on-first" not in course(marked_only, [taken_back], 5)
 
 
 def test_only_a_miss_of_what_was_marked_known_takes_a_new_place() -> None:

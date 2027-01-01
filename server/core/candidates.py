@@ -213,7 +213,7 @@ def new_items(state: State, began: State, ranking: Ranking) -> Iterator[str]:
 
     `began` is the state as the study day began, which tells what is known: else what a day's
     lessons and reviews bring would take the place of what Today listed in the morning. A page read
-    in New counts at once, and so does what the learner says they know."""
+    in New counts at once, and so does what the learner says they know, or takes back."""
     asked = _held(state)
     in_lessons = frozenset(lessons_waiting(state, ranking))
     formations = {
@@ -223,7 +223,10 @@ def new_items(state: State, began: State, ranking: Ranking) -> Iterator[str]:
     }
 
     def ready(prerequisite: str) -> bool:
-        told_by = state if prerequisite in state.marks else began
+        marked_since = state.marks.get(prerequisite) != began.marks.get(prerequisite)
+        # A mark that a miss took away says nothing the learner said.
+        missed = state.withdrawn.get(prerequisite) != began.withdrawn.get(prerequisite)
+        told_by = state if marked_since and not missed else began
         return prerequisite in formations or known(prerequisite, told_by, ranking)
 
     for item in ranking.order:

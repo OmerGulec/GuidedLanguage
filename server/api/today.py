@@ -448,8 +448,8 @@ class Lists:
                 # Read right, it was missed by its meaning, which the learner marks.
                 spelling = card.spelling or last
                 word, lookup = self.index.words[item], self.index.lookup
-                read = read_as(last, word, spelling, self.shelf.library, lookup)
-                if read in ("right", "usual"):
+                judged = read_as(last, word, spelling, self.shelf.library, lookup)
+                if judged.read in ("right", "usual"):
                     return None
                 return Miss(how="typed", picked=[last], apart=[])
             case _:

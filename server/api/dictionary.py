@@ -20,7 +20,7 @@ from core.candidates import new_items, offered_item
 from core.cards import FIRST_RUNGS, Card
 from core.days import study_day
 from core.plan import Plan, Situation
-from core.state import waiting
+from core.state import State, waiting
 from langs.ja.lookup import Place
 
 # The parts words are listed in: from one place among the most common to another, then the words
@@ -206,8 +206,12 @@ def routes(
         return WordList(parts=_parts(shelf, show, coming), next=coming)
 
     @router.get("/grammar")
-    def grammar_list(shelf: Annotated[Shelf, Depends(seen_by)], show: Show = "all") -> GrammarList:
-        coming = _next_lessons(shelf)
+    def grammar_list(
+        account: Annotated[int, Depends(signed_in)],
+        shelf: Annotated[Shelf, Depends(seen_by)],
+        show: Show = "all",
+    ) -> GrammarList:
+        coming = _next_lessons(shelf, today(account).morning.state)
         sections = _sections(shelf, show, coming)
         shown = (row.id for section in sections for row in section.rows)
         return GrammarList(
@@ -299,12 +303,12 @@ def next_words(day: Day, library: Library) -> list[str]:
     return words(day.plan) or words(day.tomorrow().plan)
 
 
-def _next_lessons(shelf: Shelf) -> list[str]:
+def _next_lessons(shelf: Shelf, began: State) -> list[str]:
     """The lessons that come next: those of grammar brought along, or where none waits, those New
     can offer."""
     standings, ranking = shelf.standings, shelf.library.ranking
-    state = standings.state
-    offered = (offered_item(offer, ranking) for offer in new_items(state, state, ranking))
+    offers = new_items(standings.state, began, ranking)
+    offered = (offered_item(offer, ranking) for offer in offers)
     waiting = standings.lessons or (item for item in offered if item in ranking.grammar)
     return list(islice(waiting, standings.settings.lessons_per_day))
 

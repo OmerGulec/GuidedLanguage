@@ -16,7 +16,8 @@ export type Miss = Schemas['Miss'];
 export type Met = Schemas['Met'];
 export type Added = Schemas['Added'];
 /** How what was typed reads a word. */
-export type ReadAs = Schemas['ReadSo']['read'];
+export type ReadSo = Schemas['ReadSo'];
+export type ReadAs = ReadSo['read'];
 export type Next = Schemas['Next'];
 export type Reading = Schemas['Reading'];
 export type TextOffer = Schemas['TextOffer'];
@@ -147,14 +148,14 @@ export async function judgeReading(
 	word: string,
 	spelling: string,
 	typed: string
-): Promise<ReadAs | SignedOut> {
+): Promise<ReadSo | SignedOut> {
 	const response = await call('/api/study/reading', {
 		method: 'POST',
 		headers: JSON_HEADERS,
 		body: JSON.stringify({ word, spelling, typed })
 	});
 	if (response === SIGNED_OUT) return response;
-	return ((await response.json()) as { read: ReadAs }).read;
+	return (await response.json()) as ReadSo;
 }
 
 export function nextReading(): Promise<Reading | SignedOut> {

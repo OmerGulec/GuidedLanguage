@@ -185,7 +185,9 @@ def test_a_break_takes_lines_away_and_is_told_for_a_week_once_back(
     assert left.known + left.one_missing < last_before.known + last_before.one_missing
     remark = found.remark
     assert isinstance(remark, AfterBreak) and remark.days == away
-    assert remark.left == round(left.known + left.one_missing) < remark.now
+    # The two numbers of the page, added as they stand there.
+    shown = sum(int(number + 0.5) for number in (left.known, left.one_missing))
+    assert remark.left == shown < remark.now
 
     for days_on, told in ((TOLD_FOR - 5, True), (TOLD_FOR - 3, False)):
         then = NOW + days_on * A_DAY

@@ -66,8 +66,8 @@ export const READ_RIGHT = 'Read right. Pass if you had the meaning too.';
 
 /** Of a spelling read as it nearly always is, where the card asks for a word hardly ever written
  * so: かれの for 彼の, which is あの in old books. */
-export function readAsUsual(spelling: string, typed: string, asked: string): string {
-	return `Read right: ${spelling} is mostly ${typed}. Here it stands for ${asked}. Pass if you had that word too.`;
+export function readAsUsual(spelling: string, usual: string, asked: string): string {
+	return `Read right: ${spelling} is mostly ${usual}. Here it stands for ${asked}. Pass if you had that word too.`;
 }
 
 /** What is said of a try that gets another; null for one that ends the question. */
