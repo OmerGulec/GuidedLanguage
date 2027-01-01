@@ -8,17 +8,31 @@
 		/** Opens the link in a new tab, so the learner keeps their place. */
 		external?: boolean;
 		onpress?: () => void;
-		shortcut?: string;
+		shortcut?: string | undefined;
+		/** Not while what was pressed before is still under way. */
+		disabled?: boolean;
 		/** What pressing it does, where the screen would not show it. */
 		note?: string;
 		children: Snippet;
 	}
 
-	let { href, external = false, onpress, shortcut, note, children }: Props = $props();
+	let {
+		href,
+		external = false,
+		onpress,
+		shortcut,
+		disabled = false,
+		note,
+		children
+	}: Props = $props();
+
+	const press = (): void => {
+		if (!disabled) onpress?.();
+	};
 </script>
 
 <svelte:window
-	onkeydown={shortcut === undefined || onpress === undefined ? undefined : onKey(shortcut, onpress)}
+	onkeydown={shortcut === undefined || onpress === undefined ? undefined : onKey(shortcut, press)}
 />
 
 {#if href !== undefined}
@@ -26,7 +40,7 @@
 		>{@render children()}</a
 	>
 {:else}
-	<button type="button" class:noted={note !== undefined} onclick={onpress}>
+	<button type="button" class:noted={note !== undefined} {disabled} onclick={onpress}>
 		<span>{@render children()}</span>
 		{#if shortcut !== undefined}<kbd>{keyName(shortcut)}</kbd>{/if}
 		{#if note !== undefined}<small>{note}</small>{/if}
@@ -61,6 +75,11 @@
 	a:hover,
 	button:hover {
 		color: var(--ink-hover);
+	}
+
+	button:disabled {
+		opacity: 0.5;
+		cursor: default;
 	}
 
 	/* The note goes under the name, and pressing it presses the button. */

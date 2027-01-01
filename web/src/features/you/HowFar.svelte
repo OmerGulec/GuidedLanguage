@@ -7,7 +7,7 @@
 	import Stack from '../../ui/Stack.svelte';
 	import Tally from '../../ui/Tally.svelte';
 	import Text from '../../ui/Text.svelte';
-	import { counted, KINDS, lastWeek, said } from './wording';
+	import { counted, KINDS, lastWeek, OF_REAL_JAPANESE, said } from './wording';
 
 	let { progress, broughtAlong }: { progress: Progress; broughtAlong: boolean } = $props();
 
@@ -28,7 +28,7 @@
 	);
 </script>
 
-<Section title="Of 100 lines of real Japanese">
+<Section title={OF_REAL_JAPANESE}>
 	<Beside>
 		{#if days.length === 0}
 			<Text>How many of them you know is drawn here from the day you first study.</Text>

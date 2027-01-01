@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { typedFirst } from './keyboard';
+
 	interface Props {
 		label: string;
 		value: string;
@@ -8,6 +10,8 @@
 		note?: string;
 		/** What is wrong with what is in it; null for nothing. */
 		wrong?: string | null;
+		/** Whether it takes what is typed as the screen opens. */
+		first?: boolean;
 		/** Called once the learner leaves it changed. */
 		onleave?: () => void;
 	}
@@ -19,10 +23,17 @@
 		autocomplete,
 		note,
 		wrong = null,
+		first = false,
 		onleave
 	}: Props = $props();
 
 	const id = $props.id();
+
+	let said = $state<HTMLElement>();
+	// A phone's keyboard leaves little of the screen, and the keys at its bottom may cover this.
+	$effect(() => {
+		if (wrong !== null) said?.scrollIntoView({ block: 'nearest' });
+	});
 </script>
 
 <div>
@@ -36,10 +47,11 @@
 			aria-describedby={`${id}-note ${id}-wrong`}
 			bind:value
 			onchange={() => onleave?.()}
+			{@attach first && typedFirst}
 		/>
 	</label>
 	{#if note !== undefined}<small id={`${id}-note`}>{note}</small>{/if}
-	<small id={`${id}-wrong`} role="alert">{wrong ?? ''}</small>
+	<small id={`${id}-wrong`} role="alert" bind:this={said}>{wrong ?? ''}</small>
 </div>
 
 <style>
@@ -84,5 +96,11 @@
 
 	[role='alert'] {
 		font-weight: 700;
+	}
+
+	@media (max-width: 640px) {
+		[role='alert'] {
+			scroll-margin-bottom: calc(var(--key-height) + var(--space-6) + var(--space-5));
+		}
 	}
 </style>

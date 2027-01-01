@@ -17,6 +17,7 @@
 	} from '../../api/client';
 	import { enter } from '../../api/entrance';
 	import Band from '../../ui/Band.svelte';
+	import { Busy } from '../../ui/busy.svelte';
 	import Content from '../../ui/Content.svelte';
 	import Hint from '../../ui/Hint.svelte';
 	import Key from '../../ui/Key.svelte';
@@ -25,10 +26,12 @@
 	import Notice from '../../ui/Notice.svelte';
 	import Passage from '../../ui/Passage.svelte';
 	import Script from '../../ui/Script.svelte';
+	import { fromItsStart, scrollDownTo } from '../../ui/scrolling';
 	import { shortcut } from '../../ui/shortcut';
 	import { cut } from '../../ui/spans';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
+	import Waiting from '../../ui/Waiting.svelte';
 	import Asking from './Asking.svelte';
 	import { type Items, shownItem } from './entry';
 	import Lookup from './Lookup.svelte';
@@ -82,7 +85,7 @@
 	// Whether the text before this one was hidden as reading wrong.
 	let hidden = $state(false);
 	let clockAhead = $state(false);
-	let busy = $state(false);
+	const busy = new Busy();
 	let picked = $state<Picked | null>(null);
 	// The word the keyboard cursor is on (← and →); Enter there looks it up.
 	let cursor = $state<Picked | null>(null);
@@ -119,7 +122,7 @@
 		);
 	});
 
-	async function load(): Promise<void> {
+	async function load(wrong = false): Promise<void> {
 		const found = await nextReading();
 		if (found === SIGNED_OUT) {
 			await enter();
@@ -129,7 +132,7 @@
 		count(found.left);
 		picked = null;
 		cursor = null;
-		hidden = false;
+		hidden = wrong;
 		looked = new Set();
 		missed = new Set();
 		choices = new Map();
@@ -163,7 +166,10 @@
 			await enter();
 			return;
 		}
-		clockAhead = outcome.length === 0;
+		const ahead = outcome.length === 0;
+		// It is said at the top, and a text is read further down.
+		if (ahead && !clockAhead) scrollDownTo(0);
+		clockAhead = ahead;
 	}
 
 	/** The passage and sentence of a line of what is shown. */
@@ -283,8 +289,8 @@
 	}
 
 	const keys = [
-		shortcut('ArrowRight', () => move(1), true),
-		shortcut('ArrowLeft', () => move(-1), true),
+		shortcut('ArrowRight', () => move(1), { repeats: true }),
+		shortcut('ArrowLeft', () => move(-1), { repeats: true }),
 		shortcut('Escape', leave)
 	];
 
@@ -297,24 +303,24 @@
 	/** Done: the stretch is recorded as read in its text, the context around it is not, and the
 	 * questions written for the text are asked. */
 	async function read(text: TextOffer): Promise<void> {
-		busy = true;
 		const { first, last } = text.stretch;
-		await tell(
-			text.text.lines.slice(first, last + 1).map((line) => ({
-				kind: 'read',
-				passage: line.passage,
-				modality: 'reading',
-				text: text.text.id
-			}))
-		);
-		if ((text.questions?.questions.length ?? 0) > 0) {
-			picked = null;
-			cursor = null;
-			asking = 0;
-		} else {
-			await load();
-		}
-		busy = false;
+		await busy.during(async () => {
+			await tell(
+				text.text.lines.slice(first, last + 1).map((line) => ({
+					kind: 'read',
+					passage: line.passage,
+					modality: 'reading',
+					text: text.text.id
+				}))
+			);
+			if ((text.questions?.questions.length ?? 0) > 0) {
+				picked = null;
+				cursor = null;
+				asking = 0;
+			} else {
+				await load();
+			}
+		});
 	}
 
 	/** The first pick is the answer, kept as an exercise: a wrong one names the items misread, a
@@ -348,33 +354,30 @@
 			asking += 1;
 			return;
 		}
-		busy = true;
-		await load();
-		busy = false;
+		await busy.during(load);
 	}
 
 	async function skip(text: TextOffer): Promise<void> {
-		busy = true;
-		await tell([{ kind: 'skipped', text: text.text.id, reason: 'another' }]);
-		await load();
-		busy = false;
+		await busy.during(async () => {
+			await tell([{ kind: 'skipped', text: text.text.id, reason: 'another' }]);
+			await load();
+		});
 	}
 
 	/** This reads wrong: hidden from this learner for good, and listed for the next cleaning of
 	 * its source (`docs/reading.md`). */
 	async function readsWrong(text: TextOffer): Promise<void> {
-		busy = true;
-		await tell([{ kind: 'skipped', text: text.text.id, reason: 'reads-wrong' }]);
-		await load();
-		hidden = true;
-		busy = false;
+		await busy.during(async () => {
+			await tell([{ kind: 'skipped', text: text.text.id, reason: 'reads-wrong' }]);
+			await load(true);
+		});
 	}
 
 	async function done(passage: string): Promise<void> {
-		busy = true;
-		await tell([{ kind: 'read', passage, modality: 'reading' }]);
-		await load();
-		busy = false;
+		await busy.during(async () => {
+			await tell([{ kind: 'read', passage, modality: 'reading' }]);
+			await load();
+		});
 	}
 </script>
 
@@ -384,23 +387,25 @@
 		{@const shown = lineAt(line)}
 		{#if shown !== null}
 			{#key where(line, span)}
-				<Lookup
-					{items}
-					text={shown.text}
-					{span}
-					missed={missed.has(where(line, span))}
-					onmiss={() => miss(line, span)}
-					unmet={reading?.unmet ?? {}}
-					choice={span.items.map((item) => choices.get(item)).find((made) => made !== undefined)}
-					known={span.items.some((item) => knownWords.has(item))}
-					onchoose={() => choose(line, span)}
-					ontakeback={() => takeBack(span)}
-					onknow={() => know(span)}
-					translation={offer?.kind === 'text'
-						? (offer.text.lines[line]?.translation ?? null)
-						: undefined}
-					onclose={leave}
-				/>
+				<div {@attach fromItsStart}>
+					<Lookup
+						{items}
+						text={shown.text}
+						{span}
+						missed={missed.has(where(line, span))}
+						onmiss={() => miss(line, span)}
+						unmet={reading?.unmet ?? {}}
+						choice={span.items.map((item) => choices.get(item)).find((made) => made !== undefined)}
+						known={span.items.some((item) => knownWords.has(item))}
+						onchoose={() => choose(line, span)}
+						ontakeback={() => takeBack(span)}
+						onknow={() => know(span)}
+						translation={offer?.kind === 'text'
+							? (offer.text.lines[line]?.translation ?? null)
+							: undefined}
+						onclose={leave}
+					/>
+				</div>
 			{/key}
 		{/if}
 	{:else if offer !== null && asking === null}
@@ -477,6 +482,7 @@
 					{@render wordBoundaries()}
 					<Link
 						note="For broken Japanese. It hides this text for good and lists it to be checked."
+						disabled={busy.now}
 						onpress={() => readsWrong(shown)}>This reads wrong</Link
 					>
 				</Stack>
@@ -486,6 +492,7 @@
 						speakers={text.lines.slice(page.first, page.last + 1).map((line) => line.speaker)}
 						focus={{ first: stretch.first - page.first, last: stretch.last - page.first }}
 						fade={CONTEXT}
+						fromTop={finished || hidden}
 						onmargin={(row) => translate(page.first + row)}
 					>
 						{#snippet line(row)}
@@ -551,21 +558,26 @@
 				<Key shortcut="Enter" onpress={() => goto('/')}>Today</Key>
 			{:else if offer.kind === 'sentence'}
 				{@const passage = offer.passage}
-				<Key shortcut="Enter" disabled={busy} onpress={() => done(passage.id)}>Done</Key>
+				<Key shortcut="Enter" disabled={busy.now} onpress={() => done(passage.id)}>Done</Key>
 			{:else}
 				{@const shown = offer}
 				{#if asking === null}
-					<Key shortcut="Enter" disabled={busy} onpress={() => read(shown)}>Done</Key>
-					<Link note="It won't come back." onpress={() => skip(shown)}>Skip this chat</Link>
+					<Key shortcut="Enter" disabled={busy.now} onpress={() => read(shown)}>Done</Key>
+					<Link note="It won't come back." disabled={busy.now} onpress={() => skip(shown)}
+						>Skip this chat</Link
+					>
 				{:else}
 					{@const last = asking === (shown.questions?.questions.length ?? 0) - 1}
 					<Key
 						shortcut="Enter"
-						disabled={busy || !(asking in picks)}
+						disabled={busy.now || !(asking in picks)}
 						onpress={() => nextQuestion(shown)}>{last ? 'Next chat' : 'Next question'}</Key
 					>
 				{/if}
 			{/if}
+			{#if busy.now}<Waiting overKeys>Finding what to read next…</Waiting>{/if}
 		{/snippet}
 	</Content>
+{:else}
+	<Content><Waiting>Finding something to read…</Waiting></Content>
 {/if}

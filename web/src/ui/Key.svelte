@@ -7,6 +7,8 @@
 		onpress?: () => void;
 		/** A key of the keyboard that presses this one, shown beside the label. */
 		shortcut?: string;
+		/** Whether that key presses it also while something is typed in a field. */
+		inField?: boolean;
 		/** The second of two answers: an outline, so the eye lands on the first. */
 		quiet?: boolean;
 		submit?: boolean;
@@ -17,6 +19,7 @@
 	let {
 		onpress,
 		shortcut,
+		inField = false,
 		quiet = false,
 		submit = false,
 		disabled = false,
@@ -28,7 +31,7 @@
 	};
 </script>
 
-<svelte:window onkeydown={shortcut === undefined ? undefined : onKey(shortcut, press)} />
+<svelte:window onkeydown={shortcut === undefined ? undefined : onKey(shortcut, press, { inField })} />
 
 <button type={submit ? 'submit' : 'button'} class:quiet {disabled} onclick={onpress}>
 	{@render children()}

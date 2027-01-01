@@ -3,9 +3,11 @@
 
 	import { answered } from '../../api/answered';
 	import { dayList, readingStart, today, type DayList, type Today } from '../../api/client';
+	import Content from '../../ui/Content.svelte';
 	import Facing from '../../ui/Facing.svelte';
 	import { keptPlace } from '../../ui/kept.svelte';
 	import { phone } from '../../ui/narrow';
+	import Waiting from '../../ui/Waiting.svelte';
 	import DayCards from './DayCards.svelte';
 	import DayWork from './DayWork.svelte';
 	import { listHref, type Open } from './wording';
@@ -53,9 +55,17 @@
 
 <Facing first={open === null ? 'left' : 'right'}>
 	{#snippet left()}
-		{#if day !== null}<DayWork {day} {starts} open={current} />{/if}
+		{#if day !== null}
+			<DayWork {day} {starts} open={current} />
+		{:else}
+			<Content><Waiting>One moment…</Waiting></Content>
+		{/if}
 	{/snippet}
 	{#snippet right()}
-		{#if shown !== null}<DayCards list={shown.list} of={shown.of} {day} />{/if}
+		{#if shown !== null}
+			<DayCards list={shown.list} of={shown.of} {day} />
+		{:else if open !== null}
+			<Content><Waiting>One moment…</Waiting></Content>
+		{/if}
 	{/snippet}
 </Facing>

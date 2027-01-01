@@ -20,7 +20,7 @@
 
 <Text>{question(card)}</Text>
 <GapSentence {card} />
-<Stack gap="tight">
+<Stack gap="tight" wide>
 	<Answer
 		label={YOUR_ANSWER}
 		hint={typing.judged === null ? TYPE_AS_IT_SOUNDS : null}

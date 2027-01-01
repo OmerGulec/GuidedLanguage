@@ -92,6 +92,11 @@
 	--word-column: 7.6rem;
 	--page-width: 1200px;
 	--gutter: 40px;
+	/* What a word set large has to itself, beside what stands at its right, with a little to spare. */
+	--word-room: calc((min(100vw, var(--page-width)) - 2 * var(--gutter)) * 0.55);
+
+	/* How long a wait goes by before the screen says that it is one. */
+	--wait-noticed: 0.8s;
 }
 
 /* A phone: smaller type, a narrower gutter, the places in a bar at the bottom. */
@@ -107,6 +112,7 @@
 		--rule-heavy: 4px;
 		--word-column: 6.3rem;
 		--gutter: 20px;
+		--word-room: calc((100vw - 2 * var(--gutter)) * 0.95);
 	}
 }
 

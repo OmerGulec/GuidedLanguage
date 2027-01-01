@@ -1,6 +1,6 @@
 /** Latin letters turned into kana as they are typed. */
 
-import { toKana } from 'wanakana';
+import { toHiragana, toKana } from 'wanakana';
 
 // An n at the end, ん or the start of な or にゃ: the letter after it says which.
 const WAITING = /n+y?$/;
@@ -15,6 +15,12 @@ export function asTyped(text: string): string {
 /** The same once nothing more comes: hon is ほん, and so is honn. */
 export function finished(text: string): string {
 	return converted(text.toLowerCase().trim().replace(/n+$/, 'n'));
+}
+
+/** A word's readings without those that only write another in the other kana: ひと, not ヒト too. */
+export function distinct(readings: string[]): string[] {
+	const sounds = readings.map((reading) => toHiragana(reading));
+	return readings.filter((_, n) => sounds.indexOf(sounds[n] ?? '') === n);
 }
 
 /** minna is みんな, though a Japanese keyboard takes its nn for ん alone; and typed as such a

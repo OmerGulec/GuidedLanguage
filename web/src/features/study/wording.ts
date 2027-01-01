@@ -14,6 +14,13 @@ export const DONE: Record<Part, string> = {
 	new: "Today's new items are done."
 };
 
+/** What is left of a part. Lessons and New show a page of each item and then ask it, so they hold more
+ * steps than Today counts items. */
+export function stillLeft(part: Part, left: number): string {
+	if (part === 'reviews') return `${left} left`;
+	return left === 1 ? '1 step left' : `${left} steps left`;
+}
+
 export const QUESTIONS = {
 	readAndMeaning: 'How is this read, and what does it mean?',
 	meaning: 'What does this word mean?',

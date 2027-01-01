@@ -3,6 +3,7 @@
 
 	import { answered } from '../../api/answered';
 	import { pastedLists, takeBack, type PastedBefore } from '../../api/client';
+	import { Busy } from '../../ui/busy.svelte';
 	import Link from '../../ui/Link.svelte';
 	import Section from '../../ui/Section.svelte';
 	import Stack from '../../ui/Stack.svelte';
@@ -11,7 +12,7 @@
 
 	let lists = $state<PastedBefore[]>([]);
 	let taken = $state<number | null>(null);
-	let busy = $state(false);
+	const busy = new Busy();
 	// Of a list that was asked whole, nothing can be taken back.
 	const open = $derived(lists.filter((list) => list.unasked > 0));
 
@@ -22,12 +23,11 @@
 	onMount(load);
 
 	async function take(list: PastedBefore): Promise<void> {
-		if (busy) return;
-		busy = true;
-		await answered(takeBack(list.id));
-		taken = list.unasked;
-		await load();
-		busy = false;
+		await busy.during(async () => {
+			await answered(takeBack(list.id));
+			taken = list.unasked;
+			await load();
+		});
 	}
 </script>
 
@@ -37,7 +37,7 @@
 	{#each open as list (list.id)}
 		<Stack gap="tight">
 			<Text>{listed(list)}</Text>
-			<Link note={newAgain(list)} onpress={() => take(list)}>Take this list back</Link>
+			<Link note={newAgain(list)} disabled={busy.now} onpress={() => take(list)}>Take this list back</Link>
 		</Stack>
 	{/each}
 	<Link href="/you/words">Paste a list</Link>

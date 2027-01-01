@@ -26,7 +26,7 @@
 {#if card.gap !== null}
 	<GapSentence {card} />
 {:else}
-	<Japanese size="word">{card.spelling}</Japanese>
+	<Japanese size="word" letters={card.spelling?.length}>{card.spelling}</Japanese>
 {/if}
 {#if open}
 	<Row>

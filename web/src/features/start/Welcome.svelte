@@ -35,7 +35,7 @@
 			</Stack>
 		</Stack>
 		{#snippet actions()}
-			<Key onpress={() => goto('/start/account')}>Yes, I can</Key>
+			<Key shortcut="Enter" onpress={() => goto('/start/account')}>Yes, I can</Key>
 			<Key quiet onpress={() => goto('/start/kana')}>Not yet</Key>
 		{/snippet}
 	</Content>

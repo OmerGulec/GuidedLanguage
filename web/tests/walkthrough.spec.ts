@@ -15,6 +15,7 @@ const SENTENCES_TO_READ = 50;
 const PRESSES_TO_END_DAY = 40;
 // Lines shown above and below a stretch for context.
 const CONTEXT = 3;
+const LONG_WORD = 'コミュニケーション';
 const DAY_DONE = "That was the day's reading. Read on as long as you like.";
 const LONGEST_NEW = 40;
 const DAY = 24 * 60 * 60 * 1000;
@@ -23,7 +24,7 @@ const CHOSEN_A_DAY = 3;
 const CHOSEN_IN = 'Where you chose to learn it:';
 // Grammar lessons a day (013).
 const LESSONS_A_DAY = 3;
-// How long a change on You may take to be saved, so a change never sent fails fast.
+// How long a change may take to be saved, so a change never sent fails fast.
 const SAVING = 10_000;
 
 // A new learner's first three days: each day's New, met and then checked.
@@ -58,7 +59,11 @@ for (const learner of FIRST_DAYS) {
 				const count = seen.filter((s) => s === kind).length;
 				if (kind === 'grammar' || count === 0) await walk.shot(`2-new-${kind}-${count + 1}`);
 				seen.push(kind);
+				// Left at its end, a page is followed by the next one's beginning.
+				const main = walk.phone.locator('main');
+				await main.evaluate((m) => m.scrollTo(0, m.scrollHeight));
 				await walk.press('Continue');
+				expect(await main.evaluate((m) => m.scrollTop)).toBe(0);
 				continue;
 			}
 
@@ -166,6 +171,16 @@ test('the dictionary: a lesson from its list and back to the same place, and a s
 	await walk.shot('10-word');
 	await walk.press('Back');
 	await expect(phone.getByRole('searchbox')).toHaveValue('手伝ってもらった');
+
+	// A long word is set smaller, on one line and inside the screen.
+	await loading(phone, () => phone.getByRole('searchbox').fill(LONG_WORD));
+	await loading(phone, () => main.getByRole('link', { name: LONG_WORD }).first().click());
+	const set = await main.getByText(LONG_WORD, { exact: true }).first().evaluate((word) => ({
+		lines: word.getBoundingClientRect().height / parseFloat(getComputedStyle(word).lineHeight),
+		over: word.scrollWidth - word.clientWidth
+	}));
+	expect(set.lines).toBeCloseTo(1);
+	expect(set.over).toBeLessThanOrEqual(0);
 
 	// A button says what it does before it is pressed, and what came of it in its place.
 	await walk.open('/dictionary/words?show=held');
@@ -298,9 +313,19 @@ test('reviews: practice only, each card asking its question in words', async ({
 	const walk = await Walk.start(browser, 'three-months', info.outputPath('video'));
 	await walk.shot('1-today');
 	await walk.press('Continue');
+	// What was missed too often has its page again first.
+	while ((await walk.screen()) === 'page') await walk.press('Continue');
 
+	const missed = async (): Promise<number> => {
+		const today = await walk.phone.request.get(new URL('/api/today', walk.base).href);
+		return ((await today.json()) as Today).missed.reviews;
+	};
+	let slipped = false;
 	for (let n = 0; n < REVIEWS_WALKED; n++) {
 		expect(await walk.screen()).toBe('card');
+		// The first card after two that the app marks is missed.
+		const slips: boolean = !slipped && n > 1 && walk.marks();
+		slipped ||= slips;
 		await walk.expectPlainWords();
 		const lines = await walk.lines();
 		expect(lines).not.toContain('New word');
@@ -310,15 +335,37 @@ test('reviews: practice only, each card asking its question in words', async ({
 		// Once a grammar card has graduated, only its answer marks the form.
 		const unmarked = lines.includes(QUESTIONS.sentence);
 		if (unmarked) await expect(walk.phone.locator('main mark')).toHaveCount(0);
-		await walk.turn(n !== 2);
+		const before = await missed();
+		await walk.turn(!slips);
 		if (unmarked) await expect(walk.phone.locator('main mark')).not.toHaveCount(0);
 		if (lines.includes(QUESTIONS.typedReading)) await walk.expectNoReadingOverTheWord();
 		if (n === 0) await walk.shot('3-card-answer');
-		await walk.mark(n !== 2);
+		if (n === 6 && !slips) {
+			// Beside an answer, Undo takes back that answer, not the card before it.
+			await walk.phone.getByRole('button', { name: 'Undo' }).click();
+			expect(await walk.lines()).toEqual(lines);
+			await walk.turn(true);
+		}
+		if (slips) {
+			// The miss is kept before the learner goes on, or leaves, and Undo takes it back.
+			await expect.poll(missed, { timeout: SAVING }).toBe(before + 1);
+			await walk.phone.getByRole('button', { name: 'Undo' }).click();
+			await expect.poll(missed, { timeout: SAVING }).toBe(before);
+
+			// Where the server does not answer once, Continue sends it again, and it is kept once.
+			await walk.phone.route('**/api/events', (route) => route.abort(), { times: 1 });
+			await walk.turn(false);
+			await expect(walk.phone.locator('main')).toContainText('The server did not answer');
+			expect(await missed()).toBe(before);
+		}
+		await walk.mark(!slips);
+		if (slips) expect(await missed()).toBe(before + 1);
 		if (n === 4) {
 			await loading(walk.phone, () => walk.phone.getByRole('button', { name: 'Undo' }).click());
 		}
 	}
+
+	expect(slipped).toBe(true);
 
 	await walk.phone.getByRole('link', { name: 'Today' }).first().click();
 	await walk.shot('4-today-after');
@@ -540,10 +587,13 @@ test('library: a real text read, an item looked up, the next text', async ({
 	await expect(phone.locator('main [role=button].unknown', { hasText: spelled })).toHaveCount(0);
 	await walk.snap('library-2-i-know-this');
 
-	// A name is tapped as any word is, and says it is one, read as the text reads it.
-	await walk.both((page) => page.locator('main [role=button].name').first().click());
-	await expect(phone.getByText('Names count as known', { exact: false })).toBeVisible();
-	await walk.snap('library-2-name');
+	// A name is tapped as any word is, and says it is one, read as the text reads it. Not every
+	// text has one.
+	if ((await phone.locator('main [role=button].name').count()) > 0) {
+		await walk.both((page) => page.locator('main [role=button].name').first().click());
+		await expect(phone.getByText('Names count as known', { exact: false })).toBeVisible();
+		await walk.snap('library-2-name');
+	}
 
 	// The day's reading ends with whichever text its words run out in, said once.
 	let ended = false;
@@ -576,7 +626,7 @@ test('library: a real text read, an item looked up, the next text', async ({
 	await expect(lines.first()).not.toHaveText(wrong);
 	await expect(
 		phone.getByText('That text will not be shown to you again.', { exact: false })
-	).toBeVisible();
+	).toBeInViewport();
 	await walk.snap('library-4-reads-wrong');
 
 	for (let n = 0; n < PRESSES_TO_END_DAY && !ended; n++) await press('Done');
