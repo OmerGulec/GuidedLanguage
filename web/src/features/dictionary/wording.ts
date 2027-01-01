@@ -112,7 +112,7 @@ function next(item: Item): string | null {
 	switch (stands.next.when) {
 		case 'new':
 			return kind === 'word'
-				? 'You get it in Today, under New: words with a page of their own first, the most common ahead.'
+				? 'You get it in Today, under New, when its turn comes: the most common words come first.'
 				: 'You get its lesson in Today, under New. You can read it here before that.';
 		case 'lesson':
 			return 'You get its lesson in Today, under Lessons, before you are asked about it.';

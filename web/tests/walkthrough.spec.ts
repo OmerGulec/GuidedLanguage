@@ -335,8 +335,13 @@ test('reviews: practice only, each card asking its question in words', async ({
 		// Once a grammar card has graduated, only its answer marks the form.
 		const unmarked = lines.includes(QUESTIONS.sentence);
 		if (unmarked) await expect(walk.phone.locator('main mark')).toHaveCount(0);
+		const sentence = walk.phone.locator('main p[lang=ja]').first();
+		const asksSentence = unmarked || lines.includes(QUESTIONS.marked);
+		const place = asksSentence ? await sentence.boundingBox() : null;
 		const before = await missed();
 		await walk.turn(!slips);
+		// The answer comes under the sentence, which stays where it was read.
+		if (place !== null) expect((await sentence.boundingBox())?.y).toBeCloseTo(place.y, 0);
 		if (unmarked) await expect(walk.phone.locator('main mark')).not.toHaveCount(0);
 		if (lines.includes(QUESTIONS.typedReading)) await walk.expectNoReadingOverTheWord();
 		if (n === 0) await walk.shot('3-card-answer');
@@ -359,7 +364,10 @@ test('reviews: practice only, each card asking its question in words', async ({
 			expect(await missed()).toBe(before);
 		}
 		await walk.mark(!slips);
-		if (slips) expect(await missed()).toBe(before + 1);
+		if (slips) {
+			expect(await missed()).toBe(before + 1);
+			await expect(walk.phone.locator('main')).not.toContainText('The server did not answer');
+		}
 		if (n === 4) {
 			await loading(walk.phone, () => walk.phone.getByRole('button', { name: 'Undo' }).click());
 		}
@@ -670,6 +678,12 @@ test('library: the keyboard cursor moves word by word, and Enter looks one up', 
 	await expect(lines.first().locator('[role=button]').last()).toHaveAttribute('aria-pressed', 'true');
 	await expect(page.getByRole('button', { name: 'Close' })).toBeVisible();
 	await walk.snap('library-keyboard-2-looked-up');
+
+	// However little of the text is left beside it, the entry starts on the screen.
+	await lines.last().locator('[role=button]').last().click();
+	await expect
+		.poll(() => page.locator('main aside').evaluate((entry) => entry.getBoundingClientRect().top))
+		.toBeGreaterThanOrEqual(0);
 
 	// Esc closes the entry and leaves the words, so Enter is the page's key again.
 	await page.keyboard.press('Escape');

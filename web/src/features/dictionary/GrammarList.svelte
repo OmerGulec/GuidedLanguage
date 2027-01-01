@@ -7,9 +7,11 @@
 		type Show
 	} from '../../api/client';
 	import { back } from '../../ui/back';
-	import { phone } from '../../ui/narrow';
-	import Course from './Course.svelte';
+	import Content from '../../ui/Content.svelte';
 	import { KeptFolds, keptPlace } from '../../ui/kept.svelte';
+	import { phone } from '../../ui/narrow';
+	import Waiting from '../../ui/Waiting.svelte';
+	import Course from './Course.svelte';
 
 	interface Props {
 		show: Show;
@@ -50,4 +52,6 @@
 		onturn={(section, open) => folds.turn(section.title, open)}
 		onback={beside ? undefined : () => back('/dictionary')}
 	/>
+{:else}
+	<Content><Waiting>One moment…</Waiting></Content>
 {/if}

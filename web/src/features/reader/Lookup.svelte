@@ -56,7 +56,7 @@
 
 	const STATUS: Record<Span['status'], string> = {
 		known: 'You know this.',
-		new: 'You learned this recently.',
+		new: 'You know this, but not firmly yet.',
 		fading: 'You are starting to forget this.',
 		partly: 'Here it may have a use you have not met yet.',
 		unknown: 'Not known yet.'

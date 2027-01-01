@@ -60,6 +60,7 @@ Today, 30 December 2026. No change to `core/`, no new dependency, no new pack, n
 - **Back today and new today** open their lists as well, the words and the grammar apart. Back is what was Fading or Missed last time this morning and is Known now; new is what was first met or asked today. A word only marked known is in Known and in neither.
 - **The first line of the next reading** comes a moment after the rest, since finding the next text takes over a second on the laptop.
 - **The first answer to a word marked known** counts among the reviews done; before, it was counted nowhere.
+- **New's count of what was met** takes in what was asked today for the first time, also where its page was read the day before, so that it ends on the number the day began with (1 January 2027).
 - **When what was missed has the day's new places,** New says so under "None today": words marked known and missed are taught again out of the new budget (009). Each takes one place. It took two from its answer until its page was read, so that New fell by two and rose by one; mended in `core/plan.py`.
 - **Tests:** `tests/test_today.py`, on simulated learners, and a scene in the walkthrough (`today`). The sentences on the screens have no test of their own.
 

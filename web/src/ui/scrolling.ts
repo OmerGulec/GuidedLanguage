@@ -11,13 +11,13 @@ export function scrollDownTo(top: number): void {
 	scrollTo(0, top);
 }
 
-/** Shows an entry from its start in the sheet it opens in, which may have been scrolled down the one
- * before. */
+/** Shows an entry from its start in the place it opens in, a sheet or the room beside the text, which
+ * may have been scrolled down the one before. */
 export function fromItsStart(entry: HTMLElement): void {
-	const sheet = entry.closest('.sheet');
-	const first = sheet?.firstElementChild;
-	if (sheet == null || first == null) return;
-	sheet.scrollTop = entry.getBoundingClientRect().top - first.getBoundingClientRect().top;
+	const place = entry.closest('.sheet, .room');
+	const first = place?.firstElementChild;
+	if (place == null || first == null) return;
+	place.scrollTop = entry.getBoundingClientRect().top - first.getBoundingClientRect().top;
 }
 
 const HEARD = { capture: true, passive: true };

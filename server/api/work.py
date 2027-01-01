@@ -56,13 +56,20 @@ class Work:
 
     @cached_property
     def met(self) -> list[Subject]:
+        """A page read on a day whose questions waited for the next counts on both."""
         state = self.day.state
         spellings = [
             Card.parse(card)
             for card, held in state.cards.items()
             if held.learned == self.day.study_day and card not in state.begun_by_miss
         ]
-        return [*self._pages("new"), *(card for card in spellings if card.rung == SPELLING)]
+        asked = (
+            card
+            for card in self.answered["new"]
+            if card.rung != SPELLING and not _imported(self.first_answers[card])
+        )
+        items = [*self._pages("new"), *(item for card in asked for item in card.items)]
+        return [*dict.fromkeys(items), *(card for card in spellings if card.rung == SPELLING)]
 
     @property
     def retaught_instead(self) -> bool:
@@ -160,6 +167,10 @@ class Work:
         """The items first met or asked today, but not those only marked known."""
         cards = (*self.answered["lessons"], *self.answered["new"])
         return {*self._pages("new"), *self.lessons_read, *(i for c in cards for i in c.items)}
+
+
+def _imported(answer: Reviewed | Missed) -> bool:
+    return isinstance(answer, Reviewed) and answer.method == "import"
 
 
 def _typed(answer: Reviewed | Missed) -> bool:

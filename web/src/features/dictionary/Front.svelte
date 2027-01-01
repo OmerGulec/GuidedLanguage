@@ -4,7 +4,9 @@
 
 	import { answered } from '../../api/answered';
 	import { dictionary, search, type Found, type Overview } from '../../api/client';
+	import Content from '../../ui/Content.svelte';
 	import { keptPlace } from '../../ui/kept.svelte';
+	import Waiting from '../../ui/Waiting.svelte';
 	import Menu from './Menu.svelte';
 	import { tooLong } from './wording';
 
@@ -46,4 +48,8 @@
 	});
 </script>
 
-{#if overview !== null}<Menu {overview} bind:typed {found} {current} />{/if}
+{#if overview !== null}
+	<Menu {overview} bind:typed {found} {current} />
+{:else}
+	<Content><Waiting>One moment…</Waiting></Content>
+{/if}

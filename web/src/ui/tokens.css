@@ -120,6 +120,12 @@ html {
 	font-size: 112.5%;
 }
 
+/* A line ends where a phrase does, where the browser can tell, and never before a small ょ. */
+:lang(ja) {
+	line-break: strict;
+	word-break: auto-phrase;
+}
+
 body {
 	margin: 0;
 	background: var(--paper);
