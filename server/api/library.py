@@ -28,6 +28,7 @@ from store.database import per_thread
 from store.pack import read_eligible, read_pack, read_words_with_a_meaning
 from store.paths import SEED_ORDER
 from store.texts import (
+    Page,
     open_texts,
     read_line_translations,
     read_names,
@@ -79,7 +80,9 @@ class SpellingView(BaseModel):
     spelling: str
     # How it is read, where the word's first reading is another.
     reading: str | None
-    # What tells it from the word's usual spelling; none where they mean the same.
+    # What the word means in it, and what tells it from the word's usual spelling; none where they
+    # mean the same.
+    means: str | None
     apart: str | None
 
 
@@ -106,13 +109,20 @@ class FormView(BaseModel):
     body: list[Block]
 
 
-class GrammarView(BaseModel):
+class GrammarEntry(BaseModel):
+    """What a tap on grammar in a passage shows of it."""
+
     kind: Literal["grammar"] = "grammar"
     id: str
     grammar: Literal["use", "formation", "system"]
     name: Printed
     written: Printed | None
     key: Printed | None
+
+
+class GrammarView(GrammarEntry):
+    """Grammar with its lesson, as its own page shows it."""
+
     lesson: list[Block]
     form: FormView | None
 
@@ -148,7 +158,7 @@ class PassageView(BaseModel):
     source: SourceView
     spans: list[Span]
     ruby: list[Ruby]
-    items: dict[str, WordView | GrammarView]
+    items: dict[str, WordView | GrammarEntry]
 
 
 class LineView(BaseModel):
@@ -172,7 +182,7 @@ class TextView(BaseModel):
     # Sent as "register"; a field may not take the name of BaseModel's own register.
     register_: Register | None = Field(alias="register")
     lines: list[LineView]
-    items: dict[str, WordView | GrammarView]
+    items: dict[str, WordView | GrammarEntry]
 
 
 @dataclass(frozen=True, slots=True, eq=False)
@@ -328,10 +338,11 @@ def _written_in(library: Library, id: str, word: Word) -> list[SpellingView]:
 
     def view(spelling: str) -> SpellingView:
         if other is None or spelling != other.spelling:
-            return SpellingView(spelling=spelling, reading=None, apart=None)
+            return SpellingView(spelling=spelling, reading=None, means=None, apart=None)
         return SpellingView(
             spelling=spelling,
             reading=None if other.reading == word.readings[0] else other.reading,
+            means=None if other.narrower is None else other.narrower.means,
             apart=None if other.narrower is None else other.narrower.apart,
         )
 
@@ -364,31 +375,52 @@ def word_page_view(page: WordPage, pages: WordPages, unasked: str | None = None)
     return WordPageView(accent=page.accent, hook=page.hook, kanji=kanji, mixed=page.mixed)
 
 
+def grammar_entry(library: Library, id: str, viewer: Viewer) -> GrammarEntry | None:
+    found = _grammar(library, id, viewer)
+    return None if found is None else found[0]
+
+
 def grammar_view(library: Library, id: str, viewer: Viewer) -> GrammarView | None:
+    found = _grammar(library, id, viewer)
+    if found is None:
+        return None
+    entry, page, form = found
+
+    def body(page: Page) -> list[Block]:
+        return taught(blocks(page.body, lambda text: page_ruby(library, text, viewer)))
+
+    return GrammarView(
+        id=id,
+        grammar=entry.grammar,
+        name=entry.name,
+        written=entry.written,
+        key=entry.key,
+        lesson=body(page),
+        form=None if form is None else FormView(name=form.name, body=body(form)),
+    )
+
+
+def _grammar(
+    library: Library, id: str, viewer: Viewer
+) -> tuple[GrammarEntry, Page, Page | None] | None:
+    """A grammar item's entry, with its page and that of the form it is a use of."""
     page = read_page(library.db(), id)
     if page is None or page.kind == "form":
         return None
     form = None if page.form is None else read_page(library.db(), page.form)
     written = form.written if page.written is None and form is not None else page.written
 
-    def ruby(text: str) -> list[Ruby]:
-        return page_ruby(library, text, viewer)
+    def printed(text: str) -> Printed:
+        return Printed(text=text, ruby=page_ruby(library, text, viewer))
 
-    def printed(text: str | None) -> Printed | None:
-        return None if text is None else Printed(text=text, ruby=ruby(text))
-
-    form_view = (
-        None if form is None else FormView(name=form.name, body=taught(blocks(form.body, ruby)))
-    )
-    return GrammarView(
+    entry = GrammarEntry(
         id=id,
         grammar=page.kind,
-        name=Printed(text=page.name, ruby=ruby(page.name)),
-        written=printed(written),
-        key=printed(page.key),
-        lesson=taught(blocks(page.body, ruby)),
-        form=form_view,
+        name=printed(page.name),
+        written=None if written is None else printed(written),
+        key=None if page.key is None else printed(page.key),
     )
+    return entry, page, form
 
 
 def item_view(library: Library, id: str, viewer: Viewer) -> WordView | GrammarView | None:
@@ -525,8 +557,13 @@ def _printed(
 
 def _item_views(
     library: Library, spans: list[Span], viewer: Viewer
-) -> dict[str, WordView | GrammarView]:
-    views = {item: item_view(library, item, viewer) for span in spans for item in span.items}
+) -> dict[str, WordView | GrammarEntry]:
+    def view(item: str) -> WordView | GrammarEntry | None:
+        if item in library.pack.grammar:
+            return grammar_entry(library, item, viewer)
+        return item_view(library, item, viewer)
+
+    views = {item: view(item) for item in dict.fromkeys(i for span in spans for i in span.items)}
     return {item: view for item, view in views.items() if view is not None}
 
 

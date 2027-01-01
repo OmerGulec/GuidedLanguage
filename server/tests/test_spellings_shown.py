@@ -116,7 +116,9 @@ def test_an_entry_says_how_texts_write_the_word_and_what_tells_a_spelling_apart(
     know, hear = entry(library, KNOW), entry(library, HEAR)
     assert (know.usual, know.written[0].spelling) == ("わかる", "わかる")
     assert hear.usual == "聞く"
-    assert {w.spelling: w.apart for w in hear.written}["聴く"] == CLOSELY.apart
+    told = {w.spelling: (w.means, w.apart) for w in hear.written}
+    assert told["聴く"] == (CLOSELY.means, CLOSELY.apart)
+    assert told["聞く"] == (None, None)
 
 
 def test_an_entry_keeps_back_a_spelling_the_learner_is_yet_to_be_asked_in(
