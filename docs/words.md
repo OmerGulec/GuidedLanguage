@@ -366,6 +366,37 @@ Still wrong or a guess:
 - **A fresh reader** of all 65 found 61 right. しま, したがって, 九日 and そこで show another sentence since.
 - **Three older pages** showed a sentence whose word is now a number's: 時, 日 and 中 show another. つ and 日 (か) keep theirs, being hardly words by themselves any more.
 
+## Easier first sentences
+
+1 January 2027; the owner, 31 December: "Fix all eight", the half of gap 2 of `docs/beginner.md` that was left. Scripts in `docs/brainstorm/2027-01-01/sentences/`, on the library compiled that day with the linking words.
+
+**The sentence a new word is met in** is chosen anew for the first 500 words New brings somebody who starts from kana and 100 words, in the order it brings them now: `easier.py` follows that beginner and, on the morning each word comes, lists the sentences that hold it in the spelling it is met in, by the rules the pages were first chosen by (translated, 8 to 26 characters, standing by itself, the word once, its meaning in the English), the fewest unknowns first. Where one has fewer unknowns than the page's, a reader picked among the best four, or kept the page's, if none was natural, in the page's sense and rightly translated.
+- **Changed:** 281 of the 500 sentences a beginner meets: 256 pages, and 25 of the other spellings a word begins with (`content/ja/spellings.json`, 其の, 成る and their like). 35 pages more of words met in kanji first, whose own sentence is shown only where the kanji's isn't.
+- **Kept:** 21 where the readers found no easier sentence good; 67 where the library has none easier at all, 31 of them words met in kanji first, since few sentences write 其の or 此の. Of the 500, 26 are met in a sentence with more than one other thing unknown, where 147 were.
+- **Read afterwards:** a fresh reader, blind, had 30 of the changed sentences and the 30 they replaced. Readable by a beginner on that day: 27 of the new, 23 of the old. In the page's sense: all. Natural: 29 of each. Two it faulted are mended since (あまり keeps its old sentence, 上がる has another).
+- **Measured,** with `meets.py` of `docs/beginner.md`:
+
+| Days | Words | At most one other thing unknown, before | Now | Nothing else unknown, before | Now |
+|---|---|---|---|---|---|
+| 1 to 7 | 55 | 27 | 82 | 7 | 42 |
+| 8 to 14 | 48 | 50 | 90 | 25 | 75 |
+| 15 to 30 | 118 | 78 | 97 | 34 | 87 |
+| 31 to 60 | 227 | 89 | 97 | 56 | 86 |
+
+- **The same sentence on several pages:** 今日、何食べる？ is now the sentence of both 何 and 食べる, and 今日は何食べる？ that of 今日, all three on the first day.
+
+**Gap questions that waited for years,** since two or more words of their sentence have no page (73 with the new pages): `gaps.py` lists sentences that hold the word in the very form its answer has, so that its wrong choices fit as they are, with at most one word without a page. A reader answered each blind among its four choices and took the plainest where only the right one fits. 52 have another sentence; 21 keep theirs and wait, 16 for want of any sentence, 5 where none was fair (姫 is a nickname in each, 全員 fits beside 各自). A fresh reader found 12 of 12 drawn at random fair, natural and in the page's sense.
+
+**Nothing else changes for a learner:** no id is gone, and an answer keeps the sentence it showed. A page whose sentence the library lacks shows the library's clearest, as before, so the pages run on an older library too.
+
+## The sentence under an answer
+
+1 January 2027. After an answer a word's card shows a sentence of the library's (013, Passages), and about 1 in 16 held another word than the one asked (`docs/status.md`, the walk of 1 January): うみ (sea) in 傷口からうみが出た (pus), 死 in 死ね！, 空 as a name. Among sentences equally readable the shortest was taken, and the shortest lines are where the analyser slips most.
+
+**Now a sentence whose English uses one of the word's meanings comes first,** after the rest known and before one not shown yet, for the sentence under an answer and for a word's examples (`core/passages.py`). Whether it does is worked out as the library is read (`store/pack.py`, about 8 seconds on the full one): the words of the English against those of the dictionary's meanings, each without its ending (swims and swimming meet, went and go don't). 57 of 100 places of a word in a translated sentence pass. Grammar is left as it was, since its English seldom names it.
+- **Measured:** `answers.py` took 160 words of somebody who brings 1,400, after a month, half asked in kanji and half in kana, and a reader who didn't know which was which said of each sentence whether it holds the word. Before, 9 of 147 held another word; now 2: えいが in 米英が and 様 in お互い様, where no other sentence of theirs says the meaning either.
+- **Left:** sentences for grammar. だ is still first asked in だーれだ？ and です in ですです (the walk's point 7): no English tells those apart. The card for 身体 still shows カラダがふれる once its sentences in kanji are all shown: 013 rotates to the word in kana then on purpose, and a test says so (the walk's point 8). 観る no longer shows 観ました。 "I have.", nor 見る 見ます。 "I do.".
+
 ## The choices of a question
 
 **The shape of a choice should not say which is right.** The right one is written with care for its page and the wrong ones are kept short, so it had remarks in parentheses, semicolons, more parts and more letters. On 29 December 2026 the owner asked why these were mended one at a time, so all three kinds of question were measured for every shape at once.

@@ -1,6 +1,6 @@
 # From kana to N2
 
-Status: measured on 31 December 2026, on the library of a82c021. The owner, that day: "Fix all eight", gaps 1 to 8 of the plan below. **Written:** 1, 7, 8, of 2 the gap questions (Four gaps closed, below), and on 1 January 2027 the start screen of 6 (`docs/start.md`) and 3 to 5 (`docs/words.md`, Linking words, numbers and days), which come with the next library. **Left:** the easier sentences of 2. The rest of this page is the app as it was before.
+Status: measured on 31 December 2026, on the library of a82c021. The owner, that day: "Fix all eight", gaps 1 to 8 of the plan below. **Written, all eight:** 1, 7, 8 and the gap questions of 2 on 31 December; on 1 January 2027 the start screen of 6 (`docs/start.md`), 3 to 5 (`docs/words.md`, Linking words, numbers and days), which come with the next library, and the easier sentences of 2 (`docs/words.md`, Easier first sentences). Left of 6: a place to run the app for somebody else. The rest of this page is the app as it was before.
 
 **Why.** The owner, 31 December: "can a person who only knows kana and maybe say.. 100 or so starter words use the app to get to n2?"
 
@@ -100,7 +100,7 @@ Gaps 1, 7, 8 and the gap questions of 2, on 31 December 2026, simulated together
 - **The last lesson** comes on day 247 and not 172. N2's and N1's grammar isn't through at half a year: 15 of 82.
 - **The first day** reads 33 whole sentences of 3.1 words, none twice (それ、新しい車？, 高いですね。), where it read 52 lines of 2.7 words, 20 of them said before. Real texts open on the second day. One of its texts, the story scp-i-am, says 私は 19 times, as it did on the first day before.
 - **Gap questions:** all have at most one other thing unknown. In the first week nothing else is unknown in 15 of 100, against 10. 72 of the 5,358 wait until past the last word with a page, since two or more words of their sentence have none; another sentence would free them.
-- **New words are met in the same sentences as before:** in the first week at most one other thing is unknown in 27 of 100. That is the half of gap 2 still open. For every one of those words the library has a sentence with at most one.
+- **New words were met in the same sentences as before:** in the first week at most one other thing was unknown in 27 of 100. That half of gap 2 was closed on 1 January 2027: 82 of 100 in the first week, 90 in the second, 97 from then on (`docs/words.md`, Easier first sentences). Most of the rest are words met in kanji first (其の, 此の), which few sentences write so.
 
 **Somebody who brings 1,400 words** of the 2,500 most common and 85 of 100 points of the N5 and N4 grammar, as the owner about does, after a year in the old plan and the new:
 
@@ -138,7 +138,7 @@ In the order that matters most to this person. "Owner" says whether it matters t
 | | Gap | What it takes | Changes | Compile | Owner |
 |---|---|---|---|---|---|
 | 1, done | N2's words come too late | Words with a page first, by how common they are; then the rest. `docs/words.md`, New in which order | 009, Rank; `core/candidates.py`, told by `api/library.py` which words have a page | no | yes, most of all |
-| 2, gap questions done | New words and gap questions in sentences they can't read | An easier sentence chosen for the pages of the first 500 words; a gap question waits until at most one other thing in it is unknown | `content/ja/words/`; 013 and `core/plan.py` for the gap | no | hardly |
+| 2, done | New words and gap questions in sentences they can't read | An easier sentence chosen for the pages of the first 500 words; a gap question waits until at most one other thing in it is unknown | `content/ja/words/`; 013 and `core/plan.py` for the gap | no | hardly |
 | 3, done | The two names of verbs, and the numbers | A section in the lessons on the verb stem and on て and た: what the names mean and how to tell. One to twelve in the lesson on に for a time | the lessons, as 009 has it | with 4 | no |
 | 4, done | Words that link sentences | The eight above and their like as words, where they open a sentence, and their pages | 007, 013; the analyser, `phrases.tsv` | yes | yes |
 | 5, done | Numbers, days, counters | As `docs/words.md` has it: number and counter joined where the word is read in its own way, some 40 pages | 007, 013; the analyser | with 4 | a little |
@@ -161,4 +161,4 @@ In the order that matters most to this person. "Owner" says whether it matters t
 - The simulator answers by a rule. It forgets as people do on average, never stops for a month, and doesn't find a lesson hard.
 - How long a real beginner takes for a lesson, and whether two a day are too many: nobody has tried.
 - "Known" is the app's word for it, not a test of understanding.
-- What the plan's steps 3 to 6, and easier sentences, bring was not simulated. Of 6, whether a pasted list spares a beginner's first weeks shows only in use.
+- What the plan's steps 3 to 6 bring was not simulated. Easier sentences were measured on the first 60 days only (`docs/words.md`). Of 6, whether a pasted list spares a beginner's first weeks shows only in use.
