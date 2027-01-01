@@ -294,6 +294,23 @@ def test_a_word_missed_in_a_text_is_among_the_missed(
     assert (day.reviewed, day.missed.reviews, day.met) == (1, 1, 0)
 
 
+def test_new_ends_on_as_many_as_it_began_with_when_pages_were_read_the_day_before(
+    folder: Path, pages: WordPages
+) -> None:
+    users = users_of("day-zero", folder)
+    client, read = client_on(users, pages), 0
+    while not isinstance(step := next_step(client, "new"), CardStep | DoneStep):
+        record(client, answer(step), last=NOW - timedelta(seconds=STARTS_BEFORE["new"] - read))
+        read += 1
+
+    client = client_on(users, pages, days_on=1)
+    morning = today(client)
+    assert read > 0 and morning.met == 0
+    go_through(client, "new", days_on=1)
+    evening = today(client)
+    assert (evening.new, evening.met) == (0, morning.new)
+
+
 def test_what_was_missed_in_new_and_in_lessons_is_told_too(folder: Path, pages: WordPages) -> None:
     client = client_of("importer", folder, pages)
     parts: tuple[Part, ...] = ("lessons", "new")
