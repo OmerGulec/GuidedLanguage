@@ -247,14 +247,9 @@ Since 31 December 2026 New brings the words that have a page first, the most com
 
 A page written later puts its word ahead of all that have none from the next start of the server on. The Dictionary still lists words by how common they are, page or no page.
 
-### Not built: numbers, days and counters
+### Numbers, days and counters
 
-一つ, 二日 (ふつか), 二十日 (はつか), 四月: none can be taught. The analyser keeps a number and its counter together as one number, and a number is never a word (007, 013), so the library counts no occurrence of 一つ though some 1,900 of its lines have it; 一人 and 二人 do work. It would take:
-1. The analyser joining a number and its counter into the dictionary's word where that is read in its own way (一つ to 十, 一日 to 十日, 二十日, 二十歳, 四月, 九時). JMdict has them all.
-2. A new pack, then some 40 pages for N5.
-3. Changes to 007, which teaches counters as a system, and to 013.
-
-The readings printed over numbers were wrong for the same reason, and were mended without any of this (28 December, next section): they are only printed, and nothing is learned from them yet.
+Until 1 January 2027 no number could be taught: the analyser kept a number apart from its counter, and a number is never a word, so the library counted no 一つ though 5,000 of its lines have it. Since then those are words (007, 013; **Linking words, numbers and days**, below).
 
 ### The readings over numbers (28 December)
 
@@ -322,11 +317,11 @@ Measured on two packs built from the same sources, before and after: 17,359 plac
 Left as they are:
 - いただきます, said by itself in 12 places only.
 - 生花 and 生け花, one entry in JMdict.
-- 縞: 30 of its 42 places are the しま of お願いしま～す, cut off by the mark behind it.
+- 縞: 30 of its 42 places are the しま of お願いしま～す, cut off by the mark behind it (mended on 1 January 2027).
 - A native word in katakana stays with its kanji: アリ is mostly あり, ヒレ is 鰭.
 - A few of the rules guess: 米 before a name or a word of the news is America, 側 is そば only before に, で and へ, 辛い is からい near food.
 - Pieces of names written in katakana are no word now, and a few native words written so with them (オカネ).
-- Numbers, days and counters, which are the owner's to decide (above).
+- Numbers, days and counters (words since 1 January 2027, below).
 
 **Their pages** (31 December, in the night, on a library built with these mends): batches `words-41` and `words-42`, 74 words chosen by id (`word-run/freed.tsv`): 72 pages, 3 kanji cards, 50 gap questions. With them 6,527 words have a page, 5,358 of them a gap question.
 - **The judges** sent back 3 of 53 questions, two of them both; asked again with two that the checker had changed, two passed and two did not. 家 (け), どうも and ちょびっと have none now. 31 of the 32 known faulty questions hidden among them were found, and 15 of 16 the second time. All 50 were answered blind as meant and passed by both as they stand, and 40 were read here.
@@ -335,6 +330,41 @@ Left as they are:
 - **Left out:** 主 (しゅ), only in 主として and 主たる; ばつ (×), whose two sentences are of a divorce; 殿, 皇女 and 以て, nearly only in stories; 心中 (しんちゅう), 原産, 角 (つの) and おいでになる, without two usable sentences; ベット, ベッド misspelled; ドキッと, ピリッと, ニコッと and other sounds past the 14,700 commonest; pieces of names (サン, レイ, オブ, メイ); and 巻 (かん), 何時 (なんじ), 何人, 何分 and 一足, which wait with the numbers and counters.
 - **Mended on the way,** where the writers found another word's sentence: 米 is べい before 消費者 and some 20 more words of the news, どのくらい was under 殿 behind a noun, 昨日通りで is the street, a child in somebody's 腕 is だく, and とうに is spelled in kana.
 - **What it took:** nine agents, some 1,300,000 tokens.
+
+## Linking words, numbers and days
+
+1 January 2027; the owner, 31 December: "Fix all eight", gaps 4 and 5 of `docs/beginner.md`. One change for all of them, tried on all 1,045,809 passages before the library was compiled.
+
+**Linking words** are set phrases (`content/ja/phrases.tsv`), most of them only where they open a clause, which a ^ says there. So ところが is "but" in ところが、違う and a place in いいところがある.
+- **Words now:** ところが, ところで, そこで, すると, したがって, よって, なぜなら, または, ならびに, それなのに, しかしながら, かといって, それでは, では, それと, 要は, というのも, ていうか. And いくつか ("some"), 今一つ ("not quite") and 真っ二つ ("right in two"), which the numbers would have cut.
+- **そこで and それと** only with a comma behind them: without one, そこで is as often "there".
+- **Left to their lessons,** which teach them by name: でも, だから, だが, だけど, だって, ですから, なので, それなら, それどころか, それにしても, ゆえに, いずれにせよ.
+- **Left out:** ってか, つか and というのは, wrong too often even where they open a clause; そうして, そのため, その結果, そうしたら, なのに, でないと, which say what their parts say.
+- **A phrase listed in a form of its own** is found in no other: 別だ stood under 別に and 滅多な under めったに, 96 places.
+
+**Numbers** are words with what they count where the two are read in their own way, 47 of them in `content/ja/number-words.tsv`, found however they are written (2日, ２日, ひとつ):
+- 一つ to 九つ, 一つ一つ, いくつ and 何一つ;
+- 一日 (ついたち, いちにち), 二日 to 十日, 十四日, 二十日, 二十四日, 数日, 一日中, 二日酔い, 三日坊主, 一晩, 一晩中;
+- 一人, 二人, 四人, 何人, 二十歳 (はたち);
+- 一月 (ひとつき), 四月, 七月, 九月, 四年, 四年生;
+- 四時, 七時, 九時, 何時 (なんじ).
+
+Any other is a number and its counter, as before: 六時, 三人, 五月. 20歳 in figures is as often にじゅっさい and stays one too. A reading stands over the whole word now: 2日[ふつか], where it was 2[ふつ]日[か]. In 二、三日 the 三日 is a number still, and 三つ目 is read みっつめ.
+
+**Measured:** 23,513 places in 22,554 passages are filed anew, and nothing else moved but 別だ and its like and the しま of お願いしま～す. No id is gone, so every card resolves. Two agents that hadn't seen the rules each read places drawn at random. The first found 151 of 160 right, and なぜだか under なぜなら, 寄ってみない under よって, 今一つ under 一つ. Those were mended, and the second, with a new sample, found 194 of 200 right, 2 no better and 4 wrong; of five of each linking word, 99 of 100.
+
+Still wrong or a guess:
+- それでは for "with that": それでは満足できない.
+- 何時 without a particle, which may be いつ: 何時お戻りになりますか.
+- 二つ名 (an alias), and 二つ折り and 一人暮し, whose number is taken for itself.
+- A sentence pasted into the Dictionary is taken apart without the set phrases, old and new: ところが、 is listed there as ところ. Typed alone the word is found, and a tap in the Library names it.
+
+**Their pages:** batch `words-43`, 65 words (`word-run/linking-and-numbers.tsv`): every word above that had no page but ならびに, whose sentences have no English, and 縞, which the mend of しま～す has made a word. 3 kanji cards (六, 七, 九), 44 gap questions. With them 6,592 words have a page, 5,402 of them a gap question.
+- **No gap question** for 21: 16 numbers whose sentence has the answer in figures (３日, three days), なぜなら, それなのに and というのも, which their own kana give away or for which no wrong choice stands, そこで and 縞, which have one good sentence each.
+- **The judges** sent back 5 of 48, and 2 again of the 4 asked anew. All 44 were answered blind as meant and passed by both.
+- **Wrong readings:** the judge struck choices of 4 in 46; they are replaced, and weren't judged again.
+- **A fresh reader** of all 65 found 61 right. しま, したがって, 九日 and そこで show another sentence since.
+- **Three older pages** showed a sentence whose word is now a number's: 時, 日 and 中 show another. つ and 日 (か) keep theirs, being hardly words by themselves any more.
 
 ## The choices of a question
 

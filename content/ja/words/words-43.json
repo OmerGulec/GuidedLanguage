@@ -1,0 +1,2134 @@
+[
+ {
+  "id": "w:1160820",
+  "word": "一つ",
+  "reading": "ひとつ",
+  "accent": null,
+  "means": "one",
+  "hook": "一人 (ひとり) is one person, 一つ (ひとつ) one thing.",
+  "passage": "85eb1c99082c5762",
+  "wrong_readings": [
+   "いちつ",
+   "ふたつ",
+   "いつつ"
+  ],
+  "wrong_meanings": [
+   "two",
+   "three",
+   "four"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "fd0c91ec927d225e",
+   "start": 3,
+   "end": 5,
+   "answer": "一つ",
+   "others": [
+    {
+     "form": "二つ",
+     "why": null
+    },
+    {
+     "form": "三つ",
+     "why": null
+    },
+    {
+     "form": "四つ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1008450",
+  "word": "では",
+  "reading": "では",
+  "accent": null,
+  "means": "well then, so",
+  "hook": "じゃ is では said fast. じゃ、また: well then, see you.",
+  "passage": "aff3934491f6c76e",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "but",
+   "besides, on top of that",
+   "by the way"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "1134e68280b28412",
+   "start": 0,
+   "end": 2,
+   "answer": "では",
+   "others": [
+    {
+     "form": "でも",
+     "why": null
+    },
+    {
+     "form": "それに",
+     "why": null
+    },
+    {
+     "form": "ところで",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1461160",
+  "word": "二つ",
+  "reading": "ふたつ",
+  "accent": null,
+  "means": "two",
+  "hook": "二人 (ふたり) is two people, 二つ (ふたつ) two things.",
+  "passage": "9aab56bd6d992731",
+  "wrong_readings": [
+   "ひとつ",
+   "みっつ",
+   "ふだつ"
+  ],
+  "wrong_meanings": [
+   "one",
+   "three",
+   "four"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "a8596c1bb970a704",
+   "start": 18,
+   "end": 20,
+   "answer": "二つ",
+   "others": [
+    {
+     "form": "一つ",
+     "why": null
+    },
+    {
+     "form": "三つ",
+     "why": null
+    },
+    {
+     "form": "四つ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1219970",
+  "word": "いくつか",
+  "reading": "いくつか",
+  "accent": null,
+  "means": "several, some; a few",
+  "hook": "いくつ asks how many. With か it stops asking: some number, several.",
+  "passage": "0d205cce123cfd28",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "many, a lot",
+   "one",
+   "two"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "26efd2da58b104c1",
+   "start": 4,
+   "end": 8,
+   "answer": "いくつか",
+   "others": [
+    {
+     "form": "たくさん",
+     "why": null
+    },
+    {
+     "form": "一つ",
+     "why": null
+    },
+    {
+     "form": "二つ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1188770",
+  "word": "何時",
+  "reading": "なんじ",
+  "accent": null,
+  "means": "what time",
+  "hook": "何 (なん) is what, 時 (じ) the hour: 何時 (なんじ), what time.",
+  "passage": "78ce4b72ab924578",
+  "wrong_readings": [
+   "なんし",
+   "なにじ",
+   "なんにち"
+  ],
+  "wrong_meanings": [
+   "what day of the month",
+   "what day of the week",
+   "what month"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "c317cd68d258117f",
+   "start": 0,
+   "end": 2,
+   "answer": "何時",
+   "others": [
+    {
+     "form": "何日",
+     "why": null
+    },
+    {
+     "form": "何曜日",
+     "why": null
+    },
+    {
+     "form": "何月",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1406050",
+  "word": "それでは",
+  "reading": "それでは",
+  "accent": null,
+  "means": "well then; now",
+  "hook": "では with それ in front: if that's so, well then. Said fast it is それじゃ.",
+  "passage": "a6dee258b10cdfa8",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "even so",
+   "but",
+   "first of all"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "aedb94d029c89cee",
+   "start": 0,
+   "end": 4,
+   "answer": "それでは",
+   "others": [
+    {
+     "form": "それでも",
+     "why": null
+    },
+    {
+     "form": "でも",
+     "why": null
+    },
+    {
+     "form": "まず",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1189100",
+  "word": "何人",
+  "reading": "なんにん",
+  "accent": null,
+  "means": "how many people",
+  "hook": "三人 (さんにん) is three people, 何人 (なんにん) how many people.",
+  "passage": "1decc5319752096d",
+  "wrong_readings": [
+   "なんにち",
+   "なににん",
+   "なんねん"
+  ],
+  "wrong_meanings": [
+   "how old",
+   "what year at school",
+   "who"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "39decb11228cb548",
+   "start": 3,
+   "end": 5,
+   "answer": "何人",
+   "others": [
+    {
+     "form": "何歳",
+     "why": null
+    },
+    {
+     "form": "何年生",
+     "why": null
+    },
+    {
+     "form": "誰",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1219960",
+  "word": "いくつ",
+  "reading": "いくつ",
+  "accent": null,
+  "means": "how many; how old",
+  "hook": "いくつ asks for the number in 一つ, 二つ, 三つ: of things, or of somebody's years.",
+  "passage": "078536cfb0e139ba",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "how much",
+   "when",
+   "how many times"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "df120d2adb593b72",
+   "start": 0,
+   "end": 3,
+   "answer": "いくつ",
+   "others": [
+    {
+     "form": "いくら",
+     "why": "いくら asks for a price or an amount. Things you can count are いくつ."
+    },
+    {
+     "form": "いつ",
+     "why": null
+    },
+    {
+     "form": "何回",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1301330",
+  "word": "三日",
+  "reading": "みっか",
+  "accent": null,
+  "means": "three days; the 3rd of the month",
+  "hook": "三つ (みっつ) things, 三日 (みっか) days: the same みっ, then か.",
+  "passage": "5536a14b9b407605",
+  "wrong_readings": [
+   "さんにち",
+   "よっか",
+   "みつか"
+  ],
+  "wrong_meanings": [
+   "two days; the 2nd of the month",
+   "four days; the 4th of the month",
+   "five days; the 5th of the month"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1373200",
+  "word": "数日",
+  "reading": "すうじつ",
+  "accent": null,
+  "means": "a few days",
+  "hook": "数 (すう) is 'a number of', and 日 (じつ) is a day, as in 休日 (きゅうじつ), a day off.",
+  "passage": "6e4937351c8bd65f",
+  "wrong_readings": [
+   "すうか",
+   "すうしつ",
+   "かずにち"
+  ],
+  "wrong_meanings": [
+   "a few hours",
+   "a few weeks",
+   "a few months"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "e30c8f78bf6237fc",
+   "start": 0,
+   "end": 2,
+   "answer": "数日",
+   "others": [
+    {
+     "form": "数時間",
+     "why": null
+    },
+    {
+     "form": "数週間",
+     "why": null
+    },
+    {
+     "form": "数か月",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1299740",
+  "word": "三つ",
+  "reading": "みっつ",
+  "accent": null,
+  "means": "three",
+  "hook": "ひとつ, ふたつ, みっつ: three is the first with a small っ.",
+  "passage": "5efc7247ea09c484",
+  "wrong_readings": [
+   "さんつ",
+   "むっつ",
+   "よっつ"
+  ],
+  "wrong_meanings": [
+   "two",
+   "four",
+   "six"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1985310",
+  "word": "四人",
+  "reading": "よにん",
+  "accent": null,
+  "means": "four people",
+  "hook": "よにん, never しにん: 死人 (しにん) is a dead person.",
+  "passage": "9a27e4c0309f40ab",
+  "wrong_readings": [
+   "しにん",
+   "よんにん",
+   "よじん"
+  ],
+  "wrong_meanings": [
+   "three people",
+   "five people",
+   "six people"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1165500",
+  "word": "一日中",
+  "reading": "いちにちじゅう",
+  "accent": null,
+  "means": "all day long",
+  "hook": "一日 (いちにち), a day, and 中 (じゅう), all through it. 世界中 (せかいじゅう) is all over the world.",
+  "passage": "3669d91a7402a517",
+  "wrong_readings": [
+   "いちにちちゅう",
+   "いちにちなか",
+   "ついたちじゅう"
+  ],
+  "wrong_meanings": [
+   "all night long",
+   "all year round",
+   "every day"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "f39dedd50c2af550",
+   "start": 2,
+   "end": 5,
+   "answer": "一日中",
+   "others": [
+    {
+     "form": "一晩中",
+     "why": null
+    },
+    {
+     "form": "一年中",
+     "why": null
+    },
+    {
+     "form": "毎日",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1343110",
+  "word": "ところで",
+  "reading": "ところで",
+  "accent": null,
+  "means": "by the way",
+  "hook": "ところ is a place. ところで, by the way: the talk moves to another spot.",
+  "passage": "3b85fca9b1e4cb00",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "but",
+   "so, that's why",
+   "besides, on top of that"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "6b01cda0065314f8",
+   "start": 0,
+   "end": 4,
+   "answer": "ところで",
+   "others": [
+    {
+     "form": "でも",
+     "why": null
+    },
+    {
+     "form": "だから",
+     "why": null
+    },
+    {
+     "form": "それに",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2845363",
+  "word": "七時",
+  "reading": "しちじ",
+  "accent": null,
+  "means": "seven o'clock",
+  "hook": "しちじ and いちじ, one o'clock, sound so alike that many people say ななじ.",
+  "passage": "8878ec917f91ce9a",
+  "wrong_readings": [
+   "いちじ",
+   "しじ",
+   "はちじ"
+  ],
+  "wrong_meanings": [
+   "six o'clock",
+   "eight o'clock",
+   "nine o'clock"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "986d9716f62e59c6",
+   "start": 0,
+   "end": 2,
+   "answer": "七時",
+   "others": [
+    {
+     "form": "六時",
+     "why": null
+    },
+    {
+     "form": "八時",
+     "why": null
+    },
+    {
+     "form": "九時",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1462900",
+  "word": "二日",
+  "reading": "ふつか",
+  "accent": null,
+  "means": "two days; the 2nd of the month",
+  "hook": "From 二日 (ふつか) to 十日 (とおか) the days all end in か. ふつか is 2, はつか is 20.",
+  "passage": "9e4cf3385d4df6d7",
+  "wrong_readings": [
+   "にか",
+   "ににち",
+   "はつか"
+  ],
+  "wrong_meanings": [
+   "three days; the 3rd of the month",
+   "four days; the 4th of the month",
+   "five days; the 5th of the month"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1243660",
+  "word": "九月",
+  "reading": "くがつ",
+  "accent": null,
+  "means": "September",
+  "hook": "九 is く here, not きゅう: 九月 (くがつ), and 九時 (くじ), nine o'clock.",
+  "passage": "dd976408b242e173",
+  "wrong_readings": [
+   "きゅうがつ",
+   "くげつ",
+   "ろくがつ"
+  ],
+  "wrong_meanings": [
+   "July",
+   "August",
+   "October"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "5a8ed80858cee781",
+   "start": 0,
+   "end": 2,
+   "answer": "九月",
+   "others": [
+    {
+     "form": "七月",
+     "why": null
+    },
+    {
+     "form": "八月",
+     "why": null
+    },
+    {
+     "form": "十月",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1006280",
+  "word": "すると",
+  "reading": "すると",
+  "accent": null,
+  "means": "then, and at that",
+  "hook": "する and と, 'when you do': one thing is done, すると, the next thing happens.",
+  "passage": "6caae379e48c8e98",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "but, however",
+   "so, that's why",
+   "besides, on top of that"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "4676f2afc8d7f3c8",
+   "start": 0,
+   "end": 3,
+   "answer": "すると",
+   "others": [
+    {
+     "form": "しかし",
+     "why": null
+    },
+    {
+     "form": "だから",
+     "why": null
+    },
+    {
+     "form": "それに",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2845349",
+  "word": "九時",
+  "reading": "くじ",
+  "accent": null,
+  "means": "nine o'clock",
+  "hook": "宝くじ (たからくじ) is a lottery ticket. The draw is at 九時 (くじ), nine o'clock.",
+  "passage": "2f310f9b452eee1e",
+  "wrong_readings": [
+   "きゅうじ",
+   "くとき",
+   "ろくじ"
+  ],
+  "wrong_meanings": [
+   "six o'clock",
+   "seven o'clock",
+   "eight o'clock"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1307180",
+  "word": "四月",
+  "reading": "しがつ",
+  "accent": null,
+  "means": "April",
+  "hook": "四 is し in the month and よ on the clock: 四月 (しがつ), April, 四時 (よじ), four o'clock.",
+  "passage": "c502f86d30d4d22b",
+  "wrong_readings": [
+   "よんがつ",
+   "よがつ",
+   "しげつ"
+  ],
+  "wrong_meanings": [
+   "March",
+   "May",
+   "June"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1524990",
+  "word": "または",
+  "reading": "または",
+  "accent": null,
+  "means": "or",
+  "hook": "また is 'again', または is 'or': tea, or then again, coffee.",
+  "passage": "6832429cb2423f57",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "and, as well as",
+   "and then",
+   "besides, on top of that"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "ccbb38c0e4a7af32",
+   "start": 5,
+   "end": 8,
+   "answer": "または",
+   "others": [
+    {
+     "form": "および",
+     "why": null
+    },
+    {
+     "form": "そして",
+     "why": null
+    },
+    {
+     "form": "それに",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1319280",
+  "word": "七月",
+  "reading": "しちがつ",
+  "accent": null,
+  "means": "July",
+  "hook": "四月 (しがつ) is April. With a ち more, 七月 (しちがつ), it is July.",
+  "passage": "5c61b87393f68a8a",
+  "wrong_readings": [
+   "しちげつ",
+   "いちがつ",
+   "しがつ"
+  ],
+  "wrong_meanings": [
+   "June",
+   "August",
+   "September"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "bb3b30b3fe9175c6",
+   "start": 4,
+   "end": 6,
+   "answer": "七月",
+   "others": [
+    {
+     "form": "六月",
+     "why": null
+    },
+    {
+     "form": "八月",
+     "why": null
+    },
+    {
+     "form": "九月",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1307230",
+  "word": "四時",
+  "reading": "よじ",
+  "accent": null,
+  "means": "four o'clock",
+  "hook": "People, years and hours count four as よ: 四人 (よにん), 四年 (よねん), 四時 (よじ).",
+  "passage": "e3d5bdf97925cbf7",
+  "wrong_readings": [
+   "よんじ",
+   "よとき",
+   "しちじ"
+  ],
+  "wrong_meanings": [
+   "three o'clock",
+   "five o'clock",
+   "six o'clock"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "5536bbcdc5554be4",
+   "start": 0,
+   "end": 2,
+   "answer": "四時",
+   "others": [
+    {
+     "form": "三時",
+     "why": null
+    },
+    {
+     "form": "五時",
+     "why": null
+    },
+    {
+     "form": "六時",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2848596",
+  "word": "ていうか",
+  "reading": "ていうか",
+  "accent": null,
+  "means": "or rather, I mean",
+  "hook": "て, いう, か: 'or should I say'. Casual talk puts it before a better way of saying it.",
+  "passage": "753f1d8a5a0ff61b",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "but",
+   "so, that's why",
+   "besides, on top of that"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "0298ca8e1fe9f502",
+   "start": 0,
+   "end": 4,
+   "answer": "ていうか",
+   "others": [
+    {
+     "form": "でも",
+     "why": null
+    },
+    {
+     "form": "だから",
+     "why": null
+    },
+    {
+     "form": "それに",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1009410",
+  "word": "なぜなら",
+  "reading": "なぜなら",
+  "accent": null,
+  "means": "because, the reason is",
+  "hook": "なぜ asks why, なぜなら answers, and から usually closes the sentence.",
+  "passage": "130705f128e47b7f",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "but, however",
+   "besides, on top of that",
+   "for example"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1307040",
+  "word": "四つ",
+  "reading": "よっつ",
+  "accent": null,
+  "means": "four",
+  "hook": "よっつ is four, やっつ eight: double it and only よ changes, to や.",
+  "passage": "0854948c8c8b2261",
+  "wrong_readings": [
+   "よんつ",
+   "みっつ",
+   "やっつ"
+  ],
+  "wrong_meanings": [
+   "two",
+   "three",
+   "five"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "b038c2c98549c9b4",
+   "start": 4,
+   "end": 6,
+   "answer": "四つ",
+   "others": [
+    {
+     "form": "二つ",
+     "why": null
+    },
+    {
+     "form": "三つ",
+     "why": null
+    },
+    {
+     "form": "五つ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1268570",
+  "word": "五日",
+  "reading": "いつか",
+  "accent": null,
+  "means": "five days; the 5th of the month",
+  "hook": "いつか is also 'some day'. 五日 (いつか) is a day you can name: the 5th.",
+  "passage": "f31249679086de75",
+  "wrong_readings": [
+   "ごか",
+   "よっか",
+   "むいか"
+  ],
+  "wrong_meanings": [
+   "three days; the 3rd of the month",
+   "four days; the 4th of the month",
+   "six days; the 6th of the month"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "c180da861c63b6bc",
+   "start": 2,
+   "end": 4,
+   "answer": "五日",
+   "others": [
+    {
+     "form": "三日",
+     "why": null
+    },
+    {
+     "form": "四日",
+     "why": null
+    },
+    {
+     "form": "六日",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1506000",
+  "word": "しかしながら",
+  "reading": "しかしながら",
+  "accent": null,
+  "means": "however, nevertheless",
+  "hook": "しかし in formal dress: the same 'however', longer and stiffer.",
+  "passage": "865fd3b01b4d1d13",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "therefore",
+   "on top of that",
+   "in other words"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "00dfb01101b105f2",
+   "start": 0,
+   "end": 6,
+   "answer": "しかしながら",
+   "others": [
+    {
+     "form": "したがって",
+     "why": null
+    },
+    {
+     "form": "その上",
+     "why": null
+    },
+    {
+     "form": "つまり",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1188620",
+  "word": "何一つ",
+  "reading": "なにひとつ",
+  "accent": null,
+  "means": "not a single thing, nothing at all",
+  "hook": "何 (なに) and 一つ (ひとつ), always with a 'not' after them: not even one thing.",
+  "passage": "da22db7a79da7259",
+  "wrong_readings": [
+   "なにびとつ",
+   "なにいちつ",
+   "なにいつつ"
+  ],
+  "wrong_meanings": [
+   "hardly any; almost all",
+   "not very much",
+   "at once"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "719af915fe1e7827",
+   "start": 9,
+   "end": 12,
+   "answer": "何一つ",
+   "others": [
+    {
+     "form": "ほとんど",
+     "why": null
+    },
+    {
+     "form": "あまり",
+     "why": null
+    },
+    {
+     "form": "すぐに",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2840696",
+  "word": "四年",
+  "reading": "よねん",
+  "accent": null,
+  "means": "four years; the fourth year",
+  "hook": "四 is short here: 四年 (よねん), like 四人 (よにん) and 四時 (よじ), not よん.",
+  "passage": "120edc75139d1506",
+  "wrong_readings": [
+   "よんねん",
+   "しねん",
+   "よとし"
+  ],
+  "wrong_meanings": [
+   "two years; the second year",
+   "three years; the third year",
+   "five years; the fifth year"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "78e3f082a9596ba2",
+   "start": 4,
+   "end": 6,
+   "answer": "四年",
+   "others": [
+    {
+     "form": "二年",
+     "why": null
+    },
+    {
+     "form": "三年",
+     "why": null
+    },
+    {
+     "form": "五年",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1335000",
+  "word": "十日",
+  "reading": "とおか",
+  "accent": null,
+  "means": "ten days; the 10th of the month",
+  "hook": "とお is ten, written with お, not う. With か for days: とおか.",
+  "passage": "60d6281acca725a0",
+  "wrong_readings": [
+   "じゅうにち",
+   "とか",
+   "はつか"
+  ],
+  "wrong_meanings": [
+   "nine days; the 9th of the month",
+   "fourteen days; the 14th of the month",
+   "twenty days; the 20th of the month"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "29f7ea32bb903362",
+   "start": 8,
+   "end": 10,
+   "answer": "十日",
+   "others": [
+    {
+     "form": "九日",
+     "why": null
+    },
+    {
+     "form": "十四日",
+     "why": null
+    },
+    {
+     "form": "二十日",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1160830",
+  "word": "一つ一つ",
+  "reading": "ひとつひとつ",
+  "accent": null,
+  "means": "one by one; each one",
+  "hook": "一つ (ひとつ), then again 一つ (ひとつ): one picked up, then one more, none left out.",
+  "passage": "20228bb5057e32a1",
+  "wrong_readings": [
+   "ふたつふたつ",
+   "いちついちつ",
+   "いつついつつ"
+  ],
+  "wrong_meanings": [
+   "always",
+   "once more",
+   "more"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "ff33a31f83ea01d7",
+   "start": 5,
+   "end": 9,
+   "answer": "一つ一つ",
+   "others": [
+    {
+     "form": "いつも",
+     "why": null
+    },
+    {
+     "form": "もう一度",
+     "why": null
+    },
+    {
+     "form": "もっと",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2133810",
+  "word": "かといって",
+  "reading": "かといって",
+  "accent": null,
+  "means": "but then again; that said",
+  "hook": "This one is no good. かといって, that one isn't either.",
+  "passage": "e217363b485ad702",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "besides, on top of that",
+   "so, that's why",
+   "for example"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "c1e9afc8460de954",
+   "start": 0,
+   "end": 5,
+   "answer": "かといって",
+   "others": [
+    {
+     "form": "それに",
+     "why": null
+    },
+    {
+     "form": "だから",
+     "why": null
+    },
+    {
+     "form": "たとえば",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2225040",
+  "word": "一日",
+  "reading": "ついたち",
+  "accent": null,
+  "means": "the 1st of the month",
+  "hook": "ついたち comes from 月 (つき), the moon, and 立つ (たつ), to set out: a month begins.",
+  "passage": "5db06e9c819b3115",
+  "wrong_readings": [
+   "はたち",
+   "ふつか",
+   "ひとか"
+  ],
+  "wrong_meanings": [
+   "the 2nd of the month",
+   "the 3rd of the month",
+   "the 4th of the month"
+  ],
+  "mixed": [
+   {
+    "word": "一日",
+    "reading": "いちにち",
+    "means": "one day",
+    "apart": "The date is ついたち. How long something takes, a whole day, is いちにち."
+   }
+  ],
+  "gap": null
+ },
+ {
+  "id": "w:1307320",
+  "word": "四日",
+  "reading": "よっか",
+  "accent": null,
+  "means": "four days; the 4th of the month",
+  "hook": "四日 (よっか), the 4th, has a small っ. 八日 (ようか), the 8th, has a long よう.",
+  "passage": "d90d1d2f5ad8c0a0",
+  "wrong_readings": [
+   "よんにち",
+   "ようか",
+   "しにち"
+  ],
+  "wrong_meanings": [
+   "eight days; the 8th of the month",
+   "three days; the 3rd of the month",
+   "five days; the 5th of the month"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "345e6f4f1d84cf4f",
+   "start": 0,
+   "end": 2,
+   "answer": "四日",
+   "others": [
+    {
+     "form": "八日",
+     "why": null
+    },
+    {
+     "form": "三日",
+     "why": null
+    },
+    {
+     "form": "五日",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1165960",
+  "word": "一晩",
+  "reading": "ひとばん",
+  "accent": null,
+  "means": "one night",
+  "hook": "今晩 (こんばん) is tonight, 一晩 (ひとばん) one whole night.",
+  "passage": "8c116934fec832b1",
+  "wrong_readings": [
+   "いちばん",
+   "いっぱん",
+   "ひとはん"
+  ],
+  "wrong_meanings": [
+   "one day",
+   "one week",
+   "one hour"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "0e7ede020b59da93",
+   "start": 3,
+   "end": 5,
+   "answer": "一晩",
+   "others": [
+    {
+     "form": "一日",
+     "why": null
+    },
+    {
+     "form": "一週間",
+     "why": null
+    },
+    {
+     "form": "一時間",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1406090",
+  "word": "そこで",
+  "reading": "そこで",
+  "accent": null,
+  "means": "so, then (what was done about it)",
+  "hook": "そこ is 'there'. Things have come to there, そこで, so this is what gets done.",
+  "passage": "6e3317668a684a76",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "by the way",
+   "but, however",
+   "or"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1611360",
+  "word": "一晩中",
+  "reading": "ひとばんじゅう",
+  "accent": null,
+  "means": "all night long",
+  "hook": "一晩 (ひとばん), one night, and 中 (じゅう), all through it.",
+  "passage": "1e171fe63f6b3d59",
+  "wrong_readings": [
+   "ひとばんちゅう",
+   "いちばんじゅう",
+   "ひとばんなか"
+  ],
+  "wrong_meanings": [
+   "all day long",
+   "all year round",
+   "every night"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "8c9cb1338317dd77",
+   "start": 0,
+   "end": 3,
+   "answer": "一晩中",
+   "others": [
+    {
+     "form": "一日中",
+     "why": null
+    },
+    {
+     "form": "一年中",
+     "why": null
+    },
+    {
+     "form": "毎晩",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1268070",
+  "word": "五つ",
+  "reading": "いつつ",
+  "accent": null,
+  "means": "five",
+  "hook": "よっつ, いつつ, むっつ: between four and six, five is the one with no small っ.",
+  "passage": "cdedfc4847c2a41f",
+  "wrong_readings": [
+   "ごつ",
+   "いっつ",
+   "ここのつ"
+  ],
+  "wrong_meanings": [
+   "three",
+   "four",
+   "six"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "a76da658f47fc284",
+   "start": 9,
+   "end": 11,
+   "answer": "五つ",
+   "others": [
+    {
+     "form": "三つ",
+     "why": null
+    },
+    {
+     "form": "四つ",
+     "why": null
+    },
+    {
+     "form": "六つ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2055520",
+  "word": "それなのに",
+  "reading": "それなのに",
+  "accent": null,
+  "means": "and yet, even so",
+  "hook": "のに is 'although'. それなのに: although that is so, and yet.",
+  "passage": "c8556d0b26e152e3",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "so, that's why",
+   "besides, on top of that",
+   "in other words"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1602760",
+  "word": "二日酔い",
+  "reading": "ふつかよい",
+  "accent": null,
+  "means": "hangover",
+  "hook": "The second day (二日, ふつか) and still drunk (酔い, よい).",
+  "passage": "cc306389eb5a5d46",
+  "wrong_readings": [
+   "ににちよい",
+   "ふたかよい",
+   "ふつかすい"
+  ],
+  "wrong_meanings": [
+   "headache",
+   "a cold",
+   "lack of sleep"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "8755616a6b633ae9",
+   "start": 3,
+   "end": 7,
+   "answer": "二日酔い",
+   "others": [
+    {
+     "form": "頭痛",
+     "why": null
+    },
+    {
+     "form": "風邪",
+     "why": null
+    },
+    {
+     "form": "寝不足",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1008570",
+  "word": "ところが",
+  "reading": "ところが",
+  "accent": null,
+  "means": "but, however",
+  "hook": "ところで is 'by the way'. ところが is 'but', and ends in が, which is 'but' too.",
+  "passage": "7a61af6557c436af",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "by the way",
+   "so, that's why",
+   "in other words"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "3616e2c7c7f758f1",
+   "start": 0,
+   "end": 4,
+   "answer": "ところが",
+   "others": [
+    {
+     "form": "ところで",
+     "why": null
+    },
+    {
+     "form": "だから",
+     "why": null
+    },
+    {
+     "form": "つまり",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2396190",
+  "word": "それと",
+  "reading": "それと",
+  "accent": null,
+  "means": "and also",
+  "hook": "と is 'and'. それと: that, and this as well.",
+  "passage": "1f4a961ddc4f403b",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "but",
+   "so, that's why",
+   "for example"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "60b952a37c5996c6",
+   "start": 0,
+   "end": 3,
+   "answer": "それと",
+   "others": [
+    {
+     "form": "でも",
+     "why": null
+    },
+    {
+     "form": "だから",
+     "why": null
+    },
+    {
+     "form": "たとえば",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1600850",
+  "word": "二十日",
+  "reading": "はつか",
+  "accent": null,
+  "means": "twenty days; the 20th of the month",
+  "hook": "二十日 (はつか), the 20th, and 二十歳 (はたち), 20 years old: both twenties start with は.",
+  "passage": "69378be1d63027f2",
+  "wrong_readings": [
+   "ふつか",
+   "にじゅうか",
+   "とおか"
+  ],
+  "wrong_meanings": [
+   "two days; the 2nd of the month",
+   "ten days; the 10th of the month",
+   "twenty-four days; the 24th of the month"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "086c0668ed56cd8d",
+   "start": 2,
+   "end": 5,
+   "answer": "二十日",
+   "others": [
+    {
+     "form": "二日",
+     "why": null
+    },
+    {
+     "form": "十日",
+     "why": null
+    },
+    {
+     "form": "二十四日",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1579630",
+  "word": "七日",
+  "reading": "なのか",
+  "accent": null,
+  "means": "seven days; the 7th of the month",
+  "hook": "七つ (ななつ) things, 七日 (なのか) days: the second な turns into の.",
+  "passage": "500417f2707b7f69",
+  "wrong_readings": [
+   "ななか",
+   "しちか",
+   "ここのか"
+  ],
+  "wrong_meanings": [
+   "four days; the 4th of the month",
+   "six days; the 6th of the month",
+   "eight days; the 8th of the month"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:2773910",
+  "word": "今一つ",
+  "reading": "いまひとつ",
+  "accent": null,
+  "means": "not quite, not very good",
+  "hook": "One more (一つ, ひとつ) now (今, いま) and it would be good. As it is, not quite.",
+  "passage": "605c2b42f462d7ff",
+  "wrong_readings": [
+   "こんひとつ",
+   "いまいちつ",
+   "いまふたつ"
+  ],
+  "wrong_meanings": [
+   "perfect",
+   "complicated",
+   "simple, easy"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "3f8b86e1f29fa8fb",
+   "start": 8,
+   "end": 11,
+   "answer": "今一つ",
+   "others": [
+    {
+     "form": "完璧",
+     "why": null
+    },
+    {
+     "form": "複雑",
+     "why": null
+    },
+    {
+     "form": "簡単",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1162130",
+  "word": "ひと月",
+  "reading": "ひとつき",
+  "accent": null,
+  "means": "one month (how long)",
+  "hook": "一月 (いちがつ) is January. ひと月 (ひとつき) is how long: one month.",
+  "passage": "1326a167f26ecb21",
+  "wrong_readings": [
+   "ひとげつ",
+   "ひとがつ",
+   "ひとづき"
+  ],
+  "wrong_meanings": [
+   "one day",
+   "one week",
+   "one year"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "c59b5d78b87fafbc",
+   "start": 2,
+   "end": 5,
+   "answer": "ひと月",
+   "others": [
+    {
+     "form": "一日",
+     "why": null
+    },
+    {
+     "form": "一週間",
+     "why": null
+    },
+    {
+     "form": "一年",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1914670",
+  "word": "要は",
+  "reading": "ようは",
+  "accent": null,
+  "means": "in short, the point is",
+  "hook": "必要 (ひつよう) is necessary, 重要 (じゅうよう) important. 要は (ようは): the part that matters is this.",
+  "passage": "4ec646557478bc35",
+  "wrong_readings": [
+   "よは",
+   "ゆうは",
+   "しょうは"
+  ],
+  "wrong_meanings": [
+   "but, however",
+   "for example",
+   "besides, on top of that"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "688f2dd05ae2d598",
+   "start": 0,
+   "end": 2,
+   "answer": "要は",
+   "others": [
+    {
+     "form": "しかし",
+     "why": null
+    },
+    {
+     "form": "たとえば",
+     "why": null
+    },
+    {
+     "form": "それに",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1301380",
+  "word": "三日坊主",
+  "reading": "みっかぼうず",
+  "accent": null,
+  "means": "someone who soon gives up",
+  "hook": "A monk (坊主, ぼうず) for three days (三日, みっか), then home again.",
+  "passage": "54d199037f425fd8",
+  "wrong_readings": [
+   "さんにちぼうず",
+   "みっかぼうしゅ",
+   "よっかぼうず"
+  ],
+  "wrong_meanings": [
+   "a master, an expert",
+   "a beginner",
+   "someone who hates to lose"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "0585c02d15b10a37",
+   "start": 6,
+   "end": 10,
+   "answer": "三日坊主",
+   "others": [
+    {
+     "form": "名人",
+     "why": null
+    },
+    {
+     "form": "初心者",
+     "why": null
+    },
+    {
+     "form": "負けず嫌い",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1561470",
+  "word": "六日",
+  "reading": "むいか",
+  "accent": null,
+  "means": "six days; the 6th of the month",
+  "hook": "六つ (むっつ) things, 六日 (むいか) days: both start with む.",
+  "passage": "86a7c30e54ba6807",
+  "wrong_readings": [
+   "ろくにち",
+   "むつか",
+   "なのか"
+  ],
+  "wrong_meanings": [
+   "five days; the 5th of the month",
+   "seven days; the 7th of the month",
+   "eight days; the 8th of the month"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1243850",
+  "word": "九日",
+  "reading": "ここのか",
+  "accent": null,
+  "means": "nine days; the 9th of the month",
+  "hook": "九つ (ここのつ) things, 九日 (ここのか) days: only つ turns into か.",
+  "passage": "48fd8382287bd9c1",
+  "wrong_readings": [
+   "きゅうにち",
+   "ここか",
+   "とおか"
+  ],
+  "wrong_meanings": [
+   "six days; the 6th of the month",
+   "seven days; the 7th of the month",
+   "ten days; the 10th of the month"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1629290",
+  "word": "十四日",
+  "reading": "じゅうよっか",
+  "accent": null,
+  "means": "fourteen days; the 14th of the month",
+  "hook": "十 (じゅう) and 四日 (よっか): the 14th keeps the よっか of the 4th.",
+  "passage": "ba0cc57fe172ec8b",
+  "wrong_readings": [
+   "じゅうようか",
+   "じゅうよんか",
+   "にじゅうよっか"
+  ],
+  "wrong_meanings": [
+   "ten days; the 10th of the month",
+   "twenty days; the 20th of the month",
+   "twenty-four days; the 24th of the month"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1319220",
+  "word": "七つ",
+  "reading": "ななつ",
+  "accent": null,
+  "means": "seven",
+  "hook": "The easy one: なな is seven, and 七つ (ななつ) only adds つ.",
+  "passage": "fb483905cd7a0af0",
+  "wrong_readings": [
+   "しちつ",
+   "なのつ",
+   "ここのつ"
+  ],
+  "wrong_meanings": [
+   "five",
+   "six",
+   "eight"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1476920",
+  "word": "八日",
+  "reading": "ようか",
+  "accent": null,
+  "means": "eight days; the 8th of the month",
+  "hook": "八日 (ようか), the 8th, has a long よう. 四日 (よっか), the 4th, has a small っ.",
+  "passage": "4122f047ef6784af",
+  "wrong_readings": [
+   "はちにち",
+   "よっか",
+   "やっか"
+  ],
+  "wrong_meanings": [
+   "four days; the 4th of the month",
+   "seven days; the 7th of the month",
+   "nine days; the 9th of the month"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1600790",
+  "word": "二十歳",
+  "reading": "はたち",
+  "accent": null,
+  "means": "20 years old",
+  "hook": "At 二十歳 (はたち) you may drink in Japan: an age with a name of its own.",
+  "passage": "1cbe8ad19f60fe4c",
+  "wrong_readings": [
+   "はつか",
+   "はたさい",
+   "ふたとし"
+  ],
+  "wrong_meanings": [
+   "10 years old",
+   "18 years old",
+   "30 years old"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "d2d176c13b271aee",
+   "start": 4,
+   "end": 7,
+   "answer": "二十歳",
+   "others": [
+    {
+     "form": "十歳",
+     "why": null
+    },
+    {
+     "form": "十八歳",
+     "why": null
+    },
+    {
+     "form": "三十歳",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1321670",
+  "word": "しま",
+  "reading": "しま",
+  "accent": 2,
+  "means": "stripe; striped pattern",
+  "hook": "しまうま, the zebra, is a horse (うま) in stripes (しま).",
+  "passage": "cbe1db806a139e16",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "polka dots",
+   "a flower pattern",
+   "plain, with no pattern"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1605970",
+  "word": "よって",
+  "reading": "よって",
+  "accent": null,
+  "means": "therefore, for that reason",
+  "hook": "Prize certificates turn on it: you did very well, よって, we honour you here.",
+  "passage": "f794cdcd0543f1fb",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "but, however",
+   "even so",
+   "also; again"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "2b798d0d2d649f25",
+   "start": 0,
+   "end": 3,
+   "answer": "よって",
+   "others": [
+    {
+     "form": "しかし",
+     "why": null
+    },
+    {
+     "form": "それでも",
+     "why": null
+    },
+    {
+     "form": "また",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1363280",
+  "word": "真っ二つ",
+  "reading": "まっぷたつ",
+  "accent": null,
+  "means": "right in two, in two halves",
+  "hook": "二つ (ふたつ) is two. 真っ (まっ) is 'right, exactly', and turns ふ into ぷ.",
+  "passage": "dc715ce0452aaaa7",
+  "wrong_readings": [
+   "まっふたつ",
+   "まっぶたつ",
+   "まっぷだつ"
+  ],
+  "wrong_meanings": [
+   "pitch black",
+   "completely flat",
+   "in pieces, scattered"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "2148dd1f1f91a8e1",
+   "start": 7,
+   "end": 11,
+   "answer": "真っ二つ",
+   "others": [
+    {
+     "form": "真っ黒",
+     "why": null
+    },
+    {
+     "form": "真っ平ら",
+     "why": null
+    },
+    {
+     "form": "ばらばら",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1585315",
+  "word": "六つ",
+  "reading": "むっつ",
+  "accent": null,
+  "means": "six",
+  "hook": "みっつ is three, むっつ six: double it and only み changes, to む.",
+  "passage": "791a1319ad8b0a43",
+  "wrong_readings": [
+   "ろくつ",
+   "みっつ",
+   "やっつ"
+  ],
+  "wrong_meanings": [
+   "five",
+   "seven",
+   "eight"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1951920",
+  "word": "四年生",
+  "reading": "よねんせい",
+  "accent": null,
+  "means": "fourth-year student",
+  "hook": "学生 (がくせい) is a student, 四年生 (よねんせい) one in the fourth year (四年, よねん).",
+  "passage": "79254fa0423d3876",
+  "wrong_readings": [
+   "よんねんせい",
+   "しねんせい",
+   "よねんしょう"
+  ],
+  "wrong_meanings": [
+   "third-year student",
+   "fifth-year student",
+   "sixth-year student"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1583095",
+  "word": "八つ",
+  "reading": "やっつ",
+  "accent": null,
+  "means": "eight",
+  "hook": "おやつ, the afternoon snack, is named after 八つ, an old name for the hour around two.",
+  "passage": "541237f89eb2525c",
+  "wrong_readings": [
+   "はちつ",
+   "よっつ",
+   "むっつ"
+  ],
+  "wrong_meanings": [
+   "six",
+   "seven",
+   "nine"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "20caeee77eebf1f3",
+   "start": 3,
+   "end": 5,
+   "answer": "八つ",
+   "others": [
+    {
+     "form": "六つ",
+     "why": null
+    },
+    {
+     "form": "七つ",
+     "why": null
+    },
+    {
+     "form": "九つ",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:2009080",
+  "word": "というのも",
+  "reading": "というのも",
+  "accent": null,
+  "means": "that is because, the reason is",
+  "hook": "You say a thing, then というのも: I say so because...",
+  "passage": "141db64695cc9d03",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "besides, on top of that",
+   "by the way",
+   "so, that's why"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1629300",
+  "word": "二十四日",
+  "reading": "にじゅうよっか",
+  "accent": null,
+  "means": "twenty-four days; the 24th of the month",
+  "hook": "The 4th, the 14th and the 24th all end in よっか: 二十 (にじゅう) and 四日 (よっか).",
+  "passage": "91a0e8b66d371f0d",
+  "wrong_readings": [
+   "にじゅうようか",
+   "にじゅうよんか",
+   "じゅうよっか"
+  ],
+  "wrong_meanings": [
+   "ten days; the 10th of the month",
+   "fourteen days; the 14th of the month",
+   "twenty days; the 20th of the month"
+  ],
+  "mixed": [],
+  "gap": null
+ },
+ {
+  "id": "w:1335230",
+  "word": "したがって",
+  "reading": "したがって",
+  "accent": null,
+  "means": "therefore, it follows that",
+  "hook": "従う (したがう) is to follow. したがって: it follows that, therefore.",
+  "passage": "c30a39d2acf48f7b",
+  "wrong_readings": [],
+  "wrong_meanings": [
+   "but, however",
+   "also; again",
+   "for example"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "cd7a64169ab5e2e6",
+   "start": 0,
+   "end": 5,
+   "answer": "したがって",
+   "others": [
+    {
+     "form": "しかし",
+     "why": null
+    },
+    {
+     "form": "また",
+     "why": null
+    },
+    {
+     "form": "たとえば",
+     "why": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "w:1243600",
+  "word": "九つ",
+  "reading": "ここのつ",
+  "accent": null,
+  "means": "nine",
+  "hook": "From ひとつ to ここのつ every one ends in つ. Ten, とお, is the first that doesn't.",
+  "passage": "ccc551ec31686ffb",
+  "wrong_readings": [
+   "きゅうつ",
+   "ここつ",
+   "くつ"
+  ],
+  "wrong_meanings": [
+   "five",
+   "seven",
+   "eight"
+  ],
+  "mixed": [],
+  "gap": {
+   "passage": "582600df4d6d713b",
+   "start": 3,
+   "end": 5,
+   "answer": "九つ",
+   "others": [
+    {
+     "form": "五つ",
+     "why": null
+    },
+    {
+     "form": "七つ",
+     "why": null
+    },
+    {
+     "form": "八つ",
+     "why": null
+    }
+   ]
+  }
+ }
+]

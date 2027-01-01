@@ -1,0 +1,85 @@
+{
+ "words": [
+  {
+   "word": "ところで",
+   "asked": 6,
+   "wrong": [
+    "でも",
+    "だから",
+    "それに"
+   ],
+   "forms": [
+    "でも",
+    "だから",
+    "それに"
+   ],
+   "wrong_means": {
+    "でも": "but",
+    "だから": "so, that's why",
+    "それに": "besides, on top of that"
+   }
+  },
+  {
+   "word": "ていうか",
+   "asked": 11,
+   "wrong": [
+    "でも",
+    "だから",
+    "それに"
+   ],
+   "forms": [
+    "でも",
+    "だから",
+    "それに"
+   ],
+   "wrong_means": {
+    "でも": "but",
+    "だから": "so, that's why",
+    "それに": "besides, on top of that"
+   },
+   "answer": "ていうか"
+  },
+  {
+   "word": "なぜなら",
+   "asked": null
+  },
+  {
+   "word": "それなのに",
+   "asked": 7,
+   "wrong": [
+    "だから",
+    "それに",
+    "つまり"
+   ],
+   "forms": [
+    "だから",
+    "それに",
+    "つまり"
+   ],
+   "wrong_means": {
+    "だから": "so, that's why",
+    "それに": "besides, on top of that",
+    "つまり": "in other words"
+   }
+  },
+  {
+   "word": "というのも",
+   "asked": 3,
+   "wrong": [
+    "それに",
+    "ちなみに",
+    "だから"
+   ],
+   "forms": [
+    "それに",
+    "ちなみに",
+    "だから"
+   ],
+   "wrong_means": {
+    "それに": "besides, on top of that",
+    "ちなみに": "by the way",
+    "だから": "so, that's why"
+   }
+  }
+ ]
+}

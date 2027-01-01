@@ -18978,5 +18978,35 @@
     "means": "navy blue"
    }
   ]
+ },
+ "七": {
+  "means": "seven",
+  "seen_in": [
+   {
+    "word": "七月",
+    "reading": "しちがつ",
+    "means": "July"
+   }
+  ]
+ },
+ "九": {
+  "means": "nine",
+  "seen_in": [
+   {
+    "word": "九月",
+    "reading": "くがつ",
+    "means": "September"
+   }
+  ]
+ },
+ "六": {
+  "means": "six",
+  "seen_in": [
+   {
+    "word": "六月",
+    "reading": "ろくがつ",
+    "means": "June"
+   }
+  ]
  }
 }

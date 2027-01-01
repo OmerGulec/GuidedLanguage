@@ -1,6 +1,6 @@
 # From kana to N2
 
-Status: measured on 31 December 2026, on the library of a82c021. The owner, that day: "Fix all eight", gaps 1 to 8 of the plan below. **Written:** 1, 7, 8, of 2 the gap questions (Four gaps closed, below), and on 1 January 2027 the start screen of 6 (`docs/start.md`). **Left:** the easier sentences of 2, and 3 to 5. The rest of this page is the app as it was before.
+Status: measured on 31 December 2026, on the library of a82c021. The owner, that day: "Fix all eight", gaps 1 to 8 of the plan below. **Written:** 1, 7, 8, of 2 the gap questions (Four gaps closed, below), and on 1 January 2027 the start screen of 6 (`docs/start.md`) and 3 to 5 (`docs/words.md`, Linking words, numbers and days), which come with the next library. **Left:** the easier sentences of 2. The rest of this page is the app as it was before.
 
 **Why.** The owner, 31 December: "can a person who only knows kana and maybe say.. 100 or so starter words use the app to get to n2?"
 
@@ -113,7 +113,9 @@ Gaps 1, 7, 8 and the gap questions of 2, on 31 December 2026, simulated together
 
 ## What the library can't teach
 
-- **Numbers, days and most counting.** 36 words of the N5 list, 一つ and 二日 among them (`docs/words.md`, Not built).
+The first two were closed on 1 January 2027 (`docs/words.md`, Linking words, numbers and days).
+
+- **Numbers, days and most counting.** 36 words of the N5 list, 一つ and 二日 among them.
 - **Words that link sentences.** ところが, ところで, そこで, すると, したがって, なぜなら, または and それなのに are taken apart, ところが into ところ and が, so none is a word here. ところが, ところで, または and それなのに have a line in the notes of some lesson, which the study page hides; the other four have nothing. A tap on ところで says "place". They are on the N4, N3 and N2 lists, and an argument can't be followed without them. だから and だけど are taken apart too, but have their part in the lessons on から and けど, and 常に, 急に and 非常に stand on the pages of 常, 急 and 非常.
 - **ふりをする** (pretend) has a lesson that can never come, since the library files its sentences under a set phrase. The phrase has a page, so the learner misses little.
 
@@ -137,9 +139,9 @@ In the order that matters most to this person. "Owner" says whether it matters t
 |---|---|---|---|---|---|
 | 1, done | N2's words come too late | Words with a page first, by how common they are; then the rest. `docs/words.md`, New in which order | 009, Rank; `core/candidates.py`, told by `api/library.py` which words have a page | no | yes, most of all |
 | 2, gap questions done | New words and gap questions in sentences they can't read | An easier sentence chosen for the pages of the first 500 words; a gap question waits until at most one other thing in it is unknown | `content/ja/words/`; 013 and `core/plan.py` for the gap | no | hardly |
-| 3 | The two names of verbs, and the numbers | A section in the lessons on the verb stem and on て and た: what the names mean and how to tell. One to twelve in the lesson on に for a time | the lessons, as 009 has it | with 4 | no |
-| 4 | Words that link sentences | The eight above and their like as words, where they open a sentence, and their pages | the analyser, `phrases.tsv` | yes | yes |
-| 5 | Numbers, days, counters | As `docs/words.md` has it: number and counter joined where the word is read in its own way, some 40 pages | 007, 013; the analyser | with 4 | a little |
+| 3, done | The two names of verbs, and the numbers | A section in the lessons on the verb stem and on て and た: what the names mean and how to tell. One to twelve in the lesson on に for a time | the lessons, as 009 has it | with 4 | no |
+| 4, done | Words that link sentences | The eight above and their like as words, where they open a sentence, and their pages | 007, 013; the analyser, `phrases.tsv` | yes | yes |
+| 5, done | Numbers, days, counters | As `docs/words.md` has it: number and counter joined where the word is read in its own way, some 40 pages | 007, 013; the analyser | with 4 | a little |
 | 6, done but for a place to run it | Getting in | Start: what the app is, that it needs kana, a list of words pasted and ticked at once; the time zone taken from the browser (`docs/start.md`). And a place to run it, once somebody else is to use it | v1, 005, 013, 014; `web/`, `api/` | no | the zone, to check on You; I knew this in New |
 | 7, done | The first days' reading | A text counts toward opening the Library by lines that differ | 009; `core/stretches.py`, `core/reading.py` | no | no |
 | 8, done | Long days in months 4 to 6 | One lesson a day from N3 on. Tried: some five minutes a day less, and the same lines read | 009; `core/plan.py` | no | no |
