@@ -40,9 +40,10 @@ IN_DIGITS = re.compile(r"\d+")
 AS_DIGITS = str.maketrans(DIGITS, "0123456789")
 # Numbers below this are written out in kanji; of others only the end is.
 WRITTEN_OUT = 100
-# No word: a long number, 〇〇, which stands for one left out, 一二, which is listed as twelve, and
-# a date, though 十月十日 is also how long a child is carried.
-NO_WORD = re.compile(rf"\d{{3}}|〇|^一[{DIGITS}]$|月.+日")
+# No word: a long number, 〇〇, which stands for one left out, 一二, which is listed as twelve, a
+# date, though 十月十日 is also how long a child is carried, and 三つ目, which is the third and
+# hardly ever somebody with three eyes (みつめ).
+NO_WORD = re.compile(rf"\d{{3}}|〇|^一[{DIGITS}]$|月.+日|^[{DIGITS}]つ目$")
 
 # How many tokens a counter (人, 目) and a listed word (一, 挙手, 一, 投足) are looked for in.
 LONGEST_COUNTER, LONGEST_WORD = 2, 5

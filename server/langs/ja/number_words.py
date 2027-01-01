@@ -96,8 +96,7 @@ def _listed(
         entries = [e for (_, reading), e in number_words.items() if reading == surface]
         return (joined(run), entries[0]) if entries else None
 
-    first, *rest = (token.surface for token in run)
-    written = in_kanji(plain("".join([IN_KANA.get(first, first), *rest])))
+    written = in_kanji(plain("".join(IN_KANA.get(t.surface, t.surface) for t in run)))
     entry = number_words.get((written, heard))
     if entry is None:
         return None

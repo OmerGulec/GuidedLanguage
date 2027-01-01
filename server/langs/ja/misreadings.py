@@ -126,9 +126,20 @@ def _other(token: Token, before: Sequence[Token], after: Token | None) -> list[T
 
 def _day(token: Token, before: Sequence[Token], after: Token | None) -> list[Token]:
     number = _number(before)
-    if token.reading != "か" or not number or number in IN_KA:
+    in_ka = number in IN_KA and not _ends_a_row(before)
+    if token.reading != "か" or not number or in_ka:
         return [token]
     return [_heard(token, "にち", token.part_of_speech, token.subtype)]
+
+
+def _ends_a_row(tokens: Sequence[Token]) -> bool:
+    """Whether the last is the second of two numbers in a row: 二、三日 is にさんにち."""
+    return (
+        len(tokens) > 2
+        and tokens[-2].part_of_speech == SYMBOL
+        and tokens[-1].is_number
+        and tokens[-3].is_number
+    )
 
 
 def _number(tokens: Sequence[Token]) -> str:
