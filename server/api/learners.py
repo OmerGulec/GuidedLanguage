@@ -43,6 +43,8 @@ class Kept:
     first: date | None
     # Names the events applied: the same ones in the same order have the same name.
     applied: str
+    # What was held as that day began, and nothing of the days before it; none before any.
+    before: Kept | None = None
 
     def morning(self, day: date) -> Morning:
         if self.day is None or self.day < day:
@@ -83,8 +85,9 @@ class Learners:
 
     def kept(self, account: int, settings: Settings, today: date | None = None) -> Kept:
         """Advanced with new events only when they all come after what it holds and retract
-        nothing; an undo, an import of older history, a late event or other settings re-derive
-        (013). Where today is given, every day before it is told of as ended, also those since
+        nothing. An undo on the last day there is, or an event late on it, derives that day again;
+        an import of older history, one later still or other settings derive everything (013).
+        Where today is given, every day before it is told of as ended, also those since
         anything happened, which only a clock can tell."""
         with self._lock:
             held = self._held.get(account)
@@ -94,14 +97,21 @@ class Learners:
             if held is not None and not new and today is None:
                 return held
 
-            if held is not None and not _extends(held, [event for _, event in new]):
-                held, new = None, history(self._db(), account)
+            events = [event for _, event in new]
+            if held is not None and not _extends(held, events):
+                if held.before is not None and _on_last_day(held, events):
+                    held, events = held.before, [*held.began.events, *events]
+                else:
+                    held, new = None, history(self._db(), account)
+                    events = [event for _, event in new]
             kept = replace(NOTHING, settings=settings) if held is None else held
             with self._recording(account) as day_ended:
-                for after in self._days(kept, not_undone(event for _, event in new)):
-                    assert after.day is not None
-                    if after.first is not None and after.day != kept.day:
-                        day_ended(kept, after.first, after.day)
+                for after in self._days(kept, not_undone(events)):
+                    assert after.day is not None and after.before is not None
+                    # An import may bring events of the first day here, ahead of what is done on it.
+                    begins = after.day != kept.day or kept.first is None
+                    if after.first is not None and begins:
+                        day_ended(after.before, after.first, after.day)
                     kept = after
                 if today is not None and kept.first is not None:
                     day_ended(kept, kept.first, today)
@@ -128,8 +138,10 @@ class Learners:
             day = day_of(happened[-1])
             if day == held.day:
                 began = Morning(held.began.state, (*held.began.events, *happened))
+                before = held.before
             else:
                 began = Morning(held.state, happened)
+                before = replace(held, before=None, first=None if first == day else first)
             held = replace(
                 held,
                 state=advance(held.state, happened, settings, self._gaps),
@@ -138,6 +150,7 @@ class Learners:
                 began=began,
                 first=first,
                 applied=_named(held.applied, happened),
+                before=before,
             )
             yield held
 
@@ -170,6 +183,18 @@ def _extends(held: Kept, events: list[Event]) -> bool:
         (held.latest is None or _order(e) > held.latest) and not isinstance(e.payload, Retracted)
         for e in events
     )
+
+
+def _on_last_day(held: Kept, events: list[Event]) -> bool:
+    """Whether events change nothing of the days before the last one there is."""
+    since = {event.id for event in (*held.began.events, *events)}
+
+    def changes_it_alone(event: Event) -> bool:
+        if isinstance(event.payload, Retracted) and event.payload.event not in since:
+            return False
+        return held.day is not None and study_day(event.at, held.settings) >= held.day
+
+    return all(map(changes_it_alone, events))
 
 
 def _order(event: Event) -> tuple[datetime, str]:
