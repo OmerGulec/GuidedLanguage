@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 import console
-from core.candidates import Ranking, offered_item, offers, ranking
+from core.candidates import Ranking, new_items, offered_item, ranking
 from core.events import Event, Marked
 from core.settings import Settings
 from core.state import State, derive
@@ -35,7 +35,7 @@ def read_word_list(path: Path) -> list[tuple[str, str | None]]:
 def next_words(state: State, ranking: Ranking) -> list[str]:
     """The words the learner would be offered next, in the app's order. Grammar is offered in
     the same order and is left out."""
-    offered = (offered_item(offer, ranking) for offer in offers(state, ranking, "reader"))
+    offered = (offered_item(offer, ranking) for offer in new_items(state, ranking))
     return list(islice((item for item in offered if item not in ranking.grammar), SHOWN))
 
 

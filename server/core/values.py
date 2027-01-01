@@ -89,8 +89,13 @@ def values(
         own = by_spelling.get((item, spelling), marked if marked_in(item) == spelling else 0.0)
         return max(own, sound) if _printed(settings.readings, own) else own, own
 
-    both = np.array([held(column) for column in pack.columns], dtype=np.float64).reshape(-1, 2)
-    return Values(counted=both[:, 0], unaided=both[:, 1])
+    counted = pack.known_to_all.copy()
+    unaided = counted.copy()
+    # Every other column is of an item the learner has nothing on.
+    for item in {*by_sound, *by_sentence, *by_ear, *state.marks, *(i for i, _ in by_spelling)}:
+        for place in pack.item_columns.get(item, ()):
+            counted[place], unaided[place] = held(pack.columns[place])
+    return Values(counted, unaided)
 
 
 def _printed(readings: Readings, unaided: float) -> bool:

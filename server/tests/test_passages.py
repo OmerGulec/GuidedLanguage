@@ -10,7 +10,6 @@ from core.pack import Column, GrammarItem, Pack
 from core.passages import card_passages, columns_showing, examples
 from core.plan import Situation, plan
 from core.state import derive
-from core.unknowns import unknowns
 from tests.history import TOKYO, at, event
 from tests.packs import everywhere, pack_of
 
@@ -37,9 +36,7 @@ def chosen(
     state = derive(history or [], TOKYO)
     shown_from = everywhere(pack) if eligible is None else eligible
     index = {column: i for i, column in enumerate(pack.columns)}
-    return card_passages([card], state, values, unknowns(values, pack), pack, index, shown_from)[
-        card
-    ]
+    return card_passages([card], state, values, pack, index, shown_from)[card]
 
 
 def shown(card: str, passage: str, day: int) -> Event:
@@ -183,7 +180,7 @@ def test_a_page_shows_distinct_passages_the_rest_known_first_and_a_formation_its
 
     def shown(item: str, count: int) -> list[str]:
         columns = columns_showing(item, pack)
-        return examples(columns, count, values, unknowns(values, pack), pack, everything)
+        return examples(columns, count, values, pack, everything)
 
     # The sentence with nothing but the word comes last.
     assert shown(WAKARU, 5) == ["p2", "p0", "p3", "p1"]
@@ -197,7 +194,7 @@ def test_a_page_shows_the_passages_its_lesson_cites_first() -> None:
     columns = columns_showing(WAKARU, pack)
 
     def shown(cited: list[int]) -> list[str]:
-        return examples(columns, 3, nothing, unknowns(nothing, pack), pack, everywhere(pack), cited)
+        return examples(columns, 3, nothing, pack, everywhere(pack), cited)
 
     assert shown([]) == ["p2", "p1", "p0"]
     assert shown([1]) == ["p1", "p2", "p0"]

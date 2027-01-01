@@ -15,8 +15,8 @@ from api.reader import Unmet, unmet
 from api.server import Server
 from api.settings import core_settings, learner_settings
 from api.standing import Standing, Standings, WhatNext
-from api.study import GOAL, Day, Example, Met, met, planned, shown_examples
-from core.candidates import offered_item, offers
+from api.study import Day, Example, Met, met, planned, shown_examples
+from core.candidates import new_items, offered_item
 from core.cards import FIRST_RUNGS, Card
 from core.days import study_day
 from core.plan import Plan, Situation
@@ -303,7 +303,7 @@ def _next_lessons(shelf: Shelf) -> list[str]:
     """The lessons that come next: those of grammar brought along, or where none waits, those New
     can offer."""
     standings, ranking = shelf.standings, shelf.library.ranking
-    offered = (offered_item(offer, ranking) for offer in offers(standings.state, ranking, GOAL))
+    offered = (offered_item(offer, ranking) for offer in new_items(standings.state, ranking))
     waiting = standings.lessons or (item for item in offered if item in ranking.grammar)
     return list(islice(waiting, standings.settings.lessons_per_day))
 

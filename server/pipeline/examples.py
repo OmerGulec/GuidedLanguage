@@ -11,7 +11,6 @@ import numpy as np
 
 import console
 from core.passages import columns_showing, examples
-from core.unknowns import unknowns
 from store.pack import read_eligible, read_pack
 from store.paths import PACK
 from store.texts import open_texts, read_passage, read_translation
@@ -28,7 +27,6 @@ def show(item: str, count: int) -> None:
         columns_showing(item, pack),
         count,
         nothing_known,
-        unknowns(nothing_known, pack),
         pack,
         read_eligible(PACK),
     )

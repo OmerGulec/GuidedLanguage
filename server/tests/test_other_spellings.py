@@ -191,8 +191,8 @@ def test_a_card_shows_its_spelling_while_it_has_a_sentence_not_shown_then_the_wo
     def shown(card: Card, history: Sequence[Event]) -> str | None:
         state = derive(history, TOKYO)
         held = values(state, pack, {}, TOKYO, at(2, 9), "reading").counted
-        missing = unknowns(held, pack)
-        found = card_passages([card.id], state, held, missing, pack, index, everywhere(pack))
+        unknowns(held, pack)
+        found = card_passages([card.id], state, held, pack, index, everywhere(pack))
         return found[card.id]
 
     seen = event(at(1, 9), Reviewed(READ_IN_KANJI.id, True, "choice", passage="p1"))

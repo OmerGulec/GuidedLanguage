@@ -52,8 +52,8 @@ def next_text(
     if not offered or (not read and _readable_texts(offered, pack) < OPEN_TEXTS):
         return None
 
-    index = {text: i for i, text in enumerate(pack.texts)}
-    turns = {(day, r.text) for day, r in state.reads if r.modality == "reading"}
+    index = pack.text_index
+    turns = {(day, r.text) for day, r in state.reads if r.modality == "reading" and r.text}
     read_per_source = Counter(
         int(pack.text_sources[index[text]]) for _, text in turns if text in index
     )
@@ -92,14 +92,18 @@ def next_passages(
     lowest difficulty (009), skipping those read, those the shell may not show and those too short
     to count in a stretch, which would fill a day of words one word at a time. A line of a text
     is read in its text, where who says it and what came before make sense of it."""
-    difficulty = np.bincount(pack.appearance_passages, minlength=len(pack.passages))
-    unread = np.array([passage not in read for passage in pack.passages], dtype=bool)
-    alone = np.ones(len(pack.passages), dtype=bool)
-    alone[pack.text_lines] = False
-    readable = unread & eligible & alone & (pack.passage_words >= FEWEST_WORDS)
-
-    order = np.lexsort((difficulty, unknowns))
-    chosen: list[int] = order[readable[order]][:count].tolist()
+    readable = eligible & (pack.passage_words >= FEWEST_WORDS)
+    readable[pack.text_lines] = False
+    readable[[pack.passage_index[passage] for passage in read if passage in pack.passage_index]] = (
+        False
+    )
+    found = np.flatnonzero(readable)
+    if len(found) > count:
+        # Only those with the fewest unknowns need sorting.
+        most = np.partition(unknowns[found], count - 1)[count - 1]
+        found = found[unknowns[found] <= most]
+    order = np.lexsort((pack.passage_items[found], unknowns[found]))
+    chosen: list[int] = found[order][:count].tolist()
     return tuple(pack.passages[i] for i in chosen)
 
 

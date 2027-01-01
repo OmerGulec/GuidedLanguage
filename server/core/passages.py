@@ -1,6 +1,6 @@
 """The passage a card shows (013)."""
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 
 import numpy as np
 from numpy.typing import NDArray
@@ -8,6 +8,7 @@ from numpy.typing import NDArray
 from core.cards import Card
 from core.pack import Column, Pack
 from core.state import State
+from core.unknowns import unknowns_in
 
 # A grammar use is settled in a passage only when certain there: a rule that leaves one use, or
 # a label two models agree on. A share, however high, is true of the form, not of the passage.
@@ -22,7 +23,6 @@ def card_passages(
     cards: Iterable[str],
     state: State,
     values: NDArray[np.float64],
-    unknowns: NDArray[np.float64],
     pack: Pack,
     index: Mapping[Column, int],
     eligible: NDArray[np.bool_],
@@ -32,26 +32,13 @@ def card_passages(
     English names the item, since the analyser's slips are where it doesn't; then one the item
     has not shown, or else showed longest ago; then one with the card's own spelling; then the
     fewest other unknowns; then the fewest items. None when no passage qualifies or the card holds
-    no column. Values and unknowns are the plan's, for reading; the index gives each of the pack's
-    columns its position."""
-    columns = {card: _columns(Card.parse(card), index) for card in cards}
-    wanted = np.array(sorted({c for held in columns.values() for c in held}), dtype=np.int32)
-
-    # Every appearance of a wanted column in an eligible passage, grouped by column.
-    rows = np.flatnonzero(
-        np.isin(pack.appearance_columns, wanted) & eligible[pack.appearance_passages]
-    )
-    rows = rows[np.argsort(pack.appearance_columns[rows], kind="stable")]
-    grouped = pack.appearance_columns[rows]
-    starts = dict(zip(wanted.tolist(), np.searchsorted(grouped, wanted).tolist(), strict=True))
-    ends = dict(
-        zip(wanted.tolist(), np.searchsorted(grouped, wanted, "right").tolist(), strict=True)
-    )
-
-    sizes = np.bincount(pack.appearance_passages, minlength=len(pack.passages))
+    no column. Values are the plan's, for reading; the index gives each of the pack's columns its
+    position."""
     chosen: dict[str, str | None] = {}
-    for card, held in columns.items():
-        found = np.concatenate([rows[starts[c] : ends[c]] for c in held] or [rows[:0]])
+    for card in cards:
+        held = _columns(Card.parse(card), index)
+        found = pack.by_column.holding(np.array(held, dtype=np.int64))
+        found = found[eligible[pack.appearance_passages[found]]]
         if any(pack.columns[column].item in pack.grammar for column in held):
             found = found[pack.appearance_probabilities[found] >= SETTLED]
         if len(found) == 0:
@@ -61,19 +48,29 @@ def card_passages(
         shown_in = pack.appearance_columns[found]
         item = pack.columns[held[0]].item
 
-        rest = unknowns[passages] - pack.appearance_probabilities[found] * (1.0 - values[shown_in])
+        missing = pack.appearance_probabilities[found] * (1.0 - values[shown_in])
+        rest = unknowns_in(passages, values, pack) - missing
         # How long ago the item showed each passage: -1 for never, so those come first.
-        indices: list[int] = passages.tolist()
-        place = {passage: n for n, passage in enumerate(state.shown.get(item, ()))}
-        age = np.array([place.get(pack.passages[i], -1) for i in indices], dtype=np.int64)
+        age = np.full(len(found), -1)
+        for n, passage in enumerate(state.shown.get(item, ())):
+            age[passages == pack.passage_index.get(passage)] = n
         other = shown_in != held[0]
         alone = pack.passage_words[passages] <= ALONE
         unsaid = ~pack.appearance_said[found]
-        order = np.lexsort(
-            (passages, sizes[passages], rest, other, age, unsaid, rest >= KNOWN_REST, alone)
+        first = _first(
+            (alone, rest >= KNOWN_REST, unsaid, age, other, rest, pack.passage_items[passages])
         )
-        chosen[card] = pack.passages[passages[order[0]]]
+        chosen[card] = pack.passages[min(passages[first].tolist())]
     return chosen
+
+
+def _first(keys: Sequence[NDArray[np.bool_ | np.integer | np.floating]]) -> NDArray[np.int64]:
+    """Where all keys are least, the first telling most and each later one only among equals."""
+    left = np.arange(len(keys[0]))
+    for key in keys:
+        among = key[left]
+        left = left[among == among.min()]
+    return left
 
 
 def exemplified(pack: Pack, eligible: NDArray[np.bool_]) -> frozenset[str]:
@@ -96,7 +93,6 @@ def examples(
     columns: Iterable[int],
     count: int,
     values: NDArray[np.float64],
-    unknowns: NDArray[np.float64],
     pack: Pack,
     eligible: NDArray[np.bool_],
     cited: Iterable[int] = (),
@@ -104,33 +100,23 @@ def examples(
     """Passages that show any of the columns, best first: those a lesson cites, then those that
     say more than the item, then the rest known if possible, then those whose English names the
     item, then the fewest other unknowns, then the fewest items."""
-    wanted = np.zeros(len(pack.columns), dtype=bool)
-    wanted[list(columns)] = True
-    uncited = np.ones(len(pack.passages), dtype=bool)
-    uncited[list(cited)] = False
-
-    rows = np.flatnonzero(
-        wanted[pack.appearance_columns]
-        & eligible[pack.appearance_passages]
-        & (pack.appearance_probabilities >= SETTLED)
-    )
+    rows = pack.by_column.holding(np.array([*columns], dtype=np.int64))
+    rows = rows[
+        eligible[pack.appearance_passages[rows]] & (pack.appearance_probabilities[rows] >= SETTLED)
+    ]
     passages = pack.appearance_passages[rows]
-    columns = pack.appearance_columns[rows]
-    rest = unknowns[passages] - (1.0 - values[columns])
-    sizes = np.bincount(pack.appearance_passages, minlength=len(pack.passages))[passages]
+    rest = unknowns_in(passages, values, pack) - (1.0 - values[pack.appearance_columns[rows]])
     alone = pack.passage_words[passages] <= ALONE
     unsaid = ~pack.appearance_said[rows]
-    order = np.lexsort(
-        (passages, sizes, rest, unsaid, rest >= KNOWN_REST, alone, uncited[passages])
-    )
+    uncited = ~np.isin(passages, [*cited])
+    sizes = pack.passage_items[passages]
+    keys = np.array([uncited, alone, rest >= KNOWN_REST, unsaid, rest, sizes, passages])
 
-    best: list[int] = passages[order].tolist()
     chosen: list[str] = []
-    for i in best:
-        if pack.passages[i] not in chosen:
-            chosen.append(pack.passages[i])
-        if len(chosen) == count:
-            break
+    while len(chosen) < count and keys.shape[1] > 0:
+        best = keys[-1, _first([*keys])[0]]
+        chosen.append(pack.passages[int(best)])
+        keys = keys[:, keys[-1] != best]
     return chosen
 
 

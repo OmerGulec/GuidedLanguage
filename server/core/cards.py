@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Literal
 
 type Goal = Literal["reader", "listener", "kanji", "complete"]
@@ -60,6 +61,10 @@ def ladder(kind: LadderKind, goal: Goal) -> tuple[Rung, ...]:
     return tuple(rung for rung in LADDERS[kind] if goal in rung.goals)
 
 
+# A learner's cards are read from their ids many times over for every answer.
+CARDS_KEPT = 100_000
+
+
 @dataclass(frozen=True, slots=True)
 class Card:
     items: tuple[str, ...]
@@ -77,6 +82,7 @@ class Card:
         return f"{self.subject}/{self.rung}"
 
     @staticmethod
+    @lru_cache(CARDS_KEPT)
     def parse(card_id: str) -> Card:
         subject, rung = card_id.rsplit("/", 1)
         items, _, spelling = subject.partition("@")

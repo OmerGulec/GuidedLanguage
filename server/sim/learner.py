@@ -12,7 +12,7 @@ from core.days import study_day
 from core.events import Event, Introduced, LookedUp, Marked, Modality, Payload, Read, Reviewed
 from core.pack import Column, Pack
 from core.plan import Situation, plan, readable_gaps
-from core.reading import lines_read, next_passages, next_text
+from core.reading import READABLE, lines_read, next_passages, next_text
 from core.settings import Settings
 from core.state import EMPTY, advance
 from core.stretches import Stretch, longest_stretches
@@ -249,7 +249,7 @@ class Simulation:
         pack = self.pack
         stretches: list[Stretch] = []
         if modality == "reading":
-            stretches = longest_stretches(value, unknown, pack, lines_read(self.state))
+            stretches = longest_stretches(value, unknown, pack, lines_read(self.state), READABLE)
         today = study_day(at, self.settings)
         while words > 0 and (stretch := next_text(stretches, pack, self.state, today)) is not None:
             start = int(pack.text_starts[stretch.text])

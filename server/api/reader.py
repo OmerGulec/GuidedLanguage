@@ -25,7 +25,7 @@ from api.server import Server
 from api.study import Day, planned
 from core.pack import Column
 from core.plan import Situation
-from core.reading import lines_read, next_passages, next_text
+from core.reading import READABLE, lines_read, next_passages, next_text
 from core.stretches import Stretch, longest_stretches
 from store.texts import read_passage
 
@@ -107,7 +107,7 @@ def routes(
 def _next(day: Day, library: Library) -> Stretch | str | None:
     """The stretch to read next, or a sentence on its own by its passage."""
     state, pack = day.state, library.pack
-    stretches = longest_stretches(day.reading, day.unknown, pack, lines_read(state))
+    stretches = longest_stretches(day.reading, day.unknown, pack, lines_read(state), READABLE)
     stretch = next_text(stretches, pack, state, day.study_day)
     if stretch is not None:
         return stretch

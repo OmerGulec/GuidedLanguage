@@ -470,7 +470,7 @@ def _by_itself(written: str) -> str:
 
 def _card_passage(card: str, day: Day, library: Library) -> str | None:
     pack, columns, eligible = library.pack, library.columns, library.eligible
-    chosen = card_passages([card], day.state, day.reading, day.unknown, pack, columns, eligible)
+    chosen = card_passages([card], day.state, day.reading, pack, columns, eligible)
     return chosen[card]
 
 
@@ -532,9 +532,7 @@ def _meeting_passage(card: Card, word: WordView, day: Day, library: Library) -> 
     column = library.columns.get(Column(word.id, card.spelling))
     if column is None:
         return None
-    found = examples(
-        [column], MEETING_CHOICES, day.reading, day.unknown, library.pack, library.eligible
-    )
+    found = examples([column], MEETING_CHOICES, day.reading, library.pack, library.eligible)
     views = (passage_view(library, passage, day.viewer, None) for passage in found)
     return clearest([view for view in views if view is not None], word)
 
@@ -586,7 +584,7 @@ def shown_examples(item: str, day: Day, library: Library) -> list[Example]:
         if page is None
         else [pack.passage_index[p] for p in page.examples if p in pack.passage_index]
     )
-    found = examples(columns, EXAMPLES, day.reading, day.unknown, pack, library.eligible, cited)
+    found = examples(columns, EXAMPLES, day.reading, pack, library.eligible, cited)
     taught = showing(item, pack)
 
     shown: list[Example] = []

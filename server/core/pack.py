@@ -1,8 +1,9 @@
 import hashlib
 import unicodedata
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
+from functools import cached_property
 from typing import Literal
 
 import numpy as np
@@ -122,6 +123,28 @@ def in_latin_letters(spelling: str) -> bool:
 
 
 @dataclass(frozen=True, slots=True, eq=False)
+class Grouped:
+    """The places of an array put together by the number each holds, so that those of a few numbers
+    are found without going through the rest."""
+
+    places: NDArray[np.int32]
+    # Where each number's places start, which ends with how many there are.
+    starts: NDArray[np.int64]
+
+    def holding(self, numbers: NDArray[np.integer]) -> NDArray[np.int32]:
+        """The places that hold the numbers given, one number after another, each in order."""
+        starts, sizes = self.starts[numbers], self.starts[numbers + 1] - self.starts[numbers]
+        before = np.cumsum(sizes) - sizes
+        return self.places[np.repeat(starts - before, sizes) + np.arange(sizes.sum())]
+
+
+def grouped(array: NDArray[np.int32], numbers: int) -> Grouped:
+    starts = np.zeros(numbers + 1, dtype=np.int64)
+    np.cumsum(np.bincount(array, minlength=numbers), out=starts[1:])
+    return Grouped(np.argsort(array, kind="stable").astype(np.int32), starts)
+
+
+@dataclass(frozen=True, eq=False)
 class Pack:
     passages: tuple[str, ...]
     # Each passage's place in passages.
@@ -154,3 +177,60 @@ class Pack:
     unlisted: frozenset[str] = frozenset()
     # Words in Latin letters, which every learner reads: they count as known, and none is taught.
     latin: frozenset[Column] = frozenset()
+
+    @cached_property
+    def item_columns(self) -> Mapping[str, Sequence[int]]:
+        """Where each item's columns stand in columns."""
+        places: dict[str, list[int]] = {}
+        for place, column in enumerate(self.columns):
+            places.setdefault(column.item, []).append(place)
+        return places
+
+    @cached_property
+    def known_to_all(self) -> NDArray[np.float64]:
+        """Per column, 1 where no learner has to know it: a word in Latin letters, and a shade of
+        meaning that a grammar form only adds."""
+
+        def known(column: Column) -> bool:
+            grammar = self.grammar.get(column.item)
+            return column in self.latin or (grammar is not None and grammar.nuance)
+
+        return np.array([known(column) for column in self.columns], dtype=np.float64)
+
+    @cached_property
+    def of_word(self) -> NDArray[np.float64]:
+        """Per column, 1 for a word and 0 for grammar."""
+        return np.array([c.item not in self.grammar for c in self.columns], dtype=np.float64)
+
+    @cached_property
+    def text_index(self) -> Mapping[str, int]:
+        """Each text's place in texts."""
+        return {text: place for place, text in enumerate(self.texts)}
+
+    @cached_property
+    def line_texts(self) -> NDArray[np.int64]:
+        """The text each line is of."""
+        return np.repeat(np.arange(len(self.texts)), np.diff(self.text_starts))
+
+    @cached_property
+    def by_column(self) -> Grouped:
+        """The appearances of each column."""
+        return grouped(self.appearance_columns, len(self.columns))
+
+    @cached_property
+    def by_passage(self) -> Grouped:
+        """The appearances in each passage."""
+        return grouped(self.appearance_passages, len(self.passages))
+
+    @cached_property
+    def passage_items(self) -> NDArray[np.int64]:
+        """How many appearances each passage holds."""
+        return np.bincount(self.appearance_passages, minlength=len(self.passages))
+
+    def appearances_in(
+        self, passages: NDArray[np.integer]
+    ) -> tuple[NDArray[np.int32], NDArray[np.int64]]:
+        """The appearances in some passages, without going through the rest, and which of the
+        passages given each is in."""
+        places = np.repeat(np.arange(len(passages)), self.passage_items[passages])
+        return self.by_passage.holding(passages), places

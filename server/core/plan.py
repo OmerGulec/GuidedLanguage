@@ -10,12 +10,14 @@ from numpy.typing import NDArray
 from core.candidates import (
     Ranking,
     first_card,
+    in_order,
     lesson_waits,
     lessons_waiting,
+    new_items,
     offered_item,
-    offers,
     showable,
     spellings_waiting,
+    unlocked,
 )
 from core.card_state import CardState
 from core.cards import (
@@ -184,10 +186,8 @@ def _new(
     answered = {item for card in learned_today for item in card.items}
     reteaching = sum(item not in answered for item in reteach)
     later_rungs = any(len(ladder(kind, goal)) > 1 for kind in LADDERS)
-    allowance = {
-        True: max(0, settings.new_budget - started[True] - len(formations_today) - reteaching),
-        False: max(0, settings.new_budget - started[False]) if later_rungs else 0,
-    }
+    budget = settings.new_budget - started[True] - len(formations_today) - reteaching
+    rungs_left = settings.new_budget - started[False] if later_rungs else 0
     grammar_started = [
         *formations_today,
         *(
@@ -209,7 +209,7 @@ def _new(
     chosen = _chosen(state, ranking, today, settings.chosen_per_day - chosen_started)
     ranked = (
         offer
-        for offer in offers(state, ranking, goal)
+        for offer in new_items(state, ranking)
         if offer not in chosen and state.unchosen.get(offered_item(offer, ranking)) != today
     )
     rested = _rested(state, today, settings)
@@ -221,36 +221,51 @@ def _new(
         if carrying.isdisjoint(card.items) and all(rested(item, card.id) for item in card.items)
     )
     most_spellings = min(settings.spellings_per_day, settings.new_budget // 2)
-    other_spellings = islice(ready, max(0, most_spellings - spellings_started))
+    ahead = [*chosen, *islice(ready, max(0, most_spellings - spellings_started))]
     new: list[str] = []
-    for offer in chain(chosen, other_spellings, ranked):
-        if allowance[True] == 0 and allowance[False] == 0:
+    for offer in chain(ahead, ranked):
+        if len(new) >= budget:
             break
-        card = None if _formation(offer, ranking) else Card.parse(offer)
-        first = card is None or card.rung in NEW_RUNGS
-        grammar = first and (card is None or card.items[0] in ranking.grammar)
-        advanced = grammar and offered_item(offer, ranking) in ranking.advanced
-        lesson = grammar and offered_item(offer, ranking) not in state.introduced
+        item = offered_item(offer, ranking)
+        grammar, advanced = item in ranking.grammar, item in ranking.advanced
+        lesson = grammar and item not in state.introduced
         if (
-            allowance[first] == 0
-            or (grammar and grammar_left == 0)
+            (grammar and grammar_left == 0)
             or (advanced and advanced_left == 0)
             or (lesson and lessons_left == 0)
+            or not (_formation(offer, ranking) or _possible(offer, situation))
         ):
             continue
-        # A rung that unlocked waits as the item's other cards do.
-        if not first and card is not None:
-            asked_soon = card.rung == GAP and not carrying.isdisjoint(card.items)
-            unreadable = card.rung == GAP and not all(item in readable for item in card.items)
-            if asked_soon or unreadable or not all(rested(item, offer) for item in card.items):
-                continue
-        if card is None or _possible(offer, situation):
-            new.append(offer)
-            allowance[first] -= 1
-            grammar_left -= grammar
-            advanced_left -= advanced
-            lessons_left -= lesson
-    return tuple(new)
+        new.append(offer)
+        grammar_left -= grammar
+        advanced_left -= advanced
+        lessons_left -= lesson
+
+    practice = [
+        card
+        for card in unlocked(state, ranking, goal)
+        if _comes_now(Card.parse(card), situation, readable, carrying, rested)
+    ]
+    practice = in_order(practice, ranking)[: max(0, rungs_left)]
+    by_rank = in_order({*new, *practice}.difference(ahead), ranking)
+    return (*(offer for offer in ahead if offer in new), *by_rank)
+
+
+def _comes_now(
+    card: Card,
+    situation: Situation,
+    readable: Collection[str],
+    carrying: Collection[str],
+    rested: Callable[[str, str], bool],
+) -> bool:
+    """A rung that unlocked waits as its item's other cards do, and a word's first gap question
+    until it can be read."""
+    gap_waits = any(item in carrying or item not in readable for item in card.items)
+    return (
+        _possible(card.id, situation)
+        and not (card.rung == GAP and gap_waits)
+        and all(rested(item, card.id) for item in card.items)
+    )
 
 
 def _chosen(state: State, ranking: Ranking, today: date, room: int) -> list[str]:
