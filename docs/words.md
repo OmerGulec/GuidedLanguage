@@ -336,8 +336,8 @@ Left as they are:
 1 January 2027; the owner, 31 December: "Fix all eight", gaps 4 and 5 of `docs/beginner.md`. One change for all of them, tried on all 1,045,809 passages before the library was compiled.
 
 **Linking words** are set phrases (`content/ja/phrases.tsv`), most of them only where they open a clause, which a ^ says there. So ところが is "but" in ところが、違う and a place in いいところがある.
-- **Words now:** ところが, ところで, そこで, すると, したがって, よって, なぜなら, または, ならびに, それなのに, しかしながら, かといって, それでは, では, それと, 要は, というのも, ていうか. And いくつか ("some"), 今一つ ("not quite") and 真っ二つ ("right in two"), which the numbers would have cut.
-- **そこで and それと** only with a comma behind them: without one, そこで is as often "there".
+- **Words now:** ところが, ところで, そこで, すると, したがって, よって, なぜなら, なぜならば, または, ならびに, それなのに, しかしながら, かといって, それでは, では, それと, 要は, というのも, ていうか. And いくつか ("some"), 今一つ ("not quite") and 真っ二つ ("right in two"), which the numbers would have cut.
+- **そこで, それと and というのも** only with a comma behind them: without one, そこで is as often "there".
 - **Left to their lessons,** which teach them by name: でも, だから, だが, だけど, だって, ですから, なので, それなら, それどころか, それにしても, ゆえに, いずれにせよ.
 - **Left out:** ってか, つか and というのは, wrong too often even where they open a clause; そうして, そのため, その結果, そうしたら, なのに, でないと, which say what their parts say.
 - **A phrase listed in a form of its own** is found in no other: 別だ stood under 別に and 滅多な under めったに, 96 places.
@@ -359,7 +359,7 @@ Still wrong or a guess:
 - 二つ名 (an alias), and 二つ折り and 一人暮し, whose number is taken for itself.
 - A sentence pasted into the Dictionary is taken apart without the set phrases, old and new: ところが、 is listed there as ところ. Typed alone the word is found, and a tap in the Library names it.
 
-**Their pages:** batch `words-43`, 65 words (`word-run/linking-and-numbers.tsv`): every word above that had no page but ならびに, whose sentences have no English, and 縞, which the mend of しま～す has made a word. 3 kanji cards (六, 七, 九), 44 gap questions. With them 6,592 words have a page, 5,402 of them a gap question.
+**Their pages:** batch `words-43`, 65 words (`word-run/linking-and-numbers.tsv`): every word above that had no page but ならびに and なぜならば, which hardly occur, and 縞, which the mend of しま～す has made a word. 3 kanji cards (六, 七, 九), 44 gap questions. With them 6,592 words have a page, 5,402 of them a gap question.
 - **No gap question** for 21: 16 numbers whose sentence has the answer in figures (３日, three days), なぜなら, それなのに and というのも, which their own kana give away or for which no wrong choice stands, そこで and 縞, which have one good sentence each.
 - **The judges** sent back 5 of 48, and 2 again of the 4 asked anew. All 44 were answered blind as meant and passed by both.
 - **Wrong readings:** the judge struck choices of 4 in 46; they are replaced, and weren't judged again.
