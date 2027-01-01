@@ -28,7 +28,8 @@ def card_passages(
     eligible: NDArray[np.bool_],
 ) -> dict[str, str | None]:
     """The passage each card shows, from the eligible passages holding a column of the card: one
-    that says more than the item, if any does; then the rest known if possible; then one the item
+    that says more than the item, if any does; then the rest known if possible; then one whose
+    English names the item, since the analyser's slips are where it doesn't; then one the item
     has not shown, or else showed longest ago; then one with the card's own spelling; then the
     fewest other unknowns; then the fewest items. None when no passage qualifies or the card holds
     no column. Values and unknowns are the plan's, for reading; the index gives each of the pack's
@@ -67,7 +68,10 @@ def card_passages(
         age = np.array([place.get(pack.passages[i], -1) for i in indices], dtype=np.int64)
         other = shown_in != held[0]
         alone = pack.passage_words[passages] <= ALONE
-        order = np.lexsort((passages, sizes[passages], rest, other, age, rest >= KNOWN_REST, alone))
+        unsaid = ~pack.appearance_said[found]
+        order = np.lexsort(
+            (passages, sizes[passages], rest, other, age, unsaid, rest >= KNOWN_REST, alone)
+        )
         chosen[card] = pack.passages[passages[order[0]]]
     return chosen
 
@@ -98,8 +102,8 @@ def examples(
     cited: Iterable[int] = (),
 ) -> list[str]:
     """Passages that show any of the columns, best first: those a lesson cites, then those that
-    say more than the item, then the rest known if possible, then the fewest other unknowns, then
-    the fewest items."""
+    say more than the item, then the rest known if possible, then those whose English names the
+    item, then the fewest other unknowns, then the fewest items."""
     wanted = np.zeros(len(pack.columns), dtype=bool)
     wanted[list(columns)] = True
     uncited = np.ones(len(pack.passages), dtype=bool)
@@ -115,7 +119,10 @@ def examples(
     rest = unknowns[passages] - (1.0 - values[columns])
     sizes = np.bincount(pack.appearance_passages, minlength=len(pack.passages))[passages]
     alone = pack.passage_words[passages] <= ALONE
-    order = np.lexsort((passages, sizes, rest, rest >= KNOWN_REST, alone, uncited[passages]))
+    unsaid = ~pack.appearance_said[rows]
+    order = np.lexsort(
+        (passages, sizes, rest, unsaid, rest >= KNOWN_REST, alone, uncited[passages])
+    )
 
     best: list[int] = passages[order].tolist()
     chosen: list[str] = []

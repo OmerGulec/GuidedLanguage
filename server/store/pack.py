@@ -1,7 +1,8 @@
 import json
+import re
 import sqlite3
 from collections import Counter
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
@@ -287,6 +288,10 @@ def read_pack(path: Path) -> Pack:
         text_source = dict(db.execute("SELECT id, source FROM texts").fetchall())
         offered = {text for (text,) in db.execute(OFFERED)}
         unlisted = frozenset(i for (i,) in db.execute("SELECT id FROM words WHERE glosses = '[]'"))
+        english = dict(db.execute("SELECT passage, text FROM translations").fetchall())
+        glosses = {
+            id: json.loads(glosses) for id, glosses in db.execute("SELECT id, glosses FROM words")
+        }
 
     source_index = {source: i for i, source in enumerate(sources)}
     passage_index = {passage: i for i, (passage, _) in enumerate(passages)}
@@ -299,6 +304,10 @@ def read_pack(path: Path) -> Pack:
     texts, text_lines, text_starts = _texts(
         [(text, passage_index[passage]) for text, passage in lines]
     )
+    appearance_passage_numbers = np.array(
+        [passage_index[passage] for passage, _, _, _ in appearances], dtype=np.int32
+    )
+    appearance_column_numbers = np.array(appearance_columns, dtype=np.int32)
     words = np.zeros(len(passages), dtype=np.int32)
     for passage, count in spans:
         words[passage_index[passage]] = count
@@ -309,11 +318,15 @@ def read_pack(path: Path) -> Pack:
         passage_sources=np.array([source_index[source] for _, source in passages], dtype=np.int32),
         passage_words=words,
         columns=tuple(column_index),
-        appearance_passages=np.array(
-            [passage_index[passage] for passage, _, _, _ in appearances], dtype=np.int32
-        ),
-        appearance_columns=np.array(appearance_columns, dtype=np.int32),
+        appearance_passages=appearance_passage_numbers,
+        appearance_columns=appearance_column_numbers,
         appearance_probabilities=np.array([p for *_, p in appearances], dtype=np.float64),
+        appearance_said=_said(
+            appearance_passage_numbers,
+            appearance_column_numbers,
+            [english.get(passage) for passage, _ in passages],
+            [glosses.get(column.item) for column in column_index],
+        ),
         grammar=grammar,
         texts=texts,
         text_sources=np.array([source_index[text_source[t]] for t in texts], dtype=np.int32),
@@ -337,6 +350,56 @@ def _texts(
     texts = tuple(per_text)
     starts = np.cumsum([0] + [per_text[t] for t in texts], dtype=np.int32)
     return texts, np.array([passage for _, passage in lines], dtype=np.int32), starts
+
+
+def _said(
+    passages: NDArray[np.int32],
+    columns: NDArray[np.int32],
+    english: Sequence[str | None],
+    glosses: Sequence[Sequence[str] | None],
+) -> NDArray[np.bool_]:
+    """Per appearance, whether its passage's English uses a word of the item's meanings. True where
+    nothing can tell: of grammar, given no glosses, of a meaning of empty words alone, and of a
+    passage without English."""
+    said = np.ones(len(passages), dtype=np.bool_)
+    judged = np.flatnonzero(
+        np.array([text is not None for text in english], dtype=np.bool_)[passages]
+        & np.array([meant is not None for meant in glosses], dtype=np.bool_)[columns]
+    )
+    terms: dict[int, frozenset[str]] = {}
+    meanings: dict[int, frozenset[str]] = {}
+    rows: list[int] = judged.tolist()
+    in_passages: list[int] = passages[judged].tolist()
+    in_columns: list[int] = columns[judged].tolist()
+    for row, passage, column in zip(rows, in_passages, in_columns, strict=True):
+        if passage not in terms:
+            terms[passage] = _terms(english[passage] or "")
+        if column not in meanings:
+            meanings[column] = _terms(" ".join(glosses[column] or ()))
+        said[row] = not meanings[column] or not meanings[column].isdisjoint(terms[passage])
+    return said
+
+
+def _terms(english: str) -> frozenset[str]:
+    """The words of an English text that carry meaning, each without its ending: "went" and "go"
+    stay apart, "swims" and "swimming" meet."""
+    words = re.findall(r"[a-z]+", english.lower())
+    return frozenset(_stem(word) for word in words if word not in _EMPTY)
+
+
+def _stem(word: str) -> str:
+    if word.endswith(("ies", "ied")) and len(word) > len("ies") + 1:
+        return word[:-3] + "y"
+    for ending in _ENDINGS:
+        if word.endswith(ending) and len(word) - len(ending) >= _SHORTEST_STEM:
+            return word[: -len(ending)]
+    return word
+
+
+# Words that name no meaning, and endings that change none.
+_EMPTY = frozenset({"a", "an", "the", "of", "to", "be", "is", "it", "s"})
+_ENDINGS = ("ing", "ed", "es", "s")
+_SHORTEST_STEM = 3
 
 
 def _grammar(db: sqlite3.Connection) -> dict[str, GrammarItem]:

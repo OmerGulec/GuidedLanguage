@@ -137,6 +137,9 @@ class Pack:
     appearance_passages: NDArray[np.int32]
     appearance_columns: NDArray[np.int32]
     appearance_probabilities: NDArray[np.float64]
+    # Whether the passage's English uses one of the item's meanings, so that it is the item and
+    # not another the analyser took it for: true of grammar, which the English seldom names.
+    appearance_said: NDArray[np.bool_]
     grammar: Mapping[str, GrammarItem]
     texts: tuple[str, ...]
     text_sources: NDArray[np.int32]

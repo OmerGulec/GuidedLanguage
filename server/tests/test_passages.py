@@ -91,6 +91,20 @@ def test_a_passage_of_the_word_alone_is_shown_only_where_no_other_holds_it() -> 
     assert chosen(pack_of((IN_KANJI,), (KOTO_IN_KANA,)), RECOGNIZE) == "p0"
 
 
+def test_a_passage_whose_english_names_the_word_comes_before_a_shorter_or_fresher_one() -> None:
+    misread = pack_of((IN_KANJI, NEKO_IN_KANA), (IN_KANJI, NEKO_IN_KANA, KOTO_IN_KANA), unsaid={0})
+    known = {NEKO_IN_KANA: 1.0, KOTO_IN_KANA: 1.0}
+
+    assert chosen(misread, RECOGNIZE, known=known) == "p1"
+    assert chosen(misread, RECOGNIZE, [shown(RECOGNIZE, "p1", 1)], known) == "p1"
+
+
+def test_the_rest_known_outweighs_english_that_names_the_word() -> None:
+    pack = pack_of((IN_KANJI, KOTO_IN_KANA), (IN_KANJI, NEKO_IN_KANA), unsaid={1})
+
+    assert chosen(pack, RECOGNIZE, known={NEKO_IN_KANA: 1.0}) == "p1"
+
+
 def test_only_eligible_passages_are_shown() -> None:
     pack = pack_of((IN_KANJI,), (IN_KANJI, KOTO_IN_KANA))
 

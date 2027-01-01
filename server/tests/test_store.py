@@ -166,6 +166,37 @@ def test_a_text_may_be_offered_once_every_line_has_english_and_its_source_allows
     }
 
 
+def test_a_word_is_said_where_the_english_uses_one_of_its_meanings_in_any_ending(
+    tmp_path: Path,
+) -> None:
+    path = tmp_path / "pack.sqlite"
+    source = Source("tatoeba", "Tatoeba", "CC BY 2.0 FR", "full", "https://tatoeba.org/{position}")
+    sea = Word("w:1", ("海",), ("うみ",), ("sea", "ocean"), common=True, role="thing")
+    study = Word("w:2", ("勉強",), ("べんきょう",), ("study",), common=True, role="action")
+    english = {
+        "swam": "We swam in the seas.",
+        "pus": "Pus came out of the wound.",
+        "studies": "She studies every day.",
+    }
+    passages = [Passage(id, "tatoeba", n, "うみ。") for n, id in enumerate([*english, "bare"])]
+    occurrences = [Occurrence(p.id, "w:1", "うみ", True, 0, 2, 1) for p in passages]
+    occurrences.append(Occurrence("studies", "w:2", "勉強", False, 0, 2, 1))
+    write_pack(path, {}, [source], [sea, study], [], passages, occurrences)
+    write_texts(path, english, {}, [], {}, {}, {}, {})
+
+    pack = read_pack(path)
+    passages_of: list[int] = pack.appearance_passages.tolist()
+    columns_of: list[int] = pack.appearance_columns.tolist()
+    told: list[bool] = pack.appearance_said.tolist()
+    said = {
+        (pack.passages[p], pack.columns[c].item)
+        for p, c, yes in zip(passages_of, columns_of, told, strict=True)
+        if yes
+    }
+
+    assert said == {("swam", "w:1"), ("studies", "w:2"), ("bare", "w:1")}
+
+
 def test_the_words_the_dictionary_lacks_are_named_and_never_offered() -> None:
     pack, eligible = read_pack(FIXTURE), read_eligible(FIXTURE)
     with closing(sqlite3.connect(FIXTURE)) as db:

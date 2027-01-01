@@ -22,10 +22,11 @@ def pack_of(
     graph: Iterable[GrammarItem] = (),
     texts: Sequence[Sequence[int]] = (),
     unlisted: Set[str] = frozenset(),
+    unsaid: Set[int] = frozenset(),
 ) -> Pack:
     """A pack of the given passages. `grammar` names uses with no prerequisites; `graph` adds
     grammar items in full; each text lists its lines as passage numbers; `unlisted` names words
-    the dictionary lacks."""
+    the dictionary lacks; `unsaid` numbers the passages whose English names none of their items."""
     columns = list(dict.fromkeys(c for passage in passages for c in passage))
     appearances = [(p, columns.index(c)) for p, passage in enumerate(passages) for c in passage]
     chances = probabilities or {}
@@ -44,6 +45,7 @@ def pack_of(
         appearance_probabilities=np.array(
             [chances.get(columns[c], 1.0) for _, c in appearances], dtype=np.float64
         ),
+        appearance_said=np.array([p not in unsaid for p, _ in appearances], dtype=np.bool_),
         grammar=items,
         texts=tuple(f"t{i}" for i in range(len(texts))),
         text_sources=np.zeros(len(texts), dtype=np.int32),
