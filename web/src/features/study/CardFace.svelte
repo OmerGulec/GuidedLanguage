@@ -24,13 +24,13 @@
 	const passage = $derived(card.passage);
 </script>
 
-<Stack gap="tight">
-	<Question {card} />
-	{#if shown}<Text size="small">{passWhen(card)}</Text>{/if}
-</Stack>
+{#snippet pass()}<Text size="small">{passWhen(card)}</Text>{/snippet}
+
+<Question {card} />
 {#if item.kind === 'word'}
 	<Japanese size="word" letters={card.spelling?.length}>{card.spelling}</Japanese>
 	{#if shown}
+		{@render pass()}
 		<Stack gap="tight">
 			{#if readings(item, card.spelling) !== ''}
 				<Japanese size="title">{readings(item, card.spelling)}</Japanese>
@@ -56,6 +56,7 @@
 		<Forms {...item.written ?? item.name} />
 	{/if}
 	{#if shown}
+		{@render pass()}
 		<Stack gap="tight">
 			{#if passage?.translation}<Text italic size="lead">{passage.translation}</Text>{/if}
 			{#if item.written !== null}

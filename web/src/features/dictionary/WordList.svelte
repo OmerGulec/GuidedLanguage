@@ -2,7 +2,9 @@
 	import { answered } from '../../api/answered';
 	import { wordList, type Show, type WordList } from '../../api/client';
 	import { back } from '../../ui/back';
+	import Content from '../../ui/Content.svelte';
 	import { KeptFolds, keptPlace } from '../../ui/kept.svelte';
+	import Waiting from '../../ui/Waiting.svelte';
 	import Words from './Words.svelte';
 
 	let { show }: { show: Show } = $props();
@@ -30,4 +32,6 @@
 		onturn={(title, open) => folds.turn(title, open)}
 		onback={() => back('/dictionary')}
 	/>
+{:else}
+	<Content><Waiting>One moment…</Waiting></Content>
 {/if}

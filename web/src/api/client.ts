@@ -1,5 +1,6 @@
 /** The server's API. Expected outcomes are in the return types; a failed request throws. */
 
+import { server } from './answering.svelte';
 import { rememberSignedIn } from './entrance';
 import type { components } from './schema';
 
@@ -70,10 +71,14 @@ const UNAUTHORIZED = 401;
 const JSON_HEADERS = { 'Content-Type': 'application/json' };
 
 async function call(path: string, init: RequestInit = {}): Promise<Response | SignedOut> {
+	const number = server.ask();
 	const response = await fetch(path, init);
-	if (response.status === UNAUTHORIZED) return SIGNED_OUT;
-	if (!response.ok) throw new Error(`${init.method ?? 'GET'} ${path} answered ${response.status}`);
-	return response;
+	const signedOut = response.status === UNAUTHORIZED;
+	if (!response.ok && !signedOut) {
+		throw new Error(`${init.method ?? 'GET'} ${path} answered ${response.status}`);
+	}
+	server.answered(number);
+	return signedOut ? SIGNED_OUT : response;
 }
 
 /** Everything that is read here takes being signed in. */

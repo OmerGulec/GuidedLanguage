@@ -62,7 +62,9 @@
 {/if}
 <div class="content" class:beside={aside !== undefined && !phone.current}>
 	<div>{@render children()}</div>
-	{#if aside !== undefined && !phone.current}<aside>{@render aside()}</aside>{/if}
+	{#if aside !== undefined && !phone.current}
+		<aside><div class="room">{@render aside()}</div></aside>
+	{/if}
 </div>
 {#if heading === undefined}{@render held()}{/if}
 
@@ -91,9 +93,22 @@
 		align-items: start;
 	}
 
+	/* As high as nothing, so that the end of a short or nearly read text never pushes up what stands
+	   beside it. */
 	.beside aside {
 		position: sticky;
 		top: var(--space-4);
+		height: 0;
+	}
+
+	/* What scrolls cuts off the ring of a key in focus, so it is wider than what it holds. */
+	.room {
+		box-sizing: border-box;
+		max-height: calc(100dvh - 2 * var(--space-4));
+		margin: calc(-1 * var(--space-2));
+		padding: var(--space-2);
+		overflow-y: auto;
+		background: var(--paper);
 	}
 
 	.actions {

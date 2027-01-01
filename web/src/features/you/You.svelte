@@ -169,7 +169,7 @@
 				/>
 				<Amount
 					label="Reviews a day, at most"
-					note="The rest wait for the next day."
+					note="The rest wait for the next day. Words you are still learning are asked on top of them."
 					min={0}
 					value={now.review_cap}
 					onchange={(review_cap) => change(now, { review_cap })}

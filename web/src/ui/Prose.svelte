@@ -1,6 +1,7 @@
 <script lang="ts">
+	import { bilingual } from './bilingual';
 	import Printed from './Printed.svelte';
-	import type { Span } from './spans';
+	import { within, type Span } from './spans';
 
 	interface Ruby extends Span {
 		kana: string;
@@ -20,8 +21,10 @@
 	let { blocks }: { blocks: Block[] } = $props();
 </script>
 
+{#snippet printed(text: string, ruby: Ruby[])}{#each bilingual(text) as part, n (n)}{#if part.japanese}<span lang="ja"><Printed text={part.text} ruby={within(ruby, part.start, part.end)} /></span>{:else}{part.text}{/if}{/each}{/snippet}
+
 {#snippet line(runs: Run[])}
-	{#each runs as run, n (n)}{#if run.bold}<b><Printed {...run} /></b>{:else}<Printed {...run} />{/if}{/each}
+	{#each runs as run, n (n)}{#if run.bold}<b>{@render printed(run.text, run.ruby)}</b>{:else}{@render printed(run.text, run.ruby)}{/if}{/each}
 {/snippet}
 
 <div>

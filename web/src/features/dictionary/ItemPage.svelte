@@ -14,10 +14,11 @@
 	import { back } from '../../ui/back';
 	import Band from '../../ui/Band.svelte';
 	import Content from '../../ui/Content.svelte';
+	import { keptPlace } from '../../ui/kept.svelte';
 	import Key from '../../ui/Key.svelte';
 	import Text from '../../ui/Text.svelte';
+	import Waiting from '../../ui/Waiting.svelte';
 	import ItemScreen from './Item.svelte';
-	import { keptPlace } from '../../ui/kept.svelte';
 
 	interface Props {
 		id: string;
@@ -112,4 +113,6 @@
 			)}
 		ontell={(change) => say((now) => told(now, change), null)}
 	/>
+{:else}
+	<Content><Waiting>One moment…</Waiting></Content>
 {/if}

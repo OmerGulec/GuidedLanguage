@@ -5,6 +5,7 @@
 	import { page } from '$app/state';
 	import type { Snippet } from 'svelte';
 
+	import { server } from '../api/answering.svelte';
 	import { moved } from '../ui/back';
 	import Frame from '../ui/Frame.svelte';
 	import Notice from '../ui/Notice.svelte';
@@ -34,13 +35,16 @@
 	});
 
 	// Every failed request ends here, the one place network failures are handled.
-	let failed = $state(false);
+	function tell(): void {
+		server.fail();
+		scrollDownTo(0);
+	}
 </script>
 
-<svelte:window onunhandledrejection={() => (failed = true)} />
+<svelte:window onunhandledrejection={tell} />
 
 <Frame places={ENTRANCES.includes(place) ? [] : PLACES} {current}>
-	{#if failed}
+	{#if server.failed}
 		<Notice>
 			The server did not answer as expected. Check that it is running, then try again, or reload.
 		</Notice>
