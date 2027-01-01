@@ -15,6 +15,56 @@ The stem is the part of a verb that goes in front of ます, the polite ending:
 
 A lot of other endings go on the stem too, so you'll be making it all the time. How you make it depends on the kind of verb.
 
+## The two kinds of verb
+
+Nearly every verb is one of two kinds. Ichidan verbs end in る and drop it when something is added. The rest of the verb never changes:
+
+- 食べる eat → 食べます
+- 起きる get up → 起きます
+- 開ける open → 開けます
+
+Godan verbs don't drop anything. Their last kana changes to another one from its row in the kana chart. 書く ends in く, so it can have か, き, く, け or こ there. With ます it's always the い one:
+
+- 書く write → 書きます
+- 飲む drink → 飲みます
+- 作る make → 作ります
+
+Godan means "five steps", for the five kana in a row. Ichidan means "one step", because the kana before る always stays as it is.
+
+する, do, and 来る, come, are neither. They're irregular, and no other verbs are, apart from an odd form here and there.
+
+## How to tell which kind it is
+
+Look at the verb as the dictionary has it. If it doesn't end in る, it's godan:
+
+- 行く go → 行きます
+- 読む read → 読みます
+- 待つ wait → 待ちます
+
+If it ends in る, say it slowly and listen to the sound just before the る. If that's an あ, う or お sound, it's godan too:
+
+- わかる understand → わかります
+- 作る make → 作ります
+- 乗る get on → 乗ります
+
+If it's an い or え sound, it's usually ichidan:
+
+- 起きる get up → 起きます
+- 借りる borrow → 借ります
+- 食べる eat → 食べます
+- 教える teach → 教えます
+
+It's only "usually", because a few verbs sound like that and are godan all the same. These are the ones you'll use most, so learn them by heart:
+
+- 帰る (かえる) go home → 帰ります
+- 入る (はいる) go in → 入ります
+- 走る (はしる) run → 走ります
+- 知る (しる) find out, know → 知ります
+- 切る (きる) cut → 切ります
+- いる need → いります
+
+いる, be there, is another verb. That one's ichidan, so it's います.
+
 ## Godan verbs
 
 The last kana changes to the one with an い sound. く becomes き, む becomes み, and so on:

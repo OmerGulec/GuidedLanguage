@@ -20,6 +20,27 @@ Some times have the same name whenever you say them. 三時, 十日 and 八月 a
 
 Others change with the day you say them. If you say 明日 on a Monday, it's Tuesday. If you say it on a Tuesday, it's Wednesday. Times like that normally don't take に.
 
+## One to twelve
+
+To tell the time you need the numbers up to twelve. For the hour, put 時 (じ) after the number:
+
+- 一 (いち) one → 一時 (いちじ) one o'clock
+- 二 (に) two → 二時 (にじ) two o'clock
+- 三 (さん) three → 三時 (さんじ) three o'clock
+- 四 (よん) four → 四時 (よじ) four o'clock
+- 五 (ご) five → 五時 (ごじ) five o'clock
+- 六 (ろく) six → 六時 (ろくじ) six o'clock
+- 七 (なな) seven → 七時 (しちじ) seven o'clock
+- 八 (はち) eight → 八時 (はちじ) eight o'clock
+- 九 (きゅう) nine → 九時 (くじ) nine o'clock
+- 十 (じゅう) ten → 十時 (じゅうじ) ten o'clock
+- 十一 (じゅういち) eleven → 十一時 (じゅういちじ) eleven o'clock
+- 十二 (じゅうに) twelve → 十二時 (じゅうにじ) twelve o'clock
+
+Watch out for 四時, 七時 and 九時. They're よじ, しちじ and くじ, not よんじ, ななじ and きゅうじ. Eleven and twelve are just "ten one" and "ten two".
+
+半 (はん) after the hour is "half past", so 八時半 is half past eight.
+
 ## Clock times, dates, months and years
 
 These have names that stay the same, so keep the に. Clock times:

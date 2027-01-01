@@ -27,6 +27,18 @@ When た comes out as だ, て comes out as で:
 
 て isn't past. 食べて、寝る is about tonight: I'm going to eat and go to bed.
 
+## Ichidan or godan?
+
+The rules go by the kind of verb. Ichidan verbs end in る and drop it. Godan verbs change their last kana. You can usually tell which is which by how the verb ends in the dictionary:
+
+- 書く, 飲む, 待つ, 買う: no る at the end, so they're godan.
+- わかる, 座る (すわる), 作る (つくる), 乗る (のる): an あ, う or お sound before る, so they're godan.
+- 起きる (おきる), 借りる (かりる), 食べる (たべる), 教える (おしえる): an い or え sound before る, so they're most likely ichidan.
+
+A few everyday verbs have an い or え sound before る and are godan all the same. Learn these by heart: 帰る (かえる), 入る (はいる), 走る (はしる), 知る (しる), 切る (きる) and いる, need.
+
+する and 来る are irregular, so they're neither.
+
 You've seen some of the rules for た already. Here are all of them, with both forms side by side.
 
 ## Ichidan verbs
