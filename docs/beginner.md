@@ -111,6 +111,24 @@ Gaps 1, 7, 8 and the gap questions of 2, on 31 December 2026, simulated together
 
 333 of the words met in the second half of that year had no page before, none now. The lessons from N3 on end on day 219 and not 143.
 
+## All eight
+
+On 1 January 2027, with all eight in and the library compiled with the linking words and numbers, the same person for a year. After the four gaps of 31 December, then now:
+
+| | 3 months | Half a year | A year |
+|---|---|---|---|
+| Of 100 words on the N5 list, known | 48, 48 | 66, 66 | 83, 83 |
+| N4 | 28, 28 | 48, 48 | 74, 74 |
+| N3 | 11, 11 | 28, 28 | 60, 60 |
+| N2 | 1, 1 | 5, 5 | 17, 17 |
+| Of 100 lines of real Japanese, everything known | 16, 15 | 27, 27 | 40, 40 |
+| Cards a day | 99, 100 | 128, 126 | 173, 169 |
+| Minutes a day before reading | 34, 34 | 31, 30 | 29, 29 |
+
+- **What got better** is the first weeks: the sentence a new word is met in can be read with at most one other thing unknown in 82 of 100 in the first week, against 27 (`docs/words.md`, Easier first sentences).
+- **What did not:** the year's figures. Easier sentences change what is read on a word's first day, not which words come or when, and the new words of gaps 3 to 5 stand too far down to count in a year. The lines known at three months are one fewer, within what a run moves by.
+- Not run: two years, and the first fortnight screen by screen.
+
 ## What the library can't teach
 
 The first two were closed on 1 January 2027 (`docs/words.md`, Linking words, numbers and days).
