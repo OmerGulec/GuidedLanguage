@@ -12,7 +12,7 @@ export class Reading {
 	/** What was said of the last try. */
 	judged = $state<ReadAs | null>(null);
 
-	readonly right = $derived(this.judged === 'right');
+	readonly right = $derived(this.judged === 'right' || this.judged === 'usual');
 	readonly over = $derived(
 		this.right || this.judged === 'wrong' || this.tries.length === MOST_TRIES
 	);

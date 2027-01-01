@@ -64,6 +64,12 @@ export function typedAgain(days: number): string {
 export const HOW_IT_IS_READ = 'How it is read';
 export const READ_RIGHT = 'Read right. Pass if you had the meaning too.';
 
+/** Of a spelling read as it nearly always is, where the card asks for a word hardly ever written
+ * so: かれの for 彼の, which is あの in old books. */
+export function readAsUsual(spelling: string, typed: string, asked: string): string {
+	return `Read right: ${spelling} is mostly ${typed}. Here it stands for ${asked}. Pass if you had that word too.`;
+}
+
 /** What is said of a try that gets another; null for one that ends the question. */
 export function onceMore(judged: ReadAs): string | null {
 	switch (judged) {
@@ -74,6 +80,7 @@ export function onceMore(judged: ReadAs): string | null {
 		case 'unreadable':
 			return 'That is no reading. Try once more.';
 		case 'right':
+		case 'usual':
 		case 'wrong':
 			return null;
 	}

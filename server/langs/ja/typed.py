@@ -3,7 +3,7 @@
 
 import re
 import unicodedata
-from collections.abc import Iterator, Sequence, Set
+from collections.abc import Iterable, Iterator, Sequence, Set
 from dataclasses import dataclass
 from typing import Literal
 
@@ -113,6 +113,12 @@ def is_read_so(typed: str, word: Word) -> bool:
     doubled = (form.replace(meant, written) for written, meant in NN.items() if meant in form)
     typed_so = {_without_bars(filed(one)) for one in (*_meant(form), *doubled)}
     return any(_without_bars(filed(reading)) in typed_so for reading in word.readings)
+
+
+def sounds_so(typed: str, readings: Iterable[str]) -> bool:
+    """Whether it is one of some readings to the ear: きょうわ is きょうは."""
+    heard = {*map(_said, _meant(_japanese(typed)))}
+    return not heard.isdisjoint(map(_said, readings))
 
 
 def _japanese(typed: str) -> str:

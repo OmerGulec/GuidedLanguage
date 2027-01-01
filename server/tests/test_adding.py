@@ -30,6 +30,8 @@ from tests.server import NOW, OWNER, owner_database
 from tests.test_study import answer, next_step
 
 BARRIER, RUINS, MARKET, UNIT = "w:2020220", "w:1472050", "w:1307470", "w:1417310"
+ANO, ARE, DONO, KONNICHIWA = "w:1000420", "w:1000580", "w:1920240", "w:1289400"
+IE, KA = "w:1191730", "w:2220280"
 SENTENCE = "ガンダルの奥に、古い結界がある。"
 MEANINGS = [["boundaries for religious practices"], ["fence"], ["barrier", "mystical barrier"]]
 GAME = "The game I'm playing"
@@ -270,6 +272,44 @@ def test_its_reading_is_typed_and_what_is_no_reading_or_another_words_is_told_ap
     learner.say(said | {"answer": "けxっかい\nけつかい"})
     (missed,) = learner.cards("missed")["new"]
     assert missed.miss == Miss(how="typed", picked=["けつかい"], apart=[])
+
+
+@pytest.mark.parametrize(
+    ("word", "spelling", "own", "usual", "no_reading_of_it"),
+    [
+        (ANO, "彼の", "あの", "かれの", "かの"),
+        (ARE, "彼", "あれ", "かれ", "かの"),
+        (DONO, "何の", "どの", "なんの", "いくの"),
+        (KONNICHIWA, "今日は", "こんにちは", "きょうは", "きょう"),
+        # As it sounds, which is how the question asks for it.
+        (KONNICHIWA, "今日は", "こんにちは", "きょうわ", "きょう"),
+    ],
+)
+def test_a_word_hardly_written_so_is_no_miss_to_who_reads_the_spelling_as_everybody_does(
+    word: str, spelling: str, own: str, usual: str, no_reading_of_it: str, learner: Learner
+) -> None:
+    assert learner.reads(own, word, spelling) == "right"
+    assert learner.reads(usual, word, spelling) == "usual"
+    assert learner.reads(no_reading_of_it, word, spelling) == "wrong"
+
+
+def test_a_spelling_people_do_write_a_word_in_gets_one_more_try(learner: Learner) -> None:
+    # 家 is いえ and seldom か, yet か is written 家 wherever it stands.
+    assert learner.reads("いえ", KA, "家") == "another"
+    assert learner.reads("か", IE, "家") == "another"
+
+
+def test_a_word_read_as_everybody_reads_its_spelling_was_missed_by_its_meaning(
+    learner: Learner,
+) -> None:
+    learner.choose(ANO, spelling="彼の")
+    learner.on(1)
+    asked = learner.meet_new()
+    assert (asked.item.id, asked.spelling, asked.types) == (ANO, "彼の", "reading")
+    said = {"kind": "reviewed", "card": asked.card, "passed": False, "method": "typed"}
+    learner.say(said | {"answer": "かれの"})
+    (missed,) = learner.cards("missed")["new"]
+    assert missed.miss is None
 
 
 def test_n_before_a_vowel_is_right_as_either_keyboard_types_it_and_nearly_so_without_care(

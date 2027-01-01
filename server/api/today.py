@@ -15,13 +15,13 @@ from api.library import Library
 from api.server import Server
 from api.standing import Standing, Standings
 from api.study import Day, Met, Pick, met, picks, planned
+from api.typed import read_as
 from api.word_pages import WordPage, parts
 from api.work import Subject, Work, item_in
 from core.cards import CLOZE, GAP, NEW_RUNGS, Card
 from core.events import Missed, Reviewed
 from core.plan import Situation
 from core.state import waiting
-from langs.ja.typed import is_read_so
 
 # The list behind each number of Today: of the day's steps, of what was missed in them, and of what
 # is known or fading, with those known that were not as the day began: words that came back,
@@ -446,7 +446,10 @@ class Lists:
             case Reviewed(method="typed", answer=str(answer)):
                 *_, last = answer.split("\n")
                 # Read right, it was missed by its meaning, which the learner marks.
-                if is_read_so(last, self.index.words[item]):
+                spelling = card.spelling or last
+                word, lookup = self.index.words[item], self.index.lookup
+                read = read_as(last, word, spelling, self.shelf.library, lookup)
+                if read in ("right", "usual"):
                     return None
                 return Miss(how="typed", picked=[last], apart=[])
             case _:

@@ -3,7 +3,8 @@ how a word is read (docs/today.md). What comes of it is an event like any answer
 posts."""
 
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
+from operator import itemgetter
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -11,13 +12,26 @@ from pydantic import BaseModel, Field
 
 from api.library import Library
 from api.word_pages import Gap, OtherWord, WordPage
+from core.pack import Word
 from langs.ja.analyser import is_kana
 from langs.ja.lookup import Lookup
-from langs.ja.typed import AnotherWord, ReadAs, SameWord, Wanted, judge, judge_reading
+from langs.ja.typed import (
+    AnotherWord,
+    ReadAs,
+    SameWord,
+    Wanted,
+    judge,
+    judge_reading,
+    sounds_so,
+)
 from store.texts import read_passage, read_ruby, read_word
 
 NOT_FOUND = 404
 LONGEST_TYPED = 100
+# A spelling stands for another word than the one asked where the library has it so at least so
+# many times, and for each of them at most once in so many for the word asked.
+OFTEN = 20
+SELDOM = 10
 # The kana a word ends in after its kanji.
 OKURIGANA = re.compile(r"(?<=[^ぁ-ゖ])[ぁ-ゖ]+$")
 SENTENCE_END = re.compile(r"(?<=[.!?])(?<!Mr\.)(?<!Mrs\.)(?<!Ms\.)\s+")
@@ -52,10 +66,14 @@ class ReadingTry(BaseModel):
     typed: Annotated[str, Field(min_length=1, max_length=LONGEST_TYPED)]
 
 
+# Usual: as the spelling is read nearly always, though it stands for another word then.
+type Judgement = ReadAs | Literal["usual"]
+
+
 class ReadSo(BaseModel):
     """How what was typed reads the word."""
 
-    read: ReadAs
+    read: Judgement
 
 
 type Judged = Annotated[Right | Another, Field(discriminator="kind")]
@@ -81,9 +99,43 @@ def routes(library: Library, lookup: Lookup, signed_in: Callable[..., int]) -> A
         word = read_word(library.db(), sent.word)
         if word is None:
             raise HTTPException(NOT_FOUND, f"the dictionary has no {sent.word}")
-        return ReadSo(read=judge_reading(sent.typed, word, sent.spelling, lookup))
+        return ReadSo(read=read_as(sent.typed, word, sent.spelling, library, lookup))
 
     return router
+
+
+def read_as(typed: str, word: Word, spelling: str, library: Library, lookup: Lookup) -> Judgement:
+    """A spelling read as it nearly always is, is no miss. Where the word asked is one that people
+    write in kana, as あの is, though 彼の lists as it too, nobody could have read it otherwise."""
+    judged = judge_reading(typed, word, spelling, lookup)
+    if judged not in ("another", "wrong"):
+        return judged
+    usual = _usual_readings(word, spelling, library, lookup)
+    if not sounds_so(typed, usual):
+        return judged
+    in_kana = library.ranking.spellings.get(word.id, spelling) is None
+    return "usual" if in_kana else "another"
+
+
+def _usual_readings(word: Word, spelling: str, library: Library, lookup: Lookup) -> Sequence[str]:
+    """How a spelling is read where it stands for another word than the one asked, as it nearly
+    always does in the library; none where it does not. That may be a word with a particle or an
+    ending: 彼の, 正しく."""
+
+    def times(id: str, spelling: str | None) -> int:
+        return library.written.get(id, {}).get(spelling, 0)
+
+    others = [
+        (times(other.id, spelling), other.readings)
+        for other in lookup.words_written(spelling)
+        if other.id != word.id
+    ]
+    alone = lookup.read_alone(spelling)
+    if alone is not None and alone.spelling is not None and word.id not in alone.words:
+        others.append((times(alone.words[0], alone.spelling), (lookup.reading(spelling),)))
+    most, readings = max(others, key=itemgetter(0), default=(0, ()))
+    often = most >= OFTEN and times(word.id, spelling) * SELDOM <= most
+    return readings if often else ()
 
 
 def _wanted(page: WordPage, gap: Gap, library: Library) -> Wanted:

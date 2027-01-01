@@ -249,9 +249,9 @@
 	{@const step = next.step}
 	{@const marked = step.kind === 'card' && (typing !== null || asked.length > 0) ? step : null}
 	{#snippet outcome()}
-		{#if typing instanceof Reading}
-			<ReadingOutcome reading={typing} />
-		{:else if marked !== null && typing !== null}
+		{#if marked !== null && typing instanceof Reading}
+			<ReadingOutcome card={marked} reading={typing} />
+		{:else if marked !== null && typing !== null && !(typing instanceof Reading)}
 			<TypedOutcome card={marked} {typing} />
 		{:else if marked !== null}
 			<Outcome card={marked} {asked} {picked} {right} />

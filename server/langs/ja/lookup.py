@@ -175,6 +175,15 @@ class Lookup:
                 lacking[tokens[at].surface] = None
         return list(places.values()), list(lacking)
 
+    def read_alone(self, spelling: str) -> Place | None:
+        """The word a spelling is taken for with nothing around it, where it is one in some form,
+        or one with particles: 彼 in 彼の, though the dictionary lists the whole as あの."""
+        first, *after = self._tokens(spelling)
+        words = self._words_of(first)
+        if not words or any(token.part_of_speech != PARTICLE for token in after):
+            return None
+        return Place(words, self._spelling(words[0], [first]))
+
     def is_name(self, text: str) -> bool:
         """Whether the analyser takes it, or what it starts with, for a name."""
         return self._tokens(text)[0].is_name
