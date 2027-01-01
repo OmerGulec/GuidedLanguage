@@ -111,6 +111,7 @@ No change to `core/`, no new kind of event, no new pack, no new dependency.
 | Every word with a page, in kanji | 6,527 | 6,444 | 60 | 2 | 1.2 s |
 | 20,300 lines, 300 of them left over | 20,300 | 2 different | 0 | 0 | 0.9 s |
 
+- **With a keyboard** (1 January 2027, after a walk through it in Edge) Enter presses the main key of the first screen and of what was found, and the email and the list take what is typed at once. What was found is left by the list's own entry in the browser's history, so that Back from Today or You leads to a screen.
 - **Marking 6,443 words** takes 1.2 seconds, opening Reviews after that as long, and taking them back a third of one.
 - **With its reading and its English beside it** a word with a page is taken for the right one in 6,517 of 6,527 lines; in kana alone, 963 of the first 1,000, and 23 more show it under Could be another word.
 - **The owner's own screens** were compared before and after, on two copies of their database: Today with its nine lists, the three steps, the Library, the Dictionary with all its lists, You and the settings; then again after thirty answers, and nine days on. Nothing differs but that a card now says it is from no list.
