@@ -3,6 +3,8 @@
 import type { PastedBefore, Progress, StudyDay } from '../../api/client';
 import { WEEK } from '../../ui/growth';
 
+export const OF_REAL_JAPANESE = 'Of 100 lines of real Japanese';
+
 export type Kind = Progress['kinds'][number]['kind'];
 
 export const KINDS: Record<Kind, string> = {

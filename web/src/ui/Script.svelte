@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
+	import { scrollDownTo } from './scrolling';
+
 	/** The rows in full ink, the last included. */
 	interface Focus {
 		first: number;
@@ -13,12 +15,14 @@
 		/** Rows outside it fade out, to nothing `fade` rows away. */
 		focus?: Focus | undefined;
 		fade?: number;
+		/** Whether the page opens at its top, where something is said, and not on the focus. */
+		fromTop?: boolean;
 		/** A click in a line's margin. */
 		onmargin?: (row: number) => void;
 		line: Snippet<[number]>;
 	}
 
-	let { speakers, focus, fade = 1, onmargin, line }: Props = $props();
+	let { speakers, focus, fade = 1, fromTop = false, onmargin, line }: Props = $props();
 
 	/** How far a row's top and bottom edges are from the focus, in rows; null inside it. */
 	function away(row: number): { top: number; bottom: number } | null {
@@ -33,7 +37,10 @@
 	/** The page opens on the focus, not on the context above it: once the fonts are in, since
 	 * they change the height of every line above. */
 	function intoView(row: HTMLElement): void {
-		void document.fonts.ready.then(() => row.scrollIntoView({ block: 'start' }));
+		void document.fonts.ready.then(() => {
+			if (fromTop) scrollDownTo(0);
+			else row.scrollIntoView({ block: 'start' });
+		});
 	}
 </script>
 

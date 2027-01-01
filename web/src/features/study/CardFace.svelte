@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Step } from '../../api/client';
+	import Forms from '../../ui/Forms.svelte';
 	import Japanese from '../../ui/Japanese.svelte';
 	import OwnSentence from '../../ui/OwnSentence.svelte';
 	import Passage from '../../ui/Passage.svelte';
@@ -28,7 +29,7 @@
 	{#if shown}<Text size="small">{passWhen(card)}</Text>{/if}
 </Stack>
 {#if item.kind === 'word'}
-	<Japanese size="word">{card.spelling}</Japanese>
+	<Japanese size="word" letters={card.spelling?.length}>{card.spelling}</Japanese>
 	{#if shown}
 		<Stack gap="tight">
 			{#if readings(item, card.spelling) !== ''}
@@ -52,7 +53,7 @@
 			marks={card.marked || shown ? marks(passage, item.id) : []}
 		/>
 	{:else}
-		<Japanese size="word"><Printed {...item.written ?? item.name} /></Japanese>
+		<Forms {...item.written ?? item.name} />
 	{/if}
 	{#if shown}
 		<Stack gap="tight">

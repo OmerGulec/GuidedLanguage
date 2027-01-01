@@ -18,15 +18,18 @@
 	import Checkbox from '../../ui/Checkbox.svelte';
 	import Choice from '../../ui/Choice.svelte';
 	import Content from '../../ui/Content.svelte';
+	import { keptPlace } from '../../ui/kept.svelte';
 	import Label from '../../ui/Label.svelte';
 	import Link from '../../ui/Link.svelte';
 	import Passage from '../../ui/Passage.svelte';
 	import Section from '../../ui/Section.svelte';
 	import Stack from '../../ui/Stack.svelte';
 	import Text from '../../ui/Text.svelte';
+	import Waiting from '../../ui/Waiting.svelte';
 	import Answers from './Answers.svelte';
 	import { EXAMPLE, EXAMPLE_ENGLISH, EXAMPLE_NOTE, EXAMPLE_WORDS, exampleRuby } from './example';
 	import HowFar from './HowFar.svelte';
+	import { OF_REAL_JAPANESE } from './wording';
 	import WordLists from './WordLists.svelte';
 
 	const LAST_HOUR = 23;
@@ -48,6 +51,8 @@
 		const [far, answers] = await Promise.all([answered(progress()), answered(answersKept())]);
 		if (far !== undefined && answers !== undefined) found = { progress: far, answers };
 	});
+
+	keptPlace('you', () => chosen !== null && found !== null);
 
 	function change(now: Settings, changed: Partial<Settings>): void {
 		const next = { ...now, ...changed };
@@ -72,6 +77,8 @@
 			{#if found !== null}
 				<HowFar progress={found.progress} broughtAlong={found.answers.brought_along > 0} />
 				<Answers kept={found.answers} />
+			{:else}
+				<Section title={OF_REAL_JAPANESE}><Waiting tall>Counting what you know…</Waiting></Section>
 			{/if}
 
 			<WordLists />
@@ -189,4 +196,6 @@
 			<Link onpress={leave}>Sign out</Link>
 		</Stack>
 	</Content>
+{:else}
+	<Content><Waiting>One moment…</Waiting></Content>
 {/if}

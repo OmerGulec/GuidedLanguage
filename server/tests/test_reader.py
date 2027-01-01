@@ -125,6 +125,15 @@ def test_a_text_comes_whole_with_its_stretch_speakers_english_and_register(
     } <= text.items.keys()
 
 
+def test_a_text_brings_what_a_tap_shows_of_its_grammar_and_not_the_lessons(
+    reader: TestClient,
+) -> None:
+    items = reader.get("/api/reader/next").json()["offer"]["text"]["items"]
+    grammar = [item for item in items.values() if item["kind"] == "grammar"]
+    assert grammar and all(item["name"]["text"] for item in grammar)
+    assert not any("lesson" in item or "form" in item for item in grammar)
+
+
 def test_a_text_carries_the_questions_written_for_it_and_an_answer_is_kept_as_an_exercise(
     texts_open: Path, tmp_path: Path
 ) -> None:

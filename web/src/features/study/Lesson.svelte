@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 
 	import type { Grammar } from '../../api/client';
-	import Japanese from '../../ui/Japanese.svelte';
+	import Forms from '../../ui/Forms.svelte';
 	import Printed from '../../ui/Printed.svelte';
 	import Prose from '../../ui/Prose.svelte';
 	import Stack from '../../ui/Stack.svelte';
@@ -13,7 +13,7 @@
 </script>
 
 <Stack gap="tight">
-	{#if item.written !== null}<Japanese size="word"><Printed {...item.written} /></Japanese>{/if}
+	{#if item.written !== null}<Forms {...item.written} />{/if}
 	<Text size="title" bold><Printed {...item.name} /></Text>
 	{#if item.lesson.length === 0 && item.key !== null}
 		<Text size="lead"><Printed {...item.key} /></Text>

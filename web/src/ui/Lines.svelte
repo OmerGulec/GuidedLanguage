@@ -1,15 +1,18 @@
 <script lang="ts">
 	import Bilingual from './Bilingual.svelte';
+	import { typedFirst } from './keyboard';
 
 	interface Props {
 		label: string;
 		/** What may be put in it, said under it. */
 		note: string;
 		value: string;
+		/** Whether it takes what is typed as the screen opens. */
+		first?: boolean;
 	}
 
 	/** A box for many lines, typed or pasted. */
-	let { label, note, value = $bindable() }: Props = $props();
+	let { label, note, value = $bindable(), first = false }: Props = $props();
 
 	const id = $props.id();
 </script>
@@ -24,6 +27,7 @@
 			spellcheck="false"
 			aria-describedby={id}
 			bind:value
+			{@attach first && typedFirst}
 		></textarea>
 	</label>
 	<small {id}><Bilingual text={note} /></small>

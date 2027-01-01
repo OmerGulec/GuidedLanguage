@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Span, Unmet, Word } from '../../api/client';
+	import { distinct } from '../../langs/ja/kana';
 	import { itemHref } from '../../ui/address';
 	import Japanese from '../../ui/Japanese.svelte';
 	import Label from '../../ui/Label.svelte';
@@ -61,6 +62,9 @@
 		unknown: 'Not known yet.'
 	};
 
+	// Some grammar counts as known from the start, which its entry does not say before its lesson.
+	const LESSON_TO_COME = 'Not met yet. You get its lesson in Today, under New.';
+
 	// A name in kana says how it is read; one with kanji needs its reading beside it.
 	const KANJI = /[\u3400-\u4dbf\u4e00-\u9fff々]/;
 
@@ -84,7 +88,8 @@
 
 	function readings(word: Word): string {
 		const shown = listed(word);
-		return word.readings.length === 1 && word.readings[0] === shown ? '' : word.readings.join('、');
+		const read = distinct(word.readings);
+		return read.length === 1 && read[0] === shown ? '' : read.join('、');
 	}
 </script>
 
@@ -135,7 +140,7 @@
 				</Stack>
 			{/if}
 		{/each}
-		{#if !known}<Text>{STATUS[span.status]}</Text>{/if}
+		{#if !known}<Text>{offered === 'grammar' ? LESSON_TO_COME : STATUS[span.status]}</Text>{/if}
 		{#if item !== null && offered === undefined}
 			{#if missed}
 				<Text>Noted.</Text>

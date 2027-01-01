@@ -27,6 +27,7 @@ export type Step = Next['step'];
 export type Passage = Schemas['PassageView'];
 export type Word = Schemas['WordView'];
 export type Grammar = Schemas['GrammarView'];
+export type GrammarEntry = Schemas['GrammarEntry'];
 export type Example = Schemas['Example'];
 export type Span = Schemas['Span'];
 export type Part = 'lessons' | 'reviews' | 'new';
@@ -248,9 +249,13 @@ export function markList(list: string, words: string[]): Promise<string[] | Sign
 	);
 }
 
-/** Records what the learner did; returns the event's id, or that the server's clock disagrees. */
-export async function record(payload: Payload): Promise<string | 'clock ahead' | SignedOut> {
-	const ids = await recordAll([payload]);
+/** Records what the learner did; returns the event's id, or that the server's clock disagrees. Sent
+ * again under the same id, it is kept once. */
+export async function record(
+	payload: Payload,
+	id: string = crypto.randomUUID()
+): Promise<string | 'clock ahead' | SignedOut> {
+	const ids = await send([{ id, payload }]);
 	if (ids === SIGNED_OUT) return ids;
 	return ids[0] ?? 'clock ahead';
 }

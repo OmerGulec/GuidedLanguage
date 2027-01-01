@@ -6,6 +6,8 @@ const KEPT = 'behind';
 let behind = 0;
 
 export function moved(navigation: AfterNavigate): void {
+	// A step within a screen is no screen of its own, and going back from it is not told here.
+	if (navigation.shallow) return;
 	if (navigation.type === 'enter') behind = reloaded() ? Number(sessionStorage.getItem(KEPT)) : 0;
 	// Back after the page was opened afresh goes to screens that were not counted.
 	else if (navigation.type === 'popstate') behind = Math.max(0, behind + navigation.delta);

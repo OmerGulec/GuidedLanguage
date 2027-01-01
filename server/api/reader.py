@@ -12,7 +12,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
 from api.library import (
-    GrammarView,
+    GrammarEntry,
     Library,
     PassageView,
     TextView,
@@ -145,7 +145,7 @@ def _offer(
             return None
 
 
-def _items(offer: TextOffer | SentenceOffer | None) -> Mapping[str, WordView | GrammarView]:
+def _items(offer: TextOffer | SentenceOffer | None) -> Mapping[str, WordView | GrammarEntry]:
     match offer:
         case TextOffer(text=text):
             return text.items
@@ -156,7 +156,7 @@ def _items(offer: TextOffer | SentenceOffer | None) -> Mapping[str, WordView | G
 
 
 def unmet(
-    items: Mapping[str, WordView | GrammarView], day: Day, library: Library
+    items: Mapping[str, WordView | GrammarEntry], day: Day, library: Library
 ) -> dict[str, Unmet]:
     """What each item the learner has not met offers."""
     state = day.state
@@ -167,8 +167,8 @@ def unmet(
     }
     spellings = library.ranking.spellings
 
-    def offered(id: str, view: WordView | GrammarView) -> Unmet:
-        if isinstance(view, GrammarView):
+    def offered(id: str, view: WordView | GrammarEntry) -> Unmet:
+        if isinstance(view, GrammarEntry):
             return "grammar"
         if Column(id, spellings.get(id)) in library.pack.latin:
             return "latin"

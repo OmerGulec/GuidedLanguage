@@ -22,8 +22,8 @@
 </script>
 
 <Question {card} />
-<Japanese size="word">{card.spelling}</Japanese>
-<Stack gap="tight">
+<Japanese size="word" letters={card.spelling?.length}>{card.spelling}</Japanese>
+<Stack gap="tight" wide>
 	<Answer
 		label={HOW_IT_IS_READ}
 		hint={again === null ? TYPE_AS_IT_SOUNDS : null}

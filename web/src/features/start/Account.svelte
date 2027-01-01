@@ -3,6 +3,7 @@
 
 	import { signUp } from '../../api/client';
 	import Band from '../../ui/Band.svelte';
+	import { Busy } from '../../ui/busy.svelte';
 	import Content from '../../ui/Content.svelte';
 	import Field from '../../ui/Field.svelte';
 	import Key from '../../ui/Key.svelte';
@@ -17,7 +18,7 @@
 	let password = $state('');
 	let again = $state('');
 	let taken = $state(false);
-	let busy = $state(false);
+	const busy = new Busy();
 	// Said once both are typed, and until they are the same.
 	let compared = $state(false);
 	const differ = $derived(compared && password !== again);
@@ -30,12 +31,7 @@
 		event.preventDefault();
 		compare();
 		if (differ) return;
-		busy = true;
-		try {
-			taken = (await signUp(email, password)) === 'taken';
-		} finally {
-			busy = false;
-		}
+		taken = (await busy.during(() => signUp(email, password))) === 'taken';
 		if (!taken) await goto('/start/words', { replace: true });
 	}
 </script>
@@ -53,6 +49,7 @@
 					<Notice>{EMAIL_TAKEN} <Link href="/sign-in">Sign in</Link></Notice>
 				{/if}
 				<Field
+					first
 					label="Email"
 					type="email"
 					autocomplete="email"
@@ -78,7 +75,7 @@
 				/>
 			</Stack>
 			{#snippet actions()}
-				<Key submit disabled={busy}>Continue</Key>
+				<Key submit disabled={busy.now}>Continue</Key>
 			{/snippet}
 		</Content>
 	</form>

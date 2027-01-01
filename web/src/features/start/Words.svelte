@@ -9,6 +9,7 @@
 	import { back } from '../../ui/back';
 	import Band from '../../ui/Band.svelte';
 	import Bilingual from '../../ui/Bilingual.svelte';
+	import { Busy } from '../../ui/busy.svelte';
 	import Content from '../../ui/Content.svelte';
 	import Key from '../../ui/Key.svelte';
 	import Lines from '../../ui/Lines.svelte';
@@ -26,14 +27,15 @@
 
 	let text = $state('');
 	let wrong = $state<string | null>(null);
-	let busy = $state(false);
+	const busy = new Busy();
 	let clockAhead = $state(false);
 	let reviewsADay = $state<number | null>(null);
 	// What was found is a step of its own, so that Back leads to the list, still in its box.
 	let read = $state.raw<ListRead | null>(null);
 	// The boxes the learner turned, kept for when the list is changed and read again.
 	const turned = new SvelteMap<string, boolean>();
-	const found = $derived(page.state.listRead === true ? read : null);
+	let leaving = $state(false);
+	const found = $derived(leaving || page.state.listRead === true ? read : null);
 
 	onMount(async () => {
 		reviewsADay = (await answered(settings()))?.review_cap ?? null;
@@ -48,7 +50,7 @@
 	async function find(): Promise<void> {
 		wrong = text.trim() === '' ? EMPTY[when] : null;
 		if (wrong === null) {
-			const outcome = await whileBusy(() => answered(readList(text)));
+			const outcome = await busy.during(() => answered(readList(text)));
 			if (outcome === undefined) return;
 			if (outcome.kind === 'read') {
 				read = outcome;
@@ -61,23 +63,26 @@
 		scrollDownTo(0);
 	}
 
-	/** The keys work again also where the server did not answer, so that it can be asked again. */
-	async function whileBusy<T>(asking: () => Promise<T>): Promise<T> {
-		busy = true;
-		try {
-			return await asking();
-		} finally {
-			busy = false;
-		}
+	async function start(list: string, words: string[]): Promise<void> {
+		await busy.during(async () => {
+			const marked = words.length === 0 ? [] : await answered(markList(list, words));
+			if (marked === undefined) return;
+			clockAhead = marked.length < words.length;
+			if (clockAhead) scrollDownTo(0);
+			else await leave();
+		});
 	}
 
-	async function start(list: string, words: string[]): Promise<void> {
-		const marked =
-			words.length === 0 ? [] : await whileBusy(() => answered(markList(list, words)));
-		if (marked === undefined) return;
-		clockAhead = marked.length < words.length;
-		if (clockAhead) scrollDownTo(0);
-		else await goto(first ? '/' : '/you', { replace: true });
+	/** What was found has an entry of its own in the browser's history, above the list's. The next screen
+	 * is opened from the list's, or Back from it would lead to an address and no screen. */
+	async function leave(): Promise<void> {
+		leaving = true;
+		await new Promise((moved) => {
+			addEventListener('popstate', moved, { once: true });
+			history.back();
+		});
+		if (first) await goto('/');
+		else back('/you');
 	}
 </script>
 
@@ -87,7 +92,7 @@
 		{turned}
 		{reviewsADay}
 		{clockAhead}
-		{busy}
+		busy={busy.now}
 		done={first ? 'Start learning' : 'Mark them known'}
 		onstart={(words) => start(found.id, words)}
 		onchange={() => history.back()}
@@ -98,11 +103,11 @@
 		<Stack>
 			{#if wrong !== null}<Notice><Bilingual text={wrong} /></Notice>{/if}
 			<Text>{ASKED[when]}</Text>
-			<Lines label="Your words" note={TAKES} bind:value={text} />
+			<Lines first label="Your words" note={TAKES} bind:value={text} />
 			{#if first}<Text>{NO_LIST}</Text>{/if}
 		</Stack>
 		{#snippet actions()}
-			<Key disabled={busy} onpress={find}>Find them</Key>
+			<Key disabled={busy.now} onpress={find}>Find them</Key>
 			{#if first}
 				<Key quiet onpress={() => goto('/', { replace: true })}>Skip</Key>
 			{:else}

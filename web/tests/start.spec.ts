@@ -120,6 +120,10 @@ test('start: the first screen, an account, a list of known words, and the first 
 	await key(phone, 'Start learning').click();
 	await expect(main).toContainText('The server did not answer as expected.');
 	await loading(phone, () => key(phone, 'Start learning').click());
+	// Back from the day leads to the list's own screen, and Forward to the day again.
+	await phone.goBack();
+	await opened(phone, 'Words you know');
+	await loading(phone, () => phone.goForward());
 	await opened(phone, 'Today');
 	const known = phone.getByRole('row', { name: 'Known' }).getByRole('link').first();
 	await expect(known).toHaveText(`${KNOWN.length}`);
@@ -191,5 +195,13 @@ test('start: with no list the day begins at once, and a word of a list is asked 
 	expect(await walk.screen()).toBe('card');
 	expect(await walk.lines()).toContain(FROM_YOUR_LIST);
 	await phone.screenshot({ path: 'screenshots/start/7-from-your-list-phone.png' });
+
+	// A list pasted where no screen of the app lies behind leads on to You, and not out of the app.
+	await walk.open('/you');
+	await phone.goto(`${walk.base}/you/words`);
+	await phone.getByLabel('Your words').fill('たまご');
+	await key(phone, 'Find them').click();
+	await loading(phone, () => key(phone, 'Mark them known').click());
+	await opened(phone, 'You');
 	await walk.end();
 });

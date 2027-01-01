@@ -11,6 +11,15 @@ export function scrollDownTo(top: number): void {
 	scrollTo(0, top);
 }
 
+/** Shows an entry from its start in the sheet it opens in, which may have been scrolled down the one
+ * before. */
+export function fromItsStart(entry: HTMLElement): void {
+	const sheet = entry.closest('.sheet');
+	const first = sheet?.firstElementChild;
+	if (sheet == null || first == null) return;
+	sheet.scrollTop = entry.getBoundingClientRect().top - first.getBoundingClientRect().top;
+}
+
 const HEARD = { capture: true, passive: true };
 
 // The length the page is held to, in pixels.

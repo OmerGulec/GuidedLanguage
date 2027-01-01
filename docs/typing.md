@@ -47,7 +47,7 @@ If nearly everybody who can read a word can type it, the question catches nothin
   - The 2,000 commonest words that start as the word does: 26 of 238,408 pass, nearly all of them a form of it too, or the same in kana.
   - On a sixth of the words, 96 in 100 of its real forms are right and 93 in 100 of its wrong endings; the others get their second try.
   - The 735 words that came after (4,001 to 5,000): each right as its sentence has it and as that is read, and none of the 2,204 wrong words beside them passes. Nor does any of the 1,571 beside the 524 of the N5 to N3 lists (28 December), and those are right too.
-- **Not tried:** the screen in a real browser, or on a phone's keyboard. The walkthrough has a scene for it, which no machine has run yet.
+- **Tried in Edge on 1 January 2027,** at a phone's size and a desktop's, by the walkthrough's scene and by hand. Esc is I don't know there, and while a word is typed no letter is the key of anything else. Not tried: a phone's own keyboard.
 
 ## Left out
 

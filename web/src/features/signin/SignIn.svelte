@@ -3,6 +3,7 @@
 
 	import { signIn } from '../../api/client';
 	import Band from '../../ui/Band.svelte';
+	import { Busy } from '../../ui/busy.svelte';
 	import Content from '../../ui/Content.svelte';
 	import Field from '../../ui/Field.svelte';
 	import Key from '../../ui/Key.svelte';
@@ -12,13 +13,11 @@
 	let email = $state('');
 	let password = $state('');
 	let refused = $state(false);
-	let busy = $state(false);
+	const busy = new Busy();
 
 	async function submit(event: SubmitEvent): Promise<void> {
 		event.preventDefault();
-		busy = true;
-		const outcome = await signIn(email, password);
-		busy = false;
+		const outcome = await busy.during(() => signIn(email, password));
 		if (outcome === 'refused') {
 			refused = true;
 			return;
@@ -35,7 +34,7 @@
 			{#if refused}
 				<Notice>No account has that email and password.</Notice>
 			{/if}
-			<Field label="Email" type="email" autocomplete="email" bind:value={email} />
+			<Field first label="Email" type="email" autocomplete="email" bind:value={email} />
 			<Field
 				label="Password"
 				type="password"
@@ -44,7 +43,7 @@
 			/>
 		</Stack>
 		{#snippet actions()}
-			<Key submit disabled={busy}>Sign in</Key>
+			<Key submit disabled={busy.now}>Sign in</Key>
 		{/snippet}
 	</Content>
 </form>

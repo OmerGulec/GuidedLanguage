@@ -98,7 +98,7 @@
 
 {#snippet marked(start: number, end: number)}{#each runs(start, end) as run, n (n)}{#if run.span !== null && blank}<span class="gap" role="img" aria-label="gap"></span>{:else if run.span !== null}<mark><Printed text={run.text} ruby={run.ruby} /></mark>{:else}<Printed text={run.text} ruby={run.ruby} />{/if}{/each}{/snippet}
 
-<p lang="ja" class="{size} {colour}" class:boundaries bind:this={paragraph}>
+<p lang="ja" class="{size} {colour}" class:boundaries class:tappable={taps.length > 0} bind:this={paragraph}>
 	{#each pieces as piece, n (n)}{#if piece.span === null}{@render marked(piece.start, piece.end)}{:else if onpick === undefined}<span
 				class="word {piece.span.status} {piece.span.role}"
 				>{@render marked(piece.start, piece.end)}</span
@@ -120,6 +120,11 @@
 		margin: 0;
 		font-family: var(--mincho);
 		line-height: 1.5;
+	}
+
+	/* Room for the readings of a row under the lines drawn below the words of the row above. */
+	.tappable {
+		line-height: 1.8;
 	}
 
 	.sentence {

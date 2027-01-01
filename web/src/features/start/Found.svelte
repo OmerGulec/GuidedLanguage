@@ -137,7 +137,7 @@
 		</Stack>
 	</Stack>
 	{#snippet actions()}
-		<Key disabled={busy} onpress={() => onstart([...ticked])}>{done}</Key>
-		<Link onpress={onchange}>Change the list</Link>
+		<Key shortcut="Enter" disabled={busy} onpress={() => onstart([...ticked])}>{done}</Key>
+		<Link disabled={busy} onpress={onchange}>Change the list</Link>
 	{/snippet}
 </Content>

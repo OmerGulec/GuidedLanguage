@@ -1,6 +1,6 @@
-import type { Grammar, Span, Word } from '../../api/client';
+import type { GrammarEntry, Span, Word } from '../../api/client';
 
-export type Items = Record<string, Word | Grammar>;
+export type Items = Record<string, Word | GrammarEntry>;
 
 /**
  * The one item a span's entry shows, which a look-up or a miss is about; none when it lists

@@ -182,6 +182,11 @@ export class Walk {
 		await loading(this.phone, () => key.click());
 	}
 
+	/** Whether the app marks the phone's card, and not the learner. */
+	marks(): boolean {
+		return this.step?.kind === 'card' && (this.step.picks.length > 0 || this.step.types !== null);
+	}
+
 	/** How the word on the phone's card is read, where that is asked to be typed. */
 	private reading(): string | undefined {
 		if (this.step?.kind !== 'card' || this.step.types !== 'reading') return undefined;
