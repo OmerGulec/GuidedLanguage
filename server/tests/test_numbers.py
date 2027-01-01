@@ -216,6 +216,6 @@ def test_a_reading_is_shared_out_over_the_parts_it_is_nearest_to() -> None:
 def test_reading_checks_report_a_sentence_printed_otherwise(reader: Reader, tmp_path: Path) -> None:
     checks = tmp_path / "reading-checks.tsv"
     checks.write_text("二[ふつ]日[か]だ。\n二[ふた]日[か]だ。\n", encoding="utf-8")
-    assert check_readings(reader.analyser, reader.lexicon, reader.counters, checks) == [
+    assert check_readings(reader.analyser, reader.lexicon, reader.counters, {}, checks) == [
         "二[ふつ]日[か]だ。: expected 二[ふた]日[か]だ。"
     ]

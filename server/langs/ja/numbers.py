@@ -163,11 +163,11 @@ def _number(tokens: Sequence[Token], start: int, end: int) -> Number | None:
         written = plain(tokens[start].surface) + written
 
     *earlier, written = IN_A_ROW.split(written)
-    written = IN_KANA.get(written) or _in_kanji(written)
+    written = IN_KANA.get(written) or in_kanji(written)
     if written[-1:] not in NAMES:
         return None
     if _follows_number(tokens, start, IN_A_ROW):
-        before = _in_kanji(plain(tokens[start - 2].surface))
+        before = in_kanji(plain(tokens[start - 2].surface))
         if before + written in DIGITS:
             earlier.append(before)
     begun = surface_at(tokens[:start], -1) in BEGINS_NUMBER and _continues_word(tokens, start)
@@ -183,7 +183,7 @@ def _follows_number(tokens: Sequence[Token], start: int, mark: re.Pattern[str]) 
     )
 
 
-def _in_kanji(text: str) -> str:
+def in_kanji(text: str) -> str:
     """The text with its numbers in kanji, also those written digit by digit (二〇年)."""
     in_digits = text.translate(AS_DIGITS)
     if DIGITS[0] in text and in_digits.isdecimal():
@@ -223,7 +223,7 @@ def _said(run: Sequence[Token], counters: Counters) -> list[str]:
     said = [_alone(token) for token in run]
     for at in range(1, len(run)):
         unit = counters.get(plain(run[at].surface))
-        before = _in_kanji(plain(run[at - 1].surface))
+        before = in_kanji(plain(run[at - 1].surface))
         if unit is not None and before[-1] in NAMES:
             together = unit.behind(Number(before, before, whole=False))
             said[at - 1] = _ending_in(said[at - 1], before[-1], together.number)
@@ -233,7 +233,7 @@ def _said(run: Sequence[Token], counters: Counters) -> list[str]:
 
 def _alone(token: Token) -> str:
     """How a token is read by itself, a number not as it is beside one counter only (ふた)."""
-    written = _in_kanji(plain(token.surface))
+    written = in_kanji(plain(token.surface))
     names = [NAMES.get(sign, "") for sign in written]
     if not is_number(token) or "" in names:
         return token.surface_reading
@@ -302,4 +302,4 @@ def _reading_of_word(parts: Sequence[Token], lexicon: Lexicon) -> str | None:
     written = plain("".join(token.surface for token in parts))
     if not (holds_number and are_words and _is_unbroken(parts)) or NO_WORD.search(written):
         return None
-    return lexicon.listed_reading(_in_kanji(written))
+    return lexicon.listed_reading(in_kanji(written))

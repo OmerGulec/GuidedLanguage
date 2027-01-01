@@ -13,6 +13,7 @@ PREFIX = "接頭辞"
 SUFFIX = "接尾辞"
 PARTICLE = "助詞"
 SYMBOL = "補助記号"
+SPACE = "空白"
 WORDS = frozenset(
     {
         NOUN,

@@ -46,6 +46,7 @@ GOING_ON = frozenset({"学期", "大会", "世紀", "シーズン", "会期", "�
 IMPERATIVE = "命令形"
 # How a word for a sound or a sudden movement ends before と.
 CUT_SHORT = ("っ", "ッ")
+SURU = "為る"
 CLASSICAL_SURU = ("サ行変格", "上一段")
 
 
@@ -244,6 +245,20 @@ def _around_what_time(token: Token, before: Sequence[Token], after: Token | None
     ]
 
 
+def _drawn_out(token: Token, before: Sequence[Token], after: Token | None) -> list[Token]:
+    """The しま of お願いします said with its end drawn out, which is no stripe."""
+    if not before or before[-1].lemma != "願う":
+        return [token]
+    return [
+        replace(
+            _heard(token, "する", VERB, token.subtype),
+            lemma=SURU,
+            base="する",
+            surface_reading=token.surface,
+        )
+    ]
+
+
 type Reader = Callable[[Token, Sequence[Token], Token | None], list[Token]]
 _READ: dict[str, Reader] = {
     "あの": _that,
@@ -260,6 +275,7 @@ _READ: dict[str, Reader] = {
     "いらっしゃい": _come,
     "めでとう": _congratulations,
     "以": _with,
+    "しま": _drawn_out,
     "何時頃": _around_what_time,
     "何時ごろ": _around_what_time,
 }

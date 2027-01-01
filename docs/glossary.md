@@ -7,7 +7,7 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Item | Something a learner can know. Kinds: kana, word, set phrase, grammar use, formation, system, kanji, kanji reading. A word is one dictionary entry. |
 | Grammar use | One form with one use (006). Includes the sentence structures of 008. |
 | System | A background idea that explains several items, such as verb classes (007); never a step, explained on its members' pages. |
-| Set phrase | Several words that JMdict lists as one and whose meaning the parts don't give, such as 気がする. Listed in `content/ja/phrases.tsv`, found like a grammar form, and taught and counted as a word. |
+| Set phrase | Several words that JMdict lists as one and whose meaning the parts don't give, such as 気がする. Listed in `content/ja/phrases.tsv`, found like a grammar form, and taught and counted as a word. Some only where they open a clause: ところが is "but" there, and a place elsewhere. |
 | Main meaning | The meaning on a word's card, and what an answer is graded by. JMdict's first sense, unless `content/ja/meanings.tsv` gives another. |
 | Word page | What is written ahead of time for one word: its main meaning, a hook, its kanji, the words it is mixed up with, and what its questions offer. In `content/ja/words/` (`docs/words.md`). |
 | Hook | The line on a word page to remember the word by. |
@@ -47,6 +47,7 @@ One name per concept. Code, comments and documents use these and no synonyms.
 | Homograph | Kanji that write two words, such as 空く, すく of a stomach and あく of a seat. Told apart by the words around them, by the rules in `content/ja/homographs.tsv`. |
 | Name | A person, a place or the like in a passage: a proper noun to the analyser that no dictionary word takes in. Shown with its reading and counted as known (013, `docs/reading.md`). |
 | Counter | What stands behind a number and says what is counted: 本, 日, 人. Listed in `content/ja/counters.tsv` with how it and a number are read together (`docs/words.md`). |
+| Number word | A number that is one word with its counter, since the two are read in a way of their own: 二日, 一つ, 四時. Listed in `content/ja/number-words.tsv`, and taught and counted as a word (007). |
 | Ruby | A reading printed over the kanji of a word, never over the kana around them, and over digits only where they and their counter are one word (2日). The learner's readings setting chooses which are printed (v1, Library). |
 | Role | What a word does in a sentence: a thing or person, an action, a describing word, or other; taken from its dictionary entry's main sense. The reading page inks words by it, and grammar in grey (`docs/reading.md`). |
 | Occurrence | An item at a span of a passage, in a given spelling, with the probability that it is the item meant: 1 for a word, a share for each possible use of a grammar form. |

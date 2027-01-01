@@ -29,11 +29,13 @@ from typing import Literal
 
 from langs.ja.analyser import Analyser
 from langs.ja.content import rows
-from langs.ja.tokens import Token
+from langs.ja.tokens import SPACE, SYMBOL, VERB, Token
 
 ANY = "*"
 GAP = "…"
 FULL_STOP = "句点"
+CLOSING_BRACKET = "括弧閉"
+LEANS = "非自立可能"
 POTENTIAL = "可能"
 NONE = "-"
 
@@ -75,6 +77,8 @@ class Rule:
     earlier: tuple[Test, ...] = ()
     # Conditions that hold together somewhere later in it.
     later: tuple[Test, ...] = ()
+    # Whether it is only found at the start of a clause.
+    opens: bool = False
 
     @property
     def taken(self) -> int:
@@ -179,6 +183,9 @@ class Grammar:
     def _matches(rule: Rule, tokens: Sequence[Token], start: int) -> bool:
         if not _hold(rule.tests, tokens, start):
             return False
+        end = start + len(rule.tests)
+        if rule.opens and (not _opens(tokens, start) or _goes_on(tokens, end)):
+            return False
         if not rule.earlier and not rule.later:
             return True
         first, end = _sentence(tokens, start)
@@ -193,6 +200,23 @@ def _hold(tests: Sequence[Test], tokens: Sequence[Token], start: int) -> bool:
     if start < 0 or start + len(tests) > len(tokens):
         return False
     return all(test.matches(tokens[start + i]) for i, test in enumerate(tests))
+
+
+def _opens(tokens: Sequence[Token], index: int) -> bool:
+    """Whether a token is the first of a clause, and not behind what is quoted (「好き」では)."""
+    if index == 0 or tokens[index - 1].end < tokens[index].start:
+        return True
+    before = tokens[index - 1]
+    is_mark = before.part_of_speech in (SYMBOL, SPACE)
+    return is_mark and before.subtype != CLOSING_BRACKET
+
+
+def _goes_on(tokens: Sequence[Token], index: int) -> bool:
+    """Whether a token is a verb that leans on a て before it: the よって of 寄ってみない is a form
+    of the verb, and no "therefore"."""
+    if not 0 < index < len(tokens) or tokens[index - 1].lemma != "て":
+        return False
+    return tokens[index].part_of_speech == VERB and tokens[index].subtype == LEANS
 
 
 def _sentence(tokens: Sequence[Token], index: int) -> tuple[int, int]:

@@ -39,7 +39,7 @@ LINE_AFTER = frozenset({"おき", "ごと", "ずつ", "目"})
 # With these behind it 何時 is いつ: 何時も, 何時でも, 何時までも, 何時の間にか.
 WHENEVER = (
     *(("も",), ("でも",), ("で", "も"), ("だって",), ("だ", "って")),
-    *(("まで", "も"), ("の", "間"), ("の", "日")),
+    *(("まで", "も"), ("の", "間"), ("の", "日"), ("いかなる",)),
 )
 # Between 一 and 多数 対 is たい.
 MANY = frozenset({"多", "多数"})
@@ -150,6 +150,15 @@ def _persons(number: Number, before: Around, after: Around) -> Together | None:
     return Together(NAMES[number.last], "かた")
 
 
+def _anyone(number: Number, before: Around, after: Around) -> Together | None:
+    """何人 is なんぴと, "anyone", in 何人たりとも."""
+    return Together("なん", "ぴと") if number.text == WHAT and _is_anyone(after) else None
+
+
+def _is_anyone(after: Around) -> bool:
+    return surface_at(after, 0) == "たり"
+
+
 # What settles how a counter is read where it stands, by the counter; None leaves it to the table.
 SETTLED: Mapping[str, Callable[[Number, Around, Around], Together | None]] = {
     "分": _minutes,
@@ -163,6 +172,7 @@ SETTLED: Mapping[str, Callable[[Number, Around, Around], Together | None]] = {
     "文": _coin,
     "口": _taste,
     "方": _persons,
+    "人": _anyone,
 }
 
 
@@ -210,8 +220,7 @@ def _season(before: Around, after: Around) -> str:
 
 
 def _how_many(before: Around, after: Around) -> str:
-    """何人 is なんにん, and なんぴと, "anyone", in 何人たりとも."""
-    return "なんぴと" if surface_at(after, 0) == "たり" else "なんにん"
+    return "なんぴと" if _is_anyone(after) else "なんにん"
 
 
 def _always(kana: str) -> Callable[[Around, Around], str]:

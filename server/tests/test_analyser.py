@@ -209,7 +209,7 @@ def test_link_checks_report_words_linked_elsewhere_or_not_at_all(
         "ここにいる。\tねこ\t猫\tねこ\n",
         encoding="utf-8",
     )
-    assert check_links(analyser, lexicon, checks) == [
+    assert check_links(analyser, lexicon, {}, {}, checks) == [
         "ここにいる。 いる: linked to 居る (いる), expected 要る (いる)",
         "ここにいる。 ねこ: not linked, expected 猫 (ねこ)",
     ]
@@ -435,3 +435,11 @@ def test_a_linked_word_is_spelled_as_the_dictionary_has_it(analyser: Analyser) -
     token = next(t for t in analyser.tokens("とうに過ぎた。") if t.surface == "とう")
     lexicon = Lexicon([father, long_ago], READINGS, {(token.lemma, token.reading): 2})
     assert lexicon.link(token, lexicon.entry(token)).spelling == "とうに"
+
+
+def test_a_request_drawn_out_is_no_stripe(analyser: Analyser) -> None:
+    do = Entry(1, ("為る",), ("する",), (("to do",),), frozenset({"vs-i"}), True, "action")
+    stripe = Entry(2, ("縞",), ("しま",), (("stripe",),), frozenset({"n"}), True, "thing")
+    lexicon = Lexicon([do, stripe], READINGS)
+    assert links(analyser, lexicon, "お願いしま〜す。")["しま"].item == word(do).id
+    assert links(analyser, lexicon, "しまのシャツ。")["しま"].item == word(stripe).id

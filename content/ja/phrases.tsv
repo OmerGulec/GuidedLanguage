@@ -1,7 +1,8 @@
 # Set phrases taught as words of their own, since knowing the parts does not give the meaning:
 # JMdict entry, then the phrase as JMdict writes it. A phrase that means what its words say
-# (雨が降る) is not one. Where the same words also mean what they say, the marks one of which must
-# follow the phrase stand third: それに、 is "besides", それに触る touches that.
+# (雨が降る) is not one. Where the same words also mean what they say, what tells the phrase stands
+# third: ^ if it opens a clause (ところが is "but" there), then the marks one of which must follow
+# it: それに、 is "besides", それに触る touches that.
 # 気 and other feelings
 1221540	気がする
 1221740	気に入る
@@ -185,6 +186,25 @@
 1007060	それほど
 1007040	それに	、…
 1007000	それで	、…？?
+1008570	ところが	^
+1343110	ところで	^
+1406090	そこで	^、
+1006280	すると	^
+1335230	したがって	^
+1605970	よって	^
+1009410	なぜなら
+1009420	なぜならば
+1524990	または
+1508350	ならびに
+2055520	それなのに
+1506000	しかしながら
+2133810	かといって	^
+1406050	それでは	^
+1008450	では	^
+2396190	それと	^、
+1914670	要は	^
+2009080	というのも	^、
+2848596	ていうか	^
 # Joined with a particle, the first part is written like another word: the たか of たかが is no 高
 1009000	どうも
 1012770	やけに
@@ -198,6 +218,7 @@
 1188380	何でもかんでも
 1270400	おいで
 1001180	おいでになる
+2773910	今一つ
 # Verbs of their own beside the one they are made with
 1420410	知らせる
 1516480	ほっとく

@@ -11,7 +11,7 @@ from core.pack import Role, Word
 from langs.ja.content import rows
 from langs.ja.dictionary import Entry
 from langs.ja.homographs import NO_HOMOGRAPHS, Homographs
-from langs.ja.misreadings import CUT_SHORT, settled
+from langs.ja.misreadings import CUT_SHORT, SURU, settled
 from langs.ja.tokens import (
     ADJECTIVAL_NOUN,
     ADJECTIVE,
@@ -51,7 +51,6 @@ ROLES: dict[str, Role] = {
     ADVERB: "describing",
     ADNOMINAL: "describing",
 }
-SURU = "為る"
 ADVERBIAL = "副詞可能"
 # うう, ひい: in more kana an interjection is a word.
 LONGEST_CRY = 2
@@ -169,7 +168,7 @@ class Analyser:
         return self._homographs.told_apart(settled(tokens))
 
 
-def _joined(tokens: Sequence[Token]) -> Token:
+def joined(tokens: Sequence[Token]) -> Token:
     """Tokens read as one word, whose dictionary form ends in the last token's."""
     *head, last = tokens
     spelling = "".join(t.surface for t in head) + last.base
@@ -194,8 +193,8 @@ def _joins(tokens: Sequence[Token], index: int, start: int) -> bool:
     """Whether the token at index can extend a compound beginning at start."""
     token = tokens[index]
     previous = tokens[index - 1] if index > 0 else None
-    # A counter stays with its number: 007 teaches counters as a system, while joining would
-    # make 六時 and 七時 separate words and turn 一日中 into 一 + 日中 (daytime).
+    # A counter stays with its number, and not with what follows: 一日中 is no 一 + 日中 (daytime).
+    # The numbers that are words are found apart (langs/ja/number_words.py).
     after_number = previous is not None and previous.is_number
     touching = index == start or (previous is not None and previous.end == token.start)
     return token.is_word and not after_number and touching
@@ -302,7 +301,7 @@ class Lexicon:
             compound = self._compound(tokens, start)
             if compound is not None:
                 end, entry = compound
-                yield _joined(tokens[start:end]), entry
+                yield joined(tokens[start:end]), entry
                 start = end
                 continue
 
@@ -317,18 +316,18 @@ class Lexicon:
             end += 1
 
         for stop in range(end, start + 1, -1):
-            joined = _joined(tokens[start:stop])
+            compound = joined(tokens[start:stop])
             # そうする and こうする are what they say, not 奏する or 寇する.
-            if is_kana(joined.surface) and tokens[stop - 1].lemma == SURU:
+            if is_kana(compound.surface) and tokens[stop - 1].lemma == SURU:
                 continue
-            entries = self._listed(joined)
+            entries = self._listed(compound)
             is_polite = tokens[start].part_of_speech == PREFIX
-            if entries and not is_polite and _may_be_a_name(joined.base):
-                entries = [e for e in entries if _lists(e, joined.base)]
-                if not entries and _is_katakana(joined.base):
+            if entries and not is_polite and _may_be_a_name(compound.base):
+                entries = [e for e in entries if _lists(e, compound.base)]
+                if not entries and _is_katakana(compound.base):
                     return stop, None
             if entries:
-                return stop, _closest(entries, joined)
+                return stop, _closest(entries, compound)
         return None
 
     def _listed(self, compound: Token) -> list[Entry]:

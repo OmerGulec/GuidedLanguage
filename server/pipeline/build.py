@@ -33,6 +33,7 @@ from langs.ja.counters import Counters, read_counters
 from langs.ja.dictionary import Entry, read_jmdict, read_meanings, with_meanings
 from langs.ja.grammar import Found, Grammar, read_rules
 from langs.ja.homographs import read_homographs
+from langs.ja.number_words import NumberWords, read_number_words, words_with_numbers
 from langs.ja.phrases import phrase_link, phrase_rules, read_phrases
 from langs.ja.register import Politeness, politeness, register
 from langs.ja.tokens import Token
@@ -114,6 +115,7 @@ class Library:
     words: dict[str, Word]
     # The entry of each set phrase, by its item.
     phrases: Mapping[str, Entry]
+    number_words: NumberWords
     unresolved: set[str] = field(default_factory=set[str])
     passages: dict[str, Passage] = field(default_factory=dict[str, Passage])
     occurrences: list[Occurrence] = field(default_factory=list[Occurrence])
@@ -135,7 +137,7 @@ class Library:
             for t in self.analyser.tokens(text)
             if not any(t.start < end and start < t.end for start, end in people)
         ]
-        found = list(self.lexicon.words(tokens))
+        found = words_with_numbers(tokens, self.lexicon, self.counters, self.number_words)
         forms = [over_words(form, found) for form in self.grammar.find(tokens) if form.uses]
         for token, link in words_outside(forms, tokens, found, self.lexicon):
             if link.item not in self.words:
@@ -177,6 +179,7 @@ def build() -> None:
         read_links(CONTENT / "links.tsv"),
     )
     counters = read_counters(CONTENT / "counters.tsv")
+    number_words = read_number_words(CONTENT / "number-words.tsv", by_id)
     analyser = Analyser(read_homographs(HOMOGRAPHS))
     phrases = read_phrases(CONTENT / "phrases.tsv")
     lessons = read_lessons(GRAMMAR).values()
@@ -199,6 +202,7 @@ def build() -> None:
         read_agreed(SAMPLES),
         {w.id: w for w in map(word, entries)},
         {word(by_id[p.entry]).id: by_id[p.entry] for p in phrases},
+        number_words,
     )
 
     sentences: dict[int, str] = {}
@@ -240,15 +244,17 @@ def build() -> None:
         {word(entry).id: entry.senses for entry in entries},
         [page(lesson, sentences) for lesson in lessons],
         library.ruby,
-        page_ruby(lessons, analyser, lexicon, counters),
+        page_ruby(lessons, analyser, lexicon, counters, number_words),
         line_english,
         library.names,
     )
     report(library.words, library.unresolved, len(library.passages), library.occurrences)
     print(f"{len(texts)} texts, {len(english)} translated")
 
-    failures = check_links(analyser, lexicon, CONTENT / "link-checks.tsv")
-    failures += check_readings(analyser, lexicon, counters, CONTENT / "reading-checks.tsv")
+    failures = check_links(analyser, lexicon, counters, number_words, CONTENT / "link-checks.tsv")
+    failures += check_readings(
+        analyser, lexicon, counters, number_words, CONTENT / "reading-checks.tsv"
+    )
     failures += grammar_rules.check()
     failures += misaligned(scripts, english)
     failures += [
@@ -322,13 +328,17 @@ def words_outside(
 
 
 def page_ruby(
-    lessons: Iterable[Lesson], analyser: Analyser, lexicon: Lexicon, counters: Counters
+    lessons: Iterable[Lesson],
+    analyser: Analyser,
+    lexicon: Lexicon,
+    counters: Counters,
+    number_words: NumberWords,
 ) -> dict[str, list[Ruby]]:
     """The ruby of each run of Japanese in the pages."""
     found: dict[str, list[Ruby]] = {}
     for run in page_japanese(lessons):
         tokens = analyser.tokens(run)
-        words = list(lexicon.words(tokens))
+        words = words_with_numbers(tokens, lexicon, counters, number_words)
         found[run] = [stored(r) for r in analysed.ruby(tokens, words, lexicon, counters)]
     return found
 

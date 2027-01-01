@@ -119,7 +119,7 @@ def test_a_nickname_addressed_in_a_chat_is_a_name_not_its_words_and_grammar(
     nickname = (1, 5)
 
     def library() -> Library:
-        return Library(analyser, lexicon, {}, grammar, {}, {}, {}, {})
+        return Library(analyser, lexicon, {}, grammar, {}, {}, {}, {}, {})
 
     def counted(found: Library, pid: str) -> list[tuple[int, int]]:
         return [(o.start, o.end) for o in found.occurrences if o.passage == pid]
@@ -146,7 +146,7 @@ def test_a_set_phrase_is_one_word_however_it_is_inflected(
         *read_rules(GRAMMAR_RULES),
         *phrase_rules([Phrase("気がする", 1)], {1: feel}, analyser),
     ]
-    library = Library(analyser, lexicon, {}, Grammar(rules), {}, {}, {}, {"w:1": feel})
+    library = Library(analyser, lexicon, {}, Grammar(rules), {}, {}, {}, {"w:1": feel}, {})
 
     text = "行く気がしない。"
     pid = library.add("tatoeba", 1, text)
@@ -163,7 +163,7 @@ def test_a_phrase_that_needs_a_mark_after_it_is_its_parts_without_one(
     besides = Entry(
         1, ("其れに",), ("それに",), (("besides",),), frozenset({"conj"}), True, "other", kana=True
     )
-    phrase = Phrase("それに", 1, frozenset("、…"))
+    phrase = Phrase("それに", 1, followed_by=frozenset("、…"))
     library = Library(
         analyser,
         lexicon,
@@ -173,6 +173,7 @@ def test_a_phrase_that_needs_a_mark_after_it_is_its_parts_without_one(
         {},
         {},
         {"w:1": besides},
+        {},
     )
 
     def items(text: str) -> set[str]:
@@ -181,6 +182,54 @@ def test_a_phrase_that_needs_a_mark_after_it_is_its_parts_without_one(
 
     assert items("それに、もう遅い。") == {"w:1"}
     assert "w:1" not in items("それに触るな。")
+
+
+def test_a_word_that_links_sentences_is_one_only_where_a_clause_opens(
+    analyser: Analyser, lexicon: Lexicon
+) -> None:
+    well = Entry(1, (), ("では",), (("well then",),), frozenset({"conj"}), True, "other", kana=True)
+    rules = phrase_rules([Phrase("では", 1, opens=True)], {1: well}, analyser)
+    library = Library(analyser, lexicon, {}, Grammar(rules), {}, {}, {}, {"w:1": well}, {})
+
+    def links(text: str) -> bool:
+        pid = library.add("tatoeba", 1, text)
+        return any(o.item == "w:1" for o in library.occurrences if o.passage == pid)
+
+    assert links("では始めよう。")
+    assert links("わかった。では始めよう。")
+    assert links("「では始めよう」")
+    assert not links("ここでは寝るな。")
+    assert not links("「好き」では足りない。")
+
+
+def test_a_verb_that_opens_a_clause_is_no_linking_word(
+    analyser: Analyser, lexicon: Lexicon
+) -> None:
+    therefore = Entry(
+        1, ("依って",), ("よって",), (("therefore",),), frozenset({"conj"}), True, "other"
+    )
+    rules = phrase_rules([Phrase("よって", 1, opens=True)], {1: therefore}, analyser)
+    library = Library(analyser, lexicon, {}, Grammar(rules), {}, {}, {}, {"w:1": therefore}, {})
+
+    library.add("tatoeba", 1, "寄ってみない？")
+    assert "w:1" not in {o.item for o in library.occurrences}
+    library.add("tatoeba", 2, "よって中止する。")
+    assert "w:1" in {o.item for o in library.occurrences}
+
+
+def test_a_phrase_in_a_form_of_its_own_is_found_in_no_other(
+    analyser: Analyser, lexicon: Lexicon
+) -> None:
+    because = Entry(
+        1, ("何故なら",), ("なぜなら",), (("because",),), frozenset({"conj"}), True, "other"
+    )
+    rules = phrase_rules([Phrase("なぜなら", 1)], {1: because}, analyser)
+    library = Library(analyser, lexicon, {}, Grammar(rules), {}, {}, {}, {"w:1": because}, {})
+
+    library.add("tatoeba", 1, "なぜだか眠い。")
+    assert "w:1" not in {o.item for o in library.occurrences}
+    library.add("tatoeba", 2, "なぜなら眠いからだ。")
+    assert "w:1" in {o.item for o in library.occurrences}
 
 
 def test_a_phrase_must_be_its_entrys(analyser: Analyser) -> None:
