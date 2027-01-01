@@ -140,6 +140,7 @@ def test_a_use_no_passage_settles_is_neither_offered_nor_brought_due() -> None:
                 Situation(),
                 TOKYO,
                 later,
+                state,
                 pack_ranking.gaps.keys(),
             )
             return TOPIC_SENTENCE in today.reviews

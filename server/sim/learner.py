@@ -134,6 +134,7 @@ class Simulation:
         value = {m: self._values(now, m) for m in MODALITIES}
         unknown = {m: unknowns(value[m], self.pack) for m in MODALITIES}
         readable = readable_gaps(unknown["reading"], self.pack, self.ranking.gaps)
+        began = self.state
         reviews = failed = new = 0
 
         for session in range(SESSIONS_PER_DAY):
@@ -145,6 +146,7 @@ class Simulation:
                 self.learner.situation,
                 self.settings,
                 now,
+                began,
                 readable,
             )
             payloads: list[Payload] = [Introduced(item, "lesson") for item in today.lessons]

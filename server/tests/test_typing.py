@@ -60,7 +60,9 @@ def reviews(
     order: Ranking = RANKING,
 ) -> tuple[str, ...]:
     state = derive(history, settings, order.gaps.keys())
-    return plan(state, PACK, order, "reader", Situation(), settings, when, order.gaps).reviews
+    return plan(
+        state, PACK, order, "reader", Situation(), settings, when, state, order.gaps
+    ).reviews
 
 
 def read_until_away_for_long(word: str = WORD) -> list[Event]:

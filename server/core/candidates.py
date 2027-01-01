@@ -197,33 +197,47 @@ def lessons_waiting(state: State, ranking: Ranking) -> list[str]:
 
 def candidates(state: State, ranking: Ranking, goal: Goal) -> list[str]:
     """Every new item and every rung that just unlocked, in rank order (009)."""
-    return in_order((*new_items(state, ranking), *unlocked(state, ranking, goal)), ranking)
+    return in_order((*new_items(state, state, ranking), *unlocked(state, ranking, goal)), ranking)
 
 
 def in_order(offers: Iterable[str], ranking: Ranking) -> list[str]:
     return sorted(offers, key=lambda offer: ranking.place[offered_item(offer, ranking)])
 
 
-def new_items(state: State, ranking: Ranking) -> Iterator[str]:
+def new_items(state: State, began: State, ranking: Ranking) -> Iterator[str]:
     """New items in rank order, as many as are taken, each by its first card: those whose
     prerequisites are known and that have an example to show (009). A formation is offered by its
     item id: its page teaches it, and the grammar built on it practises it. A system is never
     offered; the pages of what builds on it explain it. Nor is grammar taught in Lessons, whose
-    first card is asked there (014)."""
+    first card is asked there (014).
+
+    `began` is the state as the study day began, which tells what is known: else what a day's
+    lessons and reviews bring would take the place of what Today listed in the morning. A page read
+    in New counts at once, and so does what the learner says they know."""
     asked = _held(state)
     in_lessons = frozenset(lessons_waiting(state, ranking))
+    formations = {
+        item
+        for item, page in state.taught.items()
+        if page.reason == "new" and is_formation(item, ranking)
+    }
+
+    def ready(prerequisite: str) -> bool:
+        told_by = state if prerequisite in state.marks else began
+        return prerequisite in formations or known(prerequisite, told_by, ranking)
 
     for item in ranking.order:
         if item in state.marks or item in in_lessons or item not in ranking.teachable:
             continue
         grammar = ranking.grammar.get(item)
         if grammar is not None and (
-            grammar.kind == "system"
-            or not all(known(p, state, ranking) for p in grammar.prerequisites)
+            grammar.kind == "system" or not all(map(ready, grammar.prerequisites))
         ):
             continue
         if grammar is not None and grammar.kind == "formation":
             if item not in state.introduced:
+                # Its page comes before what is built on it, which may follow the same day.
+                formations.add(item)
                 yield item
             continue
 
@@ -308,6 +322,11 @@ def showable(card: Card, ranking: Ranking) -> bool:
         return ranking.gaps.keys() >= set(card.items)
     uses = (i for i in card.items if i in ranking.grammar and ranking.grammar[i].kind == "use")
     return ranking.teachable.issuperset(uses)
+
+
+def is_formation(item: str, ranking: Ranking) -> bool:
+    grammar = ranking.grammar.get(item)
+    return grammar is not None and grammar.kind == "formation"
 
 
 def offered_item(offer: str, ranking: Ranking) -> str:

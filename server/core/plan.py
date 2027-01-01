@@ -11,6 +11,7 @@ from core.candidates import (
     Ranking,
     first_card,
     in_order,
+    is_formation,
     lesson_waits,
     lessons_waiting,
     new_items,
@@ -37,7 +38,7 @@ from core.events import Modality
 from core.pack import Pack
 from core.reading import words_left
 from core.settings import Settings
-from core.state import State, begun_by_lesson, starting, typed_first, waiting
+from core.state import State, begun_by_lesson, marked_known, starting, typed_first, waiting
 from core.stretches import MOST_UNKNOWNS
 
 LISTENING_GOALS: frozenset[Goal] = frozenset({"listener", "complete"})
@@ -86,10 +87,12 @@ def plan(
     situation: Situation,
     settings: Settings,
     now: datetime,
+    began: State,
     readable: Collection[str],
 ) -> Plan:
-    """`readable` names the words whose gap question the learner could read as the study day began:
-    by now, what New taught would let more through once the reviews are done."""
+    """`began` is the state as the study day began, and `readable` names the words whose gap
+    question the learner could read then. New goes by both, since the day's reviews and its own
+    pages would otherwise change what it holds."""
     today = study_day(now, settings)
     reteach = _reteach(state, ranking)
     lessons = lessons_waiting(state, ranking)[: _lessons_left(state, ranking, today, settings)]
@@ -115,6 +118,7 @@ def plan(
             situation,
             settings,
             now,
+            began,
             readable,
             reteach=reteach,
             lessons=len(lessons),
@@ -159,6 +163,7 @@ def _new(
     situation: Situation,
     settings: Settings,
     now: datetime,
+    began: State,
     readable: Collection[str],
     *,
     reteach: Collection[str],
@@ -175,11 +180,12 @@ def _new(
         if held.learned == today
         and card.id not in state.begun_by_miss
         and not begun_by_lesson(card, state)
+        and not marked_known(card, state)
     ]
     formations_today = [
         item
         for item, lesson in state.taught.items()
-        if lesson.day == today and lesson.reason == "new" and _formation(item, ranking)
+        if lesson.day == today and lesson.reason == "new" and is_formation(item, ranking)
     ]
     started = Counter(card.rung in NEW_RUNGS for card in learned_today)
     # What was marked known and missed today has its place already, by that answer.
@@ -204,24 +210,28 @@ def _new(
         card.rung in FIRST_RUNGS and card.items[0] in state.chosen for card in learned_today
     )
 
-    spellings_started = sum(card.rung == SPELLING for card in learned_today)
-
     chosen = _chosen(state, ranking, today, settings.chosen_per_day - chosen_started)
     ranked = (
         offer
-        for offer in new_items(state, ranking)
+        for offer in new_items(state, began, ranking)
         if offer not in chosen and state.unchosen.get(offered_item(offer, ranking)) != today
     )
     rested = _rested(state, today, settings)
-    carrying = _carrying(state, now, settings)
-    # A word that was asked lately, or is to be today, lets its other spelling wait.
-    ready = (
-        card.id
-        for card in spellings_waiting(state, ranking, settings)
-        if carrying.isdisjoint(card.items) and all(rested(item, card.id) for item in card.items)
-    )
-    most_spellings = min(settings.spellings_per_day, settings.new_budget // 2)
-    ahead = [*chosen, *islice(ready, max(0, most_spellings - spellings_started))]
+    carrying = _coming(state, FIRST_RUNGS, now, settings)
+    practice = [
+        card
+        for card in unlocked(state, ranking, goal)
+        if _comes_now(Card.parse(card), situation, readable, carrying, rested)
+    ]
+    practice = in_order(practice, ranking)[: max(0, rungs_left)]
+
+    in_goal = {rung.name for rung in RUNGS.values() if goal in rung.goals}
+    asked_today = _coming(state, in_goal, now, settings) | {
+        item for card in practice for item in Card.parse(card).items
+    }
+    spellings_started = sum(card.rung == SPELLING for card in learned_today)
+    spellings = _other_spellings(state, ranking, settings, asked_today, rested, spellings_started)
+    ahead = [*chosen, *spellings]
     new: list[str] = []
     for offer in chain(ahead, ranked):
         if len(new) >= budget:
@@ -233,7 +243,7 @@ def _new(
             (grammar and grammar_left == 0)
             or (advanced and advanced_left == 0)
             or (lesson and lessons_left == 0)
-            or not (_formation(offer, ranking) or _possible(offer, situation))
+            or not (is_formation(offer, ranking) or _possible(offer, situation))
         ):
             continue
         new.append(offer)
@@ -241,12 +251,6 @@ def _new(
         advanced_left -= advanced
         lessons_left -= lesson
 
-    practice = [
-        card
-        for card in unlocked(state, ranking, goal)
-        if _comes_now(Card.parse(card), situation, readable, carrying, rested)
-    ]
-    practice = in_order(practice, ranking)[: max(0, rungs_left)]
     by_rank = in_order({*new, *practice}.difference(ahead), ranking)
     return (*(offer for offer in ahead if offer in new), *by_rank)
 
@@ -268,6 +272,25 @@ def _comes_now(
     )
 
 
+def _other_spellings(
+    state: State,
+    ranking: Ranking,
+    settings: Settings,
+    asked_today: Collection[str],
+    rested: Callable[[str, str], bool],
+    started: int,
+) -> list[str]:
+    """Those the day still takes up. A word that was asked lately, or is to be today, lets its
+    other spelling wait."""
+    ready = (
+        card.id
+        for card in spellings_waiting(state, ranking, settings)
+        if all(item not in asked_today and rested(item, card.id) for item in card.items)
+    )
+    most = min(settings.spellings_per_day, settings.new_budget // 2)
+    return [*islice(ready, max(0, most - started))]
+
+
 def _chosen(state: State, ranking: Ranking, today: date, room: int) -> list[str]:
     """First cards of words chosen with Learn this on an earlier study day, in the order chosen,
     as many as the day has room for: they come first among new words, and need no sentence of the
@@ -281,12 +304,6 @@ def _chosen(state: State, ranking: Ranking, today: date, room: int) -> list[str]
         if earlier and item in ranking.choosable and first is not None:
             cards.append(first.id)
     return cards
-
-
-def _formation(offer: str, ranking: Ranking) -> bool:
-    """A formation is offered by its item id: its page teaches it."""
-    item = ranking.grammar.get(offer)
-    return item is not None and item.kind == "formation"
 
 
 def _possible(card: str, situation: Situation) -> bool:
@@ -317,9 +334,10 @@ def _rested(state: State, today: date, settings: Settings) -> Callable[[str, str
     return rested
 
 
-def _carrying(state: State, now: datetime, settings: Settings) -> frozenset[str]:
-    """Items whose first card is about to be asked or taught again. Its answer counts for the gap
-    card too, which would otherwise ask the same word twice (013)."""
+def _coming(
+    state: State, rungs: Collection[str], now: datetime, settings: Settings
+) -> frozenset[str]:
+    """Items that a card on some rungs is about to ask or teach again."""
     today, end_of_day = study_day(now, settings), next_boundary(now, settings)
 
     def coming(card: Card, held: CardState) -> bool:
@@ -330,7 +348,7 @@ def _carrying(state: State, now: datetime, settings: Settings) -> frozenset[str]
     return frozenset(
         item
         for card, held in cards
-        if card.rung in FIRST_RUNGS and coming(card, held)
+        if card.rung in rungs and coming(card, held)
         for item in card.items
     )
 
@@ -347,7 +365,9 @@ def _reviews(
     today = study_day(now, settings)
     end_of_day = next_boundary(now, settings)
     rested = _rested(state, today, settings)
-    carrying = _carrying(state, now, settings)
+    # The answer to a word's first card counts for its gap card too, which would otherwise ask the
+    # same word twice (013).
+    carrying = _coming(state, FIRST_RUNGS, now, settings)
     typed_today = sum(study_day(typed.at, settings) == today for typed in state.typed.values())
 
     # The cap limits reviews of learned cards. Same-day learning steps are never capped, or

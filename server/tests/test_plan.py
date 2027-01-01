@@ -54,13 +54,16 @@ def planned(history: list[Event], day: int, settings: Settings = TOKYO, **situat
         Situation(**situation),
         settings,
         at(day, 20),
+        state,
         RANKING.gaps.keys(),
     )
 
 
 def reader(history: list[Event], day: int, ranking: Ranking = ASKED_BOTH_WAYS) -> Plan:
     state = derive(history, TOKYO)
-    return plan(state, PACK, ranking, "reader", Situation(), TOKYO, at(day, 20), ranking.gaps)
+    return plan(
+        state, PACK, ranking, "reader", Situation(), TOKYO, at(day, 20), state, ranking.gaps
+    )
 
 
 def test_new_items_start_in_their_most_common_spelling_most_frequent_first() -> None:
@@ -164,7 +167,9 @@ def test_a_gap_question_waits_until_one_other_thing_at_most_is_unknown_in_its_se
 def test_only_the_first_time_does_a_gap_question_wait_to_be_readable() -> None:
     def planned(history: list[Event], day: int) -> Plan:
         state, now = derive(history, TOKYO), at(day, 20)
-        return plan(state, PACK, ASKED_BOTH_WAYS, "reader", Situation(), TOKYO, now, readable=())
+        return plan(
+            state, PACK, ASKED_BOTH_WAYS, "reader", Situation(), TOKYO, now, state, readable=()
+        )
 
     history = learned(RECOGNIZE)
     assert GAP not in planned(history, RESTED).new
@@ -229,7 +234,7 @@ def test_a_missed_new_card_comes_first_once_due_and_waits_to_last_until_then() -
 
     def minutes_after(minutes: int) -> Plan:
         now = at(30, 9) + timedelta(minutes=minutes)
-        return plan(state, PACK, RANKING, "reader", Situation(), TOKYO, now, RANKING.gaps)
+        return plan(state, PACK, RANKING, "reader", Situation(), TOKYO, now, state, RANKING.gaps)
 
     soon, later = minutes_after(1), minutes_after(60)
     assert (soon.reviews, soon.later) == ((RECOGNIZE,), (KOTO_RECOGNIZE,))
@@ -270,6 +275,7 @@ def words_plan(history: list[Event], day: int, hour: int = 20) -> tuple[str, ...
         Situation(),
         settings,
         at(day, hour),
+        state,
         WORDS_RANKING.gaps.keys(),
     ).new
 
@@ -297,7 +303,9 @@ def test_a_word_the_dictionary_lacks_is_never_taught_however_frequent_or_chosen(
     history = [event(at(1, 9), Chosen(WORDS[0], "p0"))]
     state = derive(history, TOKYO)
 
-    offered = plan(state, pack, lacking, "reader", Situation(), TOKYO, at(2, 20), lacking.gaps).new
+    offered = plan(
+        state, pack, lacking, "reader", Situation(), TOKYO, at(2, 20), state, lacking.gaps
+    ).new
     assert offered == tuple(map(first_card, WORDS[1:]))
 
 
@@ -307,7 +315,9 @@ def test_a_chosen_word_needs_no_sentence_and_is_learned_as_it_was_spelled() -> N
 
     def offered(order: Ranking) -> tuple[str, ...]:
         state = derive(history, TOKYO)
-        return plan(state, PACK, order, "reader", Situation(), TOKYO, at(2, 9), order.gaps).new
+        return plan(
+            state, PACK, order, "reader", Situation(), TOKYO, at(2, 9), state, order.gaps
+        ).new
 
     assert offered(known)[0] == Card(("w:barrier",), "結界", "recognize").id
     # A word with no meaning, or that no dictionary has, is not.
@@ -335,7 +345,7 @@ def test_words_to_be_typed_come_with_the_chosen_first() -> None:
     def typed(history: list[Event]) -> list[str]:
         state = derive(history, settings, order.gaps.keys())
         found = plan(
-            state, PACK, order, "reader", Situation(), settings, at(125, 9), order.gaps
+            state, PACK, order, "reader", Situation(), settings, at(125, 9), state, order.gaps
         ).reviews
         return [card for card in found if card.endswith("/cloze")]
 
@@ -356,7 +366,7 @@ def test_past_the_days_limit_a_chosen_word_comes_before_every_other_but_one_look
     def asked(history: list[Event]) -> tuple[str, ...]:
         state = derive(history, settings)
         return plan(
-            state, PACK, RANKING, "reader", Situation(), settings, at(40, 9), RANKING.gaps
+            state, PACK, RANKING, "reader", Situation(), settings, at(40, 9), state, RANKING.gaps
         ).reviews
 
     assert asked([*learned, *chosen]) == ("w:rare/recognize", first_card(WORDS[0]))
@@ -396,6 +406,7 @@ def grammar_plan(history: list[Event], day: int, settings: Settings = TOKYO) -> 
         Situation(),
         settings,
         at(day, 20),
+        state,
         GRAMMAR_RANKING.gaps.keys(),
     )
 
@@ -443,7 +454,9 @@ def test_grammar_waits_for_its_formation_page_and_never_for_a_system() -> None:
     def offered(history: list[Event]) -> list[str]:
         return candidates(derive(history, TOKYO), GRAMMAR_RANKING, "reader")
 
-    assert offered([]) == [RECOGNIZE, TE.id, TOPIC_SENTENCE, KOTO_RECOGNIZE]
+    after_its_page = [RECOGNIZE, TE.id, TEIRU_SENTENCE, TOPIC_SENTENCE, KOTO_RECOGNIZE]
+    assert offered([]) == after_its_page
+    assert TEIRU_SENTENCE not in offered([event(at(1, 8), Introduced(TE.id, "import"))])
     shown = [event(at(1, 8), Introduced(TE.id, "new"))]
     assert TE.id not in offered(shown) and TEIRU_SENTENCE in offered(shown)
     assert TE_UNDO not in offered(shown)
@@ -469,7 +482,7 @@ def test_a_day_holds_one_lesson_of_the_advanced_grammar_beside_the_others() -> N
         settings = replace(TOKYO, grammar_cap=cap)
         state = derive(history, settings)
         now = at(day, 20)
-        new = plan(state, pack, order, "reader", Situation(), settings, now, order.gaps).new
+        new = plan(state, pack, order, "reader", Situation(), settings, now, state, order.gaps).new
         return [offered_item(offer, order) for offer in new]
 
     def read(item: str) -> list[Event]:
@@ -482,6 +495,85 @@ def test_a_day_holds_one_lesson_of_the_advanced_grammar_beside_the_others() -> N
     assert lessons([*read("use-0"), *read("use-3")]) == []
     assert lessons([*read("use-0"), *read("use-3")], day=2) == ["use-1"]
     assert lessons([event(at(1, 8), Introduced("shape", "new"))]) == ["use-0"]
+
+
+FIRST, SHAPE_OF_IT = "first", "shape-of-it"
+COURSE = [
+    GrammarItem(FIRST, "use", (), nuance=False, position=0),
+    GrammarItem("on-first", "use", (FIRST,), nuance=False, position=1),
+    GrammarItem(SHAPE_OF_IT, "formation", (), nuance=False, position=2),
+    GrammarItem("on-shape", "use", (SHAPE_OF_IT,), nuance=False, position=3),
+    GrammarItem("alone", "use", (), nuance=False, position=4),
+    GrammarItem("alone-too", "use", (), nuance=False, position=5),
+]
+COURSE_PACK = pack_of(tuple(Column(item.id, None) for item in COURSE), graph=COURSE)
+COURSE_RANKING = ranking(COURSE_PACK, TOKYO, everywhere(COURSE_PACK))
+
+
+def course(before: list[Event], today: list[Event], day: int) -> list[str]:
+    """The grammar New holds on a day, by what happened before it and since it began."""
+    began, state = derive(before, TOKYO), derive([*before, *today], TOKYO)
+    found = plan(
+        state,
+        COURSE_PACK,
+        COURSE_RANKING,
+        "reader",
+        Situation(),
+        TOKYO,
+        at(day, 20),
+        began,
+        COURSE_RANKING.gaps,
+    )
+    return [offered_item(offer, COURSE_RANKING) for offer in found.new]
+
+
+def asked_of(item: str, day: int, passed: bool = True) -> Event:
+    return review(Card((item,), None, "sentence").id, day, passed)
+
+
+def test_a_days_reviews_change_nothing_of_the_grammar_it_teaches() -> None:
+    learned = [event(at(1, 8), Introduced(FIRST, "new")), asked_of(FIRST, 1)]
+    morning = course(learned, [], 2)
+    assert morning == [SHAPE_OF_IT, "on-shape"]
+    remembered = asked_of(FIRST, 2)
+    assert course(learned, [remembered], 2) == morning
+    assert course([*learned, remembered], [], 3) == ["on-first", SHAPE_OF_IT]
+    # Missed, it holds back what builds on it from the next day on.
+    missed = [asked_of(FIRST, 3, passed=False)]
+    assert course([*learned, remembered], missed, 3) == ["on-first", SHAPE_OF_IT]
+    assert course([*learned, remembered, *missed], [], 4) == [SHAPE_OF_IT, "on-shape"]
+
+
+def test_a_page_read_brings_what_is_built_on_it_as_the_morning_said() -> None:
+    learned = [event(at(1, 8), Introduced(FIRST, "new")), asked_of(FIRST, 1)]
+    assert course(learned, [], 2) == [SHAPE_OF_IT, "on-shape"]
+    page_read = event(at(2, 9), Introduced(SHAPE_OF_IT, "new"))
+    assert course(learned, [page_read], 2) == ["on-shape"]
+
+
+def test_what_the_learner_says_they_know_brings_what_builds_on_it_at_once() -> None:
+    knew_it = [event(at(1, 9), Marked(FIRST, "known", "lesson"))]
+    assert course([], [], 1) == [FIRST, SHAPE_OF_IT]
+    assert course([], knew_it, 1) == ["on-first", SHAPE_OF_IT]
+
+
+def test_only_a_miss_of_what_was_marked_known_takes_a_new_place() -> None:
+    settings = replace(TOKYO, new_budget=3)
+    marked = [f"w:known-{n}" for n in range(3)]
+    words = (*marked, *(f"w:new-{n}" for n in range(4)))
+    pack = pack_of(*((Column(word, None),) for word in words))
+    order = ranking(pack, settings, everywhere(pack))
+    marks = [event(at(1, 8), Marked(word, "known", "hand")) for word in marked]
+
+    def new(*answers: bool) -> int:
+        checks = zip(map(first_card, marked), answers, strict=False)
+        state = derive([*marks, *(review(card, 1, right) for card, right in checks)], settings)
+        now = at(1, 20)
+        found = plan(state, pack, order, "reader", Situation(), settings, now, state, order.gaps)
+        return len(found.new)
+
+    assert new() == new(True, True, True) == 3
+    assert new(True, False, True) == 2
 
 
 def test_a_marked_item_comes_up_for_review_sooner_when_nobody_checked_it() -> None:

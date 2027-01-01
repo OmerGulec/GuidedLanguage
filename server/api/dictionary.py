@@ -303,7 +303,8 @@ def _next_lessons(shelf: Shelf) -> list[str]:
     """The lessons that come next: those of grammar brought along, or where none waits, those New
     can offer."""
     standings, ranking = shelf.standings, shelf.library.ranking
-    offered = (offered_item(offer, ranking) for offer in new_items(standings.state, ranking))
+    state = standings.state
+    offered = (offered_item(offer, ranking) for offer in new_items(state, state, ranking))
     waiting = standings.lessons or (item for item in offered if item in ranking.grammar)
     return list(islice(waiting, standings.settings.lessons_per_day))
 

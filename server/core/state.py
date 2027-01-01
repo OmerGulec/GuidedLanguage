@@ -355,6 +355,13 @@ def begun_by_lesson(card: Card, state: State) -> bool:
     return any(lesson is not None and lesson.reason == "lesson" for lesson in lessons)
 
 
+def marked_known(card: Card, state: State) -> bool:
+    """Whether this is the first card of an item the learner says they know, so that its first
+    answer checks that and learns nothing new (014). One that fails withdraws the mark."""
+    marks = (state.marks.get(item) for item in card.items)
+    return card.rung in FIRST_RUNGS and any(m is not None and m.status == "known" for m in marks)
+
+
 def typed_first(
     card: Card,
     held: CardState,

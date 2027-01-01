@@ -35,7 +35,7 @@ def read_word_list(path: Path) -> list[tuple[str, str | None]]:
 def next_words(state: State, ranking: Ranking) -> list[str]:
     """The words the learner would be offered next, in the app's order. Grammar is offered in
     the same order and is left out."""
-    offered = (offered_item(offer, ranking) for offer in new_items(state, ranking))
+    offered = (offered_item(offer, ranking) for offer in new_items(state, state, ranking))
     return list(islice((item for item in offered if item not in ranking.grammar), SHOWN))
 
 

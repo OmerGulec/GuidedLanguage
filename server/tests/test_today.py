@@ -149,6 +149,29 @@ def expect_numbers_to_be_lengths(client: TestClient) -> None:
     )
 
 
+@pytest.mark.parametrize(
+    ("name", "days_on", "passed"),
+    [
+        ("second-day", 0, True),
+        ("third-day", 0, True),
+        ("third-day", 0, False),
+        ("importer", 0, True),
+        (*TYPING, True),
+        (*SPELLING, True),
+    ],
+)
+def test_new_brings_what_it_listed_in_the_morning(
+    name: str, days_on: int, passed: bool, folder: Path, pages: WordPages
+) -> None:
+    client = client_of(name, folder, pages, days_on)
+    morning = {item_in(card) for card in part(listed(client, "new"), "coming")}
+    for step in ("lessons", "reviews", "new"):
+        go_through(client, step, passed=passed, days_on=days_on)
+    found = listed(client, "new")
+    assert {item_in(card) for card in part(found, "done")} == morning
+    assert part(found, "coming") == [] and morning
+
+
 def test_a_review_to_come_shows_the_word_alone_in_every_list_until_it_is_answered(
     folder: Path, pages: WordPages
 ) -> None:

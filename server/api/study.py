@@ -45,7 +45,7 @@ from core.pack import Column
 from core.passages import card_passages, columns_showing, examples, showing
 from core.plan import Plan, Situation, plan, readable_gaps
 from core.settings import Settings
-from core.state import Choice, State, advance, begun_by_lesson
+from core.state import Choice, State, advance, begun_by_lesson, marked_known
 from core.unknowns import unknowns
 from core.values import Values, values
 from langs.ja.analyser import is_kana
@@ -217,6 +217,7 @@ class Day:
             self.situation,
             settings,
             self.now,
+            self.morning.state,
             readable,
         )
 
@@ -263,15 +264,11 @@ class Day:
 
     def _checks_mark(self, card: Card) -> bool:
         """Whether a card's first answer checked what the learner had marked known, which makes it a
-        review and not a new item's (014). One that failed withdrew the mark."""
+        review and not a new item's (014)."""
         if card.rung not in FIRST_RUNGS or begun_by_lesson(card, self.state):
             return False
-        marks, withdrawn = self.state.marks, self.state.withdrawn
-        return any(
-            withdrawn.get(item) == self.study_day
-            or (item in marks and marks[item].status == "known")
-            for item in card.items
-        )
+        withdrawn = (self.state.withdrawn.get(item) for item in card.items)
+        return marked_known(card, self.state) or self.study_day in withdrawn
 
     @cached_property
     def may_ask(self) -> Sequence[str]:
