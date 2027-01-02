@@ -1,10 +1,10 @@
 # Listening
 
-Status: a plan, 2 January 2027. Nothing is written or installed, and no decision is changed. Tables, scripts and the agents' findings: `docs/brainstorm/2027-01-02/listening/`. Where the voice comes from: `docs/voices.md`.
+Status: a plan, 2 January 2027. Nothing of it is written, and no decision is changed. Tables, scripts and the agents' findings: `docs/brainstorm/2027-01-02/listening/`. Where the voice comes from: `docs/voices.md`.
 
 **The goal,** in the owner's words (1 January): "listening to a whole sentence(s) and understanding it in one go". Hearing a single word "is only relevant to teach you pitch", and the check must not be "prone to guessing".
 
-**In short.** Each day's first text is heard before it is read, and the learner types how a few of its lines ended. It takes about 4 minutes, adds no cards and needs nothing written. Before any code comes a test by ear, 20 sentences long.
+**In short.** Each day's first text is heard before it is read, and the learner types how a few of its lines ended. It takes about 4 minutes, adds no cards and needs nothing written. Two tests by ear come before any code: the voices first, which is ready on the stick, then 20 sentences in the voice that wins.
 
 ## A day
 
@@ -53,9 +53,9 @@ The first idea was four English sentences: the right word and one that sounds cl
 
 **What the opponent changed.** An agent was told to argue for another use of the minutes. Hearing the text before reading it, and typing the endings, are its ideas; the plan had been to hear yesterday's reading again, where memory helps and nothing can be checked. In the longest trial found (69 learners, 39 weeks) those who listened, some of them reading along, came to follow harder and faster speech, and those who only read did poorly [1]. Whoever wrote down a gap rightly usually also picked it rightly, and not the other way round [2]. Against it: judging whether a heard word fits its sentence goes more closely with listening than knowing words one by one [3], which speaks for meaning. All of this is on learners of English, and none of it compares before with after.
 
-## The test, before any code
+## The 20 sentences, before any code
 
-Twenty sentences in `test.tsv`: 15 single ones, most of them altered by us so that the likeliest meaning isn't always the right one, and 5 real exchanges between two people. About twenty minutes, once. You hear each one time, then:
+They come after the voices' test and are heard in the voice that wins it. Twenty sentences in `test.tsv`: 15 single ones, most of them altered by us so that the likeliest meaning isn't always the right one, and 5 real exchanges between two people. About twenty minutes, once. You hear each one time, then:
 
 1. type how it ended, from the last verb or adjective on;
 2. write what it means, in any language;
@@ -74,11 +74,11 @@ Claude reads what you wrote afterwards.
 
 Twenty can only show large differences.
 
-**Its sound:** Edge on the laptop can read them out with Microsoft's Japanese voice, with internet and nothing to install. The sentences go to Microsoft for that, and it may misread one. That is for this test only; `docs/voices.md` says why it can't be the app's voice. Otherwise the first program tried at home makes them.
+**Their sound** is made on the stick by the program that wins, which takes the readings from `test.tsv`; the pitch of each phrase is still to be set. Only if none of the programs can be used would Edge read them out, with Microsoft's voice and internet. If nearly all 45 sentences of the voices' test are understood at one hearing, these 20 are too easy, and harder ones are chosen first.
 
 ## The voice, and how much sound
 
-`docs/voices.md` has the three free programs worth hearing, VOICEVOX, AivisSpeech and chibi-tts, and the test at home that settles it by ear. This plan adds two wishes: a woman's and a man's voice at least, and endings that are clear.
+Three free programs, VOICEVOX, AivisSpeech and chibi-tts, ran on the laptop from the stick, and the listening test that settles it by ear is ready there, about half an hour (`docs/voices.md`). It has one voice of each. This plan needs a second that goes with the winner, a woman's and a man's, and endings that are clear.
 
 | | Hours | Size |
 |---|---|---|
@@ -86,17 +86,27 @@ Twenty can only show large differences.
 | **Then:** all 9,847 texts with English | 390 | 5.5 GB |
 | Later: Tatoeba's sentences in the 1,500 commonest words, for beginners | 65 | 0.9 GB |
 
-- **Where it is made:** on the PC at home, some 16 hours for the second row with VOICEVOX, by one user's figures. The laptop could do the first row at best. To check there: whether it lets such a program run, and how many seconds of work a second of sound takes.
+- **Where it is made:** the laptop can do it, from the stick. Worked out from its seconds a clip in `docs/voices.md`, measured without its graphics card; lines longer than those clips take longer:
+
+| On the laptop | Seconds a clip | First row, 44,000 clips | Second row, 339,000 |
+|---|---|---|---|
+| chibi-tts | 0.07 | 1 hour | 7 hours |
+| VOICEVOX | 0.4 | 5 hours | 38 hours |
+| AivisSpeech | 0.7 | 9 hours | 66 hours |
+
+The PC at home was not measured. By another user's figures for the same graphics card, VOICEVOX would do the second row there in 12 to 16 hours.
+
+- **What comes before the second row:** rules for the pitch inside a sentence. VOICEVOX's own guess was put right by hand in 32 of the 55 sentences of the voices' test. And a reading our library has wrong is spoken wrong.
 - **How it is kept:** in one big file with an index by sentence and voice, since thousands of small files would fill the stick. The stick needs some 7 GB free.
 
 ## What gets written, in order
 
 | | What | Changes | Compile |
 |---|---|---|---|
-| 1 | The test above | nothing | no |
-| 2 | The voices' test at home, and your choice | nothing | no |
+| 1 | The voices' test, ready on the stick, and your choice | nothing | no |
+| 2 | The 20 sentences in that voice | nothing | no |
 | 3 | The first row of sound, the keys, a word's pitch drawn on its page | 011, Audio: one file, not files named by a hash; `pipeline/`, `api/`, `web/` | no |
-| 4 | The second row of sound, and the step, for every goal | 004: no `listen` card. 005, 009, 013: the step, what it stops at, that a missed ending fails no card, and that a word is known by ear as it is by eye. `core/`: events, state (which endings were right on which days), values, plan, cards. A new check in `langs/ja/typed.py`, since today's passes any form of the right word | no |
+| 4 | Rules for the pitch of sentences, the second row of sound, and the step, for every goal | 004: no `listen` card. 005, 009, 013: the step, what it stops at, that a missed ending fails no card, and that a word is known by ear as it is by eye. `core/`: events, state (which endings were right on which days), values, plan, cards. A new check in `langs/ja/typed.py`, since today's passes any form of the right word | no |
 | 5 | Real voices, 20 lines a month from YouTube talk with captions, typed the same way | `pipeline/`; the clips have to be found and checked | no |
 
 3 is useful without 4. 5 shows, over half a year, whether the step carries over to real people. If it doesn't, the step goes.
@@ -105,10 +115,11 @@ Twenty can only show large differences.
 
 ## For the owner
 
-1. **Should the 20 sentences be made ready with Edge's voice?** I'd say yes: nothing to install, and it decides what gets written.
-2. **Hear the text before you read it, or after?** I'd say before. The price is that it's no longer new when you read it.
+1. **Which voice?** The test on the stick answers it.
+2. **Should the 20 sentences be got ready meanwhile?** I'd say yes: their sound waits for the voice, the rest doesn't, and they decide what gets written.
+3. **Hear the text before you read it, or after?** I'd say before. The price is that it's no longer new when you read it.
 
-A yes to the plan itself comes after the test.
+A yes to the plan itself comes after both tests.
 
 ## Sources
 

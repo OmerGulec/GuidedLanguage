@@ -5,8 +5,9 @@ Where things stand, for whoever picks up the work next. Decisions are in `docs/d
 **27 December 2026. Start here.** Everything is on GitHub's `main`, by the owner's word: pull before going on from the stick. No long run is going.
 
 **2 January 2027: listening is planned, and nothing of it is written** (gap 11 of `docs/beginner.md`; `docs/listening.md`; the voice, `docs/voices.md`). The plan: each day's first text is heard before it is read, and the learner types in kana how up to four of its lines ended; about 4 minutes a day, no cards, nothing to write ahead. Everywhere else sound is a key. Four written meanings to pick from were tried on an agent that heard nothing: 36 of 50 right.
-- **Next:** the owner hears 20 sentences (`docs/brainstorm/2027-01-02/listening/test.tsv`), which decides what gets written; then the voices' test at home. No code before that.
-- **Waiting for the owner:** whether Edge's own voice may read the 20 out, and whether a text is heard before or after it is read.
+- **Next:** the owner takes the voices' test, which is ready on the stick (`docs/voices.md`, The listening test), and chooses. Then 20 sentences in that voice (`docs/brainstorm/2027-01-02/listening/test.tsv`), which decide what gets written. No code before that.
+- **The sound can be made on the laptop:** all texts with English in some 7 hours with chibi-tts, 38 with VOICEVOX and 66 with AivisSpeech, by what was measured there.
+- **Waiting for the owner:** which voice, whether the 20 sentences should be got ready meanwhile, and whether a text is heard before or after it is read.
 - **It would change** 004, 005, 009, 011 and 013, whose texts are untouched.
 
 **1 January 2027: four faults of the walk are mended** (3, 4, 5 and 9 below; the owner that day: "Yes, fix them").
