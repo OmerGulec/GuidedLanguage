@@ -4,6 +4,11 @@ Where things stand, for whoever picks up the work next. Decisions are in `docs/d
 
 **27 December 2026. Start here.** Everything is on GitHub's `main`, by the owner's word: pull before going on from the stick. No long run is going.
 
+**2 January 2027: listening is planned, and nothing of it is written** (gap 11 of `docs/beginner.md`; `docs/listening.md`; the voice, `docs/voices.md`). The plan: each day's first text is heard before it is read, and the learner types in kana how up to four of its lines ended; about 4 minutes a day, no cards, nothing to write ahead. Everywhere else sound is a key. Four written meanings to pick from were tried on an agent that heard nothing: 36 of 50 right.
+- **Next:** the owner hears 20 sentences (`docs/brainstorm/2027-01-02/listening/test.tsv`), which decides what gets written; then the voices' test at home. No code before that.
+- **Waiting for the owner:** whether Edge's own voice may read the 20 out, and whether a text is heard before or after it is read.
+- **It would change** 004, 005, 009, 011 and 013, whose texts are untouched.
+
 **1 January 2027: four faults of the walk are mended** (3, 4, 5 and 9 below; the owner that day: "Yes, fix them").
 - **かれの is right for 彼の,** かれ for 彼, なんの for 何の, きょうは for 今日は: every word written in kana as a rule whose kanji nearly always stand for another word. The answer names the word meant, and the learner marks the meaning. An old answer typed so no longer shows as a reading missed; no answer's pass or fail is changed.
 - **A step of a day takes about 0.2 seconds, not 1** (three months in, 27 December's library, on a busy machine: in Reviews 970 ms before and 245 now, in New 1,155 and 157). 955 answers of two learners' days were the same before and after: plans, steps, sentences, texts.
